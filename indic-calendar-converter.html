@@ -1160,44 +1160,140 @@ var TropicalYear = 365.24219878, SiderealYear = 365.256363004, SynodicMonth = 29
 // --- Replaced DOM-dependent functions ---
 // ===================== CITY-BASED LOCATION =====================
 var CITIES = [
-  { slug:'india', name:'India (Standard)', gu:'\u0aad\u0abe\u0ab0\u0aa4 (\u0aae\u0abe\u0aa8\u0a95)', lat:23.18, lon:82.5, iana:'Asia/Kolkata' },
-  { slug:'ahmedabad', name:'Ahmedabad', gu:'\u0a85\u0aae\u0aa6\u0abe\u0ab5\u0abe\u0aa6', lat:23.0225, lon:72.5714, iana:'Asia/Kolkata' },
-  { slug:'amritsar', name:'Amritsar', gu:'\u0a85\u0aae\u0ac3\u0aa4\u0ab8\u0ab0', lat:31.634, lon:74.8723, iana:'Asia/Kolkata' },
-  { slug:'bengaluru', name:'Bengaluru', gu:'\u0aac\u0ac7\u0a82\u0a97\u0ab2\u0ac1\u0ab0\u0ac1', lat:12.9716, lon:77.5946, iana:'Asia/Kolkata' },
-  { slug:'bhopal', name:'Bhopal', gu:'\u0aad\u0acb\u0aaa\u0abe\u0ab2', lat:23.2599, lon:77.4126, iana:'Asia/Kolkata' },
-  { slug:'chennai', name:'Chennai', gu:'\u0a9a\u0ac7\u0aa8\u0acd\u0aa8\u0a88', lat:13.0827, lon:80.2707, iana:'Asia/Kolkata' },
-  { slug:'delhi', name:'Delhi', gu:'\u0aa6\u0abf\u0ab2\u0acd\u0ab9\u0ac0', lat:28.6139, lon:77.209, iana:'Asia/Kolkata' },
-  { slug:'guwahati', name:'Guwahati', gu:'\u0a97\u0ac1\u0ab5\u0abe\u0ab9\u0abe\u0a9f\u0ac0', lat:26.1445, lon:91.7362, iana:'Asia/Kolkata' },
-  { slug:'hyderabad', name:'Hyderabad', gu:'\u0ab9\u0ac8\u0aa6\u0ab0\u0abe\u0aac\u0abe\u0aa6', lat:17.385, lon:78.4867, iana:'Asia/Kolkata' },
-  { slug:'jaipur', name:'Jaipur', gu:'\u0a9c\u0aaf\u0aaa\u0ac1\u0ab0', lat:26.9124, lon:75.7873, iana:'Asia/Kolkata' },
-  { slug:'kolkata', name:'Kolkata', gu:'\u0a95\u0acb\u0ab2\u0a95\u0abe\u0aa4\u0abe', lat:22.5726, lon:88.3639, iana:'Asia/Kolkata' },
-  { slug:'lucknow', name:'Lucknow', gu:'\u0ab2\u0a96\u0aa8\u0a89', lat:26.8467, lon:80.9462, iana:'Asia/Kolkata' },
-  { slug:'mumbai', name:'Mumbai', gu:'\u0aae\u0ac1\u0a82\u0aac\u0a88', lat:19.076, lon:72.8777, iana:'Asia/Kolkata' },
-  { slug:'patna', name:'Patna', gu:'\u0aaa\u0a9f\u0aa8\u0abe', lat:25.5941, lon:85.1376, iana:'Asia/Kolkata' },
-  { slug:'pune', name:'Pune', gu:'\u0aaa\u0ac2\u0aa3\u0ac7', lat:18.5204, lon:73.8567, iana:'Asia/Kolkata' },
-  { slug:'rajkot', name:'Rajkot', gu:'\u0ab0\u0abe\u0a9c\u0a95\u0acb\u0a9f', lat:22.3039, lon:70.8022, iana:'Asia/Kolkata' },
-  { slug:'surat', name:'Surat', gu:'\u0ab8\u0ac1\u0ab0\u0aa4', lat:21.1702, lon:72.8311, iana:'Asia/Kolkata' },
-  { slug:'thiruvananthapuram', name:'Thiruvananthapuram', gu:'\u0aa4\u0abf\u0ab0\u0ac1\u0ab5\u0aa8\u0a82\u0aa4\u0aaa\u0ac1\u0ab0\u0aae', lat:8.5241, lon:76.9366, iana:'Asia/Kolkata' },
-  { slug:'vadodara', name:'Vadodara', gu:'\u0ab5\u0aa1\u0acb\u0aa6\u0ab0\u0abe', lat:22.3072, lon:73.1812, iana:'Asia/Kolkata' },
-  { slug:'varanasi', name:'Varanasi', gu:'\u0ab5\u0abe\u0ab0\u0abe\u0aa3\u0ab8\u0ac0', lat:25.3176, lon:82.9739, iana:'Asia/Kolkata' },
-  { slug:'auckland', name:'Auckland', gu:'\u0a91\u0a95\u0ab2\u0ac7\u0aa8\u0acd\u0aa1', lat:-36.8509, lon:174.7645, iana:'Pacific/Auckland' },
-  { slug:'chicago', name:'Chicago', gu:'\u0ab6\u0abf\u0a95\u0abe\u0a97\u0acb', lat:41.8781, lon:-87.6298, iana:'America/Chicago' },
-  { slug:'dallas', name:'Dallas', gu:'\u0aa1\u0ac7\u0ab2\u0abe\u0ab8', lat:32.7767, lon:-96.797, iana:'America/Chicago' },
-  { slug:'dubai', name:'Dubai', gu:'\u0aa6\u0ac1\u0aac\u0a88', lat:25.2048, lon:55.2708, iana:'Asia/Dubai' },
-  { slug:'durban', name:'Durban', gu:'\u0aa1\u0ab0\u0acd\u0aac\u0aa8', lat:-29.8587, lon:31.0218, iana:'Africa/Johannesburg' },
-  { slug:'houston', name:'Houston', gu:'\u0ab9\u0acd\u0aaf\u0ac1\u0ab8\u0acd\u0a9f\u0aa8', lat:29.7604, lon:-95.3698, iana:'America/Chicago' },
-  { slug:'kualalumpur', name:'Kuala Lumpur', gu:'\u0a95\u0acd\u0ab5\u0abe\u0ab2\u0abe\u0ab2\u0ac1\u0aae\u0acd\u0aaa\u0ac1\u0ab0', lat:3.139, lon:101.6869, iana:'Asia/Kuala_Lumpur' },
-  { slug:'leicester', name:'Leicester', gu:'\u0ab2\u0ac7\u0ab8\u0acd\u0a9f\u0ab0', lat:52.6369, lon:-1.1398, iana:'Europe/London' },
-  { slug:'london', name:'London', gu:'\u0ab2\u0a82\u0aa1\u0aa8', lat:51.5074, lon:-0.1278, iana:'Europe/London' },
-  { slug:'losangeles', name:'Los Angeles', gu:'\u0ab2\u0acb\u0ab8 \u0a8f\u0aa8\u0acd\u0a9c\u0ab2\u0ac7\u0ab8', lat:34.0522, lon:-118.2437, iana:'America/Los_Angeles' },
-  { slug:'melbourne', name:'Melbourne', gu:'\u0aae\u0ac7\u0ab2\u0aac\u0acb\u0ab0\u0acd\u0aa8', lat:-37.8136, lon:144.9631, iana:'Australia/Melbourne' },
-  { slug:'nairobi', name:'Nairobi', gu:'\u0aa8\u0ac8\u0ab0\u0acb\u0aac\u0ac0', lat:-1.2921, lon:36.8219, iana:'Africa/Nairobi' },
-  { slug:'newyork', name:'New York', gu:'\u0aa8\u0acd\u0aaf\u0ac2 \u0aaf\u0acb\u0ab0\u0acd\u0a95', lat:40.7128, lon:-74.006, iana:'America/New_York' },
-  { slug:'sanfrancisco', name:'San Francisco', gu:'\u0ab8\u0abe\u0aa8 \u0aab\u0acd\u0ab0\u0abe\u0aa8\u0acd\u0ab8\u0abf\u0ab8\u0acd\u0a95\u0acb', lat:37.7749, lon:-122.4194, iana:'America/Los_Angeles' },
-  { slug:'singapore', name:'Singapore', gu:'\u0ab8\u0abf\u0a82\u0a97\u0abe\u0aaa\u0acb\u0ab0', lat:1.3521, lon:103.8198, iana:'Asia/Singapore' },
-  { slug:'sydney', name:'Sydney', gu:'\u0ab8\u0abf\u0aa1\u0aa8\u0ac0', lat:-33.8688, lon:151.2093, iana:'Australia/Sydney' },
-  { slug:'toronto', name:'Toronto', gu:'\u0a9f\u0acb\u0ab0\u0acb\u0aa8\u0acd\u0a9f\u0acb', lat:43.6532, lon:-79.3832, iana:'America/Toronto' },
-  { slug:'vancouver', name:'Vancouver', gu:'\u0ab5\u0ac7\u0aa8\u0acd\u0a95\u0ac1\u0ab5\u0ab0', lat:49.2827, lon:-123.1207, iana:'America/Vancouver' }
+  { slug:'india', name:'India (Standard)', gu:'ભારત (માનક)', lat:23.18, lon:82.5, iana:'Asia/Kolkata', c:'India' },
+  { slug:'abudhabi', name:'Abu Dhabi', gu:'અબુ ધાબી', lat:24.4539, lon:54.3773, iana:'Asia/Dubai', c:'UAE' },
+  { slug:'adelaide', name:'Adelaide', gu:'એડિલેડ', lat:-34.9285, lon:138.6007, iana:'Australia/Adelaide', c:'Australia' },
+  { slug:'ahmedabad', name:'Ahmedabad', gu:'અમદાવાદ', lat:23.0225, lon:72.5714, iana:'Asia/Kolkata', c:'India' },
+  { slug:'amritsar', name:'Amritsar', gu:'અમૃતસર', lat:31.634, lon:74.8723, iana:'Asia/Kolkata', c:'India' },
+  { slug:'amsterdam', name:'Amsterdam', gu:'એમ્સ્ટરડેમ', lat:52.3676, lon:4.9041, iana:'Europe/Amsterdam', c:'Netherlands' },
+  { slug:'anand', name:'Anand', gu:'આણંદ', lat:22.5645, lon:72.9289, iana:'Asia/Kolkata', c:'India' },
+  { slug:'atlanta', name:'Atlanta', gu:'એટલાન્ટા', lat:33.749, lon:-84.388, iana:'America/New_York', c:'USA' },
+  { slug:'auckland', name:'Auckland', gu:'ઑકલેન્ડ', lat:-36.8509, lon:174.7645, iana:'Pacific/Auckland', c:'New Zealand' },
+  { slug:'austin', name:'Austin', gu:'ઓસ્ટિન', lat:30.2672, lon:-97.7431, iana:'America/Chicago', c:'USA' },
+  { slug:'ayodhya', name:'Ayodhya', gu:'અયોધ્યા', lat:26.7922, lon:82.1998, iana:'Asia/Kolkata', c:'India' },
+  { slug:'bangkok', name:'Bangkok', gu:'બેંગકોક', lat:13.7563, lon:100.5018, iana:'Asia/Bangkok', c:'Thailand' },
+  { slug:'bengaluru', name:'Bengaluru', gu:'બેંગલુરુ', lat:12.9716, lon:77.5946, iana:'Asia/Kolkata', c:'India' },
+  { slug:'bharuch', name:'Bharuch', gu:'ભરૂચ', lat:21.7051, lon:72.9959, iana:'Asia/Kolkata', c:'India' },
+  { slug:'bhavnagar', name:'Bhavnagar', gu:'ભાવનગર', lat:21.7645, lon:72.1519, iana:'Asia/Kolkata', c:'India' },
+  { slug:'bhopal', name:'Bhopal', gu:'ભોપાલ', lat:23.2599, lon:77.4126, iana:'Asia/Kolkata', c:'India' },
+  { slug:'bhubaneswar', name:'Bhubaneswar', gu:'ભુવનેશ્વર', lat:20.2961, lon:85.8245, iana:'Asia/Kolkata', c:'India' },
+  { slug:'bhuj', name:'Bhuj', gu:'ભુજ', lat:23.242, lon:69.6669, iana:'Asia/Kolkata', c:'India' },
+  { slug:'birmingham', name:'Birmingham', gu:'બર્મિંગહામ', lat:52.4862, lon:-1.8904, iana:'Europe/London', c:'UK' },
+  { slug:'boston', name:'Boston', gu:'બોસ્ટન', lat:42.3601, lon:-71.0589, iana:'America/New_York', c:'USA' },
+  { slug:'brisbane', name:'Brisbane', gu:'બ્રિસબેન', lat:-27.4698, lon:153.0251, iana:'Australia/Brisbane', c:'Australia' },
+  { slug:'calgary', name:'Calgary', gu:'કેલ્ગરી', lat:51.0447, lon:-114.0719, iana:'America/Edmonton', c:'Canada' },
+  { slug:'capetown', name:'Cape Town', gu:'કેપ ટાઉન', lat:-33.9249, lon:18.4241, iana:'Africa/Johannesburg', c:'South Africa' },
+  { slug:'chandigarh', name:'Chandigarh', gu:'ચંડીગઢ', lat:30.7333, lon:76.7794, iana:'Asia/Kolkata', c:'India' },
+  { slug:'charlotte', name:'Charlotte', gu:'શાર્લોટ', lat:35.2271, lon:-80.8431, iana:'America/New_York', c:'USA' },
+  { slug:'chennai', name:'Chennai', gu:'ચેન્નઈ', lat:13.0827, lon:80.2707, iana:'Asia/Kolkata', c:'India' },
+  { slug:'chicago', name:'Chicago', gu:'શિકાગો', lat:41.8781, lon:-87.6298, iana:'America/Chicago', c:'USA' },
+  { slug:'coimbatore', name:'Coimbatore', gu:'કોઈમ્બતુર', lat:11.0168, lon:76.9558, iana:'Asia/Kolkata', c:'India' },
+  { slug:'colombo', name:'Colombo', gu:'કોલંબો', lat:6.9271, lon:79.8612, iana:'Asia/Colombo', c:'Sri Lanka' },
+  { slug:'dallas', name:'Dallas', gu:'ડેલાસ', lat:32.7767, lon:-96.797, iana:'America/Chicago', c:'USA' },
+  { slug:'daressalaam', name:'Dar es Salaam', gu:'દાર એસ સલામ', lat:-6.7924, lon:39.2083, iana:'Africa/Dar_es_Salaam', c:'Tanzania' },
+  { slug:'dehradun', name:'Dehradun', gu:'દેહરાદૂન', lat:30.3165, lon:78.0322, iana:'Asia/Kolkata', c:'India' },
+  { slug:'delhi', name:'Delhi', gu:'દિલ્હી', lat:28.6139, lon:77.209, iana:'Asia/Kolkata', c:'India' },
+  { slug:'denpasar', name:'Denpasar (Bali)', gu:'દેનપસાર (બાલી)', lat:-8.6705, lon:115.2126, iana:'Asia/Makassar', c:'Indonesia' },
+  { slug:'denver', name:'Denver', gu:'ડેન્વર', lat:39.7392, lon:-104.9903, iana:'America/Denver', c:'USA' },
+  { slug:'detroit', name:'Detroit', gu:'ડેટ્રોઇટ', lat:42.3314, lon:-83.0458, iana:'America/Detroit', c:'USA' },
+  { slug:'dhaka', name:'Dhaka', gu:'ઢાકા', lat:23.8103, lon:90.4125, iana:'Asia/Dhaka', c:'Bangladesh' },
+  { slug:'doha', name:'Doha', gu:'દોહા', lat:25.2854, lon:51.531, iana:'Asia/Qatar', c:'Qatar' },
+  { slug:'dubai', name:'Dubai', gu:'દુબઈ', lat:25.2048, lon:55.2708, iana:'Asia/Dubai', c:'UAE' },
+  { slug:'dublin', name:'Dublin', gu:'ડબ્લિન', lat:53.3498, lon:-6.2603, iana:'Europe/Dublin', c:'Ireland' },
+  { slug:'durban', name:'Durban', gu:'ડર્બન', lat:-29.8587, lon:31.0218, iana:'Africa/Johannesburg', c:'South Africa' },
+  { slug:'dwarka', name:'Dwarka', gu:'દ્વારકા', lat:22.2394, lon:68.9678, iana:'Asia/Kolkata', c:'India' },
+  { slug:'edison', name:'Edison (NJ)', gu:'એડિસન (NJ)', lat:40.5187, lon:-74.4121, iana:'America/New_York', c:'USA' },
+  { slug:'edmonton', name:'Edmonton', gu:'એડમન્ટન', lat:53.5461, lon:-113.4938, iana:'America/Edmonton', c:'Canada' },
+  { slug:'frankfurt', name:'Frankfurt', gu:'ફ્રેન્કફર્ટ', lat:50.1109, lon:8.6821, iana:'Europe/Berlin', c:'Germany' },
+  { slug:'gandhinagar', name:'Gandhinagar', gu:'ગાંધીનગર', lat:23.2156, lon:72.6369, iana:'Asia/Kolkata', c:'India' },
+  { slug:'georgetown', name:'Georgetown', gu:'જ્યોર્જટાઉન', lat:6.8013, lon:-58.1551, iana:'America/Guyana', c:'Guyana' },
+  { slug:'guwahati', name:'Guwahati', gu:'ગુવાહાટી', lat:26.1445, lon:91.7362, iana:'Asia/Kolkata', c:'India' },
+  { slug:'haridwar', name:'Haridwar', gu:'હરિદ્વાર', lat:29.9457, lon:78.1642, iana:'Asia/Kolkata', c:'India' },
+  { slug:'hongkong', name:'Hong Kong', gu:'હોંગ કોંગ', lat:22.3193, lon:114.1694, iana:'Asia/Hong_Kong', c:'Hong Kong' },
+  { slug:'houston', name:'Houston', gu:'હ્યુસ્ટન', lat:29.7604, lon:-95.3698, iana:'America/Chicago', c:'USA' },
+  { slug:'hyderabad', name:'Hyderabad', gu:'હૈદરાબાદ', lat:17.385, lon:78.4867, iana:'Asia/Kolkata', c:'India' },
+  { slug:'indore', name:'Indore', gu:'ઇન્દોર', lat:22.7196, lon:75.8577, iana:'Asia/Kolkata', c:'India' },
+  { slug:'jaipur', name:'Jaipur', gu:'જયપુર', lat:26.9124, lon:75.7873, iana:'Asia/Kolkata', c:'India' },
+  { slug:'jakarta', name:'Jakarta', gu:'જકાર્તા', lat:-6.2088, lon:106.8456, iana:'Asia/Jakarta', c:'Indonesia' },
+  { slug:'jamnagar', name:'Jamnagar', gu:'જામનગર', lat:22.4707, lon:70.0577, iana:'Asia/Kolkata', c:'India' },
+  { slug:'johannesburg', name:'Johannesburg', gu:'જોહાનિસબર્ગ', lat:-26.2041, lon:28.0473, iana:'Africa/Johannesburg', c:'South Africa' },
+  { slug:'junagadh', name:'Junagadh', gu:'જૂનાગઢ', lat:21.5222, lon:70.4579, iana:'Asia/Kolkata', c:'India' },
+  { slug:'kampala', name:'Kampala', gu:'કંપાલા', lat:0.3476, lon:32.5825, iana:'Africa/Kampala', c:'Uganda' },
+  { slug:'kanpur', name:'Kanpur', gu:'કાનપુર', lat:26.4499, lon:80.3319, iana:'Asia/Kolkata', c:'India' },
+  { slug:'kathmandu', name:'Kathmandu', gu:'કાઠમંડુ', lat:27.7172, lon:85.324, iana:'Asia/Kathmandu', c:'Nepal' },
+  { slug:'kochi', name:'Kochi', gu:'કોચી', lat:9.9312, lon:76.2673, iana:'Asia/Kolkata', c:'India' },
+  { slug:'kolkata', name:'Kolkata', gu:'કોલકાતા', lat:22.5726, lon:88.3639, iana:'Asia/Kolkata', c:'India' },
+  { slug:'kualalumpur', name:'Kuala Lumpur', gu:'ક્વાલાલુમ્પુર', lat:3.139, lon:101.6869, iana:'Asia/Kuala_Lumpur', c:'Malaysia' },
+  { slug:'kuwaitcity', name:'Kuwait City', gu:'કુવૈત સિટી', lat:29.3759, lon:47.9774, iana:'Asia/Kuwait', c:'Kuwait' },
+  { slug:'leicester', name:'Leicester', gu:'લેસ્ટર', lat:52.6369, lon:-1.1398, iana:'Europe/London', c:'UK' },
+  { slug:'lisbon', name:'Lisbon', gu:'લિસ્બન', lat:38.7223, lon:-9.1393, iana:'Europe/Lisbon', c:'Portugal' },
+  { slug:'london', name:'London', gu:'લંડન', lat:51.5074, lon:-0.1278, iana:'Europe/London', c:'UK' },
+  { slug:'losangeles', name:'Los Angeles', gu:'લોસ એન્જલેસ', lat:34.0522, lon:-118.2437, iana:'America/Los_Angeles', c:'USA' },
+  { slug:'lucknow', name:'Lucknow', gu:'લખનઉ', lat:26.8467, lon:80.9462, iana:'Asia/Kolkata', c:'India' },
+  { slug:'madurai', name:'Madurai', gu:'મદુરાઈ', lat:9.9252, lon:78.1198, iana:'Asia/Kolkata', c:'India' },
+  { slug:'manama', name:'Manama', gu:'મનામા', lat:26.2285, lon:50.586, iana:'Asia/Bahrain', c:'Bahrain' },
+  { slug:'manchester', name:'Manchester', gu:'માન્ચેસ્ટર', lat:53.4808, lon:-2.2426, iana:'Europe/London', c:'UK' },
+  { slug:'mathura', name:'Mathura', gu:'મથુરા', lat:27.4924, lon:77.6737, iana:'Asia/Kolkata', c:'India' },
+  { slug:'mehsana', name:'Mehsana', gu:'મહેસાણા', lat:23.588, lon:72.3693, iana:'Asia/Kolkata', c:'India' },
+  { slug:'melbourne', name:'Melbourne', gu:'મેલબોર્ન', lat:-37.8136, lon:144.9631, iana:'Australia/Melbourne', c:'Australia' },
+  { slug:'miami', name:'Miami', gu:'મિયામી', lat:25.7617, lon:-80.1918, iana:'America/New_York', c:'USA' },
+  { slug:'minneapolis', name:'Minneapolis', gu:'મિનેપોલિસ', lat:44.9778, lon:-93.265, iana:'America/Chicago', c:'USA' },
+  { slug:'mombasa', name:'Mombasa', gu:'મોમ્બાસા', lat:-4.0435, lon:39.6682, iana:'Africa/Nairobi', c:'Kenya' },
+  { slug:'montreal', name:'Montreal', gu:'મોન્ટ્રિયલ', lat:45.5017, lon:-73.5673, iana:'America/Toronto', c:'Canada' },
+  { slug:'morbi', name:'Morbi', gu:'મોરબી', lat:22.8173, lon:70.8377, iana:'Asia/Kolkata', c:'India' },
+  { slug:'mumbai', name:'Mumbai', gu:'મુંબઈ', lat:19.076, lon:72.8777, iana:'Asia/Kolkata', c:'India' },
+  { slug:'muscat', name:'Muscat', gu:'મસ્કત', lat:23.588, lon:58.3829, iana:'Asia/Muscat', c:'Oman' },
+  { slug:'mysuru', name:'Mysuru', gu:'મૈસૂરુ', lat:12.2958, lon:76.6394, iana:'Asia/Kolkata', c:'India' },
+  { slug:'nadiad', name:'Nadiad', gu:'નડિયાદ', lat:22.6916, lon:72.8634, iana:'Asia/Kolkata', c:'India' },
+  { slug:'nagpur', name:'Nagpur', gu:'નાગપુર', lat:21.1458, lon:79.0882, iana:'Asia/Kolkata', c:'India' },
+  { slug:'nairobi', name:'Nairobi', gu:'નૈરોબી', lat:-1.2921, lon:36.8219, iana:'Africa/Nairobi', c:'Kenya' },
+  { slug:'nashik', name:'Nashik', gu:'નાશિક', lat:19.9975, lon:73.7898, iana:'Asia/Kolkata', c:'India' },
+  { slug:'navsari', name:'Navsari', gu:'નવસારી', lat:20.9467, lon:72.952, iana:'Asia/Kolkata', c:'India' },
+  { slug:'newyork', name:'New York', gu:'ન્યૂ યોર્ક', lat:40.7128, lon:-74.006, iana:'America/New_York', c:'USA' },
+  { slug:'orlando', name:'Orlando', gu:'ઓર્લાન્ડો', lat:28.5384, lon:-81.3789, iana:'America/New_York', c:'USA' },
+  { slug:'ottawa', name:'Ottawa', gu:'ઓટાવા', lat:45.4215, lon:-75.6972, iana:'America/Toronto', c:'Canada' },
+  { slug:'paramaribo', name:'Paramaribo', gu:'પારામારિબો', lat:5.852, lon:-55.2038, iana:'America/Paramaribo', c:'Suriname' },
+  { slug:'paris', name:'Paris', gu:'પેરિસ', lat:48.8566, lon:2.3522, iana:'Europe/Paris', c:'France' },
+  { slug:'patna', name:'Patna', gu:'પટના', lat:25.5941, lon:85.1376, iana:'Asia/Kolkata', c:'India' },
+  { slug:'perth', name:'Perth', gu:'પર્થ', lat:-31.9505, lon:115.8605, iana:'Australia/Perth', c:'Australia' },
+  { slug:'philadelphia', name:'Philadelphia', gu:'ફિલાડેલ્ફિયા', lat:39.9526, lon:-75.1652, iana:'America/New_York', c:'USA' },
+  { slug:'phoenix', name:'Phoenix', gu:'ફિનિક્સ', lat:33.4484, lon:-112.074, iana:'America/Phoenix', c:'USA' },
+  { slug:'porbandar', name:'Porbandar', gu:'પોરબંદર', lat:21.6417, lon:69.6293, iana:'Asia/Kolkata', c:'India' },
+  { slug:'portlouis', name:'Port Louis', gu:'પોર્ટ લુઈ', lat:-20.1609, lon:57.5012, iana:'Indian/Mauritius', c:'Mauritius' },
+  { slug:'portofspain', name:'Port of Spain', gu:'પોર્ટ ઓફ સ્પેન', lat:10.6549, lon:-61.5019, iana:'America/Port_of_Spain', c:'Trinidad' },
+  { slug:'portland', name:'Portland', gu:'પોર્ટલેન્ડ', lat:45.5152, lon:-122.6784, iana:'America/Los_Angeles', c:'USA' },
+  { slug:'prayagraj', name:'Prayagraj', gu:'પ્રયાગરાજ', lat:25.4358, lon:81.8463, iana:'Asia/Kolkata', c:'India' },
+  { slug:'pune', name:'Pune', gu:'પૂણે', lat:18.5204, lon:73.8567, iana:'Asia/Kolkata', c:'India' },
+  { slug:'raipur', name:'Raipur', gu:'રાયપુર', lat:21.2514, lon:81.6296, iana:'Asia/Kolkata', c:'India' },
+  { slug:'rajkot', name:'Rajkot', gu:'રાજકોટ', lat:22.3039, lon:70.8022, iana:'Asia/Kolkata', c:'India' },
+  { slug:'ranchi', name:'Ranchi', gu:'રાંચી', lat:23.3441, lon:85.3096, iana:'Asia/Kolkata', c:'India' },
+  { slug:'rishikesh', name:'Rishikesh', gu:'ઋષિકેશ', lat:30.0869, lon:78.2676, iana:'Asia/Kolkata', c:'India' },
+  { slug:'riyadh', name:'Riyadh', gu:'રિયાધ', lat:24.7136, lon:46.6753, iana:'Asia/Riyadh', c:'Saudi Arabia' },
+  { slug:'sandiego', name:'San Diego', gu:'સાન ડિયેગો', lat:32.7157, lon:-117.1611, iana:'America/Los_Angeles', c:'USA' },
+  { slug:'sanfrancisco', name:'San Francisco', gu:'સાન ફ્રાન્સિસ્કો', lat:37.7749, lon:-122.4194, iana:'America/Los_Angeles', c:'USA' },
+  { slug:'sanjose', name:'San Jose', gu:'સાન હોઝે', lat:37.3382, lon:-121.8863, iana:'America/Los_Angeles', c:'USA' },
+  { slug:'seattle', name:'Seattle', gu:'સિએટલ', lat:47.6062, lon:-122.3321, iana:'America/Los_Angeles', c:'USA' },
+  { slug:'sharjah', name:'Sharjah', gu:'શારજાહ', lat:25.3463, lon:55.4209, iana:'Asia/Dubai', c:'UAE' },
+  { slug:'shimla', name:'Shimla', gu:'શિમલા', lat:31.1048, lon:77.1734, iana:'Asia/Kolkata', c:'India' },
+  { slug:'singapore', name:'Singapore', gu:'સિંગાપોર', lat:1.3521, lon:103.8198, iana:'Asia/Singapore', c:'Singapore' },
+  { slug:'somnath', name:'Somnath (Veraval)', gu:'સોમનાથ (વેરાવળ)', lat:20.888, lon:70.4012, iana:'Asia/Kolkata', c:'India' },
+  { slug:'srinagar', name:'Srinagar', gu:'શ્રીનગર', lat:34.0837, lon:74.7973, iana:'Asia/Kolkata', c:'India' },
+  { slug:'surat', name:'Surat', gu:'સુરત', lat:21.1702, lon:72.8311, iana:'Asia/Kolkata', c:'India' },
+  { slug:'suva', name:'Suva', gu:'સુવા', lat:-18.1416, lon:178.4419, iana:'Pacific/Fiji', c:'Fiji' },
+  { slug:'sydney', name:'Sydney', gu:'સિડની', lat:-33.8688, lon:151.2093, iana:'Australia/Sydney', c:'Australia' },
+  { slug:'tampa', name:'Tampa', gu:'ટામ્પા', lat:27.9506, lon:-82.4572, iana:'America/New_York', c:'USA' },
+  { slug:'thiruvananthapuram', name:'Thiruvananthapuram', gu:'તિરુવનંતપુરમ', lat:8.5241, lon:76.9366, iana:'Asia/Kolkata', c:'India' },
+  { slug:'tirupati', name:'Tirupati', gu:'તિરુપતિ', lat:13.6288, lon:79.4192, iana:'Asia/Kolkata', c:'India' },
+  { slug:'tokyo', name:'Tokyo', gu:'ટોક્યો', lat:35.6762, lon:139.6503, iana:'Asia/Tokyo', c:'Japan' },
+  { slug:'toronto', name:'Toronto', gu:'ટોરોન્ટો', lat:43.6532, lon:-79.3832, iana:'America/Toronto', c:'Canada' },
+  { slug:'ujjain', name:'Ujjain', gu:'ઉજ્જૈન', lat:23.1793, lon:75.7849, iana:'Asia/Kolkata', c:'India' },
+  { slug:'vadodara', name:'Vadodara', gu:'વડોદરા', lat:22.3072, lon:73.1812, iana:'Asia/Kolkata', c:'India' },
+  { slug:'vancouver', name:'Vancouver', gu:'વેન્કુવર', lat:49.2827, lon:-123.1207, iana:'America/Vancouver', c:'Canada' },
+  { slug:'vapi', name:'Vapi', gu:'વાપી', lat:20.3893, lon:72.9106, iana:'Asia/Kolkata', c:'India' },
+  { slug:'varanasi', name:'Varanasi', gu:'વારાણસી', lat:25.3176, lon:82.9739, iana:'Asia/Kolkata', c:'India' },
+  { slug:'visakhapatnam', name:'Visakhapatnam', gu:'વિશાખાપટ્ટનમ', lat:17.6868, lon:83.2185, iana:'Asia/Kolkata', c:'India' },
+  { slug:'washingtondc', name:'Washington DC', gu:'વોશિંગ્ટન ડીસી', lat:38.9072, lon:-77.0369, iana:'America/New_York', c:'USA' },
+  { slug:'wellington', name:'Wellington', gu:'વેલિંગ્ટન', lat:-41.2866, lon:174.7756, iana:'Pacific/Auckland', c:'New Zealand' }
 ];
 function cityBySlug(s) { for (var i = 0; i < CITIES.length; i++) if (CITIES[i].slug === s) return CITIES[i]; return CITIES[0]; }
 var LOC = cityBySlug('india');
@@ -3403,7 +3499,7 @@ function onFestInput() {
   var q = document.getElementById('festInput').value.trim().toLowerCase();
   var sugEl = document.getElementById('festSuggestions');
   var resEl = document.getElementById('festResults');
-  if (q.length < 2) { sugEl.style.display = 'none'; resEl.innerHTML = ''; return; }
+  if (q.length < 2) { sugEl.style.display = 'none'; resEl.innerHTML = ''; _lastFest = null; return; }
 
   var all = getAllFestivalNames();
   var matches = [];
@@ -3427,10 +3523,12 @@ function onFestInput() {
   resEl.innerHTML = '';
 }
 
+var _lastFest = null;
 function showFestival(name) {
   var all = getAllFestivalNames();
   var key = all[name];
   if (!key) return;
+  _lastFest = name;
 
   var display = curLang === 'gu' && HOLIDAYS_GU[name] ? HOLIDAYS_GU[name] : name;
   var gm = GM_(), mn = MN_();
@@ -4437,17 +4535,25 @@ function openCityPicker() {
   var f = document.getElementById('cityFilter');
   if (f) f.focus();
 }
+function _fold(s) {
+  try { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  catch(e) { return s.toLowerCase(); }
+}
 function cityRows(q) {
-  q = (q || '').toLowerCase();
+  q = _fold(q || '');
+  var list = CITIES.slice(1).sort(function(a, b) {
+    var an = curLang === 'gu' ? a.gu : a.name, bn = curLang === 'gu' ? b.gu : b.name;
+    return an.localeCompare(bn, curLang === 'gu' ? 'gu' : 'en');
+  });
+  list.unshift(CITIES[0]); // India (Standard) pinned first
   var out = '';
-  for (var i = 0; i < CITIES.length; i++) {
-    var ct = CITIES[i];
-    if (q && ct.name.toLowerCase().indexOf(q) === -1 && ct.gu.indexOf(q) === -1) continue;
-    var zn = ct.iana.split('/').pop().replace(/_/g, ' ');
+  for (var i = 0; i < list.length; i++) {
+    var ct = list[i];
+    if (q && _fold(ct.name).indexOf(q) === -1 && ct.gu.indexOf(q) === -1 && _fold(ct.c).indexOf(q) === -1) continue;
     out += '<div class="city-row' + (ct.slug === LOC.slug ? ' sel' : '') + '" onclick="selectCity(\'' + ct.slug + '\')">' +
-      '<span>' + cityDisplayName(ct) + '</span><span class="cz">' + zn + '</span></div>';
+      '<span>' + cityDisplayName(ct) + '</span><span class="cz">' + ct.c + '</span></div>';
   }
-  return out || '<div class="ipara">' + (curLang==='gu' ? '\u0a95\u0acb\u0a88 \u0ab6\u0ab9\u0ac7\u0ab0 \u0aae\u0ab3\u0acd\u0aaf\u0ac1\u0a82 \u0aa8\u0aa5\u0ac0.' : 'No matching city.') + '</div>';
+  return out || '<div class="ipara">' + (curLang==='gu' ? 'કોઈ શહેર મળ્યું નથી.' : 'No matching city.') + '</div>';
 }
 function filterCities() {
   var q = document.getElementById('cityFilter').value;
@@ -4462,13 +4568,27 @@ function selectCity(slug) {
   refreshAll();
 }
 function refreshAll() {
+  // Re-render every city-dependent surface for the newly selected location
   try { buildTodayWidget(); } catch(e) {}
   try {
-    var fr = document.getElementById('festResults'); if (fr) fr.innerHTML = '';
-    var fi = document.getElementById('festInput'); if (fi) fi.value = '';
     var fs = document.getElementById('festSuggestions'); if (fs) fs.style.display = 'none';
+    var fi = document.getElementById('festInput');
+    if (_lastFest && fi && fi.value.trim().length >= 2) {
+      showFestival(_lastFest); // recompute festival dates in the new city's frame
+    } else {
+      var fr = document.getElementById('festResults'); if (fr) fr.innerHTML = '';
+    }
   } catch(e) {}
-  try { if (calState.targetJd) selectDate(calState.targetJd); } catch(e) {}
+  try {
+    if (calState.targetJd) selectDate(calState.targetJd); // result card + both calendars + input fields
+    else setToday();
+  } catch(e) {}
+  try {
+    var url = new URL(window.location);
+    if (LOC.slug !== 'india') url.searchParams.set('city', LOC.slug);
+    else url.searchParams.delete('city');
+    window.history.replaceState(null, '', url);
+  } catch(e) {}
 }
 
 // Close note bubbles on outside click
