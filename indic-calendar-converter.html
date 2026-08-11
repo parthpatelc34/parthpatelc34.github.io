@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hindu–Gregorian Calendar Converter</title>
+<meta name="description" content="Bilingual Hindu–Gregorian lunisolar panchang converter: tithi, nakshatra, festivals, eclipses and muhurta timings for 134 cities worldwide.">
+<meta name="theme-color" content="#8a4b2a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🕉️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Baloo+Bhai+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -466,6 +469,17 @@ header .sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; line-hei
 .city-row.sel { background: var(--accent-light); color: var(--accent); }
 .city-row .cz { font-size: 0.65rem; color: var(--muted); font-weight: 500; }
 
+
+.pill.clk:focus-visible, .hol-pill.clk:focus-visible, .city-row:focus-visible, .city-chip:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 1px;
+}
+@media (max-width: 620px) {
+  input[type="number"], input[type="text"], select { font-size: 16px; }
+  .toggle-bar { flex-wrap: wrap; row-gap: 6px; }
+}
+#cityChipName { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: bottom; }
+.pill-hint { font-size: 0.68rem; color: var(--muted); padding: 4px 6px 0; font-family: inherit; }
+
 /* Validation */
 .note-marker {
   font-size: 0.65rem; color: var(--accent); vertical-align: super;
@@ -512,7 +526,7 @@ header .sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; line-hei
         <div class="track"><div class="thumb" id="langThumb"></div></div>
         <span class="icon gujarati" style="font-size:12px;font-weight:600">ગુ</span>
       </div>
-      <div class="city-chip" onclick="openCityPicker()" id="cityChip" title="Panchang location">📍 <span id="cityChipName">India</span></div>
+      <div class="city-chip" onclick="openCityPicker()" id="cityChip" role="button" tabindex="0" title="Panchang location">📍 <span id="cityChipName">India</span></div>
     </div>
   </div>
   <h1 data-i18n="title">Hindu–Gregorian Calendar</h1>
@@ -521,6 +535,7 @@ header .sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; line-hei
 
 <!-- TODAY AT A GLANCE -->
 <div id="todayWidget" class="today-widget"></div>
+<div class="pill-hint" id="pillHint" style="display:none">ⓘ <span data-i18n="pill_hint">Tap any pill for details — timings, deities, eclipse contacts and more.</span></div>
 
 <div class="tabs">
   <div class="tab active" onclick="setDir('h2g')" data-i18n="tab_h2g">Hindu → Gregorian</div>
@@ -614,10 +629,10 @@ header .sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; line-hei
 
 <!-- INFO MODAL -->
 <div class="modal-overlay" id="infoModal" onclick="if(event.target===this)closeInfo()">
-  <div class="modal-card">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-head">
       <span class="modal-title" id="modalTitle"></span>
-      <button class="modal-close" onclick="closeInfo()">✕</button>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeInfo()" aria-label="Close">✕</button>
     </div>
     <div class="modal-body" id="modalBody"></div>
   </div>
@@ -931,6 +946,7 @@ var I18N = {
     btn_calc_tithi: 'Calculate (Tithi)', btn_calc_divasa: 'Calculate (Divasa)',
     btn_today: 'Today', btn_convert: 'Convert',
     res_greg: 'Gregorian', res_hindu: 'Hindu Panchang', res_divasa: 'Divasa',
+    pill_hint: 'Tap any pill for details — timings, deities, eclipse contacts and more.',
     il_weekday: 'Weekday', il_zodiac: 'Zodiac', il_sidereal: 'Sidereal',
     il_ayanamsa: 'Ayanamsa', il_season: 'Season', il_prahara: 'Prahara',
     il_sunrise: 'Sunrise', il_sunset: 'Sunset', il_moon: 'Moon',
@@ -966,6 +982,7 @@ var I18N = {
     btn_calc_tithi: 'ગણતરી (તિથિ)', btn_calc_divasa: 'ગણતરી (દિવસ)',
     btn_today: 'આજે', btn_convert: 'રૂપાંતર',
     res_greg: 'ગ્રેગોરિયન', res_hindu: 'હિંદુ પંચાંગ', res_divasa: 'દિવસ',
+    pill_hint: 'વધુ માહિતી માટે કોઈપણ પિલ પર ટૅપ કરો — સમય, દેવતા, ગ્રહણ વિગત વગેરે.',
     il_weekday: 'વાર', il_zodiac: 'રાશિ', il_sidereal: 'ખગોળીય',
     il_ayanamsa: 'અયનાંશ', il_season: 'ઋતુ', il_prahara: 'પ્રહર',
     il_sunrise: 'સૂર્યોદય', il_sunset: 'સૂર્યાસ્ત', il_moon: 'ચંદ્ર',
@@ -2379,7 +2396,12 @@ var dir='h2g';
 function popM(){var s=document.getElementById('hMo');s.innerHTML='';var mn=MN_();for(var i=0;i<12;i++){var x=mod(i+HINDU_MONTH1,12);var o=document.createElement('option');o.value=x+1;o.text=mn[x];s.appendChild(o);}}
 function setDir(d){dir=d;var t=document.querySelectorAll('.tab');t[0].className=d==='h2g'?'tab active':'tab';t[1].className=d==='g2h'?'tab active':'tab';document.getElementById('hPanel').style.display=d==='h2g'?'block':'none';document.getElementById('gPanel').style.display=d==='g2h'?'block':'none';document.getElementById('resArea').innerHTML='';}
 function chEra(){var e=document.getElementById('hEra').value;var o={vikram:-57,shaka:78,kaliyuga:-3101,bengali:593,nanakshahi:1468,gujarati:-57};var m={vikram:0,shaka:0,kaliyuga:0,bengali:1,nanakshahi:0,gujarati:7};HINDU_OFFSET=o[e];HINDU_MONTH1=m[e];popM();}
-function chMoon(){POONAM=document.getElementById('hMoon').value==='poonam';}
+function chMoon(){
+  POONAM = document.getElementById('hMoon').value === 'poonam';
+  // Re-render so paksha numbering, month attribution and festivals update live
+  try { buildTodayWidget(); } catch(e) {}
+  try { if (calState.targetJd) selectDate(calState.targetJd); } catch(e) {}
+}
 // "Today" in India Standard Time — the app is India-referenced, so the current
 // panchang day is IST's civil date regardless of the visitor's local timezone.
 function istToday() {
@@ -2516,16 +2538,16 @@ function renderFull(jd,h,gStr,isDv,altJd,altGStr){
       '<div style="flex:1 1 auto;min-width:0;text-align:right">'+
         '<div class="res-tag">'+L('res_hindu')+'</div>'+
         '<div class="res-big">'+pksLabel+' '+pksNum+' · '+t.n+'</div>'+
-        '<div class="res-sub" style="justify-content:flex-end"><span class="pill clk '+t.c+'" onclick="showInfo(\'paksha\','+jd+')">'+t.p+'</span> '+mname+' '+tt+' '+h[0]+' <span class="pill clk" onclick="showInfo(\'era\','+jd+')">'+el+'</span></div>'+
+        '<div class="res-sub" style="justify-content:flex-end"><span class="pill clk '+t.c+'" onclick="showInfo(\'paksha\','+jd+')">'+t.p+'</span> '+mname+' '+tt+' '+h[0]+' <span class="pill clk" role="button" tabindex="0" onclick="showInfo(\'era\','+jd+')">'+el+'</span></div>'+
       '</div>'+
     '</div>'+
     '<div class="detail-pills" style="border-top:1px solid var(--border);padding:6px;margin:0">'+
-      '<span class="pill p-cal clk" onclick="showInfo(\'tithi\','+jd+')">'+sd+'</span>'+
-      '<span class="pill p-cal clk" onclick="showInfo(\'season\','+jd+')">'+se+'</span>'+
-      '<span class="pill p-astro clk" onclick="showInfo(\'rashi\','+jd+')">'+zn+'</span>'+
-      '<span class="pill p-astro clk" onclick="showInfo(\'ayanamsha\','+jd+')">'+sd2+'° · '+L('il_ayanamsa')+' '+ay+'°</span>'+
-      '<span class="pill p-time clk" onclick="showInfo(\'day\','+jd+')">'+pr+'</span>'+
-      '<span class="pill p-meta clk" onclick="showInfo(\'jd\','+jd+')">JD '+jd.toFixed(1)+(isDv?' ☀':'')+'</span>'+
+      '<span class="pill p-cal clk" role="button" tabindex="0" onclick="showInfo(\'tithi\','+jd+')">'+sd+'</span>'+
+      '<span class="pill p-cal clk" role="button" tabindex="0" onclick="showInfo(\'season\','+jd+')">'+se+'</span>'+
+      '<span class="pill p-astro clk" role="button" tabindex="0" onclick="showInfo(\'rashi\','+jd+')">'+zn+'</span>'+
+      '<span class="pill p-astro clk" role="button" tabindex="0" onclick="showInfo(\'ayanamsha\','+jd+')">'+sd2+'° · '+L('il_ayanamsa')+' '+ay+'°</span>'+
+      '<span class="pill p-time clk" role="button" tabindex="0" onclick="showInfo(\'day\','+jd+')">'+pr+'</span>'+
+      '<span class="pill p-meta clk" role="button" tabindex="0" onclick="showInfo(\'jd\','+jd+')">JD '+jd.toFixed(1)+(isDv?' ☀':'')+'</span>'+
       '<span class="pill p-link" onclick="copyDateLink(this)" title="Copy shareable link to this date">⎘<span data-copylabel style="margin-left:5px">'+(curLang==='gu'?'લિંક કૉપિ કરો':'Copy Link')+'</span></span>'+
       '<!--pills-end-->'+
     '</div>'+
@@ -2539,7 +2561,7 @@ function doG2H(){var y=+document.getElementById('gY').value,m=+document.getEleme
   try{tJd=hindu_to_jd(h[0],h[1],h[2],h[3]===1);tG=jd_to_greg(tJd);dJd=divasa_to_jd(h[0],h[1],h[2],h[3]===1);dG=jd_to_greg(dJd);
     if(Math.floor(tJd-0.5)!==Math.floor(dJd-0.5)){altJd=dJd;altStr=Math.floor(dG[2])+' '+GM_()[dG[1]-1]+' '+dG[0];}
   }catch(e){}
-  document.getElementById('resArea').innerHTML=renderFull(jd,h,d+' '+GM_()[m-1]+' '+y,false,altJd,altStr);buildCalendars(jd,y,m,d,h);}catch(e){document.getElementById('resArea').innerHTML='<div style="color:var(--accent)">Error: '+e.message+'</div>';}},50);}
+  document.getElementById('resArea').innerHTML=renderFull(jd,h,d+' '+GM_()[m-1]+' '+y,false,altJd,altStr);buildCalendars(jd,y,m,d,h);try{document.getElementById('resArea').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(_e){}}catch(e){document.getElementById('resArea').innerHTML='<div style="color:var(--accent)">Error: '+e.message+'</div>';}},50);}
 
 function doH2G_tithi(){var y=+document.getElementById('hY').value,m=+document.getElementById('hMo').value,d=+document.getElementById('hD').value,a=document.getElementById('hMT').value==='adhik';if(!y||!m||!d)return;document.getElementById('resArea').innerHTML='<div class="loading">Computing\u2026</div>';document.getElementById('calSection').style.display='none';setTimeout(function(){try{var jd=hindu_to_jd(y,m,d,a),g=jd_to_greg(jd),gd=Math.floor(g[2]),h=jd_to_hindu(jd);
   // Compute divasa for comparison
@@ -2547,7 +2569,7 @@ function doH2G_tithi(){var y=+document.getElementById('hY').value,m=+document.ge
   try{var dJd=divasa_to_jd(y,m,d,a),dG=jd_to_greg(dJd);
     if(Math.floor(dJd-0.5)!==Math.floor(jd-0.5)){altJd=dJd;altStr=Math.floor(dG[2])+' '+GM_()[dG[1]-1]+' '+dG[0];}
   }catch(e){}
-  document.getElementById('resArea').innerHTML=renderFull(jd,h,gd+' '+GM_()[g[1]-1]+' '+g[0],false,altJd,altStr);buildCalendars(jd,g[0],g[1],gd,h);}catch(e){document.getElementById('resArea').innerHTML='<div style="color:var(--accent)">Error: '+e.message+'</div>';}},50);}
+  document.getElementById('resArea').innerHTML=renderFull(jd,h,gd+' '+GM_()[g[1]-1]+' '+g[0],false,altJd,altStr);buildCalendars(jd,g[0],g[1],gd,h);try{document.getElementById('resArea').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(_e){}}catch(e){document.getElementById('resArea').innerHTML='<div style="color:var(--accent)">Error: '+e.message+'</div>';}},50);}
 
 function doH2G_divasa(){var y=+document.getElementById('hY').value,m=+document.getElementById('hMo').value,d=+document.getElementById('hD').value,a=document.getElementById('hMT').value==='adhik';if(!y||!m||!d)return;document.getElementById('resArea').innerHTML='<div class="loading">Computing sunrise\u2026</div>';document.getElementById('calSection').style.display='none';setTimeout(function(){try{var jd=divasa_to_jd(y,m,d,a),g=jd_to_greg(jd),gd=Math.floor(g[2]),h=jd_to_hindu(jd);
   // Compute tithi for comparison
@@ -2555,7 +2577,7 @@ function doH2G_divasa(){var y=+document.getElementById('hY').value,m=+document.g
   try{var tJd=hindu_to_jd(y,m,d,a),tG=jd_to_greg(tJd);
     if(Math.floor(tJd-0.5)!==Math.floor(jd-0.5)){altJd=tJd;altStr=Math.floor(tG[2])+' '+GM_()[tG[1]-1]+' '+tG[0];}
   }catch(e){}
-  document.getElementById('resArea').innerHTML=renderFull(jd,h,gd+' '+GM_()[g[1]-1]+' '+g[0],true,altJd,altStr);buildCalendars(jd,g[0],g[1],gd,h);}catch(e){document.getElementById('resArea').innerHTML='<div style="color:var(--accent)">Error: '+e.message+'</div>';}},50);}
+  document.getElementById('resArea').innerHTML=renderFull(jd,h,gd+' '+GM_()[g[1]-1]+' '+g[0],true,altJd,altStr);buildCalendars(jd,g[0],g[1],gd,h);try{document.getElementById('resArea').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(_e){}}catch(e){document.getElementById('resArea').innerHTML='<div style="color:var(--accent)">Error: '+e.message+'</div>';}},50);}
 
 // ===================== CALENDAR VIEW =====================
 var NAK = ["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya",
@@ -3306,21 +3328,21 @@ renderFull = function(jd, h, gStr, isDv, altJd, altGStr) {
   // Eclipse detection
   try {
     var ecl = checkEclipse(jd);
-    if (ecl) extraPills += '<span class="pill p-eclipse clk" onclick="showInfo(\'eclipse\','+jd+')">' + ecl.kind + ' · max ' + ecl.max + '</span>';
+    if (ecl) extraPills += '<span class="pill p-eclipse clk" role="button" tabindex="0" onclick="showInfo(\'eclipse\','+jd+')">' + ecl.kind + ' · max ' + ecl.max + '</span>';
   } catch(e) {}
   // Tithi duration
   try {
     var tt = tithiTimes(jd);
     var durStr = formatTithiDuration(tt);
-    extraPills += '<span class="pill p-cal clk" onclick="showInfo(\'tithi\','+jd+')" title="Tithi start – end">⟡ '+durStr+'</span>';
+    extraPills += '<span class="pill p-cal clk" role="button" tabindex="0" onclick="showInfo(\'tithi\','+jd+')" title="Tithi start – end">⟡ '+durStr+'</span>';
   } catch(e) {}
   // Sunrise/sunset + moon nakshatra
   try {
     var st = getSunTimes(jd);
-    extraPills += '<span class="pill p-time clk" onclick="showInfo(\'day\','+jd+')">☀ '+st.rise+'</span>';
-    extraPills += '<span class="pill p-time clk" onclick="showInfo(\'day\','+jd+')">☽ '+st.set+'</span>';
+    extraPills += '<span class="pill p-time clk" role="button" tabindex="0" onclick="showInfo(\'day\','+jd+')">☀ '+st.rise+'</span>';
+    extraPills += '<span class="pill p-time clk" role="button" tabindex="0" onclick="showInfo(\'day\','+jd+')">☽ '+st.set+'</span>';
     var moonNak = NAK_()[getNakshatra(jd)] || '';
-    if (moonNak) extraPills += '<span class="pill p-astro clk" onclick="showInfo(\'nakshatra\','+jd+')">'+moonNak+'</span>';
+    if (moonNak) extraPills += '<span class="pill p-astro clk" role="button" tabindex="0" onclick="showInfo(\'nakshatra\','+jd+')">'+moonNak+'</span>';
   } catch(e) {}
   // Adhik Mas — only show when the current date falls in an Adhik month
   if (h[3] === 1) {
@@ -3328,14 +3350,14 @@ renderFull = function(jd, h, gStr, isDv, altJd, altGStr) {
       var adhik = findAdhikMas(h[0]);
       if (adhik) {
         var adhikLabel = (curLang==='gu' ? 'અધિક ' : 'Adhik ') + adhik.month;
-        extraPills += '<span class="pill p-adhik clk" onclick="showInfo(\'adhik\','+jd+')">' + adhikLabel + ' · ' + adhik.approxStart + ' – ' + adhik.approxEnd + '</span>';
+        extraPills += '<span class="pill p-adhik clk" role="button" tabindex="0" onclick="showInfo(\'adhik\','+jd+')">' + adhikLabel + ' · ' + adhik.approxStart + ' – ' + adhik.approxEnd + '</span>';
       }
     } catch(e) {}
   }
   // Holidays
   try {
     var hols = getHolidays(h, jd);
-    for (var i = 0; i < hols.length; i++) extraPills += '<span class="hol-pill clk" onclick="showInfo(\'festival\','+jd+',\''+hols[i].replace(/'/g,"\\'")+'\')">'+hols[i]+'</span>';
+    for (var i = 0; i < hols.length; i++) extraPills += '<span class="hol-pill clk" role="button" tabindex="0" onclick="showInfo(\'festival\','+jd+',\''+hols[i].replace(/'/g,"\\'")+'\')">'+hols[i]+'</span>';
   } catch(e) {}
   // Inject into the detail-pills div (at the marker)
   if (extraPills) {
@@ -3380,6 +3402,9 @@ chEra = function() {
   // Select first month in the new ordering
   var sel = document.getElementById('hMo');
   if (sel.options.length > 0) sel.selectedIndex = 0;
+  // Re-render everything so the era pill, year numbers and month names update live
+  try { buildTodayWidget(); } catch(e) {}
+  try { if (calState.targetJd) selectDate(calState.targetJd); } catch(e) {}
 };
 
 // ===================== TODAY WIDGET =====================
@@ -3429,15 +3454,15 @@ function buildTodayWidget() {
     var eclToday = null;
     try { eclToday = checkEclipse(jd); } catch(e) {}
 
-    var html = '<div class="tw-label">' + L('lbl_today') + '</div>' +
+    var html = '<div class="tw-label">' + L('lbl_today') + (LOC.slug !== 'india' ? ' · \ud83d\udccd ' + cityDisplayName(LOC) : '') + '</div>' +
       '<div class="tw-top">' +
         '<span class="tw-greg">' + gregStr + '</span>' +
         '<div class="tw-sep"></div>' +
         '<span class="tw-hindu">' + hinduStr + '</span>' +
         '<div class="tw-sep"></div>' +
         '<span style="font-size:0.75rem;color:var(--muted)">' + mname + ' ' + h[0] + ' ' + elStr + '</span>' +
-        (eclToday ? '<div class="tw-sep"></div><span class="pill p-eclipse clk" onclick="showInfo(\'eclipse\','+jd+')">' + eclToday.kind + ' · max ' + eclToday.max + '</span>' : '') +
-        (hols.length > 0 ? '<div class="tw-sep"></div>' + hols.map(function(f){ return '<span class="hol-pill clk" onclick="showInfo(\'festival\','+jd+',\''+f.replace(/'/g,"\\'")+'\')">'+f+'</span>'; }).join(' ') : '') +
+        (eclToday ? '<div class="tw-sep"></div><span class="pill p-eclipse clk" role="button" tabindex="0" onclick="showInfo(\'eclipse\','+jd+')">' + eclToday.kind + ' · max ' + eclToday.max + '</span>' : '') +
+        (hols.length > 0 ? '<div class="tw-sep"></div>' + hols.map(function(f){ return '<span class="hol-pill clk" role="button" tabindex="0" onclick="showInfo(\'festival\','+jd+',\''+f.replace(/'/g,"\\'")+'\')">'+f+'</span>'; }).join(' ') : '') +
       '</div>';
 
     el.innerHTML = html;
@@ -4073,17 +4098,37 @@ function jdToISTfull(jd) {
 }
 function hmRange(a, b) { return fmtHM(a) + ' \u2013 ' + fmtHM(b); }
 
+var _modalOpener = null;
 function openInfoModal(title, body) {
+  _modalOpener = document.activeElement;
   document.getElementById('modalTitle').innerHTML = title;
   document.getElementById('modalBody').innerHTML = body;
   document.getElementById('infoModal').classList.add('open');
   document.body.style.overflow = 'hidden';
+  try { var cb = document.getElementById('modalCloseBtn'); if (cb) cb.focus(); } catch(e) {}
+  try { localStorage.setItem('pillHintSeen', '1'); var ph = document.getElementById('pillHint'); if (ph) ph.style.display = 'none'; } catch(e) {}
 }
 function closeInfo() {
   document.getElementById('infoModal').classList.remove('open');
   document.body.style.overflow = '';
+  try { if (_modalOpener && _modalOpener.focus) _modalOpener.focus(); } catch(e) {}
+  _modalOpener = null;
 }
-document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeInfo(); });
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { closeInfo(); return; }
+  // Enter/Space activates focused clickable pills
+  if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && (e.target.classList.contains('clk') || e.target.classList.contains('city-row'))) {
+    e.preventDefault();
+    e.target.click();
+    return;
+  }
+  // Enter in the city filter selects the first visible match
+  if (e.key === 'Enter' && e.target && e.target.id === 'cityFilter') {
+    e.preventDefault();
+    var first = document.querySelector('#cityList .city-row');
+    if (first) first.click();
+  }
+});
 
 // Nakshatra interval via bisection (same technique as tithiTimes)
 function nakshatraTimes(jd) {
@@ -4126,7 +4171,7 @@ function infoDay(jd) {
   b += _irow(_gv('Gulika Kaal','ગુલિક કાળ'), seg(PINFO.gulikaSeg[wdIdx]));
   b += _ipara(_gv(
     (LOC.slug==='india' ? 'Times are for the standard India reference point (23.18\u00b0N 82.5\u00b0E).' : 'Times are for ' + LOC.name + ' (' + LOC.lat.toFixed(2) + '\u00b0, ' + LOC.lon.toFixed(2) + '\u00b0) in its local timezone.') + '  Rahu Kaal, Yamaganda and Gulika are eighths of the daytime keyed to the weekday, traditionally avoided for new undertakings. Brahma muhurta (96\u201348 min before sunrise) and Abhijit (the 8th of 15 day-muhurtas) are considered especially auspicious.',
-    'સમય ભારતના પ્રમાણભૂત સંદર્ભ બિંદુ (23.18\u00b0N 82.5\u00b0E) માટે છે. રાહુ કાળ, યમગંડ અને ગુલિક દિવસના આઠમા ભાગ છે જે વાર પ્રમાણે નક્કી થાય છે, અને પરંપરાગત રીતે નવાં કાર્યો માટે ટાળવામાં આવે છે. બ્રહ્મ મુહૂર્ત (સૂર્યોદય પહેલાં 96\u201348 મિનિટ) અને અભિજિત (15 દિવસ-મુહૂર્તમાંનું 8મું) વિશેષ શુભ ગણાય છે.'));
+    (LOC.slug==='india' ? 'સમય ભારતના પ્રમાણભૂત સંદર્ભ બિંદુ (23.18\u00b0N 82.5\u00b0E) માટે છે.' : 'સમય ' + LOC.gu + ' (' + LOC.lat.toFixed(2) + '\u00b0, ' + LOC.lon.toFixed(2) + '\u00b0) માટે તેના સ્થાનિક સમયમાં છે.') + ' રાહુ કાળ, યમગંડ અને ગુલિક દિવસના આઠમા ભાગ છે જે વાર પ્રમાણે નક્કી થાય છે, અને પરંપરાગત રીતે નવાં કાર્યો માટે ટાળવામાં આવે છે. બ્રહ્મ મુહૂર્ત (સૂર્યોદય પહેલાં 96\u201348 મિનિટ) અને અભિજિત (15 દિવસ-મુહૂર્તમાંનું 8મું) વિશેષ શુભ ગણાય છે.'));
   openInfoModal(_gv('Day timings','દિવસના સમય'), b);
 }
 
@@ -4550,7 +4595,7 @@ function cityRows(q) {
   for (var i = 0; i < list.length; i++) {
     var ct = list[i];
     if (q && _fold(ct.name).indexOf(q) === -1 && ct.gu.indexOf(q) === -1 && _fold(ct.c).indexOf(q) === -1) continue;
-    out += '<div class="city-row' + (ct.slug === LOC.slug ? ' sel' : '') + '" onclick="selectCity(\'' + ct.slug + '\')">' +
+    out += '<div class="city-row' + (ct.slug === LOC.slug ? ' sel' : '') + '" role="button" tabindex="0" onclick="selectCity(\'' + ct.slug + '\')">' +
       '<span>' + cityDisplayName(ct) + '</span><span class="cz">' + ct.c + '</span></div>';
   }
   return out || '<div class="ipara">' + (curLang==='gu' ? 'કોઈ શહેર મળ્યું નથી.' : 'No matching city.') + '</div>';
@@ -4602,6 +4647,7 @@ document.addEventListener('click', function(e) {
 // Init
 applyLang();
 updateCityChip();
+try { if (!localStorage.getItem('pillHintSeen')) { var _ph = document.getElementById('pillHint'); if (_ph) _ph.style.display = 'block'; } } catch(e) {}
 buildTodayWidget();
 popM();
 // Update Gregorian month dropdown with current language
