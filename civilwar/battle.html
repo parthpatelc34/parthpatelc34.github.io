@@ -329,7 +329,7 @@ function readHash(){const h=new URLSearchParams(location.hash.slice(1));const t=
   const mm=t&&/^(\d{1,2})-(\d\d)(\d\d)$/.exec(t);if(mm){r=(+mm[1]-1)*1440+(+mm[2])*60+(+mm[3])}return{t:r,u}}
 
 /* ---------- init ---------- */
-const BATTLES=[['antietam','Antietam'],['chickamauga','Chickamauga'],['gettysburg','Gettysburg'],['shiloh','Shiloh']];
+const BATTLES=[['antietam','Antietam'],['chickamauga','Chickamauga'],['gettysburg','Gettysburg'],['shiloh','Shiloh'],['vicksburg','Vicksburg']];
 const BNAME=(()=>{const b=new URLSearchParams(location.search).get('b');return BATTLES.some(x=>x[0]===b)?b:'gettysburg'})();
 $('others').innerHTML+=BATTLES.filter(b=>b[0]!==BNAME).map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('');
 $('others').onchange=e=>{if(e.target.value)location.href='battle.html?b='+e.target.value};
