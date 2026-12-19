@@ -1,0 +1,163 @@
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf8,#10141d);--ink:light-dark(#1b1a17,#ece8df);--mute:light-dark(#625d52,#a7a193);
+--side:light-dark(#1c2b4a,#0d1526);--side2:light-dark(#2a3d63,#1b2740);--buff:light-dark(#d9b46a,#e8c98a);
+--panel:light-dark(#f4efe4,#1a202c);--land:light-dark(#ece3cd,#262f3f);--water:light-dark(#d3e1eb,#121925);--line:light-dark(#cfc6b3,#384255);
+--coast:light-dark(#b9ae97,#4a5468);--river:light-dark(#a9c3d6,#2f4660);
+--sel:light-dark(#1c2b4a,#e8c98a);--lnk:light-dark(#1f4e8c,#9cc0f0);--hl:light-dark(#d08700,#ffc23d);
+/* sides */
+--A:light-dark(#1f56b8,#76a5ff);--B:light-dark(#c0271d,#ff7b6e);--F:light-dark(#0e7c86,#3fd0db);--S:light-dark(#a87b00,#f3c742);
+--N:light-dark(#d35400,#ff9f5a);--M:light-dark(#7b3fb5,#c59bff);--I:light-dark(#8a8578,#8e8a80);--U:light-dark(#b3ada0,#5d6372);
+--k:light-dark(#9b1c1c,#ff6b6b);--w:light-dark(#e3875f,#f6a58d);--c:light-dark(#6b7f8e,#9fb2c0);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,button,nav,.date,.fig b,.kicker,.badge,th,.btn{font-family:"Libre Franklin",system-ui,sans-serif}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(21px,2.2vw,27px);line-height:1.2;margin:28px 0 10px;font-weight:800}
+h3{font-size:19px;margin:20px 0 8px;font-weight:700}
+a{color:var(--lnk)}
+p{margin:0 0 12px}
+.layout{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+#side{background:var(--side);color:#eef1f6;padding:18px 10px 24px;position:sticky;top:0;height:100vh;overflow:auto}
+#side .brand{padding:0 6px 10px}
+#side .brand a{color:#fff;text-decoration:none}
+#side .brand b{display:block;font:800 22px/1.1 "Libre Franklin",sans-serif}
+#side .brand span{display:block;font-size:14px;line-height:1.4;color:#c9d2e2;margin-top:8px}
+#side .brand em{color:var(--buff);font-style:normal}
+#q{width:100%;margin:6px 0 12px;background:#fff;color:#111;border-color:#fff}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{color:#eef1f6;text-decoration:none;font-weight:700;font-size:15px;padding:9px 10px;border-radius:6px}
+nav a:hover{background:var(--side2)}
+nav a[aria-current=page]{background:#fff;color:#1c2b4a}
+nav .sep{height:1px;background:#3b4e74;margin:8px 6px}
+#side .foot{font-size:12px;color:#aab6cb;margin:16px 6px 0}
+#side .foot a{color:#d6deeb}
+#sres{list-style:none;margin:-6px 0 10px;padding:0;background:#fff;border-radius:8px;max-height:60vh;overflow:auto}
+#sres li a{display:block;padding:7px 10px;color:#1b1a17;text-decoration:none;font-size:14px;border-bottom:1px solid #e5e0d6}
+#sres li a:hover,#sres li a:focus{background:#f4efe4}
+#sres li small{display:block;color:#6b665b;font-size:12px}
+main{min-width:0;padding:22px clamp(14px,3vw,40px) 60px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}#side{position:static;height:auto}nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{flex:none}nav .sep{display:none}#side .brand span{display:none}}
+[hidden]{display:none!important}
+button,select,input,.btn{font-size:15px;min-height:42px;border-radius:21px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+button,.btn{font-weight:700;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--sel)}
+button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--bg)}
+select,input{font:16px "Source Serif 4",Georgia,serif;padding:0 12px;border-radius:8px}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.note{font-size:14px;color:var(--mute)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.lede{font-size:19px;max-width:46em}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;align-items:start}
+@media(max-width:1100px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1101px){.mapcol{position:sticky;top:10px}}
+.mapbox{position:relative;width:100%;aspect-ratio:16/11;background:var(--water);border-radius:6px;overflow:hidden;touch-action:none}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapbox .land{fill:var(--land);stroke:var(--coast);stroke-width:.6;vector-effect:non-scaling-stroke}
+.mapbox .st{fill:none;stroke:var(--line);stroke-width:.7;vector-effect:non-scaling-stroke}
+.mapbox .st13{fill:light-dark(#e3d3ad,#30394b)}
+.mapbox .riv{fill:none;stroke:var(--river);stroke-width:.9;vector-effect:non-scaling-stroke}
+.mapbox .lake{fill:var(--water);stroke:var(--river);stroke-width:.5;vector-effect:non-scaling-stroke}
+.mapbox .lbl{font:600 11px "Libre Franklin",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--land);stroke-width:3px;pointer-events:none;text-anchor:middle;letter-spacing:.04em;text-transform:uppercase}
+.mapbox .ev{stroke:var(--bg);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}
+.mapbox .ev.old{opacity:.4}
+.mapbox .ev.now{stroke:var(--ink);stroke-width:1.6}
+.mapbox .ev.hl{stroke:var(--hl);stroke-width:3}
+.mapbox .ring{fill:none;stroke:var(--hl);stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+.mapbox .route{fill:none;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.mapbox .evl{font:700 12px "Libre Franklin",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;pointer-events:none}
+.mapzoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}
+.mapzoom button{min-height:34px;width:34px;padding:0;justify-content:center;border-radius:6px;background:var(--bg)}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:13px;box-shadow:0 2px 10px #0003;max-width:260px;z-index:5;line-height:1.35}
+.tip b{font-family:"Libre Franklin",sans-serif}
+.date{font-size:clamp(28px,3.6vw,46px);font-weight:800;line-height:1}
+.date small{display:block;font-size:15px;font-weight:600;color:var(--mute);margin-top:6px}
+#hist{width:100%;height:78px;display:block;cursor:pointer;touch-action:none;margin-top:10px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);align-items:center;margin-top:8px}
+.keys i,.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.panel{border-top:4px solid var(--sel);padding-top:10px;margin-bottom:22px}
+.panel h3{margin-top:4px}
+.ticker{list-style:none;margin:6px 0 0;padding:0}
+.ticker li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px;line-height:1.35}
+.ticker li:hover{background:var(--panel)}
+.ticker li b{font:600 12px "Libre Franklin",sans-serif;color:var(--mute);white-space:nowrap}
+.ticker li small{color:var(--mute)}
+.news{list-style:none;margin:6px 0;padding:0;font-size:15px}
+.news li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);line-height:1.38}
+.news li b{font:600 12px "Libre Franklin",sans-serif;color:var(--mute);padding-top:2px}
+.news li.cur{background:light-dark(#fbf3dc,#2a2618)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;margin:16px 0}
+.fig b{display:block;font-size:clamp(24px,2.8vw,34px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.fig span{font-size:14px;color:var(--mute)}
+.hero{background:var(--side);color:#eef1f6;margin:-22px calc(-1 * clamp(14px,3vw,40px)) 22px;padding:28px clamp(14px,3vw,40px) 22px}
+.hero h1{color:#fff}.hero .kicker{color:var(--buff)}.hero p{color:#d5dcea;max-width:50em}.hero a{color:#fff}
+.hero .fig span{color:#c3cede}
+.badge{display:inline-block;font:700 13px "Libre Franklin",sans-serif;padding:2px 10px;border-radius:999px;color:#fff;margin:0 6px 4px 0;vertical-align:middle}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg);cursor:pointer;display:block;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--sel)}
+.card h3{margin:0 0 4px}
+.card p{font-size:15px;color:var(--mute);margin:0}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:4px;margin-bottom:8px;background:var(--panel)}
+.scroll{overflow-x:auto}
+table.data{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+table.data th{text-align:left;font-size:13px;color:var(--mute);padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap;user-select:none}
+table.data th[data-k]{cursor:pointer}
+table.data th[aria-sort=ascending]::after{content:" ▲"}table.data th[aria-sort=descending]::after{content:" ▼"}
+table.data td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.data tr.click{cursor:pointer}table.data tr.click:hover{background:var(--panel)}
+td.n,th.n{text-align:right}
+.vs{display:grid;grid-template-columns:9em 1fr 1fr;border-top:2px solid var(--ink);margin:14px 0}
+.vs>div{padding:8px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.vs>div.h{font:700 15px "Libre Franklin",sans-serif}
+.vs>div.l{color:var(--mute);font-size:14px}
+@media(max-width:640px){.vs{grid-template-columns:1fr 1fr}.vs>div.l{grid-column:1/-1;border-bottom:0;padding-bottom:0}}
+.bars{display:grid;gap:6px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px;cursor:pointer}
+.bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{height:16px;background:var(--panel);border-radius:2px;overflow:hidden;display:flex}
+.bar .tr i{display:block;height:100%}
+.bar .v{text-align:right;font:600 14px "Libre Franklin",sans-serif;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 4.4em}.bar .tr{grid-column:1/-1;grid-row:2}}
+.chart{width:100%;display:block;overflow:visible}
+.chart text{font:12px "Libre Franklin",sans-serif;fill:var(--mute)}
+.chart .gl{stroke:var(--line)}
+.lead p{max-width:44em}
+.src{font-size:13px;color:var(--mute)}
+.thumb{float:right;width:min(42%,300px);margin:0 0 12px 18px;border-radius:6px}
+.thumb img{width:100%;border-radius:6px;display:block}
+.thumb figcaption{font-size:12px;color:var(--mute)}
+.pager{display:flex;gap:8px;align-items:center;margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font:600 13px "Libre Franklin",sans-serif;padding:4px 10px;border-radius:14px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;cursor:pointer;background:var(--bg)}
+.chip:hover{border-color:var(--sel)}
+.story{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px}
+.story .steps{padding-bottom:40vh}
+.story .step{min-height:70vh;display:flex;align-items:center}
+.story .step>div{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;padding:16px 18px;box-shadow:0 2px 14px #0001;transition:border-color .3s}
+.story .step.on>div{border-left-color:var(--hl)}
+.story .step .when{font:700 13px "Libre Franklin",sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.story .stmap{position:sticky;top:10px;height:calc(100vh - 20px)}
+.story .stmap .mapbox{aspect-ratio:auto;height:100%}
+@media(max-width:900px){.story{grid-template-columns:1fr}.story .stmap{order:-1;position:sticky;top:0;height:46vh;z-index:2}.story .step{min-height:60vh}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:1000px){.split{grid-template-columns:1fr}}
+.list{list-style:none;margin:8px 0;padding:0;max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.list li{padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.list li:hover,.list li[aria-selected=true]{background:var(--panel)}
+.list li>span:last-child{color:var(--mute);font-size:13px;white-space:nowrap;flex:none}
+.pimg{width:96px;height:120px;object-fit:cover;border-radius:6px;float:left;margin:0 16px 8px 0;background:var(--panel)}
+.svc{list-style:none;margin:8px 0;padding:0;font-size:15px}
+.svc li{display:grid;grid-template-columns:7.2em 14px minmax(0,1fr);gap:8px;padding:6px 2px;border-bottom:1px solid var(--line);cursor:pointer;align-items:baseline}
+.svc li:hover{background:var(--panel)}
+.svc li b{font:600 12px "Libre Franklin",sans-serif;color:var(--mute)}
+.welcome{position:absolute;left:50%;top:14%;transform:translateX(-50%);width:min(92%,430px);background:var(--bg);border-top:4px solid var(--hl);border-radius:6px;box-shadow:0 6px 30px #0004;padding:16px 20px;z-index:6}
+.welcome h3{margin:0 0 6px}
+.welcome ol{padding-left:20px;margin:0 0 10px;font-size:15.5px}
+.muted{color:var(--mute)}
+.flag{font-size:14px;color:var(--mute)}
+.loading{padding:60px 0;color:var(--mute)}
+@media print{#side{display:none}.layout{display:block}}
