@@ -338,7 +338,7 @@ dd{min-width:0;overflow-wrap:anywhere}
 dl,dt{min-width:0;overflow-wrap:anywhere}
 abbr.gl{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}.gtip{position:absolute;z-index:50;max-width:290px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 10px;border-radius:5px;box-shadow:0 6px 18px rgb(0 0 0/.25)}
 .stprog{position:sticky;top:0;z-index:3;height:4px;background:var(--line);margin:0 0 10px}.stprog i{display:block;height:100%;width:0;background:var(--hl);transition:width .2s}
-.mapcol{position:relative}.intro{position:absolute;z-index:5;left:50%;top:140px;transform:translateX(-50%);width:min(92%,420px);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--hl);border-radius:6px;padding:16px 18px;box-shadow:0 10px 30px rgb(0 0 0/.25)}.intro h3{margin:0 0 6px}.intro ol{margin:0 0 10px;padding-left:20px}.intro li{margin:4px 0}.intro p{margin:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mapcol{position:relative}@media(min-width:981px){.mapcol{position:sticky;top:var(--mtop,8px)}}.intro{position:absolute;z-index:5;left:50%;top:140px;transform:translateX(-50%);width:min(92%,420px);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--hl);border-radius:6px;padding:16px 18px;box-shadow:0 10px 30px rgb(0 0 0/.25)}.intro h3{margin:0 0 6px}.intro ol{margin:0 0 10px;padding-left:20px}.intro li{margin:4px 0}.intro p{margin:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 details.nums{margin:8px 0 18px;font-size:14px}details.nums summary{cursor:pointer;font:600 14px "Libre Franklin",sans-serif;color:var(--lnk)}.nums-in{max-height:340px;overflow:auto;margin-top:6px}
 .cite{margin:40px 0 10px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}.cite h4{margin:0 0 4px;font:700 14px "Libre Franklin",sans-serif;color:var(--ink)}.cite p{margin:0 0 8px;overflow-wrap:anywhere}
 @media print{
@@ -1841,6 +1841,11 @@ colors();route_();
 mb.onclick=()=>setM(!B.classList.contains('menu'));sc.onclick=()=>setM(false);
 document.querySelectorAll('#side nav a').forEach(a=>a.addEventListener('click',()=>setM(false)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&B.classList.contains('menu'))setM(false)});}
+/* keep the pinned map's timeline on screen when the map column is taller than the window */
+{const mc=document.querySelector('.mapcol'),hs=document.getElementById('hist');
+ const fit=()=>{if(!mc||!hs)return;const c=mc.getBoundingClientRect(),h=hs.getBoundingClientRect();
+  const need=h.height?h.bottom-c.top+12:c.height;mc.style.setProperty('--mtop',Math.min(8,Math.round(innerHeight-need))+'px')};
+ if(mc){new ResizeObserver(fit).observe(mc);addEventListener('resize',fit);addEventListener('hashchange',()=>setTimeout(fit,50))}}
 </script>
 </body>
 </html>
