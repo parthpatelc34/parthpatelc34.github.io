@@ -365,7 +365,8 @@ details.nums{margin:8px 0 18px;font-size:14px}details.nums summary{cursor:pointe
 dl{grid-template-columns:fit-content(60%) minmax(0,1fr)}
 @media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .v{white-space:nowrap}}
 @media (max-width:700px){table.data{display:block;overflow-x:auto;max-width:100%}}
-</style><script>try{const t=localStorage.getItem('acw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]?.textContent||'').replace(/\s*[▴▾]\s*$/,'')}}).observe(document,{childList:true,subtree:true})</script>
+</style><script>
+const BVIEW={PA002:'gettysburg',MD003:'antietam',TN003:'shiloh',GA004:'chickamauga'};try{const t=localStorage.getItem('acw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]?.textContent||'').replace(/\s*[▴▾]\s*$/,'')}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <button class="skip" id="skip">Skip to the content</button>
@@ -1176,7 +1177,7 @@ async function battlePage(id){const b=NPS[id];if(!b)return notFound();await load
   const fig=(v,l)=>`<div class="fig2"><b>${v}</b><span>${l}</span></div>`;
   $('v-page').innerHTML=`<div class="wrap"><p class="note"><a href="#battles">All principal battles</a>${pv?` · ← <a href="#battle-${pv.id.toLowerCase()}">${esc(pv.name)}</a>`:''}${nx?` · <a href="#battle-${nx.id.toLowerCase()}">${esc(nx.name)}</a> →`:''}</p>
   <h2 class="fs-hero">${esc(b.name)}</h2><p><span class="badge" style="background:${resCol(b.res)}">${esc(b.res==='Inconclusive'?'Inconclusive':b.res+' victory')}</span> ${esc(b.s===b.e?dstr(t0):dRange(t0,t1))} · ${esc(b.loc||b.st)}${b.alt?` · also called ${esc(b.alt)}`:''}</p>
-  ${id==='PA002'?`<p><a class="m0 btnlink" href="gettysburg.html">Watch the battle brigade by brigade, minute by minute →</a></p>`:''}
+  ${BVIEW[id]?`<p><a class="m0 btnlink" href="battle.html?b=${BVIEW[id]}">Watch the battle brigade by brigade, minute by minute →</a></p>`:''}
   ${(()=>{const x=M2.b[id]||{},m=x.misc;const t=[];if(m){if(m[0]==='US'||m[0]==='CS')t.push(`<span class="badge" style="background:${m[0]==='US'?'var(--u)':'var(--c)'}">${m[0]==='US'?'Union':'Confederate'} attack</span>`);if(m[2])t.push('<span class="bg-neu badge">Siege</span>');if(m[1])t.push(`<span class="bg-neu badge">Naval${m[3]||m[4]?`: ${m[3]} Union, ${m[4]} Confederate ships`:''}</span>`)}
       return t.length||x.locs?`<p class="note">${t.join(' ')}${x.locs?` ${t.length?'· ':''}Ground: ${esc(x.locs.join(', '))}`:''}</p>`:''})()}
   <p class="note">${esc(b.type)} · ${esc(b.th)}${b.cp&&e&&e[10]>=0?` · <a href="#campaigns" data-c="${e[10]}">${esc(CAMPS[e[10]][0])}</a>`:''} · Class ${esc(b.sig)}: ${esc(MORE.sig[b.sig]||'')}</p>
