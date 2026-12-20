@@ -30,7 +30,7 @@ async function intraView(el, arg) {
     <div class="mapbox" id="ibox"><div class="hud"><b id="iyr"></b><span id="icnt"></span></div></div>
     <p class="note">Line width is the number of people carried on a route; the arrowhead marks where they were landed. Circles are sized by people landed in each region. Hover a route or circle for figures; click a region to see only its routes. Positions are approximate region centres.</p>
     <div class="stats" id="istats"></div>
-    <div class="grid2"><div id="ireg"><h3>A region</h3><p class="note">Click a circle on the map.</p></div><div id="itop"></div></div>
+    <div class="grid2"><div id="itop"></div><div id="ireg"></div></div>
     <div id="irest"></div>`);
   const D = await loadIA();
   if (!document.body.contains(el.querySelector('#ibox'))) return;
@@ -103,7 +103,11 @@ async function intraView(el, arg) {
   }
   function region() {
     const box = $('#ireg');
-    if (!focus) { box.innerHTML = '<h3>A region</h3><p class="note">Click a circle on the map.</p>'; return; }
+    if (!focus) {
+      const top = d3.rollups(drawable, g => sum(g, v => v.emb), v => v.lr).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      box.innerHTML = '<h3>Regions that received the most people</h3><p class="note">All years. Pick one, or click a circle on the map, to see only its routes.</p>' + barList(top.map(([r, n]) => ({label: rname(r), href: '#intra/' + r, v: n})));
+      return;
+    }
     const vin = list.filter(v => v.lr === focus), vout = list.filter(v => v.br === focus);
     const ports = (vs, k) => d3.rollups(vs, g => sum(g, v => v.emb), v => v[k]).sort((a, b) => b[1] - a[1]).slice(0, 5);
     box.innerHTML = `<h3>${esc(rname(focus))}</h3>
@@ -121,6 +125,7 @@ async function intraView(el, arg) {
     timer = setInterval(() => { if (step >= IA_STEPS.length - 1) return stop(); step++; draw(); }, 1800);
   };
   for (const b of el.querySelectorAll('.jumps .chip')) b.onclick = () => { stop(); step = b.dataset.i === 'all' ? 'all' : +b.dataset.i; draw(); };
+  $('#ireg').addEventListener('click', e => { const a = e.target.closest('a[href^="#intra/"]'); if (!a) return; e.preventDefault(); focus = +a.getAttribute('href').split('/')[1]; draw(); region(); history.replaceState(null, '', a.getAttribute('href')); });
   route.cleanup = stop;
   if (focus && !R[focus]) focus = null;
   draw(); region();

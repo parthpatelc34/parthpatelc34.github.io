@@ -144,17 +144,18 @@ function usCharts(el) {
   // domestic trade: growth 1820-1860 by state
   const gr = slaveStates.filter(k => val(k, 1820, 'enslaved') > 5000 && val(k, 1860, 'enslaved')).map(k => ({k, a: val(k, 1820, 'enslaved'), b: val(k, 1860, 'enslaved')})).map(d => ({...d, g: d.b / d.a - 1})).sort((x, y) => y.g - x.g);
   const natG = OFFICIAL[1860][1] / OFFICIAL[1820][1] - 1;
-  el.insertAdjacentHTML('beforeend', `<h2>Sold south: the domestic slave trade</h2><div class="prose"><p>After the United States banned imports in 1808, the enslaved population grew by natural increase, and a vast internal trade moved people from the tobacco states of the Upper South to the cotton states of the Deep South. Historians estimate that about a million people were forced to move between 1790 and 1860, by sale or with migrating enslavers, tearing apart families.</p>
-    <p>The census shows the result. Nationally the enslaved population grew ${pct(natG, 0)} between 1820 and 1860. States growing much faster were receiving people; states growing much slower were losing them.</p></div>`
-    + barList(gr.map(d => ({label: S[d.k].name, v: d.g, note: `${fmt(d.a)} → ${fmt(d.b)}`})), { f: d => (d >= 0 ? '+' : '') + pct(d, 0)}));
+  el.insertAdjacentHTML('beforeend', `<h2>Sold south: the domestic slave trade</h2><div class="grid2"><div class="prose"><p>After the United States banned imports in 1808, the enslaved population grew by natural increase, and a vast internal trade moved people from the tobacco states of the Upper South to the cotton states of the Deep South. Historians estimate that about a million people were forced to move between 1790 and 1860, by sale or with migrating enslavers, tearing apart families.</p>
+    <p>The census shows the result. Nationally the enslaved population grew ${pct(natG, 0)} between 1820 and 1860. States growing much faster were receiving people; states growing much slower were losing them.</p></div><div><h3>Growth in enslaved people, 1820–1860</h3>`
+    + barList(gr.map(d => ({label: S[d.k].name, v: d.g, note: `${fmt(d.a)} → ${fmt(d.b)}`})), { f: d => (d >= 0 ? '+' : '') + pct(d, 0)}) + '</div></div>');
 
   // arrivals from Africa to mainland North America
   const na = V.filter(v => v.lb === 20000);
   el.insertAdjacentHTML('beforeend', `<h2>Arrivals from Africa</h2><p class="prose">Slave ships landed ${fmt(sum(na, v => v.dis))} people in mainland North America on the ${fmt(na.length)} documented voyages, most of them in South Carolina and Virginia. Arrivals peaked just before the Revolution and again in 1804–07, when South Carolina reopened its ports before the federal ban took effect. <a href="#voyages">See the voyages</a>, or filter any view to “Landed in Mainland North America”.</p>`);
+  const ga = document.createElement('div'); ga.className = 'grid2'; el.append(ga);
   const ar = byBin(na, 5, (vs, x) => ({x, 'People landed': sum(vs, v => v.dis)}));
-  stackBars(fig(el, null, null), ar, ['People landed'], [css('--emb')], {h: 220, desc: 'People landed in mainland North America per five years'});
+  stackBars(fig(ga, 'People landed, five years at a time', null), ar, ['People landed'], [css('--emb')], {h: 240, w: 460, desc: 'People landed in mainland North America per five years'});
   const reg = d3.rollups(na.filter(v => v.lr), vs => sum(vs, v => v.dis), v => v.lr).sort((a, b) => b[1] - a[1]).slice(0, 10);
-  el.insertAdjacentHTML('beforeend', barList(reg.map(([r, n]) => ({label: regionName(r), v: n}))));
+  ga.insertAdjacentHTML('beforeend', '<div><h3>Where they were landed</h3>' + barList(reg.map(([r, n]) => ({label: regionName(r), v: n}))) + '</div>');
 
   // table
   const tk = Object.keys(S).filter(k => yrs.some(y => val(k, y, 'enslaved'))).sort((a, b) => (val(b, 1860, 'enslaved') || 0) - (val(a, 1860, 'enslaved') || 0));

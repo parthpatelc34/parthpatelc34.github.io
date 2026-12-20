@@ -467,8 +467,8 @@ function routes(el) {
     ${rows.map(r => { const rt = sum(cols, c => m.get(r)?.get(c)); return `<tr><th>${esc(afrName(r))}</th>${cols.map(c => { const v = m.get(r)?.get(c) || 0; return `<td class="n" style="background:${shade(v)};color:${v > mx * .35 ? 'var(--bg)' : 'inherit'}">${v ? fmt(v) : ''}</td>`; }).join('')}<td class="n"><b>${fmt(rt)}</b></td></tr>`; }).join('')}
     <tr><th>Total</th>${cols.map(c => `<td class="n"><b>${fmt(tot(c))}</b></td>`).join('')}<td class="n"><b>${fmt(sum(cols, tot))}</b></td></tr></tbody></table></div>
     <p class="note">Imputed numbers landed. “Africa, region unknown” are voyages whose place of purchase is not recorded. The Africa column counts captives landed back in Africa, mostly people freed from ships seized after abolition.</p>`);
-  const lr = d3.rollups(list.filter(v => v.lr), vs => sum(vs, v => v.dis), v => v.lr).sort((a, b) => b[1] - a[1]).slice(0, 25);
-  el.insertAdjacentHTML('beforeend', '<h2>The 25 regions that received the most people</h2>' + barList(lr.map(([r, n]) => ({label: regionName(r), v: n}))));
+  const lr = d3.rollups(list.filter(v => v.lr), vs => sum(vs, v => v.dis), v => v.lr).sort((a, b) => b[1] - a[1]).slice(0, 15);
+  el.insertAdjacentHTML('beforeend', '<h2>The 15 regions that received the most people</h2>' + barList(lr.map(([r, n]) => ({label: regionName(r), v: n}))));
 }
 
 /* ---------- ports ---------- */
@@ -541,7 +541,7 @@ function ships(el) {
   head(el, 'Ships, captains, owners', 'The people who ran the voyages',
     'Captains and merchants made fortunes from the trade. Names are as the sources spell them; the same person can appear under different spellings, and different people can share a name.');
   if (empty(el, list)) return;
-  const who = (k, split) => { const m = new Map(); for (const v of list) { if (!v[k]) continue; for (const n of (split ? v[k].replace(/ \+\d+$/, '').split(' / ') : [v[k]])) { const o = m.get(n) || {n, c: 0, e: 0, y0: 9999, y1: 0}; o.c++; o.e += v.emb || 0; o.y0 = Math.min(o.y0, v.yr); o.y1 = Math.max(o.y1, v.yr); m.set(n, o); } } return [...m.values()].filter(o => !/^(unknown|\?|-)$/i.test(o.n)).sort((a, b) => b.c - a.c).slice(0, 20); };
+  const who = (k, split) => { const m = new Map(); for (const v of list) { if (!v[k]) continue; for (const n of (split ? v[k].replace(/ \+\d+$/, '').split(' / ') : [v[k]])) { const o = m.get(n) || {n, c: 0, e: 0, y0: 9999, y1: 0}; o.c++; o.e += v.emb || 0; o.y0 = Math.min(o.y0, v.yr); o.y1 = Math.max(o.y1, v.yr); m.set(n, o); } } return [...m.values()].filter(o => !/^(unknown|\?|-)$/i.test(o.n)).sort((a, b) => b.c - a.c).slice(0, 15); };
   const tbl = (rows, lab) => `<div class="tablewrap"><table><thead><tr><th>${lab}</th><th class="n">Voyages</th><th class="n">Embarked</th><th class="n">Years</th></tr></thead><tbody>
     ${rows.map(o => `<tr><td><a href="#voyages/q=${encodeURIComponent(o.n)}">${esc(o.n)}</a></td><td class="n">${fmt(o.c)}</td><td class="n">${fmt(o.e)}</td><td class="n">${o.y0}–${o.y1}</td></tr>`).join('')}</tbody></table></div>`;
   const g = document.createElement('div'); g.className = 'grid2'; el.append(g);
