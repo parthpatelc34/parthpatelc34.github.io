@@ -1,0 +1,18 @@
+:root{--bg:#f7f3ea;--card:#fffdf8;--ink:#2a2420;--mute:#7a6f63;--line:#e4dccd;--acc:#7f0909;--gold:#b8860b;
+--Gryffindor:#ae0001;--Slytherin:#1a6b3c;--Ravenclaw:#1f3f8f;--Hufflepuff:#d4a017}
+@media(prefers-color-scheme:dark){:root{--bg:#16130f;--card:#201c17;--ink:#ece4d6;--mute:#a39886;--line:#3a332a;--acc:#e0544d;--gold:#e0b040}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Georgia,"Iowan Old Style",serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;align-items:center;padding:.6rem 1.2rem}
+.brand{font-weight:bold;color:var(--acc);text-decoration:none;font-size:1.1rem}nav{display:flex;flex-wrap:wrap;gap:.9rem;font:14px system-ui,sans-serif}
+nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--acc)}#q{margin-left:auto;padding:.4rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:220px}
+main{max-width:1150px;margin:0 auto;padding:1.5rem 1.2rem 3rem}footer{font:12px system-ui;color:var(--mute);text-align:center;padding:2rem;border-top:1px solid var(--line)}
+a{color:var(--acc)}h1{font-size:2rem;margin:.2rem 0 .6rem}h2{margin-top:2rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem;text-decoration:none;color:inherit;display:block}
+a.card:hover{border-color:var(--acc)}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1rem 0}
+.kpi b{display:block;font-size:1.8rem;color:var(--acc);font-family:system-ui}.kpi span{font:13px system-ui;color:var(--mute)}
+.muted{color:var(--mute);font-size:.9rem}.tag{display:inline-block;font:12px system-ui;padding:1px 8px;border-radius:99px;border:1px solid var(--line);margin-right:4px}
+table{border-collapse:collapse;width:100%;font:14px system-ui}td,th{padding:.4rem .5rem;border-bottom:1px solid var(--line);text-align:left}th{cursor:pointer;color:var(--mute);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}.bar{height:8px;background:var(--acc);border-radius:4px;opacity:.75}
+svg text{fill:var(--ink);font:11px system-ui}.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:1rem 0;overflow-x:auto}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:12px system-ui;padding:4px 8px;border-radius:4px;display:none;z-index:9}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1rem}.filters button{font:13px system-ui;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:3px 12px;cursor:pointer}.filters button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
