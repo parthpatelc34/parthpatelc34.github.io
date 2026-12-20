@@ -98,6 +98,9 @@ function route() {
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + navName ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   { const cur = document.querySelector('nav a[aria-current]'), nav = cur?.parentElement; if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2; }
   $('#filters').hidden = ['about', 'voyage'].includes(name);
+  { const links = [...document.querySelectorAll('nav a')], i = links.findIndex(a => a.getAttribute('href') === '#' + navName);
+    const lk = (a, cls, lab) => a ? `<a class="${cls}" href="${a.getAttribute('href')}"><small>${lab}</small>${esc(a.textContent)}</a>` : '<span></span>';
+    $('#pnav').innerHTML = i < 0 ? '' : lk(links[i - 1], 'prev', '← Previous') + lk(links[i + 1], 'next', 'Next →'); }
   const el = $('#view');
   el.innerHTML = '';
   hideTip();
@@ -321,7 +324,7 @@ function voyage(el, id) {
       ${row('Captain', esc(v.cap))}${row('Owners', esc(v.own))}${row('Crew at outset', v.crew)}${row('Crew deaths', v.crewD)}
       ${row('Sailed from', pl(v.dep))}${row('Bought captives at', pl(v.buy))}${row('Landed captives at', pl(v.land))}
       ${row('Middle Passage', v.days != null ? v.days + ' days' : null)}${row('Outcome', esc(L.fates[v.fate]))}${row('For the captives', esc(L.fate2[v.f2]))}
-    </dl></div><div><h3>The people aboard</h3><dl class="kv">
+    </dl></div><div><div class="mapbox vmap" id="vmap" role="img" aria-label="Map of this voyage's route"></div><div id="vmapk" class="legend"></div><h3>The people aboard</h3><dl class="kv">
       ${row('Embarked, recorded', v.embR != null ? fmt(v.embR) : null)}${row('Embarked, imputed', v.emb != null ? fmt(v.emb) : null)}
       ${row('Landed, recorded', v.disR != null ? fmt(v.disR) : null)}${row('Landed, imputed', v.dis != null ? fmt(v.dis) : null)}
       ${row('Died on the crossing, recorded', v.diedR != null ? fmt(v.diedR) : null)}${row('Died, imputed', v.died != null ? fmt(v.died) : null)}
@@ -331,8 +334,36 @@ function voyage(el, id) {
     <p><button type="button" class="primary" onclick="watchView.pin=${v.id};watchView.t=0;location.hash='map/${v.yr}'">Watch it sail on the map</button></p>
     <h3>Sources</h3><p>${v.nsrc} source${v.nsrc === 1 ? '' : 's'} cited${v.src ? `, the first being <i>${esc(v.src)}</i>` : ''}. The full record, with every source and variable, is at <a href="${SV(v.id)}" rel="noopener">SlaveVoyages, voyage ${v.id}</a>.</p></div></div>`;
   const same = V.filter(x => x.ship && x.ship === v.ship && x.id !== v.id && Math.abs(x.yr - v.yr) < 25 && x.flag === v.flag);
-  if (same.length) el.insertAdjacentHTML('beforeend', `<h2>Other voyages by a ${esc(flagName(v.flag))} vessel named ${esc(v.ship)}</h2><p class="note">Within 25 years. Many vessels shared names, so these may not be the same ship.</p>
-    <ul>${same.slice(0, 30).map(x => `<li><a href="#voyage/${x.id}">${x.yr}</a>${x.cap ? ', ' + esc(x.cap) : ''}: ${esc(placeName(x.buy))} to ${esc(placeName(x.land))}${x.emb != null ? `, ${fmt(x.embR ?? x.emb)} embarked` : ''}</li>`).join('')}</ul>`);
+  if (same.length) el.insertAdjacentHTML('beforeend', `<h3>Other voyages by a ${esc(flagName(v.flag))} vessel named ${esc(v.ship)}</h3><p class="note">Within 25 years. Many vessels shared names, so these may not be the same ship.</p>
+    <ul class="cols">${same.slice(0, 30).map(x => `<li><a href="#voyage/${x.id}">${x.yr}</a>${x.cap ? ', ' + esc(x.cap) : ''}: ${esc(placeName(x.buy))} to ${esc(placeName(x.land))}${x.emb != null ? `, ${fmt(x.embR ?? x.emb)} embarked` : ''}</li>`).join('')}</ul>`);
+  voyageMap(v);
+}
+
+/* Small route map on a voyage page: port of departure → place of purchase → place of landing (region centres). */
+async function voyageMap(v) {
+  if (!LAND) LAND = await fetch('geo/land50.json').then(r => r.json());
+  const box = $('#vmap'); if (!box) return;
+  const at = c => c ? L.regions[regionOf(c)]?.[2] : null;
+  const stops = [[v.dep, 'Sailed from', css('--c8')], [v.buy, 'Captives taken aboard', css('--died')], [v.land, 'Captives landed', css('--dis')]]
+    .map(([c, lab, col]) => ({c, lab, col, p: at(c)})).filter(s => s.p);
+  if (stops.length < 2) { box.remove(); $('#vmapk').remove(); return; }
+  const w = box.clientWidth || 440, h = Math.round(w * 0.62);
+  box.style.height = h + 'px'; box.style.aspectRatio = 'auto';
+  const pts = stops.map(s => [s.p[1], s.p[0]]);
+  const proj = d3.geoNaturalEarth1().fitExtent([[30, 30], [w - 30, h - 30]], {type: 'MultiPoint', coordinates: [...pts, [-80, 5], [15, 5]]});
+  const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${w} ${h}`);
+  svg.append('path').datum(topojson.feature(LAND, LAND.objects.land)).attr('class', 'land').attr('d', d3.geoPath(proj));
+  const xy = stops.map(s => proj([s.p[1], s.p[0]]));
+  for (let i = 1; i < xy.length; i++) {
+    const [a, b] = [xy[i - 1], xy[i]], dx = b[0] - a[0], dy = b[1] - a[1], mp = stops[i - 1].c === v.buy;
+    const c = [(a[0] + b[0]) / 2 - dy * 0.18, (a[1] + b[1]) / 2 + dx * 0.18];
+    svg.append('path').attr('d', `M${a}Q${c} ${b}`).attr('fill', 'none').attr('stroke', mp ? css('--died') : css('--c8'))
+      .attr('stroke-width', 2.5).attr('stroke-dasharray', mp ? null : '4 4');
+  }
+  svg.selectAll('circle').data(stops).join('circle').attr('cx', (s, i) => xy[i][0]).attr('cy', (s, i) => xy[i][1]).attr('r', 6)
+    .attr('fill', s => s.col).attr('stroke', css('--bg')).attr('stroke-width', 2);
+  svg.selectAll('text').data(stops).join('text').attr('class', 'mlab').attr('x', (s, i) => xy[i][0]).attr('y', (s, i) => xy[i][1] - 10).attr('text-anchor', 'middle').text(s => placeName(s.c));
+  $('#vmapk').innerHTML = stops.map(s => `<span><i style="background:${s.col};border-radius:50%"></i>${s.lab}</span>`).join('') + '<span>Solid red: the Middle Passage. Positions are region centres.</span>';
 }
 
 /* ---------- Middle Passage ---------- */
