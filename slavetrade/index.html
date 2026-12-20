@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The trans-Atlantic slave trade in data</title>
+<meta name="description" content="An explorer of the Trans-Atlantic Slave Trade Database: 36,108 documented voyages that carried enslaved Africans across the Atlantic between 1514 and 1866, by route, flag, ship, outcome and the lives lost on the Middle Passage.">
+<meta property="og:type" content="website"><meta property="og:title" content="36,108 voyages: the trans-Atlantic slave trade in data">
+<meta property="og:description" content="Maps, charts and a searchable record of every documented slave voyage, 1514–1866, from the Trans-Atlantic Slave Trade Database.">
+<link rel="preload" href="data/voyages.json" as="fetch" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23232a33%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%226%22 fill=%22none%22 stroke=%22%23c9b48a%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="layout">
+<aside id="side">
+<div class="brand"><a href="#overview"><b>The trans-Atlantic slave trade in data</b></a>
+<span>36,108 documented voyages, 1514–1866, that forced some 10.7 million African people aboard ships bound for the Americas. About 1.4 million of them died before landing.</span></div>
+<input id="q" type="search" placeholder="Search ships, captains, ports…" aria-label="Search ships, captains and ports" autocomplete="off">
+<ul id="sres" hidden></ul>
+<nav aria-label="Views">
+<a href="#overview">The trade over time</a>
+<a href="#map">Map of the routes</a>
+<a href="#voyages">Every voyage</a>
+<span class="sep"></span>
+<a href="#passage">The Middle Passage</a>
+<a href="#people">Who was taken</a>
+<a href="#resistance">Resistance</a>
+<span class="sep"></span>
+<a href="#routes">From where, to where</a>
+<a href="#ports">Ports</a>
+<a href="#flags">Nations and flags</a>
+<a href="#ships">Ships, captains, owners</a>
+<a href="#abolition">Abolition and suppression</a>
+<span class="sep"></span>
+<a href="#sources">How sure are we?</a>
+<a href="#about">About the data</a>
+</nav>
+<div class="foot">Data: <a href="https://www.slavevoyages.org/" rel="noopener">SlaveVoyages</a>, Trans-Atlantic Slave Trade Database. <a href="#about">Credits and notes</a>. <a href="../">Home</a></div>
+</aside>
+<main id="main" tabindex="-1">
+<div id="filters" class="filters" role="region" aria-label="Filters for every view">
+<label>From <input id="fy0" type="number" min="1514" max="1866" value="1514" aria-label="First year"></label>
+<label>to <input id="fy1" type="number" min="1514" max="1866" value="1866" aria-label="Last year"></label>
+<select id="fflag" aria-label="Flag of the vessel"><option value="">Every flag</option></select>
+<select id="femb" aria-label="Region of embarkation in Africa"><option value="">Embarked anywhere in Africa</option></select>
+<select id="fdis" aria-label="Broad region of landing"><option value="">Landed anywhere</option></select>
+<button id="fclr" type="button" hidden>Clear</button>
+<span id="fnote" class="note" aria-live="polite"></span>
+</div>
+<div id="view"><p class="note">Loading 36,108 voyages…</p></div>
+</main>
+</div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
