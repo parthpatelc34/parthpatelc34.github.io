@@ -8,7 +8,7 @@
 <title>The Civil War, day by day: a map of every battle, 1861–1865</title>
 <meta property="og:site_name" content="American wars, one fight at a time"><meta property="og:url" content="https://parthpatelc34.github.io/civilwar/"><meta property="og:image" content="https://parthpatelc34.github.io/civilwar/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Civil War explorer showing July 3, 1863 on a map of the United States"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://parthpatelc34.github.io/civilwar/">
 <meta name="claude:search" content="A playable map and data library of the American Civil War: watch nearly 10,800 battles, skirmishes and expeditions appear day by day, with Union and Confederate troop movements, follow a campaign or regiment, read scroll-driven stories, and open any of the 381 principal battles for both sides' commanders, strengths and losses. Links reopen an exact view. Navy-blue newspaper-style explorer with an animated map, timeline scrubber and charts.">
-<link rel="preload" href="states.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="events.json?v=12" as="fetch" crossorigin="anonymous"><link rel="preload" href="nps.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="regs.json?v=4" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="states.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="events.json?v=13" as="fetch" crossorigin="anonymous"><link rel="preload" href="nps.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="regs.json?v=4" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -1232,6 +1232,7 @@ function buildIndex(){SIX=[];SVOC=null;const add=(t,l,sub,go,boost=0)=>SIX.push(
   CAMPS.forEach((c,i)=>add('Campaigns',c[0],'Campaign · '+dyr(c[2]),()=>{S.pendCamp=i;location.hash='#campaigns';if(S.view==='campaigns')selectCamp(i)}));
   PPL.forEach(p=>add('People',p[1],p[2]+' · '+p[5].length+' battles',()=>location.hash='#person-'+p[0],p[5].length/40));
   UNITS.forEach(u=>{if(u[8].length||u[9]>=0)add('Units',u[1],(u[2]==='U'?'Union':'Confederate')+' · '+u[8].length+' battles',()=>location.hash='#unit-'+u[0].toLowerCase(),u[8].length/60)});
+  {const hasU=new Set(UNITS.map(u=>u[9]).filter(x=>x>=0));RG.forEach((r,ri)=>{if(!hasU.has(ri))add('Units',r[0],'Union · regiment in Dyer · '+(r[3].length+svAll(ri).length)+' records',()=>{const e=route(ri)[0];follow(ri,e?e[0]:S.t)},.05)})}
   SHIPS.forEach((s,i)=>add('Ships',s[0],(s[2]==='U'?'Union':'Confederate')+' · '+s[6].length+' battles',()=>location.hash='#ship-'+i));
   [...new Set(EV.map(e=>e[4]))].forEach(st=>add('States',st,'State',()=>{S.stSel=st;location.hash='#states';if(S.view==='states')stView()}));
   EV.forEach((e,i)=>{if(!e[11])add('Dyer events',e[12],(KIND[e[2]]||'Event')+' · '+dstr(e[0])+' · '+e[4],()=>goWar(i),e[8]?Math.min(1,(e[8][3]||0)/2000):0)})}
@@ -2162,13 +2163,13 @@ async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u);con
   for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);GOT[u]+=value.length;if(!EV.length)note(`Loading the data: ${(Object.values(GOT).reduce((a,b)=>a+b,0)/1048576).toFixed(1)} MB`)}return JSON.parse(await new Blob(ch).text())}
 colors();route_();
 (async()=>{try{
-  const[us,ev,nps,rg,bt,wg]=await Promise.all(['states.json','events.json?v=12','nps.json','regs.json?v=4','batts.json?v=4','wings.json'].map(u=>getJSON(u)));BATT=bt||{};WINGS=wg||{};
+  const[us,ev,nps,rg,bt,wg]=await Promise.all(['states.json','events.json?v=13','nps.json','regs.json?v=4','batts.json?v=4','wings.json'].map(u=>getJSON(u)));BATT=bt||{};WINGS=wg||{};
   proj=d3.geoAlbersUsa().scale(1300).translate([487.5,305]);stFeat=topojson.feature(us,us.objects.states).features;
   d3.select('#base').selectAll('path').data(stFeat).join('path').attr('class','st').attr('d',d3.geoPath(proj));
   KIND=ev.kinds;GROUP=ev.group;CAMPS=ev.camps;NPS=nps;RG=rg;EV=ev.fmt===2?ev.ev.map(r=>{while(r.length<16)r.push(null);r[4]=ev.sts[r[4]];if(r[12]===0)r[12]=ev.kinds[r[2]]+', '+r[3];return r}):ev.ev;
   [...new Set(EV.map(e=>e[4]))].sort().forEach(s=>$('est').insertAdjacentHTML('beforeend',`<option>${esc(s)}</option>`));
   HB=bins();drawHist();route_();otdCard();
-  const[side,more,ppl,uj,ships,m2,ox,stj,d3j,atj,cmj]=await Promise.all(['side.json','more.json','people.json','units.json?v=3','ships.json','more2.json?v=3','oobx.json','stations.json?v=2','dyer3.json?v=3','att.json?v=1','cmd2.json?v=1'].map(u=>getJSON(u).catch(()=>null)));M2=m2||{b:{},sizes:{}};OOBX=ox||{};if(atj){ATT=atj;const c={};for(const u of Object.values(ATT.r))for(const r of u[''] ||Object.values(u)[0])if(r[5]>=0)c[r[5]]=(c[r[5]]||0)+1;ARMYTOP=Object.keys(c).map(Number).sort((a,b)=>c[b]-c[a]).slice(0,9)}CMD2=cmj?.k||{};initStations(stj,d3j);
+  const[side,more,ppl,uj,ships,m2,ox,stj,d3j,atj,cmj]=await Promise.all(['side.json','more.json','people.json','units.json?v=3','ships.json','more2.json?v=3','oobx.json','stations.json?v=2','dyer3.json?v=4','att.json?v=1','cmd2.json?v=1'].map(u=>getJSON(u).catch(()=>null)));M2=m2||{b:{},sizes:{}};OOBX=ox||{};if(atj){ATT=atj;const c={};for(const u of Object.values(ATT.r))for(const r of u[''] ||Object.values(u)[0])if(r[5]>=0)c[r[5]]=(c[r[5]]||0)+1;ARMYTOP=Object.keys(c).map(Number).sort((a,b)=>c[b]-c[a]).slice(0,9)}CMD2=cmj?.k||{};initStations(stj,d3j);
   try{S.under=localStorage.getItem('acw-under')||''}catch(e){}if(S.under)ctyDraw();getJSON('states1860.json').then(x=>{ST60=x;if(S.view==='states')stView()});
   if(S.bf)bndLoad().then(()=>paintNet());getJSON('net.json').then(n=>{if(!n)return;netInit(n);netDraw();draw()}).catch(()=>{});
   SIDE=side;otdCard();MORE=more;PPL=ppl;UNITS=uj.units;UCATS=uj.cats;SHIPS=ships;buildIndex();if($('gq').value.trim().length>1)search();
