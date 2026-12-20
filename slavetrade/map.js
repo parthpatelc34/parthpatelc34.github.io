@@ -28,6 +28,9 @@ const TOUR = [
   {y: 1866, t: 'In 1866 the last recorded voyage lands captives in Cuba. Over three and a half centuries, the ships in this database carried about 10.7 million people. Now explore on your own: drag the timeline, click a region’s ring, or hover any ship.', end: true},
 ];
 const SPEEDS = [[1 / 12, 'One month a second'], [0.25, 'A season a second'], [0.5, 'Half a year a second'], [1, 'A year a second'], [3, 'Three years a second'], [8, 'Eight years a second']];
+// vertical nudges (px) so crowded region labels do not overlap
+const LAB_LEFT = new Set([60400]);
+const LAB_DY = {60400: 16, 60500: -8, 60600: 8, 35100: 9, 36400: -5, 31300: -6};
 const COLOR_BY = {flag: 'Flag of the ship', afr: 'Where captives were taken', fate: 'Outcome for the captives'};
 
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => location.reload());
@@ -135,8 +138,8 @@ async function watchView(el, arg) {
     .attr('transform', n => `translate(${at(n)})`).attr('tabindex', 0).attr('role', 'button')
     .attr('aria-label', n => `${n.k === 'a' ? afrName(n.code) : regionName(n.code)}: follow only these voyages`);
   ring.append('circle').attr('r', n => nr(n.n));
-  ring.filter(n => n.n > d3.max(nodes, x => x.n) * 0.08).append('text').attr('class', 'mlab').attr('x', n => n.k === 'a' ? nr(n.n) + 4 : -nr(n.n) - 4)
-    .attr('dy', 4).attr('text-anchor', n => n.k === 'a' ? 'start' : 'end').text(n => n.k === 'a' ? afrName(n.code) : regionName(n.code));
+  ring.filter(n => n.n > d3.max(nodes, x => x.n) * 0.08).append('text').attr('class', 'mlab').attr('x', n => n.k === 'a' && !LAB_LEFT.has(n.code) ? nr(n.n) + 4 : -nr(n.n) - 4)
+    .attr('dy', n => 4 + (LAB_DY[n.code] || 0)).attr('text-anchor', n => n.k === 'a' && !LAB_LEFT.has(n.code) ? 'start' : 'end').text(n => n.k === 'a' ? afrName(n.code) : regionName(n.code));
   ring.on('click', (ev, n) => setFocus(focus && focus.code === n.code ? null : {kind: n.k, code: n.code}))
     .on('keydown', (ev, n) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setFocus(focus && focus.code === n.code ? null : {kind: n.k, code: n.code}); } })
     .on('mousemove', (ev, n) => showTip(ev, `<b>${esc(n.k === 'a' ? afrName(n.code) : regionName(n.code))}</b><br>${fmt(n.n)} people ${n.k === 'a' ? 'embarked here' : 'carried here'} in ${F.y0}–${F.y1}<br><i>Click to follow only these voyages</i>`))

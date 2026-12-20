@@ -201,3 +201,20 @@ ol.bans li{display:grid;grid-template-columns:3.4em 1fr;gap:8px;font-size:15px;p
 ol.bans b{font-family:"Libre Franklin",sans-serif;font-variant-numeric:tabular-nums}
 table.vt td:last-child{white-space:normal;max-width:none;min-width:8.5em;font-size:13px;line-height:1.3}
 table.vt td:nth-child(2){max-width:11em}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px 22px}
+.grid4 .story{margin:0;font-size:15px}
+.story h3{font-size:16px;margin:0 0 4px}
+.grid2>*>h3:first-child,.grid3>*>h3:first-child,.grid2>.fig>h3:first-child{margin-top:10px}
+#umeas{max-width:300px}
+@media(max-width:640px){
+  .wctl select{flex:1 1 40%;min-width:0;max-width:none}
+  table.vt th:nth-child(3),table.vt td:nth-child(3),table.vt th:nth-child(4),table.vt td:nth-child(4),table.vt th:nth-child(5),table.vt td:nth-child(5),table.vt th:nth-child(9),table.vt td:nth-child(9),table.vt th:nth-child(10),table.vt td:nth-child(10){display:none}
+  table.vt td{max-width:8.5em}
+  .bars .row{grid-template-columns:minmax(0,1fr) max-content;gap:2px 10px;margin:6px 0}
+  .bars .row>div{grid-column:1/-1;order:3}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat b{font-size:20px}
+}
+@media(max-width:640px){table.vt td:nth-child(2){max-width:7.5em}table.vt td:nth-child(6){max-width:6.5em}table.vt td,table.vt th{padding:6px 5px}}
+@media(max-width:900px){#side .foot{display:none}#side{padding:12px 10px 8px}}
+#filters[hidden]+*{padding-top:22px}

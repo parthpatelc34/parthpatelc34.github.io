@@ -31,13 +31,12 @@ async function usView(el, arg) {
   filterNote(V); $('#filters').hidden = true;
   el.insertAdjacentHTML('beforeend', `<p class="kicker">Slavery in the United States</p><h1>From 700,000 to four million</h1>
     <p class="lede">The first census, in 1790, counted 697,681 enslaved people. By 1860 there were 3,953,760, nearly one in every eight Americans. Fewer than 400,000 Africans had been landed in mainland North America by the slave ships; most enslaved Americans were born in the country, and slavery spread west with cotton.</p>
-    <div class="stats" id="ustats"></div>
-    <h2>The spread of slavery, county by county</h2>
     <div class="ctl"><button type="button" id="uplay" class="primary" aria-pressed="false">▶ Play</button>
       <span class="jumps" role="group" aria-label="Census year">${CENSUS.map(y => `<button type="button" class="chip" data-y="${y}" aria-pressed="false">${y}</button>`).join('')}</span>
       <select id="umeas" aria-label="Shade counties by">${Object.entries(MEASURES).map(([k, [l]]) => `<option value="${k}">${l}</option>`).join('')}</select></div>
     <div class="mapbox usmap" id="ubox"><div class="hud"><b id="uyr"></b><span id="ucnt"></span></div></div>
     <div id="ukey" class="ukey"></div>
+    <div class="stats" id="ustats"></div>
     <div class="grid2"><div id="ucty"><h3>A county</h3><p class="note">Hover a county for its figures; click to follow it through every census.</p></div><div id="utop"></div></div>
     <p class="note">County boundaries change with each census. Some independent cities, such as Richmond and Norfolk, have no outline here, so their people are missing from the map but counted in state totals. The census called free Black people “free colored”; before 1820 the category may include some Native Americans.</p>
     <div id="urest"></div>`);
@@ -54,7 +53,7 @@ async function usView(el, arg) {
     <div class="stat"><b>${fmt(o[2])}</b><span>free Black people in 1860</span></div>`;
 
   /* ---------- map ---------- */
-  const box = $('#ubox'), w = box.clientWidth || 900, h = Math.round(w < 640 ? w * 0.68 : Math.max(340, Math.min(w * 0.6, innerHeight - 150)));
+  const box = $('#ubox'), w = box.clientWidth || 900, h = Math.round(w < 640 ? w * 0.68 : Math.max(340, Math.min(w * 0.6, innerHeight - 260)));
   box.style.height = h + 'px'; box.style.aspectRatio = 'auto';
   const proj = d3.geoAlbers().fitExtent([[8, 8], [w - 8, h - 8]], {type: 'FeatureCollection', features: US.feats[1860].filter(f => d3.geoCentroid(f)[0] > -106)});
   const path = d3.geoPath(proj);

@@ -25,12 +25,11 @@ async function intraView(el, arg) {
   filterNote(V); $('#filters').hidden = true;
   el.insertAdjacentHTML('beforeend', `<p class="kicker">Within the Americas</p><h1>The second voyage</h1>
     <p class="lede">For many captives, landing in the Americas was not the end of the journey. Merchants re-sold them onward, from Jamaica to Cuba and the Spanish mainland, from Barbados to South Carolina, from Rio de Janeiro to the River Plate. These are the documented voyages of that second trade.</p>
-    <div class="stats" id="istats"></div>
-    <h2>Routes</h2>
     <div class="ctl"><button type="button" id="iplay" class="primary" aria-pressed="false">▶ Play</button>
       <span class="jumps" role="group" aria-label="Period">${IA_STEPS.map(([a, b], i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="false">${a}–${b - 1}</button>`).join('')}<button type="button" class="chip" data-i="all" aria-pressed="true">All years</button></span></div>
     <div class="mapbox" id="ibox"><div class="hud"><b id="iyr"></b><span id="icnt"></span></div></div>
     <p class="note">Line width is the number of people carried on a route; the arrowhead marks where they were landed. Circles are sized by people landed in each region. Hover a route or circle for figures; click a region to see only its routes. Positions are approximate region centres.</p>
+    <div class="stats" id="istats"></div>
     <div class="grid2"><div id="ireg"><h3>A region</h3><p class="note">Click a circle on the map.</p></div><div id="itop"></div></div>
     <div id="irest"></div>`);
   const D = await loadIA();
@@ -48,7 +47,7 @@ async function intraView(el, arg) {
     <div class="stat"><b>${big(sum(list.filter(v => R[v.br]?.[1] === 30000 && R[v.lr]?.[1] === 40000), v => v.emb))}</b><span>carried from Caribbean islands to the Spanish mainland</span></div>`;
 
   /* ---------- map ---------- */
-  const box = $('#ibox'), w = box.clientWidth || 900, h = Math.round(w < 640 ? w * 1.2 : Math.max(380, Math.min(w * 0.78, innerHeight - 150)));
+  const box = $('#ibox'), w = box.clientWidth || 900, h = Math.round(w < 640 ? w * 1.2 : Math.max(380, Math.min(w * 0.78, innerHeight - 250)));
   box.style.height = h + 'px'; box.style.aspectRatio = 'auto';
   const proj = d3.geoMercator().fitExtent([[10, 10], [w - 10, h - 10]], {type: 'MultiPoint', coordinates: [[-98, 46], [-30, 46], [-98, -36], [-30, -36]]});
   const svg = d3.select(box).insert('svg', ':first-child').attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img')
@@ -88,7 +87,7 @@ async function intraView(el, arg) {
     const g = gR.selectAll('g').data(regs, d => d.r).join(en => {
       const g = en.append('g').attr('class', 'rn').style('cursor', 'pointer');
       g.append('circle').attr('fill', css('--emb')).attr('fill-opacity', 0.35).attr('stroke', css('--ink')).attr('stroke-width', 0.8);
-      g.append('text').attr('font-size', 11).attr('text-anchor', 'middle').attr('fill', css('--ink')).attr('paint-order', 'stroke').attr('stroke', css('--water')).attr('stroke-width', 3);
+      g.append('text').attr('class', 'mlab').attr('text-anchor', 'middle');
       return g;
     }, up => up, ex => ex.remove())
       .attr('transform', d => `translate(${xy(d.r)})`).attr('opacity', d => !focus || d.r === focus || flows.some(f => f.a === d.r || f.b === d.r) ? 1 : 0.25)

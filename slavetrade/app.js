@@ -96,6 +96,7 @@ function route() {
   const fn = VIEWS[name] || VIEWS.map;
   const navName = name === 'voyage' ? 'voyages' : name === 'port' ? 'ports' : name;
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + navName ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  { const cur = document.querySelector('nav a[aria-current]'), nav = cur?.parentElement; if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2; }
   $('#filters').hidden = ['about', 'voyage'].includes(name);
   const el = $('#view');
   el.innerHTML = '';
@@ -227,14 +228,14 @@ function overview(el) {
   const p2 = fig(el, 'Taken, and landed alive', 'The gap between the two lines is the number who died on the Middle Passage, five years at a time.');
   p2.insertAdjacentHTML('beforebegin', legend([['Embarked in Africa', css('--emb')], ['Landed in the Americas', css('--dis')]]));
   lines(p2, [{name: 'Embarked', col: css('--emb'), pts: lr.map(d => [d[0], d[1], `${d[0] - 2}–${d[0] + 2}`])},
-             {name: 'Landed', col: css('--dis'), pts: lr.map(d => [d[0], d[2], `${d[0] - 2}–${d[0] + 2}`])}], {yf: yfmt, desc: 'Lines of embarked and landed per five years'});
+             {name: 'Landed', col: css('--dis'), pts: lr.map(d => [d[0], d[2], `${d[0] - 2}–${d[0] + 2}`])}], {yf: yfmt, desc: 'Lines of embarked and landed per five years', h: 220});
 
   // Findings computed from whatever is filtered.
   const dec = d3.rollups(list, v => sum(v, x => x.emb), v => bin(v.yr, 10)).sort((a, b) => b[1] - a[1])[0];
   const lb = d3.rollups(list, v => sum(v, x => x.dis), v => v.lb).filter(d => d[0]).sort((a, b) => b[1] - a[1]);
   const ar = d3.rollups(list.filter(v => v.br && v.br !== 60900), v => sum(v, x => x.emb), v => v.br).sort((a, b) => b[1] - a[1]);
   const after = list.filter(v => v.yr >= 1808);
-  el.insertAdjacentHTML('beforeend', `<h2>What the records show</h2><div class="grid2">
+  el.insertAdjacentHTML('beforeend', `<h2>What the records show</h2><div class="grid4">
     <div class="story"><h3>The busiest decade</h3><p>The ${dec[0]}s saw ${big(dec[1])} people embarked, more than any other decade in this selection.</p></div>
     ${lb[0] ? `<div class="story"><h3>Where most were taken</h3><p>${lb[0][0] === 30000 ? 'The ' : ''}${esc(broadName(lb[0][0]))} received ${pct(lb[0][1] / dis, 0)} of those who survived the crossing, ${big(lb[0][1])} people. <a href="#routes">See every route</a>.</p></div>` : ''}
     ${ar[0] ? `<div class="story"><h3>The largest source</h3><p>Of voyages whose African region is known, those from ${esc(afrName(ar[0][0]))} carried the most people: ${big(ar[0][1])}.</p></div>` : ''}
@@ -390,13 +391,14 @@ function people(el) {
   el.insertAdjacentHTML('beforeend', `<div class="stats"><div class="stat"><b>${pct(wavg(ch, 'child'), 0)}</b><span>were children, on ${fmt(ch.length)} voyages that counted ages</span></div>
     <div class="stat"><b>${pct(wavg(ma, 'male'), 0)}</b><span>were male, on ${fmt(ma.length)} voyages that counted sexes</span></div></div>`);
   const pts = k => QC.map(([a, b]) => { const vs = (k === 'child' ? ch : ma).filter(v => v.yr >= a && v.yr <= b); return [(a + b) / 2, vs.length >= 10 ? wavg(vs, k) : null, `${a}–${b}`, `${fmt(vs.length)} voyages`]; });
-  const p = fig(el, 'Children and males among captives, by period', 'Weighted by the number embarked. Periods with fewer than 10 counted voyages are left out. The share of children rose sharply in the 1800s.');
+  const gp = document.createElement('div'); gp.className = 'grid2'; el.append(gp);
+  const p = fig(gp, 'Children and males among captives, by period', 'Weighted by the number embarked. Periods with fewer than 10 counted voyages are left out. The share of children rose sharply in the 1800s.');
   p.insertAdjacentHTML('beforebegin', legend([['Children', css('--c4')], ['Male', css('--c1')]]));
-  lines(p, [{name: 'Children', col: css('--c4'), pts: pts('child')}, {name: 'Male', col: css('--c1'), pts: pts('male')}], {yf: d => pct(d, 0), ymax: 1, desc: 'Share of children and males by period'});
+  lines(p, [{name: 'Children', col: css('--c4'), pts: pts('child')}, {name: 'Male', col: css('--c1'), pts: pts('male')}], {yf: d => pct(d, 0), ymax: 1, desc: 'Share of children and males by period', w: 460});
   const ar = AFR.map(r => ({r, c: wavg(ch.filter(v => v.br === r), 'child'), m: wavg(ma.filter(v => v.br === r), 'male'), n: ch.filter(v => v.br === r).length})).filter(d => d.n >= 10);
-  el.insertAdjacentHTML('beforeend', `<h2>By African region</h2><div class="tablewrap"><table><thead><tr><th>Region of embarkation</th><th class="n">Children</th><th class="n">Male</th><th class="n">Voyages counted</th></tr></thead>
-    <tbody>${ar.map(d => `<tr><td>${esc(afrName(d.r))}</td><td class="n">${pct(d.c, 0)}</td><td class="n">${pct(d.m, 0)}</td><td class="n">${fmt(d.n)}</td></tr>`).join('')}</tbody></table></div>
-    <p class="note prose">For the names, ages and origins of some 90,000 individual Africans, taken from ships captured after abolition, see the <a href="https://www.slavevoyages.org/" rel="noopener">African Names Database</a> at SlaveVoyages.</p>`);
+  gp.insertAdjacentHTML('beforeend', `<div><h3>By African region</h3><div class="tablewrap"><table><thead><tr><th>Region of embarkation</th><th class="n">Children</th><th class="n">Male</th><th class="n">Voyages</th></tr></thead>
+    <tbody>${ar.map(d => `<tr><td>${esc(afrName(d.r))}</td><td class="n">${pct(d.c, 0)}</td><td class="n">${pct(d.m, 0)}</td><td class="n">${fmt(d.n)}</td></tr>`).join('')}</tbody></table></div></div>`);
+  el.insertAdjacentHTML('beforeend', `<p class="note prose">For the names, ages and origins of some 90,000 individual Africans, taken from ships captured after abolition, see the <a href="https://www.slavevoyages.org/" rel="noopener">African Names Database</a> at SlaveVoyages.</p>`);
 }
 
 /* ---------- resistance ---------- */
@@ -557,15 +559,17 @@ function sources(el) {
     'Ship records survive unevenly. For many voyages we know the ship and the year but not how many people were aboard. The database fills those gaps with imputed estimates, and this site labels them. Its editors estimate that the documented voyages account for more than four-fifths of everyone taken.');
   if (empty(el, list)) return;
   const pts = (f) => QC.map(([a, b]) => { const vs = list.filter(v => v.yr >= a && v.yr <= b); return [(a + b) / 2, vs.length ? vs.filter(f).length / vs.length : null, `${a}–${b}`, `${fmt(vs.length)} voyages`]; });
-  const p = fig(el, 'Share of voyages with a recorded figure, by period', 'Everything else in the totals is imputed.');
+  const emb = sum(list, v => v.emb), rec = sum(list.filter(v => v.embR != null), v => v.emb);
+  el.insertAdjacentHTML('beforeend', `<div class="stats"><div class="stat"><b>${pct(rec / emb, 0)}</b><span>of people embarked sailed on voyages with a recorded count</span></div>
+    <div class="stat"><b>${fmt(list.filter(v => v.emb == null).length)}</b><span>voyages with no estimate of people aboard (often the ship never reached Africa)</span></div></div>`);
+  const gs = document.createElement('div'); gs.className = 'grid2'; el.append(gs);
+  const p = fig(gs, 'Share of voyages with a recorded figure, by period', 'Everything else in the totals is imputed.');
   const S = [['Number embarked recorded', v => v.embR != null, '--c1'], ['Number landed recorded', v => v.disR != null, '--c7'], ['Length of crossing known', v => v.days != null, '--c3'], ['Ages counted', v => v.child != null, '--c4']];
   p.insertAdjacentHTML('beforebegin', legend(S.map(s => [s[0], css(s[2])])));
-  lines(p, S.map(s => ({name: s[0], col: css(s[2]), pts: pts(s[1])})), {yf: d => pct(d, 0), ymax: 1, desc: 'Share of voyages with recorded data'});
-  const emb = sum(list, v => v.emb), rec = sum(list.filter(v => v.embR != null), v => v.emb);
+  lines(p, S.map(s => ({name: s[0], col: css(s[2]), pts: pts(s[1])})), {yf: d => pct(d, 0), ymax: 1, desc: 'Share of voyages with recorded data', w: 460});
   const ns = d3.rollups(list, vs => vs.length, v => Math.min(v.nsrc, 6)).sort((a, b) => a[0] - b[0]);
-  el.insertAdjacentHTML('beforeend', `<div class="stats"><div class="stat"><b>${pct(rec / emb, 0)}</b><span>of people embarked sailed on voyages with a recorded count</span></div>
-    <div class="stat"><b>${fmt(list.filter(v => v.emb == null).length)}</b><span>voyages with no estimate of people aboard (often the ship never reached Africa)</span></div></div>
-    <h2>Sources per voyage</h2>${barList(ns.map(([k, n]) => ({label: k === 6 ? '6 or more sources' : `${k} source${k === 1 ? '' : 's'}`, v: n, note: 'voyages'})))}
+  gs.insertAdjacentHTML('beforeend', `<div><h3>Sources per voyage</h3><p class="note">How many archival sources each voyage record cites.</p>${barList(ns.map(([k, n]) => ({label: k === 6 ? '6 or more' : `${k} source${k === 1 ? '' : 's'}`, v: n, note: 'voyages'})))}</div>`);
+  el.insertAdjacentHTML('beforeend', `
     <h2>How the estimates work</h2><div class="prose"><p>Where a record lacks the number embarked or landed, the database imputes it from the average of similar voyages: same rig of vessel, period, flag and African region. Deaths are imputed as the difference between embarked and landed. The imputed totals here (${big(emb)} embarked) cover documented voyages only. The editors' separate <a href="https://www.slavevoyages.org/assessment/estimates" rel="noopener">Estimates</a> add the voyages that left no record, for a total of about 12.5 million embarked and 10.7 million landed.</p>
     <p>Counts by age and sex come from a few thousand voyages, mostly late in the trade, and may not represent the whole.</p></div>`);
 }
