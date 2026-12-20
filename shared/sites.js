@@ -17,7 +17,7 @@ window.SITES = [
    blurb: '36,108 documented voyages that carried enslaved Africans across the Atlantic, by route, flag, ship and the lives lost on the Middle Passage.',
    img: '/slavetrade/og.jpg'},
   {id: 'harrypotter', path: '/harrypotter/', title: 'The Wizarding World', years: 'Encyclopedia', group: 'Books',
-   blurb: 'A data-rich Harry Potter encyclopedia: 300 entries with every mention across the seven books, a floor-by-floor Hogwarts map, a character network and 168 of Rowling’s other Harry Potter writings.',
+   blurb: 'A data-rich Harry Potter encyclopedia: 318 entries with every mention across the seven books, a floor-by-floor Hogwarts map, a character network and 168 of Rowling’s other Harry Potter writings.',
    img: ''},
   {id: 'typing', path: '/typing/', title: 'Akshara Transliterator', years: 'Tool', group: 'Tools',
    blurb: 'Transliterate text between Latin letters and Indic scripts such as Devanagari, Gujarati and Telugu.',
