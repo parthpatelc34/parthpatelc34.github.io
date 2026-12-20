@@ -17,6 +17,7 @@ const css = v => rc(v);
 const FLAG_COL = {7: '--c1', 6: '--c4', 10: '--c3', 9: '--c5', 8: '--c6', 3: '--c7'};
 const flagCol = f => rc(FLAG_COL[f] || '--c8');
 // categorical palette; --c2 (red) is left out because red means deaths
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, dur = ms => RM ? 0 : ms;
 const PAL = ['--c1', '--c3', '--c4', '--c5', '--c6', '--c7', '--c8'];
 const SV = id => `https://www.slavevoyages.org/voyage/${id}/variables`;
 
@@ -52,7 +53,17 @@ async function load() {
   setupFilters();
   addEventListener('hashchange', route);
   route();
+  loadText();
 }
+/* Owners and sources arrive in a second, smaller file after the first page has drawn. */
+let textP = null, textReady = false;
+function loadText() {
+  return textP || (textP = fetch('data/voyages_text.json').then(r => r.json()).then(t => {
+    for (const k in t) for (let i = 0; i < V.length; i++) V[i][k] = t[k][i];
+    textReady = true;
+  }));
+}
+const NEEDS_TEXT = new Set(['voyages', 'voyage', 'ships']);
 
 /* ---------- filters ---------- */
 function setupFilters() {
@@ -104,6 +115,7 @@ function route() {
   const el = $('#view');
   el.innerHTML = '';
   hideTip();
+  if (NEEDS_TEXT.has(name) && !textReady) { el.innerHTML = '<p class="note">Loading…</p>'; const h = location.hash; loadText().then(() => { if (location.hash === h) route(); }); return; }
   fn(el, arg);
   if (route.done) { $('#main').focus({preventScroll: true}); scrollTo(0, 0); }
   route.done = true;
@@ -570,7 +582,7 @@ function abolition(el) {
   el.insertAdjacentHTML('beforeend', `<div class="stats"><div class="stat"><b>${fmt(list.filter(v => v.yr >= 1808).length)}</b><span>voyages from 1808 on</span></div>
     <div class="stat"><b>${big(sum(list.filter(v => v.yr >= 1808), v => v.emb))}</b><span>people embarked from 1808 on</span></div>
     <div class="stat"><b>${fmt(S.length)}</b><span>vessels seized and tried</span></div>
-    <div class="stat"><b>${fmt(sum(lib, v => v.dis))}</b><span>captives landed back in Africa, mostly at Freetown and St Helena</span></div></div>`);
+    <div class="stat"><b>${fmt(sum(lib, v => v.dis))}</b><span>captives from seized ships landed at Freetown, St Helena and other British ports</span></div></div>`);
   const rows = byBin(list.filter(v => v.yr >= 1780), 1, (vs, x) => ({x, 'Voyages that sailed': vs.filter(v => !supp(v)).length, 'Seized by anti-slavery patrols or courts': vs.filter(supp).length}));
   const keys = ['Voyages that sailed', 'Seized by anti-slavery patrols or courts'];
   const p = fig(el, 'Voyages each year, 1780 onward', 'Ticks mark the main bans. Hover a tick for the law.');
@@ -620,7 +632,7 @@ function about(el) {
   <li>Nothing here adds information that is not in the database. Mistakes in reading it are mine.</li></ul>
   <h2>Slavery in the United States</h2>
   <p>County and state figures for 1790–1860 come from the U.S. census as tabulated by the <a href="https://www.nhgis.org/" rel="noopener">National Historical Geographic Information System</a> (Steven Manson et al., IPUMS NHGIS, University of Minnesota), with county boundaries as prepared by Lincoln Mullen for <a href="https://github.com/lmullen/slavery-map" rel="noopener">The Spread of U.S. Slavery, 1790–1860</a> (doi:10.5281/zenodo.9825). The 1790 Southwest Territory figures and the official national totals are from the census returns as given in Wikipedia's articles on the 1790 census and on slavery in the United States. State totals are sums of counties; they match the official national totals exactly in some years and within 0.3% in all.</p>
-  <h2>Voyages within the Americas</h2><p>The “Within the Americas” view uses the <a href="https://www.slavevoyages.org/blog/downloads-intra-american" rel="noopener">Intra-American Slave Trade Database</a>, version 1.0 (2019), from SlaveVoyages, compiled by Alex Borucki and Gregory O’Malley: 11,521 voyages that carried enslaved people from one place in the Americas to another. It uses the same place codes and imputation methods as the trans-Atlantic database.</p>
+  <h2>Voyages within the Americas</h2><p>The “Within the Americas” view uses the <a href="https://www.slavevoyages.org/blog/downloads-intra-american" rel="noopener">Intra-American Slave Trade Database</a>, version 1.0, from SlaveVoyages, compiled by Alex Borucki and Gregory O’Malley: 11,521 voyages that carried enslaved people from one place in the Americas to another. It uses the same place codes and imputation methods as the trans-Atlantic database.</p>
   <h2>Named in the records</h2><p>The “Named in the records” view uses the <b>African Names Database</b> from SlaveVoyages (the <code>AfricanNamesDatabase.csv</code> download): 67,459 people registered by the Courts of Mixed Commission and other British courts at Freetown and Havana, with a few in the Bahamas and Jamaica, between 1819 and 1845, from records in the British National Archives (FO 84 and FO 313). 283 of its 299 ships match voyages in the trans-Atlantic database and are linked to them.</p>
   <h2>Words</h2><p>The sources were written by the traders and use their language. This site says “enslaved people” and “captives” for the people who were bought and sold, except when quoting the database's own labels.</p>
   <h2>Code</h2><p>The data files are built by <code>tools/build.py</code> (trans-Atlantic voyages), <code>tools/intra.py</code> (voyages within the Americas), <code>tools/names.py</code> (African names) and the scripts in <code>tools/us/</code> (census), as described in <code>tools/README.md</code>. The map uses Natural Earth land outlines. Charts use D3.</p>

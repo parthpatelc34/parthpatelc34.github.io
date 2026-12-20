@@ -79,10 +79,10 @@ async function intraView(el, arg) {
     const inn = new Map(d3.rollups(vs, g => sum(g, v => v.emb), v => v.lr)), out = new Map(d3.rollups(vs, g => sum(g, v => v.emb), v => v.br));
     gF.selectAll('path').data(flows, f => f.a + '>' + f.b).join(
       en => en.append('path').attr('fill', 'none').attr('stroke', css('--dis')).attr('stroke-linecap', 'round').attr('marker-end', 'url(#iarr)').attr('opacity', 0).attr('d', arc),
-      up => up, ex => ex.transition().duration(300).attr('opacity', 0).remove())
+      up => up, ex => ex.transition().duration(dur(300)).attr('opacity', 0).remove())
       .on('mousemove', (ev, f) => showTip(ev, `<b>${esc(rname(f.a))} → ${esc(rname(f.b))}</b><br>${fmt(f.n)} people embarked on ${fmt(f.k)} voyage${f.k > 1 ? 's' : ''}<br>${f.y0}${f.y1 > f.y0 ? '–' + f.y1 : ''}`))
       .on('mouseleave', hideTip)
-      .transition().duration(500).attr('d', arc).attr('stroke-width', f => Math.max(0.8, wid(f.n))).attr('opacity', f => f.n > maxFlow / 400 ? 0.55 : 0.3);
+      .transition().duration(dur(500)).attr('d', arc).attr('stroke-width', f => Math.max(0.8, wid(f.n))).attr('opacity', f => f.n > maxFlow / 400 ? 0.55 : 0.3);
     const regs = [...new Set(vs.flatMap(v => [v.br, v.lr]))].map(r => ({r, i: inn.get(r) || 0, o: out.get(r) || 0}));
     const g = gR.selectAll('g').data(regs, d => d.r).join(en => {
       const g = en.append('g').attr('class', 'rn').style('cursor', 'pointer');
@@ -93,7 +93,7 @@ async function intraView(el, arg) {
       .attr('transform', d => `translate(${xy(d.r)})`).attr('opacity', d => !focus || d.r === focus || flows.some(f => f.a === d.r || f.b === d.r) ? 1 : 0.25)
       .on('mousemove', (ev, d) => showTip(ev, `<b>${esc(rname(d.r))}</b><br>${fmt(d.i)} people brought in<br>${fmt(d.o)} people sent on`))
       .on('mouseleave', hideTip).on('click', (ev, d) => { focus = focus === d.r ? null : d.r; draw(); region(); });
-    g.select('circle').transition().duration(500).attr('r', d => Math.max(2.5, rad(d.i))).attr('stroke-width', d => d.r === focus ? 2.5 : 0.8);
+    g.select('circle').transition().duration(dur(500)).attr('r', d => Math.max(2.5, rad(d.i))).attr('stroke-width', d => d.r === focus ? 2.5 : 0.8);
     g.select('text').attr('y', d => -Math.max(2.5, rad(d.i)) - 3).text(d => d.r === focus || d.i + d.o > maxFlow * 0.8 ? rname(d.r) : '');
     $('#iyr').textContent = step === 'all' ? `${d3.min(list, v => v.yr)}–${d3.max(list, v => v.yr)}` : `${IA_STEPS[step][0]}–${IA_STEPS[step][1] - 1}`;
     $('#icnt').textContent = `${fmt(sum(sel, v => v.emb))} people on ${fmt(sel.length)} voyages${focus ? ' to or from ' + rname(focus) : ''}`;
@@ -147,7 +147,7 @@ async function intraView(el, arg) {
     </tbody></table></div>
     <p><button type="button" id="iall">Show all ${top.length}</button></p>
     <p class="note">* Estimated by SlaveVoyages where the record gives no count. ${fmt(local.length)} voyages moved people within a single region (for example, between two Jamaican ports) and ${fmt(list.length - drawable.length - local.length)} lack a known start or end; they are counted in the totals but not drawn. This database is younger and less complete than the trans-Atlantic one, so these figures are a floor, not an estimate of the whole trade.</p>
-    <p class="note">Source: <a href="https://www.slavevoyages.org/" target="_blank" rel="noopener">SlaveVoyages</a>, Intra-American Slave Trade Database, version 1.0 (2019), edited by Gregory O’Malley and Alex Borucki.</p>`);
+    <p class="note">Source: <a href="https://www.slavevoyages.org/" target="_blank" rel="noopener">SlaveVoyages</a>, Intra-American Slave Trade Database, version 1.0, compiled by Alex Borucki and Gregory O’Malley.</p>`);
   $('#iall').onclick = e => { rest.querySelectorAll('tr.more').forEach(r => r.hidden = false); e.target.remove(); };
 }
 VIEWS.intra = intraView;

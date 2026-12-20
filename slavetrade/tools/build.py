@@ -82,8 +82,12 @@ rows.sort(key=lambda x: (x[3] or 0, x[0]))
 
 # Columnar layout keeps the file small.
 cols = {c: [r[i] for r in rows] for i, c in enumerate(COLS)}
+# Owners and first sources are long text needed only on a few pages; the site loads them after first paint.
+text = {k: cols.pop(k) for k in ('own', 'src')}
 with open(os.path.join(OUT, 'voyages.json'), 'w') as f:
     json.dump(cols, f, separators=(',', ':'), ensure_ascii=False)
+with open(os.path.join(OUT, 'voyages_text.json'), 'w') as f:
+    json.dump(text, f, separators=(',', ':'), ensure_ascii=False)
 
 used_regions = {region_of_place(p) for p in used_places}
 lookup = {

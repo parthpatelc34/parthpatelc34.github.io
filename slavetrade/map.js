@@ -54,6 +54,7 @@ async function watchView(el, arg) {
         <div id="wleg"></div></div>
       <div class="grid2 wbelow"><div><h3 id="wseah">At sea now</h3><div id="wsea"></div></div><div id="wcard"><h3>A voyage</h3><p class="note">Click any ship on the map to pin its details here.</p></div></div>
       <p class="note" id="wnote"></p>
+      <p class="sr">The map animates ships crossing the Atlantic year by year. Use the Play button, or focus the year slider and use the arrow keys (Shift for ten years, Home and End for the first and last year). The figures in the corner give the year, ships at sea, and running totals. The other pages give the same data as tables.</p>
     </div>
     <p class="note">Keyboard: space plays or pauses; arrow keys move a year (with Shift, ten). Positions are the approximate centre of each region, spread slightly so ships do not overlap. Each ship sails on its recorded or estimated length of crossing. Times within a year are spread evenly, since most records give only the year.</p>`);
   if (empty(el, list)) return;
@@ -319,6 +320,7 @@ async function watchView(el, arg) {
   const key = e => {
     if (e.target.closest('input,select,textarea') || !document.body.contains(box)) return;
     if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); playing ? pause() : play(); }
+    else if ((e.key === 'Home' || e.key === 'End') && e.target.id === 'tl') { e.preventDefault(); pause(); seek(e.key === 'Home' ? F.y0 : F.y1); }
     else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pause(); seek(Math.floor(t) + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 10 : 1)); }
   };
   addEventListener('keydown', key);

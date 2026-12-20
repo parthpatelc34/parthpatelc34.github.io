@@ -1,6 +1,8 @@
 # Building the data files
 
-## Voyages (`data/voyages.json`, `data/lookup.json`)
+## Voyages (`data/voyages.json`, `data/voyages_text.json`, `data/lookup.json`)
+
+Owners and first-cited sources go in `voyages_text.json`, which the site loads after the first page has drawn.
 
 ```
 python build.py /path/to/tastdb-exp-2020.sav    # needs pyreadstat and pandas
@@ -35,3 +37,11 @@ python3 tools/intra.py /path/to/I-Am1.0.csv /path/to/I-Am1.0.sav
 ```
 
 The .sav is read only for place names (needs `pyreadstat`). Region coordinates come from `REGION_AT` in `build.py`, plus four inland regions set in `intra.py`.
+
+## Named in the records (`data/names.json`)
+
+From the SlaveVoyages African Names Database, downloaded as `AfricanNamesDatabase.csv` from the SlaveVoyages downloads page (legacy.slavevoyages.org/resources/downloads):
+
+    python -I tools/names.py path/to/AfricanNamesDatabase.csv
+
+It groups the 67,459 people by voyage id, which links them to the trans-Atlantic voyages where the id matches (283 of 299 ships).

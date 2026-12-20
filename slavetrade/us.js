@@ -57,7 +57,8 @@ async function usView(el, arg) {
   box.style.height = h + 'px'; box.style.aspectRatio = 'auto';
   const proj = d3.geoAlbers().fitExtent([[8, 8], [w - 8, h - 8]], {type: 'FeatureCollection', features: US.feats[1860].filter(f => d3.geoCentroid(f)[0] > -106)});
   const path = d3.geoPath(proj);
-  const svg = d3.select(box).insert('svg', ':first-child').attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img');
+  const svg = d3.select(box).insert('svg', ':first-child').attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img')
+    .attr('aria-label', 'Map of U.S. counties shaded by enslaved population for the chosen census year. The tables below give the same figures by state.');
   const root = svg.append('g'), gC = root.append('g'), gS = root.append('path').attr('class', 'usst');
   const lo = rc('--land');
   const ramp = cs => d3.interpolateRgbBasis([lo, ...cs]);

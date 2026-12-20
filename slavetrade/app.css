@@ -36,7 +36,7 @@ nav .sep{height:1px;background:#3f4855;margin:8px 6px}
 #side .foot a{color:#d8dbe0}
 #sres{list-style:none;margin:-6px 0 10px;padding:0;background:#fff;border-radius:8px;max-height:60vh;overflow:auto}
 #sres li a{display:block;padding:7px 10px;color:#1c1d1f;text-decoration:none;font-size:14px;border-bottom:1px solid #e5e2db}
-#sres li a:hover,#sres li a:focus{background:#f1efea}
+#sres li a:hover,#sres li a:focus{background:var(--panel)}
 #sres li small{display:block;color:#6b6a66;font-size:12px}
 main{min-width:0;padding:0 clamp(14px,3vw,40px) 60px;outline:none}
 @media(max-width:900px){.layout{grid-template-columns:1fr}#side{position:static;height:auto}nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{flex:none}nav .sep,nav .grp{display:none}#side .brand span{display:none}}
@@ -240,3 +240,6 @@ section.named{margin-top:22px}
 table.nt td{white-space:nowrap}
 table.nt td:nth-child(4){white-space:normal;min-width:8em}
 @media (max-width:640px){table.nt th:nth-child(6),table.nt td:nth-child(6),table.nt th:nth-child(7),table.nt td:nth-child(7){display:none}}
+.skip{position:absolute;left:8px;top:-60px;z-index:50;background:var(--sel);color:var(--bg);padding:8px 14px;border-radius:6px;font:700 14px "Libre Franklin",sans-serif}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
