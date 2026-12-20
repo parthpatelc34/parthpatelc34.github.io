@@ -64,7 +64,7 @@ h3{font-size:15px;margin:22px 0 6px;text-transform:uppercase;letter-spacing:.06e
 .card .regs{font-size:14px;columns:2;column-gap:16px;margin:6px 0 0;padding:0;list-style:none}.card .regs li{break-inside:avoid}
 .x{float:right;min-height:28px;padding:2px 10px}
 .note{font-size:13px;color:var(--mute)}
-footer.bar{grid-column:1;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:10px 14px;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg)}
+footer.bar{grid-column:1;display:grid;grid-template-columns:auto auto minmax(180px,1fr) minmax(0,max-content);align-items:center;gap:10px 14px;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg)}
 .tabs{display:flex;gap:4px}.tabs button{padding:6px 10px}
 #slider{width:100%;accent-color:var(--hl)}
 .opts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}.opts label{display:flex;gap:5px;align-items:center;font-weight:600;cursor:pointer}

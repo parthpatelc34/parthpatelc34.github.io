@@ -201,7 +201,7 @@ function readHash(){const h=new URLSearchParams(location.hash.slice(1));const t=
   const dd=h.get('d');if(r==null&&dd&&/^\d{1,2}$/.test(dd)&&D){const p=D.phases.find(p=>p.t>=(+dd-1)*1440)||D.phases[D.phases.length-1];r=p.t}return{t:r,u}}
 
 /* ---------- init ---------- */
-const BATTLES=[['antietam','Antietam'],['chickamauga','Chickamauga'],['franklin','Franklin'],['gettysburg','Gettysburg'],['shiloh','Shiloh'],['stonesriver','Stones River'],['vicksburg','Vicksburg']];
+const BATTLES=[['antietam','Antietam'],['bullrun','First Bull Run'],['chancellorsville','Chancellorsville'],['chickamauga','Chickamauga'],['franklin','Franklin'],['fredericksburg','Fredericksburg'],['gettysburg','Gettysburg'],['shiloh','Shiloh'],['spotsylvania','Spotsylvania Court House'],['stonesriver','Stones River'],['vicksburg','Vicksburg']];
 const BNAME=(()=>{const b=window.BV||new URLSearchParams(location.search).get('b');return /^[a-z]{3,24}$/.test(b||'')?b:'gettysburg'})();
 $('others').innerHTML+=BATTLES.filter(b=>b[0]!==BNAME).map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('');
 $('others').onchange=e=>{if(e.target.value)location.href=e.target.value+'.html'};
