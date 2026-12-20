@@ -1,0 +1,9 @@
+SELECT ?b ?bLabel ?bDescription ?coord ?start ?end ?pt ?typeLabel ?art WHERE {
+  VALUES ?cls { wd:Q178561 wd:Q645883 wd:Q3199915 wd:Q188055 wd:Q1261499 wd:Q831663 wd:Q2001676 wd:Q2380335 wd:Q1371150 wd:Q15766539 wd:Q124757 wd:Q891854 wd:Q1323212 wd:Q61509 }
+  ?b wdt:P31 ?cls ; wdt:P625 ?coord . BIND(?cls AS ?type)
+  { ?b wdt:P580 ?d } UNION { ?b wdt:P585 ?d }
+  FILTER(?d >= "1937-07-01"^^xsd:dateTime && ?d <= "1945-09-30"^^xsd:dateTime)
+  OPTIONAL { ?b wdt:P580 ?start } OPTIONAL { ?b wdt:P582 ?end } OPTIONAL { ?b wdt:P585 ?pt }
+  OPTIONAL { ?art schema:about ?b ; schema:isPartOf <https://en.wikipedia.org/> }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,de,ru,fr,pl,ja,zh,it". }
+}

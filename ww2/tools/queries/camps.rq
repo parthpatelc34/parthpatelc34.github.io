@@ -1,0 +1,9 @@
+SELECT ?c (SAMPLE(?l) AS ?cLabel) (SAMPLE(?ds) AS ?cDescription) (SAMPLE(?co) AS ?coord) (GROUP_CONCAT(DISTINCT STRAFTER(STR(?t),"entity/")) AS ?ts) (MIN(?s) AS ?start) (MAX(?e) AS ?end) (MAX(?dd) AS ?deaths) (SAMPLE(?cl) AS ?ctryLabel) (SAMPLE(?a) AS ?art) WHERE {
+  VALUES ?t { wd:Q153813 wd:Q328468 wd:Q2583015 wd:Q124126697 wd:Q1070290 wd:Q708586 wd:Q469364 wd:Q1719244 wd:Q5996900 wd:Q152081 }
+  ?c wdt:P31 ?t ; wdt:P625 ?co .
+  OPTIONAL { ?c rdfs:label ?l FILTER(LANG(?l)="en") }
+  OPTIONAL { ?c schema:description ?ds FILTER(LANG(?ds)="en") }
+  OPTIONAL { ?c wdt:P571 ?s } OPTIONAL { ?c wdt:P576 ?e } OPTIONAL { ?c wdt:P1120 ?dd }
+  OPTIONAL { ?c wdt:P17 ?ct . ?ct rdfs:label ?cl FILTER(LANG(?cl)="en") }
+  OPTIONAL { ?a schema:about ?c ; schema:isPartOf <https://en.wikipedia.org/> }
+} GROUP BY ?c

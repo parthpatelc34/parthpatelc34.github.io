@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Second World War, day by day: a map of every front, 1937–1945</title>
+<meta name="description" content="Watch the Second World War unfold day by day on a world map: the fronts and occupied territory, thousands of battles, massacres and ship sinkings, the camps of the Holocaust, war production, losses by country, scroll-driven stories and the principal battles with both sides' strengths and losses.">
+<meta property="og:type" content="website"><meta property="og:title" content="Six years of world war, one day at a time"><meta property="og:description" content="A playable map and data library of the Second World War, 1937–1945."><meta property="og:site_name" content="Wars, one fight at a time"><meta property="og:url" content="https://parthpatelc34.github.io/ww2/"><meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://parthpatelc34.github.io/ww2/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231d3557%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2214%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%23ffc23d%22 font-family=%22sans-serif%22%3EII%3C/text%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem('ww2-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>/*CSS*/</style>
+</head>
+<body>
+<button class="skip" id="skip">Skip to the content</button>
+<div id="topbar"><button id="menub" aria-expanded="false" aria-controls="side">Menu</button><b>Second World War data</b></div>
+<div id="scrim" hidden></div>
+<div id="side">
+<header><div class="wrap">
+<h1>Six years of world war, one day at a time</h1>
+<p>The Second World War, 1937–1945: <span id="hcount">thousands of</span> battles, operations, massacres and ship sinkings on a world map, with the fronts, the occupied lands, the camps, the armies' production and every country's losses.</p>
+<div class="gs" role="search"><input id="gq" type="search" autocomplete="off" placeholder="Search everything…" aria-label="Search everything" aria-controls="gres" aria-expanded="false"><ul id="gres" role="listbox" hidden></ul></div>
+<nav aria-label="Views">
+<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#campaigns">Campaigns</a><a href="#countries">Countries</a><a href="#people">People</a><a href="#navy">The war at sea</a><a href="#air">The air war</a><a href="#holocaust">The Holocaust</a><a href="#arsenal">Arsenals</a><a href="#losses">Losses</a><a href="#patterns">Who won, and why</a><a href="#sources">How sure are we?</a><a href="#events">All events</a><a href="#today">The war today</a><a href="#day">On this day</a><a href="#library">Data library</a><a href="#about">About the data</a><a href="../civilwar/">The Civil War →</a>
+</nav>
+</div></header>
+<div class="gbar"><div class="wrap">
+<section class="fg" aria-labelledby="fh1"><div class="fgh"><h2 id="fh1" class="gh">Filter every view</h2><button id="gclr" class="lnkb" hidden>Clear</button></div>
+<div class="fr2"><select id="gth" aria-label="Theater"><option value="">All theaters</option></select>
+<select id="gyr" aria-label="Year"><option value="">All years</option><option>1937</option><option>1938</option><option>1939</option><option>1940</option><option>1941</option><option>1942</option><option>1943</option><option>1944</option><option>1945</option></select></div>
+<span class="note gn" id="gnote" aria-live="polite"></span></section>
+<section class="fg" aria-labelledby="fh2"><h2 id="fh2" class="gh">On the maps</h2>
+<label><input type="checkbox" id="lyterr" checked> Who held what</label>
+<label><input type="checkbox" id="lyfront" checked> Front lines</label>
+<label><input type="checkbox" id="lyev" checked> Battles and operations</label>
+<label><input type="checkbox" id="lyatr" checked> Massacres and atrocities</label>
+<label><input type="checkbox" id="lyship" checked> Ships sunk</label>
+<label><input type="checkbox" id="lycamp" checked> Camps</label>
+<label title="Fade every position that is estimated from the place named rather than recorded"><input type="checkbox" id="lysure"> Fade guessed positions</label>
+</section>
+<section class="fg" aria-labelledby="fh3"><h2 id="fh3" class="gh">This page</h2>
+<select id="theme" aria-label="Colour scheme"><option value="">Match the system</option><option value="light">Light</option><option value="dark">Dark</option></select>
+<button id="share" class="snapb">Copy a link to this view</button>
+</section>
+</div></div>
+</div>
+<main id="main" tabindex="-1"><p class="loading band">Loading the war…</p></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>/*JS*/</script>
+</body>
+</html>

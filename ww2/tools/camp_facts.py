@@ -1,0 +1,27 @@
+# Dates and death tolls for the principal camps and ghettos (USHMM Holocaust Encyclopedia; Hilberg; Wikipedia).
+# name -> (kind, opened, closed/liberated, deaths, note)
+FACTS = {
+ 'Auschwitz': ('E', '1940-05-20', '1945-01-27', 1100000, 'About 1.1 million murdered, about one million of them Jews (USHMM).'),
+ 'Auschwitz II-Birkenau concentration camp': ('E', '1941-10-08', '1945-01-27', None, 'Part of the Auschwitz complex; deaths are counted under Auschwitz.'),
+ 'Treblinka extermination camp': ('E', '1942-07-23', '1943-10-19', 900000, 'Between 870,000 and 925,000 murdered (USHMM).'),
+ 'Sobibór Extermination Camp': ('E', '1942-05-16', '1943-10-14', 170000, 'At least 170,000 murdered; estimates run to 250,000.'),
+ 'Belzec extermination camp': ('E', '1942-03-17', '1942-12-31', 434508, 'About 434,500 murdered (Höfle telegram).'),
+ 'Chełmno extermination camp': ('E', '1941-12-08', '1945-01-18', 172000, 'At least 152,000–172,000 murdered; the camp worked in 1941–43 and again in 1944–45.'),
+ 'Lublin-Majdanek concentration camp': ('E', '1941-10-01', '1944-07-22', 78000, 'About 78,000 dead, 59,000 of them Jews (Majdanek State Museum).'),
+ 'Maly\xa0Trostenets': ('E', '1942-05-10', '1944-06-30', 60000, 'Estimates range from 60,000 to over 200,000.'),
+ 'Dachau concentration camp': ('C', '1933-03-22', '1945-04-29', 41500, 'At least 41,500 dead.'),
+ 'Buchenwald concentration camp': ('C', '1937-07-15', '1945-04-11', 56000, 'About 56,000 dead.'),
+ 'Sachsenhausen concentration camp': ('C', '1936-07-12', '1945-04-22', 30000, 'Tens of thousands dead; estimates around 30,000 or more.'),
+ 'Ravensbrück concentration camp': ('C', '1939-05-15', '1945-04-30', 30000, 'The main women’s camp; perhaps 30,000 dead.'),
+ 'Mauthausen concentration camp': ('C', '1938-08-08', '1945-05-05', 90000, 'About 90,000 dead in Mauthausen and its subcamps.'),
+ 'Bergen-Belsen concentration camp': ('C', '1940-04-01', '1945-04-15', 50000, 'About 50,000 dead, including Anne Frank; 13,000 more died after liberation.'),
+ 'Neuengamme concentration camp': ('C', '1938-12-13', '1945-05-04', 42900, 'At least 42,900 dead.'),
+ 'Flossenbürg concentration camp': ('C', '1938-05-03', '1945-04-23', 30000, 'About 30,000 dead.'),
+ 'Gross-Rosen concentration camp': ('C', '1940-08-02', '1945-02-13', 40000, 'About 40,000 dead.'),
+ 'Stutthof concentration camp': ('C', '1939-09-02', '1945-05-09', 65000, 'About 63,000–65,000 dead.'),
+ 'Natzweiler-Struthof concentration camp': ('C', '1941-05-21', '1944-11-23', 22000, 'About 22,000 dead in the camp and its subcamps.'),
+ 'Theresienstadt Ghetto and concentration camp': ('G', '1941-11-24', '1945-05-08', 33000, 'About 33,000 died in the ghetto; 88,000 more were deported to their deaths.'),
+ 'Jasenovac concentration camp': ('E', '1941-08-01', '1945-04-22', 83000, 'Run by the Ustaše; about 77,000–100,000 murdered, Serbs, Jews and Roma above all.'),
+ 'Warsaw Ghetto': ('G', '1940-10-12', '1943-05-16', 92000, 'About 92,000 died of hunger and disease inside; some 300,000 were deported to Treblinka in 1942.'),
+ 'Łódź Ghetto': ('G', '1940-02-08', '1944-08-29', 43500, 'About 43,500 died inside; the rest were deported to Chełmno and Auschwitz.'),
+}

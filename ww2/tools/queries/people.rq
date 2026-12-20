@@ -1,0 +1,7 @@
+SELECT ?h ?hLabel ?hDescription ?born ?died ?ctryLabel ?img ?sl ?art WHERE {
+  ?h wdt:P607 wd:Q362 ; wdt:P31 wd:Q5 ; wikibase:sitelinks ?sl .
+  FILTER(?sl >= 25)
+  OPTIONAL { ?h wdt:P569 ?born } OPTIONAL { ?h wdt:P570 ?died } OPTIONAL { ?h wdt:P27 ?ctry } OPTIONAL { ?h wdt:P18 ?img }
+  OPTIONAL { ?art schema:about ?h ; schema:isPartOf <https://en.wikipedia.org/> }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}

@@ -1,0 +1,8 @@
+SELECT ?b ?bLabel ?bDescription ?coord ?start ?end ?pt ?typeLabel ?partofLabel ?partof ?art WHERE {
+  { ?b wdt:P361+ wd:Q362 } UNION { ?b wdt:P607 wd:Q362 } UNION { ?b wdt:P361/wdt:P607 wd:Q362 }
+  ?b wdt:P625 ?coord .
+  OPTIONAL { ?b wdt:P580 ?start } OPTIONAL { ?b wdt:P582 ?end } OPTIONAL { ?b wdt:P585 ?pt }
+  OPTIONAL { ?b wdt:P31 ?type } OPTIONAL { ?b wdt:P361 ?partof }
+  OPTIONAL { ?art schema:about ?b ; schema:isPartOf <https://en.wikipedia.org/> }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
