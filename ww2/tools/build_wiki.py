@@ -68,10 +68,11 @@ items = {}
 for r in J('items.json'):
     if not (r.get('start') or r.get('pt')): continue
     items[r['q']] = r
-for x in B('ev2.json'):
+import os
+for x in [y for f in ('ev2.json', 'ev3.json', 'ev4.json') if os.path.exists(RAW / f) for y in B(f)]:
     q = x['b']['value'].rsplit('/', 1)[1]
     r = items.setdefault(q, {'q': q, 'n': x['bLabel']['value'], 'types': [], 'partof': []})
-    for k, kk in (('bDescription', 'bDescription'), ('coord', 'coord'), ('start', 'start'), ('end', 'end'), ('pt', 'pt'), ('art', 'art')):
+    for k, kk in (('bDescription', 'bDescription'), ('coord', 'coord'), ('lcoord', 'lcoord'), ('start', 'start'), ('end', 'end'), ('pt', 'pt'), ('art', 'art')):
         if kk in x: r.setdefault(k, x[kk]['value'])
     if 'typeLabel' in x and x['typeLabel']['value'] not in r['types']: r['types'].append(x['typeLabel']['value'])
 rows = []
@@ -82,8 +83,13 @@ for q, r in items.items():
     s = day(r.get('start') or r.get('pt')); e = day(r.get('end')) or s
     if not s or s < '1937-07-01' or s > '1945-09-30': continue
     if e < s: e = s
-    la, lo = coord(r.get('coord'))
+    la, lo = coord(r.get('coord')); ap = None
+    if la is None: la, lo = coord(r.get('lcoord')); ap = 1
     if la is None: continue
+    # not part of WWII: Spanish Civil War, Arab revolt in Palestine
+    if 36 < la < 44 and -10 < lo < 4 and s < '1939-04-02': continue
+    if 29 < la < 34 and 34 < lo < 36 and s < '1939-09-01': continue
+    if re.search(r'Spanish Civil War|Arab revolt|Arab Revolt', (r.get('bDescription') or '') + r['n']): continue
     dead = None
     for v in evx[q].get('P1120', []):
         try: v = float(v); dead = max(dead or 0, v)
@@ -92,7 +98,7 @@ for q, r in items.items():
     th = theater(la, lo, s)
     desc = extract(r.get('art')) or (r.get('bDescription') or '')
     camp = (r.get('partof') or [None])[0]
-    rows.append([q, r['n'], s, e if e != s else None, la, lo, k, th, int(dead) if dead else None, r.get('art'), desc, camp, None, (evx[q].get('P18') or [None])[0]])
+    rows.append([q, r['n'], s, e if e != s else None, la, lo, k, th, int(dead) if dead else None, r.get('art'), desc, camp, ap, (evx[q].get('P18') or [None])[0]])
 rows.sort(key=lambda r: r[2])
 cols = ['q', 'n', 's', 'e', 'la', 'lo', 'k', 'th', 'dead', 'wiki', 'desc', 'camp', 'ap', 'img']
 json.dump({'cols': cols, 'rows': rows}, open(OUT / 'events.json', 'w'), separators=(',', ':'), ensure_ascii=False)

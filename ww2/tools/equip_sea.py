@@ -75,7 +75,7 @@ SEA = [
 ("Akizuki-class destroyer", "JPN", DD, 1942, 12, dict(weight_t=2700), "8 x 10 cm AA", "AA destroyers.", "Akizuki-class destroyer"),
 ("I-15-class (Type B1) submarine", "JPN", SS, 1940, 20, dict(weight_t=2584), "6 tubes, floatplane", "I-19 sank Wasp; I-26 hit Saratoga.", "Type B1 submarine"),
 ("I-400-class submarine", "JPN", SS, 1944, 3, dict(weight_t=5223), "3 Seiran bombers", "Largest submarines of the war.", "I-400-class submarine"),
-("Type 93 torpedo (Long Lance)", "JPN", RK := "rocket/missile", 1935, None, dict(range_km=40), "61 cm oxygen torpedo, 490 kg warhead", "Best torpedo of the war, decisive in night actions off Guadalcanal.", "Type 93 torpedo"),
+("Type 93 torpedo (Long Lance)", "JPN", "rocket/missile", 1935, None, dict(range_km=40), "61 cm oxygen torpedo, 490 kg warhead", "Best torpedo of the war, decisive in night actions off Guadalcanal.", "Type 93 torpedo"),
 ("Kaiten", "JPN", SS, 1944, [420, 420], dict(), "manned torpedo, 1,550 kg", "Suicide torpedo submarines.", "Kaiten"),
 ("Shin'yō suicide motorboat", "JPN", ES, 1944, 6197, dict(), "explosive charge", "Suicide boats.", "Shinyo (suicide boat)"),
 # Italy, France, USSR, others
