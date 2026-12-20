@@ -10,7 +10,7 @@ const BOOKC = ['#7f0909', '#1a6b3c', '#5b3a8a', '#b8860b', '#1f3f8f', '#2f6f6f',
 const tip = document.createElement('div'); tip.className = 'tip'; document.body.appendChild(tip);
 document.addEventListener('mousemove', e => { const t = e.target.closest('[data-tip]'); if (t) { tip.style.display = 'block'; tip.textContent = t.dataset.tip; tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px'; } else tip.style.display = 'none'; });
 
-fetch('data.json').then(r => r.json()).then(d => {
+fetch('data.json?v=2').then(r => r.json()).then(d => {
   D = d; D.entities.forEach((e, ix) => { e.ix = ix; e.slug = slug(e.name); BYSLUG[e.slug] = e; e.books = [1, 2, 3, 4, 5, 6, 7].map(b => D.chapters.reduce((s, c, i) => s + (c.b === b ? e.per[i] : 0), 0)); });
   D.totalWords = D.books.reduce((s, b) => s + b.words, 0);
   window.addEventListener('hashchange', route); route();
@@ -107,7 +107,7 @@ function entity(s) {
   <h2>Most connected entries</h2><p class="muted">Ranked by how often they share chapters with ${esc(e.name)}.</p>
   ${Object.entries(CATS).map(([k, v]) => { const r = rel.filter(x => x.o.cat === k).slice(0, 8); return r.length ? `<p><b>${v}:</b> ${r.map(x => link(x.o)).join(' · ')}</p>` : ''; }).join('')}
   <h2 id="mentions">Every mention (${fmt(e.total)})</h2><div id="mx" class="muted">Loading mentions…</div>`);
-  fetch('m/' + e.ix + '.json').then(r => r.json()).then(d => mentions(e, d));
+  fetch('m/' + e.ix + '.json?v=2').then(r => r.json()).then(d => mentions(e, d));
 }
 function mentions(e, d) {
   const st = { book: 0, with: -1, ch: -1, shown: 150 }, box = $('#mx'); if (!box) return;
