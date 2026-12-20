@@ -524,11 +524,11 @@ function flagsView(el) {
   // periods are uneven, so draw them as equal-width columns
   const {svg, g, W, H} = frame(p, {h: 300});
   svg.attr('aria-label', 'Share by flag and period');
-  const x = d3.scaleBand().domain(QC.map(q => q[0] + '–' + String(q[1]).slice(2))).range([0, W]).padding(.12), y = d3.scaleLinear().range([H, 0]);
+  const x = d3.scaleBand().domain(QC.map(q => q[0] + '–' + (W < 500 ? String(q[1]).slice(2) : q[1]))).range([0, W]).padding(.12), y = d3.scaleLinear().range([H, 0]);
   d3.stack().keys(keys)(rows).forEach((s, i) => g.append('g').attr('fill', fcols[i]).selectAll('rect').data(s).join('rect')
     .attr('x', (d, j) => x(x.domain()[j])).attr('width', x.bandwidth()).attr('y', d => y(d[1])).attr('height', d => y(d[0]) - y(d[1]))
     .on('mousemove', (ev, d) => showTip(ev, `<b>${esc(s.key)}</b><br>${pct(d[1] - d[0], 0)} of people embarked`)).on('mouseleave', hideTip));
-  g.append('g').attr('class', 'axis').attr('transform', `translate(0,${H})`).call(d3.axisBottom(x)).selectAll('text').attr('font-size', 10);
+  g.append('g').attr('class', 'axis').attr('transform', `translate(0,${H})`).call(d3.axisBottom(x)).selectAll('text').attr('font-size', 11);
   g.append('g').attr('class', 'axis').call(d3.axisLeft(y).ticks(5).tickFormat(d => pct(d, 0)));
   el.insertAdjacentHTML('beforeend', `<div class="tablewrap"><table><thead><tr><th>Flag</th><th class="n">Voyages</th><th class="n">Embarked</th><th class="n">Share</th><th class="n">Landed</th><th class="n">Died before landing</th><th class="n">Years</th></tr></thead><tbody>
     ${fl.map(([f, d]) => `<tr><td>${esc(flagName(f))}</td><td class="n">${fmt(d.n)}</td><td class="n">${fmt(d.e)}</td><td class="n">${pct(d.e / E)}</td><td class="n">${fmt(d.d)}</td><td class="n">${d.e ? pct((d.e - d.d) / d.e) : '–'}</td><td class="n">${d.y0}–${d.y1}</td></tr>`).join('')}</tbody></table></div>
