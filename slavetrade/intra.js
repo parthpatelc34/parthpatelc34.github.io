@@ -128,7 +128,7 @@ async function intraView(el, arg) {
 
   /* ---------- charts and table ---------- */
   const rest = $('#irest');
-  const keys = [30000, 40000, 20000, 50000, 80000], cols = ['--c1', '--c2', '--c3', '--c4', '--c8'].map(css);
+  const keys = [30000, 40000, 20000, 50000, 80000], cols = ['--c1', '--c6', '--c3', '--c4', '--c8'].map(css);
   stackBars(fig(rest, 'People embarked on voyages within the Americas, by where they were landed', 'Five-year periods. Voyages with no known landing place are grouped as Other.'),
     byBin(list, 5, (vs, x) => Object.assign({x}, Object.fromEntries(keys.map(k => [IA_BROAD[k], sum(vs.filter(v => (R[v.lr]?.[1] || 80000) === k), v => v.emb)])))),
     keys.map(k => IA_BROAD[k]), cols, {desc: 'Stacked bars of people embarked on intra-American voyages by five-year period and destination'});

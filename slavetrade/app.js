@@ -9,8 +9,15 @@ const fmt = n => n == null || isNaN(n) ? '–' : nf.format(Math.round(n));
 const pct = (n, d = 1) => n == null || !isFinite(n) ? '–' : (n * 100).toFixed(d) + '%';
 const big = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 1 : 2) + ' million' : fmt(n);
 const sum = (a, f) => a.reduce((s, x) => s + (f(x) || 0), 0);
-const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
-const PAL = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c6', '--c7', '--c8'];
+// Canvas cannot read light-dark() colours: resolve any CSS colour to rgb() through a probe element.
+const rc = (() => { const p = document.createElement('i'); p.style.display = 'none'; const m = new Map();
+  return v => { if (m.has(v)) return m.get(v); if (!p.isConnected) document.body.append(p); p.style.color = v.startsWith('--') ? `var(${v})` : v; const c = getComputedStyle(p).color; m.set(v, c); return c; }; })();
+const css = v => rc(v);
+// One colour per flag everywhere on the site. Red is kept for deaths.
+const FLAG_COL = {7: '--c1', 6: '--c4', 10: '--c3', 9: '--c5', 8: '--c6', 3: '--c7'};
+const flagCol = f => rc(FLAG_COL[f] || '--c8');
+// categorical palette; --c2 (red) is left out because red means deaths
+const PAL = ['--c1', '--c3', '--c4', '--c5', '--c6', '--c7', '--c8'];
 const SV = id => `https://www.slavevoyages.org/voyage/${id}/variables`;
 
 let V = [], L = null, LAND = null;
@@ -109,6 +116,8 @@ const hideTip = () => { $('#tip').hidden = true; };
 
 /* ---------- chart helpers ---------- */
 function frame(el, {w = 760, h = 300, ml = 58, mr = 16, mt = 12, mb = 30} = {}) {
+  const cw = el.clientWidth; // draw at real size on narrow screens so text stays legible
+  if (cw && cw < w) { h = Math.round(Math.max(200, h * Math.sqrt(cw / w))); w = cw; ml = Math.min(ml, 44); }
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img');
   return {svg, g: svg.append('g').attr('transform', `translate(${ml},${mt})`), W: w - ml - mr, H: h - mt - mb};
 }
@@ -135,7 +144,7 @@ function stackBars(el, rows, keys, cols, {label = 'people', step = 5, desc = '',
     .attr('x', d => x(d.data.x)).attr('width', bw).attr('y', d => y(d[1])).attr('height', d => Math.max(0, y(d[0]) - y(d[1])))
     .on('mousemove', (ev, d) => showTip(ev, tip ? tip(d) : `<b>${d.data.x}–${d.data.x + step - 1}</b><br>${esc(d.key)}: ${fmt(d[1] - d[0])} ${label}`))
     .on('mouseleave', hideTip);
-  g.append('g').attr('class', 'axis').attr('transform', `translate(0,${H})`).call(d3.axisBottom(x).ticks(8).tickFormat(d3.format('d')));
+  g.append('g').attr('class', 'axis').attr('transform', `translate(0,${H})`).call(d3.axisBottom(x).ticks(W < 400 ? 4 : 8).tickFormat(d3.format('d')));
   g.append('g').attr('class', 'axis').call(d3.axisLeft(y).ticks(5).tickFormat(yfmt));
 }
 
@@ -154,7 +163,7 @@ function lines(el, series, {yf = d => d, ymax, desc = '', h = 280, yl = '', w = 
       .attr('cx', d => x(d[0])).attr('cy', d => y(d[1]))
       .on('mousemove', (ev, d) => showTip(ev, `<b>${esc(s.name)}</b><br>${d[2] || d[0]}: ${yf(d[1])}${d[3] ? '<br>' + d[3] : ''}`)).on('mouseleave', hideTip);
   }
-  g.append('g').attr('class', 'axis').attr('transform', `translate(0,${H})`).call(d3.axisBottom(x).ticks(8).tickFormat(d3.format('d')));
+  g.append('g').attr('class', 'axis').attr('transform', `translate(0,${H})`).call(d3.axisBottom(x).ticks(W < 400 ? 4 : 8).tickFormat(d3.format('d')));
   g.append('g').attr('class', 'axis').call(d3.axisLeft(y).ticks(5).tickFormat(yf));
   if (yl) g.append('text').attr('class', 'axis').attr('x', 4).attr('y', -2).attr('font-size', 12).attr('fill', css('--mute')).text(yl);
 }
@@ -163,7 +172,7 @@ function lines(el, series, {yf = d => d, ymax, desc = '', h = 280, yl = '', w = 
 function barList(items, {d = false, f = fmt} = {}) {
   const m = d3.max(items, i => i.v) || 1;
   return `<div class="bars">${items.map(i => `<div class="row"><span>${i.href ? `<a href="${i.href}">${esc(i.label)}</a>` : esc(i.label)}</span>
-    <div><div class="bar${d ? ' d' : ''}" style="width:${(i.v / m * 100).toFixed(1)}%"></div></div><span class="n" style="text-align:right">${f(i.v)}${i.note ? ' <span class="note">' + i.note + '</span>' : ''}</span></div>`).join('')}</div>`;
+    <div><div class="bar${d ? ' d' : ''}" style="width:${Math.max(0, i.v / m * 100).toFixed(1)}%"></div></div><span class="n" style="text-align:right">${f(i.v)}${i.note ? ' <span class="note">' + i.note + '</span>' : ''}</span></div>`).join('')}</div>`;
 }
 
 const bin = (y, s) => Math.floor(y / s) * s;
@@ -200,7 +209,7 @@ function overview(el) {
     <div class="stat d"><b>${big(lost)}</b><span>died before landing<sup>*</sup>, about ${pct(lost / emb, 0)} of those taken</span></div></div>
     <p class="note">* Most voyage records do not give every count. These totals use the database's imputed figures, which fill gaps from similar voyages (${fmt(withEmb)} of these voyages have an imputed embarkation figure). They cover documented voyages only: the database's editors estimate that about 12.5 million people were embarked in all. See <a href="#sources">How sure are we?</a></p>`);
 
-  const top = d3.rollups(list, v => sum(v, x => x.emb), v => v.flag).sort((a, b) => b[1] - a[1]).slice(0, 6).map(d => d[0]);
+  const top = d3.rollups(list, v => sum(v, x => x.emb), v => v.flag).sort((a, b) => b[1] - a[1]).map(d => d[0]).filter(f => FLAG_COL[f]);
   const keys = [...top.map(flagName), 'Other or unknown'];
   const rows = byBin(list, 5, (vs, x) => {
     const o = {x}; keys.forEach(k => o[k] = 0);
@@ -209,8 +218,9 @@ function overview(el) {
   });
   const p1 = fig(el, 'People embarked in Africa, five years at a time, by the flag of the ship',
     'Imputed numbers embarked. Hover a bar for the figure. The trade peaked in the 1780s and again in the late 1820s, when it was already illegal for most flags.');
-  p1.insertAdjacentHTML('beforebegin', legend(keys.map((k, i) => [k, css(PAL[i])])));
-  stackBars(p1, rows, keys, keys.map((k, i) => css(PAL[i])), {desc: 'Stacked bars of people embarked per five years by flag'});
+  const fcols = [...top.map(flagCol), css('--c8')];
+  p1.insertAdjacentHTML('beforebegin', legend(keys.map((k, i) => [k, fcols[i]])));
+  stackBars(p1, rows, keys, fcols, {desc: 'Stacked bars of people embarked per five years by flag'});
 
   const lr = byBin(list, 5, (vs, x) => [x + 2, sum(vs, v => v.emb), sum(vs, v => v.dis)]);
   const p2 = fig(el, 'Taken, and landed alive', 'The gap between the two lines is the number who died on the Middle Passage, five years at a time.');
@@ -356,7 +366,7 @@ function passage(el) {
     .attr('fill', css('--died')).attr('fill-opacity', .35).style('cursor', 'pointer')
     .on('mousemove', (ev, v) => showTip(ev, `<b>${esc(v.ship)}, ${v.yr}</b><br>${v.days} days · ${pct(v.died / v.tmort)} died (${fmt(v.died)} people)`)).on('mouseleave', hideTip)
     .on('click', (ev, v) => location.hash = 'voyage/' + v.id);
-  gg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H})`).call(d3.axisBottom(x).ticks(8).tickFormat(d => d + ' d'));
+  gg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H})`).call(d3.axisBottom(x).ticks(W < 400 ? 4 : 8).tickFormat(d => d + ' d'));
   gg.append('g').attr('class', 'axis').call(d3.axisLeft(y).ticks(5).tickFormat(d => pct(d, 0)));
 
   const worst = m.filter(v => v.tmort >= 100).sort((a, b) => b.died / b.tmort - a.died / a.tmort).slice(0, 15);
@@ -397,11 +407,13 @@ function resistance(el) {
   const types = d3.rollups(rs, v => v.length, v => v.res).sort((a, b) => b[1] - a[1]);
   el.insertAdjacentHTML('beforeend', barList(types.map(([k, n]) => ({label: L.resist[k], v: n}))));
   const rows = byBin(list, 10, (vs, x) => ({x, 'Recorded resistance': vs.filter(v => v.res).length}));
-  stackBars(fig(el, 'Voyages with recorded resistance, by decade', null), rows, ['Recorded resistance'], [css('--died')], {step: 10, label: 'voyages', desc: 'Resistance by decade'});
+  stackBars(fig(el, 'Voyages with recorded resistance, by decade', null), rows, ['Recorded resistance'], [css('--c4')], {step: 10, label: 'voyages', desc: 'Resistance by decade'});
   const lost = rs.filter(v => [56, 66, 69].includes(v.fate));
   el.insertAdjacentHTML('beforeend', `<p class="prose">On ${fmt(lost.length)} of these voyages the captives or people on shore took the ship, destroyed it or stopped it from reaching the Americas.</p>
     <h2>Every recorded act of resistance</h2><div class="tablewrap"><table><thead><tr><th class="n">Year</th><th>Vessel</th><th>What happened</th><th>Where captives were bought</th><th>Outcome</th></tr></thead><tbody>
-    ${rs.map(v => `<tr><td class="n">${v.yr}</td><td><a href="#voyage/${v.id}">${esc(v.ship || 'Unnamed')}</a></td><td>${esc(L.resist[v.res])}</td><td>${esc(placeName(v.buy))}</td><td>${esc(L.fates[v.fate] || '')}</td></tr>`).join('')}</tbody></table></div>`);
+    ${rs.map((v, i) => `<tr${i >= 25 ? ' hidden' : ''}><td class="n">${v.yr}</td><td><a href="#voyage/${v.id}">${esc(v.ship || 'Unnamed')}</a></td><td>${esc(L.resist[v.res])}</td><td>${esc(placeName(v.buy))}</td><td>${esc(L.fates[v.fate] || '')}</td></tr>`).join('')}</tbody></table></div>
+    ${rs.length > 25 ? `<p><button type="button" id="rsall">Show all ${fmt(rs.length)}</button></p>` : ''}`);
+  const b = $('#rsall'); if (b) b.onclick = () => { el.querySelectorAll('tr[hidden]').forEach(r => r.hidden = false); b.remove(); };
 }
 
 /* ---------- routes matrix ---------- */
@@ -448,9 +460,12 @@ function port(el, code) {
   const step = d3.max(all, v => v.yr) - d3.min(all, v => v.yr) > 120 ? 10 : 5;
   const rows = byBin(all, step, (vs, x) => ({x, 'Began here': vs.filter(v => v.dep === code).length, 'Bought captives here': vs.filter(v => v.buy === code).length, 'Landed captives here': vs.filter(v => v.land === code).length}));
   const keys = ['Began here', 'Bought captives here', 'Landed captives here'].filter(k => rows.some(r => r[k]));
-  const p = fig(el, 'Voyages by year', null);
-  p.insertAdjacentHTML('beforebegin', legend(keys.map((k, i) => [k, css(PAL[i])])));
-  stackBars(p, rows, keys, keys.map((k, i) => css(PAL[i])), {step, label: 'voyages', desc: 'Voyages through this port over time'});
+  const PC = {'Began here': css('--c8'), 'Bought captives here': css('--emb'), 'Landed captives here': css('--dis')};
+  if (all.length >= 5) {
+    const p = fig(el, 'Voyages by year', null);
+    p.insertAdjacentHTML('beforebegin', legend(keys.map(k => [k, PC[k]])));
+    stackBars(p, rows, keys, keys.map(k => PC[k]), {step, label: 'voyages', desc: 'Voyages through this port over time'});
+  }
   const partners = (vs, k, val, lab) => { const r = d3.rollups(vs.filter(v => v[k]), x => sum(x, val), v => v[k]).sort((a, b) => b[1] - a[1]).slice(0, 10); return r.length ? `<h3>${lab}</h3>` + barList(r.map(([c, n]) => ({label: placeName(c), href: '#port/' + c, v: n}))) : ''; };
   el.insertAdjacentHTML('beforeend', `<div class="grid2"><div>${partners(asBuy, 'land', v => v.dis, 'Where people bought here were landed')}${partners(asDep, 'buy', v => v.emb, 'Where ships from here bought captives')}</div>
     <div>${partners(asLand, 'buy', v => v.dis, 'Where people landed here were bought')}</div></div>
@@ -465,15 +480,16 @@ function flagsView(el) {
   if (empty(el, list)) return;
   const fl = d3.rollups(list, vs => ({n: vs.length, e: sum(vs, v => v.emb), d: sum(vs, v => v.dis), y0: d3.min(vs, v => v.yr), y1: d3.max(vs, v => v.yr)}), v => v.flag).sort((a, b) => b[1].e - a[1].e);
   const E = sum(fl, d => d[1].e);
-  const top = fl.slice(0, 7).map(d => d[0]); const keys = [...top.map(flagName), 'Other'];
+  const top = fl.map(d => d[0]).filter(f => FLAG_COL[f]); const keys = [...top.map(flagName), 'Other'];
   const rows = QC.map(([a, b]) => { const o = {x: a}; keys.forEach(k => o[k] = 0); const vs = list.filter(v => v.yr >= a && v.yr <= b); const t = sum(vs, v => v.emb) || 1; for (const v of vs) o[top.includes(v.flag) ? flagName(v.flag) : 'Other'] += (v.emb || 0) / t; return o; });
   const p = fig(el, 'Share of people embarked, by flag and period', 'Each column is one period and adds up to 100%.');
-  p.insertAdjacentHTML('beforebegin', legend(keys.map((k, i) => [k, css(PAL[i])])));
+  const fcols = [...top.map(flagCol), css('--c8')];
+  p.insertAdjacentHTML('beforebegin', legend(keys.map((k, i) => [k, fcols[i]])));
   // periods are uneven, so draw them as equal-width columns
   const {svg, g, W, H} = frame(p, {h: 300});
   svg.attr('aria-label', 'Share by flag and period');
   const x = d3.scaleBand().domain(QC.map(q => q[0] + '–' + String(q[1]).slice(2))).range([0, W]).padding(.12), y = d3.scaleLinear().range([H, 0]);
-  d3.stack().keys(keys)(rows).forEach((s, i) => g.append('g').attr('fill', css(PAL[i])).selectAll('rect').data(s).join('rect')
+  d3.stack().keys(keys)(rows).forEach((s, i) => g.append('g').attr('fill', fcols[i]).selectAll('rect').data(s).join('rect')
     .attr('x', (d, j) => x(x.domain()[j])).attr('width', x.bandwidth()).attr('y', d => y(d[1])).attr('height', d => y(d[0]) - y(d[1]))
     .on('mousemove', (ev, d) => showTip(ev, `<b>${esc(s.key)}</b><br>${pct(d[1] - d[0], 0)} of people embarked`)).on('mouseleave', hideTip));
   g.append('g').attr('class', 'axis').attr('transform', `translate(0,${H})`).call(d3.axisBottom(x)).selectAll('text').attr('font-size', 10);
@@ -498,7 +514,7 @@ function ships(el) {
   const tn = QC.map(([a, b]) => { const vs = list.filter(v => v.yr >= a && v.yr <= b && v.ton); return [(a + b) / 2, vs.length >= 10 ? d3.median(vs, v => v.ton) : null, `${a}–${b}`, `${fmt(vs.length)} vessels`]; });
   const ppt = QC.map(([a, b]) => { const vs = list.filter(v => v.yr >= a && v.yr <= b && v.ton && v.emb); return [(a + b) / 2, vs.length >= 10 ? d3.median(vs, v => v.emb / v.ton) : null, `${a}–${b}`, `${fmt(vs.length)} vessels`]; });
   const g2 = document.createElement('div'); g2.className = 'grid2'; el.append(g2);
-  g2.insertAdjacentHTML('beforeend', `<div><h2>Kinds of vessel</h2>${barList(rg.map(([r, n]) => ({label: r, v: n, note: 'voyages'})))}</div>`);
+  g2.insertAdjacentHTML('beforeend', `<div><h3>Kinds of vessel</h3>${barList(rg.map(([r, n]) => ({label: r, v: n, note: 'voyages'})))}</div>`);
   const d2 = document.createElement('div'); g2.append(d2);
   lines(fig(d2, 'Median tonnage, by period', 'Standardized to British measured tons.'), [{name: 'Median tonnage', col: css('--emb'), pts: tn}], {yf: d => Math.round(d), desc: 'Median tonnage by period', w: 460});
   lines(fig(d2, 'Captives per ton, by period', 'How tightly people were packed: the median number embarked for each ton of the vessel. Britain’s Dolben Act of 1788 first limited it.'), [{name: 'People per ton', col: css('--died'), pts: ppt}], {yf: d => d.toFixed(1), desc: 'Captives per ton by period', w: 460});

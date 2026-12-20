@@ -28,12 +28,8 @@ const TOUR = [
   {y: 1866, t: 'In 1866 the last recorded voyage lands captives in Cuba. Over three and a half centuries, the ships in this database carried about 10.7 million people. Now explore on your own: drag the timeline, click a region’s ring, or hover any ship.', end: true},
 ];
 const SPEEDS = [[1 / 12, 'One month a second'], [0.25, 'A season a second'], [0.5, 'Half a year a second'], [1, 'A year a second'], [3, 'Three years a second'], [8, 'Eight years a second']];
-const FPAL = ['--c1', '--c4', '--c3', '--c5', '--c6', '--c7'];
 const COLOR_BY = {flag: 'Flag of the ship', afr: 'Where captives were taken', fate: 'Outcome for the captives'};
 
-// Canvas cannot read light-dark() colours: resolve any CSS colour to rgb() through a probe element.
-const rc = (() => { const p = document.createElement('i'); p.style.display = 'none'; const m = new Map();
-  return v => { if (m.has(v)) return m.get(v); if (!p.isConnected) document.body.append(p); p.style.color = v.startsWith('--') ? `var(${v})` : v; const c = getComputedStyle(p).color; m.set(v, c); return c; }; })();
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => location.reload());
 
 function hash01(n) { let x = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); x ^= x >>> 16; return (x >>> 0) / 4294967296; }
@@ -109,17 +105,17 @@ async function watchView(el, arg) {
   const upto = (arr, c, t) => { const i = bis(arr, t); return i ? c[i - 1] : 0; };
 
   /* ---------- colours ---------- */
-  const topFlags = d3.rollups(list, vs => vs.length, v => v.flag).sort((a, b) => b[1] - a[1]).slice(0, 6).map(d => d[0]);
+  const topFlags = d3.rollups(list, vs => vs.length, v => v.flag).sort((a, b) => b[1] - a[1]).map(d => d[0]).filter(f => FLAG_COL[f]);
   const GREY = rc('--c8'), BG = rc('--bg');
   const FATE_COL = {1: rc('--c1'), 3: rc('--c3'), 4: rc('--c2'), 5: rc('--c4'), 7: rc('--c2'), 2: rc('--c8'), 6: rc('--c8')};
   const afrCols = Object.fromEntries(AFR.map((r, i) => [r, d3.schemeTableau10[i]]));
   let colorBy = 'flag';
-  const colOf = s => colorBy === 'flag' ? (topFlags.includes(s.v.flag) ? rc(FPAL[topFlags.indexOf(s.v.flag)]) : GREY)
+  const colOf = s => colorBy === 'flag' ? flagCol(s.v.flag)
     : colorBy === 'afr' ? (afrCols[s.v.br] || GREY) : (FATE_COL[s.v.f2] || GREY);
   const colCache = new Map();
   const shipCol = s => { let c = colCache.get(s); if (!c) colCache.set(s, c = colOf(s)); return c; };
   function legendHTML() {
-    const items = colorBy === 'flag' ? [...topFlags.map((f, i) => [flagName(f), rc(FPAL[i])]), ['Other flags', GREY]]
+    const items = colorBy === 'flag' ? [...topFlags.map(f => [flagName(f), flagCol(f)]), ['Other flags', GREY]]
       : colorBy === 'afr' ? AFR.map(r => [afrName(r), afrCols[r]])
       : [['Captives landed in the Americas', FATE_COL[1]], ['Landed in Africa (freed by patrols) or Europe', FATE_COL[3]], ['Lost at sea or captives not landed', FATE_COL[4]], ['Fate unknown', FATE_COL[5]]];
     $('#wleg').innerHTML = legend(items) + `<div class="legend"><span><i class="ring"></i>Click a region's ring to follow only its voyages</span><span><i class="x">✕</i>Ship lost before landing</span></div>`;
@@ -186,7 +182,8 @@ async function watchView(el, arg) {
   function rebuildTrailSoon() { clearTimeout(trailTimer); trailTimer = setTimeout(rebuildTrail, 120); }
 
   /* ---------- timeline ---------- */
-  const tl = d3.select('#tl'), TW = 1000, TH = 92, tm = {l: 8, r: 8, t: 22, b: 18};
+  const tl_w = () => document.getElementById('tl').getBoundingClientRect().width;
+  const tl = d3.select('#tl'), TW = Math.round(tl_w()) || 1000, TH = 92, tm = {l: 8, r: 8, t: 22, b: 18};
   tl.attr('viewBox', `0 0 ${TW} ${TH}`).attr('preserveAspectRatio', 'none');
   const yrs = d3.range(F.y0, F.y1 + 1), perYr = d3.rollup(list, vs => sum(vs, v => v.emb), v => v.yr);
   const xs = d3.scaleLinear().domain([F.y0, F.y1 + 1]).range([tm.l, TW - tm.r]);
@@ -196,9 +193,9 @@ async function watchView(el, arg) {
     .attr('y', y => ys(perYr.get(y) || 0)).attr('height', y => TH - tm.b - ys(perYr.get(y) || 0)).attr('class', 'tlb');
   tl.append('g').selectAll('line').data(ERAS.filter(e => e[0] >= F.y0 && e[0] <= F.y1)).join('line').attr('class', 'tle')
     .attr('x1', e => xs(e[0])).attr('x2', e => xs(e[0])).attr('y1', tm.t - 6).attr('y2', TH - tm.b);
-  tl.append('g').selectAll('text').data(xs.ticks(10).filter(y => y >= F.y0)).join('text').attr('class', 'tlt')
+  tl.append('g').selectAll('text').data(xs.ticks(TW < 600 ? 5 : 10).filter(y => y >= F.y0)).join('text').attr('class', 'tlt')
     .attr('x', y => xs(y)).attr('y', TH - 4).text(y => y);
-  tl.append('text').attr('class', 'tlt').attr('x', tm.l).attr('y', 12).style('text-anchor', 'start').text('People embarked each year (gold lines: events; drag to move)');
+  tl.append('text').attr('class', 'tlt').attr('x', tm.l).attr('y', 12).style('text-anchor', 'start').text(TW < 600 ? 'People embarked each year · drag to move' : 'People embarked each year (gold lines: events; drag to move)');
   const head = tl.append('g').attr('class', 'tlh');
   head.append('line').attr('y1', tm.t - 8).attr('y2', TH - tm.b);
   head.append('rect').attr('y', tm.t - 18).attr('height', 13).attr('width', 0);

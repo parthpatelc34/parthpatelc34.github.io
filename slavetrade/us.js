@@ -136,19 +136,19 @@ function usCharts(el) {
 
   // stacked by state
   const top = slaveStates.sort((a, b) => (val(b, 1860, 'enslaved') || 0) - (val(a, 1860, 'enslaved') || 0));
-  const keys = top.slice(0, 7).map(k => S[k].name).concat('Other states');
+  const keys = top.slice(0, 6).map(k => S[k].name).concat('Other states');
   const rows = yrs.map(y => { const o = {x: y}; keys.forEach(k => o[k] = 0); for (const k of Object.keys(S)) { const e = val(k, y, 'enslaved') || 0; const n = S[k].name; o[keys.includes(n) ? n : 'Other states'] += e; } return o; });
   el.insertAdjacentHTML('beforeend', '<h2>Where enslaved people lived</h2>');
   const p3 = fig(el, 'Enslaved people by state, each census', 'Virginia held the most enslaved people at every census. Over time, the Deep South states of Georgia, Alabama and Mississippi grew fastest.');
-  p3.insertAdjacentHTML('beforebegin', legend(keys.map((k, i) => [k, css(PAL[i])])));
-  stackBars(p3, rows, keys, keys.map((k, i) => css(PAL[i])), {step: 10, label: 'enslaved people', desc: 'Enslaved by state per census'});
+  p3.insertAdjacentHTML('beforebegin', legend(keys.map((k, i) => [k, css(PAL[i % PAL.length])])));
+  stackBars(p3, rows, keys, keys.map((k, i) => css(PAL[i % PAL.length])), {step: 10, label: 'enslaved people', desc: 'Enslaved by state per census'});
 
   // domestic trade: growth 1820-1860 by state
   const gr = slaveStates.filter(k => val(k, 1820, 'enslaved') > 5000 && val(k, 1860, 'enslaved')).map(k => ({k, a: val(k, 1820, 'enslaved'), b: val(k, 1860, 'enslaved')})).map(d => ({...d, g: d.b / d.a - 1})).sort((x, y) => y.g - x.g);
   const natG = OFFICIAL[1860][1] / OFFICIAL[1820][1] - 1;
   el.insertAdjacentHTML('beforeend', `<h2>Sold south: the domestic slave trade</h2><div class="prose"><p>After the United States banned imports in 1808, the enslaved population grew by natural increase, and a vast internal trade moved people from the tobacco states of the Upper South to the cotton states of the Deep South. Historians estimate that about a million people were forced to move between 1790 and 1860, by sale or with migrating enslavers, tearing apart families.</p>
     <p>The census shows the result. Nationally the enslaved population grew ${pct(natG, 0)} between 1820 and 1860. States growing much faster were receiving people; states growing much slower were losing them.</p></div>`
-    + barList(gr.map(d => ({label: S[d.k].name, v: d.g, note: `${fmt(d.a)} → ${fmt(d.b)}`})), {d: true, f: d => (d >= 0 ? '+' : '') + pct(d, 0)}));
+    + barList(gr.map(d => ({label: S[d.k].name, v: d.g, note: `${fmt(d.a)} → ${fmt(d.b)}`})), { f: d => (d >= 0 ? '+' : '') + pct(d, 0)}));
 
   // arrivals from Africa to mainland North America
   const na = V.filter(v => v.lb === 20000);
