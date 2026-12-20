@@ -421,6 +421,7 @@ const BVIEW={PA002:'gettysburg',MD003:'antietam',TN003:'shiloh',GA004:'chickamau
   <div id="storyside" hidden></div>
   <div class="panel" id="detail" hidden></div>
   <div id="warside">
+    <div class="panel" id="otd" hidden></div>
     <div class="panel" id="tourp">
       <h3>Guided tour <span class="fw4 note" id="tourn"></span></h3>
       <p class="m-sub fs-m" id="tourtx" aria-live="polite">19 stops through the war, from Fort Sumter to Appomattox, each with the National Park Service's account.</p>
@@ -1783,6 +1784,18 @@ let GLT=0;new MutationObserver(()=>{clearTimeout(GLT);GLT=setTimeout(()=>{const 
  document.addEventListener('focusin',e=>{if(e.target.matches?.('abbr.gl'))show(e.target)});document.addEventListener('focusout',e=>{if(e.target.matches?.('abbr.gl'))tip.hidden=true});
  addEventListener('hashchange',()=>tip.hidden=true)}
 /* ---------- on this day ---------- */
+/* Home-page card: today's date in the war year with the most going on. */
+function otdCard(){const el=$('otd');if(!el||!EV.length)return;const t=todayT(),iso=ISO(t),now=new Date();
+  const bs=BL().filter(b=>d2t(b.s)<=t&&d2t(b.e)>=t).sort((a,b)=>(b.cas||0)-(a.cas||0));
+  const ch=(SIDE?.chron||[]).filter(c=>c[0]===iso);
+  const ev=EV.map((e,i)=>[e,i]).filter(([e])=>gOK(e)&&e[0]===t&&!e[11]).sort((a,b)=>(b[0][8]?.[3]||0)-(a[0][8]?.[3]||0));
+  const n=EV.filter(e=>gOK(e)&&e[0]<=t&&e[1]>=t).length;
+  let lead='';
+  if(bs.length){const b=bs[0],bv=BVIEW[b.id];lead=`<p class="m-sub fs-m"><a href="#battle-${b.id.toLowerCase()}"><b>${esc(b.name)}</b></a>, ${esc(b.st)}. ${b.res==='Inconclusive'?'Inconclusive':esc(b.res)+' victory'}${b.cas?`; ${fmt(b.cas)} casualties`:''}.</p>`+(bv?`<p class="m-sub"><a class="m0 btnlink" href="battle.html?b=${bv}">Watch it brigade by brigade →</a></p>`:'')}
+  else if(ch.length)lead=`<p class="m-sub fs-m">${esc(ch[0][2])}</p>`;
+  else if(ev.length)lead=`<p class="m-sub fs-m">${esc(ev[0][0][12])} <span class="note">· ${esc(ev[0][0][4])}</span></p>`;
+  el.innerHTML=`<h3>On this day <span class="fw4 note">${esc(now.toLocaleDateString('en-US',{month:'long',day:'numeric'}))}, ${iso.slice(0,4)}</span></h3>${lead}<p class="m-sub note">${fmt(n)} events under way${bs.length>1?` · ${bs.length} principal battles`:''}${ch.length>1?` · ${ch.length} chronology entries`:''}.</p><div class="ctl"><a class="m0 btnlink" href="#day-d${ymd(t)}">See the whole day</a></div>`;
+  el.hidden=false}
 /* Today's month and day in the war year with the most under way on it (a principal battle counts most). */
 function todayT(){const n=new Date(),md=String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');let best=null,bs=-1;
   for(const y of [1861,1862,1863,1864,1865]){const t=d2t(y+'-'+md);if(isNaN(t)||t<0||t>1825||ISO(t).slice(5)!==md)continue;
@@ -1836,11 +1849,11 @@ colors();route_();
   d3.select('#base').selectAll('path').data(stFeat).join('path').attr('class','st').attr('d',d3.geoPath(proj));
   KIND=ev.kinds;GROUP=ev.group;CAMPS=ev.camps;NPS=nps;RG=rg;EV=ev.fmt===2?ev.ev.map(r=>{while(r.length<16)r.push(null);r[4]=ev.sts[r[4]];if(r[12]===0)r[12]=ev.kinds[r[2]]+', '+r[3];return r}):ev.ev;
   [...new Set(EV.map(e=>e[4]))].sort().forEach(s=>$('est').insertAdjacentHTML('beforeend',`<option>${esc(s)}</option>`));
-  HB=bins();drawHist();route_();
+  HB=bins();drawHist();route_();otdCard();
   const[side,more,ppl,uj,ships,m2,ox]=await Promise.all(['side.json','more.json','people.json','units.json?v=3','ships.json','more2.json?v=3','oobx.json'].map(u=>getJSON(u).catch(()=>null)));M2=m2||{b:{},sizes:{}};OOBX=ox||{};
   try{S.under=localStorage.getItem('acw-under')||''}catch(e){}if(S.under)ctyDraw();getJSON('states1860.json').then(x=>{ST60=x;if(S.view==='states')stView()});
   if(S.bf)bndLoad().then(()=>paintNet());getJSON('net.json').then(n=>{if(!n)return;netInit(n);netDraw();draw()}).catch(()=>{});
-  SIDE=side;MORE=more;PPL=ppl;UNITS=uj.units;UCATS=uj.cats;SHIPS=ships;buildIndex();if($('gq').value.trim().length>1)search();
+  SIDE=side;otdCard();MORE=more;PPL=ppl;UNITS=uj.units;UCATS=uj.cats;SHIPS=ships;buildIndex();if($('gq').value.trim().length>1)search();
   if(needX(S.view))route_(true);else{if(S.view==='war')chronNow();draw()}
 }catch(e){note('Could not load the data: '+e.message)}})();
 }
