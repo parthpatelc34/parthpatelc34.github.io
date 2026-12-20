@@ -13,7 +13,7 @@ from ww2lib import DATA, words
 import tactical_west, tactical_east, tactical_pacific
 
 KINDS = {"division", "regiment", "brigade", "corps", "army", "carrier", "battleship", "cruiser",
-         "destroyer group", "air group", "battalion", "task force", "fleet", "front", "army group"}
+         "destroyer group", "air group", "battalion", "task force", "fleet", "front", "army group", "submarine"}
 STAT = {"engaged", "routed", "sunk", "surrounded"}
 errs = []
 

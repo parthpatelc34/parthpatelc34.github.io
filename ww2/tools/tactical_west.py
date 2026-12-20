@@ -117,7 +117,7 @@ NORMANDY = dict(
 
 BULGE = dict(
     id="battle-of-the-bulge", n="Battle of the Bulge (Ardennes offensive)",
-    box=[4.80, 49.72, 6.65, 50.62], start="1944-12-16T05:30", end="1945-01-25T23:59",
+    box=[4.80, 49.66, 6.65, 50.62], start="1944-12-16T05:30", end="1945-01-25T23:59",
     src="Cole, The Ardennes: Battle of the Bulge (US Army Green Book, 1965); MacDonald, A Time for Trumpets (1985); Parker, Battle of the Bulge (1991); Beevor, Ardennes 1944 (2015)",
     phases=[
         ("1944-12-16T05:30", "Wacht am Rhein", "At 05:30 a heavy barrage opens along 130 km of the thinly held Ardennes front. Three German armies, the 6th Panzer, 5th Panzer and 7th, attack four American divisions, two of them green and two exhausted from the Hürtgen Forest. Fog and low cloud ground Allied air power. Hitler's goal is Antwerp, to split the British and American armies."),
@@ -396,7 +396,7 @@ BERLIN = dict(
         ("Zossen", 52.217, 13.448), ("Halbe", 52.112, 13.700), ("Beelitz", 52.237, 12.970), ("Potsdam", 52.396, 13.058),
         ("Ketzin", 52.477, 12.846), ("Torgau (Elbe)", 51.560, 13.007), ("Bernau", 52.680, 13.590), ("Oranienburg", 52.755, 13.237),
         ("Tempelhof airport", 52.473, 13.403), ("Schönefeld", 52.390, 13.510), ("Alexanderplatz", 52.522, 13.413), ("Reichstag", 52.519, 13.376),
-        ("Führerbunker / Reich Chancellery", 52.512, 13.381), ("Tiergarten", 52.514, 13.350), ("Seelow", 52.533, 14.383), ("Eberswalde", 52.833, 13.820),
+        ("Führerbunker / Reich Chancellery", 52.512, 13.381), ("Tiergarten", 52.514, 13.350), ("Eberswalde", 52.833, 13.820),
     ],
 )
 

@@ -8,14 +8,14 @@ function lossTable(b) {
   return `<div class="tw"><table><thead><tr><th></th><th class="n cu">Allies</th><th class="n cc">Axis</th></tr></thead><tbody>${rows.map(([n, a, x]) => `<tr><th>${n}</th><td class="n">${fmt(a)}</td><td class="n">${fmt(x)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 VIEWS.battle = async (M, id) => {
-  const b = D.BI[id]; if (!b) return VIEWS.notfound(M);
+  const b = D.BI[id]; if (!b) return VIEWS.notfound(M); const tac = (await loadTacIndex()).some(x => x.id === id);
   await loadPeople().catch(() => {}); const st = await loadStories(); const sh = await loadShips().catch(() => []);
   const near = nearby(b, 300, 3).slice(0, 40);
   const sunk = sh.filter(s => s.la != null && s.t0 >= b.t0 && s.t0 <= b.t1 && hav(b, s) < 400);
   const inStories = st.stories.filter(s => s.ch.some(c => markKeys(c.mark).has(b.id)));
   const sibs = D.B.filter(x => x.camp && x.camp === b.camp && x !== b).sort((a, c) => a.t0 - c.t0);
   const desc = b.ev?.desc;
-  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">${esc(TH[b.th] || '')}${b.camp ? ' · <a href="#campaign/' + encodeURIComponent(b.camp) + '">' + esc(b.camp) + '</a>' : ''}</p><h2>${esc(b.n)}</h2><p>${badge(b.w)} ${esc(dRange(b.t0, b.t1))}${b.turn ? ' · <b>a turning point</b>' : ''}</p><p class="big">${esc(b.res || '')}</p>
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">${esc(TH[b.th] || '')}${b.camp ? ' · <a href="#campaign/' + encodeURIComponent(b.camp) + '">' + esc(b.camp) + '</a>' : ''}</p><h2>${esc(b.n)}</h2>${tac ? `<p><a class="mapbtn" href="#tactical/${id}">Watch the battle hour by hour →</a></p>` : ''}<p>${badge(b.w)} ${esc(dRange(b.t0, b.t1))}${b.turn ? ' · <b>a turning point</b>' : ''}</p><p class="big">${esc(b.res || '')}</p>
   <p><a class="btnlink" style="margin:0" href="#war/${tISO(b.t0)}">See it on the war map</a> ${b.wiki ? ' &nbsp;' + wlink(b.wiki, 'Wikipedia article') : ''}</p></div></section>
   ${section('bp', `<div class="two"><div><h3>What happened</h3><p>${esc(b.sig || '')}</p>${desc ? `<p class="note">${esc(desc)}</p>` : ''}${b.note && !/^aircraft fields/i.test(b.note) ? `<p class="warn">${esc(b.note)}</p>` : ''}
   <h3 class="mt-m">The two sides</h3><dl><dt>Allies</dt><dd>${(b.allies || []).map(cLink).join(', ') || '—'}</dd><dt>Axis</dt><dd>${(b.axis || []).map(cLink).join(', ') || '—'}</dd><dt>Allied commanders</dt><dd>${(b.cA || []).map(personLink).join(', ') || '—'}</dd><dt>Axis commanders</dt><dd>${(b.cX || []).map(personLink).join(', ') || '—'}</dd></dl>
