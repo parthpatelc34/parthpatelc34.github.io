@@ -412,7 +412,7 @@ dl{grid-template-columns:fit-content(60%) minmax(0,1fr)}
 <p>The Second World War, 1937–1945: <span id="hcount">thousands of</span> battles, operations, massacres and ship sinkings on a world map, with the fronts, the occupied lands, the camps, the armies' production and every country's losses.</p>
 <div class="gs" role="search"><input id="gq" type="search" autocomplete="off" placeholder="Search everything…" aria-label="Search everything" aria-controls="gres" aria-expanded="false"><ul id="gres" role="listbox" hidden></ul></div>
 <nav aria-label="Views">
-<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#tactical">Battle maps</a><a href="#campaigns">Campaigns</a><a href="#countries">Countries</a><a href="#people">People</a><a href="#units">Units</a><a href="#forces">Troop movements</a><a href="#navy">The war at sea</a><a href="#fleet">The fleets</a><a href="#air">The air war</a><a href="#politics">Politics and diplomacy</a><a href="#holocaust">The Holocaust</a><a href="#arsenal">Arsenals</a><a href="#equipment">Weapons</a><a href="#losses">Losses</a><a href="#patterns">Who won, and why</a><a href="#sources">How sure are we?</a><a href="#events">All events</a><a href="#today">The war today</a><a href="#day">On this day</a><a href="#library">Data library</a><a href="#about">About the data</a><a href="../civilwar/">The Civil War →</a>
+<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#tactical">Battle maps</a><a href="#campaigns">Campaigns</a><a href="#countries">Countries</a><a href="#people">People</a><a href="#units">Units</a><a href="#forces">Troop movements</a><a href="#navy">The war at sea</a><a href="#fleet">The fleets</a><a href="#convoys">Convoys</a><a href="#air">The air war</a><a href="#politics">Politics and diplomacy</a><a href="#holocaust">The Holocaust</a><a href="#arsenal">Arsenals</a><a href="#equipment">Weapons</a><a href="#losses">Losses</a><a href="#patterns">Who won, and why</a><a href="#sources">How sure are we?</a><a href="#events">All events</a><a href="#today">The war today</a><a href="#day">On this day</a><a href="#library">Data library</a><a href="#about">About the data</a><a href="../civilwar/">The Civil War →</a>
 </nav>
 </div></header>
 <div class="gbar"><div class="wrap">
@@ -826,6 +826,8 @@ class WorldMap {
         const age = (t - s.t0) / 21, r = (1.6 + Math.min(3, Math.sqrt((s.grt || 500) / 2000))) * z; c.globalAlpha = (1 - age * .75) * (S.layers.sure && s.ap ? .35 : 1);
         c.fillStyle = COL.ship; c.beginPath(); c.moveTo(x, y + r); c.lineTo(x - r, y - r * .7); c.lineTo(x + r, y - r * .7); c.closePath(); c.fill(); this.vis.push({x, y, r: r + 2, o: s, ty: 'ship'}); }
       c.globalAlpha = 1; }
+    // convoys at sea
+    if (L.ship && D.CV) { c.setLineDash([3, 3]); c.lineWidth = 1.6; for (const cv of D.CV) { if (cv.t0 > t || cv.t1 < t) continue; ln(cv.pts); c.strokeStyle = cv.side === 'X' ? COL.x : COL.ship; c.globalAlpha = .7; c.stroke(); const [lo, la] = cv.pts[Math.floor(cv.pts.length * Math.min(.99, (t - cv.t0) / Math.max(1, cv.t1 - cv.t0)))]; const [x, y] = this.P(lo, la); this.vis.push({x, y, r: 6, o: cv, ty: 'convoy'}); c.globalAlpha = 1; c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.fillStyle = COL.ship; c.fill(); } c.setLineDash([]); c.globalAlpha = 1; }
     // armies on the move: trail of the last 60 days and current position
     if (L.move && D.MV) { const mb = []; c.font = `600 ${Math.round(10 * Math.min(1.3, z))}px "Libre Franklin",sans-serif`;
       for (const f of D.MV) { const p = mvAt(f, t); if (!p) continue; if (S.th && f.th && f.th !== S.th) continue;
@@ -871,6 +873,7 @@ const rad = e => { const long = (e.t1 ?? e.t0) - e.t0 > 150; return Math.max(e.b
 const shortName = n => String(n).replace(/^(Battle|Siege|Battles|Attack|Bombing|Invasion|Raid|Liberation|Fall|Defence|Defense) (of|on|at) (the )?/i, '').replace(/^Operation /, 'Op. ');
 function tipHTML(v) { const o = v.o;
   if (v.ty === 'ship') return `<b>${esc(o.n)}</b><br>${esc(o.f || '')}${o.grt ? ', ' + fmt(o.grt) + ' GRT' : ''}<br>${esc(CAUSE[o.c] || '')} ${esc(dshort(o.t0))}${o.by ? '<br>by ' + esc(o.by) : ''}`;
+  if (v.ty === 'convoy') return `<b>${esc(o.n)}</b><br>${esc(o.route || '')}${o.sunk != null ? '<br>' + o.sunk + ' ships sunk' : ''}`;
   if (v.ty === 'move') return `<b>${esc(o.n)}</b><br>${esc(dstr(v.p.t))}: ${esc(v.p.note || '')}`;
   if (v.ty === 'camp') return `<b>${esc(o.n)}</b><br>${esc(CAMPK[o.k])}${o.dead ? '<br>' + fmt(o.dead) + ' dead' : ''}`;
   return `<b>${esc(o.n)}</b><br>${esc(dRange(o.t0, o.t1))}${o.b ? '<br>' + esc(WIN[o.b.w] || '') : '<br>' + esc(KIND[o.k] || '')}`; }
@@ -924,7 +927,7 @@ VIEWS.war = async function (M, arg) {
   readCols(); ctrlIndex();
   loadShips().then(() => { WAR?.draw(); H.fill(); H.draw(S.t); });
   loadCamps().then(() => WAR?.draw());
-  loadMoves().then(() => WAR?.draw());
+  loadMoves().then(() => WAR?.draw()); loadConvoys().then(() => WAR?.draw());
   const chronP = loadChron().catch(() => []);
   const stP = loadStories();
   const map = WAR = new WorldMap($('#map'), {box: ZOOMS.world[1], onPick: v => pick(v), label: 'Map of the war. Click a point for details; arrow keys step a week; space plays.'});
@@ -998,6 +1001,7 @@ VIEWS.war = async function (M, arg) {
 function detailHTML(v) {
   const o = v.o, x = '<button class="lnkb" id="dclose" style="float:right">Close</button>';
   if (v.ty === 'ship') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(o.f || '')} · ${esc(CAUSE[o.c] || '')} · ${esc(dstr(o.t0))}</p><p class="fs-m">${esc(o.desc || '')}</p><p><a href="#ship/${o.i}">Open this ship's page</a></p>`;
+  if (v.ty === 'convoy') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(o.route || '')} · ${esc(dRange(o.t0, o.t1))}</p><p class="fs-m">${esc(o.txt || '')}</p><p><a href="#convoys/${esc(o.id)}">Open the convoys page</a></p>`;
   if (v.ty === 'move') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(o.kind)} · ${esc(cName(o.c))}</p><p class="fs-m"><b>${esc(dstr(v.p.t))}</b>: ${esc(v.p.note || '')}</p>${(o.cmd || []).length ? `<p class="note">Commanded by ${o.cmd.map(m => esc(m.n)).join(', ')}</p>` : ''}<p><a href="#force/${esc(o.id)}">Follow this force's route</a></p>`;
   if (v.ty === 'camp') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(CAMPK[o.k])} · ${esc(dRange(o.t0, o.t1, {month: true}))}</p><p class="fs-m">${esc(o.desc || '')}</p>${o.dead ? `<p><b>${fmt(o.dead)}</b> deaths recorded</p>` : ''}<p><a href="#camp/${esc(o.q)}">Open this camp's page</a></p>`;
   if (o.b) { const b = o.b; return `${x}<h3>${esc(b.n)}</h3><p>${badge(b.w)}<span class="note">${esc(dRange(b.t0, b.t1))}</span></p><p class="fs-m">${esc(b.res || '')}</p>${lossMini(b)}<p class="fs-m">${esc(b.sig || '')}</p><p><a class="btnlink" style="margin:0" href="#battle/${b.id}">Open the battle</a></p>`; }
@@ -1700,6 +1704,31 @@ VIEWS.vessel = async (M, id) => {
   <div>${wars.length ? `<h3>Battles and operations</h3><ul>${wars.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}${(s.ev || []).length ? `<h3 class="mt-m">Events</h3><p>${s.ev.map(esc).join(' · ')}</p>` : ''}
   ${sisters.length ? `<h3 class="mt-m">${esc(s.cl)}: ${sisters.length + 1} ships in this list</h3><p>${sisters.slice(0, 80).map(x => `<a href="#vessel/${x.id}">${esc(x.n)}</a>`).join(' · ')}</p>` : ''}</div></div>`)}`;
   if (s.la != null) miniMap($('#vmap'), [{la: s.la, lo: s.lo, r: 6, c: s.sd === 'X' ? 'var(--x)' : 'var(--a)', lab: s.n}], {pad: 12, labels: 1, h: 300});
+};
+
+/* convoys */
+async function loadConvoys() { if (D.CV) return D.CV; D.CV = (await getJSON('data/convoys.json').catch(() => [])).map(c => ({...c, t0: d2t(c.d), t1: d2t(c.e) ?? d2t(c.d)})); return D.CV; }
+const cvSeries = c => (c.n.match(/Convoy ([A-Z]+)[ -]?\d/) || [])[1] || (c.side === 'X' ? 'Axis' : /Malta|Pedestal|Harpoon|Vigorous|Halberd|Substance|Excess|Tiger|Collar|Stoneage|MW/.test(c.n) ? 'Malta' : 'Other');
+VIEWS.convoys = async (M, arg) => {
+  M.innerHTML = '<p class="loading band">Loading convoys…</p>';
+  const C = await loadConvoys(); const sel = arg ? C.find(c => c.id === arg) : null;
+  const ser = d3.rollups(C, v => [v.length, sum(v, c => c.sunk || 0)], cvSeries).sort((a, b) => b[1][0] - a[1][0]);
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">The war at sea</p><h2>${C.length} convoys and the battles fought over them</h2>
+  <p>The Atlantic convoys that met the wolf packs, every Arctic convoy to Murmansk and Archangel that saw action, the Malta relief convoys and the Axis supply convoys of the Mediterranean and the Pacific, each with its route, size and losses.</p>
+  ${figs([[fmt(sum(C, c => c.ships || 0)), 'merchant ships sailed'], [fmt(sum(C, c => c.sunk || 0)), 'sunk'], [C.filter(c => c.side === 'X').length, 'Axis convoys'], [ser.length, 'series']], 'figs')}</div></section>
+  ${section('cvv', `<div class="two"><div><div id="cvmap" class="mapbox" style="aspect-ratio:16/10"></div><p class="note">Routes are the usual tracks for each series, not each convoy's exact course. Thicker, redder lines lost more ships. Click a route.</p><div id="cvd" class="mt-m"></div></div>
+  <div><h3>Losses by series</h3><div id="cvs"></div><h3 class="mt-m">The costliest convoys</h3><div id="cvtop"></div></div></div>
+  <h3 class="mt-l">Every convoy</h3><div id="cvt"></div>${cites(['Roskill, The War at Sea; Rohwer, Chronology of the War at Sea; Blair, Hitler\'s U-boat War; Woodman, Arctic Convoys and Malta Convoys; Wikipedia. Compiled for this site and not checked item by item.'])}`)}`;
+  $('#cvs').innerHTML = bars(ser.map(([s, [n, k]]) => ({n: `${s} (${n})`, v: k, c: 'var(--ship)'})));
+  const top = [...C].sort((a, b) => (b.sunk || 0) - (a.sunk || 0)).slice(0, 12);
+  $('#cvtop').innerHTML = bars(top.map(c => ({n: c.n, v: c.sunk || 0, c: c.side === 'X' ? 'var(--x)' : 'var(--ship)', h: '#convoys/' + c.id}))); wireBars($('#cvtop'));
+  const box = $('#cvmap'), r = box.getBoundingClientRect(), W = r.width, H = r.height;
+  const proj = d3.geoNaturalEarth1().fitExtent([[4, 4], [W - 4, H - 4]], {type: 'MultiPoint', coordinates: C.flatMap(c => c.pts)}); const path = d3.geoPath(proj);
+  const mx = d3.max(C, c => c.sunk || 0) || 1;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;display:block;background:var(--sea)"><path d="${path(D.landF ??= topojson.feature(D.world, D.world.objects.countries))}" fill="var(--land)" stroke="var(--line)" stroke-width=".5"/>${C.map(c => `<path data-id="${c.id}" d="${path({type: 'LineString', coordinates: c.pts})}" fill="none" stroke="${c.side === 'X' ? 'var(--x)' : (c.sunk || 0) > 3 ? 'var(--red)' : 'var(--a)'}" stroke-width="${1 + 5 * (c.sunk || 0) / mx}" opacity="${sel ? (c === sel ? 1 : .12) : .45}" style="cursor:pointer"><title>${esc(c.n)}: ${c.sunk ?? '?'} sunk</title></path>`).join('')}</svg>`;
+  $$('#cvmap path[data-id]').forEach(p => p.onclick = () => go('convoys/' + p.dataset.id));
+  if (sel) $('#cvd').innerHTML = `<h3>${esc(sel.n)}</h3><p class="note">${esc(sel.route || '')} · ${esc(dstr(sel.t0))} – ${esc(dstr(sel.t1))}</p><p>${esc(sel.txt || '')}</p>${figs([[sel.ships ?? '—', 'merchant ships'], [sel.sunk ?? '—', 'sunk'], [sel.lost_esc ?? '—', 'escorts lost']])}<p>${esc(sel.attackers || '')}</p><p>${sel.wiki ? `<a href="${esc(sel.wiki)}" target="_blank" rel="noopener">Wikipedia ↗</a> · ` : ''}<a href="#war/${sel.d}">See it on the war map</a></p>`;
+  sortable($('#cvt'), C, [{t: 'Convoy', k: 'n', h: c => `<a href="#convoys/${c.id}">${esc(c.n)}</a>`}, {t: 'Route', f: c => c.route || ''}, {t: 'Sailed', k: 't0', h: c => dshort(c.t0)}, {t: 'Ships', n: 1, f: c => c.ships ?? null}, {t: 'Sunk', n: 1, f: c => c.sunk ?? null}, {t: 'Attacked by', f: c => c.attackers || ''}], {sort: 2, href: c => '#convoys/' + c.id, per: 60});
 };
 
 /* ---------- stories ---------- */

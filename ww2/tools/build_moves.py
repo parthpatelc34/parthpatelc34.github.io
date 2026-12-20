@@ -9,7 +9,7 @@ import glob, importlib.util, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'data', 'moves.json')
-KINDS = {"army group", "front", "army", "corps", "fleet", "task force", "air fleet"}
+KINDS = {"army group", "front", "army", "corps", "fleet", "task force", "air fleet", "division"}
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 
 
@@ -61,10 +61,12 @@ def plausible(la, lo, kind, region):
 
 def main():
     files = sorted(glob.glob(os.path.join(HERE, 'moves_europe*.py'))) + \
-        sorted(glob.glob(os.path.join(HERE, 'moves_asia*.py')))
+        sorted(glob.glob(os.path.join(HERE, 'moves_asia*.py'))) + \
+        sorted(glob.glob(os.path.join(HERE, 'moves_corps*.py')))
     forces, ids, errs = [], set(), []
     for f in files:
-        region = 'europe' if 'europe' in os.path.basename(f) else 'asia'
+        b = os.path.basename(f)
+        region = 'europe' if 'europe' in b else ('world' if 'corps' in b else 'asia')
         for F in load(f):
             F = dict(F)
             F['st'] = parse_st(F.get('st', []))

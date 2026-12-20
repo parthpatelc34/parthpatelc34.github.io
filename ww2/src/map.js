@@ -107,6 +107,8 @@ class WorldMap {
         const age = (t - s.t0) / 21, r = (1.6 + Math.min(3, Math.sqrt((s.grt || 500) / 2000))) * z; c.globalAlpha = (1 - age * .75) * (S.layers.sure && s.ap ? .35 : 1);
         c.fillStyle = COL.ship; c.beginPath(); c.moveTo(x, y + r); c.lineTo(x - r, y - r * .7); c.lineTo(x + r, y - r * .7); c.closePath(); c.fill(); this.vis.push({x, y, r: r + 2, o: s, ty: 'ship'}); }
       c.globalAlpha = 1; }
+    // convoys at sea
+    if (L.ship && D.CV) { c.setLineDash([3, 3]); c.lineWidth = 1.6; for (const cv of D.CV) { if (cv.t0 > t || cv.t1 < t) continue; ln(cv.pts); c.strokeStyle = cv.side === 'X' ? COL.x : COL.ship; c.globalAlpha = .7; c.stroke(); const [lo, la] = cv.pts[Math.floor(cv.pts.length * Math.min(.99, (t - cv.t0) / Math.max(1, cv.t1 - cv.t0)))]; const [x, y] = this.P(lo, la); this.vis.push({x, y, r: 6, o: cv, ty: 'convoy'}); c.globalAlpha = 1; c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.fillStyle = COL.ship; c.fill(); } c.setLineDash([]); c.globalAlpha = 1; }
     // armies on the move: trail of the last 60 days and current position
     if (L.move && D.MV) { const mb = []; c.font = `600 ${Math.round(10 * Math.min(1.3, z))}px "Libre Franklin",sans-serif`;
       for (const f of D.MV) { const p = mvAt(f, t); if (!p) continue; if (S.th && f.th && f.th !== S.th) continue;
@@ -152,6 +154,7 @@ const rad = e => { const long = (e.t1 ?? e.t0) - e.t0 > 150; return Math.max(e.b
 const shortName = n => String(n).replace(/^(Battle|Siege|Battles|Attack|Bombing|Invasion|Raid|Liberation|Fall|Defence|Defense) (of|on|at) (the )?/i, '').replace(/^Operation /, 'Op. ');
 function tipHTML(v) { const o = v.o;
   if (v.ty === 'ship') return `<b>${esc(o.n)}</b><br>${esc(o.f || '')}${o.grt ? ', ' + fmt(o.grt) + ' GRT' : ''}<br>${esc(CAUSE[o.c] || '')} ${esc(dshort(o.t0))}${o.by ? '<br>by ' + esc(o.by) : ''}`;
+  if (v.ty === 'convoy') return `<b>${esc(o.n)}</b><br>${esc(o.route || '')}${o.sunk != null ? '<br>' + o.sunk + ' ships sunk' : ''}`;
   if (v.ty === 'move') return `<b>${esc(o.n)}</b><br>${esc(dstr(v.p.t))}: ${esc(v.p.note || '')}`;
   if (v.ty === 'camp') return `<b>${esc(o.n)}</b><br>${esc(CAMPK[o.k])}${o.dead ? '<br>' + fmt(o.dead) + ' dead' : ''}`;
   return `<b>${esc(o.n)}</b><br>${esc(dRange(o.t0, o.t1))}${o.b ? '<br>' + esc(WIN[o.b.w] || '') : '<br>' + esc(KIND[o.k] || '')}`; }
@@ -205,7 +208,7 @@ VIEWS.war = async function (M, arg) {
   readCols(); ctrlIndex();
   loadShips().then(() => { WAR?.draw(); H.fill(); H.draw(S.t); });
   loadCamps().then(() => WAR?.draw());
-  loadMoves().then(() => WAR?.draw());
+  loadMoves().then(() => WAR?.draw()); loadConvoys().then(() => WAR?.draw());
   const chronP = loadChron().catch(() => []);
   const stP = loadStories();
   const map = WAR = new WorldMap($('#map'), {box: ZOOMS.world[1], onPick: v => pick(v), label: 'Map of the war. Click a point for details; arrow keys step a week; space plays.'});
@@ -279,6 +282,7 @@ VIEWS.war = async function (M, arg) {
 function detailHTML(v) {
   const o = v.o, x = '<button class="lnkb" id="dclose" style="float:right">Close</button>';
   if (v.ty === 'ship') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(o.f || '')} · ${esc(CAUSE[o.c] || '')} · ${esc(dstr(o.t0))}</p><p class="fs-m">${esc(o.desc || '')}</p><p><a href="#ship/${o.i}">Open this ship's page</a></p>`;
+  if (v.ty === 'convoy') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(o.route || '')} · ${esc(dRange(o.t0, o.t1))}</p><p class="fs-m">${esc(o.txt || '')}</p><p><a href="#convoys/${esc(o.id)}">Open the convoys page</a></p>`;
   if (v.ty === 'move') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(o.kind)} · ${esc(cName(o.c))}</p><p class="fs-m"><b>${esc(dstr(v.p.t))}</b>: ${esc(v.p.note || '')}</p>${(o.cmd || []).length ? `<p class="note">Commanded by ${o.cmd.map(m => esc(m.n)).join(', ')}</p>` : ''}<p><a href="#force/${esc(o.id)}">Follow this force's route</a></p>`;
   if (v.ty === 'camp') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(CAMPK[o.k])} · ${esc(dRange(o.t0, o.t1, {month: true}))}</p><p class="fs-m">${esc(o.desc || '')}</p>${o.dead ? `<p><b>${fmt(o.dead)}</b> deaths recorded</p>` : ''}<p><a href="#camp/${esc(o.q)}">Open this camp's page</a></p>`;
   if (o.b) { const b = o.b; return `${x}<h3>${esc(b.n)}</h3><p>${badge(b.w)}<span class="note">${esc(dRange(b.t0, b.t1))}</span></p><p class="fs-m">${esc(b.res || '')}</p>${lossMini(b)}<p class="fs-m">${esc(b.sig || '')}</p><p><a class="btnlink" style="margin:0" href="#battle/${b.id}">Open the battle</a></p>`; }

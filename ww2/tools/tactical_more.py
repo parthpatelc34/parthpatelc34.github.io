@@ -234,3 +234,240 @@ CRETE = dict(
         ("Heraklion airfield", 35.340, 25.180), ("Sphakia", 35.200, 24.140), ("Kastelli Kissamou", 35.497, 23.650), ("Kondomari", 35.510, 23.850),
     ],
 )
+
+MOSCOW = dict(
+    id="battle-of-moscow", n="Battle of Moscow (Typhoon and the Soviet counteroffensive)",
+    box=[33.00, 53.00, 39.50, 57.10], start="1941-09-30T06:00", end="1942-01-07T18:00",
+    src="Glantz & House, When Titans Clashed (1995); Stahel, Operation Typhoon (2013) and The Battle for Moscow (2015); Braithwaite, Moscow 1941 (2006); Zhukov, Memoirs (1969); Ziemke & Bauer, Moscow to Stalingrad (1987)",
+    phases=[
+        ("1941-09-30T06:00", "Typhoon begins", "Army Group Centre, reinforced to some 1.9 million men and three panzer groups, opens Operation Typhoon. Guderian's 2nd Panzer Group strikes first, from the south toward Orel and Bryansk; on 2 October the 3rd and 4th Panzer Groups and the 4th and 9th Armies attack the Western and Reserve Fronts on the Smolensk–Moscow axis."),
+        ("1941-10-07T12:00", "Vyazma and Bryansk", "The panzer pincers close at Vyazma on 7 October, encircling the Soviet 19th, 20th, 24th and 32nd Armies; further pockets form around Bryansk. Roughly 650,000 to 700,000 Soviet soldiers are captured. Stalin recalls Zhukov from Leningrad to take over the shattered Western Front and to build a new line at Mozhaisk with whatever can be found."),
+        ("1941-10-16T08:00", "Moscow panic", "As the Germans take Kalinin to the north and Kaluga and Mozhaisk to the west, the government and foreign embassies are ordered to evacuate to Kuibyshev. Panic grips the capital on 16 October, with looting and a flight east. Stalin decides to remain; a state of siege is declared on 19 October and order is restored by the NKVD."),
+        ("1941-10-25T12:00", "The rasputitsa", "Autumn rains turn the roads into rivers of mud. German supply collapses, the panzer divisions are stuck, and the offensive grinds to a halt along the Nara and Lama rivers. Guderian's drive on Tula is stopped by the city's workers' regiment and the 50th Army. Soviet reserves from the interior and from Siberia arrive in the lull."),
+        ("1941-11-16T06:00", "The final push", "With the ground frozen, Army Group Centre resumes the attack. The 3rd and 4th Panzer Groups drive north of Moscow toward Klin and Solnechnogorsk, against Rokossovsky's 16th Army; Panfilov's 316th Rifle Division fights a famous delaying action near Volokolamsk. Guderian's 2nd Panzer Army tries to bypass Tula to the east."),
+        ("1941-11-28T12:00", "At the gates", "The 7th Panzer Division seizes a bridge over the Moscow–Volga Canal at Yakhroma but is thrown back by the 1st Shock Army. On 30 November the 2nd Panzer Division reaches Krasnaya Polyana, some 30 km from the Kremlin. South of the capital, Guderian's spearheads reach Kashira, where Belov's cavalry corps halts them."),
+        ("1941-12-05T03:00", "The counteroffensive", "In temperatures falling below minus 30 degrees, Konev's Kalinin Front attacks on 5 December and Zhukov's Western Front on the 6th, using the 1st Shock, 20th and 10th Armies held back in secret. Exhausted German units without winter clothing, their tanks and weapons frozen, are thrown back. Japan's attack on Pearl Harbor on 7 December changes the global picture."),
+        ("1941-12-16T12:00", "Klin and Kalinin", "Klin is retaken on 15 December and Kalinin on the 16th. Hitler issues his 'stand fast' order, forbidding withdrawals, and dismisses Brauchitsch, taking personal command of the army; Guderian and Hoepner are later relieved. In the south, the 50th Army and Belov's cavalry relieve Tula and push west."),
+        ("1941-12-30T12:00", "Kaluga", "The counteroffensive spreads along the whole front. Kaluga falls on 30 December; Volokolamsk and Naro-Fominsk have been retaken. Army Group Centre has been driven back 100 to 250 km in places, losing much of its heavy equipment, although its front does not collapse."),
+        ("1942-01-07T18:00", "Moscow saved", "Stalin, overestimating German weakness, orders a general offensive along the entire front. In the Moscow sector it will founder in the deep snow by the spring, leaving the bitterly contested Rzhev salient. But the Wehrmacht's first strategic defeat has ended any hope of a quick victory over the Soviet Union."),
+    ],
+    units=[
+        ("pg3", "3rd Panzer Group", "X", "army", "Hermann Hoth / Georg-Hans Reinhardt", [
+            ("1941-09-30T06:00", 55.300, 33.300), ("1941-10-07T12:00", 55.250, 34.200, "engaged"), ("1941-10-16T08:00", 56.850, 35.850, "engaged"),
+            ("1941-11-28T12:00", 56.300, 37.300, "engaged"), ("1941-12-16T12:00", 56.200, 36.300, "routed"), ("1942-01-07T18:00", 56.000, 35.400, 0.4)]),
+        ("pg4", "4th Panzer Group", "X", "army", "Erich Hoepner", [
+            ("1941-09-30T06:00", 54.600, 33.600), ("1941-10-07T12:00", 55.150, 34.400, "engaged"), ("1941-10-25T12:00", 55.600, 35.900, "engaged"),
+            ("1941-11-28T12:00", 56.000, 37.200, "engaged"), ("1941-12-16T12:00", 55.950, 36.200, "engaged"), ("1942-01-07T18:00", 55.700, 35.400, 0.4)]),
+        ("pz2", "2nd Panzer Group / 2nd Panzer Army", "X", "army", "Heinz Guderian", [
+            ("1941-09-30T06:00", 53.100, 34.000, "engaged"), ("1941-10-25T12:00", 54.100, 37.300, "engaged"), ("1941-11-28T12:00", 54.500, 38.000, "engaged"),
+            ("1941-12-16T12:00", 54.000, 37.100, "routed"), ("1942-01-07T18:00", 53.600, 36.200, 0.4)]),
+        ("a4", "4th Army", "X", "army", "Günther von Kluge", [
+            ("1941-09-30T06:00", 54.800, 33.500), ("1941-10-16T08:00", 55.100, 36.000, "engaged"), ("1941-11-28T12:00", 55.400, 36.700, "engaged"),
+            ("1941-12-30T12:00", 54.900, 35.800, "engaged"), ("1942-01-07T18:00", 54.800, 35.400, "engaged")]),
+        ("a9", "9th Army", "X", "army", "Adolf Strauss", [
+            ("1941-09-30T06:00", 55.500, 33.200), ("1941-10-16T08:00", 56.700, 35.500, "engaged"), ("1941-11-28T12:00", 56.700, 35.900, "engaged"),
+            ("1941-12-16T12:00", 56.600, 35.400, "routed"), ("1942-01-07T18:00", 56.300, 34.600, "engaged")]),
+        ("pd2", "2nd Panzer Division", "X", "division", "Rudolf Veiel", [
+            ("1941-10-07T12:00", 55.200, 34.400, "engaged"), ("1941-11-16T06:00", 56.000, 36.200, "engaged"), ("1941-11-30T12:00", 56.000, 37.450, "engaged"),
+            ("1941-12-16T12:00", 56.050, 36.600, "routed"), ("1942-01-07T18:00", 56.000, 35.900, 0.3)]),
+        ("ss2", "SS Division Das Reich", "X", "division", "Paul Hausser / Wilhelm Bittrich", [
+            ("1941-10-07T12:00", 55.000, 34.400, "engaged"), ("1941-10-16T08:00", 55.500, 36.000, "engaged"), ("1941-11-28T12:00", 55.900, 36.900, "engaged"),
+            ("1941-12-16T12:00", 55.900, 36.500, "routed"), ("1942-01-07T18:00", 55.800, 35.800, 0.3)]),
+        ("pd4", "4th Panzer Division", "X", "division", "Willibald von Langermann / Heinrich Eberbach", [
+            ("1941-09-30T06:00", 53.150, 34.200, "engaged"), ("1941-10-25T12:00", 54.150, 37.550, "engaged"), ("1941-11-28T12:00", 54.300, 37.800, "engaged"),
+            ("1941-12-16T12:00", 54.000, 37.000, "routed"), ("1942-01-07T18:00", 53.600, 36.300, 0.25)]),
+        ("wf", "Western Front (headquarters)", "A", "front", "Ivan Konev / Georgy Zhukov", [
+            ("1941-09-30T06:00", 55.300, 34.500), ("1941-10-16T08:00", 55.700, 37.200), ("1941-12-05T03:00", 55.700, 37.200), ("1942-01-07T18:00", 55.700, 37.200)]),
+        ("kf", "Kalinin Front", "A", "front", "Ivan Konev", [
+            ("1941-10-20T12:00", 56.900, 36.300), ("1941-11-28T12:00", 56.900, 36.300, "engaged"), ("1941-12-16T12:00", 56.850, 35.900, "engaged"),
+            ("1942-01-07T18:00", 56.500, 34.800, "engaged")]),
+        ("a16", "16th Army", "A", "army", "Konstantin Rokossovsky", [
+            ("1941-10-16T08:00", 56.030, 35.950, "engaged"), ("1941-11-16T06:00", 56.000, 36.300, "engaged"), ("1941-11-30T12:00", 55.950, 37.300, "engaged"),
+            ("1941-12-16T12:00", 55.910, 36.860, "engaged"), ("1942-01-07T18:00", 56.000, 35.950, "engaged")]),
+        ("rd316", "316th Rifle Division (8th Guards)", "A", "division", "Ivan Panfilov", [
+            ("1941-10-16T08:00", 56.000, 35.900, "engaged"), ("1941-11-16T06:00", 56.000, 36.050, "engaged"), ("1941-11-28T12:00", 55.950, 36.800, 0.3),
+            ("1941-12-16T12:00", 55.950, 36.700, "engaged")]),
+        ("a5", "5th Army", "A", "army", "Dmitri Lelyushenko / Leonid Govorov", [
+            ("1941-10-16T08:00", 55.500, 36.050, "engaged"), ("1941-11-16T06:00", 55.600, 36.500, "engaged"), ("1941-12-16T12:00", 55.550, 36.400, "engaged"),
+            ("1942-01-07T18:00", 55.500, 36.000, "engaged")]),
+        ("a50", "50th Army (Tula)", "A", "army", "Ivan Boldin", [
+            ("1941-09-30T06:00", 53.300, 34.500, "engaged"), ("1941-10-25T12:00", 54.190, 37.620, "engaged"), ("1941-11-28T12:00", 54.190, 37.620, "surrounded"),
+            ("1941-12-16T12:00", 54.100, 37.300, "engaged"), ("1941-12-30T12:00", 54.530, 36.270, "engaged")]),
+        ("sh1", "1st Shock Army", "A", "army", "Vasily Kuznetsov", [
+            ("1941-11-25T12:00", 56.400, 37.600), ("1941-11-28T12:00", 56.290, 37.480, "engaged"), ("1941-12-16T12:00", 56.300, 36.900, "engaged"),
+            ("1942-01-07T18:00", 56.100, 36.200, "engaged")]),
+        ("a20", "20th Army", "A", "army", "Andrey Vlasov", [
+            ("1941-12-01T12:00", 56.000, 37.500), ("1941-12-06T12:00", 56.000, 37.400, "engaged"), ("1941-12-16T12:00", 56.150, 36.900, "engaged"),
+            ("1942-01-07T18:00", 56.040, 35.960, "engaged")]),
+        ("gc1", "1st Guards Cavalry Corps", "A", "corps", "Pavel Belov", [
+            ("1941-11-26T12:00", 54.840, 38.150), ("1941-11-28T12:00", 54.800, 38.100, "engaged"), ("1941-12-16T12:00", 54.200, 37.300, "engaged"),
+            ("1942-01-07T18:00", 54.300, 35.600, "engaged")]),
+    ],
+    lines=[
+        ("1941-10-25T12:00", "X", [(35.90, 56.90), (36.00, 56.20), (35.95, 56.00), (36.40, 55.60), (36.75, 55.30), (36.50, 54.80), (37.30, 54.20), (37.20, 53.50)]),
+        ("1941-12-05T03:00", "X", [(35.90, 56.90), (36.70, 56.40), (37.45, 56.30), (37.45, 56.00), (36.90, 55.80), (36.75, 55.40), (36.70, 54.90), (37.80, 54.60), (38.10, 54.20), (37.80, 53.70)]),
+        ("1942-01-07T18:00", "X", [(35.00, 56.70), (35.40, 56.20), (35.90, 55.90), (35.60, 55.40), (35.30, 54.90), (35.80, 54.30), (36.30, 53.80)]),
+    ],
+    places=[
+        ("Moscow (Kremlin)", 55.752, 37.617), ("Vyazma", 55.210, 34.300), ("Bryansk", 53.250, 34.370), ("Kalinin (Tver)", 56.860, 35.900),
+        ("Mozhaisk", 55.500, 36.030), ("Volokolamsk", 56.040, 35.960), ("Klin", 56.330, 36.730), ("Solnechnogorsk", 56.180, 36.980),
+        ("Yakhroma (canal bridge)", 56.290, 37.480), ("Krasnaya Polyana", 56.000, 37.450), ("Istra", 55.910, 36.860), ("Naro-Fominsk", 55.380, 36.730),
+        ("Maloyaroslavets", 55.010, 36.460), ("Kaluga", 54.530, 36.270), ("Tula", 54.190, 37.620), ("Kashira", 54.840, 38.150),
+        ("Perkhushkovo (Western Front HQ)", 55.700, 37.200),
+    ],
+)
+
+DIEPPE = dict(
+    id="dieppe-raid", n="Dieppe Raid (Operation Jubilee)",
+    box=[0.85, 49.85, 1.30, 50.20], start="1942-08-19T03:45", end="1942-08-19T14:00",
+    src="Stacey, Six Years of War (Canadian Official History vol. I, 1955); Villa, Unauthorized Action (1989); Atkin, Dieppe 1942 (1980); Neillands, The Dieppe Raid (2005); O'Keefe, One Day in August (2013)",
+    phases=[
+        ("1942-08-19T03:45", "Clash at sea", "The raiding force of 237 vessels, carrying 6,100 troops, nearly 5,000 of them from the 2nd Canadian Division, approaches the French coast. At 03:47 the landing craft of Group 5, carrying No. 3 Commando to Berneval, run into a German coastal convoy and its escort. The commandos' craft are scattered and the alarm is raised along part of the coast."),
+        ("1942-08-19T04:50", "Flank landings", "On the far west, Lord Lovat's No. 4 Commando lands on time at Vasterival and Quiberville and storms the Hess battery at Varengeville, destroying its guns: the one complete success of the day. At Berneval only 18 men under Major Peter Young reach the cliffs, but they keep the Goebbels battery from firing on the fleet with sniping for several hours."),
+        ("1942-08-19T04:52", "Pourville", "The South Saskatchewan Regiment lands at Pourville, but largely on the wrong side of the Scie river. Lieutenant-Colonel Cecil Merritt leads repeated rushes across the bridge under fire, winning the Victoria Cross. The Queen's Own Cameron Highlanders follow and push inland toward Quatre-Vents farm and St-Aubin airfield before being forced back."),
+        ("1942-08-19T05:07", "Puys", "The Royal Regiment of Canada lands late, in daylight, on the narrow beach at Puys below a sea wall swept by machine guns. Of 556 men, about 200 are killed and most of the rest captured; only a handful return. With Puys unsilenced, guns on the eastern headland can fire into the flank of the main beach."),
+        ("1942-08-19T05:20", "The main beach", "After a brief naval bombardment and fighter strafing, the Essex Scottish land on Red Beach and the Royal Hamilton Light Infantry on White Beach in front of the town. Fire from the headlands and the casino pins them on the shingle. The Calgary Regiment's Churchill tanks arrive late; many cannot climb the shingle or are stopped by the sea wall and anti-tank blocks."),
+        ("1942-08-19T07:00", "Reserves thrown in", "Receiving a garbled message that the Essex Scottish have entered the town, General Roberts on HMS Calpe commits his floating reserve, Les Fusiliers Mont-Royal, who are cut down on landing. At 08:30 he also sends in the Royal Marine 'A' Commando; its commanding officer, Lieutenant-Colonel Phillipps, stands up to wave the following craft back and is killed."),
+        ("1942-08-19T09:00", "Air battle", "Overhead, the RAF fights the largest single-day air battle of the war so far. Fighter Command loses 106 aircraft against about 48 German machines of JG 2 and JG 26 and bomber units. The air umbrella keeps losses among the ships low, but the destroyer HMS Berkeley is sunk by bombs."),
+        ("1942-08-19T11:00", "Vanquish", "The withdrawal, codenamed Vanquish, begins at 11:00 under heavy fire. Landing craft are hit as men wade out; many cannot be reached. The Hamiltons and Essex Scottish lose most of their men on the beach. The last craft leave the main beach at about 12:20; the remaining troops surrender."),
+        ("1942-08-19T14:00", "Aftermath", "Of 4,963 Canadians who embarked, 3,367 are killed, wounded or captured; the commandos, navy and RAF also suffer heavily. The German 302nd Infantry Division loses about 600 men. Dieppe shows that a defended port cannot be taken from the sea by direct assault, lessons applied in planning for Normandy."),
+    ],
+    units=[
+        ("hq", "Force headquarters (HMS Calpe)", "A", "destroyer group", "John Hughes-Hallett / John Roberts", [
+            ("1942-08-19T03:45", 50.050, 1.050), ("1942-08-19T05:20", 49.945, 1.065), ("1942-08-19T11:00", 49.950, 1.060, "engaged"), ("1942-08-19T14:00", 50.150, 1.050)]),
+        ("rrc", "Royal Regiment of Canada", "A", "battalion", "Douglas Catto", [
+            ("1942-08-19T03:45", 50.050, 1.120), ("1942-08-19T05:07", 49.937, 1.122, "engaged"), ("1942-08-19T07:00", 49.937, 1.122, "surrounded"),
+            ("1942-08-19T08:30", 49.937, 1.122, "routed")]),
+        ("ssr", "South Saskatchewan Regiment", "A", "battalion", "Cecil Merritt", [
+            ("1942-08-19T03:45", 50.050, 1.020), ("1942-08-19T04:52", 49.917, 1.030, "engaged"), ("1942-08-19T07:00", 49.912, 1.040, "engaged"),
+            ("1942-08-19T11:00", 49.917, 1.030, "engaged"), ("1942-08-19T12:00", 49.917, 1.030, 0.3)]),
+        ("qoch", "Queen's Own Cameron Highlanders of Canada", "A", "battalion", "Alfred Gostling", [
+            ("1942-08-19T03:45", 50.050, 1.010), ("1942-08-19T05:30", 49.917, 1.028, "engaged"), ("1942-08-19T07:00", 49.900, 1.050, "engaged"),
+            ("1942-08-19T11:00", 49.917, 1.030, "engaged"), ("1942-08-19T12:00", 49.930, 1.020, 0.4)]),
+        ("ess", "Essex Scottish Regiment (Red Beach)", "A", "battalion", "Fred Jasperson", [
+            ("1942-08-19T03:45", 50.050, 1.090), ("1942-08-19T05:20", 49.928, 1.082, "engaged"), ("1942-08-19T09:00", 49.928, 1.082, "engaged"),
+            ("1942-08-19T12:20", 49.928, 1.082, "routed")]),
+        ("rhli", "Royal Hamilton Light Infantry (White Beach)", "A", "battalion", "Robert Labatt", [
+            ("1942-08-19T03:45", 50.050, 1.070), ("1942-08-19T05:20", 49.929, 1.072, "engaged"), ("1942-08-19T09:00", 49.927, 1.074, "engaged"),
+            ("1942-08-19T12:20", 49.929, 1.072, "routed")]),
+        ("cal", "Calgary Regiment (14th Army Tank Battalion)", "A", "battalion", "Johnny Andrews", [
+            ("1942-08-19T03:45", 50.050, 1.080), ("1942-08-19T05:35", 49.929, 1.077, "engaged"), ("1942-08-19T09:00", 49.928, 1.076, "engaged"),
+            ("1942-08-19T12:20", 49.929, 1.077, "routed")]),
+        ("fmr", "Les Fusiliers Mont-Royal", "A", "battalion", "Dollard Ménard", [
+            ("1942-08-19T03:45", 50.060, 1.070), ("1942-08-19T07:00", 49.929, 1.070, "engaged"), ("1942-08-19T09:00", 49.929, 1.068, "engaged"),
+            ("1942-08-19T12:20", 49.929, 1.070, "routed")]),
+        ("c3", "No. 3 Commando", "A", "battalion", "John Durnford-Slater", [
+            ("1942-08-19T03:45", 50.000, 1.200, "engaged"), ("1942-08-19T04:50", 49.960, 1.190, "engaged"), ("1942-08-19T07:30", 49.955, 1.200, "engaged"),
+            ("1942-08-19T08:30", 49.970, 1.190, 0.2)]),
+        ("c4", "No. 4 Commando", "A", "battalion", "Lord Lovat", [
+            ("1942-08-19T03:45", 50.020, 0.960), ("1942-08-19T04:50", 49.915, 0.960, "engaged"), ("1942-08-19T06:30", 49.908, 0.966, "engaged"),
+            ("1942-08-19T08:15", 49.915, 0.960), ("1942-08-19T10:00", 50.050, 0.960, 0.85)]),
+        ("rm", "Royal Marine 'A' Commando", "A", "battalion", "Joseph Phillipps", [
+            ("1942-08-19T03:45", 50.060, 1.060), ("1942-08-19T08:30", 49.940, 1.070, "engaged"), ("1942-08-19T08:45", 49.932, 1.075, 0.4),
+            ("1942-08-19T10:00", 50.000, 1.060, 0.4)]),
+        ("raf", "RAF and Allied fighter squadrons", "A", "air group", "Trafford Leigh-Mallory", [
+            ("1942-08-19T04:45", 50.100, 1.050), ("1942-08-19T05:15", 49.930, 1.080, "engaged"), ("1942-08-19T09:00", 49.980, 1.080, "engaged"),
+            ("1942-08-19T12:00", 49.990, 1.080, "engaged"), ("1942-08-19T14:00", 50.150, 1.050, 0.7)]),
+        ("d302", "German 302nd Infantry Division", "X", "division", "Conrad Haase", [
+            ("1942-08-19T03:45", 49.890, 1.080), ("1942-08-19T05:20", 49.900, 1.080, "engaged"), ("1942-08-19T09:00", 49.910, 1.080, "engaged"),
+            ("1942-08-19T14:00", 49.910, 1.080)]),
+        ("ir571", "571st Infantry Regiment", "X", "regiment", "Hermann Bartel", [
+            ("1942-08-19T03:45", 49.920, 1.080), ("1942-08-19T05:20", 49.926, 1.080, "engaged"), ("1942-08-19T09:00", 49.926, 1.078, "engaged"),
+            ("1942-08-19T12:30", 49.928, 1.076, "engaged")]),
+        ("hess", "Hess battery (813th Army Coastal Artillery)", "X", "battalion", "Hauptmann Schöler", [
+            ("1942-08-19T03:45", 49.908, 0.966), ("1942-08-19T05:00", 49.908, 0.966, "engaged"), ("1942-08-19T06:30", 49.908, 0.966, "routed"),
+            ("1942-08-19T08:00", 49.908, 0.966, "routed")]),
+        ("goeb", "Goebbels battery (Berneval)", "X", "battalion", "", [
+            ("1942-08-19T03:45", 49.952, 1.205), ("1942-08-19T05:00", 49.952, 1.205, "engaged"), ("1942-08-19T07:30", 49.952, 1.205, "engaged"),
+            ("1942-08-19T10:00", 49.952, 1.205, "engaged")]),
+        ("conv", "German coastal convoy escort", "X", "destroyer group", "", [
+            ("1942-08-19T03:00", 50.080, 1.250), ("1942-08-19T03:47", 50.010, 1.200, "engaged"), ("1942-08-19T04:30", 49.980, 1.230, "engaged"),
+            ("1942-08-19T06:00", 49.950, 1.150, 0.5)]),
+        ("lw", "Luftwaffe (JG 2, JG 26, KG 2)", "X", "air group", "Hugo Sperrle", [
+            ("1942-08-19T05:00", 49.880, 1.090), ("1942-08-19T07:00", 49.960, 1.070, "engaged"), ("1942-08-19T10:00", 49.990, 1.060, "engaged"),
+            ("1942-08-19T13:00", 50.050, 1.050, "engaged")]),
+    ],
+    lines=[],
+    places=[
+        ("Dieppe", 49.925, 1.080), ("Casino", 49.929, 1.072), ("Red Beach", 49.928, 1.082), ("White Beach", 49.929, 1.072),
+        ("Blue Beach (Puys)", 49.937, 1.122), ("Green Beach (Pourville)", 49.917, 1.030), ("Orange Beaches (Vasterival)", 49.915, 0.960),
+        ("Yellow Beaches (Berneval)", 49.960, 1.190), ("Hess battery (Varengeville)", 49.908, 0.966), ("Goebbels battery", 49.952, 1.205),
+        ("Quatre-Vents farm", 49.900, 1.050), ("St-Aubin airfield", 49.885, 1.085), ("Arques-la-Bataille", 49.880, 1.128), ("Scie river bridge", 49.915, 1.031),
+    ],
+)
+
+KASSERINE = dict(
+    id="battle-of-kasserine-pass", n="Battle of Kasserine Pass",
+    box=[8.00, 34.35, 9.90, 35.70], start="1943-02-14T06:00", end="1943-02-25T12:00",
+    src="Howe, Northwest Africa: Seizing the Initiative in the West (US Army, 1957); Blumenson, Kasserine Pass (1967); Atkinson, An Army at Dawn (2002); Calhoun, Kasserine Pass 1943 (Osprey)",
+    phases=[
+        ("1943-02-14T06:00", "Frühlingswind", "Behind a sandstorm, the 10th and 21st Panzer Divisions of von Arnim's 5th Panzer Army strike through the Faïd Pass and around the south of the US positions at Sidi Bou Zid. Combat Command A of the 1st Armored Division is overrun; American infantry on the isolated hills of Djebel Lessouda and Djebel Ksaira are cut off."),
+        ("1943-02-15T12:00", "Combat Command C destroyed", "A counterattack by Combat Command C across open plain toward Sidi Bou Zid runs into German tanks and anti-tank guns and loses most of a tank battalion. Colonel Drake's 168th Infantry on Djebel Ksaira tries to break out on foot at night; most are captured. In two days the 1st Armored Division loses some 100 tanks."),
+        ("1943-02-17T12:00", "Sbeitla and Gafsa", "The Americans abandon Sbeitla, where Combat Command B covers the retreat, and Gafsa and Feriana in the south, together with their airfields. Rommel, his Afrikakorps group having occupied Gafsa, urges a deep thrust through Tebessa against the Allied supply base. The Comando Supremo approves a shorter thrust north toward Le Kef."),
+        ("1943-02-19T06:00", "Into the pass", "Rommel attacks the Kasserine Pass, held by Colonel Stark's improvised force of the 26th Infantry, the 19th Engineer Regiment and supporting units, and toward Sbiba, where British and American troops block the road. Mist, rain and stubborn defence on the heights hold the Afrikakorps' assault group throughout the first day."),
+        ("1943-02-20T12:00", "The pass breaks", "With the 10th Panzer Division's battle group and Italian Centauro tanks thrown in, and Nebelwerfer rockets fired for the first time in Africa, the defence of the pass collapses in the afternoon. American engineers and infantry stream back in disorder. Panzers push north toward Thala and west toward Djebel Hamra and Tebessa."),
+        ("1943-02-21T18:00", "Thala", "The British 26th Armoured Brigade under Brigadier Dunphie fights a series of delaying actions up the Thala road, losing many tanks. That evening a German column led by a captured Valentine tank gets inside the Thala position, but is beaten off in close fighting. Overnight the 9th Infantry Division's artillery arrives after a 1,300 km march."),
+        ("1943-02-22T06:00", "The guns at Thala and Djebel Hamra", "At dawn 48 American guns of the 9th Division artillery join the British in pounding the German assembly areas before Thala, and Rommel does not renew the attack there. Toward Tebessa, Combat Command B and the 16th Infantry hold the Bou Chebka pass and Djebel Hamra, beating off the Afrikakorps group."),
+        ("1943-02-23T12:00", "Rommel withdraws", "Recognising that the Allies have been reinforced, Rommel breaks off the offensive on 22 February and withdraws through the pass, laying mines. The Allies, slow to follow, reoccupy the pass on the 25th. US losses exceed 6,000 men and 180 tanks. Eisenhower relieves Fredendall and puts George Patton in command of II Corps."),
+    ],
+    units=[
+        ("pd10", "10th Panzer Division", "X", "division", "Fritz von Broich", [
+            ("1943-02-14T06:00", 34.950, 9.680, "engaged"), ("1943-02-15T12:00", 34.880, 9.500, "engaged"), ("1943-02-17T12:00", 35.230, 9.130, "engaged"),
+            ("1943-02-20T12:00", 35.230, 8.770, "engaged"), ("1943-02-21T18:00", 35.500, 8.680, "engaged"), ("1943-02-23T12:00", 35.220, 8.760)]),
+        ("pd21", "21st Panzer Division", "X", "division", "Hans-Georg Hildebrandt", [
+            ("1943-02-14T06:00", 34.780, 9.550, "engaged"), ("1943-02-15T12:00", 34.870, 9.470, "engaged"), ("1943-02-17T12:00", 35.240, 9.130, "engaged"),
+            ("1943-02-20T12:00", 35.450, 9.050, "engaged"), ("1943-02-23T12:00", 35.300, 9.150)]),
+        ("dak", "Deutsches Afrikakorps assault group", "X", "division", "Erwin Rommel / Kurt von Liebenstein", [
+            ("1943-02-15T12:00", 34.420, 8.780), ("1943-02-17T12:00", 34.950, 8.570, "engaged"), ("1943-02-19T06:00", 35.200, 8.790, "engaged"),
+            ("1943-02-22T06:00", 35.280, 8.580, "engaged"), ("1943-02-23T12:00", 35.170, 8.830)]),
+        ("cen", "Italian 131st Armoured Division Centauro", "X", "division", "Giorgio Carlo Calvi di Bergolo", [
+            ("1943-02-15T12:00", 34.450, 8.800), ("1943-02-17T12:00", 34.900, 8.600), ("1943-02-20T12:00", 35.220, 8.760, "engaged"),
+            ("1943-02-22T06:00", 35.260, 8.650, "engaged"), ("1943-02-25T12:00", 35.150, 8.850)]),
+        ("ii", "US II Corps (headquarters)", "A", "corps", "Lloyd Fredendall", [
+            ("1943-02-14T06:00", 35.380, 8.230), ("1943-02-19T06:00", 35.380, 8.230), ("1943-02-22T06:00", 35.380, 8.230), ("1943-02-25T12:00", 35.380, 8.230)]),
+        ("ad1", "US 1st Armored Division", "A", "division", "Orlando Ward", [
+            ("1943-02-14T06:00", 35.230, 9.130), ("1943-02-17T12:00", 35.200, 8.900, "engaged"), ("1943-02-20T12:00", 35.300, 8.500),
+            ("1943-02-22T06:00", 35.300, 8.580, "engaged"), ("1943-02-25T12:00", 35.250, 8.650)]),
+        ("cca", "Combat Command A", "A", "brigade", "Raymond McQuillin", [
+            ("1943-02-14T06:00", 34.870, 9.500, "engaged"), ("1943-02-15T12:00", 35.000, 9.300, 0.3), ("1943-02-17T12:00", 35.230, 9.100, 0.3),
+            ("1943-02-20T12:00", 35.350, 8.600, 0.3)]),
+        ("ccb", "Combat Command B", "A", "brigade", "Paul Robinett", [
+            ("1943-02-14T06:00", 35.600, 9.300), ("1943-02-17T12:00", 35.230, 9.120, "engaged"), ("1943-02-20T12:00", 35.350, 8.550),
+            ("1943-02-22T06:00", 35.270, 8.600, "engaged"), ("1943-02-25T12:00", 35.220, 8.740)]),
+        ("ccc", "Combat Command C", "A", "brigade", "Robert Stack / James Alger", [
+            ("1943-02-14T18:00", 35.100, 9.250), ("1943-02-15T12:00", 34.900, 9.480, "engaged"), ("1943-02-15T18:00", 34.950, 9.350, "routed"),
+            ("1943-02-17T12:00", 35.200, 9.100, 0.2)]),
+        ("i168", "168th Infantry Regiment", "A", "regiment", "Thomas Drake", [
+            ("1943-02-14T06:00", 34.820, 9.480, "engaged"), ("1943-02-15T12:00", 34.820, 9.480, "surrounded"), ("1943-02-17T06:00", 34.850, 9.400, "routed"),
+            ("1943-02-18T12:00", 34.850, 9.400, "routed")]),
+        ("stk", "Stark Force (26th Infantry and 19th Engineers)", "A", "regiment", "Alexander Stark", [
+            ("1943-02-18T18:00", 35.240, 8.760), ("1943-02-19T06:00", 35.230, 8.760, "engaged"), ("1943-02-20T12:00", 35.240, 8.750, "routed"),
+            ("1943-02-21T18:00", 35.330, 8.620, 0.3)]),
+        ("ab26", "British 26th Armoured Brigade (Gore and Dunphie)", "A", "brigade", "Charles Dunphie", [
+            ("1943-02-19T06:00", 35.500, 8.700), ("1943-02-20T12:00", 35.300, 8.730, "engaged"), ("1943-02-21T18:00", 35.540, 8.680, "engaged"),
+            ("1943-02-22T06:00", 35.570, 8.670, 0.4), ("1943-02-25T12:00", 35.400, 8.700)]),
+        ("d9a", "US 9th Infantry Division artillery", "A", "regiment", "S. LeRoy Irwin", [
+            ("1943-02-21T18:00", 35.650, 8.500), ("1943-02-22T06:00", 35.570, 8.670, "engaged"), ("1943-02-23T12:00", 35.560, 8.670, "engaged"),
+            ("1943-02-25T12:00", 35.450, 8.700)]),
+        ("gds1", "British 1st Guards Brigade", "A", "brigade", "Richard Copland-Griffiths", [
+            ("1943-02-17T12:00", 35.600, 9.100), ("1943-02-19T06:00", 35.540, 9.070, "engaged"), ("1943-02-21T18:00", 35.540, 9.070, "engaged"),
+            ("1943-02-25T12:00", 35.450, 9.100)]),
+        ("id34", "US 34th Infantry Division", "A", "division", "Charles Ryder", [
+            ("1943-02-14T06:00", 35.650, 9.200), ("1943-02-19T06:00", 35.540, 9.040, "engaged"), ("1943-02-21T18:00", 35.540, 9.040, "engaged"),
+            ("1943-02-25T12:00", 35.450, 9.050)]),
+        ("i16", "16th Infantry Regiment (Bou Chebka)", "A", "regiment", "Henry Cheadle", [
+            ("1943-02-20T12:00", 35.200, 8.450), ("1943-02-21T18:00", 35.200, 8.500, "engaged"), ("1943-02-22T06:00", 35.250, 8.550, "engaged"),
+            ("1943-02-25T12:00", 35.200, 8.650)]),
+    ],
+    lines=[
+        ("1943-02-14T06:00", "A", [(9.75, 35.30), (9.68, 34.97), (9.55, 34.75), (9.10, 34.50), (8.80, 34.42)]),
+        ("1943-02-19T06:00", "A", [(9.30, 35.70), (9.10, 35.55), (8.95, 35.40), (8.76, 35.24), (8.55, 35.15), (8.40, 34.90)]),
+        ("1943-02-21T18:00", "X", [(9.10, 35.45), (8.95, 35.35), (8.72, 35.50), (8.65, 35.45), (8.62, 35.28), (8.50, 35.20)]),
+    ],
+    places=[
+        ("Kasserine Pass", 35.235, 8.755), ("Kasserine", 35.170, 8.830), ("Thala", 35.570, 8.670), ("Sbiba", 35.540, 9.070),
+        ("Sbeitla", 35.230, 9.130), ("Sidi Bou Zid", 34.870, 9.500), ("Faïd Pass", 34.960, 9.680), ("Djebel Lessouda", 34.930, 9.450),
+        ("Djebel Ksaira", 34.810, 9.480), ("Feriana", 34.950, 8.570), ("Gafsa", 34.425, 8.780), ("Tebessa", 35.400, 8.120),
+        ("Djebel Hamra", 35.270, 8.620), ("Bou Chebka", 35.180, 8.500), ("Haidra", 35.560, 8.460),
+    ],
+)
