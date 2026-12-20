@@ -82,12 +82,11 @@ function filterNote(list) {
 }
 
 /* ---------- routing ---------- */
-const VIEWS = {overview, map: mapView, voyages, voyage, passage, people, resistance, routes, ports, port, flags: flagsView, ships, abolition, sources, about};
-let mapTimer = 0;
+const VIEWS = {overview, voyages, voyage, passage, people, resistance, routes, ports, port, flags: flagsView, ships, abolition, sources, about};
 function route() {
-  cancelAnimationFrame(mapTimer); mapTimer = 0;
-  const [name, arg] = decodeURIComponent(location.hash.slice(1) || 'overview').split('/');
-  const fn = VIEWS[name] || overview;
+  if (route.cleanup) { route.cleanup(); route.cleanup = null; }
+  const [name, arg] = decodeURIComponent(location.hash.slice(1) || 'map').split('/');
+  const fn = VIEWS[name] || VIEWS.map;
   const navName = name === 'voyage' ? 'voyages' : name === 'port' ? 'ports' : name;
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + navName ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('#filters').hidden = ['about', 'voyage'].includes(name);
@@ -232,83 +231,7 @@ function overview(el) {
   </div>`);
 }
 
-/* ---------- map ---------- */
-async function mapView(el) {
-  const list = FV(); filterNote(list);
-  head(el, 'Map of the routes', 'Where the ships went',
-    'Each line runs from the African region where a voyage bought most of its captives to the region where it landed most survivors. Line width shows the number of people embarked. Move through time, or press play.');
-  if (empty(el, list)) return;
-  el.insertAdjacentHTML('beforeend', `<div class="scrub"><button type="button" id="mplay" aria-pressed="false">Play</button>
-    <span class="yearbig" id="myr"></span><input type="range" id="mt" min="${F.y0}" max="${F.y1}" value="${F.y0}" aria-label="Year">
-    <select id="mwin" aria-label="Time window"><option value="10">10 years at a time</option><option value="25">25 years at a time</option><option value="50">50 years at a time</option><option value="all" selected>All years at once</option></select>
-    <select id="mdet" aria-label="Detail"><option value="r">By region</option><option value="b">By broad region</option></select></div>
-    ${legend([['African region of embarkation', css('--died')], ['Region of landing', css('--dis')], ['Route, width by people embarked', css('--emb')]])}
-    <div class="mapbox" id="mbox"></div><p class="note" id="mnote"></p><div id="mtop"></div>`);
-  if (!LANDj()) LAND = await fetch('geo/land50.json').then(r => r.json());
-  const box = $('#mbox'), w = box.clientWidth || 900, h = w * 11 / 16;
-  const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('aria-label', 'Map of the Atlantic with routes of slave voyages');
-  const proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [w - 6, h - 6]], {type: 'MultiPoint', coordinates: [[-98, 46], [42, 46], [-98, -36], [42, -36]]});
-  const path = d3.geoPath(proj);
-  const root = svg.append('g');
-  root.append('path').datum(topojson.feature(LAND, LAND.objects.land)).attr('class', 'land').attr('d', path);
-  const gF = root.append('g'), gN = root.append('g'), gL = root.append('g');
-  svg.call(d3.zoom().scaleExtent([1, 8]).on('zoom', e => root.attr('transform', e.transform)));
-  const at = (code, det) => det === 'b' ? L.broad[broadOf(code)]?.[1] : (L.regions[code]?.[2] || L.broad[broadOf(code)]?.[1]);
-  const xy = ll => ll && proj([ll[1], ll[0]]);
-
-  function draw() {
-    const win = $('#mwin').value, det = $('#mdet').value, t = +$('#mt').value;
-    const a = win === 'all' ? F.y0 : t, b = win === 'all' ? F.y1 : t + +win - 1;
-    $('#myr').textContent = win === 'all' ? `${F.y0}–${F.y1}` : `${a}–${Math.min(b, F.y1)}`;
-    const vs = list.filter(v => v.yr >= a && v.yr <= b);
-    const key = v => det === 'b' ? [v.br && broadOf(v.br), v.lb] : [v.br, v.lr];
-    const fl = new Map(); let unk = 0;
-    for (const v of vs) {
-      const [s, d] = key(v);
-      if (!s || !d || s === 60900 || !at(s, det) || !at(d, det)) { unk += v.emb || 0; continue; }
-      const k = s + '>' + d; const o = fl.get(k) || {s, d, p: 0, n: 0};
-      o.p += v.emb || 0; o.n++; fl.set(k, o);
-    }
-    const flows = [...fl.values()].sort((x, y) => x.p - y.p);
-    const mx = d3.max(flows, f => f.p) || 1, sw = d3.scaleSqrt().domain([0, mx]).range([0.4, 14]);
-    gF.selectAll('path').data(flows, f => f.s + '>' + f.d).join('path').attr('class', 'flow')
-      .attr('d', f => { const p0 = xy(at(f.s, det)), p1 = xy(at(f.d, det)); const mx2 = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2 - Math.abs(p1[0] - p0[0]) * .12; return `M${p0}Q${mx2},${my} ${p1}`; })
-      .attr('stroke-width', f => sw(f.p))
-      .on('mousemove', (ev, f) => showTip(ev, `<b>${esc(det === 'b' ? 'Africa' : afrName(f.s))} → ${esc(det === 'b' ? broadName(f.d) : regionName(f.d))}</b><br>${fmt(f.p)} people embarked on ${fmt(f.n)} voyages`)).on('mouseleave', hideTip);
-    const nodes = new Map();
-    for (const f of flows) {
-      for (const [c, k] of [[f.s, 'a'], [f.d, 'm']]) { const o = nodes.get(c) || {c, k, p: 0}; o.p += f.p; nodes.set(c, o); }
-    }
-    const nr = d3.scaleSqrt().domain([0, d3.max(nodes.values(), n => n.p) || 1]).range([2, 16]);
-    gN.selectAll('circle').data([...nodes.values()], n => n.c).join('circle').attr('class', n => 'node ' + n.k)
-      .attr('transform', n => `translate(${xy(at(n.c, det))})`).attr('r', n => nr(n.p))
-      .on('mousemove', (ev, n) => showTip(ev, `<b>${esc(det === 'b' ? broadName(n.c) : n.k === 'a' ? afrName(n.c) : regionName(n.c))}</b><br>${fmt(n.p)} people ${n.k === 'a' ? 'embarked' : 'carried here (embarked)'}`)).on('mouseleave', hideTip);
-    const labs = [...nodes.values()].sort((x, y) => y.p - x.p).slice(0, 12);
-    gL.selectAll('text').data(labs, n => n.c).join('text').attr('class', 'mlab')
-      .attr('transform', n => { const p = xy(at(n.c, det)); return `translate(${p[0] + (n.k === 'a' ? 8 : -8)},${p[1] + 4})`; })
-      .attr('text-anchor', n => n.k === 'a' ? 'start' : 'end').text(n => det === 'b' ? broadName(n.c) : n.k === 'a' ? afrName(n.c) : regionName(n.c));
-    const tot = sum(vs, v => v.emb);
-    $('#mnote').textContent = `${fmt(vs.length)} voyages, ${fmt(tot)} people embarked in these years.` + (unk ? ` ${fmt(unk)} of them sailed on voyages whose African or American region is not known, so they are not drawn.` : '');
-    $('#mtop').innerHTML = flows.length ? '<h3>Largest routes in these years</h3>' + barList(flows.slice(-8).reverse().map(f => ({label: `${det === 'b' ? 'Africa' : afrName(f.s)} → ${det === 'b' ? broadName(f.d) : regionName(f.d)}`, v: f.p}))) : '';
-  }
-  const t = $('#mt'), btn = $('#mplay');
-  const stopPlay = () => { cancelAnimationFrame(mapTimer); mapTimer = 0; btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Play'; };
-  btn.addEventListener('click', () => {
-    if (mapTimer) return stopPlay();
-    if ($('#mwin').value === 'all') $('#mwin').value = '25';
-    if (+t.value >= F.y1) t.value = F.y0;
-    btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Pause';
-    let last = 0;
-    const step = ts => {
-      if (ts - last > 140) { last = ts; t.value = +t.value + 1; draw(); if (+t.value >= F.y1) return stopPlay(); }
-      mapTimer = requestAnimationFrame(step);
-    };
-    mapTimer = requestAnimationFrame(step);
-  });
-  t.addEventListener('input', draw); $('#mwin').addEventListener('change', draw); $('#mdet').addEventListener('change', draw);
-  draw();
-}
-const LANDj = () => LAND;
+/* The map view lives in map.js. */
 
 /* ---------- voyages table ---------- */
 const COLS = [
