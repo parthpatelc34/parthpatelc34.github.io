@@ -562,6 +562,8 @@ function about(el) {
   <li>Routes use the principal place of purchase and of landing, and the database's regions. Map positions are approximate centres of each region.</li>
   <li>“Died before landing” is people embarked minus people landed, imputed. Mortality rates use only voyages for which the database estimates deaths.</li>
   <li>Nothing here adds information that is not in the database. Mistakes in reading it are mine.</li></ul>
+  <h2>Slavery in the United States</h2>
+  <p>County and state figures for 1790–1860 come from the U.S. census as tabulated by the <a href="https://www.nhgis.org/" rel="noopener">National Historical Geographic Information System</a> (Steven Manson et al., IPUMS NHGIS, University of Minnesota), with county boundaries as prepared by Lincoln Mullen for <a href="https://github.com/lmullen/slavery-map" rel="noopener">The Spread of U.S. Slavery, 1790–1860</a> (doi:10.5281/zenodo.9825). The 1790 Southwest Territory figures and the official national totals are from the census returns as given in Wikipedia's articles on the 1790 census and on slavery in the United States. State totals are sums of counties; they match the official national totals exactly in some years and within 0.3% in all.</p>
   <h2>Words</h2><p>The sources were written by the traders and use their language. This site says “enslaved people” and “captives” for the people who were bought and sold, except when quoting the database's own labels.</p>
   <h2>Code</h2><p>The data files are built by <code>tools/build.py</code> from the SPSS file. The map uses Natural Earth land outlines. Charts use D3.</p>
   </div>`);

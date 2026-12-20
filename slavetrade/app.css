@@ -147,3 +147,16 @@ ul.sea i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-ri
 .dtx{color:var(--died)}
 .wbelow{margin-top:8px}
 .mapbox .trail{opacity:.5}
+/* ---------- United States ---------- */
+.usmap{background:var(--bg);border:1px solid var(--line)}
+.cty{stroke:light-dark(#ffffff,#12151a);stroke-width:.25;vector-effect:non-scaling-stroke;cursor:pointer}
+.cty:hover{stroke:var(--ink);stroke-width:1.2}
+.cty.pin{stroke:var(--hl);stroke-width:2}
+.usst{fill:none;stroke:var(--ink);stroke-width:.8;stroke-opacity:.7;vector-effect:non-scaling-stroke;pointer-events:none}
+.usmap .hud{left:auto;right:14px;top:auto;bottom:12px;text-align:right;align-items:flex-end}
+.usmap .hud>span{align-items:flex-end}
+.ukey{max-width:420px;margin:8px 0 4px}
+.kbar{height:12px;border-radius:2px}
+.kl{display:flex;justify-content:space-between;font:12px "Libre Franklin",sans-serif;color:var(--mute);gap:8px}
+.chip[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--bg)}
+tr.cur td{background:var(--panel);font-weight:600}
