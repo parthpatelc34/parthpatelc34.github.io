@@ -368,6 +368,23 @@ dl{grid-template-columns:fit-content(60%) minmax(0,1fr)}
 @media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .v{white-space:nowrap}}
 @media (max-width:700px){table.data{display:block;overflow-x:auto;max-width:100%}}
 .rlrow{display:flex;align-items:center;gap:8px;margin:4px 0;white-space:nowrap}.rlrow span{flex:0 0 9.5em}.rlrow i{display:block;height:12px;border-radius:2px;min-width:2px}.rlrow b{font-weight:600;font-size:.92em}
+.atgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.atgrid figure{margin:0;cursor:pointer;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:6px;overflow:hidden}
+.atgrid figure:hover,.atgrid figure:focus{outline:2px solid var(--u,#2b5797)}
+.atgrid img{width:100%;height:140px;object-fit:cover;display:block;background:#eee}
+.atgrid figcaption{padding:6px 8px;font-size:.82rem;line-height:1.3}
+.atgrid figcaption b{display:block;font-size:.78rem;opacity:.7}
+.atv{position:fixed;inset:0;z-index:1000;background:rgba(20,20,20,.96);color:#eee;display:flex;flex-direction:column}
+.atv[hidden]{display:none}
+.atbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#111}
+.atbar button,.atbar a{background:#333;color:#eee;border:0;border-radius:4px;padding:5px 10px;font:inherit;cursor:pointer;text-decoration:none}
+.atbar .grow{flex:1}
+.atwrap{flex:1;display:flex;min-height:0}
+.atpan{flex:1;overflow:hidden;position:relative;cursor:grab;touch-action:none}
+.atpan img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none}
+.atside{width:300px;overflow:auto;padding:12px;background:#1b1b1b;font-size:.88rem}
+.atside a{color:#9cc3ff}.atside li{margin:.2em 0}.atside .note{color:#aaa}
+@media (max-width:760px){.atside{display:none}}
 </style><script>
 const BVIEW={PA002:'gettysburg',MD003:'antietam',TN003:'shiloh',GA004:'chickamauga',MS011:'vicksburg',TN010:'stonesriver',TN036:'franklin',VA005:'bullrun',VA028:'fredericksburg',VA032:'chancellorsville',VA048:'spotsylvania'};
 /* first day each battle view covers (its day 1) */
@@ -385,7 +402,7 @@ const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06'
 <p>Nearly 10,800 battles, skirmishes and expeditions from Dyer's 1908 <i>Compendium</i>, Thorpe's list and the <i>Medical and Surgical History</i>, and the 381 principal battles of the National Park Service's Civil War Sites Advisory Commission, from the American Civil War Battle Data collection.</p>
 <div class="gs" role="search"><input id="gq" type="search" autocomplete="off" placeholder="Search everything…" aria-label="Search everything" aria-controls="gres" aria-expanded="false"><ul id="gres" role="listbox" hidden></ul></div>
 <nav aria-label="Views">
-<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#campaigns">Campaigns</a><a href="#regiments">Trace a regiment</a><a href="#find">Find a soldier's regiment</a><a href="#rails">Railroads</a><a href="#units">Units</a><a href="#people">People</a><a href="#navy">Navy</a><a href="#sources">How sure are we?</a><a href="#patterns">Who won, and why</a><a href="#preserve">Battlefields today</a><a href="#events">All events</a><a href="#day">On this day</a><a href="#states">States</a><a href="#losses">Losses</a><a href="#dyer">Dyer's tables</a><a href="#library">Data library</a><a href="#about">About the data</a><a href="../revolutionarywar/">The Revolutionary War →</a>
+<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#campaigns">Campaigns</a><a href="#regiments">Trace a regiment</a><a href="#find">Find a soldier's regiment</a><a href="#rails">Railroads</a><a href="#units">Units</a><a href="#people">People</a><a href="#navy">Navy</a><a href="#sources">How sure are we?</a><a href="#patterns">Who won, and why</a><a href="#preserve">Battlefields today</a><a href="#events">All events</a><a href="#day">On this day</a><a href="#states">States</a><a href="#losses">Losses</a><a href="#dyer">Dyer's tables</a><a href="#atlas">Atlas</a><a href="#library">Data library</a><a href="#about">About the data</a><a href="../revolutionarywar/">The Revolutionary War →</a>
 </nav>
 </div></header>
 <div class="gbar"><div class="wrap">
@@ -627,6 +644,16 @@ const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06'
 <p class="note">Frederick H. Dyer's <i>Compendium of the War of the Rebellion</i> (1908) adds up the Union army in statistical tables: men furnished and deaths by state, deaths by cause, organizations raised, the regiments that lost most, every engagement by state and kind, losses in each, national cemeteries, and the generals who commanded each department. Figures are as Dyer printed them, read from a scan. Where his rows do not add to his printed totals, the check under each chart says by how much.</p>
 <div id="dyerv"><p class="loading">Loading…</p></div>
 </div></section>
+<section class="band" id="v-atlas" hidden><div class="wrap">
+<h2>The Official Records Atlas</h2>
+<p class="note">The <i>Atlas to Accompany the Official Records of the Union and Confederate Armies</i> (Government Printing Office, 1891–1895) gathers the maps drawn by officers of both armies: battlefields, campaigns, forts, the general topographical map, the military departments, uniforms and flags. All 175 numbered plates are here; the three supplementary plates 135-A to 135-C are not in this set. Search the Atlas’s own place index to find every plate that shows a town, river or fort, or open a battle page to see its maps.</p>
+<div class="row mb-m"><input id="atq" type="search" class="w100" placeholder="Search places and titles, e.g. Gettysburg, Fort Fisher, Chickamauga Creek" aria-label="Search the Atlas"></div>
+<div class="chips mb-m" id="atk"></div>
+<div id="atres"></div>
+<div id="atgrid" class="atgrid"><p class="loading">Loading…</p></div>
+</div></section>
+<div id="atv" class="atv" hidden role="dialog" aria-modal="true" aria-label="Atlas plate"><div class="atbar"><button id="atprev" aria-label="Previous plate">‹</button><b id="atttl"></b><button id="atnext" aria-label="Next plate">›</button><span class="grow"></span><button id="atzo" aria-label="Zoom out">−</button><button id="atzi" aria-label="Zoom in">+</button><button id="atfit">Fit</button><a id="atfull" target="_blank" rel="noopener">Full image</a><button id="atx" aria-label="Close">✕</button></div>
+<div class="atwrap"><div id="atpan" class="atpan"><img id="atimg" alt=""></div><aside id="atside" class="atside"></aside></div></div>
 <section class="band" id="v-library" hidden><div class="wrap">
 <h2>Every table in the collection</h2>
 <p class="note" id="libintro">All the collection's tables and link files, with the descriptions and field definitions its author wrote. Pick one to read about it and browse its rows; rows that name a battle link to it on the map.</p>
@@ -1317,12 +1344,49 @@ async function battlePage(id){const b=NPS[id];if(!b)return notFound();await load
    ${sec('The battlefield today',`<dl><dt>Preservation priority</dt><dd>${esc(b.pres||'not rated')}</dd>${b.pres?`<dt></dt><dd class="fw4">${esc(MORE.pres[b.pres]||'')}</dd>`:''}<dt>Study area</dt><dd>${ar[0]?fmt(Math.round(ar[0]))+' acres':'–'}</dd><dt>Core area</dt><dd>${ar[1]?fmt(Math.round(ar[1]))+' acres':'–'}</dd>${(()=>{const a=M2.b[id]?.aad;return a?`<dt>Threat to the site</dt><dd>${esc(a[0]||'–')}</dd><dt>Integrity</dt><dd>${esc(a[1]||'–')}</dd><dt>Land owned by</dt><dd>${esc(a[2].join(', ')||'unknown')}</dd><dt>In a park</dt><dd>${a[3]?'Yes':'No'}</dd>`:''})()}</dl><p class="note">Threat, integrity and ownership from the 1993 Civil War Sites Advisory Commission survey.</p>${repHTML(id)}<p class="note"><a href="#preserve">All battlefields by preservation priority</a></p>`)}
    </div>
    <div>${(await bndLoad(),bndMap(id))?sec('The battlefield',bndMap(id)):''}${sec('Where, and what else was happening nearby',miniMap([{lat:b.lat,lon:b.lon,r:11,c:resCol(b.res),title:b.name,label:b.name},...near.map(([v,i])=>({lat:v[5],lon:v[6],r:Math.min(9,sizeOf(v)),c:colOf(v),title:dstr(v[0])+': '+v[12],hollow:v[7]==='a'||v[7]==='r'||v[7]==='t'}))],{label:'Map of '+b.name,pad:.7,mvT:t0})+`<p class="note">${near.length} smaller Dyer events within 70 miles and a month either side. Hollow dots are approximate positions.</p>${near.length?`<ul class="mh-s svc">${near.map(([v,i])=>`<li data-go="${i}"><b>${esc(dshort(v[0]))}, ${dyr(v[0])}</b><span>${esc(v[12])}</span></li>`).join('')}</ul>`:''}`)}
-   ${sec('Sources compared',cmpTable(id)+srcTable(id))}${sec('Fox’s figures',foxBattle(id))}${sec('Order of battle','<div id="oobsec"><p class="note">Loading…</p></div>')}
+   ${await atlasLoad(),''}${sec('Maps in the Official Records Atlas',atlasBattle(id))}${sec('Sources compared',cmpTable(id)+srcTable(id))}${sec('Fox’s figures',foxBattle(id))}${sec('Order of battle','<div id="oobsec"><p class="note">Loading…</p></div>')}
    ${sec('Commanders',ppl.length?ppl.map(p=>{const sd=p[5].find(z=>z[0]===id)[1];return`<p><a href="#person-${p[0]}" style="color:var(--${sd==='U'?'u':'c'});font-weight:700">${esc(p[2]+' '+p[1])}</a> <span class="note">· ${p[5].length} battles</span><br><span class="fs-m">${esc((p[3]||'').slice(0,260))}${(p[3]||'').length>260?'…':''}</span></p>`}).join(''):'')}
    ${sec('Units engaged, by state',us.length?['U','C'].map(s=>{const a=s==='U'?uU:uC;return a.length?`<details ${a.length<40?'open':''}><summary style="color:var(--${s==='U'?'u':'c'})">${s==='U'?'Union':'Confederate'} (${a.length})</summary>${unitsByState(a,s)}</details>`:''}).join('')+(uU.some(u=>u[9]>=0)?'<p class="note"><span class="cneg">●</span> has a route in Dyer: open the unit to trace it on the map.</p>':''):'')}
    ${sec('Ships',b.ships.U.length||b.ships.C.length?['U','C'].map(s=>b.ships[s].length?`<p><b style="color:var(--${s==='U'?'u':'c'})">${s==='U'?'Union':'Confederate'}:</b> ${b.ships[s].map(n=>{const k=SHIPS.findIndex(z=>z[0]===n);return k>=0?`<a href="#ship-${k}">${esc(n)}</a>`:esc(n)}).join(', ')}</p>`:'').join(''):'')}
    </div></div></div>`;
   $('cmpq').onchange=ev=>{const o=L.find(z=>z.name===ev.target.value);if(o)location.hash=`#compare-${id.toLowerCase()}-${o.id.toLowerCase()}`};pageLinks();oobFill(id)}
+/* ---------- Official Records Atlas ---------- */
+let ATL=null;function atlasLoad(){return ATL??=fetch('atlas/atlas.json?v=1').then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d){d.pb={};for(const[id,L]of Object.entries(d.b))for(const[p,m]of L)(d.pb[p]||(d.pb[p]=[])).push([id,m])}ATL=d;return d})}
+const ATK=[['all','All plates',()=>true],['battle','Battles and campaigns',n=>n<=120||(n>=131&&n<=135)],['photo','Photographs and views',n=>n===1||n===2||(n>=121&&n<=130)],['topo','General topographical map',n=>n>=136&&n<=161],['dept','Military departments',n=>n>=162&&n<=171],['misc','Uniforms, ordnance, flags',n=>n>=172]];
+function atlasView(){const el=$('atgrid');if(!ATL||ATL instanceof Promise){atlasLoad().then(atlasView);return}const A=ATL;if(!A){el.innerHTML='<p class="note">The Atlas could not be loaded.</p>';return}
+  S.atk??='all';$('atk').innerHTML=ATK.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${S.atk===k}">${l}</button>`).join('');
+  for(const b of $('atk').querySelectorAll('button'))b.onclick=()=>{S.atk=b.dataset.k;atlasView()};
+  const f=ATK.find(x=>x[0]===S.atk)[2],q=$('atq').value.trim().toLowerCase();
+  let ns=Object.keys(A.plates).map(Number).filter(f),hits=null;
+  if(q.length>1){const w=q.split(/\s+/),m=s=>w.every(x=>s.toLowerCase().includes(x));
+    hits=A.idx.filter(([n])=>m(n)).slice(0,60);const set=new Set(hits.flatMap(([,r])=>r.map(x=>x[0])));ns=ns.filter(n=>set.has(n)||A.plates[n].some(m))}
+  $('atres').innerHTML=hits?`<p class="note">${hits.length?`${hits.length===60?'The first 60':hits.length} Atlas index entr${hits.length>1?'ies':'y'} matching “${esc(q)}”. Numbers in brackets are the map numbers on that plate, or the grid square on the general map.`:'No index entries match; showing plates whose titles do.'}</p>${hits.length?`<ul class="mh-m svc mb-m">${hits.map(([n,r])=>`<li class="nocur"><b>${esc(n)}</b><span>${r.map(([p,mp])=>`<a href="#atlas-pl${p}" data-pl="${p}">Plate ${p}</a>${mp?` <span class="note">(${esc(mp)})</span>`:''}`).join(', ')}</span></li>`).join('')}</ul>`:''}`:'';
+  el.innerHTML=ns.length?ns.map(n=>{const it=A.plates[n],bs=(A.pb[n]||[]).length;return`<figure tabindex="0" data-pl="${n}"><img src="atlas/t/${n}.jpg" alt="" loading="lazy"><figcaption><b>Plate ${n}${bs?` · ${bs} battle${bs>1?'s':''}`:''}</b>${esc(it[0])}${it.length>1?` <span class="note">+${it.length-1} more</span>`:''}</figcaption></figure>`}).join(''):'<p class="note">No plates match.</p>';
+  for(const x of document.querySelectorAll('#v-atlas [data-pl]'))x.onclick=ev=>{ev.preventDefault();atOpen(+x.dataset.pl)};
+  for(const x of el.querySelectorAll('figure'))x.onkeydown=ev=>{if(ev.key==='Enter')atOpen(+x.dataset.pl)};
+  $('atq').oninput=()=>{clearTimeout(S.atqT);S.atqT=setTimeout(atlasView,200)};
+  if(S.plTok){const p=S.plTok;S.plTok=null;atOpen(p)}}
+const AZ={s:1,x:0,y:0};
+function atOpen(n){const A=ATL;if(!A||!A.plates[n])return;S.plate=n;syncHash();const v=$('atv'),img=$('atimg'),it=A.plates[n];v.hidden=false;document.body.style.overflow='hidden';
+  $('atttl').textContent=`Plate ${n}`;$('atfull').href=`atlas/p/${n}.jpg`;img.alt=`Official Records Atlas, plate ${n}: ${it.join('; ')}`;
+  const bs=(A.pb[n]||[]).filter(([id])=>NPS[id]).sort((a,b)=>NPS[a[0]].s.localeCompare(NPS[b[0]].s));
+  $('atside').innerHTML=`<h3>Plate ${n}</h3><ul>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${bs.length?`<h3>Battles mapped on this plate</h3><ul>${bs.map(([id,m])=>`<li><a href="#battle-${id.toLowerCase()}">${esc(NPS[id].name)}</a> <span class="note">${esc(NPS[id].s.slice(0,4))}${m?` · map ${esc(m)}`:''}</span></li>`).join('')}</ul>`:''}<p class="note">Drag to move; scroll, pinch or use + and − to zoom. Arrow keys change plate; Escape closes.</p><p class="note">Source: <i>Atlas to Accompany the Official Records of the Union and Confederate Armies</i>, Washington, 1891–1895 (public domain).</p>`;
+  img.onload=()=>atFit();img.src=`atlas/p/${n}.jpg`;if(img.complete&&img.naturalWidth)atFit();
+  for(const a of $('atside').querySelectorAll('a[href^="#battle"]'))a.onclick=()=>atClose(true);$('atx').focus()}
+function atApply(){$('atimg').style.transform=`translate(${AZ.x}px,${AZ.y}px) scale(${AZ.s})`}
+function atFit(){const p=$('atpan'),i=$('atimg');if(!i.naturalWidth)return;const s=Math.min(p.clientWidth/i.naturalWidth,p.clientHeight/i.naturalHeight);AZ.s=s;AZ.x=(p.clientWidth-i.naturalWidth*s)/2;AZ.y=(p.clientHeight-i.naturalHeight*s)/2;atApply()}
+function atZoom(f,cx,cy){const p=$('atpan'),r=p.getBoundingClientRect();cx??=r.width/2;cy??=r.height/2;const i=$('atimg');if(!i.naturalWidth)return;const min=Math.min(r.width/i.naturalWidth,r.height/i.naturalHeight)*.8,ns=Math.max(min,Math.min(3,AZ.s*f));AZ.x=cx-(cx-AZ.x)*ns/AZ.s;AZ.y=cy-(cy-AZ.y)*ns/AZ.s;AZ.s=ns;atApply()}
+function atClose(keep){$('atv').hidden=true;document.body.style.overflow='';S.plate=null;if(!keep)syncHash()}
+function atStep(d){const ks=Object.keys(ATL.plates).map(Number),k=ks.indexOf(S.plate);atOpen(ks[(k+d+ks.length)%ks.length])}
+{const p=$('atpan');let drag=null,pd=0;const pts=new Map();
+  p.addEventListener('wheel',ev=>{ev.preventDefault();const r=p.getBoundingClientRect();atZoom(ev.deltaY<0?1.2:1/1.2,ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
+  p.addEventListener('pointerdown',ev=>{p.setPointerCapture(ev.pointerId);pts.set(ev.pointerId,[ev.clientX,ev.clientY]);drag=[ev.clientX,ev.clientY,AZ.x,AZ.y];if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+  p.addEventListener('pointermove',ev=>{if(!pts.has(ev.pointerId))return;pts.set(ev.pointerId,[ev.clientX,ev.clientY]);if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=p.getBoundingClientRect();if(pd)atZoom(d/pd,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pd=d;return}if(drag){AZ.x=drag[2]+ev.clientX-drag[0];AZ.y=drag[3]+ev.clientY-drag[1];atApply()}});
+  const up=ev=>{pts.delete(ev.pointerId);if(pts.size<2)pd=0;if(!pts.size)drag=null;else{const[a]=[...pts.values()];drag=[a[0],a[1],AZ.x,AZ.y]}};p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up);
+  $('atzi').onclick=()=>atZoom(1.4);$('atzo').onclick=()=>atZoom(1/1.4);$('atfit').onclick=atFit;$('atx').onclick=()=>atClose();$('atprev').onclick=()=>atStep(-1);$('atnext').onclick=()=>atStep(1);
+  document.addEventListener('keydown',ev=>{if($('atv').hidden)return;if(ev.key==='Escape')atClose();else if(ev.key==='ArrowLeft')atStep(-1);else if(ev.key==='ArrowRight')atStep(1);else if(ev.key==='+'||ev.key==='=')atZoom(1.4);else if(ev.key==='-')atZoom(1/1.4)});
+  addEventListener('resize',()=>{if(!$('atv').hidden)atFit()});addEventListener('hashchange',()=>{if(!$('atv').hidden&&!location.hash.startsWith('#atlas'))atClose(true)})}
+function atlasBattle(id){const L=ATL&&ATL.b&&ATL.b[id];if(!L)return'';return`<div class="atgrid">${L.map(([p,m])=>`<figure><a href="#atlas-pl${p}"><img src="atlas/t/${p}.jpg" alt="Official Records Atlas plate ${p}" loading="lazy"></a><figcaption><b>Plate ${p}${m?`, map ${esc(m)}`:''}</b>${esc(ATL.plates[p][0])}</figcaption></figure>`).join('')}</div><p class="note">From the Atlas’s own index. <a href="#atlas">Browse all 175 plates</a>.</p>`}
 function pageLinks(){for(const a of $('v-page').querySelectorAll('[data-go]'))a.onclick=()=>goWar(+a.dataset.go);for(const a of $('v-page').querySelectorAll('[data-c]'))a.onclick=ev=>{ev.preventDefault();S.pendCamp=+a.dataset.c;location.hash='#campaigns'}}
 function notFound(){$('v-page').innerHTML='<div class="wrap"><h2>Not found</h2><p><a href="#war">Back to the war map</a></p></div>'}
 async function comparePage(a,b){const A=NPS[a],B=NPS[b];if(!A||!B)return notFound();await loadBX();
@@ -1812,6 +1876,7 @@ function similar(b){const sz=o=>o.n?Math.log(o.n):o.cas?Math.log(o.cas*7):null,r
 /* ---------- shareable state in the address ---------- */
 const ymd=t=>new Date(T0+Math.floor(t)*DAY).toISOString().slice(0,10).replace(/-/g,'');
 function stateTokens(){const t=[],v=S.view;
+  if(v==='atlas'&&S.plate)t.push('pl'+S.plate);
   if(['war','campaigns','regiments'].includes(v)){t.push('d'+ymd(S.t));const z=$('zoom').value;if(z!=='all')t.push('z'+z);
     if(v==='war'&&S.pick!=null)t.push('p'+S.pick);if(v==='campaigns'&&S.camp!=null)t.push('c'+S.camp);if(v==='regiments')S.regs.forEach(r=>t.push(r<0?'rc'+(-r-1):'r'+r));
     const f=S.filt.map(Number).join('');if(f!=='110')t.push('f'+f)}
@@ -1834,7 +1899,7 @@ function viewHash(){if(!VIEWS.includes(S.view)||S.view==='stories')return locati
 let SHT=0;function syncHash(){clearTimeout(SHT);SHT=setTimeout(()=>{if(S.playing||!EV.length||!VIEWS.includes(S.view)||S.view==='stories')return;const h=viewHash();if(h!==location.hash){S.selfHash=h;S.tokRaw=h.slice(1);location.replace(h)}},500)}
 function applyTokens(tk){let mv=false,mu=true,mc=true,ma=false,g=false,th='',yr='',d=null,z=null,p=null,c=null,r=[],f=null,m;
   for(const x of tk){if(m=x.match(/^d(\d{4})(\d\d)(\d\d)$/))d=d2t(`${m[1]}-${m[2]}-${m[3]}`);else if(m=x.match(/^th([ewtlp])$/))th=m[1].toUpperCase();else if(m=x.match(/^y(186[1-5])$/))yr=m[1];else if(x==='m1')mv=true;else if(x==='mu0')mu=false;else if(x==='mc0')mc=false;else if(x==='ma2')ma=2;else if(x==='ma1')ma=true;else if(x==='g1')g=true;
-    else if(m=x.match(/^z(east|west|trans|far|fit)$/))z=m[1];else if(m=x.match(/^p(\d+)$/))p=+m[1];else if(m=x.match(/^c(\d+)$/))c=+m[1];else if(m=x.match(/^r(\d+)$/))r.push(+m[1]);else if(m=x.match(/^rc(\d+)$/))r.push(-(+m[1])-1);else if(m=x.match(/^f([01]{3})$/))f=m[1];else if(m=x.match(/^k(\d+)_(.*)$/))(S.formTok||(S.formTok=new Map())).set(+m[1],fdec(m[2]));else if(m=x.match(/^sm([a-z0-9]+)$/))S.stTok=m[1]}
+    else if(m=x.match(/^z(east|west|trans|far|fit)$/))z=m[1];else if(m=x.match(/^p(\d+)$/))p=+m[1];else if(m=x.match(/^c(\d+)$/))c=+m[1];else if(m=x.match(/^r(\d+)$/))r.push(+m[1]);else if(m=x.match(/^rc(\d+)$/))r.push(-(+m[1])-1);else if(m=x.match(/^f([01]{3})$/))f=m[1];else if(m=x.match(/^k(\d+)_(.*)$/))(S.formTok||(S.formTok=new Map())).set(+m[1],fdec(m[2]));else if(m=x.match(/^sm([a-z0-9]+)$/))S.stTok=m[1];else if(m=x.match(/^pl(\d+)$/))S.plTok=+m[1]}
   S.mv=mv;S.mvU=mu;S.mvC=mc;S.mvBy=ma===2?'army':ma?'arm':'side';S.sure=g;mvUI();mvSave();
   if(th!==S.g.th||yr!==S.g.yr){$('gth').value=th;$('gyr').value=yr;S.g.th=th;S.g.yr=yr;$('gclr').hidden=!th&&!yr;CAMPS.forEach(c=>c.pts=null);STS=null;HB=bins();drawHist();gNote()}
   if(f){S.filt=[...f].map(x=>x==='1');[0,1,2].forEach(i=>$('f'+i).setAttribute('aria-pressed',S.filt[i]));drawHist()}
@@ -1873,8 +1938,8 @@ new MutationObserver(()=>{for(const li of document.querySelectorAll(FOC)){if(!li
 document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches?.(FOC)&&!ev.target.closest('#gres')){ev.preventDefault();ev.target.click()}});
 
 /* ---------- views ---------- */
-const VIEWS=['war','stories','campaigns','regiments','battles','units','people','navy','sources','patterns','preserve','events','day','find','rails','states','losses','dyer','library','about'];
-const LISTV=['stories','battles','units','people','navy','sources','patterns','preserve','events','day','find','rails','states','losses','dyer','library','about'];
+const VIEWS=['war','stories','campaigns','regiments','battles','units','people','navy','sources','patterns','preserve','events','day','find','rails','states','losses','dyer','atlas','library','about'];
+const LISTV=['stories','battles','units','people','navy','sources','patterns','preserve','events','day','find','rails','states','losses','dyer','atlas','library','about'];
 const MAPV=['war','campaigns','regiments','story'];
 const needX=v=>!['war','campaigns','regiments','battles','sources','events','states','library'].includes(v);
 /* data only some pages use is fetched the first time one of them opens */
@@ -1904,7 +1969,7 @@ function route_(keep){const raw=location.hash.slice(1).toLowerCase(),m=raw.match
     if(tk&&tk.z&&S.view!=='story'){$('zoom').value=tk.z;if(tk.z==='fit')fitSel();else setVB(ZOOMS[tk.z])}}
   if(m&&S.view==='page'){const id=m[2];if(m[1]==='battle')battlePage(id.toUpperCase());else if(m[1]==='compare'){const q=id.split('-');comparePage(q[0].toUpperCase(),(q[1]||'').toUpperCase())}else if(m[1]==='rcmp'){const q=id.split('-');regCompare(+q[0],+q[1])}else if(m[1]==='person')personPage(id);else if(m[1]==='unit')unitPage(id);else shipPage(id)}
   if(S.view==='stories')storiesView();if(S.view==='battles')battlesView();if(S.view==='units')unitsView();if(S.view==='people')peopleView();if(S.view==='navy')navyView();if(S.view==='sources')sourcesView();if(S.view==='patterns')patternsView();if(S.view==='preserve')preserveView();
-  if(S.view==='events')evFilter();if(S.view==='find')findView();if(S.view==='rails')railView();if(S.view==='day'){if(raw==='day'){S.t=todayT();S.dayToday=true}dayView()}if(S.view==='states'){stView();stBars();ctyWar()}if(S.view==='losses')lossView();if(S.view==='dyer')dyerView();if(S.view==='about')about();if(S.view==='library')libView();
+  if(S.view==='events')evFilter();if(S.view==='find')findView();if(S.view==='rails')railView();if(S.view==='day'){if(raw==='day'){S.t=todayT();S.dayToday=true}dayView()}if(S.view==='states'){stView();stBars();ctyWar()}if(S.view==='losses')lossView();if(S.view==='dyer')dyerView();if(S.view==='atlas')atlasView();if(S.view==='about')about();if(S.view==='library')libView();
   if(S.formTok&&FORMV[S.view]){const F=S.formTok;S.formTok=null;applyForm(S.view,F)}if(S.stTok&&S.view==='states'){const b=$('s-'+S.stTok);S.stTok=null;if(b)b.click()}
   if(keep!==true)scrollTo({top:0});if(S.view==='story')storyScroll(true);syncHash();setTimeout(pageTitle,0)}
 /* the tab title follows the view, so bookmarks and history read sensibly */
