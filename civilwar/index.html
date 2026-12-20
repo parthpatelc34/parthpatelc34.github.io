@@ -365,6 +365,7 @@ details.nums{margin:8px 0 18px;font-size:14px}details.nums summary{cursor:pointe
 dl{grid-template-columns:fit-content(60%) minmax(0,1fr)}
 @media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .v{white-space:nowrap}}
 @media (max-width:700px){table.data{display:block;overflow-x:auto;max-width:100%}}
+.rlrow{display:flex;align-items:center;gap:8px;margin:4px 0;white-space:nowrap}.rlrow span{flex:0 0 9.5em}.rlrow i{display:block;height:12px;border-radius:2px;min-width:2px}.rlrow b{font-weight:600;font-size:.92em}
 </style><script>
 const BVIEW={PA002:'gettysburg',MD003:'antietam',TN003:'shiloh',GA004:'chickamauga',MS011:'vicksburg'};
 /* first day each battle view covers (its day 1) */
@@ -381,7 +382,7 @@ const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06'
 <p>Nearly 10,800 battles, skirmishes and expeditions from Dyer's 1908 <i>Compendium</i>, Thorpe's list and the <i>Medical and Surgical History</i>, and the 381 principal battles of the National Park Service's Civil War Sites Advisory Commission, from the American Civil War Battle Data collection.</p>
 <div class="gs" role="search"><input id="gq" type="search" autocomplete="off" placeholder="Search everything…" aria-label="Search everything" aria-controls="gres" aria-expanded="false"><ul id="gres" role="listbox" hidden></ul></div>
 <nav aria-label="Views">
-<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#campaigns">Campaigns</a><a href="#regiments">Trace a regiment</a><a href="#find">Find a soldier's regiment</a><a href="#units">Units</a><a href="#people">People</a><a href="#navy">Navy</a><a href="#sources">How sure are we?</a><a href="#patterns">Who won, and why</a><a href="#preserve">Battlefields today</a><a href="#events">All events</a><a href="#day">On this day</a><a href="#states">States</a><a href="#losses">Losses</a><a href="#library">Data library</a><a href="#about">About the data</a>
+<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#campaigns">Campaigns</a><a href="#regiments">Trace a regiment</a><a href="#find">Find a soldier's regiment</a><a href="#rails">Railroads</a><a href="#units">Units</a><a href="#people">People</a><a href="#navy">Navy</a><a href="#sources">How sure are we?</a><a href="#patterns">Who won, and why</a><a href="#preserve">Battlefields today</a><a href="#events">All events</a><a href="#day">On this day</a><a href="#states">States</a><a href="#losses">Losses</a><a href="#library">Data library</a><a href="#about">About the data</a><a href="../revolutionarywar/">The Revolutionary War →</a>
 </nav>
 </div></header>
 <div class="gbar"><div class="wrap">
@@ -550,6 +551,15 @@ const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06'
 <div class="pager"><button id="eprev">Previous</button><span id="epinfo"></span><button id="enext">Next</button></div>
 </div></section>
 
+<section class="band" id="v-rails" hidden><div class="wrap">
+<h2>Railroads and the war</h2>
+<p class="note">The 1861 rail network, and the fighting month by month. Events within 5 km (3 miles) of a line are drawn in teal: armies moved and were fed by rail, and both sides fought to hold junctions and to break the other side's track. Press play, or drag the slider.</p>
+<div class="m-ctl ctl" role="group" aria-label="Time"><button id="rl-play" aria-pressed="false">▶ Play</button><input id="rl-t" type="range" min="0" max="49" value="0" aria-label="Month" style="flex:1;min-width:160px"><b id="rl-m" style="min-width:9em"></b></div>
+<div class="stage"><div><svg id="railmap" viewBox="0 0 975 610" role="img" aria-label="Map of the 1861 railroads with the war's events by month"></svg>
+<div class="keys"><span><i style="background:var(--cat1)"></i>Event within 5 km of a railroad</span><span><i style="background:var(--mute)"></i>Farther away</span><span><i style="background:var(--heat)"></i>Raid or fight named for a railroad</span></div>
+<p class="note" id="railsrc"></p></div>
+<div class="panel" id="railpanel"><p class="note">Loading the railroads…</p></div></div>
+</div></section>
 <section class="band" id="v-states" hidden><div class="wrap">
 <h2 id="sthead">Virginia saw the most fighting, Tennessee and Missouri next</h2>
 <p class="note">Click a state for its record. Counts are Dyer's events by the state he filed them under; losses are Union only.</p>
@@ -955,6 +965,38 @@ function stView(){fxStates();const st=stStats(),m=S.stMode,val=n=>{if(m==='sl'){
   for(const li of $('stpanel').querySelectorAll('li[data-id]'))li.onclick=()=>goWar(EV.findIndex(e=>e[11]===li.dataset.id))}
 /* ---------- fighting by county ---------- */
 let CW=null,CWF=null,CWM=0,CWSEL=null;
+
+/* ---------- railroads: the 1861 network and the fighting, month by month ---------- */
+let RL=null,RLM=0,RLP=null;
+const rlMonthT=m=>(Date.UTC(1861,3+m,1)-T0)/DAY;
+async function railView(){if(!RL){try{RL=await getJSON('rails.json');if(!NET){const n=await getJSON('net.json');netInit(n)}}catch(x){$('railpanel').innerHTML='<p class="note">Could not load the railroads.</p>';return}
+    const RP=d3.geoAlbers().rotate([86,0]).center([0,36]).parallels([29.5,45.5]).fitExtent([[6,6],[969,604]],{type:'MultiPoint',coordinates:[[-97.5,25.5],[-71,45.5],[-97.5,45.5],[-71,25.5]]});RL.proj=RP;
+    const svg=d3.select('#railmap'),pa=d3.geoPath(RP);
+    svg.selectAll('path.stl').data(stFeat).join('path').attr('class','stl').attr('d',pa).attr('fill',rc('--land')).attr('stroke',rc('--bg')).attr('stroke-width',.8);
+    svg.append('path').attr('class','rails').attr('d',pa({type:'MultiLineString',coordinates:NET.rails})).attr('fill','none').attr('stroke',rc('--ink')).attr('stroke-opacity',.5).attr('stroke-width',.7);
+    svg.append('g').attr('class','rlev');
+    const raid=new Set(RL.raids);RL.raidSet=raid;
+    RL.pts=EV.map((e,i)=>RL.d[i]>=0?{i,t:e[0],p:RP([e[6],e[5]]),near:RL.d[i]<=5,raid:raid.has(i)}:null).filter(x=>x&&x.p);
+    RL.yr={};for(const x of RL.pts){const y=ISO(x.t).slice(0,4);if(y<'1861'||y>'1865')continue;const o=RL.yr[y]||(RL.yr[y]={n:0,near:0});o.n++;if(x.near)o.near++}
+    $('railsrc').textContent=RL.src+' Rail lines: Jeremy Atack, Historical Transportation Shapefiles (Vanderbilt), track open by 1861.';
+    $('rl-t').oninput=e=>{RLM=+e.target.value;railDraw()};
+    $('rl-play').onclick=()=>{if(RLP){clearInterval(RLP);RLP=null}else{if(RLM>=49)RLM=0;RLP=setInterval(()=>{RLM++;if(RLM>=49){clearInterval(RLP);RLP=null}railDraw()},700)}railDraw()}}
+  railDraw()}
+function railDraw(){if(!RL)return;if(S.view!=='rails'&&RLP){clearInterval(RLP);RLP=null}
+  $('rl-play').textContent=RLP?'❚❚ Pause':'▶ Play';$('rl-play').setAttribute('aria-pressed',!!RLP);$('rl-t').value=RLM;
+  const a=rlMonthT(RLM),b=rlMonthT(RLM+1),mon=new Date(T0+a*DAY).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});$('rl-m').textContent=mon;
+  const past=RL.pts.filter(x=>x.t<a),now=RL.pts.filter(x=>x.t>=a&&x.t<b),cR=rc('--cat1'),cM=rc('--mute'),cH=rc('--heat');
+  const col=x=>x.raid?cH:x.near?cR:cM;
+  d3.select('#railmap .rlev').selectAll('circle').data(past.concat(now),x=>x.i).join('circle').attr('cx',x=>x.p[0]).attr('cy',x=>x.p[1])
+    .attr('r',x=>x.t>=a?(x.raid?6:4):x.raid?3:1.3).attr('fill',col).attr('fill-opacity',x=>x.t>=a?.9:x.raid?.6:.22).attr('stroke',x=>x.t>=a?rc('--bg'):'none').attr('stroke-width',.8)
+    .sort((p,q)=>(p.t>=a)-(q.t>=a)).selectAll('title').data(x=>[x]).join('title').text(x=>`${dstr(EV[x.i][0])}: ${title(EV[x.i])}${RL.d[x.i]>=0?` · ${RL.d[x.i]} km from a railroad`:''}`);
+  d3.selectAll('#railmap .rlev circle').on('click',(ev,x)=>goWar(x.i));
+  const nn=now.filter(x=>x.near).length,raids=now.filter(x=>x.raid),M=RL.miles,tot=M.U+M.C+M.B,mxM=Math.max(M.U,M.C,M.B),bar=(v,c,l)=>`<div class="rlrow"><span>${l}</span><i style="width:${(v/mxM*55).toFixed(1)}%;background:${c}"></i><b>${fmt(v)} mi</b></div>`;
+  $('railpanel').innerHTML=`<h3>${esc(mon)}</h3><p>${now.length?`${fmt(now.length)} placed events; ${fmt(nn)} (${Math.round(nn/now.length*100)}%) within 5 km of a railroad.`:'No placed events this month.'}</p>`+
+    (raids.length?`<h4>Fighting over the railroads</h4><ul class="svc mh-s">${raids.map(x=>`<li data-i="${x.i}"><b>${esc(dstr(x.t))}</b><span>${esc(title(EV[x.i]))}</span></li>`).join('')}</ul>`:'')+
+    `<h4>Track in 1861</h4>${bar(M.U,rc('--u'),'Union states')}${bar(M.B,cM,'Border states')}${bar(M.C,rc('--c'),'Confederate states')}<p class="note">The South went to war with less than a third of the country's track, much of it short lines of different gauges that did not connect.</p>`+
+    `<h4>Share of fighting near a railroad</h4>${Object.entries(RL.yr).map(([y,o])=>`<div class="rlrow"><span>${y}</span><i style="width:${(o.near/o.n*100).toFixed(0)}%;background:${cR}"></i><b>${Math.round(o.near/o.n*100)}% of ${fmt(o.n)}</b></div>`).join('')}`;
+  for(const li of $('railpanel').querySelectorAll('li[data-i]'))li.onclick=()=>goWar(+li.dataset.i)}
 async function ctyWar(){if(!CW){try{const[w,t]=await Promise.all([getJSON('ctywar.json'),getJSON('counties1860.json')]);CW=w;CWF=topojson.feature(t,t.objects.counties).features}catch(x){$('ctypanel').innerHTML='<p class="note">Could not load the county map.</p>';return}}
   const val=f=>(CW.c[f.properties.id]||[0,0,0])[CWM],mx=d3.max(CWF,val)||1,sc=d3.scaleSqrt().domain([0,mx]).range([0,1]),base=rc('--land'),hot=rc('--heat'),lbl=['events','battles and actions','Union losses'][CWM];
   const svg=d3.select('#ctymap'),pa=d3.geoPath(proj);
@@ -1682,7 +1724,7 @@ function regStory(ri){const r=RGX(ri);if(!r)return null;const steps=route(ri).fi
   return{id:'r'+ri,jr:ri,t:`The war of the ${r[0].replace(/^the /i,'')}`,dek:`${fmt(steps.length)} recorded stops from ${dstr(steps[0][0])} to ${dstr(steps[steps.length-1][1])}, ${nb} of them principal battles. ${ri<0?"Confederate units are traced from battle to battle as the park service's lists place them, so the line shows the order of battles, not the roads marched.":"Traced from Dyer's record of the regiment's service."} The fighting in each event involved more than this regiment, and a given soldier may not have been present for all of it.`,ch}}
 function storyOpen(id){const jm=/^r(-?\d+)$/.exec(id);if(jm){const st=regStory(+jm[1]);if(!st){$('storyside').innerHTML='<h2>No record to follow</h2><p><a href="#find">Find a regiment</a></p>';STORY=null;return}
     STORY=st;SCH=-1;S.jr=st.jr;S.regs=[st.jr];
-    $('storyside').innerHTML=`<div class="stprog" aria-hidden="true"><i id="stprog"></i></div><p class="note"><a href="#find">Find a soldier's regiment</a> · <a href="#regiments-r${st.jr}">Trace it on the map</a></p><h2>${esc(st.t)}</h2><p>${esc(st.dek)}</p><p class="note">Scroll down: the map and the date follow the unit's trail.</p>`+
+    $('storyside').innerHTML=`<div class="stprog" aria-hidden="true"><i id="stprog"></i></div><p class="note"><a href="#find">Find a soldier's regiment</a><a href="#rails">Railroads</a> · <a href="#regiments-r${st.jr}">Trace it on the map</a></p><h2>${esc(st.t)}</h2><p>${esc(st.dek)}</p><p class="note">Scroll down: the map and the date follow the unit's trail.</p>`+
       st.ch.map((c,i)=>`<section class="chap" data-k="${i}" aria-labelledby="ch${i}"><div class="when">Chapter ${i+1} of ${st.ch.length} · ${esc(drng(c.a,c.b))}</div><h3 id="ch${i}">${esc(c.h)}</h3><p>${esc(c.txt)}</p>${c.mark.length?`<p><a href="#battle-${c.mark[0].toLowerCase()}">The battle's page</a></p>`:''}${bvLinks(c)}</section>`).join('')+
       `<div class="pad-story"><p class="ctl"><a class="m0 btnlink" href="#find">Find another regiment</a><a class="m0 btnlink" href="#war">Explore the war map</a></p></div>`;return}
   const k=STORIES.findIndex(s=>s.id===id),st=STORIES[k];if(!st){$('storyside').innerHTML='<h2>Story not found</h2><p><a href="#stories">All stories</a></p>';STORY=null;return}STORY=st;SCH=-1;const nx=STORIES[(k+1)%STORIES.length],pv=STORIES[(k-1+STORIES.length)%STORIES.length];
@@ -1777,8 +1819,8 @@ new MutationObserver(()=>{for(const li of document.querySelectorAll(FOC)){if(!li
 document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches?.(FOC)&&!ev.target.closest('#gres')){ev.preventDefault();ev.target.click()}});
 
 /* ---------- views ---------- */
-const VIEWS=['war','stories','campaigns','regiments','battles','units','people','navy','sources','patterns','preserve','events','day','find','states','losses','library','about'];
-const LISTV=['stories','battles','units','people','navy','sources','patterns','preserve','events','day','find','states','losses','library','about'];
+const VIEWS=['war','stories','campaigns','regiments','battles','units','people','navy','sources','patterns','preserve','events','day','find','rails','states','losses','library','about'];
+const LISTV=['stories','battles','units','people','navy','sources','patterns','preserve','events','day','find','rails','states','losses','library','about'];
 const MAPV=['war','campaigns','regiments','story'];
 const needX=v=>!['war','campaigns','regiments','battles','sources','events','states','library'].includes(v);
 /* data only some pages use is fetched the first time one of them opens */
@@ -1808,7 +1850,7 @@ function route_(keep){const raw=location.hash.slice(1).toLowerCase(),m=raw.match
     if(tk&&tk.z&&S.view!=='story'){$('zoom').value=tk.z;if(tk.z==='fit')fitSel();else setVB(ZOOMS[tk.z])}}
   if(m&&S.view==='page'){const id=m[2];if(m[1]==='battle')battlePage(id.toUpperCase());else if(m[1]==='compare'){const q=id.split('-');comparePage(q[0].toUpperCase(),(q[1]||'').toUpperCase())}else if(m[1]==='rcmp'){const q=id.split('-');regCompare(+q[0],+q[1])}else if(m[1]==='person')personPage(id);else if(m[1]==='unit')unitPage(id);else shipPage(id)}
   if(S.view==='stories')storiesView();if(S.view==='battles')battlesView();if(S.view==='units')unitsView();if(S.view==='people')peopleView();if(S.view==='navy')navyView();if(S.view==='sources')sourcesView();if(S.view==='patterns')patternsView();if(S.view==='preserve')preserveView();
-  if(S.view==='events')evFilter();if(S.view==='find')findView();if(S.view==='day'){if(raw==='day'){S.t=todayT();S.dayToday=true}dayView()}if(S.view==='states'){stView();stBars();ctyWar()}if(S.view==='losses')lossView();if(S.view==='about')about();if(S.view==='library')libView();
+  if(S.view==='events')evFilter();if(S.view==='find')findView();if(S.view==='rails')railView();if(S.view==='day'){if(raw==='day'){S.t=todayT();S.dayToday=true}dayView()}if(S.view==='states'){stView();stBars();ctyWar()}if(S.view==='losses')lossView();if(S.view==='about')about();if(S.view==='library')libView();
   if(S.formTok&&FORMV[S.view]){const F=S.formTok;S.formTok=null;applyForm(S.view,F)}if(S.stTok&&S.view==='states'){const b=$('s-'+S.stTok);S.stTok=null;if(b)b.click()}
   if(keep!==true)scrollTo({top:0});if(S.view==='story')storyScroll(true);syncHash()}
 /* ---------- two regiments side by side ---------- */
