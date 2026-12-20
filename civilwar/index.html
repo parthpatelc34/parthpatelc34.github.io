@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Watch nearly 10,800 Civil War battles, skirmishes and expeditions appear day by day on a map, follow regiments and campaigns, read twelve scroll-driven stories, and open any of the 381 principal battles.">
 <meta property="og:type" content="website"><meta property="og:title" content="Four years of war, one fight at a time"><meta property="og:description" content="Watch nearly 10,800 Civil War battles, skirmishes and expeditions appear day by day on a map, follow regiments and campaigns, read twelve scroll-driven stories, and open any of the 381 principal battles."><meta name="twitter:card" content="summary">
-<title>Civil War battle data explorer</title>
+<title>The Civil War, day by day: a map of every battle, 1861–1865</title>
+<meta property="og:site_name" content="American wars, one fight at a time"><meta property="og:url" content="https://parthpatelc34.github.io/civilwar/"><meta property="og:image" content="https://parthpatelc34.github.io/civilwar/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Civil War explorer showing July 3, 1863 on a map of the United States"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://parthpatelc34.github.io/civilwar/">
 <meta name="claude:search" content="A playable map and data library of the American Civil War: watch nearly 10,800 battles, skirmishes and expeditions appear day by day, with Union and Confederate troop movements, follow a campaign or regiment, read scroll-driven stories, and open any of the 381 principal battles for both sides' commanders, strengths and losses. Links reopen an exact view. Navy-blue newspaper-style explorer with an animated map, timeline scrubber and charts.">
 <link rel="preload" href="states.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="events.json?v=9" as="fetch" crossorigin="anonymous"><link rel="preload" href="nps.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="regs.json?v=2" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -367,9 +368,9 @@ dl{grid-template-columns:fit-content(60%) minmax(0,1fr)}
 @media (max-width:700px){table.data{display:block;overflow-x:auto;max-width:100%}}
 .rlrow{display:flex;align-items:center;gap:8px;margin:4px 0;white-space:nowrap}.rlrow span{flex:0 0 9.5em}.rlrow i{display:block;height:12px;border-radius:2px;min-width:2px}.rlrow b{font-weight:600;font-size:.92em}
 </style><script>
-const BVIEW={PA002:'gettysburg',MD003:'antietam',TN003:'shiloh',GA004:'chickamauga',MS011:'vicksburg'};
+const BVIEW={PA002:'gettysburg',MD003:'antietam',TN003:'shiloh',GA004:'chickamauga',MS011:'vicksburg',TN010:'stonesriver',TN036:'franklin'};
 /* first day each battle view covers (its day 1) */
-const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06',chickamauga:'1863-09-18',vicksburg:'1863-05-19'};try{const t=localStorage.getItem('acw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]?.textContent||'').replace(/\s*[▴▾]\s*$/,'')}}).observe(document,{childList:true,subtree:true})</script>
+const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06',chickamauga:'1863-09-18',vicksburg:'1863-05-19',stonesriver:'1862-12-31',franklin:'1864-11-30'};try{const t=localStorage.getItem('acw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]?.textContent||'').replace(/\s*[▴▾]\s*$/,'')}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <button class="skip" id="skip">Skip to the content</button>
@@ -1258,7 +1259,7 @@ async function battlePage(id){const b=NPS[id];if(!b)return notFound();await load
   const fig=(v,l)=>`<div class="fig2"><b>${v}</b><span>${l}</span></div>`;
   $('v-page').innerHTML=`<div class="wrap"><p class="note"><a href="#battles">All principal battles</a>${pv?` · ← <a href="#battle-${pv.id.toLowerCase()}">${esc(pv.name)}</a>`:''}${nx?` · <a href="#battle-${nx.id.toLowerCase()}">${esc(nx.name)}</a> →`:''}</p>
   <h2 class="fs-hero">${esc(b.name)}</h2><p><span class="badge" style="background:${resCol(b.res)}">${esc(b.res==='Inconclusive'?'Inconclusive':b.res+' victory')}</span> ${esc(b.s===b.e?dstr(t0):dRange(t0,t1))} · ${esc(b.loc||b.st)}${b.alt?` · also called ${esc(b.alt)}`:''}</p>
-  ${BVIEW[id]?`<p><a class="m0 btnlink" href="battle.html?b=${BVIEW[id]}">Watch the battle brigade by brigade, minute by minute →</a></p>`:''}
+  ${BVIEW[id]?`<p><a class="m0 btnlink" href="${BVIEW[id]}.html">Watch the battle brigade by brigade, minute by minute →</a></p>`:''}
   ${(()=>{const x=M2.b[id]||{},m=x.misc;const t=[];if(m){if(m[0]==='US'||m[0]==='CS')t.push(`<span class="badge" style="background:${m[0]==='US'?'var(--u)':'var(--c)'}">${m[0]==='US'?'Union':'Confederate'} attack</span>`);if(m[2])t.push('<span class="bg-neu badge">Siege</span>');if(m[1])t.push(`<span class="bg-neu badge">Naval${m[3]||m[4]?`: ${m[3]} Union, ${m[4]} Confederate ships`:''}</span>`)}
       return t.length||x.locs?`<p class="note">${t.join(' ')}${x.locs?` ${t.length?'· ':''}Ground: ${esc(x.locs.join(', '))}`:''}</p>`:''})()}
   <p class="note">${esc(b.type)} · ${esc(b.th)}${b.cp&&e&&e[10]>=0?` · <a href="#campaigns" data-c="${e[10]}">${esc(CAMPS[e[10]][0])}</a>`:''} · Class ${esc(b.sig)}: ${esc(MORE.sig[b.sig]||'')}</p>
@@ -1344,7 +1345,7 @@ function findRun(){const sd=$('fside').value,st=$('fst').value,fn=$('ffn').value
   $('fres').innerHTML=L.slice(0,40).map(u=>{const bs=u[8].map(id=>NPS[id]).filter(Boolean).sort((a,b)=>a.s<b.s?-1:1),bv=bs.filter(b=>BVIEW[b.id]);
     return`<div class="panel"><h3 class="m0"><a href="#unit-${u[0].toLowerCase()}">${esc(u[1])}</a></h3><p class="m-sub note">${u[2]==='U'?'Union':'Confederate'} · ${esc(stLabel(u[3]))} · ${esc(UCATS.function?.[u[5]]||'')}${bs.length?` · ${bs.length} principal battle${bs.length===1?'':'s'}`:' · no principal battles recorded'}</p>`+
       (bs.length?`<p class="m-sub fs-s">${bs.slice(0,8).map(b=>`<a href="#battle-${b.id.toLowerCase()}">${esc(b.name)}</a> <span class="note">${b.s.slice(0,4)}</span>`).join(' · ')}${bs.length>8?` <span class="note">and ${bs.length-8} more</span>`:''}</p>`:'')+
-      `<div class="ctl">${(()=>{const ri=u[9]>=0?u[9]:u[2]==='C'&&u[8].length>1?-(UNITS.indexOf(u)+1):null;return ri==null?'':`<a class="m0 btnlink" href="#story-r${ri}">Read its war as a story</a>`})()}${u[9]>=0?`<a class="m0 btnlink" href="#regiments-r${u[9]}">Trace its marches on the map</a>`:''}${bv.map(b=>`<a class="m0 btnlink" href="battle.html?b=${BVIEW[b.id]}">Watch ${esc(b.name)}</a>`).join('')}</div></div>`}).join('')}
+      `<div class="ctl">${(()=>{const ri=u[9]>=0?u[9]:u[2]==='C'&&u[8].length>1?-(UNITS.indexOf(u)+1):null;return ri==null?'':`<a class="m0 btnlink" href="#story-r${ri}">Read its war as a story</a>`})()}${u[9]>=0?`<a class="m0 btnlink" href="#regiments-r${u[9]}">Trace its marches on the map</a>`:''}${bv.map(b=>`<a class="m0 btnlink" href="${BVIEW[b.id]}.html">Watch ${esc(b.name)}</a>`).join('')}</div></div>`}).join('')}
 function unitsView(){kindsChart();const q=$('uq').value.trim().toLowerCase().replace(/(\d+)(st|nd|rd|th|d)\b/g,'$1'),sd=$('uside').value,fn=$('ufn').value,et=$('ueth').value,hb=$('uhas').checked,kd=$('ukind').value;
   if($('ukind').options.length<2)Object.entries(UCATS.special||{}).forEach(([k,v])=>{const c=UNITS.filter(u=>u[6]===k).length;if(c)$('ukind').add(new Option(`${v.replace(/ \(.*\)/,'')} (${fmt(c)})`,k))});
   const qt=q.split(/[^a-z0-9]+/).filter(Boolean),qm=n=>{const w=n.toLowerCase().replace(/(\d+)(st|nd|rd|th|d)\b/g,'$1').split(/[^a-z0-9]+/);return qt.every(t=>w.some(x=>/^\d+$/.test(t)?x===t:x.startsWith(t)))};
@@ -1707,7 +1708,7 @@ function tweenVB(to){cancelAnimationFrame(VBA);const from=VB.slice();if(matchMed
 /* links from a story chapter to the battle views of the battles it marks, opened on the chapter's day */
 function bvLinks(c){if(c.sum)return'';const out=[];for(const id of c.mark||[]){const v=BVIEW[id],b=NPS[id];if(!v||!b||!BVSTART[v])continue;
     const a=d2t(c.a),z=d2t(c.b),s=d2t(b.s),e=d2t(b.e),v0=d2t(BVSTART[v]);if(z<s||a>e)continue;const day=Math.max(1,Math.max(a,v0)-v0+1);
-    out.push(`<a class="m0 btnlink" href="battle.html?b=${v}#d=${day}">Watch ${esc(b.name)} brigade by brigade →</a>`)}
+    out.push(`<a class="m0 btnlink" href="${v}.html#d=${day}">Watch ${esc(b.name)} brigade by brigade →</a>`)}
   return out.length?`<p class="ctl">${out.join('')}</p>`:''}
 /* a regiment's war as a scrolling story, built from its route: one chapter per principal battle, the marching between in spells of up to six months */
 const MON=t=>new Date(T0+Math.floor(t)*DAY).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
@@ -1852,7 +1853,11 @@ function route_(keep){const raw=location.hash.slice(1).toLowerCase(),m=raw.match
   if(S.view==='stories')storiesView();if(S.view==='battles')battlesView();if(S.view==='units')unitsView();if(S.view==='people')peopleView();if(S.view==='navy')navyView();if(S.view==='sources')sourcesView();if(S.view==='patterns')patternsView();if(S.view==='preserve')preserveView();
   if(S.view==='events')evFilter();if(S.view==='find')findView();if(S.view==='rails')railView();if(S.view==='day'){if(raw==='day'){S.t=todayT();S.dayToday=true}dayView()}if(S.view==='states'){stView();stBars();ctyWar()}if(S.view==='losses')lossView();if(S.view==='about')about();if(S.view==='library')libView();
   if(S.formTok&&FORMV[S.view]){const F=S.formTok;S.formTok=null;applyForm(S.view,F)}if(S.stTok&&S.view==='states'){const b=$('s-'+S.stTok);S.stTok=null;if(b)b.click()}
-  if(keep!==true)scrollTo({top:0});if(S.view==='story')storyScroll(true);syncHash()}
+  if(keep!==true)scrollTo({top:0});if(S.view==='story')storyScroll(true);syncHash();setTimeout(pageTitle,0)}
+/* the tab title follows the view, so bookmarks and history read sensibly */
+const TITLE0=document.title;new MutationObserver(()=>{if(S.view==='page')pageTitle()}).observe($('v-page'),{childList:true});function pageTitle(){const base='The Civil War, day by day';let h='';
+  if(S.view==='story')h=$('storyside')?.querySelector('h2')?.textContent;else if(S.view==='page')h=document.querySelector('#v-page h2, #v-page h1')?.textContent;else if(S.view!=='war'){const n=document.querySelector(`nav a[href="#${S.view}"]`);h=n?.textContent}
+  document.title=h&&h.trim()?`${h.trim()} · ${base}`:TITLE0}
 /* ---------- two regiments side by side ---------- */
 function regStats(ri){const r=RG[ri],evs=r[3].map(i=>EV[i]),f=FOX.regs?.[ri]||null;
   return{name:r[0],ev:evs.length,bat:evs.filter(e=>e[11]).length,first:evs.length?evs[0][0]:null,last:evs.length?evs[evs.length-1][0]:null,loss:evs.filter(e=>e[9].length===1).reduce((s,e)=>s+(e[8]?.[3]||0),0),k:f?.k,d:f?.d,enr:f?.enr,pct:f?.pct,ids:new Set(evs.map(e=>e[11]).filter(Boolean)),route:route(ri)}}
@@ -1908,7 +1913,7 @@ function otdCard(){const el=$('otd');if(!el||!EV.length)return;const t=todayT(),
   const ev=EV.map((e,i)=>[e,i]).filter(([e])=>gOK(e)&&e[0]===t&&!e[11]).sort((a,b)=>(b[0][8]?.[3]||0)-(a[0][8]?.[3]||0));
   const n=EV.filter(e=>gOK(e)&&e[0]<=t&&e[1]>=t).length;
   let lead='';
-  if(bs.length){const b=bs[0],bv=BVIEW[b.id];lead=`<p class="m-sub fs-m"><a href="#battle-${b.id.toLowerCase()}"><b>${esc(b.name)}</b></a>, ${esc(b.st)}. ${b.res==='Inconclusive'?'Inconclusive':esc(b.res)+' victory'}${b.cas?`; ${fmt(b.cas)} casualties`:''}.</p>`+(bv?`<p class="m-sub"><a class="m0 btnlink" href="battle.html?b=${bv}">Watch it brigade by brigade →</a></p>`:'')}
+  if(bs.length){const b=bs[0],bv=BVIEW[b.id];lead=`<p class="m-sub fs-m"><a href="#battle-${b.id.toLowerCase()}"><b>${esc(b.name)}</b></a>, ${esc(b.st)}. ${b.res==='Inconclusive'?'Inconclusive':esc(b.res)+' victory'}${b.cas?`; ${fmt(b.cas)} casualties`:''}.</p>`+(bv?`<p class="m-sub"><a class="m0 btnlink" href="${bv}.html">Watch it brigade by brigade →</a></p>`:'')}
   else if(ch.length)lead=`<p class="m-sub fs-m">${esc(ch[0][2])}</p>`;
   else if(ev.length)lead=`<p class="m-sub fs-m">${esc(ev[0][0][12])} <span class="note">· ${esc(ev[0][0][4])}</span></p>`;
   el.innerHTML=`<h3>On this day <span class="fw4 note">${esc(now.toLocaleDateString('en-US',{month:'long',day:'numeric'}))}, ${iso.slice(0,4)}</span></h3>${lead}<p class="m-sub note">${fmt(n)} events under way${bs.length>1?` · ${bs.length} principal battles`:''}${ch.length>1?` · ${ch.length} chronology entries`:''}.</p><div class="ctl"><a class="m0 btnlink" href="#day-d${ymd(t)}">See the whole day</a></div>`;
