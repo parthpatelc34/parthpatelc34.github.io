@@ -316,6 +316,7 @@ function voyage(el, id) {
       ${row('Death rate', rate != null ? pct(rate) : null)}${row('Children', v.child != null ? pct(v.child, 0) + ' of those counted' : null)}
       ${row('Male', v.male != null ? pct(v.male, 0) + ' of those counted' : null)}
     </dl>
+    <p><button type="button" class="primary" onclick="watchView.pin=${v.id};watchView.t=0;location.hash='map/${v.yr}'">Watch it sail on the map</button></p>
     <h2>Sources</h2><p>${v.nsrc} source${v.nsrc === 1 ? '' : 's'} cited${v.src ? `, the first being <i>${esc(v.src)}</i>` : ''}. The full record, with every source and variable, is at <a href="${SV(v.id)}" rel="noopener">SlaveVoyages, voyage ${v.id}</a>.</p></div></div>`;
   const same = V.filter(x => x.ship && x.ship === v.ship && x.id !== v.id && Math.abs(x.yr - v.yr) < 25 && x.flag === v.flag);
   if (same.length) el.insertAdjacentHTML('beforeend', `<h2>Other voyages by a ${esc(flagName(v.flag))} vessel named ${esc(v.ship)}</h2><p class="note">Within 25 years. Many vessels shared names, so these may not be the same ship.</p>

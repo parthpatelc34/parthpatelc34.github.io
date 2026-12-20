@@ -168,3 +168,8 @@ tr.cur td{background:var(--panel);font-weight:600}
  .filters{position:static}
  .usmap .hud{display:none}
 }
+.tour{position:absolute;left:12px;right:12px;bottom:10px;max-width:36em;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--hl);border-radius:8px;padding:12px 14px;box-shadow:0 4px 18px #0003;font-size:16px}
+.tour p{margin:0 0 10px}
+.tbtns{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tbtns .primary{min-width:6em}
+@media(max-width:640px){.watch .tour{position:static;margin-top:6px;max-width:none}}

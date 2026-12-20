@@ -16,6 +16,17 @@ const ERAS = [
   [1860, 'The Clotilda lands 110 captives in Alabama, the last known slave ship to reach the United States.', '#voyage/36990'],
   [1866, 'The last recorded voyage lands captives in Cuba.'],
 ];
+const TOUR = [
+  {y: 1518, to: 1600, spd: 3, col: 'flag', t: 'The trade begins. The first ships, mostly Portuguese and Spanish, carry captives to Spanish America. Each dot is one voyage; bigger dots carried more people.'},
+  {y: 1600, to: 1650, spd: 3, col: 'afr', focus: ['a', 60700], t: 'For most of the trade, West Central Africa, around the Congo River and Angola, was the largest source of captives. Its ships sail mainly to Brazil.'},
+  {y: 1660, to: 1720, spd: 3, col: 'flag', t: 'Sugar spreads to the Caribbean. English, French and Dutch ships join, buying captives along the Gold Coast and the Bights of Benin and Biafra.'},
+  {ship: 84106, t: 'In 1781 the crew of the British ship Zong, short of water and off course, threw more than 130 captives overboard so the owners could claim insurance. The highlighted ship is the Zong. Its record is pinned below the map.'},
+  {y: 1783, to: 1800, spd: 1, col: 'flag', t: 'The 1780s and 1790s are the peak. Count the ships at sea in the corner: dozens at any moment, each carrying hundreds of people. About one in ten died before landing.'},
+  {y: 1808, to: 1840, spd: 3, col: 'fate', t: 'Britain and the United States ban the trade in 1807–08. Now colour shows the outcome for the captives: green ships were seized by anti-slavery patrols, and their captives landed in Africa, mostly at Freetown in Sierra Leone.'},
+  {y: 1835, to: 1850, spd: 1.5, col: 'flag', focus: ['m', 50400], t: 'The illegal trade to Brazil goes on into the 1840s on a huge scale. Here we follow only the ships bound for Rio de Janeiro and southeast Brazil.'},
+  {ship: 36990, t: 'In 1860, more than fifty years after the U.S. ban, the Clotilda smuggled 110 people from the Bight of Benin to Mobile, Alabama. Their descendants still live in Africatown, near Mobile.'},
+  {y: 1866, t: 'In 1866 the last recorded voyage lands captives in Cuba. Over three and a half centuries, the ships in this database carried about 10.7 million people. Now explore on your own: drag the timeline, click a region’s ring, or hover any ship.', end: true},
+];
 const SPEEDS = [[1 / 12, 'One month a second'], [0.25, 'A season a second'], [0.5, 'Half a year a second'], [1, 'A year a second'], [3, 'Three years a second'], [8, 'Eight years a second']];
 const FPAL = ['--c1', '--c4', '--c3', '--c5', '--c6', '--c7'];
 const COLOR_BY = {flag: 'Flag of the ship', afr: 'Where captives were taken', fate: 'Outcome for the captives'};
@@ -33,9 +44,10 @@ async function watchView(el, arg) {
     <p class="lede">Each moving dot is one documented slave voyage, sailing from the African region where it bought captives to where it landed them. Bigger dots carried more people. Press play, drag along the timeline, or hover a ship to see who sailed it.</p>
     <div class="watch">
       <div class="mapbox big" id="mbox"><div class="hud" aria-live="off"><b id="hyr"></b><span id="hcnt"></span></div>
-        <div class="era" id="hera" aria-live="polite"></div></div>
+        <div class="era" id="hera" aria-live="polite"></div>
+        <div class="tour" id="wtour" hidden role="region" aria-label="Guided tour" aria-live="polite"><p id="wtt"></p><div class="tbtns"><button type="button" id="wtback">Back</button><span id="wtn" class="note"></span><button type="button" id="wtnext" class="primary">Next</button><button type="button" id="wtend" class="lnkb">End tour</button></div></div></div>
       <div class="tlbox"><svg id="tl" role="slider" tabindex="0" aria-label="Year" aria-valuemin="${F.y0}" aria-valuemax="${F.y1}"></svg></div>
-      <div class="ctl wctl"><button type="button" id="wplay" class="primary" aria-pressed="false">▶ Play</button>
+      <div class="ctl wctl"><button type="button" id="wplay" class="primary" aria-pressed="false">▶ Play</button><button type="button" id="wtourb">Take the guided tour</button>
         <select id="wspd" aria-label="Speed">${SPEEDS.map(([v, l]) => `<option value="${v}"${v === 0.5 ? ' selected' : ''}>${l}</option>`).join('')}</select>
         <select id="wcol" aria-label="Colour ships by">${Object.entries(COLOR_BY).map(([k, l]) => `<option value="${k}">Colour: ${l.toLowerCase()}</option>`).join('')}</select>
         <label class="chk"><input type="checkbox" id="wtrail" checked> Trails of earlier voyages</label>
@@ -53,7 +65,7 @@ async function watchView(el, arg) {
   const box = $('#mbox'), dpr = Math.min(2, devicePixelRatio || 1);
   const w = box.clientWidth || 900, h = Math.round(w * (w < 640 ? 1.05 : 0.62));
   box.style.height = h + 'px';
-  if (w < 640) box.after($('#hera'));
+  if (w < 640) box.after($('#hera'), $('#wtour'));
   const proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [w - 6, h - 6]], {type: 'MultiPoint', coordinates: w < 640 ? [[-82, 30], [30, 30], [-82, -32], [30, -32]] : [[-96, 44], [44, 44], [-96, -38], [44, -38]]});
   const svg = d3.select(box).insert('svg', ':first-child').attr('viewBox', `0 0 ${w} ${h}`).attr('aria-hidden', 'true');
   const gLand = svg.append('g');
@@ -195,6 +207,7 @@ async function watchView(el, arg) {
     .on('pointerup pointercancel', () => tl.on('pointermove', null));
 
   /* ---------- state and drawing ---------- */
+  let tourStop = 0, tourSpd = 0, tourI = -1;
   let t = F.y0 > 1514 || F.y1 < 1866 ? F.y0 : Math.max(F.y0, 1760), playing = false, raf = 0, last = 0, startIdx = 0, active = [], pinned = null;
   if (watchView.t && watchView.t >= F.y0 && watchView.t <= F.y1) t = watchView.t;
   if (+arg >= F.y0 && +arg <= F.y1) t = +arg + 0.5;
@@ -294,14 +307,15 @@ async function watchView(el, arg) {
     playing = true; btn.setAttribute('aria-pressed', 'true'); btn.textContent = '❚❚ Pause'; last = performance.now();
     const step = now => {
       const dt = Math.min(0.1, (now - last) / 1000); last = now;
-      t += dt * speed();
+      t += dt * (tourSpd || speed());
+      if (tourStop && t >= tourStop) { t = tourStop; frame(true); tourStop = 0; return pause(); }
       if (t >= F.y1 + 0.999) { t = F.y1 + 0.999; frame(true); return pause(); }
       frame(); raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
   }
-  function pause(leaving) { playing = false; cancelAnimationFrame(raf); btn.setAttribute('aria-pressed', 'false'); btn.textContent = '▶ Play'; watchView.t = t; if (!leaving && location.hash.startsWith('#map')) history.replaceState(null, '', '#map/' + Math.floor(t)); }
-  btn.addEventListener('click', () => playing ? pause() : play());
+  function pause(leaving) { playing = false; tourSpd = 0; cancelAnimationFrame(raf); btn.setAttribute('aria-pressed', 'false'); btn.textContent = '▶ Play'; watchView.t = t; if (!leaving && location.hash.startsWith('#map')) history.replaceState(null, '', '#map/' + Math.floor(t)); }
+  btn.addEventListener('click', () => { tourStop = 0; playing ? pause() : play(); });
   $('#wcol').addEventListener('change', e => { colorBy = e.target.value; colCache.clear(); legendHTML(); rebuildTrail(); frame(true); });
   $('#wtrail').addEventListener('change', rebuildTrail);
   el.querySelector('.jumps').addEventListener('click', e => { const y = +e.target.dataset.y; if (y) { seek(y); if (!playing) play(); } });
@@ -316,7 +330,36 @@ async function watchView(el, arg) {
   route.cleanup = () => { pause(true); removeEventListener('keydown', key); removeEventListener('resize', onResize); };
 
   $('#wnote').textContent = undrawn ? `${fmt(undrawn)} people sailed on voyages whose African region or place of landing is not recorded. They count in the totals above but have no ship on the map.` : '';
+  function tourGo(i) {
+    tourI = i; const s = TOUR[i];
+    $('#wtour').hidden = false; $('#hera').hidden = true;
+    $('#wtt').textContent = s.t; $('#wtn').textContent = `${i + 1} of ${TOUR.length}`;
+    $('#wtback').disabled = i === 0; $('#wtnext').textContent = s.end ? 'Finish' : 'Next';
+    pause();
+    if (s.col && s.col !== colorBy) { colorBy = s.col; $('#wcol').value = s.col; colCache.clear(); legendHTML(); rebuildTrail(); }
+    const f = s.focus ? {kind: s.focus[0], code: s.focus[1]} : null;
+    if ((f && f.code) !== (focus && focus.code)) setFocus(f);
+    if (s.ship) {
+      const sh = ships.find(x => x.v.id === s.ship);
+      if (sh) { seek(Math.min(sh.ta - 0.005, Math.max(sh.td + (sh.ta - sh.td) * 0.55, sh.v.yr + 0.002))); card(sh); }
+      return;
+    }
+    if (pinned) { pinned = null; $('#wcard').innerHTML = '<h3>A voyage</h3><p class="note">Click any ship on the map to pin its details here.</p>'; }
+    seek(s.y);
+    if (s.to) { tourStop = s.to; tourSpd = s.spd; play(); }
+  }
+  function tourEnd() { $('#wtour').hidden = true; $('#hera').hidden = false; tourI = -1; tourStop = 0; pause(); }
+  $('#wtourb').addEventListener('click', () => { if (F.y0 > 1514 || F.y1 < 1866 || F.flag || F.emb || F.dis) { $('#fclr').click(); watchView.tour = true; return; } tourGo(0); });
+  $('#wtnext').addEventListener('click', () => TOUR[tourI].end ? tourEnd() : tourGo(tourI + 1));
+  $('#wtback').addEventListener('click', () => tourGo(Math.max(0, tourI - 1)));
+  $('#wtend').addEventListener('click', tourEnd);
   legendHTML(); rebuildTrail(); frame(true);
+  if (watchView.tour) { watchView.tour = false; tourGo(0); }
+  if (watchView.pin) {
+    const sh = ships.find(x => x.v.id === watchView.pin); watchView.pin = 0;
+    if (sh) { seek(Math.min(sh.ta - 0.005, Math.max(sh.td + (sh.ta - sh.td) * 0.5, sh.v.yr + 0.002))); card(sh); }
+    else $('#wcard').innerHTML = '<h3>A voyage</h3><p class="note">That voyage has no known African region or place of landing, so it cannot be drawn on the map.</p>';
+  }
 }
 
 VIEWS.map = watchView;
