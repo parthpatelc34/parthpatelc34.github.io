@@ -59,8 +59,8 @@ F("ag-b", "Army Group B", "X", "DEU", "army group", "Fedor von Bock 1939-10-12 1
 1940-06-25 46.80 0.50 Armistice; reaches the Loire and beyond
 1940-09-01 49.00 1.00 Sea Lion assembly in Normandy/Channel coast
 1941-03-31 52.40 20.00 Transfers east, becomes Army Group Centre
-1942-07-09 50.60 37.80 Re-formed for Case Blue, driving on Voronezh
-1942-07-07 51.66 39.20 Voronezh reached
+1942-07-07 50.60 37.80 Re-formed for Case Blue, driving on Voronezh
+1942-07-09 51.66 39.20 Voronezh reached
 1942-08-23 49.90 43.00 6th Army to the Volga; HQ Starobelsk
 1942-11-19 49.25 38.90 Uranus; Romanian and Italian armies broken
 1943-01-20 50.40 37.80 Don front collapses; Ostrogozhsk-Rossosh and Voronezh-Kastornoye

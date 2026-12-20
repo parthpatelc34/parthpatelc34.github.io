@@ -117,7 +117,7 @@ b('Battle of Sangshak', '1944-03-19', '1944-03-26', 24.6, 94.38, 'B', BU, 'X', '
   'Delay won for Kohima', 'The 50th Indian Parachute Brigade held up the Japanese 31st Division for six days. The delay helped Kohima\'s defense.')
 b('Battle of the Tennis Court', '1944-04-04', '1944-04-18', 25.67, 94.11, 'B', 'Battle of Kohima', 'A', 'battle', 'GBR IND', 'JPN',
   'Hugh Richards', 'Sato Kotoku', 1500, 15000, None, None,
-  'Garrison holds until relieved', 'The siege of Kohima\'s Garrison Hill reached its climax across the Deputy Commissioner\'s tennis court. Grenades were thrown across the court\'s width.', wt='Battle of Kohima', n='Siege of Kohima: Garrison Hill')
+  'Garrison holds until relieved', 'The siege of Kohima\'s Garrison Hill reached its climax across the Deputy Commissioner\'s tennis court. Grenades were thrown across the court\'s width.', wt='Battle of Kohima', n='Siege of Kohima Garrison Hill')
 b('Battle of Mogaung', '1944-06-06', '1944-06-26', 25.3, 96.93, 'B', BU, 'A', 'battle', 'GBR CHN', 'JPN',
   'Mike Calvert', '', None, None, {'t': 800}, None,
   'Chindits and Chinese capture Mogaung', 'Calvert\'s 77th Brigade took Mogaung after costly fighting, with help from the Chinese 38th Division. It was the Chindits\' biggest success.', wt='Siege of Myitkyina', n='Battle of Mogaung')
@@ -172,7 +172,7 @@ b('Operation Jaywick', '1943-09-26', '1943-09-27', 1.26, 103.85, 'B', MC, 'A', '
 b('Operation Rimau', '1944-09-10', '1944-10-15', 1.0, 104.0, 'B', MC, 'X', 'operation', 'AUS GBR', 'JPN',
   'Ivan Lyon', '', 23, None, {'k': 23}, None,
   'Raid fails; all participants killed', 'A follow-up raid on Singapore was discovered before attacking. Every commando died in action or was executed after capture.')
-b('Operation Zipper', '1945-09-09', '1945-09-12', 2.6, 101.7, 'B', MC, 'A', 'amphibious', 'GBR IND', '',
+b('Operation Zipper', '1945-09-09', '1945-09-12', 2.6, 101.7, 'B', MC, 'A', 'amphibious', 'GBR IND', 'JPN',
   'Louis Mountbatten;Ouvry Lindfield Roberts', '', 100000, None, None, None,
   'Unopposed reoccupation of Malaya', 'Planned as an invasion, the landings on the west coast of Malaya went ahead after Japan\'s surrender. Poor beaches would have made an opposed landing very difficult.')
 b('Operation Tiderace', '1945-09-04', '1945-09-12', 1.29, 103.85, 'B', MC, 'A', 'operation', 'GBR IND', 'JPN',

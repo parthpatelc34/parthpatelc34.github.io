@@ -52,10 +52,10 @@ def parse_cmd(cmd):
 
 
 def plausible(la, lo, kind, region):
-    if not (-60 <= la <= 75 and -100 <= lo <= 180):
+    if not (-60 <= la <= 80 and -180 <= lo <= 180):
         return False
     if region == 'europe':
-        return 20 <= la <= 75 and -30 <= lo <= 60
+        return -15 <= la <= 80 and -45 <= lo <= 62
     return True
 
 

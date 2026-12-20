@@ -187,7 +187,7 @@ F("de-4th-army", "4th Army", "Günther von Kluge 1939-09-01 1941-12-18; Ludwig K
 1945-01-20 54.10 20.50 Heilsberg
 1945-03-29 54.60 19.90 Heiligenbeil pocket
 """),
-F("de-6th-army", "6th Army", "Walther von Reichenau 1939-10-10 1941-12-29; Friedrich Paulus 1942-01-05 1943-01-31; Karl-Adolf Hollidt 1943-03-05 1943-11-07; Karl-Adolf Hollidt 1943-11-07 1944-04-08; Maximilian de Angelis 1944-04-08 1944-07-17; Maximilian Fretter-Pico 1944-07-17 1944-12-23; Hermann Balck 1944-12-23 1945-05-08", """
+F("de-6th-army", "6th Army", "Walther von Reichenau 1939-10-10 1941-12-29; Friedrich Paulus 1942-01-05 1943-01-31; Karl-Adolf Hollidt 1943-03-05 1944-04-08; Maximilian de Angelis 1944-04-08 1944-07-17; Maximilian Fretter-Pico 1944-07-17 1944-12-23; Hermann Balck 1944-12-23 1945-05-08", """
 1940-05-10 51.00 5.50 Belgium: Liège, Brussels
 1940-05-28 51.05 3.70 Belgian surrender
 1940-06-10 49.30 2.20 Oise; Paris flank

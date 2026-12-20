@@ -50,7 +50,8 @@ async function loadCore() {
   D.world = wl; D.countries = ct; D.control = ctl;
   D.C = Object.fromEntries(ct.map(c => [c.c, c]));
   // principal battles
-  D.B = bt.map(b => ({...b, t0: d2t(b.s), t1: d2t(b.e) ?? d2t(b.s), P: 1}));
+  const b2 = await getJSON('data/battles2.json').catch(() => []); const seen = new Set(bt.map(b => b.id));
+  D.B = [...bt.map(b => ({...b, P: 1})), ...b2.filter(b => !seen.has(b.id)).map(b => ({...b, P: 0}))].map(b => ({...b, t0: d2t(b.s), t1: d2t(b.e) ?? d2t(b.s)}));
   D.BI = Object.fromEntries(D.B.map(b => [b.id, b])); D.BK = Object.fromEntries(D.B.map(b => [dk(b.id), b]));
   // events: wikidata rows; link those whose article is a principal battle
   const cols = ev.cols; const ix = Object.fromEntries(cols.map((c, i) => [c, i]));
@@ -83,7 +84,7 @@ async function loadStories() { return D.st ??= await getJSON('data/stories.json'
 async function loadSites() { return D.sites ??= await getJSON('data/sites.json').catch(() => []); }
 
 /* ---------- global state and filters ---------- */
-const S = {t: 0, th: '', yr: '', layers: {terr: 1, front: 1, ev: 1, atr: 1, ship: 1, camp: 1, sure: 0}};
+const S = {t: 0, th: '', yr: '', layers: {terr: 1, front: 1, ev: 1, atr: 1, ship: 1, camp: 1, move: 1, sure: 0}};
 const evOK = e => (!S.th || e.th === S.th) && (!S.yr || (e.t0 != null && dyr(e.t0) <= +S.yr && dyr(e.t1 ?? e.t0) >= +S.yr));
 const bOK = b => (!S.th || b.th === S.th) && (!S.yr || (dyr(b.t0) <= +S.yr && dyr(b.t1) >= +S.yr));
 const yrOK = t => !S.yr || dyr(t) === +S.yr;

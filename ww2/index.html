@@ -410,7 +410,7 @@ dl{grid-template-columns:fit-content(60%) minmax(0,1fr)}
 <p>The Second World War, 1937–1945: <span id="hcount">thousands of</span> battles, operations, massacres and ship sinkings on a world map, with the fronts, the occupied lands, the camps, the armies' production and every country's losses.</p>
 <div class="gs" role="search"><input id="gq" type="search" autocomplete="off" placeholder="Search everything…" aria-label="Search everything" aria-controls="gres" aria-expanded="false"><ul id="gres" role="listbox" hidden></ul></div>
 <nav aria-label="Views">
-<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#campaigns">Campaigns</a><a href="#countries">Countries</a><a href="#people">People</a><a href="#units">Units</a><a href="#navy">The war at sea</a><a href="#air">The air war</a><a href="#politics">Politics and diplomacy</a><a href="#holocaust">The Holocaust</a><a href="#arsenal">Arsenals</a><a href="#equipment">Weapons</a><a href="#losses">Losses</a><a href="#patterns">Who won, and why</a><a href="#sources">How sure are we?</a><a href="#events">All events</a><a href="#today">The war today</a><a href="#day">On this day</a><a href="#library">Data library</a><a href="#about">About the data</a><a href="../civilwar/">The Civil War →</a>
+<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#campaigns">Campaigns</a><a href="#countries">Countries</a><a href="#people">People</a><a href="#units">Units</a><a href="#forces">Troop movements</a><a href="#navy">The war at sea</a><a href="#air">The air war</a><a href="#politics">Politics and diplomacy</a><a href="#holocaust">The Holocaust</a><a href="#arsenal">Arsenals</a><a href="#equipment">Weapons</a><a href="#losses">Losses</a><a href="#patterns">Who won, and why</a><a href="#sources">How sure are we?</a><a href="#events">All events</a><a href="#today">The war today</a><a href="#day">On this day</a><a href="#library">Data library</a><a href="#about">About the data</a><a href="../civilwar/">The Civil War →</a>
 </nav>
 </div></header>
 <div class="gbar"><div class="wrap">
@@ -423,7 +423,7 @@ dl{grid-template-columns:fit-content(60%) minmax(0,1fr)}
 <label><input type="checkbox" id="lyfront" checked> Front lines</label>
 <label><input type="checkbox" id="lyev" checked> Battles and operations</label>
 <label><input type="checkbox" id="lyatr" checked> Massacres and atrocities</label>
-<label><input type="checkbox" id="lyship" checked> Ships sunk</label>
+<label><input type="checkbox" id="lymove" checked> Armies and fleets</label><label><input type="checkbox" id="lyship" checked> Ships sunk</label>
 <label><input type="checkbox" id="lycamp" checked> Camps</label>
 <label title="Fade every position that is estimated from the place named rather than recorded"><input type="checkbox" id="lysure"> Fade guessed positions</label>
 </section>
@@ -488,7 +488,8 @@ async function loadCore() {
   D.world = wl; D.countries = ct; D.control = ctl;
   D.C = Object.fromEntries(ct.map(c => [c.c, c]));
   // principal battles
-  D.B = bt.map(b => ({...b, t0: d2t(b.s), t1: d2t(b.e) ?? d2t(b.s), P: 1}));
+  const b2 = await getJSON('data/battles2.json').catch(() => []); const seen = new Set(bt.map(b => b.id));
+  D.B = [...bt.map(b => ({...b, P: 1})), ...b2.filter(b => !seen.has(b.id)).map(b => ({...b, P: 0}))].map(b => ({...b, t0: d2t(b.s), t1: d2t(b.e) ?? d2t(b.s)}));
   D.BI = Object.fromEntries(D.B.map(b => [b.id, b])); D.BK = Object.fromEntries(D.B.map(b => [dk(b.id), b]));
   // events: wikidata rows; link those whose article is a principal battle
   const cols = ev.cols; const ix = Object.fromEntries(cols.map((c, i) => [c, i]));
@@ -521,7 +522,7 @@ async function loadStories() { return D.st ??= await getJSON('data/stories.json'
 async function loadSites() { return D.sites ??= await getJSON('data/sites.json').catch(() => []); }
 
 /* ---------- global state and filters ---------- */
-const S = {t: 0, th: '', yr: '', layers: {terr: 1, front: 1, ev: 1, atr: 1, ship: 1, camp: 1, sure: 0}};
+const S = {t: 0, th: '', yr: '', layers: {terr: 1, front: 1, ev: 1, atr: 1, ship: 1, camp: 1, move: 1, sure: 0}};
 const evOK = e => (!S.th || e.th === S.th) && (!S.yr || (e.t0 != null && dyr(e.t0) <= +S.yr && dyr(e.t1 ?? e.t0) >= +S.yr));
 const bOK = b => (!S.th || b.th === S.th) && (!S.yr || (dyr(b.t0) <= +S.yr && dyr(b.t1) >= +S.yr));
 const yrOK = t => !S.yr || dyr(t) === +S.yr;
@@ -816,6 +817,16 @@ class WorldMap {
         const age = (t - s.t0) / 21, r = (1.6 + Math.min(3, Math.sqrt((s.grt || 500) / 2000))) * z; c.globalAlpha = (1 - age * .75) * (S.layers.sure && s.ap ? .35 : 1);
         c.fillStyle = COL.ship; c.beginPath(); c.moveTo(x, y + r); c.lineTo(x - r, y - r * .7); c.lineTo(x + r, y - r * .7); c.closePath(); c.fill(); this.vis.push({x, y, r: r + 2, o: s, ty: 'ship'}); }
       c.globalAlpha = 1; }
+    // armies on the move: trail of the last 60 days and current position
+    if (L.move && D.MV) { const mb = []; c.font = `600 ${Math.round(10 * Math.min(1.3, z))}px "Libre Franklin",sans-serif`;
+      for (const f of D.MV) { const p = mvAt(f, t); if (!p) continue; if (S.th && f.th && f.th !== S.th) continue;
+        const col = f.side === 'X' ? COL.x : COL.a; const tr = f.st.filter(s => s.t > t - 60 && s.t < t).map(s => [s.lo, s.la]); tr.push([p.lo, p.la]);
+        if (tr.length > 1) { ln(tr); c.strokeStyle = col; c.globalAlpha = .55; c.lineWidth = 1.6; c.setLineDash([]); c.stroke(); }
+        const [x, y] = this.P(p.lo, p.la); if (x < -10 || y < -10 || x > this.W + 10 || y > this.H + 10) continue;
+        const big = /group|front|fleet/i.test(f.kind), w = (big ? 5.5 : 4.2) * Math.min(z, 1.4), h = w * .66; c.globalAlpha = .95; c.fillStyle = COL.bg; c.fillRect(x - w, y - h, 2 * w, 2 * h); c.strokeStyle = col; c.lineWidth = big ? 2 : 1.4; c.strokeRect(x - w, y - h, 2 * w, 2 * h);
+        c.beginPath(); c.moveTo(x - w, y - h); c.lineTo(x + w, y + h); c.moveTo(x + w, y - h); c.lineTo(x - w, y + h); c.stroke(); c.globalAlpha = 1;
+        const tw = c.measureText(f.ab).width, bx = [x + w + 3, y - 6, tw, 12]; if ((this.k.k > 2.5 || big) && !mb.some(b => bx[0] < b[0] + b[2] && b[0] < bx[0] + bx[2] && bx[1] < b[1] + b[3] && b[1] < bx[1] + bx[3])) { mb.push(bx); c.fillStyle = col; c.strokeStyle = COL.bg; c.lineWidth = 3; c.strokeText(f.ab, x + w + 3, y + 4); c.fillText(f.ab, x + w + 3, y + 4); }
+        this.vis.push({x, y, r: w + 2, o: f, ty: 'move', p}); } }
     // events: under way now, or ended within the last 30 days
     const live = [];
     for (const e of D.E) { if (e.t0 == null || e.la == null) continue; if (e.t0 > t) break; const end = e.t1 ?? e.t0; if (end < t - 30) continue; if (!evOK(e)) continue;
@@ -851,6 +862,7 @@ const rad = e => { const long = (e.t1 ?? e.t0) - e.t0 > 150; return Math.max(e.b
 const shortName = n => String(n).replace(/^(Battle|Siege|Battles|Attack|Bombing|Invasion|Raid|Liberation|Fall|Defence|Defense) (of|on|at) (the )?/i, '').replace(/^Operation /, 'Op. ');
 function tipHTML(v) { const o = v.o;
   if (v.ty === 'ship') return `<b>${esc(o.n)}</b><br>${esc(o.f || '')}${o.grt ? ', ' + fmt(o.grt) + ' GRT' : ''}<br>${esc(CAUSE[o.c] || '')} ${esc(dshort(o.t0))}${o.by ? '<br>by ' + esc(o.by) : ''}`;
+  if (v.ty === 'move') return `<b>${esc(o.n)}</b><br>${esc(dstr(v.p.t))}: ${esc(v.p.note || '')}`;
   if (v.ty === 'camp') return `<b>${esc(o.n)}</b><br>${esc(CAMPK[o.k])}${o.dead ? '<br>' + fmt(o.dead) + ' dead' : ''}`;
   return `<b>${esc(o.n)}</b><br>${esc(dRange(o.t0, o.t1))}${o.b ? '<br>' + esc(WIN[o.b.w] || '') : '<br>' + esc(KIND[o.k] || '')}`; }
 
@@ -903,6 +915,7 @@ VIEWS.war = async function (M, arg) {
   readCols(); ctrlIndex();
   loadShips().then(() => { WAR?.draw(); H.fill(); H.draw(S.t); });
   loadCamps().then(() => WAR?.draw());
+  loadMoves().then(() => WAR?.draw());
   const chronP = loadChron().catch(() => []);
   const stP = loadStories();
   const map = WAR = new WorldMap($('#map'), {box: ZOOMS.world[1], onPick: v => pick(v), label: 'Map of the war. Click a point for details; arrow keys step a week; space plays.'});
@@ -976,6 +989,7 @@ VIEWS.war = async function (M, arg) {
 function detailHTML(v) {
   const o = v.o, x = '<button class="lnkb" id="dclose" style="float:right">Close</button>';
   if (v.ty === 'ship') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(o.f || '')} · ${esc(CAUSE[o.c] || '')} · ${esc(dstr(o.t0))}</p><p class="fs-m">${esc(o.desc || '')}</p><p><a href="#ship/${o.i}">Open this ship's page</a></p>`;
+  if (v.ty === 'move') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(o.kind)} · ${esc(cName(o.c))}</p><p class="fs-m"><b>${esc(dstr(v.p.t))}</b>: ${esc(v.p.note || '')}</p>${(o.cmd || []).length ? `<p class="note">Commanded by ${o.cmd.map(m => esc(m.n)).join(', ')}</p>` : ''}<p><a href="#force/${esc(o.id)}">Follow this force's route</a></p>`;
   if (v.ty === 'camp') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(CAMPK[o.k])} · ${esc(dRange(o.t0, o.t1, {month: true}))}</p><p class="fs-m">${esc(o.desc || '')}</p>${o.dead ? `<p><b>${fmt(o.dead)}</b> deaths recorded</p>` : ''}<p><a href="#camp/${esc(o.q)}">Open this camp's page</a></p>`;
   if (o.b) { const b = o.b; return `${x}<h3>${esc(b.n)}</h3><p>${badge(b.w)}<span class="note">${esc(dRange(b.t0, b.t1))}</span></p><p class="fs-m">${esc(b.res || '')}</p>${lossMini(b)}<p class="fs-m">${esc(b.sig || '')}</p><p><a class="btnlink" style="margin:0" href="#battle/${b.id}">Open the battle</a></p>`; }
   return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(KIND[o.k] || 'Event')} · ${esc(dRange(o.t0, o.t1))}${o.ap ? ' · position approximate' : ''}</p><p class="fs-m">${esc(o.desc || '')}</p>${o.dead ? `<p><b>${fmt(o.dead)}</b> dead</p>` : ''}<p><a href="#event/${esc(o.q)}">More about this event</a> ${o.wiki ? ' · ' + wlink(o.wiki) : ''}</p>`;
@@ -983,6 +997,15 @@ function detailHTML(v) {
 function lossMini(b) { const A = b.losA || {}, X = b.losX || {};
   const row = (n, L, s) => { const t = hi(L.t) ?? (((hi(L.k) || 0) + (hi(L.w) || 0) + (hi(L.m) || 0) + (hi(L.c) || 0)) || null); return `<dt>${n}</dt><dd>${t ? fmt(L.t ?? t) : '—'}${s ? ` <span class="note">of ${fmt(s)}</span>` : ''}</dd>`; };
   return `<dl>${row('Allied losses', A, b.strA)}${row('Axis losses', X, b.strX)}</dl>`; }
+
+/* troop movements */
+async function loadMoves() { if (D.MV) return D.MV; const j = await getJSON('data/moves.json').catch(() => ({forces: []}));
+  D.MV = j.forces.map(f => { f.st = f.st.map(s => ({...s, t: d2t(s.d)})).filter(s => s.t != null); f.t0 = f.st[0]?.t; f.t1 = f.st.at(-1)?.t; f.th = f.st[0] ? theaterOf(f.st[0].la, f.st[0].lo) : '';
+    f.ab = f.n.split(' / ')[0].split(' → ')[0].replace(/\s*\(.*?\)/g, '').replace(/Army Group/, 'AG').replace(/Panzer Army/, 'Pz Army').replace(/ Front$/, ' Fr.').replace(/Commander-in-Chief /, 'C-in-C ').replace(/Finnish Army of /, '').replace(/ Army$/, ' A.'); return f; }).filter(f => f.st.length > 1);
+  D.MVI = Object.fromEntries(D.MV.map(f => [f.id, f])); return D.MV; }
+function theaterOf(la, lo) { return lo > 95 || (lo < -100) ? (la > 18 && lo < 125 && lo > 95 ? 'C' : 'P') : lo > 60 ? 'C' : la < 37 && lo > -20 ? 'M' : lo > 21 && la > 44 ? 'E' : lo < -20 ? 'A' : 'W'; }
+function mvAt(f, t) { if (f.t0 == null || t < f.t0 || t > f.t1) return null; const st = f.st; let i = d3.bisector(s => s.t).right(st, t) - 1; if (i < 0) i = 0; const a = st[i], b = st[i + 1];
+  if (!b || b.t === a.t) return {la: a.la, lo: a.lo, t: a.t, note: a.note}; const k = (t - a.t) / (b.t - a.t); return {la: a.la + (b.la - a.la) * k, lo: a.lo + (b.lo - a.lo) * k, t: a.t, note: a.note}; }
 
 /* ---------- list views ---------- */
 const thSel = (id, v = '') => `<select id="${id}" aria-label="Theater"><option value="">All theaters</option>${Object.entries(TH).map(([k, n]) => `<option value="${k}"${k === v ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
@@ -993,7 +1016,7 @@ const sideIs = (c, t) => { const C = D.C[c]; if (!C) return null; return C.sw &&
 VIEWS.battles = async M => {
   const B = D.B;
   const turn = B.filter(b => b.turn);
-  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">The principal battles</p><h2>${B.length} battles and operations, from Shanghai to Berlin</h2>
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">The battles</p><h2>${B.length} battles and operations, from Shanghai to Berlin</h2>
   <p>The battles and operations that decided the war, in every theater, with both sides' commanders, strengths and losses as the standard histories give them. Rings on the war map mark them.</p>
   ${figs([[B.length, 'principal battles and operations'], [fmtM(sum(B, b => bTot(b, 'A'))), 'Allied losses in them'], [fmtM(sum(B, b => bTot(b, 'X'))), 'Axis losses in them'], [B.filter(b => b.w === 'A').length + ' – ' + B.filter(b => b.w === 'X').length, 'Allied – Axis victories'], [turn.length, 'widely held turning points']], 'figs')}</div></section>
   ${section('bl', `<div class="ctl m-ctl"><input id="bq" type="search" placeholder="Filter by name, commander or campaign" aria-label="Filter battles">${thSel('bth', S.th)}<select id="bw" aria-label="Result"><option value="">Any result</option><option value="A">Allied victories</option><option value="X">Axis victories</option><option value="I">Inconclusive</option></select><select id="bk" aria-label="Kind"><option value="">Every kind</option>${['battle', 'operation', 'siege', 'naval', 'air', 'amphibious', 'bombing', 'uprising'].map(k => `<option>${k}</option>`).join('')}</select><label class="ilabel"><input type="checkbox" id="bturn"> Turning points only</label></div>
@@ -1531,6 +1554,29 @@ VIEWS.politics = async M => {
     $('#plist').innerHTML = R.map(p => `<li><span class="dot" style="background:${PK[p.k][1]}"></span><b>${dstr(d2t(p.d))}</b> — ${p.wiki ? `<a href="${esc(p.wiki)}" target="_blank" rel="noopener">${esc(p.n)}</a>` : esc(p.n)} <span class="note">${p.c.map(c => cLink(c)).join(', ')}</span><br>${esc(p.txt)} <a href="#war/${p.d}" class="note">on the map →</a></li>`).join('') || '<p class="note">Nothing matches.</p>'; };
   for (const id of ['plq', 'plk', 'ply']) $('#' + id).addEventListener('input', debounce(draw, 120));
   draw();
+};
+
+/* armies and fleets on the move */
+VIEWS.forces = async M => {
+  M.innerHTML = '<p class="loading band">Loading…</p>';
+  const F = await loadMoves(); const kinds = [...new Set(F.map(f => f.kind))];
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">Troop movements</p><h2>${F.length} armies, fronts and fleets, tracked across the map</h2>
+  <p>The headquarters positions of every army group, Soviet front, field army and main fleet, dated through the war, with what each was doing. On the war map they move day by day; here you can follow any one of them from start to finish.</p>
+  ${figs([[F.filter(f => f.side === 'X').length, 'Axis forces'], [F.filter(f => f.side === 'A').length, 'Allied forces'], [fmt(sum(F, f => f.st.length)), 'dated positions']], 'figs')}<p><a class="mapbtn" href="#war/1941-07-15">See them move on the war map →</a></p></div></section>
+  ${section('fv', `<div class="ctl m-ctl"><input id="fq" type="search" placeholder="Filter by name or commander" aria-label="Filter"><select id="fs" aria-label="Side"><option value="">Both sides</option><option value="A">Allies</option><option value="X">Axis</option></select><select id="fk" aria-label="Kind"><option value="">Every kind</option>${kinds.map(k => `<option>${esc(k)}</option>`).join('')}</select></div><div id="ftab"></div>`)}`;
+  const draw = () => { const q = snorm($('#fq').value), s = $('#fs').value, k = $('#fk').value;
+    sortable($('#ftab'), F.filter(f => (!s || f.side === s) && (!k || f.kind === k) && (!q || snorm(f.n + ' ' + (f.cmd || []).map(c => c.n).join(' ')).includes(q))), [{t: 'Force', k: 'n', h: f => `${SDOT(f.side)}<a href="#force/${f.id}">${esc(f.n)}</a>`}, {t: 'Kind', f: f => f.kind}, {t: 'Country', f: f => cName(f.c)}, {t: 'From', k: 't0', h: f => dshort(f.t0)}, {t: 'To', k: 't1', h: f => dshort(f.t1)}, {t: 'Positions', n: 1, f: f => f.st.length}, {t: 'Commanders', f: f => (f.cmd || []).map(c => c.n).join(', ')}], {sort: 3, href: f => '#force/' + f.id, per: 60}); };
+  for (const id of ['fq', 'fs', 'fk']) $('#' + id).addEventListener('input', debounce(draw, 120));
+  draw();
+};
+VIEWS.force = async (M, id) => {
+  await loadMoves(); const f = D.MVI[id]; if (!f) return VIEWS.notfound(M);
+  const par = f.parent && D.MVI[f.parent], kids = D.MV.filter(x => x.parent === f.id);
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick"><a href="#forces">Troop movements</a> · ${esc(f.kind)}</p><h2>${SDOT(f.side)}${esc(f.n)}</h2><p>${esc(cName(f.c))}, ${esc(dstr(f.t0))} to ${esc(dstr(f.t1))}${par ? ` · part of <a href="#force/${par.id}">${esc(par.n)}</a>` : ''}</p>
+  ${(f.cmd || []).length ? `<p>Commanded by ${f.cmd.map(c => `${esc(c.n)} <span class="note">(${esc(c.a || '')} – ${esc(c.b || '')})</span>`).join(', ')}</p>` : ''}</div></section>
+  ${section('fd', `<div class="two"><div><div id="fmap"></div><p class="note">Headquarters positions joined in date order. Click a stop to see that day on the war map.</p>${kids.length ? `<h3 class="mt-m">Subordinate forces</h3><p>${kids.map(k => `<a href="#force/${k.id}">${esc(k.n)}</a>`).join(' · ')}</p>` : ''}</div>
+  <div><h3>Route</h3><ol class="ptl">${f.st.map(s => `<li><a href="#war/${s.d}"><b>${esc(dstr(s.t))}</b></a> — ${esc(s.note || '')}</li>`).join('')}</ol></div></div>${cites(f.src)}`)}`;
+  miniMap($('#fmap'), f.st.map((s, i) => ({la: s.la, lo: s.lo, r: i === 0 || i === f.st.length - 1 ? 6 : 3.5, c: f.side === 'X' ? 'var(--x)' : 'var(--a)', h: '#war/' + s.d, lab: i === 0 ? 'Start' : i === f.st.length - 1 ? 'End' : ''})), {line: 1, labels: 1, h: 420});
 };
 
 /* ---------- stories ---------- */

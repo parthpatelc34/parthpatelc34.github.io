@@ -7,7 +7,7 @@ const sideIs = (c, t) => { const C = D.C[c]; if (!C) return null; return C.sw &&
 VIEWS.battles = async M => {
   const B = D.B;
   const turn = B.filter(b => b.turn);
-  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">The principal battles</p><h2>${B.length} battles and operations, from Shanghai to Berlin</h2>
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">The battles</p><h2>${B.length} battles and operations, from Shanghai to Berlin</h2>
   <p>The battles and operations that decided the war, in every theater, with both sides' commanders, strengths and losses as the standard histories give them. Rings on the war map mark them.</p>
   ${figs([[B.length, 'principal battles and operations'], [fmtM(sum(B, b => bTot(b, 'A'))), 'Allied losses in them'], [fmtM(sum(B, b => bTot(b, 'X'))), 'Axis losses in them'], [B.filter(b => b.w === 'A').length + ' – ' + B.filter(b => b.w === 'X').length, 'Allied – Axis victories'], [turn.length, 'widely held turning points']], 'figs')}</div></section>
   ${section('bl', `<div class="ctl m-ctl"><input id="bq" type="search" placeholder="Filter by name, commander or campaign" aria-label="Filter battles">${thSel('bth', S.th)}<select id="bw" aria-label="Result"><option value="">Any result</option><option value="A">Allied victories</option><option value="X">Axis victories</option><option value="I">Inconclusive</option></select><select id="bk" aria-label="Kind"><option value="">Every kind</option>${['battle', 'operation', 'siege', 'naval', 'air', 'amphibious', 'bombing', 'uprising'].map(k => `<option>${k}</option>`).join('')}</select><label class="ilabel"><input type="checkbox" id="bturn"> Turning points only</label></div>

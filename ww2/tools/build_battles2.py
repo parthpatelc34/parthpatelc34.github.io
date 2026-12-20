@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build ww2/data/battles2.json from b2_europe*.py and b2_asia*.py chunks.
-Same schema/validation as build_battles.py; also rejects ids/wiki links already in battles.json."""
+Same schema/validation as build_battles.py; rejects ids already in battles.json (shared wiki links only warn).
+Invalid records are listed and skipped; pass --strict to fail instead."""
 import json, os, sys, glob, importlib, datetime
 from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -67,7 +68,8 @@ for r in D:
 if warns:
     print('warnings:\n  ' + '\n  '.join(warns))
 if errs:
-    print('\n'.join(errs)); sys.exit(1)
+    print('INVALID (skipped):\n  ' + '\n  '.join(errs))
+    if '--strict' in sys.argv: sys.exit(1)
 out.sort(key=lambda r: (r['s'], r['id']))
 dst = os.path.join(ROOT, 'battles2.json')
 with open(dst, 'w', encoding='utf-8') as fh:

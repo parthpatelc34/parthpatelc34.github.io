@@ -107,6 +107,16 @@ class WorldMap {
         const age = (t - s.t0) / 21, r = (1.6 + Math.min(3, Math.sqrt((s.grt || 500) / 2000))) * z; c.globalAlpha = (1 - age * .75) * (S.layers.sure && s.ap ? .35 : 1);
         c.fillStyle = COL.ship; c.beginPath(); c.moveTo(x, y + r); c.lineTo(x - r, y - r * .7); c.lineTo(x + r, y - r * .7); c.closePath(); c.fill(); this.vis.push({x, y, r: r + 2, o: s, ty: 'ship'}); }
       c.globalAlpha = 1; }
+    // armies on the move: trail of the last 60 days and current position
+    if (L.move && D.MV) { const mb = []; c.font = `600 ${Math.round(10 * Math.min(1.3, z))}px "Libre Franklin",sans-serif`;
+      for (const f of D.MV) { const p = mvAt(f, t); if (!p) continue; if (S.th && f.th && f.th !== S.th) continue;
+        const col = f.side === 'X' ? COL.x : COL.a; const tr = f.st.filter(s => s.t > t - 60 && s.t < t).map(s => [s.lo, s.la]); tr.push([p.lo, p.la]);
+        if (tr.length > 1) { ln(tr); c.strokeStyle = col; c.globalAlpha = .55; c.lineWidth = 1.6; c.setLineDash([]); c.stroke(); }
+        const [x, y] = this.P(p.lo, p.la); if (x < -10 || y < -10 || x > this.W + 10 || y > this.H + 10) continue;
+        const big = /group|front|fleet/i.test(f.kind), w = (big ? 5.5 : 4.2) * Math.min(z, 1.4), h = w * .66; c.globalAlpha = .95; c.fillStyle = COL.bg; c.fillRect(x - w, y - h, 2 * w, 2 * h); c.strokeStyle = col; c.lineWidth = big ? 2 : 1.4; c.strokeRect(x - w, y - h, 2 * w, 2 * h);
+        c.beginPath(); c.moveTo(x - w, y - h); c.lineTo(x + w, y + h); c.moveTo(x + w, y - h); c.lineTo(x - w, y + h); c.stroke(); c.globalAlpha = 1;
+        const tw = c.measureText(f.ab).width, bx = [x + w + 3, y - 6, tw, 12]; if ((this.k.k > 2.5 || big) && !mb.some(b => bx[0] < b[0] + b[2] && b[0] < bx[0] + bx[2] && bx[1] < b[1] + b[3] && b[1] < bx[1] + bx[3])) { mb.push(bx); c.fillStyle = col; c.strokeStyle = COL.bg; c.lineWidth = 3; c.strokeText(f.ab, x + w + 3, y + 4); c.fillText(f.ab, x + w + 3, y + 4); }
+        this.vis.push({x, y, r: w + 2, o: f, ty: 'move', p}); } }
     // events: under way now, or ended within the last 30 days
     const live = [];
     for (const e of D.E) { if (e.t0 == null || e.la == null) continue; if (e.t0 > t) break; const end = e.t1 ?? e.t0; if (end < t - 30) continue; if (!evOK(e)) continue;
@@ -142,6 +152,7 @@ const rad = e => { const long = (e.t1 ?? e.t0) - e.t0 > 150; return Math.max(e.b
 const shortName = n => String(n).replace(/^(Battle|Siege|Battles|Attack|Bombing|Invasion|Raid|Liberation|Fall|Defence|Defense) (of|on|at) (the )?/i, '').replace(/^Operation /, 'Op. ');
 function tipHTML(v) { const o = v.o;
   if (v.ty === 'ship') return `<b>${esc(o.n)}</b><br>${esc(o.f || '')}${o.grt ? ', ' + fmt(o.grt) + ' GRT' : ''}<br>${esc(CAUSE[o.c] || '')} ${esc(dshort(o.t0))}${o.by ? '<br>by ' + esc(o.by) : ''}`;
+  if (v.ty === 'move') return `<b>${esc(o.n)}</b><br>${esc(dstr(v.p.t))}: ${esc(v.p.note || '')}`;
   if (v.ty === 'camp') return `<b>${esc(o.n)}</b><br>${esc(CAMPK[o.k])}${o.dead ? '<br>' + fmt(o.dead) + ' dead' : ''}`;
   return `<b>${esc(o.n)}</b><br>${esc(dRange(o.t0, o.t1))}${o.b ? '<br>' + esc(WIN[o.b.w] || '') : '<br>' + esc(KIND[o.k] || '')}`; }
 
@@ -194,6 +205,7 @@ VIEWS.war = async function (M, arg) {
   readCols(); ctrlIndex();
   loadShips().then(() => { WAR?.draw(); H.fill(); H.draw(S.t); });
   loadCamps().then(() => WAR?.draw());
+  loadMoves().then(() => WAR?.draw());
   const chronP = loadChron().catch(() => []);
   const stP = loadStories();
   const map = WAR = new WorldMap($('#map'), {box: ZOOMS.world[1], onPick: v => pick(v), label: 'Map of the war. Click a point for details; arrow keys step a week; space plays.'});
@@ -267,6 +279,7 @@ VIEWS.war = async function (M, arg) {
 function detailHTML(v) {
   const o = v.o, x = '<button class="lnkb" id="dclose" style="float:right">Close</button>';
   if (v.ty === 'ship') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(o.f || '')} · ${esc(CAUSE[o.c] || '')} · ${esc(dstr(o.t0))}</p><p class="fs-m">${esc(o.desc || '')}</p><p><a href="#ship/${o.i}">Open this ship's page</a></p>`;
+  if (v.ty === 'move') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(o.kind)} · ${esc(cName(o.c))}</p><p class="fs-m"><b>${esc(dstr(v.p.t))}</b>: ${esc(v.p.note || '')}</p>${(o.cmd || []).length ? `<p class="note">Commanded by ${o.cmd.map(m => esc(m.n)).join(', ')}</p>` : ''}<p><a href="#force/${esc(o.id)}">Follow this force's route</a></p>`;
   if (v.ty === 'camp') return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(CAMPK[o.k])} · ${esc(dRange(o.t0, o.t1, {month: true}))}</p><p class="fs-m">${esc(o.desc || '')}</p>${o.dead ? `<p><b>${fmt(o.dead)}</b> deaths recorded</p>` : ''}<p><a href="#camp/${esc(o.q)}">Open this camp's page</a></p>`;
   if (o.b) { const b = o.b; return `${x}<h3>${esc(b.n)}</h3><p>${badge(b.w)}<span class="note">${esc(dRange(b.t0, b.t1))}</span></p><p class="fs-m">${esc(b.res || '')}</p>${lossMini(b)}<p class="fs-m">${esc(b.sig || '')}</p><p><a class="btnlink" style="margin:0" href="#battle/${b.id}">Open the battle</a></p>`; }
   return `${x}<h3>${esc(o.n)}</h3><p class="note">${esc(KIND[o.k] || 'Event')} · ${esc(dRange(o.t0, o.t1))}${o.ap ? ' · position approximate' : ''}</p><p class="fs-m">${esc(o.desc || '')}</p>${o.dead ? `<p><b>${fmt(o.dead)}</b> dead</p>` : ''}<p><a href="#event/${esc(o.q)}">More about this event</a> ${o.wiki ? ' · ' + wlink(o.wiki) : ''}</p>`;
@@ -274,3 +287,12 @@ function detailHTML(v) {
 function lossMini(b) { const A = b.losA || {}, X = b.losX || {};
   const row = (n, L, s) => { const t = hi(L.t) ?? (((hi(L.k) || 0) + (hi(L.w) || 0) + (hi(L.m) || 0) + (hi(L.c) || 0)) || null); return `<dt>${n}</dt><dd>${t ? fmt(L.t ?? t) : '—'}${s ? ` <span class="note">of ${fmt(s)}</span>` : ''}</dd>`; };
   return `<dl>${row('Allied losses', A, b.strA)}${row('Axis losses', X, b.strX)}</dl>`; }
+
+/* troop movements */
+async function loadMoves() { if (D.MV) return D.MV; const j = await getJSON('data/moves.json').catch(() => ({forces: []}));
+  D.MV = j.forces.map(f => { f.st = f.st.map(s => ({...s, t: d2t(s.d)})).filter(s => s.t != null); f.t0 = f.st[0]?.t; f.t1 = f.st.at(-1)?.t; f.th = f.st[0] ? theaterOf(f.st[0].la, f.st[0].lo) : '';
+    f.ab = f.n.split(' / ')[0].split(' → ')[0].replace(/\s*\(.*?\)/g, '').replace(/Army Group/, 'AG').replace(/Panzer Army/, 'Pz Army').replace(/ Front$/, ' Fr.').replace(/Commander-in-Chief /, 'C-in-C ').replace(/Finnish Army of /, '').replace(/ Army$/, ' A.'); return f; }).filter(f => f.st.length > 1);
+  D.MVI = Object.fromEntries(D.MV.map(f => [f.id, f])); return D.MV; }
+function theaterOf(la, lo) { return lo > 95 || (lo < -100) ? (la > 18 && lo < 125 && lo > 95 ? 'C' : 'P') : lo > 60 ? 'C' : la < 37 && lo > -20 ? 'M' : lo > 21 && la > 44 ? 'E' : lo < -20 ? 'A' : 'W'; }
+function mvAt(f, t) { if (f.t0 == null || t < f.t0 || t > f.t1) return null; const st = f.st; let i = d3.bisector(s => s.t).right(st, t) - 1; if (i < 0) i = 0; const a = st[i], b = st[i + 1];
+  if (!b || b.t === a.t) return {la: a.la, lo: a.lo, t: a.t, note: a.note}; const k = (t - a.t) / (b.t - a.t); return {la: a.la + (b.la - a.la) * k, lo: a.lo + (b.lo - a.lo) * k, t: a.t, note: a.note}; }
