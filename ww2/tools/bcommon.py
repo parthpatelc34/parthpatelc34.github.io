@@ -13,8 +13,9 @@ def L(**k):
 def B(t, s, e, ll, th, camp, w, kind, al, ax, cA, cX, st, los, res, sig, **k):
     """t = exact English Wikipedia title; ll=(lat,lon); st=(strA,strX) or None;
     los=(losA,losX) or None; al/ax/cA/cX are space / ';' separated strings."""
+    wt = k.pop('wt', t)  # optional Wikipedia title when it differs from t (id stays slug(t))
     r = {'id': slug(t), 'n': k.pop('n', t),
-         'wiki': 'https://en.wikipedia.org/wiki/' + t.replace(' ', '_'),
+         'wiki': 'https://en.wikipedia.org/wiki/' + wt.replace(' ', '_'),
          's': s, 'e': e}
     if k.get('dp'): r['dp'] = k.pop('dp')
     r.update(la=round(ll[0], 2), lo=round(ll[1], 2), th=th, camp=camp, w=w, kind=kind,
@@ -39,6 +40,6 @@ def B(t, s, e, ll, th, camp, w, kind, al, ax, cA, cX, st, los, res, sig, **k):
     r['sig'] = sig
     if k.pop('turn', False): r['turn'] = True
     if 'note' in k: r['note'] = k.pop('note')
-    r['src'] = ['Wikipedia: ' + t] + k.pop('src', [])
+    r['src'] = ['Wikipedia: ' + wt] + k.pop('src', [])
     assert not k, (t, k)
     D.append(r)

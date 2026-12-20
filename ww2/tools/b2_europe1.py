@@ -48,7 +48,7 @@ B('Battle of Heligoland Bight (1939)', '1939-12-18', '1939-12-18', (54.2, 7.9), 
   'Richard Kellett', 'Carl Schumacher', None, (L(k=57), L(k=2)),
   'Unescorted Wellington formation shot up by German fighters',
   'Radar-guided German fighters destroyed over half of a 22-bomber Wellington force. RAF Bomber Command concluded that unescorted daylight bombing was too costly and turned to night attacks.',
-  aircraftA=22)
+  aircraftA=22, wt='Battle of the Heligoland Bight (1939)')
 B('Altmark incident', '1940-02-16', '1940-02-16', (58.9, 6.0), 'A', BA, 'A', 'naval', 'GBR', 'DEU',
   'Philip Vian', 'Heinrich Dau', None, (None, L(k=8)),
   'HMS Cossack frees 299 British prisoners in Norwegian waters',
@@ -125,7 +125,7 @@ B('Battle of Montcornet', '1940-05-17', '1940-05-17', (49.69, 4.02), 'W', FR, 'X
 B('Battle of Lille (1940)', '1940-05-28', '1940-05-31', (50.63, 3.06), 'W', FR, 'X', 'siege', 'FRA', 'DEU',
   'Jean-Baptiste Molinié', 'Erwin Rommel;Alfred Wäger', (40000, 110000), None,
   'Encircled French troops surrender with honours of war',
-  'Half of the French First Army held Lille against seven German divisions for four days. This tied down forces that could have attacked the Dunkirk perimeter.')
+  'Half of the French First Army held Lille against seven German divisions for four days. This tied down forces that could have attacked the Dunkirk perimeter.', wt='Siege of Lille (1940)')
 B('Siege of Calais (1940)', '1940-05-22', '1940-05-26', (50.95, 1.85), 'W', FR, 'X', 'siege', 'GBR FRA', 'DEU',
   'Claude Nicholson', 'Ferdinand Schaal', (4000, None), (L(k=300, c=3500), None),
   'British garrison destroyed; Calais falls',
@@ -204,12 +204,12 @@ B('Operation Claymore', '1941-03-04', '1941-03-04', (68.2, 14.5), 'W', NOR, 'A',
   'Charles Haydon', '', (500, None), (None, L(c=228)),
   'Commandos destroy fish-oil plants in the Lofoten Islands',
   'The first large British commando raid. It captured Enigma rotor wheels and codebooks from the trawler Krebs, helping Bletchley Park read naval Enigma.')
-B('Operation Anklet', '1941-12-26', '1941-12-28', (68.1, 13.6), 'W', NOR, 'A', 'amphibious', 'GBR NOR', 'DEU',
+B('Operation Anklet', '1941-12-26', '1941-12-27', (68.1, 13.6), 'W', NOR, 'A', 'amphibious', 'GBR NOR', 'DEU',
   'L. E. H. Hamilton', '', (300, None), None,
   'Second Lofoten raid; islands briefly occupied',
   'A diversionary raid timed with the Vaagso operation. It drew German attention to Norway, where Hitler kept large garrisons for the rest of the war.')
 B('Operation Archery', '1941-12-27', '1941-12-27', (61.94, 5.11), 'W', NOR, 'A', 'amphibious', 'GBR NOR', 'DEU',
-  'John Durnford-Slater;Joseph Haydon', '', (570, None), (L(k=20, w=57), L(k=150, c=98)),
+  'John Durnford-Slater;Joseph Haydon', '', (570, None), (L(k=22, w=57), L(k=150, c=98)),
   'Commandos raid Vågsøy, destroying installations and shipping',
   'A combined-operations raid with naval and air support on the Norwegian coast. It persuaded Hitler to reinforce Norway with 30,000 more troops.',
   n='Vaagso Raid (Operation Archery)')
@@ -220,7 +220,7 @@ B('Operation Colossus', '1941-02-10', '1941-02-10', (40.88, 15.6), 'M', 'Italian
 B('Raid on Bruneval', '1942-02-27', '1942-02-28', (49.67, 0.16), 'W', 'Combined Operations raids', 'A', 'operation', 'GBR', 'DEU',
   'John Frost', '', (120, None), (L(k=2, w=6, c=6), L(k=5, c=2)),
   'Paratroopers capture components of a Würzburg radar',
-  'Operation Biting seized key parts of a German radar set and a technician. Analysis helped Britain develop countermeasures such as Window.')
+  'Operation Biting seized key parts of a German radar set and a technician. Analysis helped Britain develop countermeasures such as Window.', wt='Operation Biting')
 B('Operation Josephine B', '1941-06-07', '1941-06-07', (44.85, -0.55), 'W', 'SOE operations', 'A', 'operation', 'GBR FRA', 'DEU',
   'Raymond Cabard', '', (3, None), None,
   'SOE saboteurs destroy transformers at Pessac power station',
@@ -233,23 +233,23 @@ B('Sinking of HMS Royal Oak', '1939-10-14', '1939-10-14', (58.93, -2.98), 'A', B
   'William Benn', 'Günther Prien', None, (L(k=835), None),
   'U-47 penetrates Scapa Flow and sinks battleship Royal Oak',
   'Prien slipped into the Home Fleet anchorage and torpedoed the battleship. The shock led to the construction of the Churchill Barriers.',
-  n='Sinking of HMS Royal Oak')
+  n='Sinking of HMS Royal Oak', wt='HMS Royal Oak (08)')
 B('Sinking of HMS Courageous', '1939-09-17', '1939-09-17', (50.17, -14.75), 'A', BA, 'X', 'naval', 'GBR', 'DEU',
   'W. T. Makeig-Jones', 'Otto Schuhart', None, (L(k=519), None),
   'U-29 sinks the aircraft carrier Courageous',
-  'The first British warship lost in the war. It ended the use of fleet carriers in anti-submarine hunting groups.')
+  'The first British warship lost in the war. It ended the use of fleet carriers in anti-submarine hunting groups.', wt='HMS Courageous (50)')
 B('Sinking of SS Athenia', '1939-09-03', '1939-09-03', (56.7, -14.1), 'A', BA, 'X', 'naval', 'GBR', 'DEU',
   'James Cook', 'Fritz-Julius Lemp', None, (L(k=117), None),
   'U-30 torpedoes a passenger liner on the first day of Britain\'s war',
-  'The sinking killed 117 civilians and crew, including Americans. Germany denied responsibility until after the war.')
+  'The sinking killed 117 civilians and crew, including Americans. Germany denied responsibility until after the war.', wt='SS Athenia')
 B('Sinking of HMS Barham', '1941-11-25', '1941-11-25', (32.57, 26.4), 'M', 'Battle of the Mediterranean', 'X', 'naval', 'GBR', 'DEU',
   'Geoffrey Cooke', 'Hans-Dietrich von Tiesenhausen', None, (L(k=862), None),
   'U-331 sinks the battleship Barham',
-  'Barham capsized and exploded within minutes, filmed by a newsreel camera. Britain concealed the loss for months.')
+  'Barham capsized and exploded within minutes, filmed by a newsreel camera. Britain concealed the loss for months.', wt='HMS Barham (04)')
 B('Sinking of HMS Ark Royal', '1941-11-13', '1941-11-14', (36.0, -4.75), 'M', 'Battle of the Mediterranean', 'X', 'naval', 'GBR', 'DEU',
   'Loben Maund', 'Friedrich Guggenberger', None, (L(k=1), None),
   'U-81 torpedoes the carrier, which sinks under tow',
-  'Ark Royal had played a key part in sinking Bismarck and supplying Malta. Its loss weakened Force H at a critical moment.')
+  'Ark Royal had played a key part in sinking Bismarck and supplying Malta. Its loss weakened Force H at a critical moment.', wt='HMS Ark Royal (91)')
 B('Raid on Alexandria (1941)', '1941-12-19', '1941-12-19', (31.2, 29.88), 'M', 'Battle of the Mediterranean', 'X', 'naval', 'GBR', 'ITA',
   'Andrew Cunningham', 'Luigi Durand de la Penne', (None, 6), (L(k=8), L(c=6)),
   'Italian frogmen disable battleships Queen Elizabeth and Valiant',
@@ -317,7 +317,7 @@ B('Battle of Sidi Barrani', '1940-12-10', '1940-12-11', (31.61, 25.93), 'M', 'We
 B('Capture of Tobruk', '1941-01-21', '1941-01-22', (32.08, 23.96), 'M', 'Western Desert campaign', 'A', 'battle', 'AUS GBR', 'ITA',
   'Iven Mackay', 'Petassi Manella', None, (L(k=49, w=306), L(c=25000)),
   'Australian 6th Division captures Tobruk',
-  'Tobruk\'s fall gave the British a deep-water port in Libya. The same fortifications were later used in its long siege.')
+  'Tobruk\'s fall gave the British a deep-water port in Libya. The same fortifications were later used in its long siege.', wt='British capture of Tobruk')
 B('Italian invasion of Egypt', '1940-09-09', '1940-09-16', (31.6, 25.9), 'M', 'Western Desert campaign', 'X', 'operation', 'GBR', 'ITA',
   'Richard O\'Connor', 'Rodolfo Graziani', None, (L(k=40), L(k=120, w=410)),
   'Italian Tenth Army advances to Sidi Barrani and halts',

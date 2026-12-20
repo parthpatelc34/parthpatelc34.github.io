@@ -17,7 +17,7 @@ B('Battle of Mersa Matruh', '1942-06-26', '1942-06-29', (31.35, 27.23), 'M', WD,
 B('Battle of Ruweisat Ridge', '1942-07-14', '1942-07-22', (30.88, 28.88), 'M', WD, 'X', 'battle', 'NZL IND GBR', 'DEU ITA',
   'Claude Auchinleck', 'Erwin Rommel', None, None,
   'Allied attacks on the ridge fail with heavy New Zealand losses',
-  'Part of the First Battle of El Alamein. Lack of armoured support left New Zealand infantry exposed to German counter-attacks.')
+  'Part of the First Battle of El Alamein. Lack of armoured support left New Zealand infantry exposed to German counter-attacks.', wt='First Battle of El Alamein')
 B('Battle of Medenine', '1943-03-06', '1943-03-06', (33.35, 10.5), 'M', TU, 'A', 'battle', 'GBR NZL', 'DEU ITA',
   'Bernard Montgomery', 'Erwin Rommel;Giovanni Messe', None, (L(t=130), L(k=[50, 61], t=635)),
   'Rommel\'s last offensive in Africa repulsed by anti-tank guns',
@@ -62,7 +62,7 @@ B('Operation Ladbroke', '1943-07-09', '1943-07-10', (36.98, 15.2), 'M', 'Allied 
 B('Battle of Primosole Bridge', '1943-07-13', '1943-07-16', (37.4, 15.07), 'M', 'Allied invasion of Sicily', 'A', 'battle', 'GBR', 'DEU ITA',
   'Gerald Lathbury', 'Richard Heidrich', None, None,
   'British paratroopers and 50th Division take the bridge',
-  'British and German paratroopers fought over the bridge to the Catania plain. It was taken after three days, but the Catania advance then stalled.')
+  'British and German paratroopers fought over the bridge to the Catania plain. It was taken after three days, but the Catania advance then stalled.', wt='Operation Fustian')
 B('Battle of Troina', '1943-07-31', '1943-08-06', (37.78, 14.6), 'M', 'Allied invasion of Sicily', 'A', 'battle', 'USA', 'DEU ITA',
   'Terry Allen;Omar Bradley', 'Eberhard Rodt', None, None,
   'US 1st Infantry Division takes Troina after a six-day fight',

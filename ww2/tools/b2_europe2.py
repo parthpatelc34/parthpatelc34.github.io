@@ -29,10 +29,6 @@ B('Battle of Salla (1939)', '1939-11-30', '1939-12-23', (66.83, 28.67), 'E', WW,
   'Kurt Wallenius', 'Mikhail Dukhanov', None, None,
   'Soviet advance toward Kemijärvi halted',
   'Finnish forces stopped a Soviet drive aimed at cutting Finland in half at its waist. Swedish volunteers later took over this sector.')
-B('Battle of Dubno (1941)', '1941-06-23', '1941-06-30', (50.42, 25.75), 'E', BAR, 'X', 'battle', 'SUN', 'DEU',
-  'Mikhail Kirponos;Dmitry Ryabyshev', 'Ewald von Kleist', None, None,
-  'Soviet mechanised corps counter-attack fails with heavy tank losses',
-  'Part of the huge tank battle in western Ukraine, often counted as the largest of 1941. Thousands of Soviet tanks were lost, but Army Group South was delayed by about a week.')
 B('Battle of Lepel', '1941-07-06', '1941-07-10', (54.88, 28.7), 'E', BAR, 'X', 'battle', 'SUN', 'DEU',
   'Pavel Kurochkin;Ivan Alexeyenko', 'Hermann Hoth', None, None,
   'Soviet 5th and 7th Mechanized Corps destroyed counter-attacking near Senno',
@@ -44,11 +40,11 @@ B('Siege of Mogilev', '1941-07-03', '1941-07-26', (53.9, 30.33), 'E', BAR, 'X', 
 B('Battle of Yelnya', '1941-08-30', '1941-09-08', (54.58, 33.18), 'E', BAR, 'A', 'battle', 'SUN', 'DEU',
   'Georgy Zhukov;Konstantin Rakutin', 'Fedor von Bock', None, (L(t=[31000, 31853]), L(t=[23000, 45000])),
   'Red Army retakes the Yelnya salient',
-  'The first planned Soviet offensive to recapture territory from the Wehrmacht. Several divisions earned the new title "Guards".')
+  'The first planned Soviet offensive to recapture territory from the Wehrmacht. Several divisions earned the new title "Guards".', wt='Yelnya offensive')
 B('Battle of Tallinn (1941)', '1941-08-05', '1941-08-28', (59.44, 24.75), 'E', BAR, 'X', 'battle', 'SUN', 'DEU',
   'Vladimir Tributs', 'Georg von Küchler', None, None,
   'Soviet Baltic Fleet base captured; evacuation heavily mined',
-  'German forces took the Estonian capital, forcing the Baltic Fleet to evacuate through minefields. The Tallinn evacuation lost dozens of ships and over 10,000 people.')
+  'German forces took the Estonian capital, forcing the Baltic Fleet to evacuate through minefields. The Tallinn evacuation lost dozens of ships and over 10,000 people.', wt='Battle of Tallinn')
 B('Soviet evacuation of Tallinn', '1941-08-27', '1941-08-31', (59.8, 24.0), 'E', BAR, 'X', 'naval', 'SUN', 'DEU FIN',
   'Vladimir Tributs', 'Hermann Göring', None, (L(k=[12400, 14968]), None),
   'Baltic Fleet reaches Kronstadt after losing scores of ships',
@@ -57,16 +53,16 @@ B('Battle of Moonsund (1941)', '1941-09-08', '1941-10-21', (58.4, 22.5), 'E', BA
   'Aleksandr Yeliseyev', 'Siegfried Hänicke', (23663, 50000), None,
   'Estonian islands captured by German landings',
   'Operation Beowulf took the West Estonian archipelago. From there Soviet bombers had raided Berlin in August 1941.',
-  n='Operation Beowulf (Moonsund 1941)')
+  n='Operation Beowulf (Moonsund 1941)', wt='Operation Beowulf')
 B('Battle of Hanko (1941)', '1941-06-22', '1941-12-02', (59.83, 22.97), 'E', CW, 'X', 'siege', 'SUN', 'FIN',
   'Sergei Kabanov', 'Aaro Pajari', (25300, None), None,
   'Soviet base on Hanko peninsula evacuated after siege',
   'The Soviet lease on Hanko, extracted after the Winter War, was besieged by Finland. The garrison was evacuated by sea with heavy losses.')
-B('Battle of Vyazma (1941)', '1941-10-02', '1941-10-13', (55.21, 34.3), 'E', 'Battle of Moscow', 'X', 'battle', 'SUN', 'DEU',
+B('Battle of Vyazma', '1941-10-02', '1941-10-13', (55.21, 34.3), 'E', 'Battle of Moscow', 'X', 'battle', 'SUN', 'DEU',
   'Ivan Konev;Semyon Budyonny', 'Fedor von Bock', None, (L(c=[600000, 688000]), None),
   'Huge Soviet encirclements at Vyazma and Bryansk',
   'Operation Typhoon\'s opening trapped four Soviet armies west of Vyazma. With Bryansk, around 600,000 Soviet soldiers were captured, but the pockets delayed the German drive on Moscow.',
-  n='Battle of Vyazma–Bryansk')
+  n='Battle of Vyazma–Bryansk', wt='Battle of Vyazma (1941)')
 B('Battle of Tula', '1941-10-24', '1941-12-05', (54.2, 37.62), 'E', 'Battle of Moscow', 'A', 'siege', 'SUN', 'DEU',
   'Ivan Boldin', 'Heinz Guderian', None, None,
   'Tula holds, blocking Guderian\'s southern approach to Moscow',
@@ -76,7 +72,7 @@ B('Tikhvin offensive', '1941-11-10', '1941-12-30', (59.64, 33.5), 'E', 'Siege of
   'Red Army retakes Tikhvin, reopening the route to Lake Ladoga',
   'Recapturing Tikhvin restored the rail link to the "Road of Life" across Lake Ladoga. It also ended German hopes of linking up with the Finns east of the lake.',
   n='Tikhvin offensive (1941)')
-B('Kholm Pocket', '1942-01-21', '1942-05-05', (57.15, 31.18), 'E', GPW, 'X', 'siege', 'SUN', 'DEU',
+B('Kholm Pocket', '1942-01-23', '1942-05-05', (57.15, 31.18), 'E', GPW, 'X', 'siege', 'SUN', 'DEU',
   'Maksim Purkayev', 'Theodor Scherer', (None, 5500), None,
   'German garrison supplied by air holds out until relieved',
   'About 5,500 German troops held the town of Kholm for 105 days. Its success, like Demyansk, fed Hitler\'s belief that Stalingrad could be supplied from the air.')
@@ -96,7 +92,7 @@ B('Battle of Sinyavino', '1942-08-19', '1942-10-10', (59.83, 31.08), 'E', 'Siege
   'Kirill Meretskov;Leonid Govorov', 'Erich von Manstein;Georg von Küchler', None, (L(t=[113674, 114000]), L(t=26000)),
   'Soviet attempt to break the Leningrad blockade fails',
   'The Sinyavino offensive failed to link up with Leningrad but forced Manstein\'s Eleventh Army to fight its way out. It wrecked German plans to storm Leningrad that autumn.',
-  n='Sinyavino offensive (1942)')
+  n='Sinyavino offensive (1942)', wt='Sinyavino offensive (1942)')
 B('Battle of Krasny Bor', '1943-02-10', '1943-02-13', (59.68, 30.67), 'E', 'Siege of Leningrad', 'X', 'battle', 'SUN', 'ESP DEU',
   'Vladimir Sviridov', 'Emilio Esteban Infantes', (44000, 5900), (L(t=[11000, 14000]), L(t=[3645, 4500])),
   'Spanish Blue Division holds against Soviet offensive',
@@ -122,7 +118,7 @@ B('Battle of the Kuban bridgehead', '1943-02-01', '1943-10-09', (45.2, 37.8), 'E
   'Ivan Petrov', 'Ewald von Kleist;Richard Ruoff', None, None,
   'Germans evacuate the Kuban across the Kerch Strait',
   'Hitler kept Seventeenth Army in the Kuban as a springboard for renewed attack on the Caucasus. The bridgehead also saw the great Kuban air battles of 1943.',
-  n='Kuban bridgehead')
+  n='Kuban bridgehead', wt='Kuban bridgehead')
 B('Donbas strategic offensive (August 1943)', '1943-08-13', '1943-09-22', (48.0, 38.0), 'E', 'Battle of the Dnieper', 'A', 'operation', 'SUN', 'DEU',
   'Rodion Malinovsky;Fyodor Tolbukhin', 'Erich von Manstein', None, (L(t=273522), None),
   'Donbas industrial region liberated',
@@ -178,11 +174,11 @@ B('Battle of Turda', '1944-09-05', '1944-10-08', (46.57, 23.78), 'E', GPW, 'A', 
 B('Battle of Nyíregyháza', '1944-10-22', '1944-10-27', (47.95, 21.72), 'E', 'Battle of Debrecen', 'X', 'battle', 'SUN ROU', 'DEU HUN',
   'Issa Pliyev', 'Maximilian Fretter-Pico', None, None,
   'Soviet cavalry-mechanised group cut off and mauled',
-  'Pliyev\'s group was trapped by German armoured counter-attacks after capturing Nyíregyháza. It was one of the last German tactical victories on the Eastern Front.')
+  'Pliyev\'s group was trapped by German armoured counter-attacks after capturing Nyíregyháza. It was one of the last German tactical victories on the Eastern Front.', wt='Battle of Debrecen')
 B('Battle of Memel (1944–1945)', '1944-10-05', '1945-01-28', (55.71, 21.13), 'E', 'Baltic Offensive (1944)', 'A', 'siege', 'SUN', 'DEU',
   'Ivan Bagramyan', 'Hans Gollnick', None, None,
   'Memel held for months, then evacuated by sea',
-  'Soviet forces reached the Baltic coast at Palanga, isolating Army Group North in Courland. Memel was finally abandoned in January 1945.')
+  'Soviet forces reached the Baltic coast at Palanga, isolating Army Group North in Courland. Memel was finally abandoned in January 1945.', wt='Battle of Memel')
 B('Courland Pocket', '1944-10-10', '1945-05-09', (56.95, 22.0), 'E', GPW, 'X', 'siege', 'SUN', 'DEU',
   'Ivan Bagramyan;Andrey Yeryomenko;Leonid Govorov', 'Ferdinand Schörner;Carl Hilpert', None, (None, L(c=[180000, 203000])),
   'Army Group Courland holds out until the end of the war',
@@ -190,7 +186,7 @@ B('Courland Pocket', '1944-10-10', '1945-05-09', (56.95, 22.0), 'E', GPW, 'X', '
 B('Gumbinnen operation', '1944-10-16', '1944-10-30', (54.6, 22.2), 'E', 'East Prussian Offensive', 'X', 'operation', 'SUN', 'DEU',
   'Ivan Chernyakhovsky', 'Friedrich Hossbach', None, None,
   'First Soviet incursion into East Prussia repulsed',
-  'The Gumbinnen–Goldap operation was the Red Army\'s first push into German territory. German forces discovered the Nemmersdorf massacre on retaking ground.')
+  'The Gumbinnen–Goldap operation was the Red Army\'s first push into German territory. German forces discovered the Nemmersdorf massacre on retaking ground.', wt='Gumbinnen Operation')
 B('Battle of Kolberg (1945)', '1945-03-04', '1945-03-18', (54.18, 15.58), 'E', 'East Pomeranian Offensive', 'A', 'siege', 'POL SUN', 'DEU',
   'Władysław Korczyc', 'Fritz Fullriede', None, None,
   'Polish First Army takes Kolberg after evacuation of civilians',
@@ -223,7 +219,7 @@ B('Battle of Odessa (1944)', '1944-03-26', '1944-04-14', (46.48, 30.73), 'E', 'D
   'Rodion Malinovsky', 'Karl-Adolf Hollidt', None, None,
   'Odessa liberated',
   'The Odessa offensive cleared the Black Sea coast between the Bug and Dniester. Romania\'s own border now came under threat.',
-  n='Odessa offensive')
+  n='Odessa offensive', wt='Odessa Offensive')
 B('Kamenets-Podolsky pocket', '1944-03-25', '1944-04-15', (48.68, 26.58), 'E', 'Dnieper–Carpathian offensive', 'I', 'battle', 'SUN', 'DEU',
   'Georgy Zhukov;Ivan Konev', 'Hans-Valentin Hube;Erich von Manstein', None, None,
   'German First Panzer Army escapes encirclement',
@@ -231,7 +227,7 @@ B('Kamenets-Podolsky pocket', '1944-03-25', '1944-04-15', (48.68, 26.58), 'E', '
 B('Battle of Tarnopol (1944)', '1944-03-09', '1944-04-15', (49.55, 25.6), 'E', 'Dnieper–Carpathian offensive', 'A', 'siege', 'SUN', 'DEU',
   'Georgy Zhukov', 'Egon von Neindorff', (None, 4600), (None, L(c=[55, 2400])),
   'Fortress Tarnopol destroyed; only 55 defenders escape',
-  'Declared a "fortified place" by Hitler, the city was held to the end. Of about 4,600 defenders only a handful reached German lines.')
+  'Declared a "fortified place" by Hitler, the city was held to the end. Of about 4,600 defenders only a handful reached German lines.', wt='Battle of Tarnopol')
 B('Battle of Brody (1944)', '1944-07-13', '1944-07-22', (50.08, 25.15), 'E', 'Lvov–Sandomierz offensive', 'A', 'battle', 'SUN', 'DEU',
   'Ivan Konev', 'Arthur Hauffe', None, None,
   'XIII Corps encircled and destroyed, including the Galicia SS division',
@@ -302,7 +298,7 @@ B('Bratislava–Brno offensive', '1945-03-25', '1945-05-05', (48.5, 17.5), 'E', 
 B('Moravská Ostrava offensive', '1945-03-10', '1945-05-05', (49.83, 18.28), 'E', 'Prague offensive', 'A', 'operation', 'SUN CSK', 'DEU',
   'Andrey Yeryomenko', 'Gotthard Heinrici;Ferdinand Schörner', None, None,
   'Ostrava industrial region taken after hard fighting',
-  'A slow and costly Soviet advance into the Silesian–Moravian industrial area. The Czechoslovak Army Corps took part.')
+  'A slow and costly Soviet advance into the Silesian–Moravian industrial area. The Czechoslovak Army Corps took part.', wt='Moravia–Ostrava offensive')
 B('Upper Silesian offensive', '1945-03-15', '1945-03-31', (50.35, 17.7), 'E', 'Vistula–Oder offensive', 'A', 'operation', 'SUN', 'DEU',
   'Ivan Konev', 'Ferdinand Schörner', None, None,
   'German forces trapped at Oppeln; Upper Silesia cleared',

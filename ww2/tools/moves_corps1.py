@@ -189,7 +189,7 @@ F("it-ariete-division", "132nd Armoured Division Ariete", "X", "ITA", "corps", "
 1942-07-03 30.80 28.75 First Alamein; heavy losses
 1942-10-23 30.70 28.70 Second Alamein, southern sector
 1942-11-04 30.80 28.85 Destroyed covering the Axis retreat
-""", parent="it-10th-army", src=S_DA),
+""", parent="de-panzer-army-africa", src=S_DA),
 # ---------------- German, Eastern Front 1942-45 ----------------
 F("de-xlviii-panzer-corps", "XLVIII Panzer Corps", "X", "DEU", "corps", "Werner Kempf 1941-01-06 1942-06-30; Ferdinand Heim 1942-11-01 1942-11-26; Otto von Knobelsdorff 1942-11-30 1943-05-06; Hermann Balck 1943-11-15 1944-08-05; Fritz-Hubert Gräser 1944-08-05 1944-09-21", """
 1942-06-28 51.40 37.40 Case Blue: drive to Voronezh
@@ -339,7 +339,7 @@ F("de-1st-parachute-division", "1st Parachute Division (Cassino)", "X", "DEU", "
 1944-07-20 43.50 11.50 Gothic Line approaches
 1945-04-20 44.50 11.40 Bologna
 1945-05-02 45.00 12.00 Surrenders in Italy
-""", parent="de-10th-army", src=S_IT),
+""", parent="de-10th-army-1943", src=S_IT),
 F("de-hermann-goering-division", "Fallschirm-Panzer Division Hermann Göring", "X", "DEU", "corps", "Paul Conrath 1942-10-15 1944-04-15; Wilhelm Schmalz 1944-04-15 1944-10-01", """
 1943-01-20 36.80 10.20 Tunisia
 1943-07-11 37.05 14.25 Sicily: counterattacks at Gela beachhead

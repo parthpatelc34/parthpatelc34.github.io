@@ -156,7 +156,7 @@ F("ag-centre", "Army Group Centre", "X", "DEU", "army group", "Fedor von Bock 19
 1945-04-16 51.20 14.80 Lusatia; Bautzen counterattack
 1945-05-08 50.08 14.42 Surrenders in Bohemia after Prague offensive
 """),
-F("ag-south", "Army Group South", "X", "DEU", "army group", "Gerd von Rundstedt 1941-06-22 1941-12-01; Walther von Reichenau 1941-12-01 1942-01-17; Fedor von Bock 1942-01-18 1942-07-07; Erich von Manstein 1943-02-14 1944-03-30; Otto Wöhler 1944-12-23 1945-04-07; Lothar Rendulic 1945-04-07 1945-05-08", """
+F("ag-south", "Army Group South (1941-42)", "X", "DEU", "army group", "Gerd von Rundstedt 1941-06-22 1941-12-01; Walther von Reichenau 1941-12-01 1942-01-17; Fedor von Bock 1942-01-18 1942-07-07", """
 1941-06-22 50.30 23.60 Barbarossa from southern Poland and Romania
 1941-07-07 50.25 28.65 Zhitomir; Stalin Line breached
 1941-08-08 48.70 30.50 Uman pocket
@@ -166,6 +166,8 @@ F("ag-south", "Army Group South", "X", "DEU", "army group", "Gerd von Rundstedt 
 1942-01-20 49.40 36.80 Winter battles; Izyum salient
 1942-05-28 49.20 36.90 Second Battle of Kharkov
 1942-06-28 51.00 37.80 Case Blue begins; split into A and B 7 July
+"""),
+F("ag-south-1943", "Army Group South (1943-44)", "X", "DEU", "army group", "Erich von Manstein 1943-02-14 1944-03-30", """
 1943-02-14 48.47 35.04 Re-formed under Manstein (HQ Zaporozhye)
 1943-03-15 49.99 36.23 Third Battle of Kharkov, Kharkov retaken
 1943-07-05 50.60 36.60 Citadel: southern face of Kursk
@@ -174,6 +176,8 @@ F("ag-south", "Army Group South", "X", "DEU", "army group", "Gerd von Rundstedt 
 1944-01-28 49.30 31.30 Korsun–Cherkassy pocket
 1944-03-25 48.70 26.60 1st Panzer Army in Kamenets-Podolsky pocket
 1944-04-05 49.80 24.00 Renamed Army Group North Ukraine
+"""),
+F("ag-south-1944", "Army Group South (Hungary 1944-45)", "X", "DEU", "army group", "Johannes Friessner 1944-09-24 1944-12-22; Otto Wöhler 1944-12-23 1945-04-07; Lothar Rendulic 1945-04-07 1945-05-08", """
 1944-09-24 47.50 19.00 Name revived for Army Group South Ukraine in Hungary
 1944-12-26 47.50 19.04 Budapest encircled
 1945-03-06 46.90 18.20 Spring Awakening at Lake Balaton

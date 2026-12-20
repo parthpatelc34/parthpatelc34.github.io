@@ -37,7 +37,7 @@ b('Battle of Rabaul (1942)', '1942-01-23', '1942-01-23', -4.2, 152.18, 'P', NG, 
   'Rabaul falls; becomes Japan\'s main base in the south', 'The Australian Lark Force was overwhelmed in a day. About a thousand prisoners died when the Montevideo Maru was sunk by a US submarine.')
 b('Invasion of Lae–Salamaua', '1942-03-08', '1942-03-13', -6.73, 147.0, 'P', NG, 'X', 'amphibious', 'AUS', 'JPN',
   '', 'Kajioka Sadamichi', None, None, None, None,
-  'Japanese land on New Guinea', 'Japanese forces seized Lae and Salamaua on the Huon Gulf. US carrier aircraft attacked the invasion fleet over the Owen Stanley range.')
+  'Japanese land on New Guinea', 'Japanese forces seized Lae and Salamaua on the Huon Gulf. US carrier aircraft attacked the invasion fleet over the Owen Stanley range.', wt='Invasion of Salamaua–Lae')
 b('Raid on Lae and Salamaua', '1942-03-10', '1942-03-10', -7.0, 147.0, 'P', NG, 'A', 'air', 'USA', 'JPN',
   'Wilson Brown', '', None, None, {'t': 1}, {'k': 130},
   'Carrier aircraft sink three transports', 'Aircraft from Lexington and Yorktown flew over the mountains to hit ships at Lae and Salamaua. The losses delayed Japanese plans for Port Moresby.', aircraftA=104)
@@ -94,13 +94,13 @@ b('Battle of Cape Gloucester', '1943-12-26', '1944-01-16', -5.45, 148.4, 'P', 'N
   'Airfields seized on New Britain', 'The 1st Marine Division landed in monsoon rains. It helped isolate Rabaul.')
 b('Battle of Saidor', '1944-01-02', '1944-02-10', -5.63, 146.47, 'P', NG, 'A', 'amphibious', 'USA', 'JPN',
   'Clarence A. Martin', 'Adachi Hatazo', 7000, None, {'k': 55}, {'k': 1275},
-  'Landing cuts Japanese line of retreat', 'US troops landed behind Japanese forces retreating from the Huon Peninsula. Many Japanese escaped through the mountains.')
+  'Landing cuts Japanese line of retreat', 'US troops landed behind Japanese forces retreating from the Huon Peninsula. Many Japanese escaped through the mountains.', wt='Landing at Saidor')
 b('Admiralty Islands campaign', '1944-02-29', '1944-05-18', -2.05, 147.4, 'P', NG, 'A', 'amphibious', 'USA AUS', 'JPN',
   'Innis P. Swift;William C. Chase', 'Ezaki Yoshio', 35000, 4000, {'k': 326, 'w': 1189}, {'k': 3280},
   'Manus becomes a major fleet base', 'A reconnaissance in force at Los Negros was reinforced into an invasion. Seeadler Harbour became a vast Allied naval base.')
 b('Operations Reckless and Persecution', '1944-04-22', '1944-06-06', -2.6, 140.7, 'P', NG, 'A', 'amphibious', 'USA AUS', 'JPN',
   'Robert Eichelberger', 'Adachi Hatazo', 52000, 11000, {'k': 157, 'w': 1057}, {'k': 3300, 'c': 600},
-  'Hollandia and Aitape seized', 'MacArthur leapfrogged 800 km past the Japanese 18th Army. Hollandia became his main headquarters and base.', n='Battle of Hollandia')
+  'Hollandia and Aitape seized', 'MacArthur leapfrogged 800 km past the Japanese 18th Army. Hollandia became his main headquarters and base.', n='Battle of Hollandia', wt='Battle of Hollandia')
 b('Battle of Driniumor River', '1944-07-10', '1944-08-25', -3.15, 142.65, 'P', NG, 'A', 'battle', 'USA', 'JPN',
   'Charles P. Hall', 'Adachi Hatazo', 20000, 20000, {'k': 440, 'w': 2550}, {'k': 8800},
   '18th Army counter-attack defeated', 'The Japanese 18th Army attacked the Aitape perimeter to break out. It was shattered in jungle fighting along the river.')
@@ -199,7 +199,7 @@ b('Battle of the Green Islands', '1944-02-15', '1944-02-27', -4.5, 154.15, 'P', 
   'Airfield built to tighten the ring around Rabaul', 'New Zealand and US troops took Nissan island. It completed the isolation of Rabaul.')
 b('Battle of Emirau', '1944-03-20', '1944-03-20', -1.65, 149.98, 'P', SI, 'A', 'amphibious', 'USA', 'JPN',
   'Alfred H. Noble', '', 4000, None, None, None,
-  'Unopposed landing closes Rabaul ring', 'The capture of Emirau completed Operation Cartwheel. Rabaul with some 100,000 Japanese was left to wither.')
+  'Unopposed landing closes Rabaul ring', 'The capture of Emirau completed Operation Cartwheel. Rabaul with some 100,000 Japanese was left to wither.', wt='Landing on Emirau')
 b('Battle of Makin', '1943-11-20', '1943-11-24', 3.07, 172.8, 'P', GM, 'A', 'amphibious', 'USA', 'JPN',
   'Ralph C. Smith;Richmond K. Turner', 'Seizo Ishikawa', 6470, 800, {'k': 763, 'w': 185}, {'k': 395, 'c': 104},
   'Atoll taken; escort carrier sunk', 'The Army capture of Butaritari took longer than expected. The escort carrier Liscome Bay was torpedoed offshore with heavy loss of life.', n='Battle of Makin', figs=[('Wikipedia infobox', 763, 499, 'US total includes 644 lost on Liscome Bay')])
@@ -295,7 +295,7 @@ b('Attack on Sydney Harbour', '1942-05-31', '1942-06-01', -33.85, 151.23, 'P', P
   'Midget submarines sink depot ship Kuttabul', 'Three Japanese midget submarines entered Sydney Harbour. One torpedoed HMAS Kuttabul; all three midgets were lost.')
 b('Attack on Diego-Suarez', '1942-05-29', '1942-05-30', -12.27, 49.29, 'P', 'Battle of Madagascar', 'X', 'naval', 'GBR', 'JPN',
   '', 'Ishizaki Noboru', None, 2, {'k': 0}, {'k': 2},
-  'Battleship Ramillies damaged', 'A Japanese midget submarine torpedoed HMS Ramillies and sank a tanker off Madagascar. Its crew died ashore in a firefight.', wt='Attack on Diego Suarez', n='Attack on Diego Suarez')
+  'Battleship Ramillies damaged', 'A Japanese midget submarine torpedoed HMS Ramillies and sank a tanker off Madagascar. Its crew died ashore in a firefight.', wt='Battle of Madagascar', n='Attack on Diego Suarez')
 b('Bombardment of Fort Stevens', '1942-06-21', '1942-06-21', 46.2, -123.96, 'P', PW, 'X', 'naval', 'USA', 'JPN',
   '', 'Tagami Meiji', None, 1, None, None,
   'Submarine shells Oregon fort', 'Japanese submarine I-25 shelled Fort Stevens at the mouth of the Columbia river. It was the only attack on a mainland US military base in the war.')

@@ -18,9 +18,6 @@ b('Battle of Niangziguan', '1937-10-11', '1937-10-26', 37.97, 113.87, 'C', SJ, '
 b('Battle of Yangmingbao', '1937-10-19', '1937-10-19', 39.15, 112.9, 'C', SJ, 'A', 'air', 'CHN', 'JPN',
   'Chen Xilian', '', 700, 200, {'k': 10}, {'k': 100},
   'Communist raid destroys parked aircraft', 'A battalion of the Eighth Route Army\'s 129th Division raided a Japanese airfield at night, destroying some two dozen aircraft. It became one of the Communists\' best-known early successes.', aircraftX=24)
-b('Battle of Taiyuan', '1937-09-01', '1937-11-09', 37.87, 112.55, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
-  'Yan Xishan;Wei Lihuang', 'Itagaki Seishiro', 580000, 140000, {'t': 100000}, {'t': 30000},
-  'Taiyuan falls', 'Capture of the Shanxi provincial capital, ending large-scale conventional resistance in north China. Communist guerrilla bases later grew in the Shanxi mountains behind Japanese lines.', wt='Battle of Taiyuan (1937)', n='Fall of Taiyuan')
 b('Battle of Sihang Warehouse', '1937-10-27', '1937-10-31', 31.24, 121.47, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
   'Xie Jinyuan;Yang Ruifu', '', 414, None, {'k': 10, 'w': 37}, {'t': 200},
   'Defenders withdraw into the International Settlement', 'The \"Eight Hundred Heroes\" held a warehouse in Shanghai in view of the foreign concessions. The stand covered the Chinese retreat and was a major propaganda victory.')
@@ -101,7 +98,7 @@ b('Second Guangxi Campaign', '1945-04-15', '1945-08-15', 24.3, 109.4, 'C', SJ, '
   'Chinese recover Liuzhou and Guilin', 'As Japan withdrew forces to the coast, Chinese armies retook much of Guangxi. Guilin was recaptured in July 1945.')
 b('Battle of Northern and Eastern Henan 1938', '1938-01-01', '1938-06-01', 34.8, 114.3, 'C', SJ, 'X', 'operation', 'CHN', 'JPN',
   'Cheng Qian;Song Zheyuan', 'Doihara Kenji', None, None, None, None,
-  'Japanese advance to Kaifeng', 'Japanese armies pushed across northern Henan during the Xuzhou campaign, capturing Kaifeng in June 1938. The dikes were breached shortly after.', n='Northern and Eastern Henan campaign (1938)')
+  'Japanese advance to Kaifeng', 'Japanese armies pushed across northern Henan during the Xuzhou campaign, capturing Kaifeng in June 1938. The dikes were breached shortly after.', n='Northern and Eastern Henan campaign (1938)', wt='Battle of Northern and Eastern Henan')
 b('Battle of Xiushui River', '1939-03-20', '1939-03-27', 28.95, 115.55, 'C', 'Battle of Nanchang', 'X', 'battle', 'CHN', 'JPN',
   'Luo Zhuoying', 'Okamura Yasuji', None, None, None, None,
   'Japanese cross the Xiushui, using poison gas', 'The Japanese 101st and 106th divisions forced the river line north of Nanchang. Chinese sources report extensive use of chemical weapons.', wt='Battle of Nanchang', n='Xiushui River crossing')
@@ -117,7 +114,7 @@ b('Battle of South Henan', '1941-01-30', '1941-03-01', 33.0, 114.0, 'C', SJ, 'A'
 b('Sanko Sakusen', '1940-12-01', '1945-08-15', 38.5, 114.5, 'C', SJ, 'X', 'operation', 'CHN', 'JPN',
   'Peng Dehuai;Nie Rongzhen', 'Okamura Yasuji;Tada Hayao', None, None, None, None,
   'Communist base areas shrink by half', 'The "Three Alls" scorched-earth campaign answered the Hundred Regiments Offensive. Japanese mopping-up operations killed millions of civilians and halved the population of Communist base areas by 1942.',
-  civ=[2700000, 2700000], n='Three Alls campaign (Sanko Sakusen)')
+  civ=[2700000, 2700000], n='Three Alls campaign (Sanko Sakusen)', wt='Three Alls policy')
 b('Battle of Pingxingguan Second: Guanjiayao', '1940-10-29', '1940-11-01', 36.65, 113.45, 'C', 'Hundred Regiments Offensive', 'I', 'battle', 'CHN', 'JPN',
   'Liu Bocheng;Deng Xiaoping', '', None, 500, None, None,
   'Costly Communist assault on a Japanese battalion', 'Part of the Hundred Regiments Offensive\'s counter-sweep phase. The Eighth Route Army\'s 129th Division surrounded a Japanese battalion but suffered heavy losses.', n='Battle of Guanjiayao', wt='Hundred Regiments Offensive')
@@ -159,10 +156,10 @@ b('Soviet landings in Korea', '1945-08-12', '1945-08-24', 41.78, 129.8, 'C', 'So
   'Soviet Pacific Fleet seizes north Korean ports', 'Landings at Unggi, Najin and Seishin (Chongjin) cut the Kwantung Army off from Korea. Soviet occupation north of the 38th parallel followed.', wt='Seishin Operation', n='Seishin operation')
 b('Khingan–Mukden offensive operation', '1945-08-09', '1945-09-02', 45.0, 120.0, 'C', 'Soviet invasion of Manchuria', 'A', 'operation', 'SUN MNG', 'JPN MNK',
   'Rodion Malinovsky;Issa Pliyev', 'Ushiroku Jun', 654040, None, {'k': 2228, 'w': 6155}, None,
-  'Transbaikal Front crosses the Greater Khingan', 'The main Soviet thrust crossed the Gobi and the Greater Khingan mountains with the 6th Guards Tank Army. It reached Mukden and Changchun within ten days.', tanksA=2359)
+  'Transbaikal Front crosses the Greater Khingan', 'The main Soviet thrust crossed the Gobi and the Greater Khingan mountains with the 6th Guards Tank Army. It reached Mukden and Changchun within ten days.', tanksA=2359, wt='Khingan–Mukden Operation')
 b('Harbin–Kirin operation', '1945-08-09', '1945-09-02', 45.0, 129.0, 'C', 'Soviet invasion of Manchuria', 'A', 'operation', 'SUN', 'JPN MNK',
   'Kirill Meretskov', 'Yamada Otozo', 586000, None, {'k': 6324}, None,
-  '1st Far Eastern Front breaks the eastern border fortifications', 'Pushed through heavily fortified hill country on the Soviet Maritime border. Took Mudanjiang, Harbin and Jilin.')
+  '1st Far Eastern Front breaks the eastern border fortifications', 'Pushed through heavily fortified hill country on the Soviet Maritime border. Took Mudanjiang, Harbin and Jilin.', wt='Harbin–Kirin Operation')
 b('Sungari offensive operation', '1945-08-09', '1945-09-02', 47.5, 132.0, 'C', 'Soviet invasion of Manchuria', 'A', 'operation', 'SUN', 'JPN MNK',
   'Maksim Purkayev', '', 337000, None, {'k': 2449}, None,
   'Advance up the Amur and Sungari', 'The 2nd Far Eastern Front crossed the Amur with the Amur river flotilla. It linked up with other fronts at Harbin.')

@@ -132,13 +132,15 @@ F("su-kalinin-front", "Kalinin Front / 1st Baltic Front", "Ivan Konev 1941-10-19
 1944-10-10 55.70 21.10 Baltic coast; Courland cut off
 1945-02-24 54.70 20.50 Becomes Samland group
 """),
-F("su-stalingrad-front", "Stalingrad Front / 4th Ukrainian Front", "Semyon Timoshenko 1942-07-12 1942-07-23; Vasily Gordov 1942-07-23 1942-08-12; Andrey Yeryomenko 1942-08-13 1942-12-31; Fyodor Tolbukhin 1943-10-20 1944-05-15; Ivan Petrov 1944-08-05 1945-03-26; Andrey Yeryomenko 1945-03-26 1945-05-11", """
+F("su-stalingrad-front", "Stalingrad Front", "Semyon Timoshenko 1942-07-12 1942-07-23; Vasily Gordov 1942-07-23 1942-08-12; Andrey Yeryomenko 1942-08-13 1942-12-31", """
 1942-07-12 48.71 44.51 Formed at Stalingrad
 1942-08-20 48.40 44.30 Defends the city approaches
 1942-09-30 48.40 44.60 Southeastern (Stalingrad) Front south of the city
 1942-11-20 48.30 44.50 Uranus: southern pincer from Lake Sarpa
 1942-12-24 47.80 43.10 Kotelnikovo; Winter Storm repulsed
 1943-01-01 47.50 42.50 Renamed Southern Front
+"""),
+F("su-4th-ukrainian-front", "4th Ukrainian Front", "Fyodor Tolbukhin 1943-10-20 1944-05-15; Ivan Petrov 1944-08-05 1945-03-26; Andrey Yeryomenko 1945-03-26 1945-05-11", """
 1943-10-20 46.84 35.37 4th Ukrainian Front formed (Melitopol)
 1943-11-01 46.15 33.70 Perekop
 1944-02-08 47.57 34.40 Nikopol liberated

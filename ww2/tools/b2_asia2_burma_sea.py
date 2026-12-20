@@ -25,22 +25,22 @@ b('Battle of Kota Bharu', '1941-12-08', '1941-12-09', 6.13, 102.24, 'B', MC, 'X'
 b('Battle of Jitra', '1941-12-11', '1941-12-13', 6.27, 100.42, 'B', MC, 'X', 'battle', 'GBR IND', 'JPN',
   'David Murray-Lyon', 'Matsui Takuro', 6000, 1500, {'t': 3000}, {'k': 27, 'w': 83},
   'British line in north Malaya collapses', 'A small Japanese force with tanks broke the 11th Indian Division\'s position in heavy rain. The defeat set the pattern of the campaign.')
-b('Battle of Kampar', '1941-12-30', '1942-01-02', 4.3, 101.15, 'B', MC, 'X', 'battle', 'GBR IND', 'JPN',
+b('Battle of Kampar', '1941-12-30', '1942-01-02', 4.3, 101.15, 'B', MC, 'A', 'battle', 'GBR IND', 'JPN',
   'Archibald Paris', 'Matsui Takuro', 1300, 9000, {'t': 150}, {'t': 500},
   'British withdraw after a stout defense', 'British and Indian troops held strong hill positions for four days. They withdrew when Japanese landings threatened their flank.')
-b('Battle of Slim River', '1942-01-07', '1942-01-07', 3.83, 101.4, 'B', MC, 'X', 'battle', 'GBR IND', 'JPN',
-  'Archibald Paris', 'Shimada Toyosaku', 4000, 2000, {'t': 3200}, {'k': 17, 'w': 60},
+b('Battle of Slim River', '1942-01-05', '1942-01-07', 3.83, 101.4, 'B', MC, 'X', 'battle', 'GBR IND', 'JPN',
+  'Archibald Paris', 'Shimada Toyosaku', 4000, 2000, {'k': 500, 'c': 3200}, {'k': 77, 'w': 60},
   '11th Indian Division shattered by a night tank attack', 'A Japanese tank column drove through two brigades along the trunk road. The disaster opened the way to Kuala Lumpur.')
 b('Battle of Muar', '1942-01-14', '1942-01-22', 2.05, 102.57, 'B', MC, 'X', 'battle', 'AUS GBR IND', 'JPN',
-  'Gordon Bennett;Charles Anderson', 'Nishimura Takuma', 4000, 8000, {'t': 3100}, {'t': 700},
+  'Gordon Bennett;Charles Anderson', 'Nishimura Takuma', 4000, 8000, {'t': 3100}, {'k': 700, 'w': 800},
   'Allied force destroyed; Parit Sulong massacre', 'Australian and Indian troops fought a costly delaying action in Johor. Wounded prisoners left behind were massacred at Parit Sulong.')
-b('Battle of Gemas', '1942-01-14', '1942-01-15', 2.58, 102.61, 'B', MC, 'I', 'battle', 'AUS', 'JPN',
-  'Frederick Galleghan', 'Mukaida Munehiko', 800, None, {'k': 17, 'w': 9}, {'t': [600, 1000]},
+b('Battle of Gemas', '1942-01-14', '1942-01-15', 2.58, 102.61, 'B', MC, 'A', 'battle', 'AUS', 'JPN',
+  'Frederick Galleghan', 'Mukaida Munehiko', 800, None, {'t': 88}, {'t': [600, 1000]},
   'Australian ambush at Gemencheh bridge', 'The 2/30th Battalion ambushed Japanese cyclists at a demolished bridge. The success only briefly slowed the advance.')
 b('Battle of Endau', '1942-01-26', '1942-01-27', 2.65, 103.62, 'B', MC, 'X', 'naval', 'GBR AUS', 'JPN',
-  'William Moran', 'Shintaro Hashimoto', 2, 8, {'k': 100}, None,
+  'William Moran', 'Shintaro Hashimoto', 2, None, {'k': 100}, None,
   'Allied destroyer sunk; landing not stopped', 'RAF Vildebeests and two destroyers attacked a Japanese convoy off Endau. HMS Thanet was sunk and the obsolete bombers were cut to pieces.')
-b('Battle of Pasir Panjang', '1942-02-13', '1942-02-14', 1.28, 103.78, 'B', MC, 'X', 'battle', 'GBR', 'JPN',
+b('Battle of Pasir Panjang', '1942-02-13', '1942-02-15', 1.28, 103.78, 'B', MC, 'X', 'battle', 'GBR', 'JPN',
   'Adnan bin Saidi', 'Renya Mutaguchi', 1400, 13000, {'k': 159}, None,
   'Malay Regiment overwhelmed', 'The 1st Malay Brigade fought to the end on Bukit Chandu. Lt Adnan bin Saidi became a Malaysian and Singaporean national hero.')
 b('Battle of Kranji', '1942-02-09', '1942-02-10', 1.42, 103.74, 'B', MC, 'X', 'battle', 'AUS', 'JPN',
@@ -50,41 +50,41 @@ b('Battle of Bukit Timah', '1942-02-11', '1942-02-12', 1.34, 103.78, 'B', MC, 'X
   'Arthur Percival', 'Yamashita Tomoyuki', None, None, None, None,
   'Japanese seize Singapore\'s high ground and reservoirs', 'Capture of the hill and the main supply depots in the centre of the island. It made the British position untenable.')
 b('Battle of Tarakan (1942)', '1942-01-11', '1942-01-12', 3.3, 117.6, 'B', DEI, 'X', 'amphibious', 'NLD', 'JPN',
-  'Simon de Waal', 'Sakaguchi Shizuo', 1300, 20000, {'k': 225}, {'k': 255},
+  'Simon de Waal', 'Sakaguchi Shizuo', 1365, 6600, {'k': 300, 'w': 40, 'c': 871}, {'k': 255},
   'Oil island taken', 'Japan\'s first objective in the Indies was Tarakan\'s oilfields. Dutch prisoners were later executed in reprisal for sabotage.')
-b('Battle of Balikpapan (1942)', '1942-01-23', '1942-01-24', -1.27, 116.83, 'B', DEI, 'X', 'naval', 'USA NLD', 'JPN',
+b('Battle of Balikpapan (1942)', '1942-01-23', '1942-01-25', -1.27, 116.83, 'B', DEI, 'X', 'naval', 'USA NLD', 'JPN',
   'Paul H. Talbot', 'Nishimura Shoji', 4, 16, None, {'t': 4},
   'US destroyers sink transports; oil port falls', 'Four US destroyers made a night torpedo attack on the invasion convoy, sinking several transports. It was the US Navy\'s first surface action since 1898.')
 b('Battle of Manado', '1942-01-11', '1942-01-12', 1.48, 124.84, 'B', DEI, 'X', 'amphibious', 'NLD', 'JPN',
-  'B.F.A. Schillmöller', 'Mori Kunizo', 1500, 3000, None, None,
+  'B.F.A. Schillmöller', 'Mori Kunizo', 1500, 3707, {'k': 140, 'c': 48}, {'k': 44, 'w': 244},
   'First Japanese paratroop drop', 'Japanese naval paratroopers dropped on Langoan airfield in Celebes alongside seaborne landings. It was Japan\'s first airborne operation of the war.')
 b('Battle of Ambon', '1942-01-30', '1942-02-03', -3.7, 128.18, 'B', DEI, 'X', 'amphibious', 'AUS NLD', 'JPN',
-  'William Scott;J.R.L. Kapitz', 'Ito Takeo', 3600, 5300, {'k': 309, 'c': 2500}, None,
+  'William Scott;J.R.L. Kapitz', 'Ito Takeo', 3700, 5300, {'k': 340, 'c': 2182}, {'k': 95, 'w': 185},
   'Island taken; Laha massacre', 'The Gull Force of Australians and Dutch troops surrendered after four days. Over 300 prisoners were massacred at Laha, and three-quarters of the rest died in captivity.')
 b('Battle of Makassar Strait', '1942-02-04', '1942-02-04', -7.0, 117.0, 'B', DEI, 'X', 'naval', 'USA NLD', 'JPN',
-  'Karel Doorman', 'Nishizo Tsukahara', 6, 37, {'k': 60}, None,
+  'Karel Doorman', 'Nishizo Tsukahara', 11, 37, {'k': 70}, None,
   'Allied cruiser force driven off by air attack', 'Japanese bombers damaged USS Houston and Marblehead. The striking force abandoned its attack on Japanese convoys.', aircraftX=37)
 b('Battle of Palembang', '1942-02-13', '1942-02-15', -2.98, 104.76, 'B', DEI, 'X', 'air', 'GBR NLD AUS', 'JPN',
   'Henry Maltby', 'Ozawa Jisaburo', None, None, None, None,
   'Paratroopers seize oil refineries', 'Japanese army paratroopers dropped on the airfield and refineries at Palembang in Sumatra. The oil was vital to Japan\'s war economy.')
 b('Battle of Badung Strait', '1942-02-19', '1942-02-20', -8.75, 115.4, 'B', DEI, 'X', 'naval', 'NLD USA', 'JPN',
-  'Karel Doorman', 'Kubo Kyuji', 10, 4, {'k': 230}, {'k': 23},
+  'Karel Doorman', 'Kubo Kyuji', 10, 4, None, {'k': 25, 'w': 83},
   'Dutch destroyer sunk; Bali landing stands', 'A night attack by an Allied striking force on Japanese ships off Bali failed. Japanese destroyers sank HNLMS Piet Hein.')
 b('Battle of Timor', '1942-02-19', '1943-02-10', -9.0, 125.5, 'B', DEI, 'X', 'battle', 'AUS NLD', 'JPN',
-  'William Leggatt;Bernard Callinan', 'Doi Sadashichi', 2000, 20000, {'t': 450}, {'t': [1500, 2000]},
+  'William Leggatt;Bernard Callinan', 'Doi Sadashichi', 2050, 12000, {'k': 531}, {'k': 4000},
   'Australian commandos wage a year-long guerrilla war', 'After the main force surrendered, Sparrow Force commandos fought on in Portuguese Timor with local help. Tens of thousands of Timorese civilians died.', civ=[40000, 70000])
 b('Battle of Sunda Strait', '1942-02-28', '1942-03-01', -5.9, 106.0, 'B', DEI, 'X', 'naval', 'USA AUS', 'JPN',
   'Albert Rooks;Hector Waller', 'Kurita Takeo', 2, 15, {'k': 1071}, {'k': 10},
   'USS Houston and HMAS Perth sunk', 'The two cruisers escaping the Java Sea battle ran into the Japanese invasion fleet. They sank or damaged several transports before going down.')
 b('Second Battle of the Java Sea', '1942-03-01', '1942-03-01', -5.0, 111.0, 'B', DEI, 'X', 'naval', 'GBR USA', 'JPN',
-  'Oliver Gordon', 'Takagi Takeo', 3, 6, {'k': 800}, None,
+  'Oliver Gordon', 'Takagi Takeo', 3, 9, {'c': 800}, None,
   'HMS Exeter and two destroyers sunk', 'The last Allied warships fleeing Surabaya were caught by Japanese cruisers. It ended Allied naval resistance in the Indies.')
 b('Battle of Java (1942)', '1942-02-28', '1942-03-12', -7.0, 110.0, 'B', DEI, 'X', 'battle', 'NLD GBR AUS USA', 'JPN',
-  'Hein ter Poorten', 'Imamura Hitoshi', 90000, 50000, None, None,
+  'Hein ter Poorten', 'Imamura Hitoshi', 34250, 40000, None, None,
   'Dutch East Indies surrender', 'Japanese armies landed at three points and overran Java in ten days. The surrender at Kalijati ended Dutch rule until 1945.')
-b('Christmas Island Mutiny and invasion', '1942-03-31', '1942-03-31', -10.48, 105.63, 'B', DEI, 'X', 'amphibious', 'GBR', 'JPN',
+b('Christmas Island Mutiny and invasion', '1942-03-31', '1942-04-01', -10.48, 105.63, 'B', DEI, 'X', 'amphibious', 'GBR', 'JPN',
   '', 'Shoji Nishimura', 32, 850, None, None,
-  'Island taken after mutiny', 'Indian troops killed their British officers before the Japanese landed. USS Seawolf torpedoed the cruiser Naka during the operation.', wt='Invasion of Christmas Island', n='Invasion of Christmas Island')
+  'Island taken after mutiny', 'Indian troops killed their British officers before the Japanese landed. USS Seawolf torpedoed the cruiser Naka during the operation.', wt='Battle of Christmas Island', n='Invasion of Christmas Island')
 b('Battle of Tavoy', '1942-01-15', '1942-01-19', 14.08, 98.2, 'B', BU, 'X', 'battle', 'GBR IND', 'JPN',
   '', 'Iida Shojiro', None, None, None, None,
   'Tavoy airfield falls', 'The first Japanese thrust into Burma, cutting off the airfield at Mergui. It marked the start of the Burma campaign.')
@@ -153,7 +153,7 @@ b('Japanese coup d\'état in French Indochina', '1945-03-09', '1945-05-15', 21.0
   'Japan overthrows French rule', 'Operation Meigo disarmed the French garrison across Indochina in a night. Some columns fought their way into China; the coup opened the way for Viet Minh power.')
 b('Battle of Lang Son (1945)', '1945-03-09', '1945-03-12', 21.85, 106.76, 'B', "Japanese coup d'état in French Indochina", 'X', 'battle', 'FRA', 'JPN',
   'Émile Lemonnier', 'Nagano Yuichiro', 4000, 6000, {'k': 544}, {'k': 250},
-  'Garrison massacred after surrender', 'The French garrison of Lang Son resisted the coup. Lemonnier was beheaded after refusing to order surrender, and hundreds of prisoners were killed.', wt='Battle of Lang Son (1945)')
+  'Garrison massacred after surrender', 'The French garrison of Lang Son resisted the coup. Lemonnier was beheaded after refusing to order surrender, and hundreds of prisoners were killed.', wt='Battle of Lạng Sơn')
 b('Battle of Tarakan (1945)', '1945-05-01', '1945-06-21', 3.3, 117.6, 'B', BO, 'A', 'amphibious', 'AUS NLD USA', 'JPN',
   'David Whitehead', 'Tokuichi Tokoi', 15532, 2200, {'k': 225, 'w': 669}, {'k': 1540, 'c': 252},
   'Island taken; airfield too damaged to use', 'Opening of the Australian Borneo operations. The capture proved costly for an airfield that could not be repaired in time.')
@@ -186,7 +186,7 @@ b('Battle of the Andaman Islands: Port Blair', '1942-03-23', '1942-03-23', 11.67
   'Andaman Islands occupied', 'Japanese forces occupied the Andaman Islands without resistance. Subhas Chandra Bose later visited, but real power stayed with the Japanese navy.', wt='Japanese occupation of the Andaman and Nicobar Islands', n='Japanese occupation of the Andaman Islands')
 b('Bombing of Calcutta', '1942-12-20', '1944-12-24', 22.57, 88.36, 'B', BU, 'X', 'bombing', 'GBR IND', 'JPN',
   '', '', None, None, None, None,
-  'Port and docks raided', 'Japanese aircraft repeatedly bombed Calcutta, the main supply base for the Burma front. The raids caused panic and an exodus of workers.', civ=[600, 1000], wt='Bombing of Calcutta in World War II', n='Bombing of Calcutta')
+  'Port and docks raided', 'Japanese aircraft repeatedly bombed Calcutta, the main supply base for the Burma front. The raids caused panic and an exodus of workers.', civ=[600, 1000], wt='Bombing of Calcutta', n='Bombing of Calcutta')
 b('The Hump', '1942-04-01', '1945-11-30', 26.0, 96.0, 'B', BU, 'A', 'air', 'USA GBR CHN', 'JPN',
   'William H. Tunner', '', None, None, {'k': 1659}, None,
   '650,000 tons flown to China', 'The airlift over the Himalayas from India to Kunming kept China supplied after the Burma Road closed. Over 590 aircraft were lost to weather, terrain and Japanese fighters.', aircraftA=594, n='The Hump airlift')
