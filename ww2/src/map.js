@@ -111,11 +111,11 @@ class WorldMap {
     if (L.ship && D.CV) { c.setLineDash([3, 3]); c.lineWidth = 1.6; for (const cv of D.CV) { if (cv.t0 > t || cv.t1 < t) continue; ln(cv.pts); c.strokeStyle = cv.side === 'X' ? COL.x : COL.ship; c.globalAlpha = .7; c.stroke(); const [lo, la] = cv.pts[Math.floor(cv.pts.length * Math.min(.99, (t - cv.t0) / Math.max(1, cv.t1 - cv.t0)))]; const [x, y] = this.P(lo, la); this.vis.push({x, y, r: 6, o: cv, ty: 'convoy'}); c.globalAlpha = 1; c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.fillStyle = COL.ship; c.fill(); } c.setLineDash([]); c.globalAlpha = 1; }
     // armies on the move: trail of the last 60 days and current position
     if (L.move && D.MV) { const mb = []; c.font = `600 ${Math.round(10 * Math.min(1.3, z))}px "Libre Franklin",sans-serif`;
-      for (const f of D.MV) { const p = mvAt(f, t); if (!p) continue; if (S.th && f.th && f.th !== S.th) continue;
+      for (const f of D.MV) { const small = /corps|division/.test(f.kind); if (small && this.k.k < 3) continue; const p = mvAt(f, t); if (!p) continue; if (S.th && f.th && f.th !== S.th) continue;
         const col = f.side === 'X' ? COL.x : COL.a; const tr = f.st.filter(s => s.t > t - 60 && s.t < t).map(s => [s.lo, s.la]); tr.push([p.lo, p.la]);
         if (tr.length > 1) { ln(tr); c.strokeStyle = col; c.globalAlpha = .55; c.lineWidth = 1.6; c.setLineDash([]); c.stroke(); }
         const [x, y] = this.P(p.lo, p.la); if (x < -10 || y < -10 || x > this.W + 10 || y > this.H + 10) continue;
-        const big = /group|front|fleet/i.test(f.kind), w = (big ? 5.5 : 4.2) * Math.min(z, 1.4), h = w * .66; c.globalAlpha = .95; c.fillStyle = COL.bg; c.fillRect(x - w, y - h, 2 * w, 2 * h); c.strokeStyle = col; c.lineWidth = big ? 2 : 1.4; c.strokeRect(x - w, y - h, 2 * w, 2 * h);
+        const big = /group|front|fleet/i.test(f.kind), w = (big ? 5.5 : small ? 3.2 : 4.2) * Math.min(z, 1.4), h = w * .66; c.globalAlpha = .95; c.fillStyle = COL.bg; c.fillRect(x - w, y - h, 2 * w, 2 * h); c.strokeStyle = col; c.lineWidth = big ? 2 : 1.4; c.strokeRect(x - w, y - h, 2 * w, 2 * h);
         c.beginPath(); c.moveTo(x - w, y - h); c.lineTo(x + w, y + h); c.moveTo(x + w, y - h); c.lineTo(x - w, y + h); c.stroke(); c.globalAlpha = 1;
         const tw = c.measureText(f.ab).width, bx = [x + w + 3, y - 6, tw, 12]; if ((this.k.k > 2.5 || big) && !mb.some(b => bx[0] < b[0] + b[2] && b[0] < bx[0] + bx[2] && bx[1] < b[1] + b[3] && b[1] < bx[1] + bx[3])) { mb.push(bx); c.fillStyle = col; c.strokeStyle = COL.bg; c.lineWidth = 3; c.strokeText(f.ab, x + w + 3, y + 4); c.fillText(f.ab, x + w + 3, y + 4); }
         this.vis.push({x, y, r: w + 2, o: f, ty: 'move', p}); } }

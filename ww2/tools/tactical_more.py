@@ -471,3 +471,162 @@ KASSERINE = dict(
         ("Djebel Hamra", 35.270, 8.620), ("Bou Chebka", 35.180, 8.500), ("Haidra", 35.560, 8.460),
     ],
 )
+
+TARAWA = dict(
+    id="battle-of-tarawa", n="Battle of Tarawa (Betio)",
+    box=[172.84, 1.31, 172.99, 1.42], start="1943-11-20T04:40", end="1943-11-23T13:30",
+    src="Alexander, Utmost Savagery: The Three Days of Tarawa (1995); Stockman, The Battle for Tarawa (USMC Historical Section, 1947); Crowl & Love, Seizure of the Gilberts and Marshalls (US Army, 1955); Morison, History of US Naval Operations vol. VII (1951)",
+    phases=[
+        ("1943-11-20T04:40", "Bombardment", "Rear-Admiral Shibasaki's 4,800 men of the 3rd Special Base Force and 7th Sasebo Special Naval Landing Force wait on Betio, a fortified islet about 3 km long, in concrete and coconut-log bunkers. Japanese coast-defence guns open fire on the transports before dawn; the battleships Maryland and Colorado reply and the bombardment of the island begins, interrupted by a mistimed air strike."),
+        ("1943-11-20T09:00", "The reef", "The first three waves in amphibian tractors (LVTs) cross the fringing reef and reach Red Beaches 1, 2 and 3 on the lagoon shore, though many are knocked out. A low 'dodging' neap tide leaves too little water over the reef for the following Higgins boats, which ground hundreds of metres out; marines must wade in under machine-gun fire, and losses are terrible."),
+        ("1943-11-20T12:00", "Clinging to the sea wall", "By midday some 1,500 marines hold a narrow strip behind the log sea wall. On Red 1 Major Michael Ryan gathers stragglers on the island's 'bird's beak'. Colonel David Shoup, commanding the 2nd Marines, wounded, directs the fight from beside a bunker near the long pier. Communications are chaotic and the reserve battalions suffer heavily in turn as they wade ashore."),
+        ("1943-11-20T22:00", "First night", "The marines dig in on their shallow perimeter, expecting a counterattack that never comes: naval gunfire has cut Japanese communications, and Shibasaki himself is killed during the afternoon as he moves his headquarters. Medium tanks and artillery pack howitzers are brought ashore along the pier. Shoup reports: 'Casualties many. Percentage dead unknown. Combat efficiency: we are winning.'"),
+        ("1943-11-21T06:15", "Day two", "The 1st Battalion, 8th Marines wades in from the reef at dawn and loses heavily to Japanese gunners who have swum out to the hulks in the lagoon overnight. But Ryan's force, with destroyer gunfire and tanks, clears Green Beach on the west end, and marines on Red 2 push across the airfield to the south shore. The tide turns."),
+        ("1943-11-21T18:00", "Green Beach", "The 1st Battalion, 6th Marines lands at Green Beach in rubber boats almost unopposed in the evening. Shoup signals that the situation now looks favourable. Japanese troops are bottled up in the eastern part of the island and in strongpoints around the large bombproof shelter behind Red 3."),
+        ("1943-11-22T08:00", "Driving east", "The 1/6 Marines attack east along the south shore while Major Crowe's 2/8 and the 1/8 reduce the bombproof, the steel pillbox and the Burns-Philp pier strongpoint near Red 3, using flamethrowers and demolitions. Lieutenant Alexander Bonnyman leads the assault on the bombproof, winning a posthumous Medal of Honor."),
+        ("1943-11-22T23:00", "Night counterattacks", "The surviving Japanese launch a series of counterattacks against the 1/6 Marines' line on the eastern part of the island during the night of 22–23 November. Supported by artillery and destroyer gunfire, the marines repel them, killing several hundred; the final charge at around 04:00 breaks against the line."),
+        ("1943-11-23T13:30", "Betio secured", "The 3rd Battalion, 6th Marines sweeps to the eastern tip, and Betio is declared secure at 13:30. Of the Japanese garrison and Korean labourers, only 17 Japanese and 129 Koreans are captured alive. The 2nd Marine Division has lost some 1,000 killed and 2,100 wounded in 76 hours, a shock to the American public that leads to major improvements in amphibious technique."),
+    ],
+    units=[
+        ("md2", "2nd Marine Division (headquarters, USS Maryland)", "A", "division", "Julian Smith", [
+            ("1943-11-20T04:40", 1.350, 172.880), ("1943-11-20T12:00", 1.352, 172.885), ("1943-11-22T08:00", 1.356, 172.915), ("1943-11-23T13:30", 1.356, 172.920)]),
+        ("mar2", "2nd Marines (regimental command)", "A", "regiment", "David Shoup", [
+            ("1943-11-20T04:40", 1.380, 172.900), ("1943-11-20T12:00", 1.3605, 172.9265, "engaged"), ("1943-11-21T12:00", 1.3600, 172.9260, "engaged"),
+            ("1943-11-23T13:30", 1.3590, 172.9300)]),
+        ("b32", "3rd Battalion, 2nd Marines (Red 1)", "A", "battalion", "Michael Ryan / John Schoettel", [
+            ("1943-11-20T04:40", 1.380, 172.905), ("1943-11-20T09:00", 1.3630, 172.9180, "engaged"), ("1943-11-21T06:15", 1.3600, 172.9140, "engaged"),
+            ("1943-11-21T18:00", 1.3560, 172.9140), ("1943-11-23T13:30", 1.3560, 172.9150, 0.4)]),
+        ("b22", "2nd Battalion, 2nd Marines (Red 2)", "A", "battalion", "Herbert Amey / Walter Jordan", [
+            ("1943-11-20T04:40", 1.380, 172.915), ("1943-11-20T09:00", 1.3610, 172.9240, "engaged"), ("1943-11-21T12:00", 1.3540, 172.9250, "engaged"),
+            ("1943-11-23T13:30", 1.3540, 172.9250, 0.4)]),
+        ("b28", "2nd Battalion, 8th Marines (Red 3)", "A", "battalion", "Henry Crowe", [
+            ("1943-11-20T04:40", 1.380, 172.930), ("1943-11-20T09:00", 1.3590, 172.9310, "engaged"), ("1943-11-22T08:00", 1.3580, 172.9330, "engaged"),
+            ("1943-11-23T13:30", 1.3560, 172.9360, 0.5)]),
+        ("b12", "1st Battalion, 2nd Marines", "A", "battalion", "Wood Kyle", [
+            ("1943-11-20T09:00", 1.385, 172.920), ("1943-11-20T15:00", 1.3610, 172.9230, "engaged"), ("1943-11-21T12:00", 1.3530, 172.9230, "engaged"),
+            ("1943-11-23T13:30", 1.3530, 172.9230, 0.5)]),
+        ("b18", "1st Battalion, 8th Marines", "A", "battalion", "Lawrence Hays", [
+            ("1943-11-20T12:00", 1.385, 172.915), ("1943-11-21T06:15", 1.3680, 172.9200, "engaged"), ("1943-11-21T12:00", 1.3620, 172.9200, "engaged"),
+            ("1943-11-22T08:00", 1.3600, 172.9300, "engaged"), ("1943-11-23T13:30", 1.3580, 172.9320, 0.5)]),
+        ("b16", "1st Battalion, 6th Marines", "A", "battalion", "William Jones", [
+            ("1943-11-21T12:00", 1.360, 172.890), ("1943-11-21T18:00", 1.3570, 172.9120), ("1943-11-22T08:00", 1.3520, 172.9300, "engaged"),
+            ("1943-11-22T23:00", 1.3500, 172.9400, "engaged"), ("1943-11-23T06:00", 1.3500, 172.9400, 0.6)]),
+        ("b36", "3rd Battalion, 6th Marines", "A", "battalion", "Kenneth McLeod", [
+            ("1943-11-22T08:00", 1.360, 172.890), ("1943-11-22T18:00", 1.3570, 172.9130), ("1943-11-23T08:00", 1.3500, 172.9400, "engaged"),
+            ("1943-11-23T13:30", 1.3460, 172.9520, "engaged")]),
+        ("tf53", "Southern Attack Force (TF 53) transports", "A", "task force", "Harry Hill", [
+            ("1943-11-20T04:40", 1.400, 172.860), ("1943-11-20T12:00", 1.395, 172.870), ("1943-11-22T08:00", 1.395, 172.880), ("1943-11-23T13:30", 1.395, 172.880)]),
+        ("bbs", "Fire support: battleships Maryland, Colorado, Tennessee", "A", "battleship", "Harry Hill", [
+            ("1943-11-20T04:40", 1.345, 172.870, "engaged"), ("1943-11-20T09:00", 1.335, 172.880, "engaged"), ("1943-11-21T12:00", 1.335, 172.880, "engaged"),
+            ("1943-11-23T13:30", 1.340, 172.875)]),
+        ("dds", "Destroyers Ringgold and Dashiell (in the lagoon)", "A", "destroyer group", "", [
+            ("1943-11-20T06:00", 1.380, 172.880, "engaged"), ("1943-11-20T09:00", 1.375, 172.905, "engaged"), ("1943-11-21T12:00", 1.372, 172.910, "engaged"),
+            ("1943-11-22T23:00", 1.340, 172.955, "engaged")]),
+        ("air", "Carrier aircraft (Task Group 50.3)", "A", "air group", "Alfred Montgomery", [
+            ("1943-11-20T06:00", 1.400, 172.950, "engaged"), ("1943-11-20T09:00", 1.354, 172.930, "engaged"), ("1943-11-21T12:00", 1.353, 172.940, "engaged"),
+            ("1943-11-22T12:00", 1.350, 172.945, "engaged")]),
+        ("sbf3", "3rd Special Base Force (headquarters)", "X", "regiment", "Keiji Shibasaki", [
+            ("1943-11-20T04:40", 1.3570, 172.9280, "engaged"), ("1943-11-20T15:00", 1.3530, 172.9300, "routed"), ("1943-11-21T12:00", 1.3540, 172.9350, 0.4),
+            ("1943-11-23T04:00", 1.3500, 172.9450, "routed")]),
+        ("snlf7", "7th Sasebo Special Naval Landing Force", "X", "battalion", "Takeo Sugai", [
+            ("1943-11-20T04:40", 1.3600, 172.9230, "engaged"), ("1943-11-20T12:00", 1.3600, 172.9230, "engaged"), ("1943-11-21T12:00", 1.3580, 172.9330, 0.5),
+            ("1943-11-22T23:00", 1.3490, 172.9450, "engaged"), ("1943-11-23T13:30", 1.3460, 172.9520, "routed")]),
+        ("guns", "Coast-defence and dual-purpose gun batteries", "X", "battalion", "", [
+            ("1943-11-20T04:40", 1.3540, 172.9130, "engaged"), ("1943-11-20T09:00", 1.3520, 172.9200, "engaged"), ("1943-11-21T06:15", 1.3600, 172.9150, "routed"),
+            ("1943-11-21T18:00", 1.3600, 172.9150, "routed")]),
+        ("cu", "111th Pioneers and 4th Construction Unit (Korean labourers)", "X", "battalion", "", [
+            ("1943-11-20T04:40", 1.3530, 172.9350), ("1943-11-21T12:00", 1.3510, 172.9400, "engaged"), ("1943-11-22T23:00", 1.3480, 172.9480, "engaged"),
+            ("1943-11-23T13:30", 1.3460, 172.9530, "routed")]),
+    ],
+    lines=[
+        ("1943-11-20T22:00", "A", [(172.912, 1.3610), (172.915, 1.3600), (172.919, 1.3620), (172.922, 1.3595), (172.928, 1.3590), (172.932, 1.3595)]),
+        ("1943-11-21T18:00", "A", [(172.932, 1.3595), (172.930, 1.3560), (172.926, 1.3525)]),
+        ("1943-11-22T23:00", "A", [(172.936, 1.3575), (172.940, 1.3530), (172.940, 1.3490)]),
+    ],
+    places=[
+        ("Red Beach 1 ('bird's beak')", 1.3630, 172.9180), ("Red Beach 2", 1.3610, 172.9240), ("Red Beach 3", 1.3590, 172.9310),
+        ("Long pier", 1.3640, 172.9270), ("Green Beach", 1.3570, 172.9110), ("Black Beach (south shore)", 1.3520, 172.9250),
+        ("Airfield", 1.3555, 172.9250), ("Burns-Philp pier", 1.3590, 172.9330), ("Bombproof shelter", 1.3570, 172.9330),
+        ("Eastern tip ('tail')", 1.3460, 172.9550), ("Lagoon", 1.3900, 172.9300), ("Transport area", 1.4000, 172.8600),
+    ],
+)
+
+ANZIO = dict(
+    id="operation-shingle", n="Anzio (Operation Shingle)",
+    box=[12.40, 41.30, 13.00, 41.78], start="1944-01-22T01:50", end="1944-05-25T12:00",
+    src="Blumenson, Salerno to Cassino (US Army, 1969); D'Este, Fatal Decision: Anzio and the Battle for Rome (1991); Atkinson, The Day of Battle (2007); Clark, Anzio: The Friction of War (2006); Truscott, Command Missions (1954)",
+    phases=[
+        ("1944-01-22T01:50", "The landing", "Major-General John Lucas's VI Corps lands at Anzio and Nettuno behind the German Gustav Line, 55 km south of Rome. Complete surprise is achieved: the British 1st Division lands on Peter Beach north of Anzio, Darby's Rangers in the port and the US 3rd Division at X-Ray Beach east of Nettuno. By midnight 36,000 men are ashore at the cost of 13 killed."),
+        ("1944-01-24T12:00", "Consolidation", "Instead of driving at once for the Alban Hills, Lucas consolidates the beachhead and builds up supplies. Kesselring reacts swiftly, rushing units from northern Italy, France and the Cassino front; by the end of January Mackensen's 14th Army has over 70,000 men around the beachhead."),
+        ("1944-01-30T02:00", "Cisterna and Campoleone", "Lucas finally attacks. Two Ranger battalions infiltrating toward Cisterna at night are ambushed by the Hermann Göring Division; of 767 men only six return. The 3rd Division's attack stalls short of Cisterna, while the British 1st Division pushes up the Via Anziate past the Factory to Campoleone, creating an exposed salient."),
+        ("1944-02-08T12:00", "Factory and Carroceto", "German counterattacks pinch out the Campoleone salient and, in a week of savage fighting, take Aprilia, the brick 'Factory', and Carroceto from the British 1st Division. The beachhead is under constant artillery fire, including from the railway gun 'Anzio Annie', and from the air."),
+        ("1944-02-16T06:30", "Fischfang", "Mackensen launches Operation Fischfang, a major offensive down the Via Anziate. The 45th Division is pushed back to the final beachhead line at the 'Flyover' bridge. Massive Allied artillery fire, naval guns and bombers break the attack by 20 February."),
+        ("1944-02-23T12:00", "Truscott takes over", "Clark replaces Lucas with Lucian Truscott, the 3rd Division's aggressive commander. A last German offensive against the 3rd Division's front near Cisterna between 29 February and 4 March is defeated. Both sides dig in; the beachhead settles into a static, First World War-style siege of trenches and wadis that lasts until May."),
+        ("1944-03-15T12:00", "Stalemate", "Through March and April both sides raid and patrol. The Allies reinforce through the port, bringing in the 34th and 36th Divisions and the 1st Special Service Force, which holds the Mussolini Canal on the right flank. The beachhead holds some 100,000 men by May."),
+        ("1944-05-23T05:45", "Operation Buffalo", "As the Allied Diadem offensive breaks the Gustav Line, VI Corps attacks out of the beachhead toward Cisterna and Valmontone. The 1st Armored and 3rd Infantry Divisions break through after heavy fighting, losing over 100 tanks on the first day, and Cisterna falls on the 25th."),
+        ("1944-05-25T12:00", "Link-up", "Engineers from the beachhead meet a reconnaissance group of II Corps advancing from the south near Borgo Grappa, ending the four-month isolation of Anzio. Clark then turns most of VI Corps north-west toward Rome instead of cutting the German retreat at Valmontone, a decision still debated. Anzio cost the Allies some 43,000 casualties."),
+    ],
+    units=[
+        ("vi", "US VI Corps (headquarters)", "A", "corps", "John Lucas / Lucian Truscott", [
+            ("1944-01-22T01:50", 41.455, 12.660), ("1944-02-16T06:30", 41.460, 12.660), ("1944-05-23T05:45", 41.480, 12.680), ("1944-05-25T12:00", 41.500, 12.700)]),
+        ("id3", "US 3rd Infantry Division", "A", "division", "Lucian Truscott / John O'Daniel", [
+            ("1944-01-22T01:50", 41.440, 12.710, "engaged"), ("1944-01-30T02:00", 41.540, 12.780, "engaged"), ("1944-02-29T12:00", 41.530, 12.780, "engaged"),
+            ("1944-05-23T05:45", 41.560, 12.800, "engaged"), ("1944-05-25T12:00", 41.595, 12.830, "engaged")]),
+        ("id1b", "British 1st Infantry Division", "A", "division", "Ronald Penney", [
+            ("1944-01-22T01:50", 41.470, 12.580, "engaged"), ("1944-01-30T02:00", 41.640, 12.660, "engaged"), ("1944-02-08T12:00", 41.590, 12.650, "engaged"),
+            ("1944-02-16T06:30", 41.530, 12.640, 0.5), ("1944-05-25T12:00", 41.550, 12.620, "engaged")]),
+        ("rng", "6615th Ranger Force", "A", "battalion", "William Darby", [
+            ("1944-01-22T01:50", 41.448, 12.625, "engaged"), ("1944-01-30T02:00", 41.560, 12.800, "engaged"), ("1944-01-30T12:00", 41.580, 12.820, "surrounded"),
+            ("1944-02-01T12:00", 41.500, 12.700, 0.1)]),
+        ("pir504", "504th Parachute Infantry Regiment", "A", "regiment", "Reuben Tucker", [
+            ("1944-01-23T12:00", 41.460, 12.680), ("1944-01-30T02:00", 41.480, 12.800, "engaged"), ("1944-02-16T06:30", 41.470, 12.800, "engaged"),
+            ("1944-03-23T12:00", 41.450, 12.670)]),
+        ("id45", "US 45th Infantry Division", "A", "division", "William Eagles", [
+            ("1944-01-30T02:00", 41.470, 12.620), ("1944-02-16T06:30", 41.540, 12.650, "engaged"), ("1944-02-20T12:00", 41.530, 12.645, "engaged"),
+            ("1944-05-23T05:45", 41.560, 12.640, "engaged"), ("1944-05-25T12:00", 41.580, 12.660, "engaged")]),
+        ("ad1", "US 1st Armored Division", "A", "division", "Ernest Harmon", [
+            ("1944-01-30T02:00", 41.560, 12.620, "engaged"), ("1944-02-16T06:30", 41.510, 12.640, "engaged"), ("1944-03-15T12:00", 41.480, 12.640),
+            ("1944-05-23T05:45", 41.570, 12.780, "engaged"), ("1944-05-25T12:00", 41.620, 12.820, "engaged")]),
+        ("ssf", "1st Special Service Force", "A", "regiment", "Robert Frederick", [
+            ("1944-02-02T12:00", 41.460, 12.820), ("1944-02-16T06:30", 41.460, 12.820, "engaged"), ("1944-03-15T12:00", 41.470, 12.820, "engaged"),
+            ("1944-05-23T05:45", 41.500, 12.850, "engaged"), ("1944-05-25T12:00", 41.540, 12.880, "engaged")]),
+        ("tf81", "Naval Task Force 81", "A", "task force", "Frank Lowry / Thomas Troubridge", [
+            ("1944-01-22T01:50", 41.400, 12.600, "engaged"), ("1944-02-16T06:30", 41.420, 12.560, "engaged"), ("1944-03-15T12:00", 41.410, 12.600),
+            ("1944-05-23T05:45", 41.420, 12.580, "engaged")]),
+        ("a14", "German 14th Army (headquarters)", "X", "army", "Eberhard von Mackensen", [
+            ("1944-01-25T12:00", 41.730, 12.660), ("1944-02-16T06:30", 41.730, 12.660), ("1944-03-15T12:00", 41.730, 12.660), ("1944-05-25T12:00", 41.740, 12.660)]),
+        ("fjk1", "I Parachute Corps", "X", "corps", "Alfred Schlemm", [
+            ("1944-01-25T12:00", 41.680, 12.600, "engaged"), ("1944-02-08T12:00", 41.620, 12.620, "engaged"), ("1944-02-16T06:30", 41.600, 12.610, "engaged"),
+            ("1944-05-25T12:00", 41.620, 12.600, "engaged")]),
+        ("pzk76", "LXXVI Panzer Corps", "X", "corps", "Traugott Herr", [
+            ("1944-02-05T12:00", 41.650, 12.750), ("1944-02-16T06:30", 41.600, 12.700, "engaged"), ("1944-02-29T12:00", 41.600, 12.800, "engaged"),
+            ("1944-05-25T12:00", 41.660, 12.830, "routed")]),
+        ("hg", "Hermann Göring Panzer Division", "X", "division", "Paul Conrath", [
+            ("1944-01-24T12:00", 41.600, 12.840), ("1944-01-30T02:00", 41.585, 12.825, "engaged"), ("1944-02-29T12:00", 41.560, 12.810, "engaged"),
+            ("1944-05-23T05:45", 41.590, 12.830, "engaged"), ("1944-05-25T12:00", 41.660, 12.870, "routed")]),
+        ("pgd3", "3rd Panzergrenadier Division", "X", "division", "Fritz-Hubert Gräser", [
+            ("1944-01-28T12:00", 41.650, 12.650), ("1944-02-08T12:00", 41.600, 12.650, "engaged"), ("1944-02-16T06:30", 41.560, 12.650, "engaged"),
+            ("1944-05-25T12:00", 41.600, 12.640, "engaged")]),
+        ("fjd4", "4th Parachute Division", "X", "division", "Heinrich Trettner", [
+            ("1944-02-01T12:00", 41.640, 12.590), ("1944-02-08T12:00", 41.600, 12.620, "engaged"), ("1944-03-15T12:00", 41.570, 12.600, "engaged"),
+            ("1944-05-25T12:00", 41.580, 12.590, "engaged")]),
+        ("pzd26", "26th Panzer Division", "X", "division", "Smilo von Lüttwitz", [
+            ("1944-02-10T12:00", 41.660, 12.700), ("1944-02-16T06:30", 41.560, 12.660, "engaged"), ("1944-02-29T12:00", 41.580, 12.760, "engaged"),
+            ("1944-03-20T12:00", 41.700, 12.750)]),
+        ("ilr", "Infanterie-Lehr-Regiment", "X", "regiment", "", [
+            ("1944-02-14T12:00", 41.620, 12.660), ("1944-02-16T06:30", 41.560, 12.655, "routed"), ("1944-02-18T12:00", 41.600, 12.660, 0.3),
+            ("1944-03-01T12:00", 41.650, 12.680, 0.3)]),
+    ],
+    lines=[
+        ("1944-01-24T12:00", "A", [(12.53, 41.50), (12.62, 41.53), (12.72, 41.52), (12.83, 41.48), (12.86, 41.42)]),
+        ("1944-01-31T12:00", "A", [(12.53, 41.50), (12.62, 41.58), (12.66, 41.645), (12.68, 41.58), (12.78, 41.55), (12.83, 41.48), (12.86, 41.42)]),
+        ("1944-02-20T12:00", "A", [(12.55, 41.50), (12.62, 41.52), (12.66, 41.53), (12.72, 41.54), (12.80, 41.53), (12.83, 41.48), (12.86, 41.42)]),
+        ("1944-05-25T12:00", "A", [(12.58, 41.55), (12.66, 41.58), (12.83, 41.62), (12.90, 41.55), (12.93, 41.42)]),
+    ],
+    places=[
+        ("Anzio", 41.448, 12.623), ("Nettuno", 41.457, 12.661), ("Peter Beach", 41.470, 12.580), ("X-Ray Beach", 41.440, 12.710),
+        ("Aprilia ('the Factory')", 41.590, 12.650), ("Carroceto", 41.580, 12.640), ("Campoleone station", 41.645, 12.660), ("The Flyover", 41.530, 12.645),
+        ("Cisterna", 41.592, 12.828), ("Mussolini Canal", 41.460, 12.820), ("Borgo Grappa", 41.420, 12.930), ("Velletri", 41.687, 12.778),
+        ("Albano (Alban Hills)", 41.730, 12.660), ("Latina (Littoria)", 41.467, 12.904),
+    ],
+)

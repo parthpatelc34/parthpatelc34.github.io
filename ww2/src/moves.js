@@ -2,8 +2,8 @@
 VIEWS.forces = async M => {
   M.innerHTML = '<p class="loading band">Loading…</p>';
   const F = await loadMoves(); const kinds = [...new Set(F.map(f => f.kind))];
-  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">Troop movements</p><h2>${F.length} armies, fronts and fleets, tracked across the map</h2>
-  <p>The headquarters positions of every army group, Soviet front, field army and main fleet, dated through the war, with what each was doing. On the war map they move day by day; here you can follow any one of them from start to finish.</p>
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">Troop movements</p><h2>${F.length} armies, fronts, fleets, corps and divisions, tracked across the map</h2>
+  <p>The headquarters positions of every army group, Soviet front, field army and main fleet, dated through the war, with what each was doing. On the war map they move day by day (zoom in to see corps and divisions); here you can follow any one of them from start to finish.</p>
   ${figs([[F.filter(f => f.side === 'X').length, 'Axis forces'], [F.filter(f => f.side === 'A').length, 'Allied forces'], [fmt(sum(F, f => f.st.length)), 'dated positions']], 'figs')}<p><a class="mapbtn" href="#war/1941-07-15">See them move on the war map →</a></p></div></section>
   ${section('fv', `<div class="ctl m-ctl"><input id="fq" type="search" placeholder="Filter by name or commander" aria-label="Filter"><select id="fs" aria-label="Side"><option value="">Both sides</option><option value="A">Allies</option><option value="X">Axis</option></select><select id="fk" aria-label="Kind"><option value="">Every kind</option>${kinds.map(k => `<option>${esc(k)}</option>`).join('')}</select></div><div id="ftab"></div>`)}`;
   const draw = () => { const q = snorm($('#fq').value), s = $('#fs').value, k = $('#fk').value;
