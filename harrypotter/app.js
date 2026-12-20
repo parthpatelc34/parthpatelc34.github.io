@@ -10,7 +10,7 @@ const BOOKC = ['#7f0909', '#1a6b3c', '#5b3a8a', '#b8860b', '#1f3f8f', '#2f6f6f',
 const tip = document.createElement('div'); tip.className = 'tip'; document.body.appendChild(tip);
 document.addEventListener('mousemove', e => { const t = e.target.closest('[data-tip]'); if (t) { tip.style.display = 'block'; tip.textContent = t.dataset.tip; tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px'; } else tip.style.display = 'none'; });
 
-fetch('data.json?v=3').then(r => r.json()).then(d => {
+fetch('data.json?v=4').then(r => r.json()).then(d => {
   D = d; D.entities.forEach((e, ix) => { e.ix = ix; e.slug = slug(e.name); BYSLUG[e.slug] = e; e.books = [1, 2, 3, 4, 5, 6, 7].map(b => D.chapters.reduce((s, c, i) => s + (c.b === b ? e.per[i] : 0), 0)); });
   D.totalWords = D.books.reduce((s, b) => s + b.words, 0);
   window.addEventListener('hashchange', route); route();
@@ -19,7 +19,7 @@ fetch('data.json?v=3').then(r => r.json()).then(d => {
 
 function route() {
   const [, a, b] = location.hash.replace(/^#\/?/, '/').split('/').map(decodeURIComponent);
-  const v = { '': home, books: books, book: book, ch: chapter, c: category, e: entity, network: network, map: hmap, writings: writings, search: search }[a || ''] || home;
+  const v = { '': home, books: books, book: book, ch: chapter, c: category, e: entity, network: network, map: hmap, writings: writings, w: work, search: search }[a || ''] || home;
   $('#app').innerHTML = ''; v(b); window.scrollTo(0, 0);
 }
 const h = html => $('#app').insertAdjacentHTML('beforeend', html);
@@ -55,9 +55,9 @@ const spark = bk => { const m = Math.max(1, ...bk); return `<svg width="84" heig
 
 function home() {
   const ents = D.entities, chars = ents.filter(e => e.cat === 'character').sort((a, b) => b.total - a.total);
-  h(`<h1>The Wizarding World, by the numbers</h1><p class="muted">A data-rich encyclopedia of the Harry Potter universe: every chapter of the seven novels measured, ${ents.length} encyclopedia entries tracked across ${D.chapters.length} chapters, and ${D.works.length} other writings by J.K. Rowling catalogued.</p>
-  <div class="kpis">${[[fmt(D.totalWords), 'words across 7 novels'], [D.chapters.length, 'chapters'], [ents.length, 'encyclopedia entries'], [fmt(chars[0].total), 'mentions of Harry'], [D.edges.length, 'character connections'], [D.works.length, 'Rowling writings indexed']].map(k => `<div class="card kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
-  <h2>Explore</h2><div class="grid">${Object.entries(CATS).map(([k, v]) => `<a class="card" href="#/c/${k}"><b>${v}</b><div class="muted">${ents.filter(e => e.cat === k).length} entries</div></a>`).join('')}<a class="card" href="#/books"><b>The Seven Books</b><div class="muted">199 chapters, chapter by chapter</div></a><a class="card" href="#/network"><b>Character Network</b><div class="muted">Who shares chapters with whom</div></a><a class="card" href="#/writings"><b>Rowling's Other Writings</b><div class="muted">Pottermore, essays, forewords, The Ickabog…</div></a></div>
+  h(`<h1>The Wizarding World, by the numbers</h1><p class="muted">A data-rich encyclopedia of the Harry Potter universe: every chapter of the seven novels measured, ${ents.length} encyclopedia entries tracked across ${D.chapters.length} chapters, and ${D.works.length} of J.K. Rowling's other Harry Potter writings folded in.</p>
+  <div class="kpis">${[[fmt(D.totalWords), 'words across 7 novels'], [D.chapters.length, 'chapters'], [ents.length, 'encyclopedia entries'], [fmt(chars[0].total), 'mentions of Harry'], [D.edges.length, 'character connections'], [D.works.length, 'Harry Potter writings by Rowling']].map(k => `<div class="card kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
+  <h2>Explore</h2><div class="grid">${Object.entries(CATS).map(([k, v]) => `<a class="card" href="#/c/${k}"><b>${v}</b><div class="muted">${ents.filter(e => e.cat === k).length} entries</div></a>`).join('')}<a class="card" href="#/books"><b>The Seven Books</b><div class="muted">199 chapters, chapter by chapter</div></a><a class="card" href="#/network"><b>Character Network</b><div class="muted">Who shares chapters with whom</div></a><a class="card" href="#/writings"><b>Rowling's Harry Potter Writings</b><div class="muted">Pottermore, companion books, screenplays…</div></a></div>
   <h2>The books grow up: words per novel</h2><div class="chart">${hbars(D.books.map((b, i) => [b.title.replace('Harry Potter and the ', ''), b.words, '#/book/' + b.n, BOOKC[i]]), { lw: 200 })}</div>
   <h2>Most-mentioned characters</h2><div class="chart">${hbars(chars.slice(0, 20).map(e => [e.name, e.total, '#/e/' + e.slug]))}</div>
   <h2>Who matters when: mentions per 10,000 words</h2><div class="chart">${heat(chars.slice(1, 26))}</div>
@@ -106,8 +106,26 @@ function entity(s) {
   <h2>Per book</h2><div class="chart">${hbars(D.books.map((b, i) => [b.title.replace('Harry Potter and the ', ''), e.books[i], '#/book/' + b.n, BOOKC[i]]), { lw: 200 })}</div>
   <h2>Most connected entries</h2><p class="muted">Ranked by how often they share chapters with ${esc(e.name)}.</p>
   ${Object.entries(CATS).map(([k, v]) => { const r = rel.filter(x => x.o.cat === k).slice(0, 8); return r.length ? `<p><b>${v}:</b> ${r.map(x => link(x.o)).join(' · ')}</p>` : ''; }).join('')}
-  <h2 id="mentions">Every mention (${fmt(e.total)})</h2><div id="mx" class="muted">Loading mentions…</div>`);
-  fetch('m/' + e.ix + '.json?v=3').then(r => r.json()).then(d => mentions(e, d));
+  ${writingsFor(e)}
+  <h2 id="mentions">Every mention in the novels (${fmt(e.total)})</h2>${e.total ? '' : '<p class="muted">Not named in the seven novels; this entry comes from Rowling\'s other writings above.</p>'}<div id="mx" class="muted">Loading mentions…</div>`);
+  fetch('m/' + e.ix + '.json?v=4').then(r => r.json()).then(d => mentions(e, d));
+}
+function writingsFor(e) {
+  const about = D.works.filter(w => w.about === e.ix), men = D.works.filter(w => w.ents[e.ix] && w.about !== e.ix).sort((a, b) => b.ents[e.ix] - a.ents[e.ix]);
+  if (!about.length && !men.length) return '';
+  return `<h2>In Rowling's other Harry Potter writings</h2>
+  ${about.length ? `<p><b>Written about directly:</b> ${about.map(w => `<a href="#/w/${w.id}">${esc(w.title)}</a> <span class="muted">(${esc(w.type)}, ${esc(w.date)})</span>`).join(' · ')}</p>` : ''}
+  ${men.length ? `<p><b>Also named in ${men.length} writing${men.length > 1 ? 's' : ''}:</b> ${men.slice(0, 25).map(w => `<a class="chip" href="#/w/${w.id}" data-tip="${w.ents[e.ix]} mention(s)">${esc(w.title)}</a>`).join('')}${men.length > 25 ? ` <span class="muted">+${men.length - 25} more</span>` : ''}</p>` : ''}`;
+}
+function work(id) {
+  const w = D.works.find(x => x.id === id); if (!w) return h('<p>Not found.</p>');
+  const ents = Object.entries(w.ents).map(([i, n]) => [D.entities[i], n]).sort((a, b) => b[1] - a[1]), ab = w.about != null ? D.entities[w.about] : null;
+  h(`<p class="muted"><a href="#/writings">Rowling's Writings</a> › ${esc(w.type)}</p><h1>${esc(w.title)}</h1>
+  <p class="muted">${esc(w.desc)}</p>${w.note ? `<p>${esc(w.note)}</p>` : ''}
+  <div class="kpis">${[[esc(w.date || '—'), 'published'], [esc(w.type), 'type'], [fmt(w.words), 'words'], [ents.length, 'encyclopedia entries named'], [esc(w.id), 'Rowling Index ID']].map(k => `<div class="card kpi"><b style="font-size:1.3rem">${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
+  ${ab ? `<p><b>Subject:</b> ${link(ab)}: ${esc(ab.desc)}</p>` : ''}
+  <p><a href="https://www.rowlingindex.org/work/${encodeURIComponent(w.slug)}/" target="_blank" rel="noopener">Read it on The J.K. Rowling Index →</a></p>
+  ${ents.length ? `<h2>Entries named in this writing</h2><div class="chart">${hbars(ents.slice(0, 25).map(([e, n]) => [e.name, n, '#/e/' + e.slug]))}</div>` + Object.entries(CATS).map(([k, v]) => { const r = ents.filter(([e]) => e.cat === k); return r.length ? `<p><b>${v}:</b> ${r.map(([e, n]) => `${link(e)} <span class="muted">${n}</span>`).join(' · ')}</p>` : ''; }).join('') : ''}`);
 }
 function mentions(e, d) {
   const st = { book: 0, with: -1, ch: -1, shown: 150 }, box = $('#mx'); if (!box) return;
@@ -161,10 +179,10 @@ function writings(filter) {
   const years = Object.entries(W.reduce((m, w) => (w.year && (m[w.year] = (m[w.year] || 0) + 1), m), {})).sort();
   const rows = W.filter(w => !filter || w.type === filter).sort((a, b) => (b.date > a.date ? 1 : -1));
   const maxY = Math.max(...years.map(y => y[1])), bw = 1000 / years.length;
-  h(`<h1>J.K. Rowling's Writings</h1><p class="muted">Beyond the novels: ${W.length} works catalogued by <a href="https://www.rowlingindex.org/">The J.K. Rowling Index</a>, including Pottermore pieces, companion books, forewords, essays, screenplays and serialised fiction. Each links to its Index page.</p>
+  h(`<h1>J.K. Rowling's Writings</h1><p class="muted">Rowling's writing about the Harry Potter world beyond the seven novels: ${W.length} works catalogued by <a href="https://www.rowlingindex.org/">The J.K. Rowling Index</a>, including Pottermore pieces, companion books, screenplays, manuscripts, official-website extras and introductions. Each has its own page showing which encyclopedia entries it covers. Entries draw on these writings too.</p>
   <h2>Writings per year</h2><div class="chart"><svg viewBox="0 0 1000 180" width="100%">${years.map(([y, n], i) => `<rect data-tip="${y}: ${n}" x="${i * bw + 2}" y="${150 - 140 * n / maxY}" width="${bw - 4}" height="${140 * n / maxY}" fill="var(--acc)"/><text x="${i * bw + bw / 2}" y="168" text-anchor="middle">${i % 2 ? '' : y}</text>`).join('')}</svg></div>
   <h2>By type</h2><div class="filters"><button class="${filter ? '' : 'on'}" onclick="location.hash='#/writings'">All (${W.length})</button>${types.map(([t, n]) => `<button class="${filter === t ? 'on' : ''}" onclick="location.hash='#/writings/${encodeURIComponent(t)}'">${esc(t)} (${n})</button>`).join('')}</div>
-  ${table([{ k: 'date', label: 'Date' }, { k: 'title', label: 'Title', fmt: r => `<a href="https://www.rowlingindex.org/work/${encodeURIComponent(r.slug)}/" target="_blank" rel="noopener">${esc(r.title)}</a>` }, { k: 'type', label: 'Type' }, { k: 'id', label: 'Index ID' }, { k: 'note', label: 'Note' }], rows)}`);
+  ${table([{ k: 'date', label: 'Date' }, { k: 'title', label: 'Title', fmt: r => `<a href="#/w/${r.id}">${esc(r.title)}</a>` }, { k: 'type', label: 'Type' }, { k: 'words', label: 'Words', num: 1, fmt: r => fmt(r.words) }, { k: 'title', label: 'Key entries', fmt: r => Object.entries(r.ents).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([i]) => `<a class="chip" href="#/e/${D.entities[i].slug}">${esc(D.entities[i].name)}</a>`).join('') }], rows)}`);
 }
 function search(q) {
   const t = q.toLowerCase(), ents = D.entities.filter(e => (e.name + ' ' + e.desc + ' ' + e.aff).toLowerCase().includes(t)).sort((a, b) => b.total - a.total);
@@ -172,7 +190,7 @@ function search(q) {
   const ws = D.works.filter(w => w.title.toLowerCase().includes(t));
   h(`<h1>Search: “${esc(q)}”</h1><h2>Entries (${ents.length})</h2>${ents.map(e => `<p>${link(e)} <span class="tag">${CATS[e.cat]}</span> <span class="muted">${esc(e.desc)}</span></p>`).join('') || '<p class="muted">None</p>'}
   <h2>Chapters (${chs.length})</h2>${chs.map(i => `<p><a href="#/ch/${i}">${esc(chName(i))}</a></p>`).join('') || '<p class="muted">None</p>'}
-  <h2>Writings (${ws.length})</h2>${ws.map(w => `<p><a href="https://www.rowlingindex.org/work/${encodeURIComponent(w.slug)}/" target="_blank" rel="noopener">${esc(w.title)}</a> <span class="muted">${esc(w.date)}</span></p>`).join('') || '<p class="muted">None</p>'}`);
+  <h2>Writings (${ws.length})</h2>${ws.map(w => `<p><a href="#/w/${w.id}">${esc(w.title)}</a> <span class="muted">${esc(w.date)}</span></p>`).join('') || '<p class="muted">None</p>'}`);
 }
 
 // ---------- Hogwarts map ----------
