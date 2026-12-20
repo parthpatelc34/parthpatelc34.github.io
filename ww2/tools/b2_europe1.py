@@ -8,12 +8,12 @@ BB = 'Battle of Britain'
 WE = 'Western Front (1939-1940)'
 
 B('Battle of Mokra', '1939-09-01', '1939-09-01', (50.85, 18.93), 'E', POL, 'A', 'battle', 'POL', 'DEU',
-  'Julian Filipowicz', 'Georg-Hans Reinhardt', None, (L(k=200), L(k=800)),
+  'Julian Filipowicz', 'Georg-Hans Reinhardt', None, (L(t=500), L(t=800)),
   'Polish Volhynian Cavalry Brigade holds off 4th Panzer Division',
   'On the first day of the war a Polish cavalry brigade with anti-tank guns and an armoured train stopped a panzer division for a day. It showed the Wehrmacht that Polish resistance would be stubborn.',
   tanksX=295)
 B('Battle of Mława', '1939-09-01', '1939-09-03', (53.11, 20.37), 'E', POL, 'X', 'battle', 'POL', 'DEU',
-  'Emil Krukowicz-Przedrzymirski', 'Georg von Küchler', (20000, 60000), (L(k=1200), L(k=1800)),
+  'Emil Krukowicz-Przedrzymirski', 'Georg von Küchler', None, None,
   'Polish fortified line outflanked after three days of defence',
   'The Polish Modlin Army held fortified positions north of Warsaw against the German Third Army. Its eventual withdrawal opened the northern approach to the capital.')
 B('Battle of the Border', '1939-09-01', '1939-09-03', (51.0, 18.5), 'E', POL, 'X', 'battle', 'POL', 'DEU',
@@ -50,7 +50,7 @@ B('Battle of Heligoland Bight (1939)', '1939-12-18', '1939-12-18', (54.2, 7.9), 
   'Radar-guided German fighters destroyed over half of a 22-bomber Wellington force. RAF Bomber Command concluded that unescorted daylight bombing was too costly and turned to night attacks.',
   aircraftA=22)
 B('Altmark incident', '1940-02-16', '1940-02-16', (58.9, 6.0), 'A', BA, 'A', 'naval', 'GBR', 'DEU',
-  'Philip Vian', 'Heinrich Dau', None, (None, L(k=7)),
+  'Philip Vian', 'Heinrich Dau', None, (None, L(k=8)),
   'HMS Cossack frees 299 British prisoners in Norwegian waters',
   'British destroyermen boarded the German supply ship Altmark in neutral Norwegian waters and released prisoners from the Graf Spee\'s raids. The violation of Norwegian neutrality helped persuade Hitler to invade Norway.')
 B('Battle of Drøbak Sound', '1940-04-09', '1940-04-09', (59.65, 10.63), 'W', NOR, 'A', 'naval', 'NOR', 'DEU',
@@ -58,7 +58,7 @@ B('Battle of Drøbak Sound', '1940-04-09', '1940-04-09', (59.65, 10.63), 'W', NO
   'Oscarsborg fortress sinks the heavy cruiser Blücher',
   'Old guns and torpedoes at Oscarsborg sank Blücher as it carried occupation troops to Oslo. The delay let the King, government and gold reserves escape the capital.')
 B('Battle of Midtskogen', '1940-04-10', '1940-04-10', (60.9, 11.6), 'W', NOR, 'A', 'battle', 'NOR', 'DEU',
-  'Ole Berg', 'Eberhard Spiller', (90, 100), (None, L(k=1)),
+  'Ole Berg', 'Eberhard Spiller', (90, 100), (L(w=3), L(k=5)),
   'Norwegian ambush turns back German paratroops pursuing the King',
   'Norwegian volunteers stopped a German raid aimed at capturing King Haakon VII and his government. The German air attaché leading it was killed.')
 B('Battle of Dombås', '1940-04-14', '1940-04-19', (62.07, 9.12), 'W', NOR, 'A', 'battle', 'NOR', 'DEU',
@@ -69,7 +69,7 @@ B('Battle of Kvam', '1940-04-25', '1940-04-26', (61.67, 9.7), 'W', NOR, 'X', 'ba
   'Harold de Riemer Morgan', 'Kurt Pellengahr', None, None,
   'British rearguard delays Germans in Gudbrandsdal valley',
   'One of the first engagements between British and German regular troops in the war. The British withdrew after stopping the German advance for two days.')
-B('Battle of Hegra Fortress', '1940-04-10', '1940-05-05', (63.47, 11.13), 'W', NOR, 'X', 'siege', 'NOR', 'DEU',
+B('Battle of Hegra Fortress', '1940-04-15', '1940-05-05', (63.47, 11.13), 'W', NOR, 'X', 'siege', 'NOR', 'DEU',
   'Reidar Holtermann', 'Hans Hesse', (251, None), None,
   'Improvised Norwegian garrison holds out for 25 days',
   'Volunteers occupied an old fortress east of Trondheim and resisted siege for nearly four weeks. It became a symbol of Norwegian resistance.')
@@ -99,7 +99,7 @@ B('Battle of Maastricht', '1940-05-10', '1940-05-10', (50.85, 5.69), 'W', FR, 'X
   'German forces seize Maastricht; Meuse bridges blown',
   'The Dutch garrison of Maastricht resisted briefly and blew the bridges. The Germans quickly crossed into Belgium toward the Albert Canal.')
 B('Battle for The Hague', '1940-05-10', '1940-05-10', (52.08, 4.3), 'W', 'Battle of the Netherlands', 'A', 'battle', 'NLD', 'DEU',
-  'Henri Winkelman', 'Hans von Sponeck', None, (L(k=515), L(k=[1600, 2000], c=1200)),
+  'Henri Winkelman', 'Hans von Sponeck', None, (L(k=515), L(k=[134, 400], w=700, c=1745)),
   'German airborne attempt to seize the Dutch government fails',
   'German airborne troops tried to capture The Hague and the Dutch royal family. Dutch counter-attacks retook the airfields and captured about 1,200 Germans, many shipped to Britain.')
 B('Battle of the Grebbeberg', '1940-05-11', '1940-05-13', (51.95, 5.6), 'W', 'Battle of the Netherlands', 'X', 'battle', 'NLD', 'DEU',

@@ -230,8 +230,11 @@ F("fr-1st-army-1944", "French First Army (1944–45)", "FRA", "A", "Jean de Latt
 1945-05-05 47.50 9.75 Ulm; Austria (Arlberg)
 """),
 F("pl-2nd-corps", "Polish II Corps", "POL", "A", "Władysław Anders 1943-07-21 1945-05-09", """
-1942-04-01 52.40 52.10 Anders Army evacuated from USSR to Persia
-1943-07-21 33.30 44.40 Formed in Iraq
+1942-08-15 37.47 49.46 Anders' Army evacuated from the USSR via Krasnovodsk to Pahlevi, Persia
+1942-09-15 35.47 44.39 Army in the East concentrates in Iraq (Kirkuk–Khanaqin)
+1943-07-21 35.47 44.39 II Corps formed in Iraq
+1943-09-15 32.00 34.90 Moves to Palestine for training
+1943-12-21 40.63 17.94 Lands in southern Italy (Taranto)
 1944-05-11 41.49 13.81 Monte Cassino
 1944-05-18 41.49 13.81 Monastery taken
 1944-07-18 43.62 13.51 Ancona

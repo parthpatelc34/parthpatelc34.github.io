@@ -29,7 +29,7 @@ F("ag-south-1939", "Army Group South (1939)", "X", "DEU", "army group", "Gerd vo
 1939-09-25 50.60 22.80 Advance halted at demarcation line with Soviets
 1939-10-03 51.10 17.00 Campaign ends; staff to the west (becomes Army Group A)
 """, src=S_39),
-F("ag-a", "Army Group A", "X", "DEU", "army group", "Gerd von Rundstedt 1939-10-25 1940-10-15; Wilhelm List 1942-07-07 1942-09-10; Ewald von Kleist 1942-11-22 1944-03-30; Ferdinand Schörner 1944-05-07 1944-07-23; Josef Harpe 1944-09-28 1945-01-17", """
+F("ag-a", "Army Group A (1939-40)", "X", "DEU", "army group", "Gerd von Rundstedt 1939-10-25 1940-10-15", """
 1939-10-25 50.70 6.20 Formed on the Western Front opposite the Ardennes
 1940-05-10 50.15 6.50 Ardennes thrust (Fall Gelb) begins
 1940-05-14 49.70 5.10 Meuse crossed at Sedan and Dinant
@@ -37,6 +37,8 @@ F("ag-a", "Army Group A", "X", "DEU", "army group", "Gerd von Rundstedt 1939-10-
 1940-06-05 49.60 4.30 Fall Rot: attack across the Aisne
 1940-06-20 47.50 5.00 Pursuit to Swiss border; Maginot Line rear sealed
 1940-07-15 49.20 0.80 Occupation duties, northern France; staff becomes Army Group D/West
+"""),
+F("ag-a-1942", "Army Group A (1942-45)", "X", "DEU", "army group", "Wilhelm List 1942-07-07 1942-09-10; Ewald von Kleist 1942-11-22 1944-03-30; Ferdinand Schörner 1944-05-07 1944-07-23; Josef Harpe 1944-09-28 1945-01-17", """
 1942-07-07 47.90 37.60 Re-formed from Army Group South for Case Blue (Caucasus)
 1942-08-09 44.60 40.10 Maikop taken
 1942-09-01 44.70 42.00 Halted on the Terek
@@ -49,7 +51,7 @@ F("ag-a", "Army Group A", "X", "DEU", "army group", "Gerd von Rundstedt 1939-10-
 1945-01-12 50.70 20.80 Vistula–Oder offensive shatters front
 1945-01-25 50.60 17.50 Renamed Army Group Centre (Silesia)
 """),
-F("ag-b", "Army Group B", "X", "DEU", "army group", "Fedor von Bock 1939-10-12 1941-03-31; Maximilian von Weichs 1942-07-07 1943-02-14; Erwin Rommel 1943-07-14 1944-07-17; Günther von Kluge 1944-07-19 1944-08-17; Walter Model 1944-08-17 1945-04-21", """
+F("ag-b", "Army Group B (1939-41)", "X", "DEU", "army group", "Fedor von Bock 1939-10-12 1941-03-31", """
 1939-10-12 51.20 7.20 Formed on the Lower Rhine
 1940-05-10 51.80 5.90 Invades the Netherlands and Belgium
 1940-05-15 52.00 4.50 Dutch capitulate
@@ -59,6 +61,8 @@ F("ag-b", "Army Group B", "X", "DEU", "army group", "Fedor von Bock 1939-10-12 1
 1940-06-25 46.80 0.50 Armistice; reaches the Loire and beyond
 1940-09-01 49.00 1.00 Sea Lion assembly in Normandy/Channel coast
 1941-03-31 52.40 20.00 Transfers east, becomes Army Group Centre
+"""),
+F("ag-b-1942", "Army Group B (1942-45)", "X", "DEU", "army group", "Maximilian von Weichs 1942-07-07 1943-02-14; Erwin Rommel 1943-07-14 1944-07-17; Günther von Kluge 1944-07-19 1944-08-17; Walter Model 1944-08-17 1945-04-21", """
 1942-07-07 50.60 37.80 Re-formed for Case Blue, driving on Voronezh
 1942-07-09 51.66 39.20 Voronezh reached
 1942-08-23 49.90 43.00 6th Army to the Volga; HQ Starobelsk
@@ -78,12 +82,14 @@ F("ag-b", "Army Group B", "X", "DEU", "army group", "Fedor von Bock 1939-10-12 1
 1945-04-01 51.50 8.30 Encircled in the Ruhr Pocket
 1945-04-18 51.25 6.80 Ruhr pocket surrenders; Model dies 21 April
 """),
-F("ag-c", "Army Group C", "X", "DEU", "army group", "Wilhelm von Leeb 1939-08-26 1940-10-20; Albert Kesselring 1943-11-21 1945-03-09; Heinrich von Vietinghoff 1945-03-10 1945-05-02", """
+F("ag-c", "Army Group C (1939-40)", "X", "DEU", "army group", "Wilhelm von Leeb 1939-08-26 1940-10-20", """
 1939-09-01 49.20 7.50 Holds the West Wall during Poland campaign
 1940-05-10 48.80 7.70 Pins the Maginot Line
 1940-06-15 48.30 7.70 Operation Tiger and Kleiner Bär break the Maginot Line
 1940-06-22 48.40 6.50 Lorraine/Alsace forces trapped
 1940-10-20 50.00 8.30 Becomes Army Group North in the east (1941)
+"""),
+F("ag-c-1943", "Army Group C (Italy 1943-45)", "X", "DEU", "army group", "Albert Kesselring 1943-11-21 1945-03-09; Heinrich von Vietinghoff 1945-03-10 1945-05-02", """
 1943-11-21 41.90 12.50 Re-formed in Italy as Commander South-West
 1944-01-22 41.50 12.70 Anzio landing contained; Gustav Line
 1944-05-25 41.80 13.20 Gustav Line broken; retreat north of Rome

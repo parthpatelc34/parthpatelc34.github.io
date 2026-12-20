@@ -96,12 +96,14 @@ F("de-4th-panzer-army", "4th Panzer Army (Panzer Group 4)", "Erich Hoepner 1941-
 1945-04-16 51.50 14.60 Neisse; Spremberg
 1945-05-08 50.80 14.10 Surrenders near Dresden/Bohemia
 """),
-F("de-5th-panzer-army", "5th Panzer Army", "Hans-Jürgen von Arnim 1942-12-08 1943-03-09; Gustav von Vaerst 1943-03-09 1943-05-09; Leo Geyr von Schweppenburg 1944-01-24 1944-07-05; Heinrich Eberbach 1944-07-05 1944-08-09; Josef Dietrich 1944-08-09 1944-09-09; Hasso von Manteuffel 1944-09-10 1945-03-08; Josef Harpe 1945-03-09 1945-04-17", """
+F("de-5th-panzer-army", "5th Panzer Army (Tunisia)", "Hans-Jürgen von Arnim 1942-12-08 1943-03-09; Gustav von Vaerst 1943-03-09 1943-05-09", """
 1942-12-08 36.80 10.18 Formed in Tunisia
 1943-02-14 35.20 9.20 Sidi Bou Zid / Kasserine
 1943-02-26 36.70 9.40 Operation Ochsenkopf
 1943-04-25 36.90 9.90 Longstop Hill; Bizerte-Tunis perimeter
 1943-05-09 37.10 10.20 Surrenders at Bizerte
+"""),
+F("de-5th-panzer-army-1944", "5th Panzer Army (1944-45)", "Leo Geyr von Schweppenburg 1944-01-24 1944-07-05; Heinrich Eberbach 1944-07-05 1944-08-09; Josef Dietrich 1944-08-09 1944-09-09; Hasso von Manteuffel 1944-09-10 1945-03-08; Josef Harpe 1945-03-09 1945-04-17", """
 1944-01-24 49.40 1.10 Re-formed as Panzer Group West
 1944-06-10 49.15 -0.40 Caen front
 1944-07-18 49.10 -0.25 Goodwood
@@ -332,10 +334,12 @@ F("de-1st-parachute-army", "1st Parachute Army", "Kurt Student 1944-09-04 1944-1
 1945-04-20 52.80 8.80 North German plain; Bremen
 1945-05-04 53.50 9.00 Surrenders
 """),
-F("de-10th-army", "10th Army", "Walter von Reichenau 1939-08-15 1939-10-10; Heinrich von Vietinghoff 1943-08-22 1944-10-23; Traugott Herr 1945-02-15 1945-05-02", """
+F("de-10th-army", "10th Army (1939)", "Walter von Reichenau 1939-08-15 1939-10-10", """
 1939-09-01 51.00 18.70 Poland: main thrust from Silesia
 1939-09-08 52.10 20.80 Reaches Warsaw outskirts
 1939-09-18 52.20 20.10 Bzura
+"""),
+F("de-10th-army-1943", "10th Army (Italy 1943-45)", "Heinrich von Vietinghoff 1943-08-22 1944-10-23; Traugott Herr 1945-02-15 1945-05-02", """
 1943-08-22 40.70 15.30 Formed in southern Italy
 1943-09-09 40.50 14.95 Salerno counterattack
 1943-10-12 41.10 14.20 Volturno line
@@ -349,10 +353,12 @@ F("de-10th-army", "10th Army", "Walter von Reichenau 1939-08-15 1939-10-10; Hein
 1945-04-15 44.60 11.80 Argenta Gap
 1945-05-02 45.90 12.40 Surrenders
 """),
-F("de-14th-army", "14th Army", "Wilhelm List 1939-08-26 1939-10-13; Eberhard von Mackensen 1943-11-21 1944-06-05; Joachim Lemelsen 1944-06-05 1945-02-15", """
+F("de-14th-army", "14th Army (1939)", "Wilhelm List 1939-08-26 1939-10-13", """
 1939-09-01 49.60 19.80 Poland from Slovakia
 1939-09-06 50.06 19.94 Kraków
 1939-09-14 49.84 24.03 Lwów siege
+"""),
+F("de-14th-army-1943", "14th Army (Italy 1943-45)", "Eberhard von Mackensen 1943-11-21 1944-06-05; Joachim Lemelsen 1944-06-05 1945-02-15", """
 1943-11-21 45.40 10.90 Formed in northern Italy
 1944-02-16 41.50 12.65 Anzio counteroffensive
 1944-05-25 41.70 12.80 Breakout at Anzio
@@ -362,21 +368,26 @@ F("de-14th-army", "14th Army", "Wilhelm List 1939-08-26 1939-10-13; Eberhard von
 1945-04-20 44.50 11.00 Po valley collapse
 1945-05-02 45.80 10.90 Surrenders
 """),
-F("de-12th-army", "12th Army", "Wilhelm List 1939-10-13 1941-10-15; Walther Wenck 1945-04-10 1945-05-07", """
+F("de-12th-army", "12th Army (1939-42)", "Wilhelm List 1939-10-13 1941-10-15; Walter Kuntze 1941-10-29 1942-08-08; Alexander Löhr 1942-08-08 1942-12-31", """
 1940-05-10 50.00 6.00 Ardennes behind Kleist
 1940-06-10 49.10 4.00 Champagne
 1941-04-06 41.80 23.10 Invasion of Greece and Yugoslavia from Bulgaria
 1941-04-09 40.64 22.94 Salonika
 1941-04-27 37.98 23.73 Athens
-1941-06-01 37.98 23.73 Occupation, then Army Group E (1943)
+1941-06-01 37.98 23.73 Occupation of Greece (Wehrmacht Commander South-East)
+1942-12-31 40.64 22.94 HQ Salonika; upgraded to Army Group E on 1 January 1943
+"""),
+F("de-12th-army-1945", "12th Army (1945)", "Walther Wenck 1945-04-10 1945-05-07", """
 1945-04-10 52.10 11.70 Re-formed on the Elbe
 1945-04-28 52.30 12.90 Relief attack toward Berlin and Potsdam
 1945-05-01 52.20 12.60 Holds corridor for 9th Army
 1945-05-07 52.60 12.00 Surrenders to Americans at Tangermünde
 """),
-F("de-8th-army", "8th Army", "Johannes Blaskowitz 1939-09-01 1939-10-20; Otto Wöhler 1943-08-22 1944-12-22; Hans Kreysing 1944-12-28 1945-05-08", """
+F("de-8th-army", "8th Army (1939)", "Johannes Blaskowitz 1939-09-01 1939-10-20", """
 1939-09-01 51.40 17.90 Poland: Kalisz–Łódź
 1939-09-14 52.20 19.50 Bzura
+"""),
+F("de-8th-army-1943", "8th Army (1943-45)", "Otto Wöhler 1943-08-22 1944-12-22; Hans Kreysing 1944-12-28 1945-05-08", """
 1943-08-22 49.99 36.23 Ex Armee-Abteilung Kempf; Kharkov
 1943-10-01 49.00 32.00 Dnieper bend
 1944-02-17 49.30 31.40 Korsun–Cherkassy

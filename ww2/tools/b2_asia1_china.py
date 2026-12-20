@@ -9,7 +9,7 @@ CI = 'Operation Ichi-Go'
 b('Battle of Nankou', '1937-08-08', '1937-08-26', 40.25, 116.13, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
   'Tang Enbo', 'Itagaki Seishiro', 60000, 70000, {'t': 33000}, {'t': 15000},
   'Japanese capture Nankou pass', 'Chinese troops held the Nankou pass north-west of Beiping for nearly three weeks. Its loss opened Chahar and Suiyuan to the Japanese and the Kwantung Army.')
-b('Battle of Xinkou', '1937-10-13', '1937-11-02', 38.6, 112.75, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
+b('Battle of Xinkou', '1937-10-11', '1937-11-05', 38.6, 112.75, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
   'Wei Lihuang;Yan Xishan;Zhu De', 'Itagaki Seishiro', 280000, 140000, {'t': 100000}, {'t': [20000, 30000]},
   'Japanese breakthrough after heavy fighting', 'The bloodiest battle of the Taiyuan campaign, with Nationalist and Communist forces cooperating. Its collapse led to the fall of Taiyuan and Japanese control of northern Shanxi.')
 b('Battle of Niangziguan', '1937-10-11', '1937-10-26', 37.97, 113.87, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
@@ -21,7 +21,7 @@ b('Battle of Yangmingbao', '1937-10-19', '1937-10-19', 39.15, 112.9, 'C', SJ, 'A
 b('Battle of Taiyuan', '1937-09-01', '1937-11-09', 37.87, 112.55, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
   'Yan Xishan;Wei Lihuang', 'Itagaki Seishiro', 580000, 140000, {'t': 100000}, {'t': 30000},
   'Taiyuan falls', 'Capture of the Shanxi provincial capital, ending large-scale conventional resistance in north China. Communist guerrilla bases later grew in the Shanxi mountains behind Japanese lines.', wt='Battle of Taiyuan (1937)', n='Fall of Taiyuan')
-b('Battle of Sihang Warehouse', '1937-10-26', '1937-11-01', 31.24, 121.47, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
+b('Battle of Sihang Warehouse', '1937-10-27', '1937-10-31', 31.24, 121.47, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
   'Xie Jinyuan;Yang Ruifu', '', 414, None, {'k': 10, 'w': 37}, {'t': 200},
   'Defenders withdraw into the International Settlement', 'The \"Eight Hundred Heroes\" held a warehouse in Shanghai in view of the foreign concessions. The stand covered the Chinese retreat and was a major propaganda victory.')
 b('Battle of Luodian', '1937-08-23', '1937-09-30', 31.42, 121.33, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
@@ -30,8 +30,8 @@ b('Battle of Luodian', '1937-08-23', '1937-09-30', 31.42, 121.33, 'C', SJ, 'X', 
 b('Battle of Taierzhuang campaign: Linyi', '1938-02-21', '1938-03-29', 35.1, 118.35, 'C', SJ, 'A', 'battle', 'CHN', 'JPN',
   'Pang Bingxun;Zhang Zizhong', 'Itagaki Seishiro', None, None, None, None,
   'Japanese 5th Division held off', 'Chinese defense of Linyi prevented the Japanese 5th Division from linking with the 10th Division. This set up the Chinese victory at Taierzhuang.', wt='Battle of Linyi', n='Battle of Linyi')
-b('Battle of Lanfeng', '1938-05-21', '1938-06-01', 34.85, 114.85, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
-  'Xue Yue;Gui Yongqing', 'Doihara Kenji', 150000, 20000, None, None,
+b('Battle of Lanfeng', '1938-05-20', '1938-06-10', 34.85, 114.85, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
+  'Xue Yue;Gui Yongqing', 'Doihara Kenji', None, 20000, None, None,
   'Chinese fail to destroy 14th Division', 'A Chinese attempt to trap Doihara\'s 14th Division in eastern Henan failed. The defeat led to the breaching of the Yellow River dikes.')
 b('1938 Yellow River flood', '1938-06-09', '1938-06-30', 34.9, 113.65, 'C', SJ, 'A', 'operation', 'CHN', 'JPN',
   'Chiang Kai-shek;Shang Zhen', '', None, None, None, None,
@@ -48,11 +48,11 @@ b('Battle of Kunlun Pass campaign: Southern Guangxi', '1939-11-15', '1940-11-30'
 b('1939–40 Winter Offensive', '1939-11-26', '1940-04-01', 30.6, 114.3, 'C', SJ, 'X', 'operation', 'CHN', 'JPN',
   'Chiang Kai-shek;Chen Cheng', 'Okamura Yasuji', None, None, {'t': [50000, 75000]}, {'t': [8000, 20000]},
   'Chinese general offensive fails', 'China\'s largest offensive of the war, launched on several fronts at once. It made little ground and showed the limits of the Chinese army\'s offensive capacity.', wt='1939–40 Winter Offensive')
-b('Battle of Suixian–Zaoyang', '1939-05-01', '1939-05-24', 31.85, 113.0, 'C', SJ, 'A', 'battle', 'CHN', 'JPN',
-  'Li Zongren', 'Okamura Yasuji', 200000, 110000, {'t': 28000}, {'t': 13000},
+b('Battle of Suixian–Zaoyang', '1939-04-20', '1939-05-24', 31.85, 113.0, 'C', SJ, 'A', 'battle', 'CHN', 'JPN',
+  'Li Zongren', 'Okamura Yasuji', 220000, 113000, {'t': 28000}, {'t': [2468, 21450]},
   'Japanese withdraw to start lines', 'Japan\'s Eleventh Army tried to destroy the Fifth War Zone in Hubei. It was forced back, and both sides returned roughly to their positions.', wt='Battle of Suixian–Zaoyang')
-b('Battle of Wuyuan', '1940-03-16', '1940-04-01', 41.1, 108.27, 'C', SJ, 'A', 'battle', 'CHN', 'JPN',
-  'Fu Zuoyi', 'Mizuno Takeshi', None, None, None, {'t': 3000},
+b('Battle of Wuyuan', '1940-03-16', '1940-04-03', 41.1, 108.27, 'C', SJ, 'A', 'battle', 'CHN', 'JPN',
+  'Fu Zuoyi', 'Mizuno Takeshi', None, None, None, None,
   'Chinese recapture Wuyuan in Suiyuan', 'Fu Zuoyi\'s troops retook Wuyuan, killing the local Japanese commander. It was one of few Chinese victories in Inner Mongolia.')
 b('Battle of South Shanxi', '1941-05-07', '1941-06-15', 35.2, 111.7, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
   'Wei Lihuang', 'Tada Hayao', 180000, 100000, {'k': 42000, 'c': 35000}, {'t': 3000},
@@ -200,7 +200,7 @@ b('Bombing of Chongqing: Wuhan bombing of Guangzhou', '1938-05-28', '1938-06-30'
   '', '', None, None, None, None,
   'Guangzhou heavily bombed', 'A sustained Japanese bombing campaign against Canton\'s civilian districts. International outrage led the League of Nations to condemn the raids.', civ=[1000, 1500], wt='Bombing of Guangzhou', n='Bombing of Guangzhou')
 b('Panay incident', '1937-12-12', '1937-12-12', 31.7, 118.1, 'C', SJ, 'X', 'naval', 'USA', 'JPN',
-  'James J. Hughes', 'Kanichi Okumiya', 1, 24, {'k': 3, 'w': 48}, None,
+  'James J. Hughes', 'Kanichi Okumiya', 1, 13, {'k': 3, 'w': 48}, None,
   'US gunboat sunk; Japan apologises', 'Japanese naval aircraft sank USS Panay on the Yangtze above Nanjing. Japan paid an indemnity and war was avoided, but US opinion hardened.')
 b('Battle of West Hubei: Shipai', '1943-05-28', '1943-06-03', 30.8, 111.2, 'C', SJ, 'A', 'battle', 'CHN', 'JPN',
   'Hu Lien', 'Yokoyama Isamu', 10000, None, None, None,

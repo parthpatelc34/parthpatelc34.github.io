@@ -178,9 +178,17 @@ def deaths(d):
     m = re.search(r'(?:killing|killed) ' + NUMRX + r' ', d)
     if m: return num(m.group(1))
     return None
+ATK = re.compile(r'\bby (?:the )?(?:German |Italian |Japanese |Soviet |American |British |Royal Navy |Dutch |Free French |Polish |Finnish |Vichy French )?(?:submarine |U-boat |destroyer |cruiser |aircraft of |motor torpedo boats? )?((?:U|I|RO|Ro)-\d{1,4}|(?:HMS|USS|HNLMS|ORP|HMAS|HMCS|IJN) [A-Z][\w\-]+(?: [A-Z][\w\-]+)?|[A-Z][a-z]+ (?:\d+|[IVX]+)(?=[ ,.(])|\w+ aircraft|Luftwaffe|Regia Aeronautica|Fleet Air Arm|Royal Air Force|United States Army Air Forces|Kampfgeschwader \d+)')
+ATK2 = re.compile(r'\bby (?:the )?(?:German|Italian|Japanese|Soviet|Vichy French|French) (?:battleships?|battlecruisers?|heavy cruiser|light cruiser|cruiser|auxiliary cruiser|destroyers?|torpedo boats?|raider|commerce raider|pocket battleship|S-boats?|E-boats?) ([A-Z][a-zä-ü]+(?: [A-Z][a-zä-ü]+)?)')
+NOTATK = re.compile(r'(rescued|picked up|towed|taken in tow|escorted|scuttled|repatriated|captured and|salvaged|refloated|accompanied|survivors were \w+)\s*(?:\w+ ){0,3}$', re.I)
 def attacker(d):
-    m = re.search(r'\bby (?:the )?(?:German |Italian |Japanese |Soviet |American |British |Royal Navy |Dutch |Free French |Polish )?(?:submarine |U-boat |destroyer |cruiser |aircraft of |motor torpedo boats? )?((?:U|I|RO|Ro)-\d{1,4}|(?:HMS|USS|HNLMS|ORP|HMAS|HMCS|IJN) [A-Z][\w\-]+(?: [A-Z][\w\-]+)?|[A-Z][a-z]+ (?:\d+|[IVX]+)(?=[ ,.(])|\w+ aircraft|Luftwaffe|Regia Aeronautica|Fleet Air Arm|Royal Air Force|United States Army Air Forces|Kampfgeschwader \d+)', d)
-    return m.group(1) if m else None
+    best = None
+    for rx in (ATK2, ATK):
+        for m in rx.finditer(d):
+            if NOTATK.search(d[max(0, m.start() - 40):m.start()]): continue
+            if best is None or m.start() < best[0]: best = (m.start(), m.group(1))
+            break
+    return best[1] if best else None
 STYPE = re.compile(r'^(?:World War II: )?(?:The |A )?(?:[\d,]+ GRT )?([a-z][a-z\- ]{2,40}?)(?: \(|,| was| on | struck| ran| sank| foundered| collided| caught| had| exploded| broke| capsized| is| in | of )')
 ships = []; nwar = 0
 for f in sorted((RAW / 'wk').glob('List_of_shipwrecks_in_*.txt')):

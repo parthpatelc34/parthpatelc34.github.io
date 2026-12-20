@@ -9,12 +9,12 @@ B('Battle of Kollaa', '1939-12-07', '1940-03-13', (61.87, 32.1), 'E', WW, 'A', '
   'Woldemar Hägglund', 'Ivan Khabarov', None, None,
   'Finnish line holds until the armistice',
   'Finnish defenders held the Kollaa river line north of Lake Ladoga throughout the Winter War. Sniper Simo Häyhä made his reputation here.')
-B('Battle of Raate Road', '1940-01-01', '1940-01-08', (64.85, 29.0), 'E', WW, 'A', 'battle', 'FIN', 'SUN',
-  'Hjalmar Siilasvuo', 'Alexei Vinogradov', (6000, 25000), (L(k=402, w=606), L(k=[4674, 17500], c=[1300, 2100])),
+B('Battle of Raate Road', '1940-01-01', '1940-01-07', (64.85, 29.0), 'E', WW, 'A', 'battle', 'FIN', 'SUN',
+  'Hjalmar Siilasvuo', 'Alexei Vinogradov', (6000, [13962, 25000]), (L(k=402, w=618), L(k=[4674, 17500], c=[1300, 2100])),
   'Soviet 44th Division cut to pieces in forest',
   'Finnish ski troops split a road-bound Soviet division into isolated pockets ("motti") and destroyed them. Captured equipment armed the Finnish army for months.')
-B('Battle of Tolvajärvi', '1939-12-12', '1939-12-12', (62.27, 31.48), 'E', WW, 'A', 'battle', 'FIN', 'SUN',
-  'Paavo Talvela', 'Ivan Beljajev', (4000, 20000), (L(k=630), L(k=[1000, 4000])),
+B('Battle of Tolvajärvi', '1939-12-12', '1939-12-23', (62.27, 31.48), 'E', WW, 'A', 'battle', 'FIN', 'SUN',
+  'Paavo Talvela', 'Ivan Beljajev', (4000, 20000), (L(k=630), L(k=[4000, 5000])),
   'First major Finnish victory of the Winter War',
   'Finnish forces routed the Soviet 139th Division north of Lake Ladoga. The victory raised Finnish morale at a critical moment.')
 B('Battle of Taipale', '1939-12-06', '1940-03-13', (60.57, 30.42), 'E', WW, 'A', 'battle', 'FIN', 'SUN',

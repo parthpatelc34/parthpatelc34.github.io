@@ -98,6 +98,7 @@ VIEWS.ship = async (M, i) => {
   <div>${s.la != null ? '<div id="smap"></div>' : ''}${same.length ? `<h3 class="mt-m">Lost nearby within two days</h3><ul class="ticker">${same.slice(0, 30).map(x => `<li data-h="#ship/${x.i}"><i style="background:var(--ship)"></i><span>${esc(x.n)}</span><b>${esc(dshort(x.t0))}</b></li>`).join('')}</ul>` : ''}</div></div>`);
   if (s.la != null) miniMap($('#smap'), [...byAtt.filter(x => x.la != null && x !== s).map(x => ({la: x.la, lo: x.lo, c: 'var(--neu)', r: 3, n: x.n, h: '#ship/' + x.i})), {la: s.la, lo: s.lo, c: 'var(--ship)', r: 8, n: s.n, lab: s.n}], {pad: 6, labels: 1, line: false, h: 320});
   $$('#sp li[data-h]').forEach(li => li.onclick = () => location.hash = li.dataset.h);
+  loadFleet().then(() => { const v = D.FLN[fleetKey(D.S[i]?.n || '')]; if (v && location.hash === '#ship/' + i) M.insertAdjacentHTML('beforeend', section('sv', `<p>This ship's full service record: <a href="#vessel/${v.id}">${esc(v.n)} — ${esc(v.cl || v.r)}, ${esc(v.nv)}</a></p>`)); });
 };
 VIEWS.camp = async (M, q) => {
   const camps = await loadCamps(); const c = camps.find(x => x.q === q); if (!c) return VIEWS.notfound(M);
