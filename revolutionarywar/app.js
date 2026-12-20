@@ -42,6 +42,24 @@ const badge = w => `<span class="badge" style="background:${col(w)}">${esc(w ? (
 const totc = e => (e.c[0] || 0) + (e.c[1] || 0);
 const hasc = e => e.c[0] != null || e.c[1] != null;
 const allied = w => w === 'A' || w === 'F' || w === 'S' || w === 'N' || w === 'M';
+const TB = {P: 'Politics', D: 'Diplomacy', S: 'Society and economy', X: 'Espionage', N: 'Native nations'};
+const TBC = {P: 'var(--A)', D: 'var(--F)', S: 'var(--S)', X: 'var(--M)', N: 'var(--N)'};
+const precOf = e => e.la == null ? null : e.g === 2 ? 'state' : e.g ? 'county/region' : 'site';
+const CONF = {h: 'High confidence', m: 'Medium confidence', l: 'Low confidence'};
+const confTag = c => c ? `<span class="conf ${c}" title="How well sourced this record is">${CONF[c]}</span>` : '';
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
+function srcList(urls, label = 'Sources') {
+  if (!urls || !urls.length) return '';
+  return `<p class="note" style="margin:10px 0 0">${esc(label)}</p><ul class="srcs">${urls.map(u => `<li><a href="${esc(u)}" rel="noopener">${esc(host(u))}</a> <span class="muted">${esc(decodeURIComponent(u.replace(/^https?:\/\/[^/]+\/?/, '')).replace(/_/g, ' ').slice(0, 90))}</span></li>`).join('')}</ul>`;
+}
+const slugify = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+const forceSlug = f => slugify(f);
+const MVT = {march: 'March', retreat: 'Retreat', 'sea transport': 'By sea', encampment: 'Encampment', 'winter quarters': 'Winter quarters', 'river crossing': 'River crossing', pursuit: 'Pursuit'};
+function legHtml(m) {
+  const when = m.e > m.s ? `${fmtDate(m.s, {short: true})} – ${fmtDate(m.e, {short: true})}` : fmtDate(m.s);
+  const route = m.ty === 'encampment' || m.ty === 'winter quarters' ? esc(m.tp || m.fp || '') : `${esc(m.fp || '?')} → ${esc(m.tp || '?')}`;
+  return `<b>${esc(m.f)}</b><br>${esc(MVT[m.ty] || m.ty || '')}: ${route}<br>${esc(when)}${m.n ? ' · about ' + fmt(m.n) + ' men' : ''}`;
+}
 
 /* ---------------- map ---------------- */
 const VIEWS = {
@@ -61,6 +79,7 @@ class WarMap {
     this.g = this.svg.append('g');
     this.gBase = this.g.append('g');
     this.gOver = this.g.append('g');
+    this.gMv = this.g.append('g');
     this.gEv = this.g.append('g');
     this.gLab = this.g.append('g');
     this.tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
@@ -109,6 +128,7 @@ class WarMap {
     this.svg.attr('viewBox', `0 0 ${w} ${h}`);
     this.drawBase();
     this.draw();
+    if (this.onLayout) this.onLayout();
     this.fit(this.cur || this.home, false);
   }
   async base() {
@@ -180,7 +200,30 @@ class WarMap {
     const k = this.k || 1, o = this.evopt || {};
     this.gEv.selectAll('circle.ev').attr('r', e => this.rad(e) / k * Math.min(2.2, Math.pow(k, .3)) * (o.big && o.big(e) ? 1.5 : 1));
     this.gLab.selectAll('text.lbl').style('font-size', 11 / k + 'px').style('stroke-width', 3 / k + 'px').style('opacity', k > 6 ? 0 : 1);
+    this.gMv.selectAll('.mvp').attr('d', d => d3.symbol(d3.symbolSquare, (d.big ? 90 : 48) / (k * k) * Math.min(4, Math.pow(k, .6)))());
+    this.gMv.selectAll('text.mvl').attr('x', d => d._x + 8 / k).attr('y', d => d._y - 6 / k).style('font-size', 11 / k + 'px').style('stroke-width', 3 / k + 'px');
     this.gLab.selectAll('text.evl').attr('x', e => e._x + 9 / k).attr('y', e => e._y + 4 / k).style('font-size', 12 / k + 'px').style('stroke-width', 3.5 / k + 'px');
+  }
+  /* troop movements: legs as lines, forces as squares */
+  setMoves(legs, pts, opt = {}) {
+    const pr = this.proj, g = this.gMv;
+    g.selectAll('*').remove();
+    if (!pr) return;
+    const xy = p => pr([p[1], p[0]]);
+    g.selectAll('path.mv').data(legs.filter(m => m.a && m.b)).join('path').attr('class', m => 'mv ' + (m.ty === 'sea transport' ? 'sea' : m.ty === 'retreat' ? 'ret' : ''))
+      .attr('d', m => { const a = xy(m.a), b = xy(m.b); return `M${a}L${b}`; }).style('stroke', m => col(m.sd)).style('opacity', opt.fade ? (m => opt.fade(m)) : null)
+      .on('mouseenter mousemove', (ev, m) => this.showTipHtml(ev, legHtml(m))).on('mouseleave', () => this.tip.style('display', 'none'))
+      .on('click', (ev, m) => go('march/' + forceSlug(m.f)));
+    for (const p of pts) { const q = xy(p.at); p._x = q[0]; p._y = q[1]; }
+    g.selectAll('path.mvp').data(pts).join('path').attr('class', 'mvp').attr('transform', p => `translate(${p._x},${p._y})`).style('fill', p => col(p.sd))
+      .on('mouseenter mousemove', (ev, p) => this.showTipHtml(ev, `<b>${esc(p.f)}</b>${p.cmd ? '<br>' + esc(p.cmd) : ''}<br>${esc(p.txt || '')}`)).on('mouseleave', () => this.tip.style('display', 'none'))
+      .on('click', (ev, p) => (opt.click || (p => go('march/' + forceSlug(p.f))))(p));
+    g.selectAll('text.mvl').data(pts.filter(p => p.label)).join('text').attr('class', 'mvl').text(p => p.label);
+    this.rescale();
+  }
+  showTipHtml(ev, html) {
+    const r = this.el.getBoundingClientRect();
+    this.tip.style('display', 'block').html(html).style('left', Math.min(ev.clientX - r.left + 12, r.width - 270) + 'px').style('top', (ev.clientY - r.top + 14) + 'px');
   }
   showTip(ev, e) {
     const r = this.el.getBoundingClientRect();
@@ -222,7 +265,7 @@ async function route() {
   const [view, ...rest] = h.split('/');
   const arg = rest.join('/');
   cleanup.forEach(f => f()); cleanup = [];
-  const navKey = {battle: 'battles', campaign: 'campaigns', person: 'people', unit: 'units', ship: 'navy', story: 'stories'}[view] || view;
+  const navKey = {battle: 'battles', campaign: 'campaigns', person: 'people', unit: 'units', ship: 'navy', story: 'stories', march: 'marches', fort: 'forts', rec: 'home'}[view] || view;
   $$('nav a').forEach(a => a.getAttribute('href') === '#' + navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const fn = ROUTES[view] || ROUTES.war;
   const same = curView === view && view === 'war';
@@ -280,7 +323,7 @@ function stackChart(el, data, keys, opt = {}) {
 function keysHtml(list) { return `<div class="keys">${list.map(([c, t]) => `<span><i style="background:${c}"></i>${esc(t)}</span>`).join('')}</div>`; }
 const WINKEYS = [['var(--A)', 'American victory'], ['var(--B)', 'British victory'], ['var(--F)', 'French'], ['var(--S)', 'Spanish'], ['var(--N)', 'Dutch'], ['var(--M)', 'Mysorean'], ['var(--I)', 'Inconclusive'], ['var(--U)', 'Unclear']];
 function evRow(e) {
-  return `<tr class="click" data-h="battle/${e.id}"><td>${esc(fmtRange(e))}</td><td><a href="#battle/${e.id}">${esc(e.n)}</a><br><small class="muted">${esc(e.k)}${e.pl ? ' · ' + esc(e.pl) : ''}</small></td><td><span class="dot" style="background:${col(e.w)}"></span>${esc(e.w ? (e.w === 'I' ? 'Inconclusive' : SIDE[e.w]) : '—')}</td><td class="n">${fmt(e.f[0])}</td><td class="n">${fmt(e.f[1])}</td><td class="n">${fmt(e.c[0])}</td><td class="n">${fmt(e.c[1])}</td></tr>`;
+  return `<tr class="click" data-h="battle/${e.id}"><td>${esc(fmtRange(e))}</td><td><a href="#battle/${e.id}">${esc(e.n)}</a><br><small class="muted">${esc(e.k)}${e.pl ? ' · ' + esc(e.pl) : ''}${e.cf === 'l' ? ' · low confidence' : ''}</small></td><td><span class="dot" style="background:${col(e.w)}"></span>${esc(e.w ? (e.w === 'I' ? 'Inconclusive' : SIDE[e.w]) : '—')}</td><td class="n">${fmt(e.f[0])}</td><td class="n">${fmt(e.f[1])}</td><td class="n">${fmt(e.c[0])}</td><td class="n">${fmt(e.c[1])}</td></tr>`;
 }
 const EVCOLS = [
   {h: 'Date', k: 'd', v: e => e.s, s: 1}, {h: 'Event', k: 'n', v: e => e.n.toLowerCase(), s: 1}, {h: 'Victor', k: 'w', v: e => e.w || 'Z', s: 1},
@@ -304,22 +347,30 @@ ROUTES.war = async function (arg, same) {
       <div class="ctl"><button id="wplay" aria-pressed="false">Play</button>
         <select id="wreg" aria-label="Map area"><option value="colonies">Thirteen colonies</option><option value="north">The North</option><option value="south">The South</option><option value="na">North America and the Caribbean</option><option value="world">The whole world</option><option value="follow">Follow the action</option></select>
         <select id="wspd" aria-label="Speed"><option value="2">1 week/sec</option><option value="8" selected>1 month/sec</option><option value="30">4 months/sec</option></select>
-        <button id="wprev" aria-label="Previous event">◀</button><button id="wnext" aria-label="Next event">▶</button></div>
+        <button id="wprev" aria-label="Previous event">◀</button><button id="wnext" aria-label="Next event">▶</button>
+        <label title="Show where the main armies and fleets were"><input type="checkbox" id="wmv" checked> Armies</label></div>
       <div id="wmap"></div>
       <svg id="hist" role="slider" aria-label="Date" tabindex="0"></svg>
       <p class="note">Drag along the chart to move through the war; each bar is one month of fighting, coloured by who won. Arrow keys step a week.</p>
       ${keysHtml(WINKEYS.slice(0, 7))}
-      <p class="note">Circle size shows total casualties where known. Bright circles are under way; faded ones are past.</p>
+      <p class="note">Circle size shows total casualties where known. Bright circles are under way; faded ones are past. Squares are armies and fleets (<a href="#marches">marches and camps</a>), with their routes over the past month: solid by land, dashed by sea.</p>
     </div>
     <div>
       <section class="panel"><h3>So far</h3><div class="figs" id="wfigs" style="margin:6px 0"></div></section>
       <section class="panel"><h3 id="wnowh">This month</h3><ul class="ticker" id="wnow"></ul></section>
+      <section class="panel"><h3>Home front</h3><p class="note">Politics, diplomacy, society and spies in the past six weeks. <a href="#home">All of it</a>.</p><ul class="ticker" id="whome"></ul></section>
       <section class="panel"><h3>Headlines</h3><p class="note">Congress, diplomacy and the armies, from the milestones list.</p><ul class="news" id="wnews"></ul></section>
       <section class="panel"><h3>Guided stories</h3><p>Scroll through a campaign with the map following along: <a href="#stories">all stories</a>.</p></section>
     </div>
   </div>`;
   const map = await new WarMap($('#wmap')).init();
-  const miles = await get('milestones.json').catch(() => []);
+  const [miles] = await Promise.all([get('milestones.json').catch(() => []), loadMoves(), loadSoc()]);
+  const paintMoves = () => {
+    if (!$('#wmv') || !$('#wmv').checked) { map.setMoves([], []); return; }
+    const legs = D.moves.filter(m => m.s <= t && m.e >= t - 30 && m.ty !== 'encampment' && m.ty !== 'winter quarters');
+    map.setMoves(legs, forcesAt(t), {fade: m => 0.25 + 0.65 * Math.max(0, 1 - (t - m.e) / 30)});
+  };
+
   const MS = miles.map(m => ({d: m.d, t: dayOf(m.d), tx: m.t, k: m.k})).sort((a, b) => a.t - b.t);
   let t = arg ? dayOf(arg) : dayOf('1775-04-19'), playing = false, raf = 0, last = 0, region = 'colonies';
   const hist = d3.select('#hist');
@@ -370,9 +421,12 @@ ROUTES.war = async function (arg, same) {
     const won = k => shown.filter(e => e.w === k).length;
     const sumc = i => d3.sum(shown, e => e.c[i] || 0);
     $('#wfigs').innerHTML = [[shown.length, 'actions'], [won('A'), 'American victories'], [won('B'), 'British victories'], [shown.filter(e => 'FSNM'.includes(e.w || 'x')).length, 'French, Spanish, Dutch or Mysorean'], [sumc(0), 'allied casualties*'], [sumc(1), 'British casualties*']]
-      .map(([v, l]) => `<div class="fig"><b>${fmt(v)}</b><span>${l}</span></div>`).join('') + '<p class="note" style="grid-column:1/-1;margin:0">*Killed, wounded, captured and missing, summed where the battle articles give figures.</p>';
+      .map(([v, l]) => `<div class="fig"><b>${fmt(v)}</b><span>${l}</span></div>`).join('') + '<p class="note" style="grid-column:1/-1;margin:0">*Killed, wounded, captured and missing, summed where the sources give figures.</p>';
     const near = MS.filter(m => m.t <= t).slice(-6).reverse();
     $('#wnews').innerHTML = near.map((m, i) => `<li class="${i === 0 && t - m.t < 45 ? 'cur' : ''}"><b>${esc(fmtDate(m.t, {short: true}))}</b><span>${esc(m.tx)}</span></li>`).join('') || '<li><b></b><span class="muted">—</span></li>';
+    paintMoves();
+    const hf = D.soc.filter(x => x.s != null && x.s <= t && x.s > t - 45 && x.p === 'd').slice(-8).reverse();
+    $('#whome').innerHTML = hf.map(x => `<li data-id="${esc(x.id)}"><i class="dot" style="background:${TBC[x.tb]}"></i><span>${esc(x.n)} <small>· ${esc(TB[x.tb])}</small></span><b>${fmtDate(x.s, {short: true, noyear: true})}</b></li>`).join('') || '<li><span></span><span class="muted">Nothing recorded in the past six weeks.</span></li>';
     paintCursor();
     if (region === 'follow' && now.length) { const b = bboxOf(now.slice(0, 6), 1.4); map.fit(b, true); }
   }
@@ -396,10 +450,13 @@ ROUTES.war = async function (arg, same) {
     map.home = v; map.fit(v, true); set(t);
   };
   $('#wnow').onclick = ev => { const li = ev.target.closest('li[data-id]'); if (li) go('battle/' + li.dataset.id); };
+  $('#whome').onclick = ev => { const li = ev.target.closest('li[data-id]'); if (li) go('rec/' + li.dataset.id); };
+  $('#wmv').onchange = () => paintMoves();
   cleanup.push(stop);
   warState = {set: (x) => set(x)};
   cleanup.push(() => { warState = null; });
   drawHist(); set(t);
+  map.onLayout = () => paintMoves();
 };
 
 /* ---------------- battles ---------------- */
@@ -408,20 +465,23 @@ ROUTES.battles = async function () {
   const years = [...new Set(EV.map(e => yearOf(e.s)))].sort();
   const kinds = [...new Set(EV.map(e => e.k))].sort();
   MAIN.innerHTML = `<p class="kicker">Battles</p><h1>Every action in the data</h1>
-  <p class="lede">${EV.length} battles, sieges, raids, captures, massacres, expeditions and naval actions, each with its own Wikipedia article. Click a row or a circle to open it.</p>
+  <p class="lede">${EV.filter(e => e.k !== 'Campaign').length.toLocaleString()} battles, skirmishes, raids, sieges, ambushes, captures, massacres and naval actions. ${EV.filter(e => e.src !== 'u').length} have their own Wikipedia article; the rest come from the research dataset's state lists, regional histories and naval records. Click a row or a circle to open it.</p>
   <div class="ctl"><input id="bq" type="search" placeholder="Filter by name or place" aria-label="Filter battles">
   <select id="bth" aria-label="Theater"><option value="">All theaters</option>${Object.entries(D.th).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
   <select id="byr" aria-label="Year"><option value="">All years</option>${years.map(y => `<option>${y}</option>`).join('')}</select>
   <select id="bkd" aria-label="Kind"><option value="">All kinds</option>${kinds.map(k => `<option>${k}</option>`).join('')}</select>
   <select id="bwn" aria-label="Victor"><option value="">Any victor</option>${Object.entries(SIDE).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
-  <select id="bnv" aria-label="Land or sea"><option value="">Land and sea</option><option value="0">Land</option><option value="1">Naval</option></select></div>
+  <select id="bnv" aria-label="Land or sea"><option value="">Land and sea</option><option value="0">Land</option><option value="1">Naval</option></select>
+  <select id="bcf" aria-label="Confidence"><option value="">Any confidence</option><option value="h">High confidence</option><option value="hm">High or medium</option><option value="l">Low confidence</option></select>
+  <select id="bsr" aria-label="Source"><option value="">All sources</option><option value="b">With a Wikipedia article</option><option value="u">Research dataset only</option><option value="fl">With Founders letters</option></select></div>
   <p class="note" id="bn2"></p>
   <div class="split"><div id="btab"></div><div><div class="mapcol"><div id="bmap"></div>${keysHtml(WINKEYS)}</div></div></div>`;
   const map = await new WarMap($('#bmap')).init();
   const tab = evTable($('#btab'), EV);
   function apply() {
-    const q = $('#bq').value.trim().toLowerCase(), th = $('#bth').value, yr = $('#byr').value, kd = $('#bkd').value, wn = $('#bwn').value, nv = $('#bnv').value;
-    const r = EV.filter(e => (!q || (e.n + ' ' + (e.pl || '')).toLowerCase().includes(q)) && (!th || e.th === th) && (!yr || yearOf(e.s) == yr) && (!kd || e.k === kd) && (!wn || (e.w || 'U') === wn) && (nv === '' || e.nv == nv));
+    const q = $('#bq').value.trim().toLowerCase(), th = $('#bth').value, yr = $('#byr').value, kd = $('#bkd').value, wn = $('#bwn').value, nv = $('#bnv').value, cf = $('#bcf').value, sr = $('#bsr').value;
+    const r = EV.filter(e => (!q || (e.n + ' ' + (e.pl || '')).toLowerCase().includes(q)) && (!th || e.th === th) && (!yr || yearOf(e.s) == yr) && (!kd || e.k === kd) && (!wn || (e.w || 'U') === wn) && (nv === '' || e.nv == nv)
+      && (!cf || (e.cf && cf.includes(e.cf))) && (!sr || (sr === 'fl' ? e.fl : sr === 'u' ? e.src === 'u' : e.src !== 'u')));
     tab.set(r);
     $('#bn2').textContent = `${r.length} shown · ${r.filter(e => e.la == null).length} without a position`;
     map.setEvents(r);
@@ -439,6 +499,32 @@ async function loadDetails() { return D.det || (D.det = await get('battles.json'
 async function loadPeople() { return D.people || (D.people = await get('people.json').catch(() => [])); }
 async function loadUnits() { return D.units || (D.units = await get('units.json').catch(() => [])); }
 async function loadShips() { return D.ships || (D.ships = await get('ships.json').catch(() => [])); }
+async function loadMoves() {
+  if (D.moves) return D.moves;
+  D.moves = await get('moves.json').catch(() => []);
+  D.forces = [...d3.group(D.moves, m => m.f)].map(([f, legs]) => ({f, id: forceSlug(f), legs, sd: d3.greatest(d3.rollups(legs, v => v.length, m => m.sd), x => x[1])[0], s: d3.min(legs, m => m.s), e: d3.max(legs, m => m.e), cmd: [...new Set(legs.map(m => m.cmd).filter(Boolean))]}));
+  D.forceid = Object.fromEntries(D.forces.map(x => [x.id, x]));
+  return D.moves;
+}
+async function loadForts() { return D.forts || (D.forts = await get('forts.json').catch(() => [])); }
+async function loadSoc() { if (!D.soc) { D.soc = await get('society.json').catch(() => []); D.socid = Object.fromEntries(D.soc.map(x => [x.id, x])); } return D.soc; }
+async function loadLetters() { return D.letters || (D.letters = await get('letters.json').catch(() => ({}))); }
+/* where each force stood at day t: [{f, sd, at:[lat,lon], txt, leg}] */
+function forcesAt(t, maxAge = 75) {
+  const out = [];
+  for (const F of D.forces || []) {
+    if (F.s > t || F.e < t - maxAge) continue;
+    let cur = null;
+    for (const m of F.legs) if (m.s <= t && (!cur || m.s >= cur.s)) cur = m;
+    if (!cur) continue;
+    let at = cur.b || cur.a;
+    const moving = !['encampment', 'winter quarters'].includes(cur.ty) && cur.a && cur.b && t < cur.e + 1;
+    if (moving) { const f = Math.max(0, Math.min(1, (t - cur.s + 0.5) / (cur.e - cur.s + 1))); at = [cur.a[0] + (cur.b[0] - cur.a[0]) * f, cur.a[1] + (cur.b[1] - cur.a[1]) * f]; }
+    if (!at) continue;
+    out.push({f: F.f, sd: cur.sd, cmd: cur.cmd, at, leg: cur, txt: (moving ? (MVT[cur.ty] || cur.ty) + ' to ' + (cur.tp || '?') : 'At ' + (cur.tp || cur.fp || '?')) + (cur.e > cur.s ? '' : ''), big: F.legs.length > 25});
+  }
+  return out;
+}
 function personLink(t, label) {
   const p = D.pidx && D.pidx[t];
   return p ? `<a href="#person/${p.id}">${esc(label || p.n)}</a>` : esc(label || t);
@@ -447,27 +533,36 @@ function personLink(t, label) {
 ROUTES.battle = async function (id) {
   const e = D.evid[id];
   if (!e) { MAIN.innerHTML = `<h1>Not found</h1><p>No battle called “${esc(id)}”. <a href="#battles">See all battles</a>.</p>`; return; }
-  const [det] = await Promise.all([loadDetails(), loadPeople(), loadUnits(), loadShips()]);
+  const [det, , , , letters] = await Promise.all([loadDetails(), loadPeople(), loadUnits(), loadShips(), loadLetters(), loadForts()]);
   indexThings();
-  const d = det[id] || {};
+  const d = det[id] || {}, U = d.u || {};
+  const isWp = e.src !== 'u';
   const i = D.ev.indexOf(e);
   const prev = D.ev.slice(0, i).reverse().find(x => x.k !== 'Campaign'), next = D.ev.slice(i + 1).find(x => x.k !== 'Campaign');
   const camps = (e.cp || []).map(c => D.campid[c]).filter(Boolean);
-  const cmdHtml = k => (d.cmdl && d.cmdl[k] && d.cmdl[k].length ? d.cmdl[k].filter(([t]) => D.pidx[t]).map(([t, l]) => personLink(t, l)).join(', ') : '') ;
+  const cmdHtml = k => (d.cmdl && d.cmdl[k] && d.cmdl[k].length ? d.cmdl[k].filter(([t]) => D.pidx[t]).map(([t, l]) => personLink(t, l)).join(', ') : '');
   const cmdText = k => { const linked = cmdHtml(k); const all = (d.cmd && d.cmd[k] || []).join('; '); return linked ? linked + (all ? `<br><small class="muted">${esc(all)}</small>` : '') : esc(all) || '—'; };
-  const unitHtml = k => { const ls = (d.unitl && d.unitl[k] || []).map(([t, l]) => D.uidx[t] ? `<a href="#unit/${D.uidx[t].id}">${esc(l)}</a>` : D.sidx[t] ? `<a href="#ship/${D.sidx[t].id}">${esc(l)}</a>` : null).filter(Boolean); return ls.join(', '); };
+  const unitHtml = k => { const ls = (d.unitl && d.unitl[k] || []).map(([t, l]) => D.uidx[t] ? `<a href="#unit/${D.uidx[t].id}">${esc(l)}</a>` : D.sidx[t] ? `<a href="#ship/${D.sidx[t].id}">${esc(l)}</a>` : null).filter(Boolean); return [...new Set(ls)].join(', '); };
   const sideName = k => (e.sd[k] || '').split('').map(c => SIDEL[c]).filter(Boolean).join(', ') || '—';
   const wpurl = 'https://en.wikipedia.org/wiki/' + encodeURIComponent((d.t || '').replace(/ /g, '_'));
   const linkedUnits = [unitHtml(0), unitHtml(1)];
-  MAIN.innerHTML = `<div class="hero"><p class="kicker"><a href="#battles">Battles</a> · ${esc(e.k)} · ${esc(D.th[e.th] || '')}</p>
+  const forts = D.forts.filter(f => f.ev.includes(id));
+  const L = letters[id] || [];
+  const LC = L.filter(x => x[3] === 'c'), LP = L.filter(x => x[3] === 'p');
+  const letterList = ls => `<ul class="letters">${ls.map(([t, dt, p]) => `<li><b>${esc(dt ? fmtDate(dayOf(dt), {short: true}) : '')}</b><a href="https://founders.archives.gov/documents/${esc(p)}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`;
+  const VF = {ok: 'checked against a source and found correct', minor: 'checked: minor errors found', major: 'checked: major errors found (since corrected where the checker gave a source)', unver: 'checked, but no source could confirm it', unverifiable: 'checked, but no source could confirm it', 'minor errors': 'checked: minor errors found', 'major errors': 'checked: major errors found'};
+  const PREC = {site: 'at the site itself', 'county/region': 'at the centre of the town, county or region, not the exact site', state: 'only at the centre of the state'};
+  MAIN.innerHTML = `<div class="hero"><p class="kicker"><a href="#battles">Battles</a> · ${esc(e.k)} · ${esc(D.th[e.th] || '')}${confTag(e.cf)}</p>
     <h1>${esc(e.n)}</h1>
     <p>${esc(fmtRange(e))}${d.loc ? ' · ' + esc(d.loc) : ''}</p>
     <p>${badge(e.w)} ${d.res ? `<span>${esc(d.res)}</span>` : ''}</p>
-    <div class="figs">${[[e.f[0], 'allied strength'], [e.f[1], 'British strength'], [e.c[0], 'allied casualties'], [e.c[1], 'British casualties']].filter(x => x[0] != null).map(([v, l]) => `<div class="fig"><b>${fmt(v)}</b><span>${l}</span></div>`).join('')}</div></div>
+    <div class="figs">${[[e.f[0], 'allied strength'], [e.f[1], 'British strength'], [e.c[0], 'allied casualties'], [e.c[1], 'British casualties'], [L.length || null, 'Founders letters']].filter(x => x[0] != null).map(([v, l]) => `<div class="fig"><b>${fmt(v)}</b><span>${l}</span></div>`).join('')}</div></div>
   <div class="stage"><div>
     ${d.img ? `<figure class="thumb"><img src="${esc(d.img)}" alt="" loading="lazy"><figcaption>Image from the Wikipedia article</figcaption></figure>` : ''}
-    <div class="lead">${(d.lead || []).map(p => `<p>${esc(p)}</p>`).join('')}</div>
-    <p class="src">From <a href="${wpurl}" rel="noopener">Wikipedia: ${esc(d.t)}</a>, CC BY-SA 4.0. Read the full article for the battle's course, sources and disputes.</p>
+    ${isWp ? `<div class="lead">${(d.lead || []).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+    <p class="src">From <a href="${wpurl}" rel="noopener">Wikipedia: ${esc(d.t)}</a>, CC BY-SA 4.0. Read the full article for the battle's course, sources and disputes.</p>` : ''}
+    ${U.sum ? `${isWp ? '<h3>In the research dataset</h3>' : ''}<div class="lead"><p>${esc(U.sum)}</p>${U.sig ? `<p><b>Why it mattered.</b> ${esc(U.sig)}</p>` : ''}</div>` : ''}
+    ${!isWp && !U.sum ? '<p class="muted">The sources give no description of this action beyond the details below.</p>' : ''}
     <h2>The two sides</h2>
     <div class="vs"><div class="l"></div><div class="h" style="color:${col(e.sd[0]?.[0] || 'A')}">${esc(sideName(0))}</div><div class="h" style="color:${col(e.sd[1]?.[0] || 'B')}">${esc(sideName(1))}</div>
       <div class="l">Combatants</div><div>${esc(d.flags?.[0] || '—').replace(/\n/g, '<br>')}</div><div>${esc(d.flags?.[1] || '—').replace(/\n/g, '<br>')}</div>
@@ -477,8 +572,24 @@ ROUTES.battle = async function (id) {
       <div class="l">Casualties and losses</div><div>${esc(d.casr?.[0] || '—').replace(/\n/g, '<br>')}</div><div>${esc(d.casr?.[1] || '—').replace(/\n/g, '<br>')}</div>
       ${d.cas3 ? `<div class="l">Others</div><div style="grid-column:span 2">${esc(d.cas3).replace(/\n/g, '<br>')}</div>` : ''}
     </div>
-    <p class="note">Figures as the article's infobox gives them. The totals above add killed, wounded, captured and missing where the infobox lists them; ranges use the low figure. ${e.g ? '<b>Position approximate:</b> the article has no coordinates, so the marker sits at the linked place.' : ''}</p>
+    ${U.sn ? `<p class="note"><b>On the strengths:</b> ${esc(U.sn)}</p>` : ''}${U.cn ? `<p class="note"><b>On the losses:</b> ${esc(U.cn)}</p>` : ''}
+    <p class="note">${isWp ? "Figures as the article's infobox gives them, filled in from the research dataset where the infobox has none." : 'Figures as the dataset records them.'} The totals above add killed, wounded, captured and missing; ranges use the low figure.</p>
+    <div class="box"><h3>How sure is this record?</h3>
+      <p>${e.cf ? confTag(e.cf).replace('margin-left:6px', '') + ' ' : ''}${e.cf === 'h' ? 'A source the researchers read states these facts.' : e.cf === 'm' ? 'The facts come from a single source, or a script filled some fields.' : e.cf === 'l' ? 'Only a list entry supports it, or the identification is uncertain.' : ''}
+      ${U.vf ? ` A fact-checker ${esc(VF[U.vf] || U.vf)}${U.vn ? `: <i>${esc(U.vn)}</i>` : ''}.` : ''}</p>
+      <p>${e.la == null ? 'The record has no map position.' : `The map places it ${esc(PREC[precOf(e)])}.`}</p>
+      ${U.corr ? `<p class="note">Corrected after fact-checking: ${U.corr.map(([f, u]) => u ? `<a href="${esc(u)}" rel="noopener">${esc(f.replace(/_/g, ' '))}</a>` : esc(f.replace(/_/g, ' '))).join(', ')}.</p>` : ''}
+      ${U.prop ? `<p class="note">Unverified corrections proposed, not applied: ${U.prop.map(([f, v, n]) => `${esc(f.replace(/_/g, ' '))} → ${esc(Array.isArray(v) ? v.join(', ') : v)}${n ? ` (${esc(n)})` : ''}`).join('; ')}.</p>` : ''}
+      ${U.sw ? '<p class="note">The dataset listed the British side first; the columns are swapped here so the American or allied side is on the left.</p>' : ''}
+      ${U.also ? `<p class="note">Also recorded as: ${U.also.map(x => esc(x[1])).join('; ')}.</p>` : ''}
+      ${srcList(U.src)}
+    </div>
+    ${forts.length ? `<h2>Forts</h2><div class="chips">${forts.map(f => `<a class="chip" href="#fort/${f.id}">${esc(f.n)}</a>`).join('')}</div>` : ''}
     ${camps.length ? `<h2>Part of</h2><div class="chips">${camps.map(c => `<a class="chip" href="#campaign/${c.id}">${esc(c.n)}</a>`).join('')}</div>` : ''}
+    ${L.length ? `<h2>Letters from Founders Online</h2>
+      <p class="note">Letters in the papers of Washington, Adams, Franklin, Hamilton, Jay, Jefferson and Madison, matched to this action by script. ${LC.length ? 'Correspondence by or to its commanders, written from the start of the action to a week after it.' : ''} ${LP.length ? 'Letters whose title names the place, within two weeks.' : ''} Some will be related only by date and correspondent.</p>
+      ${LC.length ? `<h3>Commanders' correspondence (${LC.length})</h3>${letterList(LC.slice(0, 12))}${LC.length > 12 ? `<details class="more"><summary>Show all ${LC.length}</summary>${letterList(LC.slice(12))}</details>` : ''}` : ''}
+      ${LP.length ? `<h3>Letters naming the place (${LP.length})</h3>${letterList(LP.slice(0, 12))}${LP.length > 12 ? `<details class="more"><summary>Show all ${LP.length}</summary>${letterList(LP.slice(12))}</details>` : ''}` : ''}` : ''}
     <h2>Before and after</h2>
     <div class="two"><div>${prev ? `<p class="note">Previous</p><p><a href="#battle/${prev.id}">${esc(prev.n)}</a><br><small class="muted">${esc(fmtRange(prev))}</small></p>` : ''}</div><div>${next ? `<p class="note">Next</p><p><a href="#battle/${next.id}">${esc(next.n)}</a><br><small class="muted">${esc(fmtRange(next))}</small></p>` : ''}</div></div>
     <p><a class="btn" href="#war/${isoDay(e.s)}">See this day on the war map</a></p>
@@ -499,41 +610,65 @@ ROUTES.battle = async function (id) {
 
 /* ---------------- campaigns ---------------- */
 ROUTES.campaigns = async function () {
+  await loadMoves();
+  const C = D.camps;
+  const evsOf = c => c.ev.map(i => D.evid[i]).filter(e => e && e.k !== 'Campaign');
+  const big = C.filter(c => evsOf(c).length >= 8);
   MAIN.innerHTML = `<p class="kicker">Campaigns</p><h1>Campaigns and theaters</h1>
-  <p class="lede">The war grouped the way Wikipedia's campaign boxes group it: each campaign lists its battles in order. Open one to see its route on the map.</p>
-  <div class="three" id="clist"></div>
-  <h2>When each campaign ran</h2><div id="cgantt"></div>`;
-  $('#clist').innerHTML = D.camps.map(c => {
-    const evs = c.ev.map(i => D.evid[i]).filter(e => e.k !== 'Campaign');
+  <p class="lede">${C.length} campaigns, expeditions and theaters. The big ones come from Wikipedia's campaign boxes; the research dataset adds smaller expeditions, raids, cruises and the wars against the Cherokee and the Ohio nations. Open one to see its actions and, where the data has them, its marches.</p>
+  <h2>The major campaigns</h2><div class="three" id="clist"></div>
+  <h2>When each campaign ran</h2><div id="cgantt"></div>
+  <h2>Every campaign</h2><div class="ctl"><input id="cq" type="search" placeholder="Filter campaigns" aria-label="Filter campaigns"></div><div id="ctab2"></div>`;
+  const card = c => {
+    const evs = evsOf(c);
     const w = k => evs.filter(e => k === 'A' ? allied(e.w) : e.w === k).length;
     return `<a class="card" href="#campaign/${c.id}"><h3>${esc(c.n)}</h3><p>${esc(fmtDate(c.s, {month: true}))} – ${esc(fmtDate(c.e, {month: true}))} · ${evs.length} actions</p>
     <p><span class="dot" style="background:var(--A)"></span>${w('A')} allied wins · <span class="dot" style="background:var(--B)"></span>${w('B')} British wins</p></a>`;
-  }).join('');
-  const el = $('#cgantt'), W = el.clientWidth || 700, rowH = 26, H = D.camps.length * rowH + 30;
-  const t0 = d3.min(D.camps, c => c.s), t1 = d3.max(D.camps, c => c.e);
-  const x = d3.scaleLinear().domain([t0, t1]).range([200, W - 10]);
+  };
+  $('#clist').innerHTML = big.map(card).join('');
+  const G = C.filter(c => evsOf(c).length >= 4);
+  const el = $('#cgantt'), W = el.clientWidth || 700, rowH = 24, H = G.length * rowH + 30;
+  const t0 = d3.min(G, c => c.s), t1 = d3.max(G, c => c.e);
+  const x = d3.scaleLinear().domain([t0, t1]).range([230, W - 10]);
   const svg = d3.select(el).append('svg').attr('class', 'chart').attr('viewBox', `0 0 ${W} ${H}`);
   for (let y = yearOf(t0) + 1; y <= yearOf(t1); y++) { const xx = x(dayOf(y + '-01-01')); svg.append('line').attr('class', 'gl').attr('x1', xx).attr('x2', xx).attr('y1', 0).attr('y2', H - 20); svg.append('text').attr('x', xx).attr('y', H - 6).attr('text-anchor', 'middle').text(y); }
-  D.camps.forEach((c, i) => {
+  G.forEach((c, i) => {
     const g = svg.append('g').style('cursor', 'pointer').on('click', () => go('campaign/' + c.id));
-    g.append('text').attr('x', 0).attr('y', i * rowH + 17).text(c.n.length > 30 ? c.n.slice(0, 29) + '…' : c.n).style('fill', 'var(--ink)').style('font-size', '13px');
-    g.append('rect').attr('x', x(c.s)).attr('width', Math.max(3, x(c.e) - x(c.s))).attr('y', i * rowH + 6).attr('height', 14).attr('rx', 3).style('fill', 'var(--side2)').style('opacity', .35);
-    for (const id of c.ev) { const e = D.evid[id]; g.append('circle').attr('cx', x(e.s)).attr('cy', i * rowH + 13).attr('r', 3.2).style('fill', col(e.w)); }
+    g.append('text').attr('x', 0).attr('y', i * rowH + 16).text(c.n.length > 34 ? c.n.slice(0, 33) + '…' : c.n).style('fill', 'var(--ink)').style('font-size', '13px');
+    g.append('rect').attr('x', x(c.s)).attr('width', Math.max(3, x(c.e) - x(c.s))).attr('y', i * rowH + 5).attr('height', 14).attr('rx', 3).style('fill', 'var(--side2)').style('opacity', .35);
+    for (const e of evsOf(c)) g.append('circle').attr('cx', x(e.s)).attr('cy', i * rowH + 12).attr('r', 3).style('fill', col(e.w));
   });
+  $('#ctab2').innerHTML = `<div class="scroll"><table class="data"><thead><tr></tr></thead><tbody></tbody></table></div>`;
+  const nm = c => D.moves.filter(m => m.cp === c.id).length;
+  C.forEach(c => { c._n = evsOf(c).length; c._m = nm(c); });
+  const tab = sortable($('#ctab2 table'), C, [{h: 'Campaign', k: 'n', v: c => c.n.toLowerCase(), s: 1}, {h: 'Began', k: 's', v: c => c.s, s: 1}, {h: 'Theater', k: 't', v: c => c.tht || 'zz', s: 1}, {h: 'Actions', k: 'ev', v: c => c._n, n: 1, s: -1}, {h: 'March legs', k: 'm', v: c => c._m, n: 1, s: -1}],
+    c => `<tr class="click" data-h="campaign/${c.id}"><td><a href="#campaign/${c.id}">${esc(c.n)}</a>${c.out ? `<br><small class="muted">${esc(c.out)}</small>` : ''}</td><td>${esc(fmtDate(c.s, {month: true}))}</td><td>${esc(c.tht || '')}</td><td class="n">${c._n || ''}</td><td class="n">${c._m || ''}</td></tr>`, ['s', 1]);
+  $('#cq').oninput = () => { const q = $('#cq').value.toLowerCase(); tab.set(C.filter(c => c.n.toLowerCase().includes(q) || (c.sum || '').toLowerCase().includes(q))); };
 };
 ROUTES.campaign = async function (id) {
   const c = D.campid[id];
   if (!c) { MAIN.innerHTML = '<h1>Not found</h1>'; return; }
-  const evs = c.ev.map(i => D.evid[i]).filter(e => e.k !== 'Campaign');
+  await Promise.all([loadMoves(), loadPeople(), loadUnits(), loadShips()]); indexThings();
+  const evs = c.ev.map(i => D.evid[i]).filter(e => e && e.k !== 'Campaign');
+  const mv = D.moves.filter(m => m.cp === c.id);
+  const forces = [...new Set(mv.map(m => m.f))];
   const w = k => evs.filter(e => k === 'A' ? allied(e.w) : e.w === k).length;
-  MAIN.innerHTML = `<div class="hero"><p class="kicker"><a href="#campaigns">Campaigns</a></p><h1>${esc(c.n)}</h1><p>${esc(fmtDate(c.s))} – ${esc(fmtDate(c.e))}</p>
-  <div class="figs">${[[evs.length, 'actions'], [w('A'), 'allied victories'], [w('B'), 'British victories'], [d3.sum(evs, e => e.c[0] || 0), 'allied casualties'], [d3.sum(evs, e => e.c[1] || 0), 'British casualties']].map(([v, l]) => `<div class="fig"><b>${fmt(v)}</b><span>${l}</span></div>`).join('')}</div></div>
-  <div class="split"><div><div class="mapcol"><div id="cmap"></div><p class="note">The line joins the campaign's actions in date order; it is not a march route.</p>${keysHtml(WINKEYS.slice(0, 7))}</div></div><div id="ctab"></div></div>`;
-  const b = bboxOf(evs, .4), world = needsWorld(b);
+  const plist = l => (l || []).map(n => personLink(n)).join(', ');
+  MAIN.innerHTML = `<div class="hero"><p class="kicker"><a href="#campaigns">Campaigns</a>${c.tht ? ' · ' + esc(c.tht) : ''}${confTag(c.cf)}</p><h1>${esc(c.n)}</h1><p>${esc(fmtDate(c.s))} – ${esc(fmtDate(c.e))}</p>
+  <div class="figs">${[[evs.length, 'actions'], [w('A'), 'allied victories'], [w('B'), 'British victories'], [d3.sum(evs, e => e.c[0] || 0), 'allied casualties'], [d3.sum(evs, e => e.c[1] || 0), 'British casualties'], [mv.length || null, 'march legs']].filter(x => x[0] != null).map(([v, l]) => `<div class="fig"><b>${fmt(v)}</b><span>${l}</span></div>`).join('')}</div></div>
+  ${c.sum || c.obj ? `<div class="lead">${c.sum && !c.sum.toLowerCase().startsWith(c.n.toLowerCase() + ':') ? `<p>${esc(c.sum)}</p>` : ''}${c.obj ? `<p><b>Objectives.</b> ${esc(c.obj)}</p>` : ''}${c.out ? `<p><b>Outcome.</b> ${esc(c.out)}</p>` : ''}
+  ${c.ca && c.ca.length ? `<p><b>American and allied commanders.</b> ${plist(c.ca)}</p>` : ''}${c.cb && c.cb.length ? `<p><b>British commanders.</b> ${plist(c.cb)}</p>` : ''}</div>` : ''}
+  ${c.inf ? '<p class="note">The dataset names no actions for this campaign, so the actions below are matched by date and by a shared commander. Treat the list as a guide.</p>' : ''}
+  <div class="split"><div><div class="mapcol"><div id="cmap"></div><p class="note">${mv.length ? 'Lines are the marches and sailings recorded for this campaign (solid by land, dashed by sea); circles are its actions.' : "The line joins the campaign's actions in date order; it is not a march route."}</p>${keysHtml(WINKEYS.slice(0, 7))}
+  ${forces.length ? `<h3>Forces on the move</h3><div class="chips">${forces.map(f => `<a class="chip" href="#march/${forceSlug(f)}">${esc(f)}</a>`).join('')}</div>` : ''}${srcList(c.src)}</div></div><div id="ctab"></div></div>`;
+  const pts = [...evs, ...mv.flatMap(m => [m.a, m.b]).filter(Boolean).map(p => ({la: p[0], lo: p[1]}))];
+  const b = bboxOf(pts, .4), world = needsWorld(b);
   const map = await new WarMap($('#cmap'), {mode: world ? 'world' : 'na'}).init();
-  map.setEvents(evs, {routes: [{ev: evs.filter(e => e.k !== 'Campaign')}], labels: e => totc(e) > 300 || evs.length < 12});
+  map.setEvents(evs, {routes: mv.length ? [] : [{ev: evs}], labels: e => totc(e) > 300 || evs.length < 12});
+  map.onLayout = () => map.setMoves(mv, []);
+  map.setMoves(mv, []);
   map.home = b; map.fit(b);
-  evTable($('#ctab'), evs);
+  if (evs.length) evTable($('#ctab'), evs); else $('#ctab').innerHTML = '<p class="muted">No actions in the data are linked to this campaign.</p>';
 };
 
 /* ---------------- people ---------------- */
@@ -551,7 +686,7 @@ ROUTES.people = async function () {
   await Promise.all([loadPeople(), loadUnits(), loadShips()]); indexThings();
   const P = D.people;
   MAIN.innerHTML = `<p class="kicker">People</p><h1>Commanders and leaders</h1>
-  <p class="lede">${P.length} people: every commander named in a battle infobox, the Continental Army's generals, the British generals and admirals, and the signers of the Declaration of Independence.</p>
+  <p class="lede">${P.length.toLocaleString()} people: every commander named in a battle infobox, the Continental Army's generals, the British generals and admirals, the signers of the Declaration of Independence, and the officers, diplomats, spies, Loyalists and Native leaders in the research dataset. A person's battles are the actions where they are named as a commander.</p>
   <div class="ctl"><input id="pq" type="search" placeholder="Filter by name" aria-label="Filter people"><select id="ps" aria-label="Side"><option value="">All sides</option>${Object.entries(SIDECHIP).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
   <select id="pr" aria-label="Role"><option value="">Any role</option><option value="cmd">Commanded in a battle here</option><option value="sig">Signed the Declaration</option></select></div>
   <div id="ptab"></div>`;
@@ -576,8 +711,9 @@ ROUTES.person = async function (id) {
   ${p.rank ? `<p>${esc(p.rank)}</p>` : ''}
   ${evs.length ? `<div class="figs">${[[evs.length, 'battles commanded here'], [p._r ? p._r[0] : '', 'won'], [p._r ? p._r[1] : '', 'lost']].map(([v, l]) => `<div class="fig"><b>${fmt(v)}</b><span>${l}</span></div>`).join('')}</div>` : ''}</div>
   <div class="stage"><div>${p.img ? `<img class="pimg" src="${esc(p.img)}" alt="" loading="lazy">` : ''}<div class="lead">${(p.lead || []).map(x => `<p>${esc(x)}</p>`).join('')}</div>
-  <p class="src">From <a href="${wpurl}" rel="noopener">Wikipedia: ${esc(p.t)}</a>, CC BY-SA 4.0.</p>
-  ${evs.length ? `<h2>Battles in the data</h2><ul class="svc" id="psvc">${evs.map(e => `<li data-id="${e.id}"><b>${esc(fmtRange(e))}</b><i class="dot" style="background:${col(e.w)}"></i><span>${esc(e.n)}</span></li>`).join('')}</ul>` : '<p class="note">This person is not named as a commander in any battle infobox in the data.</p>'}
+  ${p.nw ? '' : `<p class="src">From <a href="${wpurl}" rel="noopener">Wikipedia: ${esc(p.t)}</a>, CC BY-SA 4.0.</p>`}
+  ${p.roles || p.pos ? `<div class="box">${p.roles ? `<p><b>Roles.</b> ${esc(p.roles.join(', '))}${p.nat ? ` · ${esc(p.nat)}` : ''}</p>` : ''}${p.pos && p.pos.length ? `<p><b>Positions.</b></p><ul>${p.pos.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${p.cf ? `<p class="note">Research dataset record ${confTag(p.cf)}</p>` : ''}${srcList(p.src)}</div>` : (p.src ? srcList(p.src) : '')}
+  ${evs.length ? `<h2>Battles in the data</h2><ul class="svc" id="psvc">${evs.map(e => `<li data-id="${e.id}"><b>${esc(fmtRange(e))}</b><i class="dot" style="background:${col(e.w)}"></i><span>${esc(e.n)}</span></li>`).join('')}</ul>` : '<p class="note">This person is not named as a commander in any action in the data.</p>'}
   </div><div class="mapcol">${evs.length ? '<div id="pmap"></div><p class="note">The line joins the battles in date order.</p>' : ''}</div></div>`;
   if (evs.length) {
     const b = bboxOf(evs, .4), world = needsWorld(b);
@@ -594,7 +730,7 @@ ROUTES.units = async function () {
   await Promise.all([loadPeople(), loadUnits(), loadShips()]); indexThings();
   const U = D.units;
   MAIN.innerHTML = `<p class="kicker">Regiments and units</p><h1>Trace a regiment</h1>
-  <p class="lede">${U.length} regiments, legions and corps with Wikipedia articles: Continental regiments state by state, British regiments of foot, Loyalist corps and the German auxiliaries. Battles come from each unit's own infobox, matched to the actions in the data.</p>
+  <p class="lede">${U.length} regiments, legions, corps and militia brigades: Continental regiments state by state, British regiments of foot, Loyalist provincial corps, the German auxiliaries and the French regiments. A unit's battles come from its own record (infobox or dataset) and from the actions that name it.</p>
   <div class="ctl"><input id="uq" type="search" placeholder="Filter by name" aria-label="Filter units"><select id="ua" aria-label="Army"><option value="">All armies</option>${Object.entries(ARMY).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
   <label><input type="checkbox" id="uh"> Only units with battles in the data</label></div>
   <div class="split"><div id="utab"></div><div class="mapcol"><div id="umap"></div><p class="note" id="unote">Pick units to compare their battles on the map.</p></div></div>`;
@@ -622,7 +758,7 @@ ROUTES.unit = async function (id) {
   MAIN.innerHTML = `<div class="hero"><p class="kicker"><a href="#units">Regiments and units</a> · ${esc(ARMY[u.a] || '')}</p><h1>${esc(u.n)}</h1><p>${[u.act, u.st, u.type].filter(Boolean).map(esc).join(' · ')}</p>
   <div class="figs"><div class="fig"><b>${evs.length}</b><span>battles in the data</span></div>${u.bt ? `<div class="fig"><b>${u.bt.length}</b><span>battle honours listed</span></div>` : ''}</div></div>
   <div class="stage"><div>${u.img ? `<figure class="thumb"><img src="${esc(u.img)}" alt="" loading="lazy"></figure>` : ''}<div class="lead">${(u.lead || []).map(x => `<p>${esc(x)}</p>`).join('')}</div>
-  <p class="src">From <a href="${wpurl}" rel="noopener">Wikipedia: ${esc(u.t)}</a>, CC BY-SA 4.0.</p>
+  ${u.nw ? '' : `<p class="src">From <a href="${wpurl}" rel="noopener">Wikipedia: ${esc(u.t)}</a>, CC BY-SA 4.0.</p>`}${u.cf ? `<p class="note">Research dataset record ${confTag(u.cf)}</p>` : ''}${srcList(u.src)}
   ${evs.length ? `<h2>Service</h2><ul class="svc" id="usvc">${evs.map(e => `<li data-id="${e.id}"><b>${esc(fmtRange(e))}</b><i class="dot" style="background:${col(e.w)}"></i><span>${esc(e.n)}</span></li>`).join('')}</ul>` : ''}
   ${u.bt && u.bt.length ? `<h3>All battles the article lists</h3><p class="note">${u.bt.map(esc).join(' · ')}</p>` : ''}
   ${u.cmd && u.cmd.length ? `<h3>Commanders</h3><p>${u.cmd.map(([t, l]) => personLink(t, l)).join(', ')}</p>` : ''}
@@ -642,9 +778,9 @@ ROUTES.navy = async function () {
   const NV = D.ev.filter(e => e.nv);
   const S = D.ships;
   MAIN.innerHTML = `<p class="kicker">Navy</p><h1>The war at sea</h1>
-  <p class="lede">${NV.length} naval actions, from Machias and Valcour Island to the Chesapeake, the Saintes and the Bay of Bengal, and ${S.length} ships with their own articles.</p>
+  <p class="lede">${NV.length} naval actions, from Machias and Valcour Island to the Chesapeake, the Saintes and the Bay of Bengal, and ${S.length} ships of the Continental, state, French, Spanish, Dutch and Royal navies and the privateers.</p>
   <div class="split"><div><div class="mapcol"><div id="nmap"></div>${keysHtml(WINKEYS.slice(0, 7))}</div></div><div><h2 style="margin-top:0">Naval actions</h2><div id="ntab"></div></div></div>
-  <h2>Ships</h2><div class="ctl"><input id="sq" type="search" placeholder="Filter ships" aria-label="Filter ships"><select id="ss" aria-label="Navy"><option value="">All navies</option><option value="A">Continental and state navies</option><option value="B">Royal Navy</option><option value="F">French navy</option><option value="S">Spanish navy</option></select></div><div id="stab"></div>`;
+  <h2>Ships</h2><div class="ctl"><input id="sq" type="search" placeholder="Filter ships" aria-label="Filter ships"><select id="ss" aria-label="Navy"><option value="">All navies</option><option value="A">Continental and state navies</option><option value="B">Royal Navy</option><option value="F">French navy</option><option value="S">Spanish navy</option><option value="N">Dutch navy</option><option value="O">Other</option></select></div><div id="stab"></div>`;
   const map = await new WarMap($('#nmap'), {mode: 'world'}).init();
   map.setEvents(NV); map.home = VIEWS.world; map.fit(VIEWS.world);
   evTable($('#ntab'), NV);
@@ -662,7 +798,8 @@ ROUTES.ship = async function (id) {
   const wpurl = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(s.t.replace(/ /g, '_'));
   MAIN.innerHTML = `<div class="hero"><p class="kicker"><a href="#navy">Navy</a> · ${esc(SIDE[s.sd] || '')}</p><h1>${esc(s.n)}</h1><p>${[s.type, s.guns ? s.guns + ' guns' : '', s.fate].filter(Boolean).map(esc).join(' · ')}</p></div>
   <div class="stage"><div>${s.img ? `<figure class="thumb"><img src="${esc(s.img)}" alt="" loading="lazy"></figure>` : ''}<div class="lead">${(s.lead || []).map(x => `<p>${esc(x)}</p>`).join('')}</div>
-  <p class="src">From <a href="${wpurl}" rel="noopener">Wikipedia: ${esc(s.t)}</a>, CC BY-SA 4.0.</p>
+  ${s.nw ? '' : `<p class="src">From <a href="${wpurl}" rel="noopener">Wikipedia: ${esc(s.t)}</a>, CC BY-SA 4.0.</p>`}
+  ${s.navy || s.cmd?.length || s.built ? `<div class="box">${s.navy ? `<p><b>Navy or owner.</b> ${esc(s.navy)}</p>` : ''}${s.built ? `<p><b>Launched or acquired.</b> ${esc(s.built)}</p>` : ''}${s.cmd?.length ? `<p><b>Commanders.</b> ${s.cmd.map(n => personLink(n)).join(', ')}</p>` : ''}${s.cf ? `<p class="note">Research dataset record ${confTag(s.cf)}</p>` : ''}${srcList(s.src)}</div>` : ''}
   ${evs.length ? `<h2>Actions in the data</h2><ul class="svc" id="ssvc">${evs.map(e => `<li data-id="${e.id}"><b>${esc(fmtRange(e))}</b><i class="dot" style="background:${col(e.w)}"></i><span>${esc(e.n)}</span></li>`).join('')}</ul>` : ''}
   </div><div class="mapcol">${evs.length ? '<div id="smap"></div>' : ''}</div></div>`;
   if (evs.length) {
@@ -674,12 +811,192 @@ ROUTES.ship = async function (id) {
   }
 };
 
+/* ---------------- marches and camps ---------------- */
+const SIDEF = {A: 'American', B: 'British', F: 'French', S: 'Spanish', O: 'Mixed'};
+ROUTES.marches = async function () {
+  await loadMoves();
+  const F = D.forces.slice().sort((a, b) => b.legs.length - a.legs.length);
+  const years = d3.range(1775, 1784);
+  MAIN.innerHTML = `<p class="kicker">Marches and camps</p><h1>Where the armies went</h1>
+  <p class="lede">${D.moves.length} legs of marches, sailings, river crossings, retreats, encampments and winter quarters for ${F.length} armies, columns and fleets: Washington's headquarters from Cambridge to Newburgh, every camp on Rochambeau's road to Yorktown and back, Burgoyne's descent of the Hudson, Cornwallis's chase across the Carolinas and more. Pick a force to follow it.</p>
+  <div class="ctl"><select id="myr" aria-label="Year"><option value="">All years</option>${years.map(y => `<option>${y}</option>`).join('')}</select>
+  <select id="msd" aria-label="Side"><option value="">All sides</option>${Object.entries(SIDEF).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+  <input id="mq" type="search" placeholder="Filter by force or commander" aria-label="Filter forces"></div>
+  <div class="split"><div><div class="mapcol"><div id="mmap"></div>${keysHtml([['var(--A)', 'American'], ['var(--B)', 'British'], ['var(--F)', 'French'], ['var(--S)', 'Spanish']])}<p class="note">Solid lines are marches, dashed lines voyages, dotted lines retreats. Hover for details; click to follow the force.</p></div></div><div id="mtab"></div></div>`;
+  $('#mtab').innerHTML = `<div class="scroll"><table class="data"><thead><tr></tr></thead><tbody></tbody></table></div>`;
+  const tab = sortable($('#mtab table'), F, [{h: 'Force', k: 'f', v: x => x.f.toLowerCase(), s: 1}, {h: 'Side', k: 'sd', v: x => x.sd, s: 1}, {h: 'From', k: 's', v: x => x.s, s: 1}, {h: 'Legs', k: 'n', v: x => x.legs.length, n: 1, s: -1}],
+    x => `<tr class="click" data-h="march/${x.id}"><td><a href="#march/${x.id}">${esc(x.f)}</a>${x.cmd.length ? `<br><small class="muted">${esc(x.cmd.slice(0, 3).join(', '))}</small>` : ''}</td><td><span class="dot" style="background:${col(x.sd)}"></span>${esc(SIDEF[x.sd] || '')}</td><td>${esc(fmtDate(x.s, {month: true}))}${yearOf(x.e) !== yearOf(x.s) ? '–' + yearOf(x.e) : ''}</td><td class="n">${x.legs.length}</td></tr>`, ['n', -1]);
+  const map = await new WarMap($('#mmap')).init();
+  let legs = [];
+  map.onLayout = () => map.setMoves(legs, []);
+  const apply = () => {
+    const y = $('#myr').value, sd = $('#msd').value, q = $('#mq').value.toLowerCase();
+    const fs = F.filter(x => (!sd || x.sd === sd) && (!q || (x.f + ' ' + x.cmd.join(' ')).toLowerCase().includes(q)) && (!y || x.legs.some(m => yearOf(m.s) == y)));
+    tab.set(fs);
+    const set = new Set(fs.map(x => x.f));
+    legs = D.moves.filter(m => set.has(m.f) && (!y || yearOf(m.s) == y));
+    map.setMoves(legs, []);
+    const pts = legs.flatMap(m => [m.a, m.b]).filter(Boolean).map(p => ({la: p[0], lo: p[1]}));
+    const b = pts.length ? bboxOf(pts, .2) : VIEWS.colonies;
+    map.setMode(needsWorld(b) ? 'world' : 'na'); map.home = b; map.fit(b, true);
+  };
+  $('#myr').onchange = $('#msd').onchange = apply; $('#mq').oninput = apply;
+  apply();
+};
+ROUTES.march = async function (id) {
+  await loadMoves();
+  const F = D.forceid[id];
+  if (!F) { MAIN.innerHTML = '<h1>Not found</h1><p><a href="#marches">All forces</a></p>'; return; }
+  await Promise.all([loadPeople(), loadUnits(), loadShips()]); indexThings();
+  const legs = F.legs.slice().sort((a, b) => a.s - b.s);
+  const camps = [...new Set(legs.map(m => m.cp).filter(Boolean))].map(c => D.campid[c]).filter(Boolean);
+  const evs = D.ev.filter(e => e.k !== 'Campaign' && e.la != null && e.s >= F.s - 2 && e.s <= F.e + 2 && legs.some(m => Math.abs(m.s - e.s) <= 3 && [m.a, m.b].some(p => p && Math.hypot(p[0] - e.la, p[1] - e.lo) < .25)));
+  // the force's path: every leg's start and end in order, so a chain of camps still draws as a route
+  const path = [];
+  for (const m of legs) for (const p of [m.a, m.b]) if (p && (!path.length || Math.hypot(p[0] - path.at(-1).p[0], p[1] - path.at(-1).p[1]) > 1e-4)) path.push({p, m});
+  const links = path.slice(1).map((x, k) => ({...x.m, a: path[k].p, b: x.p, fp: path[k].m === x.m ? x.m.fp : (path[k].m.tp || path[k].m.fp), tp: x.p === x.m.a ? (x.m.fp || x.m.tp) : (x.m.tp || x.m.fp), ty: x.m.ty === 'sea transport' ? 'sea transport' : x.m.ty === 'retreat' ? 'retreat' : 'march'}));
+  const miles = d3.sum(links, m => d3.geoDistance([m.a[1], m.a[0]], [m.b[1], m.b[0]]) * 3959);
+  MAIN.innerHTML = `<div class="hero"><p class="kicker"><a href="#marches">Marches and camps</a> · ${esc(SIDEF[F.sd] || '')}</p><h1>${esc(F.f)}</h1><p>${esc(fmtDate(F.s))} – ${esc(fmtDate(F.e))}${F.cmd.length ? ' · ' + F.cmd.map(n => personLink(n)).join(', ') : ''}</p>
+  <div class="figs">${[[legs.length, 'legs'], [Math.round(miles), 'miles in straight lines'], [legs.filter(m => m.ty === 'encampment' || m.ty === 'winter quarters').length, 'camps and winter quarters'], [evs.length, 'actions on the way']].map(([v, l]) => `<div class="fig"><b>${fmt(v)}</b><span>${l}</span></div>`).join('')}</div></div>
+  <div class="ctl"><button id="mplay">Play the route</button><span class="note" id="mnow"></span></div>
+  <div class="split"><div><div class="mapcol"><div id="fmap"></div><p class="note">The route joins each stop to the next in date order; distances are straight lines between stops, so real roads were longer. Squares are camps and headquarters.</p>
+  ${camps.length ? `<h3>Campaigns</h3><div class="chips">${camps.map(c => `<a class="chip" href="#campaign/${c.id}">${esc(c.n)}</a>`).join('')}</div>` : ''}
+  ${evs.length ? `<h3>Actions along the route</h3><ul class="ticker" id="fev">${evs.map(e => `<li data-id="${e.id}"><i class="dot" style="background:${col(e.w)}"></i><span>${esc(e.n)}</span><b>${esc(fmtDate(e.s, {short: true}))}</b></li>`).join('')}</ul>` : ''}</div></div>
+  <div><h2 style="margin-top:0">Leg by leg</h2><div class="scroll"><table class="data"><thead><tr><th>Date</th><th>Leg</th><th class="n">Men</th></tr></thead><tbody id="flegs">${legs.map((m, k) => `<tr data-k="${k}"><td>${esc(m.e > m.s ? fmtDate(m.s, {short: true}) + ' – ' + fmtDate(m.e, {short: true, noyear: yearOf(m.s) === yearOf(m.e)}) : fmtDate(m.s, {short: true}))}</td><td><b>${esc(MVT[m.ty] || m.ty || '')}</b>: ${m.ty === 'encampment' || m.ty === 'winter quarters' ? esc(m.tp || m.fp || '') : `${esc(m.fp || '?')} → ${esc(m.tp || '?')}`}${m.note ? `<br><small class="muted">${esc(m.note)}</small>` : ''}${m.cf === 'l' ? ' <small class="muted">(low confidence)</small>' : ''}</td><td class="n">${fmt(m.n)}</td></tr>`).join('')}</tbody></table></div>
+  ${srcList([...new Set(legs.flatMap(m => m.src || []))].slice(0, 30))}</div></div>`;
+  const pts = legs.flatMap(m => [m.a, m.b]).filter(Boolean).map(p => ({la: p[0], lo: p[1]}));
+  const b = bboxOf(pts, .25), world = needsWorld(b);
+  const map = await new WarMap($('#fmap'), {mode: world ? 'world' : 'na'}).init();
+  const stops = legs.filter(m => m.ty === 'encampment' || m.ty === 'winter quarters').map(m => ({f: F.f, sd: m.sd, at: m.b || m.a, txt: `${MVT[m.ty]} at ${m.tp || m.fp}, ${fmtDate(m.s, {short: true})}${m.e > m.s ? ' – ' + fmtDate(m.e, {short: true}) : ''}`, label: legs.length < 40 && m.ty === 'winter quarters' ? (m.tp || m.fp || '').split(',')[0] : null}));
+  let shown = links, extra = stops;
+  const paint = () => map.setMoves(shown, extra);
+  map.onLayout = paint;
+  map.setEvents(evs, {cls: () => 'old'});
+  paint(); map.home = b; map.fit(b);
+  if ($('#fev')) $('#fev').onclick = ev => { const li = ev.target.closest('li[data-id]'); if (li) go('battle/' + li.dataset.id); };
+  let raf = 0, playing = false;
+  const stop = () => { playing = false; cancelAnimationFrame(raf); $('#mplay').textContent = 'Play the route'; shown = links; extra = stops; paint(); $('#mnow').textContent = ''; };
+  $('#mplay').onclick = () => {
+    if (playing) return stop();
+    playing = true; $('#mplay').textContent = 'Stop';
+    let t = F.s, last = 0; const span = Math.max(30, F.e - F.s), rate = span / 20;  // whole route in about 20 seconds
+    const frame = ts => {
+      if (!playing) return;
+      const dt = Math.min(100, ts - (last || ts)); last = ts; t += rate * dt / 1000;
+      shown = links.filter(m => m.s <= t);
+      const here = forcesAt(t, 1e5).filter(p => p.f === F.f);
+      extra = here.map(p => ({...p, big: true}));
+      paint();
+      $('#mnow').textContent = fmtDate(Math.floor(t)) + (here[0] ? ' · ' + here[0].txt : '');
+      if (t > F.e + 1) { playing = false; $('#mplay').textContent = 'Play the route'; return; }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+  };
+  cleanup.push(() => { playing = false; cancelAnimationFrame(raf); });
+};
+
+/* ---------------- forts ---------------- */
+ROUTES.forts = async function () {
+  const FT = await loadForts();
+  const types = [...new Set(FT.map(f => f.ty).filter(Boolean))].sort();
+  MAIN.innerHTML = `<p class="kicker">Forts</p><h1>Forts, redoubts and lines</h1>
+  <p class="lede">${FT.length} fortifications, from Ticonderoga and West Point to the sand forts of Charleston and the blockhouses of the frontier, with who held each one and when, and the actions fought at them.</p>
+  <div class="ctl"><input id="fq" type="search" placeholder="Filter forts" aria-label="Filter forts"><select id="fty" aria-label="Type"><option value="">All types</option>${types.map(t => `<option>${esc(t)}</option>`).join('')}</select></div>
+  <div class="split"><div><div class="mapcol"><div id="ftmap"></div><p class="note">Squares are forts, coloured by who held them first in the data; hover for the name, click to open.</p></div></div><div id="fttab"></div></div>`;
+  $('#fttab').innerHTML = `<div class="scroll"><table class="data"><thead><tr></tr></thead><tbody></tbody></table></div>`;
+  const tab = sortable($('#fttab table'), FT, [{h: 'Fort', k: 'n', v: f => f.n.toLowerCase(), s: 1}, {h: 'Type', k: 'ty', v: f => f.ty || 'zz', s: 1}, {h: 'Where', k: 'st', v: f => f.st || 'zz', s: 1}, {h: 'Actions', k: 'ev', v: f => f.ev.length, n: 1, s: -1}],
+    f => `<tr class="click" data-h="fort/${f.id}"><td><a href="#fort/${f.id}">${esc(f.n)}</a>${f.pl ? `<br><small class="muted">${esc(f.pl)}</small>` : ''}</td><td>${esc(f.ty || '')}</td><td>${esc(f.st || '')}</td><td class="n">${f.ev.length || ''}</td></tr>`, ['ev', -1]);
+  const map = await new WarMap($('#ftmap')).init();
+  let fs = FT;
+  const firstSide = f => { const m = /^(American|British|French|Spanish|Loyalist)/i.exec(f.ctl || ''); return m ? ({american: 'A', british: 'B', loyalist: 'B', french: 'F', spanish: 'S'})[m[1].toLowerCase()] : 'O'; };
+  const paint = () => map.setMoves([], fs.filter(f => f.la != null).map(f => ({f: f.n, sd: firstSide(f), at: [f.la, f.lo], txt: [f.ty, f.ctl].filter(Boolean).join(' · '), id: f.id})), {click: p => go('fort/' + p.id)});
+  map.onLayout = paint;
+  const apply = () => { const q = $('#fq').value.toLowerCase(), ty = $('#fty').value; fs = FT.filter(f => (!q || (f.n + ' ' + (f.pl || '') + ' ' + (f.st || '')).toLowerCase().includes(q)) && (!ty || f.ty === ty)); tab.set(fs); paint(); };
+  $('#fq').oninput = $('#fty').onchange = apply; apply();
+};
+ROUTES.fort = async function (id) {
+  const FT = await loadForts();
+  const f = FT.find(x => x.id === id);
+  if (!f) { MAIN.innerHTML = '<h1>Not found</h1>'; return; }
+  const evs = f.ev.map(i => D.evid[i]).filter(Boolean).sort((a, b) => a.s - b.s);
+  MAIN.innerHTML = `<div class="hero"><p class="kicker"><a href="#forts">Forts</a> · ${esc(f.ty || '')}${confTag(f.cf)}</p><h1>${esc(f.n)}</h1><p>${[f.pl, f.st].filter(Boolean).map(esc).join(', ')}${f.bu ? ' · built or first held ' + esc(f.bu) : ''}</p></div>
+  <div class="stage"><div><div class="lead">${f.sum ? `<p>${esc(f.sum)}</p>` : ''}</div>
+  ${f.alt.length ? `<p class="note">Also called ${f.alt.map(esc).join(', ')}.</p>` : ''}
+  ${f.ctl ? `<h2>Who held it</h2><ul class="svc">${f.ctl.split(/;\s*/).filter(Boolean).map(x => `<li style="grid-template-columns:1fr;cursor:default"><span>${esc(x)}</span></li>`).join('')}</ul>` : ''}
+  ${evs.length ? `<h2>Actions here</h2><ul class="svc" id="fsvc">${evs.map(e => `<li data-id="${e.id}"><b>${esc(fmtRange(e))}</b><i class="dot" style="background:${col(e.w)}"></i><span>${esc(e.n)}</span></li>`).join('')}</ul>` : ''}
+  ${srcList(f.src)}</div><div class="mapcol">${f.la != null ? '<div id="fmap1"></div>' : '<p class="note">No position in the data.</p>'}</div></div>`;
+  if ($('#fsvc')) $('#fsvc').onclick = ev => { const li = ev.target.closest('li[data-id]'); if (li) go('battle/' + li.dataset.id); };
+  if (f.la != null) {
+    const map = await new WarMap($('#fmap1')).init();
+    const pt = [{f: f.n, sd: 'O', at: [f.la, f.lo], txt: f.ty, label: f.n, big: true}];
+    map.onLayout = () => map.setMoves([], pt, {click: () => {}});
+    map.setEvents(evs, {cls: () => 'old'}); map.onLayout();
+    map.home = [f.lo - .5, f.la - .35, f.lo + .5, f.la + .35]; map.fit(map.home);
+  }
+};
+
+/* ---------------- home front ---------------- */
+ROUTES.home = async function (arg) {
+  await Promise.all([loadSoc(), loadPeople(), loadUnits(), loadShips()]); indexThings();
+  const S = D.soc;
+  let tb = arg && TB[arg] ? arg : '';
+  MAIN.innerHTML = `<p class="kicker">Home front</p><h1>Beyond the battlefield</h1>
+  <p class="lede">${S.length.toLocaleString()} dated records of the Revolution away from the fighting, 1763–1789: acts of Parliament and Congress, state constitutions and mutinies; treaties, loans and embassies; boycotts, riots, prices, epidemics, slavery and emancipation, women and the press; spy rings and betrayals; and the choices of the Native nations.</p>
+  <div class="tabs" role="tablist"><button role="tab" data-t="">All</button>${Object.entries(TB).map(([k, v]) => `<button role="tab" data-t="${k}">${v} (${S.filter(x => x.tb === k).length})</button>`).join('')}</div>
+  <section><h2 id="hh2">By year</h2><div id="hyr"></div>${keysHtml(Object.entries(TB).map(([k, v]) => [TBC[k], v]))}</section>
+  <div class="ctl"><input id="hq" type="search" placeholder="Filter by name, person or place" aria-label="Filter records"><select id="hcat" aria-label="Category"></select><select id="hy" aria-label="Year"><option value="">All years</option>${d3.range(1763, 1790).map(y => `<option>${y}</option>`).join('')}</select></div>
+  <div id="hmapw"></div>
+  <div id="htab"></div>`;
+  $('#htab').innerHTML = `<div class="scroll"><table class="data"><thead><tr></tr></thead><tbody></tbody></table></div>`;
+  const tab = sortable($('#htab table'), S, [{h: 'Date', k: 's', v: x => x.s, s: 1}, {h: 'Record', k: 'n', v: x => x.n.toLowerCase(), s: 1}, {h: 'Kind', k: 'tb', v: x => x.tb + (x.cat || ''), s: 1}, {h: 'Where', k: 'pl', v: x => x.pl || 'zz', s: 1}],
+    x => `<tr class="click" data-h="rec/${esc(x.id)}"><td style="white-space:nowrap">${esc(x.p === 'y' ? x.d.slice(0, 4) : x.p === 'm' ? fmtDate(x.s, {month: true}) : fmtDate(x.s, {short: true}))}</td><td><a href="#rec/${esc(x.id)}">${esc(x.n)}</a><br><small class="muted">${esc((x.sum || '').slice(0, 140))}${(x.sum || '').length > 140 ? '…' : ''}</small></td><td><span class="dot" style="background:${TBC[x.tb]}"></span>${esc(TB[x.tb])}${x.cat ? `<br><small class="muted">${esc(x.cat)}</small>` : ''}</td><td>${esc(x.pl || '')}</td></tr>`, ['s', 1]);
+  let map = null;
+  async function apply() {
+    $$('.tabs button', MAIN).forEach(b => b.setAttribute('aria-selected', b.dataset.t === tb));
+    const cats = [...new Set(S.filter(x => !tb || x.tb === tb).map(x => x.cat).filter(Boolean))].sort();
+    const cur = $('#hcat').value;
+    $('#hcat').innerHTML = `<option value="">All categories</option>${cats.map(c => `<option${c === cur ? ' selected' : ''}>${esc(c)}</option>`).join('')}`;
+    const q = $('#hq').value.toLowerCase(), cat = $('#hcat').value, y = $('#hy').value;
+    const r = S.filter(x => (!tb || x.tb === tb) && (!cat || x.cat === cat) && (!y || x.d.slice(0, 4) === y) && (!q || [x.n, x.sum, x.pl, (x.who || []).join(' ')].join(' ').toLowerCase().includes(q)));
+    tab.set(r);
+    const data = d3.range(1763, 1790).map(yy => { const o = {x: String(yy)}; for (const k of Object.keys(TB)) o[k] = r.filter(x => x.tb === k && +x.d.slice(0, 4) === yy).length; return o; });
+    stackChart($('#hyr'), data, Object.keys(TB).map(k => ({k, n: TB[k], c: TBC[k]})), {yfmt: 'd', h: 200, click: d => { $('#hy').value = d.x; apply(); }});
+    const placed = tb === 'N' ? r.filter(x => x.la != null) : [];
+    if (placed.length) {
+      if (!map) { $('#hmapw').innerHTML = '<div class="mapcol" style="max-width:820px"><div id="hmap"></div><p class="note">Councils, treaties, raids and campaigns, placed where the record gives a position. Red: aligned with Britain; blue: with the Americans; grey: neutral, divided or other.</p></div>'; map = await new WarMap($('#hmap')).init(); }
+      const pts = placed.map(x => ({f: x.n, sd: /british/i.test(x.sd || '') ? 'B' : /americ|patriot/i.test(x.sd || '') ? 'A' : 'O', at: [x.la, x.lo], txt: (x.d || '') + ' · ' + (x.sd ? 'aligned: ' + x.sd : ''), id: x.id}));
+      map.onLayout = () => map.setMoves([], pts, {click: p => go('rec/' + p.id)});
+      map.onLayout();
+      const b = bboxOf(placed.filter(x => x.lo < -50), .2); map.home = b; map.fit(b, true);
+    } else if (map) { $('#hmapw').innerHTML = ''; map = null; }
+  }
+  $$('.tabs button', MAIN).forEach(b => b.onclick = () => { tb = b.dataset.t; $('#hcat').value = ''; history.replaceState(null, '', '#home' + (tb ? '/' + tb : '')); apply(); });
+  $('#hq').oninput = $('#hcat').onchange = $('#hy').onchange = apply;
+  apply();
+};
+ROUTES.rec = async function (id) {
+  await Promise.all([loadSoc(), loadPeople(), loadUnits(), loadShips()]); indexThings();
+  const x = D.socid[id];
+  if (!x) { MAIN.innerHTML = '<h1>Not found</h1><p><a href="#home">Home front</a></p>'; return; }
+  const same = D.soc.filter(y => y !== x && y.s != null && Math.abs(y.s - x.s) <= 20).slice(0, 12);
+  const fights = x.s != null ? D.ev.filter(e => e.k !== 'Campaign' && Math.abs(e.s - x.s) <= 10).sort((a, b) => totc(b) - totc(a)).slice(0, 8) : [];
+  const when = x.p === 'y' ? x.d.slice(0, 4) : x.p === 'm' ? fmtDate(x.s, {month: true}) : fmtDate(x.s) + (x.e ? ' – ' + fmtDate(x.e) : '');
+  MAIN.innerHTML = `<div class="hero"><p class="kicker"><a href="#home/${x.tb}">${esc(TB[x.tb])}</a>${x.cat ? ' · ' + esc(x.cat) : ''}${confTag(x.cf)}</p><h1>${esc(x.n)}</h1><p>${esc(when)}${x.pl ? ' · ' + esc(x.pl) : ''}</p></div>
+  <div class="stage"><div><div class="lead">${x.sum ? `<p>${esc(x.sum)}</p>` : ''}${x.sig ? `<p><b>Why it mattered.</b> ${esc(x.sig)}</p>` : ''}${x.q ? `<p><b>In numbers.</b> ${esc(x.q)}</p>` : ''}${x.out ? `<p><b>Outcome.</b> ${esc(x.out)}</p>` : ''}</div>
+  <div class="box">${x.who && x.who.length ? `<p><b>People.</b> ${x.who.map(n => personLink(n)).join(', ')}</p>` : ''}${x.par ? `<p><b>Parties.</b> ${esc(x.par.join(', '))}</p>` : ''}${x.net ? `<p><b>Network or agent.</b> ${esc(x.net)}</p>` : ''}${x.sd ? `<p><b>Side.</b> ${esc(x.sd)}</p>` : ''}${x.nat ? `<p><b>Nation.</b> ${esc(x.nat)}</p>` : ''}${srcList(x.src)}</div>
+  ${x.s != null && x.s > -200 ? `<p><a class="btn" href="#war/${isoDay(Math.max(x.s, dayOf('1775-04-19')))}">See the war map on this date</a></p>` : ''}</div>
+  <div>${fights.length ? `<h3>Fighting within ten days</h3><ul class="ticker" id="rfi">${fights.map(e => `<li data-h="battle/${e.id}"><i class="dot" style="background:${col(e.w)}"></i><span>${esc(e.n)}</span><b>${esc(fmtDate(e.s, {short: true, noyear: true}))}</b></li>`).join('')}</ul>` : ''}
+  ${same.length ? `<h3>Around the same time</h3><ul class="ticker" id="rsm">${same.map(y => `<li data-h="rec/${esc(y.id)}"><i class="dot" style="background:${TBC[y.tb]}"></i><span>${esc(y.n)}</span><b>${esc(y.d)}</b></li>`).join('')}</ul>` : ''}</div></div>`;
+  $$('.ticker', MAIN).forEach(u => u.onclick = ev => { const li = ev.target.closest('li[data-h]'); if (li) go(li.dataset.h); });
+};
+
 /* ---------------- patterns ---------------- */
 ROUTES.patterns = async function () {
   const EV = D.ev.filter(e => e.k !== 'Campaign');
   const yrs = d3.range(1775, 1784);
   MAIN.innerHTML = `<p class="kicker">Who won, and why</p><h1>Who won, and why</h1>
-  <p class="lede">Britain won more of the fights in this data than its enemies did, yet lost the war. The charts below show where and when each side won, and whether the bigger army usually came out on top.</p>
+  <p class="lede">Of the ${EV.filter(e => e.w && e.w !== 'I').length.toLocaleString()} actions in the data with a clear winner, Britain and its allies won ${EV.filter(e => e.w === 'B').length.toLocaleString()} and the Americans and their allies ${EV.filter(e => allied(e.w)).length.toLocaleString()}: an even fight, small action by small action, in a war Britain lost. The charts below show where and when each side won, and whether the bigger army usually came out on top. ${EV.filter(e => !e.w).length.toLocaleString()} actions, mostly small skirmishes from state lists, have no recorded winner.</p>
   <div class="two"><section><h2>Victories by year</h2><div id="py"></div>${keysHtml([['var(--A)', 'American'], ['var(--F)', 'French, Spanish, Dutch, Mysorean'], ['var(--B)', 'British'], ['var(--I)', 'Inconclusive or unclear']])}</section>
   <section><h2>Victories by theater</h2><div class="bars" id="pt"></div></section></div>
   <div class="two"><section><h2>Did the bigger force win?</h2><div id="pbig"></div></section>
@@ -711,7 +1028,7 @@ ROUTES.losses = async function () {
   const parts = (e, i) => (D.det[e.id]?.cas?.[i]) || null;
   const sumk = (i, k) => d3.sum(EV, e => (parts(e, i) || {})[k] || 0);
   MAIN.innerHTML = `<p class="kicker">Losses</p><h1>What the fighting cost</h1>
-  <p class="lede">Totals add up what the battle articles report, so they count only the actions in the data and only where a figure is given. They leave out disease, which killed far more soldiers than combat, and the prison ships, where thousands of American captives died.</p>
+  <p class="lede">Totals add up what the sources report, so they count only the actions in the data and only where a figure is given. They leave out disease, which killed far more soldiers than combat, and the prison ships, where thousands of American captives died.</p>
   <div class="figs">${[[sumk(0, 'k'), 'allied killed'], [sumk(0, 'w'), 'allied wounded'], [sumk(0, 'c'), 'allied captured'], [sumk(1, 'k'), 'British killed'], [sumk(1, 'w'), 'British wounded'], [sumk(1, 'c'), 'British captured']].map(([v, l]) => `<div class="fig"><b>${fmt(v)}</b><span>${l}</span></div>`).join('')}</div>
   <div class="two"><section><h2>Casualties by year</h2><div id="ly"></div>${keysHtml([['var(--A)', 'Americans and allies'], ['var(--B)', 'British and allies']])}</section>
   <section><h2>Costliest actions</h2><div class="bars" id="lbig"></div>${keysHtml([['var(--A)', 'Americans and allies'], ['var(--B)', 'British and allies']])}</section></div>
@@ -771,15 +1088,19 @@ ROUTES.day = async function (arg) {
   const covers = e => { for (let t = e.s; t <= Math.min(e.e, e.s + 400); t++) if (isoDay(t).slice(5) === md) return true; return false; };
   const evs = D.ev.filter(e => e.p === 'd' && e.k !== 'Campaign' && covers(e)).sort((a, b) => a.s - b.s);
   const ms = miles.filter(m => m.d.slice(5) === md);
+  await loadSoc();
+  const hs = D.soc.filter(x => x.p === 'd' && x.d.slice(5) === md);
   const [mm, dd] = md.split('-').map(Number);
   MAIN.innerHTML = `<p class="kicker">On this day</p><h1>${MONTHS[mm - 1]} ${dd} in the Revolution</h1>
   <div class="ctl"><label>Pick a day <input type="date" id="dpick" value="1776-${md}" min="1776-01-01" max="1776-12-31"></label><button id="dtoday">Today</button></div>
   <div class="split"><div><h2>Fighting on this date</h2>${evs.length ? `<ul class="svc" id="dl">${evs.map(e => `<li data-id="${e.id}"><b>${yearOf(e.s)}${e.e > e.s ? ' (day ' + (d3.range(e.s, e.e + 1).findIndex(t => isoDay(t).slice(5) === md) + 1) + ')' : ''}</b><i class="dot" style="background:${col(e.w)}"></i><span>${esc(e.n)}</span></li>`).join('')}</ul>` : '<p class="muted">No battle in the data was fought on this date.</p>'}
-  <h2>Headlines</h2>${ms.length ? `<ul class="news">${ms.map(m => `<li><b>${m.d.slice(0, 4)}</b><span>${esc(m.t)}</span></li>`).join('')}</ul>` : '<p class="muted">No milestones on this date.</p>'}</div>
+  <h2>Headlines</h2>${ms.length ? `<ul class="news">${ms.map(m => `<li><b>${m.d.slice(0, 4)}</b><span>${esc(m.t)}</span></li>`).join('')}</ul>` : '<p class="muted">No milestones on this date.</p>'}
+  ${hs.length ? `<h2>Home front</h2><ul class="svc" id="dh">${hs.map(x => `<li data-h="rec/${esc(x.id)}"><b>${x.d.slice(0, 4)}</b><i class="dot" style="background:${TBC[x.tb]}"></i><span>${esc(x.n)}</span></li>`).join('')}</ul>` : ''}</div>
   <div class="mapcol"><div id="dmap"></div></div></div>`;
   $('#dpick').onchange = () => go('day/' + $('#dpick').value.slice(5));
   $('#dtoday').onclick = () => go('day');
   if ($('#dl')) $('#dl').onclick = ev => { const li = ev.target.closest('li[data-id]'); if (li) go('battle/' + li.dataset.id); };
+  if ($('#dh')) $('#dh').onclick = ev => { const li = ev.target.closest('li[data-h]'); if (li) go(li.dataset.h); };
   const b = bboxOf(evs, .5), world = needsWorld(b);
   const map = await new WarMap($('#dmap'), {mode: world ? 'world' : 'na'}).init();
   map.setEvents(evs, {labels: () => true}); map.home = evs.length ? b : VIEWS.colonies; map.fit(map.home);
@@ -822,48 +1143,67 @@ ROUTES.story = async function (id) {
 ROUTES.sources = async function () {
   const EV = D.ev.filter(e => e.k !== 'Campaign');
   const n = EV.length, pc = x => d3.format('.0%')(x / n);
-  const exact = EV.filter(e => e.la != null && !e.g).length, approx = EV.filter(e => e.g && e.la != null).length;
+  await loadDetails();
+  const U = e => (D.det[e.id] || {}).u || {};
+  const prec = k => EV.filter(e => precOf(e) === k).length;
   const f2 = EV.filter(e => e.f[0] != null && e.f[1] != null).length, c2 = EV.filter(e => e.c[0] != null && e.c[1] != null).length;
+  const cmd = EV.filter(e => (D.det[e.id]?.cmd || []).some(x => x && x.length)).length;
+  const vf = d3.rollup(EV.filter(e => U(e).vf), v => v.length, e => U(e).vf);
   MAIN.innerHTML = `<p class="kicker">How sure are we?</p><h1>How sure are we?</h1>
-  <p class="lede">Every number here comes from a Wikipedia battle article's infobox, read by a script. That makes the data broad but uneven: big battles have careful, sourced figures; small raids often have none. Here is how complete each field is.</p>
+  <p class="lede">The data has two layers. ${EV.filter(e => e.src !== 'u').length} actions have a Wikipedia article whose infobox a script read. A research dataset, compiled from Wikipedia, state lists (carolana.com for the Carolinas, D. C. Munn's survey of New Jersey), regional and naval histories, and checked by fact-checking passes, adds ${EV.filter(e => e.src === 'u').length.toLocaleString()} more and enriches the rest. Big battles have careful, sourced figures; many small skirmishes rest on one list entry.</p>
   <div class="bars" id="qbars"></div>
+  <h2>Confidence</h2><div class="bars" id="qconf"></div>
+  <p class="note">High: a source the researchers read states the facts. Medium: a single source, or a script filled some fields. Low: only a list entry, or an uncertain identification.</p>
+  <h2>Fact-checking</h2><p>Separate fact-checkers took random samples and checked them against sources. Of the ${d3.sum([...vf.values()])} actions checked: ${[...vf].map(([k, v]) => `${v} ${({ok: 'correct', 'minor errors': 'with minor errors', 'major errors': 'with major errors', unverifiable: 'unverifiable'})[k] || k}`).join(', ')}. The patterns behind the major errors (commanders put on the wrong side, coordinates in the wrong state) were then fixed across the whole table by automated audits. Each battle page shows its own verdict, corrections and sources.</p>
   <h2>What can go wrong</h2>
-  <ul class="lead"><li><p><b>Coverage.</b> Wikipedia has articles for about ${n} actions. Howard Peckham's <i>The Toll of Independence</i> (1974) counted about 1,330 land actions and 220 naval ones, so the many small skirmishes, especially in the Carolinas, are under-represented.</p></li>
-  <li><p><b>Who won.</b> The victor is read from the infobox "result" line. Results such as "see aftermath" fall back to the outcome in Wikipedia's list of battles; ${EV.filter(e => !e.w).length} actions still have no clear result.</p></li>
-  <li><p><b>Sides.</b> Each action has an allied column (Americans, French, Spanish, Dutch, Mysore) and a British column (British, Loyalists, German auxiliaries and allied Native nations). Native nations fought on both sides; the infobox wording decides.</p></li>
-  <li><p><b>Numbers.</b> Strengths and casualties are parsed from free text. The script takes the low end of a range and sums killed, wounded, captured and missing. Totals are a floor, not an estimate of the war's real cost.</p></li>
-  <li><p><b>Places.</b> ${exact} actions have coordinates in their article (${pc(exact)}); ${approx} more are placed at the town or fort the infobox links to.</p></li></ul>
-  <h2>Placed approximately</h2><div id="qtab"></div>`;
-  barList($('#qbars'), [['Exact coordinates', exact], ['Approximate position', approx], ['Exact day known', EV.filter(e => e.p === 'd').length], ['A victor', EV.filter(e => e.w).length], ['Strength for both sides', f2], ['Casualties for both sides', c2], ['Commander named', 0]].filter(x => x[1]).map(([nm, v]) => ({n: nm, parts: [{v, c: 'var(--sel)', t: nm}, {v: n - v, c: 'transparent'}]})), {fmtv: d => pc(d.parts[0].v), max: n});
-  evTable($('#qtab'), EV.filter(e => e.g));
+  <ul class="lead"><li><p><b>Coverage is uneven.</b> South Carolina and New Jersey have exhaustive state lists, so they dominate the small-skirmish counts; Virginia, Pennsylvania, New York, New England and the frontier are thinner. Howard Peckham's <i>The Toll of Independence</i> (1974) counted about 1,330 land actions and 220 naval ones.</p></li>
+  <li><p><b>Who won.</b> The victor is read from the result line. ${EV.filter(e => !e.w).length.toLocaleString()} actions (${pc(EV.filter(e => !e.w).length)}) have no clear result, mostly skirmishes and raids whose source gives none.</p></li>
+  <li><p><b>Sides.</b> Each action has an allied column (Americans, French, Spanish, Dutch, Mysore) and a British column (British, Loyalists, German auxiliaries and allied Native nations). Native nations fought on both sides.</p></li>
+  <li><p><b>Numbers.</b> Strengths and casualties are taken from the sources; where historians disagree the alternatives are in the notes on each battle page. Totals are a floor, not an estimate of the war's real cost.</p></li>
+  <li><p><b>Places.</b> ${prec('site')} actions are placed at the site (${pc(prec('site'))}); ${prec('county/region')} at a town, county or region centre; ${prec('state')} only at a state centre; ${EV.filter(e => e.la == null).length} have no position.</p></li>
+  <li><p><b>Duplicates.</b> Records from different lists were matched by name and date and merged; ${EV.filter(e => U(e).also).length} actions carry a note that they were also recorded under another name. Some near-duplicates under quite different names may remain.</p></li></ul>
+  <h2>Check the weakest records</h2><div class="ctl"><select id="qsel" aria-label="Records"><option value="l">Low confidence</option><option value="major">Fact-check found major errors</option><option value="state">Placed only at a state centre</option><option value="none">No position</option></select></div><div id="qtab"></div>`;
+  barList($('#qbars'), [['Placed at the site', prec('site')], ['Exact day known', EV.filter(e => e.p === 'd').length], ['A victor', EV.filter(e => e.w).length], ['Commander named', cmd], ['Strength for both sides', f2], ['Casualties for both sides', c2], ['Founders Online letters linked', EV.filter(e => e.fl).length]].map(([nm, v]) => ({n: nm, parts: [{v, c: 'var(--sel)', t: nm}, {v: n - v, c: 'transparent'}]})), {fmtv: d => pc(d.parts[0].v), max: n});
+  barList($('#qconf'), [['High', 'h', '#2f7d4f'], ['Medium', 'm', '#c9952e'], ['Low', 'l', '#b23b2e']].map(([nm, k, c]) => ({n: nm, parts: [{v: EV.filter(e => e.cf === k).length, c, t: nm}]})), {max: n, fmtv: d => fmt(d.parts[0].v)});
+  const tab = evTable($('#qtab'), []);
+  const pick = () => { const v = $('#qsel').value; tab.set(EV.filter(e => v === 'l' ? e.cf === 'l' : v === 'major' ? U(e).vf === 'major errors' : v === 'state' ? precOf(e) === 'state' : e.la == null)); };
+  $('#qsel').onchange = pick; pick();
 };
 ROUTES.library = async function () {
   MAIN.innerHTML = `<p class="kicker">Data library</p><h1>Download the data</h1>
-  <p class="lede">Everything on this site is in a handful of JSON files. Use them freely; text taken from Wikipedia stays under CC BY-SA 4.0.</p>
+  <p class="lede">Everything on this site is in a handful of JSON files. Text taken from Wikipedia stays under CC BY-SA 4.0; the Founders Online metadata is published by the National Archives under CC BY-NC 4.0; other sources are cited record by record.</p>
   <table class="data"><thead><tr><th>File</th><th>What it holds</th></tr></thead><tbody>
-  <tr><td><a href="events.json" download>events.json</a></td><td>One row per action: id, name, kind, start and end (days since April 19, 1775, and ISO dates), position, victor, sides, strengths, casualty totals, theater, place, campaigns. Also the campaign list.</td></tr>
-  <tr><td><a href="battles.json" download>battles.json</a></td><td>Per action: the infobox text for combatants, commanders, units, strength and losses, the result line, the article's opening paragraphs and image.</td></tr>
-  <tr><td><a href="people.json" download>people.json</a></td><td>Commanders and leaders: life dates, side, rank, image, opening paragraphs, and the actions each commanded.</td></tr>
-  <tr><td><a href="units.json" download>units.json</a></td><td>Regiments and corps with their army, home state, active years and battles.</td></tr>
-  <tr><td><a href="ships.json" download>ships.json</a></td><td>Ships with navy, type, guns, fate and actions.</td></tr>
+  <tr><td><a href="events.json" download>events.json</a></td><td>One row per action: id, name, kind, start and end (days since April 19, 1775, and ISO dates), position, victor, sides, strengths, casualty totals, theater, place, campaigns, confidence and source layer. Also the campaigns.</td></tr>
+  <tr><td><a href="battles.json" download>battles.json</a></td><td>Per action: combatants, commanders, units, strength and losses as text, the result line, the Wikipedia article's opening and image, and the research dataset's summary, significance, notes, verification, corrections and sources.</td></tr>
+  <tr><td><a href="people.json" download>people.json</a></td><td>Commanders, politicians, diplomats and others: life dates, side, rank, roles, positions, summary and the actions each commanded.</td></tr>
+  <tr><td><a href="units.json" download>units.json</a></td><td>Regiments, corps and militia with army, origin, active years, commanders and battles.</td></tr>
+  <tr><td><a href="ships.json" download>ships.json</a></td><td>Ships with navy, type, guns, commanders, fate and actions.</td></tr>
+  <tr><td><a href="moves.json" download>moves.json</a></td><td>Troop movements leg by leg: force, commander, side, dates, from and to with coordinates, kind of move, strength and campaign.</td></tr>
+  <tr><td><a href="forts.json" download>forts.json</a></td><td>Fortifications with type, position, who held them when, and related actions.</td></tr>
+  <tr><td><a href="society.json" download>society.json</a></td><td>Politics, diplomacy, society and economy, espionage and Native nations, 1763–1789. Field <code>tb</code> gives the table: P, D, S, X or N.</td></tr>
+  <tr><td><a href="letters.json" download>letters.json</a></td><td>Founders Online letters matched to actions: title, date, document path (after https://founders.archives.gov/documents/) and how matched (c, commander correspondence; p, place in title).</td></tr>
   <tr><td><a href="stories.json" download>stories.json</a>, <a href="milestones.json" download>milestones.json</a></td><td>The scroll stories and the timeline of political and diplomatic milestones.</td></tr>
   </tbody></table>
-  <h2>Actions as a spreadsheet</h2><p><button id="csv">Download events.csv</button></p>`;
-  $('#csv').onclick = () => {
-    const h = ['id', 'name', 'kind', 'start', 'end', 'lat', 'lon', 'place', 'theater', 'victor', 'allied_strength', 'british_strength', 'allied_casualties', 'british_casualties', 'naval'];
-    const q = v => v == null ? '' : /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v;
-    const rows = D.ev.map(e => [e.id, e.n, e.k, e.d, e.de, e.la, e.lo, e.pl, D.th[e.th], SIDE[e.w] || '', e.f[0], e.f[1], e.c[0], e.c[1], e.nv].map(q).join(','));
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([h.join(',') + '\n' + rows.join('\n')], {type: 'text/csv'})); a.download = 'revolutionary-war-events.csv'; a.click();
-  };
+  <h2>As spreadsheets</h2><p><button id="csv">Download events.csv</button> <button id="csv2">Download marches.csv</button> <button id="csv3">Download home-front.csv</button></p>`;
+  const q = v => v == null ? '' : /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v;
+  const save = (name, h, rows) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([h.join(',') + '\n' + rows.map(r => r.map(q).join(',')).join('\n')], {type: 'text/csv'})); a.download = name; a.click(); };
+  $('#csv').onclick = () => save('revolutionary-war-events.csv', ['id', 'name', 'kind', 'start', 'end', 'lat', 'lon', 'place', 'theater', 'victor', 'allied_strength', 'british_strength', 'allied_casualties', 'british_casualties', 'naval', 'confidence', 'wikipedia_article', 'founders_letters'],
+    D.ev.map(e => [e.id, e.n, e.k, e.d, e.de, e.la, e.lo, e.pl, D.th[e.th], SIDE[e.w] || '', e.f[0], e.f[1], e.c[0], e.c[1], e.nv, CONF[e.cf] || '', e.src !== 'u' ? 1 : 0, e.fl || 0]));
+  $('#csv2').onclick = async () => { await loadMoves(); save('revolutionary-war-marches.csv', ['force', 'commander', 'side', 'start', 'end', 'type', 'from', 'from_lat', 'from_lon', 'to', 'to_lat', 'to_lon', 'strength', 'campaign', 'notes'],
+    D.moves.map(m => [m.f, m.cmd, SIDEF[m.sd], m.d, isoDay(m.e), m.ty, m.fp, m.a?.[0], m.a?.[1], m.tp, m.b?.[0], m.b?.[1], m.n, m.cpn, m.note])); };
+  $('#csv3').onclick = async () => { await loadSoc(); save('revolutionary-war-home-front.csv', ['id', 'table', 'date', 'name', 'category', 'place', 'people', 'summary', 'significance'],
+    D.soc.map(x => [x.id, TB[x.tb], x.d, x.n, x.cat, x.pl, (x.who || []).join('; '), x.sum, x.sig])); };
 };
 ROUTES.about = async function () {
   MAIN.innerHTML = `<p class="kicker">About the data</p><h1>About the data</h1><div class="lead">
-  <p>This explorer is built the same way as its sibling, the <a href="../civilwar/">Civil War battle data explorer</a>, but the Revolutionary War has no single official list of battles like the Civil War Sites Advisory Commission's. So the battle list is assembled from English Wikipedia: its list of American Revolutionary War battles, its campaign boxes, the battle categories (including the French, Spanish, Dutch and Mysore wars that grew out of the Revolution) and its articles on naval battles.</p>
-  <p>For each article a script reads the infobox: dates, place and coordinates, result, combatants, commanders, units, strength and casualties. It turns the free text into numbers where it can and keeps the original wording alongside. The opening paragraphs of each article are shown with a link back to it.</p>
-  <p>People come from the commanders named in those infoboxes, Wikipedia's list of military leaders of the war, and categories for Continental Army generals, British generals and admirals, Continental Navy officers and the signers of the Declaration of Independence. Regiments and ships come from Wikipedia's categories of Continental, British, Loyalist and German units and of Continental Navy ships; their battles are read from each unit's infobox and matched to the actions here.</p>
+  <p>This explorer is built the same way as its sibling, the <a href="../civilwar/">Civil War battle data explorer</a>, but the Revolutionary War has no single official list of battles like the Civil War Sites Advisory Commission's. So the data is assembled in two layers.</p>
+  <p><b>Wikipedia's battle articles.</b> The list of American Revolutionary War battles, its campaign boxes, the battle categories (including the French, Spanish, Dutch and Mysore wars that grew out of the Revolution) and the naval battle articles. A script reads each infobox (dates, place and coordinates, result, combatants, commanders, units, strength and casualties), turns the free text into numbers where it can, and keeps the original wording. People, regiments and ships with their own articles come from Wikipedia's categories.</p>
+  <p><b>A research dataset of the Revolution, 1763–1789.</b> Compiled in eight rounds of research by theater, state and topic, with scripted harvests of Wikipedia's category tree, carolana.com's tables of every known action in the Carolinas, D. C. Munn's <i>Battles and Skirmishes of the American Revolution in New Jersey</i> (New Jersey Geological Survey, 1976), the list of Washington's headquarters, and the Washington–Rochambeau route surveys. It adds well over a thousand smaller actions, troop movements leg by leg, forts, campaigns, people, units and ships, and the politics, diplomacy, society, espionage and Native nations of the period. Every record cites the pages it was compiled from and carries a confidence rating; samples were fact-checked and the corrections applied. Places named without coordinates were geocoded with OpenStreetMap Nominatim.</p>
+  <p><b>Merging the two.</b> Records were matched by the Wikipedia article they cite, by name and by date. Where both have a figure, the infobox figure is kept and the dataset fills the gaps; the dataset's summary, significance, sources and verification appear on each battle page. Records listed twice under different names were folded together.</p>
+  <p><b>Founders Online.</b> Letters from the papers of the founders (National Archives, Founders Online metadata) are linked to actions by script: correspondence by or to an action's commanders written during it or within a week, and letters whose title names the place. Some links will be coincidences of date and correspondent.</p>
   <p>The base map uses Natural Earth coastlines, rivers and lakes and modern US state lines merged to approximate the states of 1783. Boundaries in the west and north were disputed throughout the war; treat them as a guide.</p>
   <p>The stories and the timeline of milestones were written for this site from the standard accounts; dates were checked against Wikipedia's timeline of the American Revolution.</p>
-  <p>Built ${esc(D.built || '')}. Text from Wikipedia is available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> licence; images are thumbnails hotlinked from Wikimedia Commons, each under its own licence.</p></div>`;
+  <p>Built ${esc(D.built || '')}. Text from Wikipedia is available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> licence; images are thumbnails hotlinked from Wikimedia Commons, each under its own licence. Founders Online metadata is published by the National Archives under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Other sources are cited on each record; summaries are short paraphrases.</p></div>`;
 };
 
 /* ---------------- search ---------------- */
@@ -872,7 +1212,7 @@ async function setupSearch() {
   let idx = null;
   async function build() {
     if (idx) return idx;
-    await Promise.all([loadPeople(), loadUnits(), loadShips()]); indexThings();
+    await Promise.all([loadPeople(), loadUnits(), loadShips(), loadMoves(), loadForts(), loadSoc()]); indexThings();
     const st = await get('stories.json').catch(() => []);
     idx = [
       ...D.ev.map(e => ({n: e.n, s: `${e.k} · ${fmtRange(e)}`, h: 'battle/' + e.id})),
@@ -880,7 +1220,10 @@ async function setupSearch() {
       ...(D.people || []).map(p => ({n: p.n, s: 'Person' + (p.desc ? ' · ' + p.desc : ''), h: 'person/' + p.id})),
       ...(D.units || []).map(u => ({n: u.n, s: ARMY[u.a] || 'Unit', h: 'unit/' + u.id})),
       ...(D.ships || []).map(s => ({n: s.n, s: 'Ship · ' + (SIDE[s.sd] || ''), h: 'ship/' + s.id})),
-      ...st.map(s => ({n: s.title, s: 'Story', h: 'story/' + s.id}))];
+      ...st.map(s => ({n: s.title, s: 'Story', h: 'story/' + s.id})),
+      ...D.forces.map(f => ({n: f.f, s: 'March · ' + f.legs.length + ' legs', h: 'march/' + f.id})),
+      ...D.forts.map(f => ({n: f.n, s: 'Fort' + (f.st ? ' · ' + f.st : ''), h: 'fort/' + f.id})),
+      ...D.soc.map(x => ({n: x.n, s: TB[x.tb] + ' · ' + x.d, h: 'rec/' + x.id}))];
     idx.forEach(x => x.l = x.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
     return idx;
   }
@@ -905,7 +1248,7 @@ async function setupSearch() {
   D.ev = ev.ev; D.camps = ev.camps; D.th = ev.th; D.built = ev.built;
   D.evid = Object.fromEntries(D.ev.map(e => [e.id, e]));
   D.campid = Object.fromEntries(D.camps.map(c => [c.id, c]));
-  $('#bn').textContent = D.ev.length;
+  $('#bn').textContent = D.ev.filter(e => e.k !== 'Campaign').length.toLocaleString();
   setupSearch();
   route();
 })();
