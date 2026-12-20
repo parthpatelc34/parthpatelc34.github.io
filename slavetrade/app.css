@@ -233,3 +233,10 @@ ul.cols{columns:2 300px;column-gap:28px;padding-left:18px;font-size:15px}
 #view,#filters,#pnav{max-width:1360px}
 .stats:has(>.stat:only-child){max-width:320px}
 .note{max-width:62em}
+/* African names */
+ul.nlist{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 18px;font-size:15px}
+ul.nlist li{line-height:1.35}
+section.named{margin-top:22px}
+table.nt td{white-space:nowrap}
+table.nt td:nth-child(4){white-space:normal;min-width:8em}
+@media (max-width:640px){table.nt th:nth-child(6),table.nt td:nth-child(6),table.nt th:nth-child(7),table.nt td:nth-child(7){display:none}}

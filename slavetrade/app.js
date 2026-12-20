@@ -337,6 +337,7 @@ function voyage(el, id) {
   if (same.length) el.insertAdjacentHTML('beforeend', `<h3>Other voyages by a ${esc(flagName(v.flag))} vessel named ${esc(v.ship)}</h3><p class="note">Within 25 years. Many vessels shared names, so these may not be the same ship.</p>
     <ul class="cols">${same.slice(0, 30).map(x => `<li><a href="#voyage/${x.id}">${x.yr}</a>${x.cap ? ', ' + esc(x.cap) : ''}: ${esc(placeName(x.buy))} to ${esc(placeName(x.land))}${x.emb != null ? `, ${fmt(x.embR ?? x.emb)} embarked` : ''}</li>`).join('')}</ul>`);
   voyageMap(v);
+  voyageNames(v, el);
 }
 
 /* Small route map on a voyage page: port of departure → place of purchase → place of landing (region centres). */
@@ -429,7 +430,7 @@ function people(el) {
   const ar = AFR.map(r => ({r, c: wavg(ch.filter(v => v.br === r), 'child'), m: wavg(ma.filter(v => v.br === r), 'male'), n: ch.filter(v => v.br === r).length})).filter(d => d.n >= 10);
   gp.insertAdjacentHTML('beforeend', `<div><h3>By African region</h3><div class="tablewrap"><table><thead><tr><th>Region of embarkation</th><th class="n">Children</th><th class="n">Male</th><th class="n">Voyages</th></tr></thead>
     <tbody>${ar.map(d => `<tr><td>${esc(afrName(d.r))}</td><td class="n">${pct(d.c, 0)}</td><td class="n">${pct(d.m, 0)}</td><td class="n">${fmt(d.n)}</td></tr>`).join('')}</tbody></table></div></div>`);
-  el.insertAdjacentHTML('beforeend', `<p class="note prose">For the names, ages and origins of some 90,000 individual Africans, taken from ships captured after abolition, see the <a href="https://www.slavevoyages.org/" rel="noopener">African Names Database</a> at SlaveVoyages.</p>`);
+  el.insertAdjacentHTML('beforeend', `<p class="panel">The voyage records count people. For 67,459 Africans taken from ships captured after abolition, the court registers also give a name, age and homeland. <a href="#names">Read the names</a>.</p>`);
 }
 
 /* ---------- resistance ---------- */
@@ -620,8 +621,9 @@ function about(el) {
   <h2>Slavery in the United States</h2>
   <p>County and state figures for 1790–1860 come from the U.S. census as tabulated by the <a href="https://www.nhgis.org/" rel="noopener">National Historical Geographic Information System</a> (Steven Manson et al., IPUMS NHGIS, University of Minnesota), with county boundaries as prepared by Lincoln Mullen for <a href="https://github.com/lmullen/slavery-map" rel="noopener">The Spread of U.S. Slavery, 1790–1860</a> (doi:10.5281/zenodo.9825). The 1790 Southwest Territory figures and the official national totals are from the census returns as given in Wikipedia's articles on the 1790 census and on slavery in the United States. State totals are sums of counties; they match the official national totals exactly in some years and within 0.3% in all.</p>
   <h2>Voyages within the Americas</h2><p>The “Within the Americas” view uses the <a href="https://www.slavevoyages.org/blog/downloads-intra-american" rel="noopener">Intra-American Slave Trade Database</a>, version 1.0 (2019), from SlaveVoyages, compiled by Alex Borucki and Gregory O’Malley: 11,521 voyages that carried enslaved people from one place in the Americas to another. It uses the same place codes and imputation methods as the trans-Atlantic database.</p>
+  <h2>Named in the records</h2><p>The “Named in the records” view uses the <b>African Names Database</b> from SlaveVoyages (the <code>AfricanNamesDatabase.csv</code> download): 67,459 people registered by the Courts of Mixed Commission and other British courts at Freetown and Havana, with a few in the Bahamas and Jamaica, between 1819 and 1845, from records in the British National Archives (FO 84 and FO 313). 283 of its 299 ships match voyages in the trans-Atlantic database and are linked to them.</p>
   <h2>Words</h2><p>The sources were written by the traders and use their language. This site says “enslaved people” and “captives” for the people who were bought and sold, except when quoting the database's own labels.</p>
-  <h2>Code</h2><p>The data files are built by <code>tools/build.py</code> (trans-Atlantic voyages), <code>tools/intra.py</code> (voyages within the Americas) and the scripts in <code>tools/us/</code> (census), as described in <code>tools/README.md</code>. The map uses Natural Earth land outlines. Charts use D3.</p>
+  <h2>Code</h2><p>The data files are built by <code>tools/build.py</code> (trans-Atlantic voyages), <code>tools/intra.py</code> (voyages within the Americas), <code>tools/names.py</code> (African names) and the scripts in <code>tools/us/</code> (census), as described in <code>tools/README.md</code>. The map uses Natural Earth land outlines. Charts use D3.</p>
   </div>`);
 }
 
