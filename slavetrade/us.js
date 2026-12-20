@@ -11,6 +11,11 @@ async function loadUS() {
     US = {topo, st, feats: {}};
     for (const y of CENSUS) OFFICIAL[y] = st.national_check[y].official;
     for (const y of CENSUS) US.feats[y] = topojson.feature(topo, topo.objects['c' + y]).features;
+    // change since the previous census, matched by county name and state
+    for (let i = 1; i < CENSUS.length; i++) {
+      const prev = new Map(US.feats[CENSUS[i - 1]].map(f => [f.properties.n + '|' + f.properties.s, f.properties.e]));
+      for (const f of US.feats[CENSUS[i]]) { const k = f.properties.n + '|' + f.properties.s; if (prev.has(k)) f.properties.dch = f.properties.e - prev.get(k); }
+    }
   }
   return US;
 }
@@ -18,6 +23,7 @@ const MEASURES = {
   share: ['Share of people enslaved', p => p.t ? p.e / p.t : null],
   count: ['Number of people enslaved', p => p.e],
   free: ['Free Black people, share of all Black people', p => (p.e + p.f) ? p.f / (p.e + p.f) : null],
+  chg: ['Change in enslaved people since the last census', p => p.dch ?? null],
   hold: ['Slaveholders, 1860', p => p.h],
 };
 
@@ -59,17 +65,19 @@ async function usView(el, arg) {
   const ramp = cs => d3.interpolateRgbBasis([lo, ...cs]);
   const colShare = d3.scaleSequential(ramp(['#d9b68c', '#a8553a', '#5e1414'])).domain([0, 0.8]).clamp(true);
   const scales = {share: colShare, count: d3.scaleSequentialSqrt(ramp(['#d9b68c', '#a8553a', '#5e1414'])).domain([0, 25000]).clamp(true),
-    free: d3.scaleSequential(ramp(['#9cc0c4', '#2f6f78', '#123c44'])).domain([0, 1]), hold: d3.scaleSequentialSqrt(ramp(['#c3a0cf', '#6a4c8c', '#2e1a45'])).domain([0, 2500]).clamp(true)};
-  const fmtM = {share: d => pct(d, 0), count: fmt, free: d => pct(d, 0), hold: fmt};
+    free: d3.scaleSequential(ramp(['#9cc0c4', '#2f6f78', '#123c44'])).domain([0, 1]),
+    chg: d3.scaleDivergingSymlog(d3.interpolateRgbBasis(['#1f5f6b', '#8fbcc2', lo, '#d9a26b', '#7a1b1b'])).domain([-5000, 0, 5000]).constant(300).clamp(true), hold: d3.scaleSequentialSqrt(ramp(['#c3a0cf', '#6a4c8c', '#2e1a45'])).domain([0, 2500]).clamp(true)};
+  const fmtM = {share: d => pct(d, 0), count: fmt, free: d => pct(d, 0), hold: fmt, chg: d => (d > 0 ? '+' : '') + fmt(d)};
   const key = f => f.properties.n + '|' + f.properties.s;
 
   function draw() {
     if (meas === 'hold' && year !== 1860) year = 1860;
+    if (meas === 'chg' && year === 1790) year = 1800;
     const feats = US.feats[year], f = MEASURES[meas][1], sc = scales[meas];
     gC.selectAll('path').data(feats, key).join('path').attr('d', path).attr('class', 'cty')
       .attr('fill', d => { const v = f(d.properties); return v == null ? 'var(--panel)' : (meas === 'free' && d.properties.e + d.properties.f === 0) ? 'var(--panel)' : sc(v); })
       .classed('pin', d => pinned === key(d))
-      .on('mousemove', (ev, d) => { const p = d.properties; showTip(ev, `<b>${esc(p.n)}, ${esc(p.s)}</b> · ${year}<br>${fmt(p.e)} enslaved of ${fmt(p.t)} people (${p.t ? pct(p.e / p.t, 0) : '–'})<br>${fmt(p.f)} free Black${p.h != null ? `<br>${fmt(p.h)} slaveholders` : ''}`); })
+      .on('mousemove', (ev, d) => { const p = d.properties; showTip(ev, `<b>${esc(p.n)}, ${esc(p.s)}</b> · ${year}<br>${fmt(p.e)} enslaved of ${fmt(p.t)} people (${p.t ? pct(p.e / p.t, 0) : '–'})${p.dch != null ? `<br>${p.dch >= 0 ? '+' : ''}${fmt(p.dch)} enslaved since ${year - 10}` : ''}<br>${fmt(p.f)} free Black${p.h != null ? `<br>${fmt(p.h)} slaveholders` : ''}`); })
       .on('mouseleave', hideTip).on('click', (ev, d) => { pinned = key(d); county(d); draw(); });
     const st = topojson.mesh(US.topo, US.topo.objects['c' + year], (a, b) => a !== b && a.properties.s !== b.properties.s);
     gS.datum(st).attr('d', path);
@@ -81,6 +89,7 @@ async function usView(el, arg) {
     if (pinned) { const d = feats.find(x => key(x) === pinned); if (d) county(d, true); }
   }
   function keyBar() {
+    if (meas === 'chg') { const sc = scales.chg; const st = d3.range(-1, 1.01, 0.1).map(t => sc(Math.sign(t) * 5000 * t * t)); $('#ukey').innerHTML = `<div class="kbar" style="background:linear-gradient(90deg,${st.join(',')})"></div><div class="kl"><span>5,000 fewer or more</span><span>Change in enslaved people, ${year - 10}–${year}</span><span>5,000 more or more</span></div><p class="note">Counties split or renamed since the last census are left blank.</p>`; return; }
     const sc = scales[meas], [a, b] = sc.domain(), stops = d3.range(0, 1.01, 0.1).map(t => sc(a + (b - a) * (meas === 'count' || meas === 'hold' ? t * t : t)));
     $('#ukey').innerHTML = `<div class="kbar" style="background:linear-gradient(90deg,${stops.join(',')})"></div><div class="kl"><span>${fmtM[meas](a)}</span><span>${MEASURES[meas][0]}${meas === 'hold' ? '' : ', ' + year}</span><span>${fmtM[meas](b)}${meas !== 'share' && meas !== 'free' ? ' or more' : '+'}</span></div>`;
   }
@@ -88,6 +97,7 @@ async function usView(el, arg) {
     const feats = US.feats[year].filter(f => f.properties.t >= 2000).slice();
     const by = meas === 'free' ? (p => (p.e + p.f) >= 500 ? p.f / (p.e + p.f) : -1) : MEASURES[meas][1];
     feats.sort((a, b) => (by(b.properties) ?? -1) - (by(a.properties) ?? -1));
+    if (meas === 'chg') { const fs = US.feats[year].filter(f => f.properties.dch != null).sort((a, b) => b.properties.dch - a.properties.dch); $('#utop').innerHTML = `<h3>Largest increases, ${year - 10}–${year}</h3>` + barList(fs.slice(0, 8).map(f => ({label: `${f.properties.n}, ${f.properties.s}`, v: f.properties.dch})), {d: true, f: fmtM.chg}) + `<h3>Largest decreases</h3>` + barList(fs.slice(-5).reverse().map(f => ({label: `${f.properties.n}, ${f.properties.s}`, v: -f.properties.dch})), {f: d => '−' + fmt(d)}); return; }
     $('#utop').innerHTML = `<h3>Highest in ${year}: ${esc(MEASURES[meas][0].toLowerCase())}</h3>` + barList(feats.slice(0, 10).map(f => ({label: `${f.properties.n}, ${f.properties.s}`, v: by(f.properties)})), {d: meas !== 'free', f: fmtM[meas]});
   }
   function county(d, quiet) {
@@ -96,7 +106,7 @@ async function usView(el, arg) {
       ${rows.map(([y, q]) => `<tr${y === year ? ' class="cur"' : ''}><td class="n">${y}</td><td class="n">${fmt(q.t)}</td><td class="n">${fmt(q.e)}</td><td class="n">${q.t ? pct(q.e / q.t, 0) : '–'}</td><td class="n">${fmt(q.f)}</td></tr>`).join('')}</tbody></table></div>
       ${p.h != null ? `<p class="note">${fmt(p.h)} slaveholders in 1860.</p>` : ''}<p class="note">Matched by county name; a county that was split or renamed may show only some years.</p>`;
   }
-  el.querySelector('.jumps').addEventListener('click', e => { const y = +e.target.dataset.y; if (y) { stop(); year = y; if (meas === 'hold' && y !== 1860) { meas = 'share'; $('#umeas').value = 'share'; } draw(); } });
+  el.querySelector('.jumps').addEventListener('click', e => { const y = +e.target.dataset.y; if (y) { stop(); year = y; if (meas === 'hold' && y !== 1860) { meas = 'share'; $('#umeas').value = 'share'; } if (meas === 'chg' && y === 1790) { meas = 'share'; $('#umeas').value = 'share'; } draw(); } });
   $('#umeas').addEventListener('change', e => { meas = e.target.value; draw(); });
   const btn = $('#uplay');
   function stop() { clearInterval(playing); playing = 0; btn.setAttribute('aria-pressed', 'false'); btn.textContent = '▶ Play'; }
@@ -104,7 +114,7 @@ async function usView(el, arg) {
     if (playing) return stop();
     if (meas === 'hold') { meas = 'share'; $('#umeas').value = 'share'; }
     btn.setAttribute('aria-pressed', 'true'); btn.textContent = '❚❚ Pause';
-    if (year === 1860) year = 1790; draw();
+    if (year === 1860) year = meas === 'chg' ? 1800 : 1790; draw();
     playing = setInterval(() => { if (year >= 1860) return stop(); year += 10; draw(); }, 1400);
   });
   route.cleanup = stop;
