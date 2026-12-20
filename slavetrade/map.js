@@ -140,6 +140,10 @@ async function watchView(el, arg) {
   ring.append('circle').attr('r', n => nr(n.n));
   ring.filter(n => n.n > d3.max(nodes, x => x.n) * 0.08).append('text').attr('class', 'mlab').attr('x', n => n.k === 'a' && !LAB_LEFT.has(n.code) ? nr(n.n) + 4 : -nr(n.n) - 4)
     .attr('dy', n => 4 + (LAB_DY[n.code] || 0)).attr('text-anchor', n => n.k === 'a' && !LAB_LEFT.has(n.code) ? 'start' : 'end').text(n => n.k === 'a' ? afrName(n.code) : regionName(n.code));
+  // keep labels inside the map: flip any that would run off the left or right edge
+  ring.select('text').each(function (n) { const b = this.getBBox(), x0 = at(n)[0];
+    if (x0 + b.x < 2) d3.select(this).attr('x', nr(n.n) + 4).attr('text-anchor', 'start');
+    else if (x0 + b.x + b.width > w - 2) d3.select(this).attr('x', -nr(n.n) - 4).attr('text-anchor', 'end'); });
   ring.on('click', (ev, n) => setFocus(focus && focus.code === n.code ? null : {kind: n.k, code: n.code}))
     .on('keydown', (ev, n) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setFocus(focus && focus.code === n.code ? null : {kind: n.k, code: n.code}); } })
     .on('mousemove', (ev, n) => showTip(ev, `<b>${esc(n.k === 'a' ? afrName(n.code) : regionName(n.code))}</b><br>${fmt(n.n)} people ${n.k === 'a' ? 'embarked here' : 'carried here'} in ${F.y0}–${F.y1}<br><i>Click to follow only these voyages</i>`))

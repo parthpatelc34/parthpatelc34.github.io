@@ -50,14 +50,14 @@ input[type=number]{width:5.2em}
 :focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 .filters{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:14px;font-size:14px}
 .filters select,.filters input{min-height:34px;font-size:14px}
-.filters select{max-width:15em}
+.filters select{max-width:17em}
 .filters label{display:inline-flex;align-items:center;gap:6px}
 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
 .note{font-size:14px;color:var(--mute)}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
 .lede{font-size:17px;line-height:1.5;max-width:48em;margin-bottom:14px}
 .prose{max-width:44em}
-.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
 .stat{background:var(--panel);border-radius:8px;padding:10px 14px}
 .stat b{display:block;font-size:24px;line-height:1.15;font-weight:800}
 .stat span{font-size:13px;line-height:1.4;color:var(--mute);display:block;margin-top:2px}
@@ -227,3 +227,9 @@ table.vt td:nth-child(2){max-width:11em}
 .pnav .next{text-align:right;margin-left:auto}
 .vmap{margin:10px 0 4px;border-radius:8px}
 ul.cols{columns:2 300px;column-gap:28px;padding-left:18px;font-size:15px}
+.tour{max-width:30em;padding:10px 12px;font-size:15px;line-height:1.45}
+.tour p{margin:0 0 8px}
+.tour button{min-height:34px}
+#view,#filters,#pnav{max-width:1360px}
+.stats:has(>.stat:only-child){max-width:320px}
+.note{max-width:62em}
