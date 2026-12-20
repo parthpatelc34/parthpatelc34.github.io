@@ -381,7 +381,7 @@ const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06'
 <p>Nearly 10,800 battles, skirmishes and expeditions from Dyer's 1908 <i>Compendium</i>, Thorpe's list and the <i>Medical and Surgical History</i>, and the 381 principal battles of the National Park Service's Civil War Sites Advisory Commission, from the American Civil War Battle Data collection.</p>
 <div class="gs" role="search"><input id="gq" type="search" autocomplete="off" placeholder="Search everything…" aria-label="Search everything" aria-controls="gres" aria-expanded="false"><ul id="gres" role="listbox" hidden></ul></div>
 <nav aria-label="Views">
-<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#campaigns">Campaigns</a><a href="#regiments">Trace a regiment</a><a href="#units">Units</a><a href="#people">People</a><a href="#navy">Navy</a><a href="#sources">How sure are we?</a><a href="#patterns">Who won, and why</a><a href="#preserve">Battlefields today</a><a href="#events">All events</a><a href="#day">On this day</a><a href="#states">States</a><a href="#losses">Losses</a><a href="#library">Data library</a><a href="#about">About the data</a>
+<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#campaigns">Campaigns</a><a href="#regiments">Trace a regiment</a><a href="#find">Find a soldier's regiment</a><a href="#units">Units</a><a href="#people">People</a><a href="#navy">Navy</a><a href="#sources">How sure are we?</a><a href="#patterns">Who won, and why</a><a href="#preserve">Battlefields today</a><a href="#events">All events</a><a href="#day">On this day</a><a href="#states">States</a><a href="#losses">Losses</a><a href="#library">Data library</a><a href="#about">About the data</a>
 </nav>
 </div></header>
 <div class="gbar"><div class="wrap">
@@ -471,6 +471,21 @@ const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06'
 <div class="m-ctl ctl"><input id="bq" type="search" placeholder="Battle, state or commander" aria-label="Search battles"><select id="bres" aria-label="Result"><option value="">Any result</option><option>Union</option><option>Confederate</option><option>Inconclusive</option></select><select id="bsig" aria-label="Class"><option value="">Any class</option><option value="A">A: decisive</option><option value="B">B: major</option><option value="C">C: formative</option><option value="D">D: limited</option></select></div>
 <p class="note" id="cmpbar" aria-live="polite"></p><p class="note" id="binfo"></p>
 <div class="scroll"><table class="data stack" id="btab"><thead><tr><th data-k="s">Date</th><th data-k="name">Battle</th><th data-k="st">State</th><th data-k="res">Result</th><th data-k="sig">Class</th><th class="n" data-k="n">Engaged</th><th class="n" data-k="cas">Casualties</th><th>Compare</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+<section class="band" id="v-find" hidden><div class="wrap">
+<h2>Find a soldier's regiment</h2>
+<p class="note">If you know which state a soldier served from and his branch, this narrows the 7,011 units in the National Park Service's list to the few he could have been in, and shows where each one fought. The number matters most: "20th Maine" is enough.</p>
+<div class="two"><div>
+<form class="m-ctl ctl" id="fform" onsubmit="return false"><select id="fside" aria-label="Side"><option value="">Either side</option><option value="U">Union</option><option value="C">Confederate</option></select><select id="fst" aria-label="State"><option value="">Any state</option></select><select id="ffn" aria-label="Branch"><option value="">Any branch</option><option value="I">Infantry</option><option value="C">Cavalry</option><option value="A">Artillery</option><option value="E">Engineers</option><option value="S">Sharpshooters</option></select><input id="fnum" type="search" inputmode="numeric" placeholder="Number, e.g. 20" aria-label="Regiment number" size="12"><input id="fname" type="search" placeholder="or part of the name, e.g. Zouaves" aria-label="Part of the unit name"></form>
+<p class="note" id="finfo" aria-live="polite"></p><div id="fres"></div></div>
+<div><h3>Finding the soldier himself</h3>
+<p>The battles a regiment fought are not always the ones a particular soldier saw: men were wounded, captured, detached, sick, or joined late. His own records tell you which.</p>
+<ul class="svc mh-none">
+<li class="nocur"><b>Start</b><span><a href="https://www.nps.gov/civilwar/search-soldiers.htm" rel="noopener">NPS Soldiers and Sailors Database</a>: an index of about 6.3 million service records, Union and Confederate, by name. It gives the regiment and company.</span></li>
+<li class="nocur"><b>Service</b><span><a href="https://www.archives.gov/research/military/civil-war/resources" rel="noopener">National Archives</a>: compiled military service records (muster rolls, hospital and prisoner cards) for both sides.</span></li>
+<li class="nocur"><b>Pensions</b><span>Union veterans and widows applied for federal pensions; the files at the National Archives often hold the richest detail. Confederate veterans applied to their own states, whose archives hold those files.</span></li>
+<li class="nocur"><b>Regiment</b><span>Once you have the regiment, open it here to see its battles, trace its marches on the map, and read its regimental history in state rosters and the Official Records.</span></li>
+</ul></div></div>
 </div></section>
 <section class="band" id="v-units" hidden><div class="wrap">
 <h2>7,011 units</h2><p class="note">Every regiment, battalion, battery and company in the NPS units list, with the principal battles the NPS places it at and, for Union regiments, its record in Dyer.</p>
@@ -1253,6 +1268,21 @@ const US={page:0};
 function kindsChart(){if($('ukinds').dataset.done)return;$('ukinds').dataset.done=1;const Y=[1861,1862,1863,1864,1865],C={};
   RG.forEach((r,i)=>{const k=kindR(i);for(const e of r[3]){if(!EV[e])continue;const y=Math.min(1865,1861+Math.floor(EV[e][0]/365.25));(C[k]??={})[y]=(C[k][y]||0)+1}});
   $('ukinds').innerHTML=`<table class="data"><thead><tr><th>Kind</th>${Y.map(y=>`<th class="n">${y}</th>`).join('')}</tr></thead><tbody>${KINDS.map(([k,l,c])=>`<tr><td><i style="display:inline-block;width:10px;height:10px;background:var(${c});margin-right:6px"></i>${l}</td>${Y.map(y=>`<td class="n">${fmt((C[k]||{})[y]||0)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+/* ---------- find a soldier's regiment ---------- */
+const FX={CT:'Connecticut',DE:'Delaware',IA:'Iowa',ME:'Maine',MA:'Massachusetts',MI:'Michigan',NH:'New Hampshire',NJ:'New Jersey',OR:'Oregon',RI:'Rhode Island',VT:'Vermont',WI:'Wisconsin',CS:'Confederate national units (CSA)',UR:'U.S. Regular Army',US:'U.S. Colored Troops',UV:'U.S. Volunteers, other',VR:'Veteran Reserve Corps',DT:'Dakota Territory'};
+const stLabel=c=>FX[c]||SNAME[c]||c;
+function findView(){const sel=$('fst');if(sel.options.length<2){const cs=[...new Set(UNITS.map(u=>u[3]))].sort((a,b)=>stLabel(a)<stLabel(b)?-1:1);cs.forEach(c=>sel.add(new Option(stLabel(c),c)))}
+  for(const id of ['fside','fst','ffn'])$(id).onchange=findRun;for(const id of ['fnum','fname'])$(id).oninput=findRun;findRun()}
+function findRun(){const sd=$('fside').value,st=$('fst').value,fn=$('ffn').value,num=($('fnum').value.match(/\d+/)||[])[0],q=$('fname').value.trim().toLowerCase();
+  if(!sd&&!st&&!fn&&!num&&!q){$('finfo').textContent='Choose a state, a branch or a number to begin.';$('fres').innerHTML='';return}
+  const nOf=u=>{const m=u[1].match(/^(\d+)(?:st|nd|rd|th)\b/);return m?+m[1]:null};
+  let L=UNITS.filter(u=>(!sd||u[2]===sd)&&(!st||u[3]===st)&&(!fn||u[5]===fn)&&(!num||nOf(u)===+num)&&(!q||u[1].toLowerCase().includes(q)));
+  const rank={R:0,B:1,Y:2,L:3,S:4,C:5,D:6};L.sort((a,b)=>(b[8].length-a[8].length)||((rank[a[4]]??9)-(rank[b[4]]??9))||((nOf(a)??999)-(nOf(b)??999))||(a[1]<b[1]?-1:1));
+  $('finfo').textContent=L.length?`${fmt(L.length)} unit${L.length===1?'':'s'} match${L.length===1?'es':''}${L.length>40?'; showing the 40 with the most recorded battles. Add a number or branch to narrow it':''}.`:'No unit matches. Try fewer filters: many companies and battalions have no number.';
+  $('fres').innerHTML=L.slice(0,40).map(u=>{const bs=u[8].map(id=>NPS[id]).filter(Boolean).sort((a,b)=>a.s<b.s?-1:1),bv=bs.filter(b=>BVIEW[b.id]);
+    return`<div class="panel"><h3 class="m0"><a href="#unit-${u[0].toLowerCase()}">${esc(u[1])}</a></h3><p class="m-sub note">${u[2]==='U'?'Union':'Confederate'} · ${esc(stLabel(u[3]))} · ${esc(UCATS.function?.[u[5]]||'')}${bs.length?` · ${bs.length} principal battle${bs.length===1?'':'s'}`:' · no principal battles recorded'}</p>`+
+      (bs.length?`<p class="m-sub fs-s">${bs.slice(0,8).map(b=>`<a href="#battle-${b.id.toLowerCase()}">${esc(b.name)}</a> <span class="note">${b.s.slice(0,4)}</span>`).join(' · ')}${bs.length>8?` <span class="note">and ${bs.length-8} more</span>`:''}</p>`:'')+
+      `<div class="ctl">${u[9]>=0?`<a class="m0 btnlink" href="#regiments-r${u[9]}">Trace its marches on the map</a>`:''}${bv.map(b=>`<a class="m0 btnlink" href="battle.html?b=${BVIEW[b.id]}">Watch ${esc(b.name)}</a>`).join('')}</div></div>`}).join('')}
 function unitsView(){kindsChart();const q=$('uq').value.trim().toLowerCase().replace(/(\d+)(st|nd|rd|th|d)\b/g,'$1'),sd=$('uside').value,fn=$('ufn').value,et=$('ueth').value,hb=$('uhas').checked,kd=$('ukind').value;
   if($('ukind').options.length<2)Object.entries(UCATS.special||{}).forEach(([k,v])=>{const c=UNITS.filter(u=>u[6]===k).length;if(c)$('ukind').add(new Option(`${v.replace(/ \(.*\)/,'')} (${fmt(c)})`,k))});
   const qt=q.split(/[^a-z0-9]+/).filter(Boolean),qm=n=>{const w=n.toLowerCase().replace(/(\d+)(st|nd|rd|th|d)\b/g,'$1').split(/[^a-z0-9]+/);return qt.every(t=>w.some(x=>/^\d+$/.test(t)?x===t:x.startsWith(t)))};
@@ -1709,8 +1739,8 @@ new MutationObserver(()=>{for(const li of document.querySelectorAll(FOC)){if(!li
 document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches?.(FOC)&&!ev.target.closest('#gres')){ev.preventDefault();ev.target.click()}});
 
 /* ---------- views ---------- */
-const VIEWS=['war','stories','campaigns','regiments','battles','units','people','navy','sources','patterns','preserve','events','day','states','losses','library','about'];
-const LISTV=['stories','battles','units','people','navy','sources','patterns','preserve','events','day','states','losses','library','about'];
+const VIEWS=['war','stories','campaigns','regiments','battles','units','people','navy','sources','patterns','preserve','events','day','find','states','losses','library','about'];
+const LISTV=['stories','battles','units','people','navy','sources','patterns','preserve','events','day','find','states','losses','library','about'];
 const MAPV=['war','campaigns','regiments','story'];
 const needX=v=>!['war','campaigns','regiments','battles','sources','events','states','library'].includes(v);
 /* data only some pages use is fetched the first time one of them opens */
@@ -1740,7 +1770,7 @@ function route_(keep){const raw=location.hash.slice(1).toLowerCase(),m=raw.match
     if(tk&&tk.z&&S.view!=='story'){$('zoom').value=tk.z;if(tk.z==='fit')fitSel();else setVB(ZOOMS[tk.z])}}
   if(m&&S.view==='page'){const id=m[2];if(m[1]==='battle')battlePage(id.toUpperCase());else if(m[1]==='compare'){const q=id.split('-');comparePage(q[0].toUpperCase(),(q[1]||'').toUpperCase())}else if(m[1]==='rcmp'){const q=id.split('-');regCompare(+q[0],+q[1])}else if(m[1]==='person')personPage(id);else if(m[1]==='unit')unitPage(id);else shipPage(id)}
   if(S.view==='stories')storiesView();if(S.view==='battles')battlesView();if(S.view==='units')unitsView();if(S.view==='people')peopleView();if(S.view==='navy')navyView();if(S.view==='sources')sourcesView();if(S.view==='patterns')patternsView();if(S.view==='preserve')preserveView();
-  if(S.view==='events')evFilter();if(S.view==='day'){if(raw==='day'){S.t=todayT();S.dayToday=true}dayView()}if(S.view==='states'){stView();stBars()}if(S.view==='losses')lossView();if(S.view==='about')about();if(S.view==='library')libView();
+  if(S.view==='events')evFilter();if(S.view==='find')findView();if(S.view==='day'){if(raw==='day'){S.t=todayT();S.dayToday=true}dayView()}if(S.view==='states'){stView();stBars()}if(S.view==='losses')lossView();if(S.view==='about')about();if(S.view==='library')libView();
   if(S.formTok&&FORMV[S.view]){const F=S.formTok;S.formTok=null;applyForm(S.view,F)}if(S.stTok&&S.view==='states'){const b=$('s-'+S.stTok);S.stTok=null;if(b)b.click()}
   if(keep!==true)scrollTo({top:0});if(S.view==='story')storyScroll(true);syncHash()}
 /* ---------- two regiments side by side ---------- */
