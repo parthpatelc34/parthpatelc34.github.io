@@ -475,7 +475,8 @@ ROUTES.battles = async function () {
   <select id="bcf" aria-label="Confidence"><option value="">Any confidence</option><option value="h">High confidence</option><option value="hm">High or medium</option><option value="l">Low confidence</option></select>
   <select id="bsr" aria-label="Source"><option value="">All sources</option><option value="b">With a Wikipedia article</option><option value="u">Research dataset only</option><option value="fl">With Founders letters</option></select></div>
   <p class="note" id="bn2"></p>
-  <div class="split"><div id="btab"></div><div><div class="mapcol"><div id="bmap"></div>${keysHtml(WINKEYS)}</div></div></div>`;
+  <div class="split"><div id="btab"></div><div><div class="mapcol"><div id="bmap"></div>${keysHtml(WINKEYS)}</div></div></div>
+  ${undatedHtml()}`;
   const map = await new WarMap($('#bmap')).init();
   const tab = evTable($('#btab'), EV);
   function apply() {
@@ -495,6 +496,12 @@ ROUTES.battles = async function () {
   apply();
 };
 
+function undatedHtml() {
+  const U = D.undated || [];
+  if (!U.length) return '';
+  return `<h2 id="undated">Actions with no known date (${U.length})</h2><p class="note">These are listed in the sources without a date, so they cannot go on the timeline or the day-by-day map. Each is shown here with what the source says.</p>
+  <div class="scroll"><table class="data"><thead><tr><th>Action</th><th>Where</th><th>What the source says</th></tr></thead><tbody>${U.map(x => `<tr><td>${esc(x.n)}<br><small class="muted">${esc(x.k)}${x.cf === 'l' ? ' · low confidence' : ''}</small></td><td>${esc([x.pl, x.st].filter(Boolean).join(', '))}</td><td>${esc(x.sum || '')}${x.res ? ` <b>${esc(x.res)}</b>` : ''}${(x.src || []).map(u => ` <a href="${esc(u)}" rel="noopener">${esc(host(u))}</a>`).join('')}</td></tr>`).join('')}</tbody></table></div>`;
+}
 async function loadDetails() { return D.det || (D.det = await get('battles.json')); }
 async function loadPeople() { return D.people || (D.people = await get('people.json').catch(() => [])); }
 async function loadUnits() { return D.units || (D.units = await get('units.json').catch(() => [])); }
@@ -555,7 +562,7 @@ ROUTES.battle = async function (id) {
   MAIN.innerHTML = `<div class="hero"><p class="kicker"><a href="#battles">Battles</a> · ${esc(e.k)} · ${esc(D.th[e.th] || '')}${confTag(e.cf)}</p>
     <h1>${esc(e.n)}</h1>
     <p>${esc(fmtRange(e))}${d.loc ? ' · ' + esc(d.loc) : ''}</p>
-    <p>${badge(e.w)} ${d.res ? `<span>${esc(d.res)}</span>` : ''}</p>
+    <p>${badge(e.w)} ${d.res ? `<span>${esc(d.res)}</span>` : ''}${e.wi ? `<br><small>No source states a result; the winner is inferred from the description${U.wy ? `: “${esc(U.wy)}”` : ''}.</small>` : ''}</p>
     <div class="figs">${[[e.f[0], 'allied strength'], [e.f[1], 'British strength'], [e.c[0], 'allied casualties'], [e.c[1], 'British casualties'], [L.length || null, 'Founders letters']].filter(x => x[0] != null).map(([v, l]) => `<div class="fig"><b>${fmt(v)}</b><span>${l}</span></div>`).join('')}</div></div>
   <div class="stage"><div>
     ${d.img ? `<figure class="thumb"><img src="${esc(d.img)}" alt="" loading="lazy"><figcaption>Image from the Wikipedia article</figcaption></figure>` : ''}
@@ -658,7 +665,7 @@ ROUTES.campaign = async function (id) {
   <div class="figs">${[[evs.length, 'actions'], [w('A'), 'allied victories'], [w('B'), 'British victories'], [d3.sum(evs, e => e.c[0] || 0), 'allied casualties'], [d3.sum(evs, e => e.c[1] || 0), 'British casualties'], [mv.length || null, 'march legs']].filter(x => x[0] != null).map(([v, l]) => `<div class="fig"><b>${fmt(v)}</b><span>${l}</span></div>`).join('')}</div></div>
   ${c.sum || c.obj ? `<div class="lead">${c.sum && !c.sum.toLowerCase().startsWith(c.n.toLowerCase() + ':') ? `<p>${esc(c.sum)}</p>` : ''}${c.obj ? `<p><b>Objectives.</b> ${esc(c.obj)}</p>` : ''}${c.out ? `<p><b>Outcome.</b> ${esc(c.out)}</p>` : ''}
   ${c.ca && c.ca.length ? `<p><b>American and allied commanders.</b> ${plist(c.ca)}</p>` : ''}${c.cb && c.cb.length ? `<p><b>British commanders.</b> ${plist(c.cb)}</p>` : ''}</div>` : ''}
-  ${c.inf ? '<p class="note">The dataset names no actions for this campaign, so the actions below are matched by date and by a shared commander. Treat the list as a guide.</p>' : ''}
+  ${c.inf ? '<p class="note">The dataset names no actions for this campaign, so the actions below are matched by date and by a shared commander. Treat the list as a guide.</p>' : ''}${c.rv ? "<p class=\"note\">The dataset names no actions for this campaign. The actions below were picked from those in its dates and area by a reviewer reading their names, places, commanders and the campaign's description.</p>" : ''}
   <div class="split"><div><div class="mapcol"><div id="cmap"></div><p class="note">${mv.length ? 'Lines are the marches and sailings recorded for this campaign (solid by land, dashed by sea); circles are its actions.' : "The line joins the campaign's actions in date order; it is not a march route."}</p>${keysHtml(WINKEYS.slice(0, 7))}
   ${forces.length ? `<h3>Forces on the move</h3><div class="chips">${forces.map(f => `<a class="chip" href="#march/${forceSlug(f)}">${esc(f)}</a>`).join('')}</div>` : ''}${srcList(c.src)}</div></div><div id="ctab"></div></div>`;
   const pts = [...evs, ...mv.flatMap(m => [m.a, m.b]).filter(Boolean).map(p => ({la: p[0], lo: p[1]}))];
@@ -1157,16 +1164,16 @@ ROUTES.sources = async function () {
   <h2>Fact-checking</h2><p>Separate fact-checkers took random samples and checked them against sources. Of the ${d3.sum([...vf.values()])} actions checked: ${[...vf].map(([k, v]) => `${v} ${({ok: 'correct', 'minor errors': 'with minor errors', 'major errors': 'with major errors', unverifiable: 'unverifiable'})[k] || k}`).join(', ')}. The patterns behind the major errors (commanders put on the wrong side, coordinates in the wrong state) were then fixed across the whole table by automated audits. Each battle page shows its own verdict, corrections and sources.</p>
   <h2>What can go wrong</h2>
   <ul class="lead"><li><p><b>Coverage is uneven.</b> South Carolina and New Jersey have exhaustive state lists, so they dominate the small-skirmish counts; Virginia, Pennsylvania, New York, New England and the frontier are thinner. Howard Peckham's <i>The Toll of Independence</i> (1974) counted about 1,330 land actions and 220 naval ones.</p></li>
-  <li><p><b>Who won.</b> The victor is read from the result line. ${EV.filter(e => !e.w).length.toLocaleString()} actions (${pc(EV.filter(e => !e.w).length)}) have no clear result, mostly skirmishes and raids whose source gives none.</p></li>
+  <li><p><b>Who won.</b> The victor is read from the result line. Where the source gives no result, it was inferred from the action's description when that makes it plain (a raid that burned what it came for, militia routed, an attack driven off): ${EV.filter(e => e.wi).length.toLocaleString()} actions, each labelled on its page. ${EV.filter(e => !e.w).length.toLocaleString()} actions (${pc(EV.filter(e => !e.w).length)}) still have no clear result, mostly list entries with no description.</p></li>
   <li><p><b>Sides.</b> Each action has an allied column (Americans, French, Spanish, Dutch, Mysore) and a British column (British, Loyalists, German auxiliaries and allied Native nations). Native nations fought on both sides.</p></li>
   <li><p><b>Numbers.</b> Strengths and casualties are taken from the sources; where historians disagree the alternatives are in the notes on each battle page. Totals are a floor, not an estimate of the war's real cost.</p></li>
   <li><p><b>Places.</b> ${prec('site')} actions are placed at the site (${pc(prec('site'))}); ${prec('county/region')} at a town, county or region centre; ${prec('state')} only at a state centre; ${EV.filter(e => e.la == null).length} have no position.</p></li>
   <li><p><b>Duplicates.</b> Records from different lists were matched by name and date and merged; ${EV.filter(e => U(e).also).length} actions carry a note that they were also recorded under another name. Some near-duplicates under quite different names may remain.</p></li></ul>
-  <h2>Check the weakest records</h2><div class="ctl"><select id="qsel" aria-label="Records"><option value="l">Low confidence</option><option value="major">Fact-check found major errors</option><option value="state">Placed only at a state centre</option><option value="none">No position</option></select></div><div id="qtab"></div>`;
+  <h2>Check the weakest records</h2><div class="ctl"><select id="qsel" aria-label="Records"><option value="l">Low confidence</option><option value="major">Fact-check found major errors</option><option value="state">Placed only at a state centre</option><option value="none">No position</option><option value="wi">Winner inferred from the description</option></select></div><div id="qtab"></div>${undatedHtml()}`;
   barList($('#qbars'), [['Placed at the site', prec('site')], ['Exact day known', EV.filter(e => e.p === 'd').length], ['A victor', EV.filter(e => e.w).length], ['Commander named', cmd], ['Strength for both sides', f2], ['Casualties for both sides', c2], ['Founders Online letters linked', EV.filter(e => e.fl).length]].map(([nm, v]) => ({n: nm, parts: [{v, c: 'var(--sel)', t: nm}, {v: n - v, c: 'transparent'}]})), {fmtv: d => pc(d.parts[0].v), max: n});
   barList($('#qconf'), [['High', 'h', '#2f7d4f'], ['Medium', 'm', '#c9952e'], ['Low', 'l', '#b23b2e']].map(([nm, k, c]) => ({n: nm, parts: [{v: EV.filter(e => e.cf === k).length, c, t: nm}]})), {max: n, fmtv: d => fmt(d.parts[0].v)});
   const tab = evTable($('#qtab'), []);
-  const pick = () => { const v = $('#qsel').value; tab.set(EV.filter(e => v === 'l' ? e.cf === 'l' : v === 'major' ? U(e).vf === 'major errors' : v === 'state' ? precOf(e) === 'state' : e.la == null)); };
+  const pick = () => { const v = $('#qsel').value; tab.set(EV.filter(e => v === 'l' ? e.cf === 'l' : v === 'major' ? U(e).vf === 'major errors' : v === 'wi' ? e.wi : v === 'state' ? precOf(e) === 'state' : e.la == null)); };
   $('#qsel').onchange = pick; pick();
 };
 ROUTES.library = async function () {
@@ -1245,7 +1252,7 @@ async function setupSearch() {
 (async function boot() {
   const ev = await get('events.json');
   EPOCH = new Date(ev.epoch + 'T00:00:00Z');
-  D.ev = ev.ev; D.camps = ev.camps; D.th = ev.th; D.built = ev.built;
+  D.ev = ev.ev; D.camps = ev.camps; D.th = ev.th; D.built = ev.built; D.undated = ev.undated || [];
   D.evid = Object.fromEntries(D.ev.map(e => [e.id, e]));
   D.campid = Object.fromEntries(D.camps.map(c => [c.id, c]));
   $('#bn').textContent = D.ev.filter(e => e.k !== 'Campaign').length.toLocaleString();
