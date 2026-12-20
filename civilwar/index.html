@@ -510,7 +510,8 @@ const BVIEW={PA002:'gettysburg',MD003:'antietam',TN003:'shiloh',GA004:'chickamau
 <section class="band" id="v-day" hidden><div class="wrap">
 <h2 id="dayh">On this day</h2>
 <p class="note">Everything the collection records as under way on one day of the war: Dyer's events, the principal battles, and entries from Eicher's and the <i>New York Times</i>' chronologies.</p>
-<div class="ctl"><button id="dprev" aria-label="Previous day">← Day before</button><input type="date" id="dpick" min="1861-01-01" max="1865-12-31" aria-label="Date"><button id="dnext" aria-label="Next day">Day after →</button><button id="dwar">See it on the war map</button><button id="drand">A random day</button></div>
+<div class="ctl"><button id="dprev" aria-label="Previous day">← Day before</button><input type="date" id="dpick" min="1861-01-01" max="1865-12-31" aria-label="Date"><button id="dnext" aria-label="Next day">Day after →</button><button id="dwar">See it on the war map</button><button id="drand">A random day</button><button id="dtodayb">Today's date</button></div>
+<p class="note" id="dtoday" hidden></p>
 <div class="figs2" id="dfigs"></div>
 <div class="two"><div><h3>Under way</h3><div id="dlist"></div></div><div><h3>In the chronologies</h3><div id="dchron"></div><h3 class="mt-m">The same date in other years</h3><ul class="svc" id="dyears"></ul></div></div>
 </div></section>
@@ -1731,7 +1732,7 @@ function route_(keep){const raw=location.hash.slice(1).toLowerCase(),m=raw.match
     if(tk&&tk.z&&S.view!=='story'){$('zoom').value=tk.z;if(tk.z==='fit')fitSel();else setVB(ZOOMS[tk.z])}}
   if(m&&S.view==='page'){const id=m[2];if(m[1]==='battle')battlePage(id.toUpperCase());else if(m[1]==='compare'){const q=id.split('-');comparePage(q[0].toUpperCase(),(q[1]||'').toUpperCase())}else if(m[1]==='rcmp'){const q=id.split('-');regCompare(+q[0],+q[1])}else if(m[1]==='person')personPage(id);else if(m[1]==='unit')unitPage(id);else shipPage(id)}
   if(S.view==='stories')storiesView();if(S.view==='battles')battlesView();if(S.view==='units')unitsView();if(S.view==='people')peopleView();if(S.view==='navy')navyView();if(S.view==='sources')sourcesView();if(S.view==='patterns')patternsView();if(S.view==='preserve')preserveView();
-  if(S.view==='events')evFilter();if(S.view==='day')dayView();if(S.view==='states'){stView();stBars()}if(S.view==='losses')lossView();if(S.view==='about')about();if(S.view==='library')libView();
+  if(S.view==='events')evFilter();if(S.view==='day'){if(raw==='day'){S.t=todayT();S.dayToday=true}dayView()}if(S.view==='states'){stView();stBars()}if(S.view==='losses')lossView();if(S.view==='about')about();if(S.view==='library')libView();
   if(S.formTok&&FORMV[S.view]){const F=S.formTok;S.formTok=null;applyForm(S.view,F)}if(S.stTok&&S.view==='states'){const b=$('s-'+S.stTok);S.stTok=null;if(b)b.click()}
   if(keep!==true)scrollTo({top:0});if(S.view==='story')storyScroll(true);syncHash()}
 /* ---------- two regiments side by side ---------- */
@@ -1782,8 +1783,13 @@ let GLT=0;new MutationObserver(()=>{clearTimeout(GLT);GLT=setTimeout(()=>{const 
  document.addEventListener('focusin',e=>{if(e.target.matches?.('abbr.gl'))show(e.target)});document.addEventListener('focusout',e=>{if(e.target.matches?.('abbr.gl'))tip.hidden=true});
  addEventListener('hashchange',()=>tip.hidden=true)}
 /* ---------- on this day ---------- */
+/* Today's month and day in the war year with the most under way on it (a principal battle counts most). */
+function todayT(){const n=new Date(),md=String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');let best=null,bs=-1;
+  for(const y of [1861,1862,1863,1864,1865]){const t=d2t(y+'-'+md);if(isNaN(t)||t<0||t>1825||ISO(t).slice(5)!==md)continue;
+    const sc=BL().filter(b=>d2t(b.s)<=t&&d2t(b.e)>=t).length*1000+EV.filter(e=>gOK(e)&&e[0]<=t&&e[1]>=t).length;if(sc>bs){bs=sc;best=t}}
+  return best??START}
 const ISO=t=>new Date(T0+Math.floor(t)*DAY).toISOString().slice(0,10);
-function dayView(){const t=Math.max(0,Math.min(1825,Math.floor(S.t))),iso=ISO(t);$('dpick').value=iso;$('dayh').textContent=dstr(t);
+function dayView(){const t=Math.max(0,Math.min(1825,Math.floor(S.t))),iso=ISO(t);{const n=new Date(),md=String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'),el=$('dtoday');el.hidden=!(S.dayToday&&iso.slice(5)===md);if(!el.hidden)el.textContent=`Today is ${n.toLocaleDateString('en-US',{month:'long',day:'numeric'})}. This is the same date in ${iso.slice(0,4)}, the war year with the most under way on it; the other years are listed below.`;if(iso.slice(5)!==md)S.dayToday=false}$('dpick').value=iso;$('dayh').textContent=dstr(t);
   const L=EV.map((e,i)=>[e,i]).filter(([e])=>gOK(e)&&e[0]<=t&&e[1]>=t).sort((a,b)=>grp(a[0])-grp(b[0])||(b[0][8]?.[3]||0)-(a[0][8]?.[3]||0));
   const starts=L.filter(([e])=>e[0]===t).length,bs=BL().filter(b=>d2t(b.s)<=t&&d2t(b.e)>=t);
   $('dfigs').innerHTML=`<div class="fig2"><b>${fmt(L.length)}</b><span>events under way</span></div><div class="fig2"><b>${fmt(starts)}</b><span>began this day</span></div><div class="fig2"><b>${fmt(bs.length)}</b><span>principal battle${bs.length===1?'':'s'}</span></div>`;
@@ -1794,10 +1800,10 @@ function dayView(){const t=Math.max(0,Math.min(1825,Math.floor(S.t))),iso=ISO(t)
   const near=BL().filter(b=>d2t(b.s)<=t+1&&d2t(b.e)>=t-1),bm=c=>{const x=snorm(c[2]);return near.find(b=>{const n=snorm(b.name.replace(/\s+[IVX]+$/,'')).trim();return n.length>3&&x.includes(' '+n+' ')})};
   $('dchron').innerHTML=C.length?`<ul class="svc mh-none">${C.map(c=>{const b=bm(c);return`<li class="nocur"><b>${esc(c[1]==='New York Times'?'NYT':c[1])}</b><span>${esc(c[2])}${b?` <a class="note" href="#battle-${b.id.toLowerCase()}">→ ${esc(b.name)}</a>`:''}</span></li>`}).join('')}</ul>`:'<p class="note">No chronology entry for this date.</p>';
   const md=iso.slice(5);$('dyears').innerHTML=[1861,1862,1863,1864,1865].map(y=>{const tt=d2t(y+'-'+md);if(isNaN(tt))return'';const n=EV.filter(e=>gOK(e)&&e[0]<=tt&&e[1]>=tt).length,b=BL().find(b=>d2t(b.s)<=tt&&d2t(b.e)>=tt);return`<li data-t="${tt}"${tt===t?' aria-current="true"':''}><b>${y}</b><span>${fmt(n)} events${b?' · '+esc(b.name):''}</span></li>`}).join('');
-  for(const li of $('dyears').querySelectorAll('li[data-t]'))li.onclick=()=>{S.t=+li.dataset.t;dayView();syncHash()}}
+  for(const li of $('dyears').querySelectorAll('li[data-t]'))li.onclick=()=>{S.t=+li.dataset.t;S.dayToday=false;dayView();syncHash()}}
 $('dpick').onchange=e=>{const v=e.target.value;if(/^186[1-5]-/.test(v)){S.t=d2t(v);dayView();syncHash()}};
 $('dprev').onclick=()=>{S.t=Math.max(0,Math.floor(S.t)-1);dayView();syncHash()};$('dnext').onclick=()=>{S.t=Math.min(1825,Math.floor(S.t)+1);dayView();syncHash()};
-$('dwar').onclick=()=>{location.hash='#war'};$('drand').onclick=()=>{let t,n=0;do{t=START+Math.floor(Math.random()*(END-START));n++}while(n<20&&!EV.some(e=>e[0]<=t&&e[1]>=t&&e[11]));S.t=t;dayView();syncHash()};
+$('dwar').onclick=()=>{location.hash='#war'};$('dtodayb').onclick=()=>{S.t=todayT();S.dayToday=true;dayView();syncHash()};$('drand').onclick=()=>{let t,n=0;do{t=START+Math.floor(Math.random()*(END-START));n++}while(n<20&&!EV.some(e=>e[0]<=t&&e[1]>=t&&e[11]));S.t=t;dayView();syncHash()};
 /* ---------- first visit ---------- */
 {let seen=false;try{seen=!!localStorage.getItem('acw-intro')}catch(e){}const done=()=>{$('intro').hidden=true;try{localStorage.setItem('acw-intro','1')}catch(e){}};
  if(!seen&&!location.hash.slice(1)||!seen&&/^#war\b/.test(location.hash)&&location.hash.length<6)$('intro').hidden=false;
