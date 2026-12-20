@@ -366,7 +366,9 @@ dl{grid-template-columns:fit-content(60%) minmax(0,1fr)}
 @media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .v{white-space:nowrap}}
 @media (max-width:700px){table.data{display:block;overflow-x:auto;max-width:100%}}
 </style><script>
-const BVIEW={PA002:'gettysburg',MD003:'antietam',TN003:'shiloh',GA004:'chickamauga',MS011:'vicksburg'};try{const t=localStorage.getItem('acw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]?.textContent||'').replace(/\s*[▴▾]\s*$/,'')}}).observe(document,{childList:true,subtree:true})</script>
+const BVIEW={PA002:'gettysburg',MD003:'antietam',TN003:'shiloh',GA004:'chickamauga',MS011:'vicksburg'};
+/* first day each battle view covers (its day 1) */
+const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06',chickamauga:'1863-09-18',vicksburg:'1863-05-19'};try{const t=localStorage.getItem('acw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]?.textContent||'').replace(/\s*[▴▾]\s*$/,'')}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <button class="skip" id="skip">Skip to the content</button>
@@ -1610,9 +1612,14 @@ function boxVB(b){if(b==='all'||!b)return ZOOMS.all.slice();const ps=[[b[0],b[1]
   const x0=Math.min(...ps.map(p=>p[0])),x1=Math.max(...ps.map(p=>p[0])),y0=Math.min(...ps.map(p=>p[1])),y1=Math.max(...ps.map(p=>p[1]));let w=x1-x0,h=y1-y0;if(w/h>975/610)h=w*610/975;else w=h*975/610;return[(x0+x1)/2-w/2,(y0+y1)/2-h/2,w,h]}
 function tweenVB(to){cancelAnimationFrame(VBA);const from=VB.slice();if(matchMedia('(prefers-reduced-motion: reduce)').matches||from.every((v,i)=>Math.abs(v-to[i])<.5)){setVB(to);return}const t0=performance.now();
   const f=now=>{const k=Math.min(1,(now-t0)/750),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;setVB(from.map((v,i)=>v+(to[i]-v)*e));if(k<1)VBA=requestAnimationFrame(f)};VBA=requestAnimationFrame(f)}
+/* links from a story chapter to the battle views of the battles it marks, opened on the chapter's day */
+function bvLinks(c){if(c.sum)return'';const out=[];for(const id of c.mark||[]){const v=BVIEW[id],b=NPS[id];if(!v||!b||!BVSTART[v])continue;
+    const a=d2t(c.a),z=d2t(c.b),s=d2t(b.s),e=d2t(b.e),v0=d2t(BVSTART[v]);if(z<s||a>e)continue;const day=Math.max(1,Math.max(a,v0)-v0+1);
+    out.push(`<a class="m0 btnlink" href="battle.html?b=${v}#d=${day}">Watch ${esc(b.name)} brigade by brigade →</a>`)}
+  return out.length?`<p class="ctl">${out.join('')}</p>`:''}
 function storyOpen(id){const k=STORIES.findIndex(s=>s.id===id),st=STORIES[k];if(!st){$('storyside').innerHTML='<h2>Story not found</h2><p><a href="#stories">All stories</a></p>';STORY=null;return}STORY=st;SCH=-1;const nx=STORIES[(k+1)%STORIES.length],pv=STORIES[(k-1+STORIES.length)%STORIES.length];
   $('storyside').innerHTML=`<div class="stprog" aria-hidden="true"><i id="stprog"></i></div><p class="note"><a href="#stories">All stories</a> · story ${k+1} of ${STORIES.length}</p><h2>${esc(st.t)}</h2><p>${esc(st.dek)}</p><p class="note">Scroll down: the map, the date and the units follow the story.${st.mvf==='usct'?' Squares are Black regiments in Dyer\'s record: the U.S. Colored Troops and the Black state regiments such as the 54th Massachusetts.':' Squares are Union units, diamonds Confederate.'}</p>`+
-    st.ch.map((c,i)=>`<section class="chap" data-k="${i}" aria-labelledby="ch${i}"><div class="when">Chapter ${i+1} of ${st.ch.length} · ${esc(drng(c.a,c.b))}</div><h3 id="ch${i}">${esc(c.h)}</h3>${c.txt?`<p>${esc(c.txt)}</p>`:''}${c.sum?chSum(st,c):''}${chFacts(st,c)}</section>`).join('')+
+    st.ch.map((c,i)=>`<section class="chap" data-k="${i}" aria-labelledby="ch${i}"><div class="when">Chapter ${i+1} of ${st.ch.length} · ${esc(drng(c.a,c.b))}</div><h3 id="ch${i}">${esc(c.h)}</h3>${c.txt?`<p>${esc(c.txt)}</p>`:''}${c.sum?chSum(st,c):''}${chFacts(st,c)}${bvLinks(c)}</section>`).join('')+
     `<div class="pad-story"><p class="ctl"><a class="m0 btnlink" href="#story-${nx.id}">Next story: ${esc(nx.t)}</a><a class="m0 btnlink" href="#story-${pv.id}">Previous: ${esc(pv.t)}</a><a class="m0 btnlink" href="#war">Explore the war map</a></p></div>`}
 function storyScroll(force){if(S.view!=='story'||!STORY||!proj)return;const cs=[...$('storyside').querySelectorAll('.chap[data-k]')];if(!cs.length)return;
   const mb=matchMedia('(max-width:980px)').matches?Math.max(0,document.querySelector('.mapcol').getBoundingClientRect().bottom):0,mid=mb+(innerHeight-mb)*.45;let k=0;
