@@ -266,7 +266,7 @@ async function route() {
   const arg = rest.join('/');
   cleanup.forEach(f => f()); cleanup = [];
   const navKey = {battle: 'battles', campaign: 'campaigns', person: 'people', unit: 'units', ship: 'navy', story: 'stories', march: 'marches', fort: 'forts', rec: 'home'}[view] || view;
-  $$('nav a').forEach(a => a.getAttribute('href') === '#' + navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $$('#side nav a').forEach(a => a.getAttribute('href') === '#' + navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const fn = ROUTES[view] || ROUTES.war;
   const same = curView === view && view === 'war';
   curView = view;
@@ -1215,7 +1215,8 @@ ROUTES.about = async function () {
 
 /* ---------------- search ---------------- */
 async function setupSearch() {
-  const q = $('#q'), out = $('#sres');
+  const q = $('#gq'), out = $('#gres');
+  const show = v => { out.hidden = !v; q.setAttribute('aria-expanded', String(v)); };
   let idx = null;
   async function build() {
     if (idx) return idx;
@@ -1237,16 +1238,33 @@ async function setupSearch() {
   q.addEventListener('focus', build);
   q.addEventListener('input', async () => {
     const v = q.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    if (v.length < 2) { out.hidden = true; return; }
+    if (v.length < 2) { show(false); return; }
     const I = await build();
     const words = v.split(/\s+/);
     const r = I.filter(x => words.every(w => x.l.includes(w))).sort((a, b) => (b.l.startsWith(v) - a.l.startsWith(v)) || a.n.length - b.n.length).slice(0, 12);
     out.innerHTML = r.map(x => `<li><a href="#${esc(x.h)}">${esc(x.n)}<small>${esc(x.s)}</small></a></li>`).join('') || '<li><a>No matches</a></li>';
-    out.hidden = false;
+    show(true);
   });
-  out.addEventListener('click', () => { out.hidden = true; q.value = ''; });
-  q.addEventListener('keydown', ev => { if (ev.key === 'Enter') { const a = $('a[href]', out); if (a) { location.hash = a.getAttribute('href'); out.hidden = true; q.value = ''; } } if (ev.key === 'Escape') out.hidden = true; });
+  out.addEventListener('click', () => { show(false); q.value = ''; });
+  q.addEventListener('keydown', ev => { if (ev.key === 'Enter') { const a = $('a[href]', out); if (a) { location.hash = a.getAttribute('href'); show(false); q.value = ''; } } if (ev.key === 'Escape') show(false); });
 }
+
+
+/* ---------------- shell: menu, theme, link ---------------- */
+(function shell() {
+  const side = $('#side'), mb = $('#menub'), scrim = $('#scrim');
+  const menu = open => { document.body.classList.toggle('menu', open); mb.setAttribute('aria-expanded', String(open)); scrim.hidden = !open; if (open) $('#side nav a')?.focus({preventScroll: true}); };
+  mb.onclick = () => menu(!document.body.classList.contains('menu'));
+  scrim.onclick = () => menu(false);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu')) { menu(false); mb.focus(); } });
+  side.addEventListener('click', e => { if (e.target.closest('nav a, #gres a')) menu(false); });
+  $('#skip').onclick = () => $('#main').focus();
+  const th = $('#gtheme'), root = document.documentElement;
+  try { th.value = localStorage.getItem('site-theme') || ''; } catch (e) {}
+  th.onchange = () => { const v = th.value; if (v) root.dataset.theme = v; else root.removeAttribute('data-theme'); try { localStorage.setItem('site-theme', v); } catch (e) {} };
+  const lk = $('#glink');
+  lk.onclick = async () => { try { await navigator.clipboard.writeText(location.href); lk.textContent = 'Link copied'; } catch (e) { prompt('Copy this link', location.href); } setTimeout(() => lk.textContent = 'Copy a link to this view', 1800); };
+})();
 
 /* ---------------- boot ---------------- */
 (async function boot() {

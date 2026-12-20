@@ -7,6 +7,8 @@
 <meta name="description" content="Watch the American Revolutionary War unfold day by day on a map: more than 1,700 battles, skirmishes, raids and naval actions from Lexington to Yorktown and from Gibraltar to India, with the armies' marches, forts, commanders, losses, regiments, ships, letters, politics and society.">
 <meta property="og:type" content="website"><meta property="og:title" content="Eight years of war, one fight at a time">
 <meta property="og:description" content="A playable map and data library of the American Revolutionary War, 1775–1783.">
+<meta property="og:site_name" content="Parth Patel"><meta property="og:url" content="https://parthpatelc34.github.io/revolutionarywar/"><link rel="canonical" href="https://parthpatelc34.github.io/revolutionarywar/">
+<script>try{const t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preload" href="events.json" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -14,40 +16,30 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="layout">
-<aside id="side">
-<div class="brand"><a href="#war"><b>Eight years of war, one fight at a time</b></a>
-<span>The American Revolutionary War, 1775–1783: <em id="bn">hundreds of</em> battles, skirmishes, raids and naval actions on four continents, with the armies' marches, the forts, and the politics and society around them.</span></div>
-<input id="q" type="search" placeholder="Search everything…" aria-label="Search battles, people, units and ships" autocomplete="off">
-<ul id="sres" hidden></ul>
+<button class="skip" id="skip">Skip to the content</button>
+<div id="topbar"><button id="menub" aria-expanded="false" aria-controls="side">Menu</button><b>Revolutionary War data</b></div>
+<div id="scrim" hidden></div>
+<div id="side">
+<div id="sitenav"></div>
+<header><div class="wrap">
+<h1>Eight years of war, one fight at a time</h1>
+<p>The American Revolutionary War, 1775–1783: <em id="bn">hundreds of</em> battles, skirmishes, raids and naval actions on four continents, with the armies' marches, the forts, and the politics and society around them.</p>
+<div class="gs" role="search"><input id="gq" type="search" autocomplete="off" placeholder="Search everything…" aria-label="Search battles, people, units and ships" aria-controls="gres" aria-expanded="false"><ul id="gres" hidden></ul></div>
 <nav aria-label="Views">
-<a href="#war">The war, day by day</a>
-<a href="#stories">Stories</a>
-<a href="#battles">Battles</a>
-<a href="#campaigns">Campaigns</a>
-<a href="#marches">Marches and camps</a>
-<a href="#people">People</a>
-<a href="#units">Regiments and units</a>
-<a href="#navy">Navy</a>
-<a href="#forts">Forts</a>
-<a href="#home">Home front</a>
-<span class="sep"></span>
-<a href="#patterns">Who won, and why</a>
-<a href="#losses">Losses</a>
-<a href="#states">States and places</a>
-<a href="#world">A world war</a>
-<a href="#day">On this day</a>
-<span class="sep"></span>
-<a href="#sources">How sure are we?</a>
-<a href="#library">Data library</a>
-<a href="#about">About the data</a>
+<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#campaigns">Campaigns</a><a href="#marches">Marches and camps</a><a href="#people">People</a><a href="#units">Regiments and units</a><a href="#navy">Navy</a><a href="#forts">Forts</a><a href="#home">Home front</a><a href="#states">States and places</a><a href="#world">A world war</a><a href="#patterns">Who won, and why</a><a href="#losses">Losses</a><a href="#day">On this day</a><a href="#sources">How sure are we?</a><a href="#library">Data library</a><a href="#about">About the data</a>
 </nav>
-<p class="foot">Companion to the <a href="../civilwar/">Civil War explorer</a>. Text from Wikipedia under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; other sources cited on each record.</p>
-</aside>
-<main id="main" tabindex="-1"><p class="loading">Loading the war…</p></main>
+</div></header>
+<div class="gbar"><div class="wrap">
+<section class="fg" aria-labelledby="fh3"><h2 id="fh3" class="gh">This page</h2>
+<button id="glink" class="snapb">Copy a link to this view</button>
+<select id="gtheme" aria-label="Colour theme"><option value="">Theme: match system</option><option value="light">Theme: light</option><option value="dark">Theme: dark</option></select></section>
+<p class="sfoot">Text from Wikipedia under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; other sources cited on each record.</p>
+</div></div>
 </div>
+<main id="main" tabindex="-1"><p class="loading">Loading the war…</p></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="app.js"></script>
+<script src="/shared/sites.js"></script>
 </body>
 </html>

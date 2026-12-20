@@ -641,22 +641,37 @@ function about(el) {
 
 /* ---------- search ---------- */
 function setupSearch() {
-  const q = $('#q'), out = $('#sres'); let tm;
+  const q = $('#gq'), out = $('#gres'); let tm;
+  const show = on => { out.hidden = !on; q.setAttribute('aria-expanded', on); };
   q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 150); });
-  q.addEventListener('keydown', e => { if (e.key === 'Enter') { location.hash = 'voyages/q=' + encodeURIComponent(q.value); out.hidden = true; } if (e.key === 'Escape') out.hidden = true; });
-  out.addEventListener('click', () => { out.hidden = true; });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') { location.hash = 'voyages/q=' + encodeURIComponent(q.value); show(false); } if (e.key === 'Escape') show(false); });
+  out.addEventListener('click', () => { show(false); q.value = ''; });
   function run() {
     const s = q.value.trim().toLowerCase();
-    if (s.length < 2 || !V.length) { out.hidden = true; return; }
+    if (s.length < 2 || !V.length) { show(false); return; }
     const res = [];
     for (const [c, [n]] of Object.entries(L.places)) if (n.toLowerCase().includes(s)) res.push(`<li><a href="#port/${c}">${esc(n)}<small>Port · ${esc(regionName(regionOf(+c)))}</small></a></li>`);
     const vs = V.filter(v => (v.ship + '|' + v.cap).toLowerCase().includes(s)).slice(0, 12);
     for (const v of vs) res.push(`<li><a href="#voyage/${v.id}">${esc(v.ship)}, ${v.yr}<small>${esc(v.cap || 'Captain unknown')} · ${esc(flagName(v.flag))}</small></a></li>`);
     res.splice(20);
     res.push(`<li><a href="#voyages/q=${encodeURIComponent(q.value)}">All voyages matching “${esc(q.value)}”</a></li>`);
-    out.innerHTML = res.join(''); out.hidden = false;
+    out.innerHTML = res.join(''); show(true);
   }
 }
 
 setupSearch();
+
+/* ---------- shared shell: menu, skip link, copy link, theme ---------- */
+{ const B = document.body, mb = $('#menub'), sc = $('#scrim');
+  const setM = o => { B.classList.toggle('menu', o); mb.setAttribute('aria-expanded', o); sc.hidden = !o; };
+  mb.onclick = () => setM(!B.classList.contains('menu')); sc.onclick = () => setM(false);
+  document.querySelectorAll('#side nav a, #gres').forEach(a => a.addEventListener('click', () => setM(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && B.classList.contains('menu')) setM(false); });
+  $('#skip').onclick = () => { const m = $('#main'); m.focus(); m.scrollIntoView(); };
+  const gl = $('#glink');
+  gl.onclick = async () => { try { await navigator.clipboard.writeText(location.href); gl.textContent = 'Link copied'; } catch (e) { prompt('Copy this address:', location.href); } setTimeout(() => gl.textContent = 'Copy a link to this view', 2500); };
+  const th = $('#gtheme'); th.value = document.documentElement.dataset.theme || '';
+  // Charts and the map cache resolved colours, so redraw from scratch after a theme change.
+  th.onchange = () => { const v = th.value; try { localStorage.setItem('site-theme', v); } catch (x) {} if (v) document.documentElement.dataset.theme = v; else document.documentElement.removeAttribute('data-theme'); location.reload(); };
+}
 load().catch(e => { $('#view').innerHTML = `<p>Could not load the data: ${esc(e.message)}</p>`; });

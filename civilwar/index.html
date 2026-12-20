@@ -6,7 +6,7 @@
 <meta name="description" content="Watch nearly 10,800 Civil War battles, skirmishes and expeditions appear day by day on a map, follow regiments and campaigns, read twelve scroll-driven stories, and open any of the 381 principal battles.">
 <meta property="og:type" content="website"><meta property="og:title" content="Four years of war, one fight at a time"><meta property="og:description" content="Watch nearly 10,800 Civil War battles, skirmishes and expeditions appear day by day on a map, follow regiments and campaigns, read twelve scroll-driven stories, and open any of the 381 principal battles."><meta name="twitter:card" content="summary">
 <title>The Civil War, day by day: a map of every battle, 1861–1865</title>
-<meta property="og:site_name" content="American wars, one fight at a time"><meta property="og:url" content="https://parthpatelc34.github.io/civilwar/"><meta property="og:image" content="https://parthpatelc34.github.io/civilwar/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Civil War explorer showing July 3, 1863 on a map of the United States"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://parthpatelc34.github.io/civilwar/">
+<meta property="og:site_name" content="Parth Patel"><meta property="og:url" content="https://parthpatelc34.github.io/civilwar/"><meta property="og:image" content="https://parthpatelc34.github.io/civilwar/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Civil War explorer showing July 3, 1863 on a map of the United States"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://parthpatelc34.github.io/civilwar/">
 <meta name="claude:search" content="A playable map and data library of the American Civil War: watch nearly 10,800 battles, skirmishes and expeditions appear day by day, with Union and Confederate troop movements, follow a campaign or regiment, read scroll-driven stories, and open any of the 381 principal battles for both sides' commanders, strengths and losses. Links reopen an exact view. Navy-blue newspaper-style explorer with an animated map, timeline scrubber and charts.">
 <link rel="preload" href="states.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="events.json?v=13" as="fetch" crossorigin="anonymous"><link rel="preload" href="nps.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="regs.json?v=4" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -371,7 +371,7 @@ dl{grid-template-columns:fit-content(60%) minmax(0,1fr)}
 </style><script>
 const BVIEW={PA002:'gettysburg',MD003:'antietam',TN003:'shiloh',GA004:'chickamauga',MS011:'vicksburg',TN010:'stonesriver',TN036:'franklin',VA005:'bullrun',VA028:'fredericksburg',VA032:'chancellorsville',VA048:'spotsylvania'};
 /* first day each battle view covers (its day 1) */
-const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06',chickamauga:'1863-09-18',vicksburg:'1863-05-19',stonesriver:'1862-12-31',franklin:'1864-11-30',bullrun:'1861-07-21',fredericksburg:'1862-12-11',chancellorsville:'1863-05-01',spotsylvania:'1864-05-08'};try{const t=localStorage.getItem('acw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]?.textContent||'').replace(/\s*[▴▾]\s*$/,'')}}).observe(document,{childList:true,subtree:true})</script>
+const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06',chickamauga:'1863-09-18',vicksburg:'1863-05-19',stonesriver:'1862-12-31',franklin:'1864-11-30',bullrun:'1861-07-21',fredericksburg:'1862-12-11',chancellorsville:'1863-05-01',spotsylvania:'1864-05-08'};try{const t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]?.textContent||'').replace(/\s*[▴▾]\s*$/,'')}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <button class="skip" id="skip">Skip to the content</button>
@@ -379,6 +379,7 @@ const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06'
 <div id="topbar"><button id="menub" aria-expanded="false" aria-controls="side">Menu</button><b>Civil War battle data</b></div>
 <div id="scrim" hidden></div>
 <div id="side">
+<div id="sitenav"></div>
 <header><div class="wrap">
 <h1>Four years of war, one fight at a time</h1>
 <p>Nearly 10,800 battles, skirmishes and expeditions from Dyer's 1908 <i>Compendium</i>, Thorpe's list and the <i>Medical and Surgical History</i>, and the 381 principal battles of the National Park Service's Civil War Sites Advisory Commission, from the American Civil War Battle Data collection.</p>
@@ -2010,7 +2011,7 @@ function themeChanged(){colors();drawHist();draw();if(EV.length)route_(true);$('
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeChanged);
 new MutationObserver(themeChanged).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 $('gtheme').value=document.documentElement.dataset.theme||'';
-$('gtheme').onchange=e=>{const v=e.target.value;try{localStorage.setItem('acw-theme',v)}catch(x){}if(v)document.documentElement.dataset.theme=v;else document.documentElement.removeAttribute('data-theme')};
+$('gtheme').onchange=e=>{const v=e.target.value;try{localStorage.setItem('site-theme',v)}catch(x){}if(v)document.documentElement.dataset.theme=v;else document.documentElement.removeAttribute('data-theme')};
 
 /* ---------- Dyer's regimental histories: stations on the routes, and the text ---------- */
 function initStations(j,d3j){DY3=d3j||null;if(!j)return;const L=j.L;SVE=[];STN={};
@@ -2193,5 +2194,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&B.classList.contain
   const need=h.height?h.bottom-c.top+12:c.height;mc.style.setProperty('--mtop',Math.min(8,Math.round(innerHeight-need))+'px')};
  if(mc){new ResizeObserver(fit).observe(mc);addEventListener('resize',fit);addEventListener('hashchange',()=>setTimeout(fit,50))}}
 </script>
+<script src="/shared/sites.js"></script>
 </body>
 </html>

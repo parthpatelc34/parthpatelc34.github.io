@@ -95,8 +95,8 @@ function initFilters() {
   $('#gyr').onchange = e => { S.yr = e.target.value; filterNote(); if (S.yr && curView === 'war') warSetT(d2t(S.yr + '-01-01') < 0 ? 0 : d2t(S.yr + '-01-01')); rerender(); };
   $('#gclr').onclick = () => { S.th = S.yr = ''; th.value = $('#gyr').value = ''; filterNote(); rerender(); };
   for (const k of Object.keys(S.layers)) { const el = $('#ly' + k); if (!el) continue; el.checked = !!S.layers[k]; el.onchange = () => { S.layers[k] = el.checked ? 1 : 0; document.dispatchEvent(new Event('layers')); }; }
-  const tm = $('#theme'); try { tm.value = localStorage.getItem('ww2-theme') || ''; } catch (e) {}
-  tm.onchange = () => { if (tm.value) document.documentElement.dataset.theme = tm.value; else delete document.documentElement.dataset.theme; try { localStorage.setItem('ww2-theme', tm.value); } catch (e) {} document.dispatchEvent(new Event('theme')); };
+  const tm = $('#theme'); try { tm.value = localStorage.getItem('site-theme') || ''; } catch (e) {}
+  tm.onchange = () => { if (tm.value) document.documentElement.dataset.theme = tm.value; else delete document.documentElement.dataset.theme; try { localStorage.setItem('site-theme', tm.value); } catch (e) {} document.dispatchEvent(new Event('theme')); };
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => document.dispatchEvent(new Event('theme')));
   $('#share').onclick = async () => { let h = location.href; if (curView === 'war') h = location.href.split('#')[0] + '#war/' + tISO(S.t); try { await navigator.clipboard.writeText(h); $('#share').textContent = 'Link copied'; } catch (e) { prompt('Copy this link', h); } setTimeout(() => $('#share').textContent = 'Copy a link to this view', 1800); };
   $('#menub').onclick = () => { const o = !document.body.classList.contains('menu'); document.body.classList.toggle('menu', o); $('#scrim').hidden = !o; $('#menub').setAttribute('aria-expanded', o); };

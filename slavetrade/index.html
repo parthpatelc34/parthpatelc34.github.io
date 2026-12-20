@@ -10,6 +10,7 @@
 <meta property="og:url" content="https://parthpatelc34.github.io/slavetrade/">
 <meta property="og:image" content="https://parthpatelc34.github.io/slavetrade/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Map of the Atlantic in 1790, with slave ships at sea on routes from Africa to the Americas">
+<meta property="og:site_name" content="Parth Patel">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://parthpatelc34.github.io/slavetrade/">
 <link rel="preload" href="data/voyages.json" as="fetch" crossorigin="anonymous">
@@ -17,56 +18,43 @@
 <link rel="preload" href="geo/land50.json" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23232a33%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%226%22 fill=%22none%22 stroke=%22%23c9b48a%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231d3557%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%226%22 fill=%22none%22 stroke=%22%23c9b48a%22 stroke-width=%222%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="app.css">
+<script>try{const t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
-<div class="layout">
-<aside id="side">
-<div class="brand"><a href="#map"><b>The trans-Atlantic slave trade in data</b></a>
-<span>36,108 documented voyages, 1514–1866, that forced some 10.7 million African people aboard ships bound for the Americas. About 1.4 million of them died before landing.</span></div>
-<input id="q" type="search" placeholder="Search ships, captains, ports…" aria-label="Search ships, captains and ports" autocomplete="off">
-<ul id="sres" hidden></ul>
+<button class="skip" id="skip">Skip to the content</button>
+
+<div id="topbar"><button id="menub" aria-expanded="false" aria-controls="side">Menu</button><b>Slave trade data</b></div>
+<div id="scrim" hidden></div>
+<div id="side">
+<div id="sitenav"></div>
+<header><div class="wrap">
+<h1>The trans-Atlantic slave trade in data</h1>
+<p>36,108 documented voyages, 1514–1866, that forced some 10.7 million African people aboard ships bound for the Americas. About 1.4 million of them died before landing.</p>
+<div class="gs" role="search"><input id="gq" type="search" autocomplete="off" placeholder="Search ships, captains, ports…" aria-label="Search ships, captains and ports" aria-controls="gres" aria-expanded="false"><ul id="gres" hidden></ul></div>
 <nav aria-label="Views">
-<span class="grp">Start here</span>
-<a href="#map">Watch the voyages</a>
-<a href="#overview">The trade over time</a>
-<span class="grp">The people</span>
-<a href="#passage">The Middle Passage</a>
-<a href="#people">Who was taken</a>
-<a href="#names">Named in the records</a>
-<a href="#resistance">Resistance</a>
-<span class="grp">The trade</span>
-<a href="#routes">From where, to where</a>
-<a href="#ports">Ports</a>
-<a href="#flags">Nations and flags</a>
-<a href="#ships">Ships, captains, owners</a>
-<a href="#voyages">Every voyage</a>
-<span class="grp">After the crossing</span>
-<a href="#intra">Within the Americas</a>
-<a href="#us">Slavery in the United States</a>
-<a href="#abolition">Abolition and suppression</a>
-<span class="grp">The sources</span>
-<a href="#sources">How sure are we?</a>
-<a href="#about">About the data</a>
+<a href="#map">Watch the voyages</a><a href="#overview">The trade over time</a><a href="#passage">The Middle Passage</a><a href="#people">Who was taken</a><a href="#names">Named in the records</a><a href="#resistance">Resistance</a><a href="#routes">From where, to where</a><a href="#ports">Ports</a><a href="#flags">Nations and flags</a><a href="#ships">Ships, captains, owners</a><a href="#voyages">Every voyage</a><a href="#intra">Within the Americas</a><a href="#us">Slavery in the United States</a><a href="#abolition">Abolition and suppression</a><a href="#sources">How sure are we?</a><a href="#about">About the data</a>
 </nav>
-<div class="foot">Data: <a href="https://www.slavevoyages.org/" rel="noopener">SlaveVoyages</a>, Trans-Atlantic Slave Trade Database. <a href="#about">Credits and notes</a>. <a href="../">Home</a></div>
-</aside>
-<main id="main" tabindex="-1">
-<div id="filters" class="filters" role="region" aria-label="Filters for every view">
-<label>From <input id="fy0" type="number" min="1514" max="1866" value="1514" aria-label="First year"></label>
-<label>to <input id="fy1" type="number" min="1514" max="1866" value="1866" aria-label="Last year"></label>
+</div></header>
+<div class="gbar"><div class="wrap">
+<section class="fg" id="filters" aria-labelledby="fh1"><div class="fgh"><h2 id="fh1" class="gh">Filter every view</h2><button id="fclr" class="lnkb" type="button" hidden>Clear</button></div>
+<div class="fr2"><label>From <input id="fy0" type="number" min="1514" max="1866" value="1514" aria-label="First year"></label>
+<label>to <input id="fy1" type="number" min="1514" max="1866" value="1866" aria-label="Last year"></label></div>
 <select id="fflag" aria-label="Flag of the vessel"><option value="">Every flag</option></select>
 <select id="femb" aria-label="Region of embarkation in Africa"><option value="">Embarked anywhere in Africa</option></select>
 <select id="fdis" aria-label="Broad region of landing"><option value="">Landed anywhere</option></select>
-<button id="fclr" type="button" hidden>Clear</button>
-<span id="fnote" class="note" aria-live="polite"></span>
+<span id="fnote" class="note gn" aria-live="polite"></span></section>
+<section class="fg" aria-labelledby="fh3"><h2 id="fh3" class="gh">This page</h2>
+<button id="glink" class="snapb" type="button">Copy a link to this view</button>
+<select id="gtheme" aria-label="Colour theme"><option value="">Theme: match system</option><option value="light">Theme: light</option><option value="dark">Theme: dark</option></select></section>
+<p class="note gcred">Data: <a href="https://www.slavevoyages.org/" rel="noopener">SlaveVoyages</a>, Trans-Atlantic Slave Trade Database. <a href="#about">Credits and notes</a>.</p>
+</div></div>
 </div>
+<main id="main" tabindex="-1">
 <div id="view"><p class="note">Loading 36,108 voyages…</p></div>
 <div class="pnav" id="pnav" aria-label="Previous and next page" role="navigation"></div>
 </main>
-</div>
 <div id="tip" class="tip" role="tooltip" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -75,5 +63,6 @@
 <script src="us.js"></script>
 <script src="intra.js"></script>
 <script src="names.js"></script>
+<script src="/shared/sites.js"></script>
 </body>
 </html>
