@@ -190,7 +190,7 @@ tr.cur td{background:var(--panel);font-weight:600}
 #mbox .hud{left:auto;right:14px;align-items:flex-end;text-align:right}
 #mbox .hud>span{align-items:flex-end}
 @media(max-width:640px){#mbox .hud{right:auto;left:10px;align-items:flex-start;text-align:left}#mbox .hud>span{align-items:flex-start}}
-.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px 28px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px 28px}
 .grid3 h3{margin-top:8px}
 table.vt{font-size:14px}
 table.vt td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:10em}

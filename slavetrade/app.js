@@ -545,15 +545,15 @@ function ships(el) {
   const tbl = (rows, lab) => `<div class="tablewrap"><table><thead><tr><th>${lab}</th><th class="n">Voyages</th><th class="n">Embarked</th><th class="n">Years</th></tr></thead><tbody>
     ${rows.map(o => `<tr><td><a href="#voyages/q=${encodeURIComponent(o.n)}">${esc(o.n)}</a></td><td class="n">${fmt(o.c)}</td><td class="n">${fmt(o.e)}</td><td class="n">${o.y0}–${o.y1}</td></tr>`).join('')}</tbody></table></div>`;
   const g = document.createElement('div'); g.className = 'grid2'; el.append(g);
-  g.insertAdjacentHTML('beforeend', `<div><h2>Captains with the most voyages</h2>${tbl(who('cap', true), 'Captain')}</div><div><h2>Owners with the most voyages</h2>${tbl(who('own', true), 'Owner')}</div>`);
+  g.insertAdjacentHTML('beforeend', `<div><h3>Captains with the most voyages</h3>${tbl(who('cap', true), 'Captain')}</div><div><h3>Owners with the most voyages</h3>${tbl(who('own', true), 'Owner')}</div>`);
   const rg = d3.rollups(list.filter(v => v.rig), vs => vs.length, v => L.rigs[v.rig]).sort((a, b) => b[1] - a[1]).slice(0, 12);
   const tn = QC.map(([a, b]) => { const vs = list.filter(v => v.yr >= a && v.yr <= b && v.ton); return [(a + b) / 2, vs.length >= 10 ? d3.median(vs, v => v.ton) : null, `${a}–${b}`, `${fmt(vs.length)} vessels`]; });
   const ppt = QC.map(([a, b]) => { const vs = list.filter(v => v.yr >= a && v.yr <= b && v.ton && v.emb); return [(a + b) / 2, vs.length >= 10 ? d3.median(vs, v => v.emb / v.ton) : null, `${a}–${b}`, `${fmt(vs.length)} vessels`]; });
-  const g2 = document.createElement('div'); g2.className = 'grid2'; el.append(g2);
+  const g2 = document.createElement('div'); g2.className = 'grid3'; el.append(g2);
   g2.insertAdjacentHTML('beforeend', `<div><h3>Kinds of vessel</h3>${barList(rg.map(([r, n]) => ({label: r, v: n, note: 'voyages'})))}</div>`);
-  const d2 = document.createElement('div'); g2.append(d2);
-  lines(fig(d2, 'Median tonnage, by period', 'Standardized to British measured tons.'), [{name: 'Median tonnage', col: css('--emb'), pts: tn}], {yf: d => Math.round(d), desc: 'Median tonnage by period', w: 460});
-  lines(fig(d2, 'Captives per ton, by period', 'How tightly people were packed: the median number embarked for each ton of the vessel. Britain’s Dolben Act of 1788 first limited it.'), [{name: 'People per ton', col: css('--died'), pts: ppt}], {yf: d => d.toFixed(1), desc: 'Captives per ton by period', w: 460});
+  const d2 = g2;
+  lines(fig(d2, 'Median tonnage, by period', 'Standardized to British measured tons.'), [{name: 'Median tonnage', col: css('--emb'), pts: tn}], {yf: d => Math.round(d), desc: 'Median tonnage by period', w: 400, h: 240});
+  lines(fig(d2, 'Captives per ton, by period', 'How tightly people were packed: the median number embarked for each ton of the vessel. Britain’s Dolben Act of 1788 first limited it.'), [{name: 'People per ton', col: css('--c4'), pts: ppt}], {yf: d => d.toFixed(1), desc: 'Captives per ton by period', w: 400, h: 240});
 }
 
 /* ---------- abolition ---------- */
