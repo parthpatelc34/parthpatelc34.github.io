@@ -117,8 +117,9 @@ const hideTip = () => { $('#tip').hidden = true; };
 /* ---------- chart helpers ---------- */
 function frame(el, {w = 760, h = 300, ml = 58, mr = 16, mt = 12, mb = 30} = {}) {
   const cw = el.clientWidth; // draw at real size on narrow screens so text stays legible
-  if (cw && cw < w) { h = Math.round(Math.max(200, h * Math.sqrt(cw / w))); w = cw; ml = Math.min(ml, 44); }
+  if (cw) { if (cw < w) { h = Math.round(Math.max(200, h * Math.sqrt(cw / w))); ml = Math.min(ml, 44); } w = cw; }
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img');
+  svg.node()._dims = {W: w - ml - mr, H: h - mt - mb};
   return {svg, g: svg.append('g').attr('transform', `translate(${ml},${mt})`), W: w - ml - mr, H: h - mt - mb};
 }
 function fig(parent, title, cap) {
@@ -171,7 +172,7 @@ function lines(el, series, {yf = d => d, ymax, desc = '', h = 280, yl = '', w = 
 /* Horizontal bar list in HTML. items [{label, href, v, note}] */
 function barList(items, {d = false, f = fmt} = {}) {
   const m = d3.max(items, i => i.v) || 1;
-  return `<div class="bars">${items.map(i => `<div class="row"><span>${i.href ? `<a href="${i.href}">${esc(i.label)}</a>` : esc(i.label)}</span>
+  return `<div class="bars">${items.map(i => `<div class="row"><span title="${esc(i.label)}">${i.href ? `<a href="${i.href}">${esc(i.label)}</a>` : esc(i.label)}</span>
     <div><div class="bar${d ? ' d' : ''}" style="width:${Math.max(0, i.v / m * 100).toFixed(1)}%"></div></div><span class="n" style="text-align:right">${f(i.v)}${i.note ? ' <span class="note">' + i.note + '</span>' : ''}</span></div>`).join('')}</div>`;
 }
 
@@ -261,7 +262,7 @@ function voyages(el, arg) {
     <select id="vres" aria-label="Show only"><option value="">All voyages</option><option value="res">With recorded resistance</option><option value="per">Ship lost with captives aboard</option><option value="hi">Over 20% died on board</option></select>
     <button type="button" id="vcsv">Download CSV</button></div>
     <p class="note">Recorded numbers are shown in plain type. <span class="imp">Italic</span> numbers are the database's imputed estimates, used where the sources give no count.</p>
-    <div class="tablewrap"><table><thead><tr>${COLS.map(([k, l, c]) => `<th class="${c || ''}" aria-sort="none"><button data-k="${k}">${l}</button></th>`).join('')}</tr></thead><tbody id="vtb"></tbody></table></div>
+    <div class="tablewrap"><table class="vt"><thead><tr>${COLS.map(([k, l, c]) => `<th class="${c || ''}" aria-sort="none"><button data-k="${k}">${l}</button></th>`).join('')}</tr></thead><tbody id="vtb"></tbody></table></div>
     <div class="pager"><button type="button" id="vprev">Previous</button><span id="vpg" class="note"></span><button type="button" id="vnext">Next</button></div>`);
   $('#vres').value = st.only || '';
   let list = [];
@@ -276,10 +277,10 @@ function voyages(el, arg) {
     draw();
   }
   function draw() {
-    const pages = Math.max(1, Math.ceil(list.length / 50)); st.page = Math.min(st.page, pages - 1);
-    const rows = list.slice(st.page * 50, st.page * 50 + 50);
-    $('#vtb').innerHTML = rows.map(v => `<tr class="click" data-id="${v.id}"><td class="n">${v.yr}</td><td><a href="#voyage/${v.id}">${esc(v.ship || 'Unnamed')}</a></td><td>${esc(v.cap)}</td><td>${esc(flagName(v.flag))}</td>
-      <td>${esc(placeName(v.buy))}</td><td>${esc(placeName(v.land))}</td><td class="n">${numCell(v.embR, v.emb)}</td><td class="n">${numCell(v.disR, v.dis)}</td>
+    const pages = Math.max(1, Math.ceil(list.length / 25)); st.page = Math.min(st.page, pages - 1);
+    const rows = list.slice(st.page * 25, st.page * 25 + 25);
+    $('#vtb').innerHTML = rows.map(v => `<tr class="click" data-id="${v.id}"><td class="n">${v.yr}</td><td><a href="#voyage/${v.id}">${esc(v.ship || 'Unnamed')}</a></td><td title="${esc(v.cap)}">${esc(v.cap)}</td><td>${esc(flagName(v.flag))}</td>
+      <td title="${esc(placeName(v.buy))}">${esc(placeName(v.buy))}</td><td title="${esc(placeName(v.land))}">${esc(placeName(v.land))}</td><td class="n">${numCell(v.embR, v.emb)}</td><td class="n">${numCell(v.disR, v.dis)}</td>
       <td class="n">${v.lost != null ? `<span class="${v.diedR != null ? '' : 'imp'}">${fmt(v.diedR ?? v.lost)}</span>` : '–'}</td><td>${v.res ? '<span class="badge d">Resistance</span> ' : ''}${esc(outcomeShort[v.f2] || '')}</td></tr>`).join('')
       || '<tr><td colspan="10">No voyages match.</td></tr>';
     $('#vpg').textContent = `${fmt(list.length)} voyages · page ${st.page + 1} of ${fmt(pages)}`;
@@ -313,13 +314,13 @@ function voyage(el, id) {
   el.innerHTML = `<p class="kicker"><a href="#voyages">Every voyage</a> · Voyage ${v.id}</p><h1>${esc(v.ship || 'Unnamed vessel')}, ${v.yr}</h1>
     <p class="lede">${esc(flagName(v.flag))} vessel${v.cap ? ', captain ' + esc(v.cap) : ''}. ${v.emb != null ? `About ${fmt(v.embR ?? v.emb)} African people were forced aboard` : 'The number of captives is not known'}${v.dis != null ? `; ${fmt(v.disR ?? v.dis)} were landed alive` : ''}.</p>
     ${v.res ? `<p class="panel"><span class="badge d">Resistance</span> ${esc(L.resist[v.res])}.</p>` : ''}
-    <div class="grid2"><div><h2>The voyage</h2><dl class="kv">
+    <div class="grid2"><div><h3>The voyage</h3><dl class="kv">
       ${row('Year of arrival', v.yr)}${row('Vessel', esc(v.ship))}${row('Flag', esc(flagName(v.flag)))}${row('Rig', esc(L.rigs[v.rig]))}
       ${row('Tonnage', v.ton != null ? fmt(v.ton) + ' tons <span class="note">(standardized)</span>' : null)}${row('Guns', v.guns)}
       ${row('Captain', esc(v.cap))}${row('Owners', esc(v.own))}${row('Crew at outset', v.crew)}${row('Crew deaths', v.crewD)}
       ${row('Sailed from', pl(v.dep))}${row('Bought captives at', pl(v.buy))}${row('Landed captives at', pl(v.land))}
       ${row('Middle Passage', v.days != null ? v.days + ' days' : null)}${row('Outcome', esc(L.fates[v.fate]))}${row('For the captives', esc(L.fate2[v.f2]))}
-    </dl></div><div><h2>The people aboard</h2><dl class="kv">
+    </dl></div><div><h3>The people aboard</h3><dl class="kv">
       ${row('Embarked, recorded', v.embR != null ? fmt(v.embR) : null)}${row('Embarked, imputed', v.emb != null ? fmt(v.emb) : null)}
       ${row('Landed, recorded', v.disR != null ? fmt(v.disR) : null)}${row('Landed, imputed', v.dis != null ? fmt(v.dis) : null)}
       ${row('Died on the crossing, recorded', v.diedR != null ? fmt(v.diedR) : null)}${row('Died, imputed', v.died != null ? fmt(v.died) : null)}
@@ -327,7 +328,7 @@ function voyage(el, id) {
       ${row('Male', v.male != null ? pct(v.male, 0) + ' of those counted' : null)}
     </dl>
     <p><button type="button" class="primary" onclick="watchView.pin=${v.id};watchView.t=0;location.hash='map/${v.yr}'">Watch it sail on the map</button></p>
-    <h2>Sources</h2><p>${v.nsrc} source${v.nsrc === 1 ? '' : 's'} cited${v.src ? `, the first being <i>${esc(v.src)}</i>` : ''}. The full record, with every source and variable, is at <a href="${SV(v.id)}" rel="noopener">SlaveVoyages, voyage ${v.id}</a>.</p></div></div>`;
+    <h3>Sources</h3><p>${v.nsrc} source${v.nsrc === 1 ? '' : 's'} cited${v.src ? `, the first being <i>${esc(v.src)}</i>` : ''}. The full record, with every source and variable, is at <a href="${SV(v.id)}" rel="noopener">SlaveVoyages, voyage ${v.id}</a>.</p></div></div>`;
   const same = V.filter(x => x.ship && x.ship === v.ship && x.id !== v.id && Math.abs(x.yr - v.yr) < 25 && x.flag === v.flag);
   if (same.length) el.insertAdjacentHTML('beforeend', `<h2>Other voyages by a ${esc(flagName(v.flag))} vessel named ${esc(v.ship)}</h2><p class="note">Within 25 years. Many vessels shared names, so these may not be the same ship.</p>
     <ul>${same.slice(0, 30).map(x => `<li><a href="#voyage/${x.id}">${x.yr}</a>${x.cap ? ', ' + esc(x.cap) : ''}: ${esc(placeName(x.buy))} to ${esc(placeName(x.land))}${x.emb != null ? `, ${fmt(x.embR ?? x.emb)} embarked` : ''}</li>`).join('')}</ul>`);
@@ -353,12 +354,13 @@ function passage(el) {
   lines(fig(g, 'Length of the crossing, by period', 'Median days from the African coast to the first landing.'), [{name: 'Median days', col: css('--emb'), pts: byD}], {yf: d => Math.round(d), desc: 'Median voyage length by period', w: 460});
 
   const ar = [...AFR].map(r => { const vs = m.filter(v => v.br === r); return {label: afrName(r), v: rate(vs), n: vs.length}; }).filter(d => d.n >= 10).sort((a, b) => b.v - a.v);
-  el.insertAdjacentHTML('beforeend', `<h2>By African region of embarkation</h2><p class="prose">Voyages from the Bight of Biafra and Southeast Africa were among the deadliest: captives from Southeast Africa faced a far longer journey around the Cape of Good Hope.</p>`
-    + barList(ar.map(d => ({label: d.label, v: d.v, note: `${fmt(d.n)} voyages`})), {d: true, f: d => pct(d)}));
+  const g2 = document.createElement('div'); g2.className = 'grid2'; el.append(g2);
+  g2.insertAdjacentHTML('beforeend', `<div><h3>Share who died, by African region</h3><p class="note">Captives from Southeast Africa faced a far longer journey around the Cape of Good Hope; voyages from the Bight of Biafra were also among the deadliest.</p>`
+    + barList(ar.map(d => ({label: d.label, v: d.v, note: `${fmt(d.n)} voyages`})), {d: true, f: d => pct(d)}) + '</div>');
 
   const sc = m.filter(v => v.days != null && v.days < 200);
-  const p = fig(el, 'Longer voyages, more deaths', `Each dot is one voyage (${fmt(sc.length)} with both a length and a death rate). Hover for the vessel; click to open it.`);
-  const {svg, g: gg, W, H} = frame(p, {h: 340});
+  const p = fig(g2, 'Longer voyages, more deaths', `Each dot is one voyage (${fmt(sc.length)} with both a length and a death rate). Hover for the vessel; click to open it.`);
+  const {svg, g: gg, W, H} = frame(p, {h: 300, w: 460});
   svg.attr('aria-label', 'Scatter of voyage length against mortality');
   const x = d3.scaleLinear().domain([0, 200]).range([0, W]), y = d3.scaleLinear().domain([0, 1]).range([H, 0]);
   gg.append('g').attr('class', 'grid').call(d3.axisLeft(y).ticks(5).tickSize(-W).tickFormat('')).call(a => a.select('.domain').remove());
@@ -369,7 +371,7 @@ function passage(el) {
   gg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H})`).call(d3.axisBottom(x).ticks(W < 400 ? 4 : 8).tickFormat(d => d + ' d'));
   gg.append('g').attr('class', 'axis').call(d3.axisLeft(y).ticks(5).tickFormat(d => pct(d, 0)));
 
-  const worst = m.filter(v => v.tmort >= 100).sort((a, b) => b.died / b.tmort - a.died / a.tmort).slice(0, 15);
+  const worst = m.filter(v => v.tmort >= 100).sort((a, b) => b.died / b.tmort - a.died / a.tmort).slice(0, 10);
   el.insertAdjacentHTML('beforeend', `<h2>The deadliest recorded crossings</h2><p class="note">Voyages with at least 100 people embarked, by the share who died.</p>
     <div class="tablewrap"><table><thead><tr><th class="n">Year</th><th>Vessel</th><th>Route</th><th class="n">Embarked</th><th class="n">Died</th><th class="n">Share</th></tr></thead><tbody>
     ${worst.map(v => `<tr><td class="n">${v.yr}</td><td><a href="#voyage/${v.id}">${esc(v.ship)}</a></td><td>${esc(placeName(v.buy))} → ${esc(placeName(v.land))}</td><td class="n">${fmt(v.tmort)}</td><td class="n">${fmt(v.died)}</td><td class="n">${pct(v.died / v.tmort, 0)}</td></tr>`).join('')}</tbody></table></div>`);
@@ -440,12 +442,12 @@ function ports(el) {
   const list = FV(); filterNote(list);
   head(el, 'Ports', 'The ports of the trade', 'Where ships sailed from, where they bought captives in Africa, and where they sold the survivors. Open a port for its history.');
   if (empty(el, list)) return;
-  const top = (k, val, n = 20) => d3.rollups(list.filter(v => v[k] && !/unspecified|^\s*$/i.test(placeName(v[k]))), vs => [val(vs), vs.length], v => v[k]).sort((a, b) => b[1][0] - a[1][0]).slice(0, n);
-  const g = document.createElement('div'); g.className = 'grid2'; el.append(g);
-  const sec = (t, d, rows, lab) => g.insertAdjacentHTML('beforeend', `<div><h2>${t}</h2><p class="note">${d}</p>${barList(rows.map(([c, [v, n]]) => ({label: placeName(c), href: '#port/' + c, v, note: `${fmt(n)} ${lab}`})))}</div>`);
-  sec('Where captives were bought', 'People embarked, by principal place of purchase.', top('buy', vs => sum(vs, v => v.emb)), 'voyages');
-  sec('Where survivors were landed', 'People landed, by principal place of landing.', top('land', vs => sum(vs, v => v.dis)), 'voyages');
-  sec('Where voyages began', 'Number of voyages, by port of departure. Rio de Janeiro, Bahia, Liverpool, Bahia, London, Rio de Janeiro and Bristol led.', top('dep', vs => vs.length), 'voyages');
+  const top = (k, val, n = 15) => d3.rollups(list.filter(v => v[k] && !/unspecified|^\s*$/i.test(placeName(v[k]))), vs => [val(vs), vs.length], v => v[k]).sort((a, b) => b[1][0] - a[1][0]).slice(0, n);
+  const g = document.createElement('div'); g.className = 'grid3'; el.append(g);
+  const sec = (t, d, rows, lab) => g.insertAdjacentHTML('beforeend', `<div><h3>${t}</h3><p class="note">${d}</p>${barList(rows.map(([c, [v, n]]) => ({label: placeName(c), href: '#port/' + c, v, note: lab ? `${fmt(n)} ${lab}` : ''})))}</div>`);
+  sec('Where captives were bought', 'People embarked, by principal place of purchase.', top('buy', vs => sum(vs, v => v.emb)), '');
+  sec('Where survivors were landed', 'People landed, by principal place of landing.', top('land', vs => sum(vs, v => v.dis)), '');
+  sec('Where voyages began', 'Voyages, by port of departure.', top('dep', vs => vs.length), '');
 }
 function port(el, code) {
   code = +code; const list = FV(); filterNote(list);
@@ -529,23 +531,23 @@ function abolition(el) {
     'Nations began to outlaw the trade in the 1790s, yet more than 2.5 million people were embarked after 1807. Britain’s West Africa Squadron and other navies seized ships; courts in Sierra Leone, Havana, Rio de Janeiro and elsewhere condemned them and freed many of the captives aboard.');
   if (empty(el, list)) return;
   const supp = v => v.yr >= 1808 && /court|condemned|arrested|captured by (british|united states)|proceedings|given up/i.test(L.fates[v.fate] || '');
+  const S = list.filter(supp), lib = list.filter(v => v.f2 === 3 && v.yr >= 1808);
+  el.insertAdjacentHTML('beforeend', `<div class="stats"><div class="stat"><b>${fmt(list.filter(v => v.yr >= 1808).length)}</b><span>voyages from 1808 on</span></div>
+    <div class="stat"><b>${big(sum(list.filter(v => v.yr >= 1808), v => v.emb))}</b><span>people embarked from 1808 on</span></div>
+    <div class="stat"><b>${fmt(S.length)}</b><span>vessels seized and tried</span></div>
+    <div class="stat"><b>${fmt(sum(lib, v => v.dis))}</b><span>captives landed back in Africa, mostly at Freetown and St Helena</span></div></div>`);
   const rows = byBin(list.filter(v => v.yr >= 1780), 1, (vs, x) => ({x, 'Voyages that sailed': vs.filter(v => !supp(v)).length, 'Seized by anti-slavery patrols or courts': vs.filter(supp).length}));
   const keys = ['Voyages that sailed', 'Seized by anti-slavery patrols or courts'];
   const p = fig(el, 'Voyages each year, 1780 onward', 'Ticks mark the main bans. Hover a tick for the law.');
   p.insertAdjacentHTML('beforebegin', legend([[keys[0], css('--emb')], [keys[1], css('--hl')]]));
   stackBars(p, rows, keys, [css('--emb'), css('--hl')], {step: 1, label: 'voyages', desc: 'Voyages per year with seizures'});
   const svg = d3.select(p).select('svg'), g = svg.select('g'), [lo, hi] = d3.extent(rows, r => r.x);
-  const W = 760 - 58 - 16, x = d3.scaleLinear().domain([lo, hi + 1]).range([0, W]);
-  g.selectAll('line.ban').data(BANS.filter(b => b[0] >= lo && b[0] <= hi)).join('line').attr('class', 'ban').attr('x1', d => x(d[0])).attr('x2', d => x(d[0])).attr('y1', -6).attr('y2', 258)
+  const {W, H} = svg.node()._dims, x = d3.scaleLinear().domain([lo, hi + 1]).range([0, W]);
+  g.selectAll('line.ban').data(BANS.filter(b => b[0] >= lo && b[0] <= hi)).join('line').attr('class', 'ban').attr('x1', d => x(d[0])).attr('x2', d => x(d[0])).attr('y1', -6).attr('y2', H)
     .attr('stroke', css('--ink')).attr('stroke-dasharray', '3 3').attr('stroke-width', 1.2)
     .on('mousemove', (ev, d) => showTip(ev, `<b>${d[0]}</b><br>${esc(d[1])}`)).on('mouseleave', hideTip);
-  const S = list.filter(supp), lib = list.filter(v => v.f2 === 3 && v.yr >= 1808);
-  el.insertAdjacentHTML('beforeend', `<div class="stats"><div class="stat"><b>${fmt(list.filter(v => v.yr >= 1808).length)}</b><span>voyages from 1808 on</span></div>
-    <div class="stat"><b>${big(sum(list.filter(v => v.yr >= 1808), v => v.emb))}</b><span>people embarked from 1808 on</span></div>
-    <div class="stat"><b>${fmt(S.length)}</b><span>vessels seized and tried</span></div>
-    <div class="stat"><b>${fmt(sum(lib, v => v.dis))}</b><span>captives landed back in Africa, mostly at Freetown and St Helena</span></div></div>
-    <ul class="prose">${BANS.map(b => `<li><b>${b[0]}</b>: ${esc(b[1])}</li>`).join('')}</ul>
-    <h2>Where seized ships were tried</h2>` + barList(d3.rollups(S, vs => vs.length, v => L.fates[v.fate]).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, n]) => ({label: k, v: n, note: 'vessels'}))));
+  el.insertAdjacentHTML('beforeend', `<h2>The bans</h2><ol class="bans">${BANS.map(b => `<li><b>${b[0]}</b><span>${esc(b[1])}</span></li>`).join('')}</ol>
+    <h2>Where seized ships were tried</h2>` + barList(d3.rollups(S, vs => vs.length, v => L.fates[v.fate]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => ({label: k, v: n, note: 'vessels'}))));
 }
 
 /* ---------- sources ---------- */

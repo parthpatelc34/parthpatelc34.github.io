@@ -37,18 +37,18 @@ function hash01(n) { let x = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); x ^= x >>> 1
 async function watchView(el, arg) {
   const list = FV(); filterNote(list);
   el.insertAdjacentHTML('beforeend', `<p class="kicker">Watch the voyages</p><h1>Every ship, as it crossed</h1>
-    <p class="lede">Each moving dot is one documented slave voyage, sailing from the African region where it bought captives to where it landed them. Bigger dots carried more people. Press play, drag along the timeline, or hover a ship to see who sailed it.</p>
+    <p class="lede">Each dot is one documented slave voyage, sailing from Africa to where it landed its captives; bigger dots carried more people. Press play, drag the timeline, or hover a ship.</p>
     <div class="watch">
+      <div class="ctl wctl"><button type="button" id="wplay" class="primary" aria-pressed="false">▶ Play</button><button type="button" id="wtourb">Guided tour</button>
+        <select id="wspd" aria-label="Speed">${SPEEDS.map(([v, l]) => `<option value="${v}"${v === 0.5 ? ' selected' : ''}>${l}</option>`).join('')}</select>
+        <select id="wcol" aria-label="Colour ships by">${Object.entries(COLOR_BY).map(([k, l]) => `<option value="${k}">Colour: ${l.toLowerCase()}</option>`).join('')}</select>
+        <label class="chk"><input type="checkbox" id="wtrail" checked> Trails</label></div>
       <div class="mapbox big" id="mbox"><div class="hud" aria-live="off"><b id="hyr"></b><span id="hcnt"></span></div>
         <div class="era" id="hera" aria-live="polite"></div>
         <div class="tour" id="wtour" hidden role="region" aria-label="Guided tour" aria-live="polite"><p id="wtt"></p><div class="tbtns"><button type="button" id="wtback">Back</button><span id="wtn" class="note"></span><button type="button" id="wtnext" class="primary">Next</button><button type="button" id="wtend" class="lnkb">End tour</button></div></div></div>
       <div class="tlbox"><svg id="tl" role="slider" tabindex="0" aria-label="Year" aria-valuemin="${F.y0}" aria-valuemax="${F.y1}"></svg></div>
-      <div class="ctl wctl"><button type="button" id="wplay" class="primary" aria-pressed="false">▶ Play</button><button type="button" id="wtourb">Take the guided tour</button>
-        <select id="wspd" aria-label="Speed">${SPEEDS.map(([v, l]) => `<option value="${v}"${v === 0.5 ? ' selected' : ''}>${l}</option>`).join('')}</select>
-        <select id="wcol" aria-label="Colour ships by">${Object.entries(COLOR_BY).map(([k, l]) => `<option value="${k}">Colour: ${l.toLowerCase()}</option>`).join('')}</select>
-        <label class="chk"><input type="checkbox" id="wtrail" checked> Trails of earlier voyages</label>
-        <span class="jumps" role="group" aria-label="Jump to">${[[1600, '1600'], [1700, '1700'], [1760, '1760s'], [1790, 'Peak, 1790s'], [1808, 'After abolition'], [1830, 'Illegal trade, 1830s']].filter(j => j[0] >= F.y0 && j[0] <= F.y1).map(([y, l]) => `<button type="button" class="chip" data-y="${y}">${l}</button>`).join('')}</span></div>
-      <div id="wleg"></div>
+      <div class="wfoot"><span class="jumps" role="group" aria-label="Jump to"><span class="note">Jump to</span>${[[1600, '1600'], [1700, '1700'], [1760, '1760s'], [1790, 'Peak, 1790s'], [1808, 'After abolition'], [1830, 'Illegal trade, 1830s']].filter(j => j[0] >= F.y0 && j[0] <= F.y1).map(([y, l]) => `<button type="button" class="chip" data-y="${y}">${l}</button>`).join('')}</span>
+        <div id="wleg"></div></div>
       <div class="grid2 wbelow"><div><h3 id="wseah">At sea now</h3><div id="wsea"></div></div><div id="wcard"><h3>A voyage</h3><p class="note">Click any ship on the map to pin its details here.</p></div></div>
       <p class="note" id="wnote"></p>
     </div>
@@ -59,7 +59,7 @@ async function watchView(el, arg) {
 
   /* ---------- geometry ---------- */
   const box = $('#mbox'), dpr = Math.min(2, devicePixelRatio || 1);
-  const w = box.clientWidth || 900, h = Math.round(w * (w < 640 ? 1.05 : 0.62));
+  const w = box.clientWidth || 900, h = Math.round(w < 640 ? w * 1.05 : Math.max(360, Math.min(w * 0.62, innerHeight - 365)));
   box.style.height = h + 'px';
   if (w < 640) box.after($('#hera'), $('#wtour'));
   const proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [w - 6, h - 6]], {type: 'MultiPoint', coordinates: w < 640 ? [[-82, 30], [30, 30], [-82, -32], [30, -32]] : [[-96, 44], [44, 44], [-96, -38], [44, -38]]});
@@ -118,7 +118,7 @@ async function watchView(el, arg) {
     const items = colorBy === 'flag' ? [...topFlags.map(f => [flagName(f), flagCol(f)]), ['Other flags', GREY]]
       : colorBy === 'afr' ? AFR.map(r => [afrName(r), afrCols[r]])
       : [['Captives landed in the Americas', FATE_COL[1]], ['Landed in Africa (freed by patrols) or Europe', FATE_COL[3]], ['Lost at sea or captives not landed', FATE_COL[4]], ['Fate unknown', FATE_COL[5]]];
-    $('#wleg').innerHTML = legend(items) + `<div class="legend"><span><i class="ring"></i>Click a region's ring to follow only its voyages</span><span><i class="x">✕</i>Ship lost before landing</span></div>`;
+    $('#wleg').innerHTML = legend(items).replace(/<\/div>$/, `<span><i class="ring"></i>Region: click to follow</span><span><i class="x">✕</i>Lost before landing</span></div>`);
   }
 
   /* ---------- regions you can click ---------- */
@@ -150,13 +150,6 @@ async function watchView(el, arg) {
     rebuildTrail(); frame(true);
   }
 
-  /* ---------- zoom ---------- */
-  const zoom = d3.zoom().scaleExtent([1, 8]).translateExtent([[0, 0], [w, h]]).on('zoom', e => {
-    T = e.transform; gLand.attr('transform', T); gOver.attr('transform', T);
-    gOver.selectAll('.rn circle').attr('r', n => nr(n.n) / Math.sqrt(T.k));
-    rebuildTrailSoon(); frame(true);
-  });
-  d3.select(box).call(zoom).on('dblclick.zoom', null);
 
   /* ---------- trails: every voyage that has already arrived ---------- */
   let trailUpTo = -Infinity, trailIdx = 0, trailTimer = 0;
@@ -183,7 +176,7 @@ async function watchView(el, arg) {
 
   /* ---------- timeline ---------- */
   const tl_w = () => document.getElementById('tl').getBoundingClientRect().width;
-  const tl = d3.select('#tl'), TW = Math.round(tl_w()) || 1000, TH = 92, tm = {l: 8, r: 8, t: 22, b: 18};
+  const tl = d3.select('#tl'), TW = Math.round(tl_w()) || 1000, TH = 70, tm = {l: 8, r: 8, t: 16, b: 16};
   tl.attr('viewBox', `0 0 ${TW} ${TH}`).attr('preserveAspectRatio', 'none');
   const yrs = d3.range(F.y0, F.y1 + 1), perYr = d3.rollup(list, vs => sum(vs, v => v.emb), v => v.yr);
   const xs = d3.scaleLinear().domain([F.y0, F.y1 + 1]).range([tm.l, TW - tm.r]);
@@ -195,7 +188,7 @@ async function watchView(el, arg) {
     .attr('x1', e => xs(e[0])).attr('x2', e => xs(e[0])).attr('y1', tm.t - 6).attr('y2', TH - tm.b);
   tl.append('g').selectAll('text').data(xs.ticks(TW < 600 ? 5 : 10).filter(y => y >= F.y0)).join('text').attr('class', 'tlt')
     .attr('x', y => xs(y)).attr('y', TH - 4).text(y => y);
-  tl.append('text').attr('class', 'tlt').attr('x', tm.l).attr('y', 12).style('text-anchor', 'start').text(TW < 600 ? 'People embarked each year · drag to move' : 'People embarked each year (gold lines: events; drag to move)');
+  tl.append('text').attr('class', 'tlt').attr('x', tm.l).attr('y', 10).style('text-anchor', 'start').text(TW < 600 ? 'People embarked each year · drag to move' : 'People embarked each year (gold lines: events; drag to move)');
   const head = tl.append('g').attr('class', 'tlh');
   head.append('line').attr('y1', tm.t - 8).attr('y2', TH - tm.b);
   head.append('rect').attr('y', tm.t - 18).attr('height', 13).attr('width', 0);

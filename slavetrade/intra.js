@@ -48,7 +48,7 @@ async function intraView(el, arg) {
     <div class="stat"><b>${big(sum(list.filter(v => R[v.br]?.[1] === 30000 && R[v.lr]?.[1] === 40000), v => v.emb))}</b><span>carried from Caribbean islands to the Spanish mainland</span></div>`;
 
   /* ---------- map ---------- */
-  const box = $('#ibox'), w = box.clientWidth || 900, h = Math.round(w * (w < 640 ? 1.2 : 0.78));
+  const box = $('#ibox'), w = box.clientWidth || 900, h = Math.round(w < 640 ? w * 1.2 : Math.max(380, Math.min(w * 0.78, innerHeight - 150)));
   box.style.height = h + 'px'; box.style.aspectRatio = 'auto';
   const proj = d3.geoMercator().fitExtent([[10, 10], [w - 10, h - 10]], {type: 'MultiPoint', coordinates: [[-98, 46], [-30, 46], [-98, -36], [-30, -36]]});
   const svg = d3.select(box).insert('svg', ':first-child').attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img')
@@ -100,7 +100,7 @@ async function intraView(el, arg) {
     $('#icnt').textContent = `${fmt(sum(sel, v => v.emb))} people on ${fmt(sel.length)} voyages${focus ? ' to or from ' + rname(focus) : ''}`;
     for (const b of el.querySelectorAll('.jumps .chip')) b.setAttribute('aria-pressed', String(b.dataset.i === String(step)));
     $('#itop').innerHTML = `<h3>Largest routes${focus ? ' for ' + esc(rname(focus)) : ''}, ${$('#iyr').textContent}</h3>` +
-      barList(flows.slice(0, 10).map(f => ({label: `${rname(f.a)} → ${rname(f.b)}`, v: f.n})), {d: true});
+      barList(flows.slice(0, 10).map(f => ({label: `${rname(f.a)} → ${rname(f.b)}`, v: f.n})));
   }
   function region() {
     const box = $('#ireg');
@@ -136,12 +136,14 @@ async function intraView(el, arg) {
 
   const top = [...list].sort((a, b) => (b.emb || 0) - (a.emb || 0)).slice(0, 40);
   rest.insertAdjacentHTML('beforeend', `<h2>The largest recorded voyages</h2>
-    <div class="tw"><table><thead><tr><th>Year</th><th>Ship</th><th>Captain</th><th>From</th><th>To</th><th class="n">Embarked</th><th class="n">Landed</th></tr></thead><tbody>
-    ${top.map(v => `<tr><td>${v.yr}</td><td>${v.ship ? esc(v.ship) : '<span class="note">unnamed</span>'}</td><td>${esc(v.cap || '')}</td>
+    <div class="tablewrap"><table><thead><tr><th>Year</th><th>Ship</th><th>Captain</th><th>From</th><th>To</th><th class="n">Embarked</th><th class="n">Landed</th></tr></thead><tbody>
+    ${top.map((v, i) => `<tr${i >= 12 ? ' hidden class="more"' : ''}><td>${v.yr}</td><td>${v.ship ? esc(v.ship) : '<span class="note">unnamed</span>'}</td><td>${esc(v.cap || '')}</td>
       <td>${esc(pname(v.buy))}</td><td>${esc(pname(v.land))}</td>
       <td class="n">${v.embR != null ? fmt(v.embR) : `<i>${fmt(v.emb)}*</i>`}</td><td class="n">${v.disR != null ? fmt(v.disR) : `<i>${fmt(v.dis)}*</i>`}</td></tr>`).join('')}
     </tbody></table></div>
+    <p><button type="button" id="iall">Show all ${top.length}</button></p>
     <p class="note">* Estimated by SlaveVoyages where the record gives no count. ${fmt(local.length)} voyages moved people within a single region (for example, between two Jamaican ports) and ${fmt(list.length - drawable.length - local.length)} lack a known start or end; they are counted in the totals but not drawn. This database is younger and less complete than the trans-Atlantic one, so these figures are a floor, not an estimate of the whole trade.</p>
     <p class="note">Source: <a href="https://www.slavevoyages.org/" target="_blank" rel="noopener">SlaveVoyages</a>, Intra-American Slave Trade Database, version 1.0 (2019), edited by Gregory O’Malley and Alex Borucki.</p>`);
+  $('#iall').onclick = e => { rest.querySelectorAll('tr.more').forEach(r => r.hidden = false); e.target.remove(); };
 }
 VIEWS.intra = intraView;

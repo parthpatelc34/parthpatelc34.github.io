@@ -54,13 +54,12 @@ async function usView(el, arg) {
     <div class="stat"><b>${fmt(o[2])}</b><span>free Black people in 1860</span></div>`;
 
   /* ---------- map ---------- */
-  const box = $('#ubox'), w = box.clientWidth || 900, h = Math.round(w * 0.6);
+  const box = $('#ubox'), w = box.clientWidth || 900, h = Math.round(w < 640 ? w * 0.68 : Math.max(340, Math.min(w * 0.6, innerHeight - 150)));
   box.style.height = h + 'px'; box.style.aspectRatio = 'auto';
   const proj = d3.geoAlbers().fitExtent([[8, 8], [w - 8, h - 8]], {type: 'FeatureCollection', features: US.feats[1860].filter(f => d3.geoCentroid(f)[0] > -106)});
   const path = d3.geoPath(proj);
   const svg = d3.select(box).insert('svg', ':first-child').attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img');
   const root = svg.append('g'), gC = root.append('g'), gS = root.append('path').attr('class', 'usst');
-  svg.call(d3.zoom().scaleExtent([1, 10]).on('zoom', e => root.attr('transform', e.transform)));
   const lo = rc('--land');
   const ramp = cs => d3.interpolateRgbBasis([lo, ...cs]);
   const colShare = d3.scaleSequential(ramp(['#d9b68c', '#a8553a', '#5e1414'])).domain([0, 0.8]).clamp(true);
@@ -162,9 +161,11 @@ function usCharts(el) {
   const tk = Object.keys(S).filter(k => yrs.some(y => val(k, y, 'enslaved'))).sort((a, b) => (val(b, 1860, 'enslaved') || 0) - (val(a, 1860, 'enslaved') || 0));
   el.insertAdjacentHTML('beforeend', `<h2>Every state and territory</h2><p class="note">Enslaved people at each census, with their share of the state's population. Blank: not yet enumerated. Maine is counted with Massachusetts and Kentucky with Virginia before they became states; West Virginia stays within Virginia.</p>
     <div class="tablewrap"><table><thead><tr><th>State</th>${yrs.map(y => `<th class="n">${y}</th>`).join('')}</tr></thead><tbody>
-    ${tk.map(k => `<tr><td>${esc(S[k].name || k)}</td>${yrs.map(y => { const e = val(k, y, 'enslaved'), t = val(k, y, 'total'); return `<td class="n">${e == null ? '' : fmt(e)}${e && t ? `<br><span class="note">${pct(e / t, 0)}</span>` : ''}</td>`; }).join('')}</tr>`).join('')}
+    ${tk.map((k, i) => `<tr${i >= 15 ? ' hidden class="more"' : ''}><td>${esc(S[k].name || k)}</td>${yrs.map(y => { const e = val(k, y, 'enslaved'), t = val(k, y, 'total'); return `<td class="n">${e == null ? '' : fmt(e)}${e && t ? `<br><span class="note">${pct(e / t, 0)}</span>` : ''}</td>`; }).join('')}</tr>`).join('')}
+    ${tk.length > 15 ? `<tr><td colspan="${yrs.length + 1}"><button type="button" id="ustall">Show all ${tk.length} states and territories</button></td></tr>` : ''}
     <tr><th>United States</th>${yrs.map(y => `<td class="n"><b>${fmt(OFFICIAL[y][1])}</b></td>`).join('')}</tr></tbody></table></div>
     <p class="note">States sum from county tables and differ slightly from the official national totals in some years (the largest gap is 0.3%, in 1800).</p>`);
+  const sb = $('#ustall'); if (sb) sb.onclick = () => { el.querySelectorAll('tr.more').forEach(r => r.hidden = false); sb.closest('tr').remove(); };
 }
 
 VIEWS.us = usView;
