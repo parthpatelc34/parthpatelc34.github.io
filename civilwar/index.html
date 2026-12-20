@@ -8,7 +8,7 @@
 <title>The Civil War, day by day: a map of every battle, 1861–1865</title>
 <meta property="og:site_name" content="American wars, one fight at a time"><meta property="og:url" content="https://parthpatelc34.github.io/civilwar/"><meta property="og:image" content="https://parthpatelc34.github.io/civilwar/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Civil War explorer showing July 3, 1863 on a map of the United States"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://parthpatelc34.github.io/civilwar/">
 <meta name="claude:search" content="A playable map and data library of the American Civil War: watch nearly 10,800 battles, skirmishes and expeditions appear day by day, with Union and Confederate troop movements, follow a campaign or regiment, read scroll-driven stories, and open any of the 381 principal battles for both sides' commanders, strengths and losses. Links reopen an exact view. Navy-blue newspaper-style explorer with an animated map, timeline scrubber and charts.">
-<link rel="preload" href="states.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="events.json?v=9" as="fetch" crossorigin="anonymous"><link rel="preload" href="nps.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="regs.json?v=2" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="states.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="events.json?v=10" as="fetch" crossorigin="anonymous"><link rel="preload" href="nps.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="regs.json?v=3" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -315,6 +315,7 @@ table.stack tbody tr th{display:block;border:0;padding:3px 0}
 .mt-l{margin-top:26px}
 .mt-m{margin-top:18px}
 .mt-s{margin-top:8px}
+.scrollx{overflow-x:auto}tr.b td{font-weight:600}
 .mt0{margin-top:0}
 .mw-map{max-width:760px}
 .nocur{cursor:default}
@@ -383,7 +384,7 @@ const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06'
 <p>Nearly 10,800 battles, skirmishes and expeditions from Dyer's 1908 <i>Compendium</i>, Thorpe's list and the <i>Medical and Surgical History</i>, and the 381 principal battles of the National Park Service's Civil War Sites Advisory Commission, from the American Civil War Battle Data collection.</p>
 <div class="gs" role="search"><input id="gq" type="search" autocomplete="off" placeholder="Search everything…" aria-label="Search everything" aria-controls="gres" aria-expanded="false"><ul id="gres" role="listbox" hidden></ul></div>
 <nav aria-label="Views">
-<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#campaigns">Campaigns</a><a href="#regiments">Trace a regiment</a><a href="#find">Find a soldier's regiment</a><a href="#rails">Railroads</a><a href="#units">Units</a><a href="#people">People</a><a href="#navy">Navy</a><a href="#sources">How sure are we?</a><a href="#patterns">Who won, and why</a><a href="#preserve">Battlefields today</a><a href="#events">All events</a><a href="#day">On this day</a><a href="#states">States</a><a href="#losses">Losses</a><a href="#library">Data library</a><a href="#about">About the data</a><a href="../revolutionarywar/">The Revolutionary War →</a>
+<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#campaigns">Campaigns</a><a href="#regiments">Trace a regiment</a><a href="#find">Find a soldier's regiment</a><a href="#rails">Railroads</a><a href="#units">Units</a><a href="#people">People</a><a href="#navy">Navy</a><a href="#sources">How sure are we?</a><a href="#patterns">Who won, and why</a><a href="#preserve">Battlefields today</a><a href="#events">All events</a><a href="#day">On this day</a><a href="#states">States</a><a href="#losses">Losses</a><a href="#dyer">Dyer's tables</a><a href="#library">Data library</a><a href="#about">About the data</a><a href="../revolutionarywar/">The Revolutionary War →</a>
 </nav>
 </div></header>
 <div class="gbar"><div class="wrap">
@@ -617,6 +618,11 @@ const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06'
 </div></div>
 </section>
 
+<section class="band" id="v-dyer" hidden><div class="wrap">
+<h2>The Union army in Dyer's tables</h2>
+<p class="note">Frederick H. Dyer's <i>Compendium of the War of the Rebellion</i> (1908) adds up the Union army in statistical tables: men furnished and deaths by state, deaths by cause, organizations raised, the regiments that lost most, every engagement by state and kind, losses in each, national cemeteries, and the generals who commanded each department. Figures are as Dyer printed them, read from a scan. Where his rows do not add to his printed totals, the check under each chart says by how much.</p>
+<div id="dyerv"><p class="loading">Loading…</p></div>
+</div></section>
 <section class="band" id="v-library" hidden><div class="wrap">
 <h2>Every table in the collection</h2>
 <p class="note" id="libintro">All the collection's tables and link files, with the descriptions and field definitions its author wrote. Pick one to read about it and browse its rows; rows that name a battle link to it on the map.</p>
@@ -633,7 +639,9 @@ const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06'
 <p><b>Places.</b> Dyer gives place names, not coordinates. Events the collection links to a CWSAC battle take that battle's coordinates. Others are matched by name, within their state, against the USGS Geographic Names Information System, preferring towns, then forts and crossings, then hills, gaps and streams. When a name occurs more than once in a state, the copy nearest to where the same regiments were within three weeks is chosen. Where no name matches, the event is placed at the middle of its regiments' positions that month. A gazetteer match lying more than 150 miles from its regiments is replaced in the same way. <span id="a-map"></span> The detail panel says when a position is approximate.</p>
 <p><b>Principal battles.</b> <span id="a-nps"></span> CWSAC battles with both sides' strengths, losses, commanders, ships, result, significance class and the NPS narrative. Strengths and losses are the collection's averages across the figures the NPS summaries give.</p>
 <p><b>Campaigns.</b> The CWSAC campaign of each principal battle. Smaller Dyer events join a campaign when they fall within its dates and within 35 miles of one of its battles.</p>
-<p><b>Regiments.</b> Units are read from Dyer's "troops engaged" text ("MICHIGAN--1st, 5th and 7th Cavalry"). Numbered regiments of infantry, cavalry, heavy and light artillery, colored troops, engineers and sharpshooters are kept; batteries are counted under their state's artillery regiment, and detachments count as the regiment. A route links the mapped events a unit took part in, so it shows where Dyer places it in action, not every march.</p>
+<p><b>Regiments.</b> Units are read from Dyer's "troops engaged" text ("MICHIGAN--1st, 5th and 7th Cavalry"). Numbered regiments of infantry, cavalry, heavy and light artillery, colored troops, engineers and sharpshooters are kept; batteries are counted under their state's artillery regiment, and detachments count as the regiment. A route links the mapped events a unit took part in, and the stations and moves from its regimental history (below).</p>
+<p><b>Regimental histories.</b> Dyer's Part III, the history of every Union regiment, battalion and battery, was read from an OCR transcription of the <i>Compendium</i> and matched to the units above (1,903 of the 2,017 regiments; 196 units the battle data never names were added). From each history's dated service text the site takes three things. Stations and moves ("Duty at Fortress Monroe till March, 1862", "Moved to Washington, D.C.") become open squares on the unit's route, placed through the same gazetteer and kept only when they lie within reach of the unit's dated events: <span id="a-stn"></span>. Actions the history names on a date Dyer's battle lists also give, at a place of the same name, add the unit to that event's troops engaged (9,533 such links, checked against the unit's whereabouts within 15 days). And the full history text, with Dyer's count of the regiment's dead, is shown in each regiment's panel and unit page. Where Dyer's printed total of a regiment's dead does not equal its parts (90 regiments), both are kept and the mismatch is noted.</p>
+<p><b>Dyer's tables.</b> The <a href="#dyer">Dyer's tables</a> view charts his Part I statistics: men furnished and deaths by state, deaths by cause, organizations raised, regiments that lost 50 or more killed, engagements by state and kind, Union losses per engagement, national cemeteries and department commanders. Under each chart the site re-adds his rows and reports any difference from his printed totals.</p>
 <p><b>Losses.</b> Dyer's Union killed, wounded and missing per event (his campaign totals, which repeat their battles, are left out of sums and rankings); Greer's weekly estimates for both sides; the NPS figures for principal battles. These are separate sources and do not always agree.</p>
 <p><b>Everything else.</b> The battle panel compares each principal battle's strengths and losses across every source the collection links to it (NPS, the CWSAC report and its update, the Soldiers and Sailors database, Fox, Livermore, Bodart, Phisterer, Clodfelter, Kennedy, civilwar.org, Wikipedia and the Shenandoah report), and lists its commanders with NPS biographies and the units engaged. The war map shows Eicher's and the New York Times' chronologies week by week. The Losses view adds Livermore's army sizes, Phisterer's engagements by year and Burdekin and Langdana's war trend. The <a href="#library">Data library</a> documents all 91 of the collection's tables and link files: each one's description, sources and field definitions.</p>
 <p><b>Battles, people, units and ships.</b> Every principal battle, commander (from the NPS people table, with biographies), unit (the NPS list of 7,011, decoded with its category tables and matched by name to Dyer's regiments where possible) and ship has its own page, reachable from search. Wins and losses for a commander count the principal battles where their side won or lost, as the NPS records the result.</p>
@@ -674,6 +682,8 @@ const START=95,END=1640;
 const CATN=6,catV=i=>`var(--cat${i%CATN+1})`,TRAILC=[0,1,2,3].map(catV);
 const CCOL=[0,1,2,3,4,5].map(catV);
 let KIND=[],GROUP=[],EV=[],CAMPS=[],RG=[],NPS={},SIDE=null,proj=null,stFeat=[],COL={};
+/* stations from Dyer's regimental histories: pseudo-events with negative ids, so a route can mix them with his events */
+let SVE=[],STN={},DY3=null,HISTC={};const EVX=i=>i>=0?EV[i]:SVE[-i-1];
 const S={g:{th:'',yr:''},t:START,playing:false,view:'war',filt:[true,true,false],pick:null,camp:null,regs:[],fade:21,stMode:'events',stSel:null,page:0,sk:'0',dir:1};
 const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
 const rc=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
@@ -726,7 +736,7 @@ function drawWar(){
 function cleanStops(s0){
   const D=(a,b)=>hav([a[2],a[3]],[b[2],b[3]]);let s=s0.slice().sort((a,b)=>a[0]-b[0]||(a[1]-a[0])-(b[1]-b[0]));
   // 1. umbrella records: a stop of 8+ days that contains a shorter stop is dropped (the shorter ones say where the unit actually was)
-  s=s.filter(a=>a[1]-a[0]<8||!s.some(b=>b!==a&&b[1]-b[0]<a[1]-a[0]&&b[0]>=a[0]&&b[0]<=a[1]));
+  s=s.filter(a=>a[7]||a[1]-a[0]<8||!s.some(b=>b!==a&&b[1]-b[0]<a[1]-a[0]&&b[0]>=a[0]&&b[0]<=a[1]));
   // 2. near-simultaneous stops far apart (detachments): keep the one that continues the route
   const out=[];
   for(let i=0;i<s.length;){let j=i;while(j+1<s.length&&s[j+1][0]-s[i][0]<=2)j++;
@@ -749,16 +759,19 @@ function cleanStops(s0){
       if(d>150&&d/g>25&&(a[4]||b[4])){r.splice(b[4]?i:i-1,1);ch=true;break}}}
   return r.sort((a,b)=>a[0]-b[0])}
 let BATT={},WINGS={};
-const UMBR=/siege|operations|campaign|fortifications|occupation|duty/i,stopOf=i=>{const e=EV[i];return[e[0],e[1],e[5],e[6],e[7]==='a'||e[7]==='r'||e[7]==='t',i,UMBR.test(e[12])]};
-const mkStops=ids=>cleanStops(ids.filter(i=>EV[i][5]!=null).map(stopOf));
-const mkRoute=ids=>mkStops(ids).map(q=>[q[0],q[1],xy(EV[q[5]]),q[5]]);
+const UMBR=/siege|operations|campaign|fortifications|occupation|duty/i,stopOf=i=>{const e=EVX(i),sv=i<0;return[e[0],e[1],e[5],e[6],!sv&&(e[7]==='a'||e[7]==='r'||e[7]==='t'),i,!sv&&UMBR.test(e[12]),sv]};
+const mkStops=(ids,sv)=>cleanStops([...ids.filter(i=>EV[i][5]!=null),...(sv||[])].map(stopOf));
+const mkRoute=(ids,sv)=>mkStops(ids,sv).map(q=>[q[0],q[1],xy(EVX(q[5])),q[5]]);
+/* a unit's stations; with L, one battery's */
+const svOf=(ri,L)=>{const s=STN[ri];if(!s)return[];if(L!=null)return s[L]||[];if(s[''])return s[''];const k=Object.keys(s);return k.length===1?s[k[0]]:[]};
+const svAll=ri=>STN[ri]?Object.values(STN[ri]).flat():[];
 /* a regiment is drawn as several tracks when Dyer names its batteries, or when it clearly served as two wings in different theaters at once */
-const tracksOf=ri=>{const b=BATT[ri];if(b&&Object.keys(b).length>1)return b;return WINGS[ri]||null};
+const tracksOf=ri=>{const b=BATT[ri],sl=STN[ri]?Object.keys(STN[ri]).filter(k=>k):[],ks=[...new Set([...(b?Object.keys(b):[]),...sl])];if(ks.length>1){if(!sl.length)return b;const o={};ks.forEach(L=>o[L]=b?.[L]||[]);return o}return WINGS[ri]||null};
 /* artillery regiments whose batteries Dyer names separately are traced battery by battery */
 const CRX={};function RGX(i){if(i>=0)return RG[i];if(CRX[i])return CRX[i];const u=UNITS[-i-1];if(!u||u[2]!=='C')return null;
   const ids=[...new Set([...u[8],...(OOBX[u[0]]||[])])],ev=ids.map(evOf).filter(k=>k>=0&&EV[k][5]!=null).sort((a,b)=>EV[a][0]-EV[b][0]);const r=[u[1],'C','',ev];r.conf=true;r.ui=-i-1;return CRX[i]=r}
-function btracks(ri){if(ri<0)return null;const r=RG[ri],b=tracksOf(ri);if(!b)return null;return r.bt??=Object.keys(b).sort().map(L=>[L,mkRoute(b[L])]).filter(x=>x[1].length)}
-function route(ri){const r=RGX(ri);if(!r)return[];return r.rt??=(ri<0?r[3].map(i=>{const e=EV[i];return[e[0],e[1],xy(e),i]}):mkRoute(r[3]))}
+function btracks(ri){if(ri<0)return null;const r=RG[ri],b=tracksOf(ri);if(!b)return null;return r.bt??=Object.keys(b).sort().map(L=>[L,mkRoute(b[L],svOf(ri,L))]).filter(x=>x[1].length)}
+function route(ri){const r=RGX(ri);if(!r)return[];return r.rt??=(ri<0?r[3].map(i=>{const e=EV[i];return[e[0],e[1],xy(e),i]}):mkRoute(r[3],svOf(ri)))}
 function posAt(tr,t){let i=-1;for(let j=0;j<tr.length;j++){if(tr[j][0]<=t)i=j;else break}if(i<0)return null;const a=tr[i],b=tr[i+1];
   if(!b||t<=a[1])return[a[2],i];const f=Math.min(1,(t-a[1])/Math.max(1,b[0]-a[1]));return[[a[2][0]+(b[2][0]-a[2][0])*f,a[2][1]+(b[2][1]-a[2][1])*f],i]}
 const label=ri=>{const r=RGX(ri);return r?(ri<0?r[0]+' (Confederate)':r[0]):''};
@@ -767,7 +780,7 @@ function drawTrails(){const t=S.t,z=Math.max(.75,Math.min(K,W/975*1.8)),fs=Math.
     ctx.globalAlpha=.2;ctx.lineWidth=1.5;ctx.beginPath();tr.forEach((s,j)=>j?ctx.lineTo(X(s[2]),Y(s[2])):ctx.moveTo(X(s[2]),Y(s[2])));ctx.stroke();
     const pos=posAt(tr,t);if(!pos)return;
     ctx.globalAlpha=.9;ctx.lineWidth=big?2.8:2;ctx.beginPath();for(let j=0;j<=pos[1];j++){const p=tr[j][2];j?ctx.lineTo(X(p),Y(p)):ctx.moveTo(X(p),Y(p))}ctx.lineTo(X(pos[0]),Y(pos[0]));ctx.stroke();
-    for(let j=0;j<=pos[1];j++){const e=EV[tr[j][3]],p=tr[j][2];if(grp(e)===2)continue;ctx.beginPath();ctx.arc(X(p),Y(p),(grp(e)===0?4:2.6)*z*(big?1:.8),0,7);if(S.sure&&(e[7]==='a'||e[7]==='r'||e[7]==='t')){ctx.globalAlpha=.45;ctx.lineWidth=1.4;ctx.stroke();ctx.globalAlpha=.9}else ctx.fill();lastVis.push(e)}
+    for(let j=0;j<=pos[1];j++){const e=EVX(tr[j][3]),p=tr[j][2];if(e.sv){const r=2.4*z*(big?1:.8);ctx.lineWidth=1.3;ctx.strokeRect(X(p)-r,Y(p)-r,2*r,2*r);lastVis.push(e);continue}if(grp(e)===2)continue;ctx.beginPath();ctx.arc(X(p),Y(p),(grp(e)===0?4:2.6)*z*(big?1:.8),0,7);if(S.sure&&(e[7]==='a'||e[7]==='r'||e[7]==='t')){ctx.globalAlpha=.45;ctx.lineWidth=1.4;ctx.stroke();ctx.globalAlpha=.9}else ctx.fill();lastVis.push(e)}
     ctx.globalAlpha=1;ctx.beginPath();ctx.arc(X(pos[0]),Y(pos[0]),(big?7.5:5.5)*z,0,7);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=COL.bg;ctx.stroke();lab(name,pos[0],(big?8:6)*z,COL.ink,big?fs:fs-2)};
   S.regs.forEach((ri,n)=>{const c=COL.cat[n%CATN],bt=btracks(ri);
     if(bt&&bt.length>1)bt.forEach(([L,tr])=>one(tr,c,L.length>1?(S.regs.length>1?label(ri)+', ':'')+L:(S.regs.length>1?label(ri).replace(/ (Light )?Artillery$/,'')+' ':'')+L,false));else one(route(ri),c,label(ri),true)});
@@ -775,7 +788,7 @@ function drawTrails(){const t=S.t,z=Math.max(.75,Math.min(K,W/975*1.8)),fs=Math.
   if(!S.regs.length){ctx.font=`600 ${Math.round(Math.max(14,16*W/975))}px "Libre Franklin",sans-serif`;ctx.fillStyle=COL.mute;ctx.textAlign='center';ctx.fillText('Choose a regiment to trace its route',W/2,H/2);ctx.textAlign='start'}}
 cv.addEventListener('click',ev=>{const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let best=null,bd=1e9;
   for(const e of lastVis){const p=xy(e),d=Math.hypot(X(p)-x,Y(p)-y);if(d<Math.max(10,rad(e)+4)&&d<bd){bd=d;best=e}}
-  if(best)pick(EV.indexOf(best),true);else if(MVH.length){let m=null,md=7;for(const q of MVH){const d=Math.hypot(q[0]-x,q[1]-y);if(d<md){md=d;m=q}}if(m){const o=m[2];if(o.side==='U')follow(o.ri,S.t);else location.hash='#unit-'+UNITS[o.ui][0].toLowerCase()}}});
+  if(best){if(best.sv)stPick(best);else pick(EV.indexOf(best),true)}else if(MVH.length){let m=null,md=7;for(const q of MVH){const d=Math.hypot(q[0]-x,q[1]-y);if(d<md){md=d;m=q}}if(m){const o=m[2];if(o.side==='U')follow(o.ri,S.t);else location.hash='#unit-'+UNITS[o.ui][0].toLowerCase()}}});
 cv.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();setT(S.t+7)}if(e.key==='ArrowLeft'){e.preventDefault();setT(S.t-7)}if(e.key===' '){e.preventDefault();play(!S.playing)}});
 $('zoom').onchange=e=>{const v=e.target.value;if(v==='fit')fitSel();else setVB(ZOOMS[v]);syncHash()};
 function fitSel(){if(S.view==='regiments')fitPts(S.regs.flatMap(ri=>route(ri).map(s=>s[2])));else if(S.camp!=null)fitPts(CAMPS[S.camp][5].map(i=>xy(EV[i])).filter(Boolean));else setVB(ZOOMS.all)}
@@ -789,7 +802,7 @@ function play(on){S.playing=on;$('play').setAttribute('aria-pressed',on);$('play
   if(!on)syncHash();if(on){if(S.t>=END-1)S.t=START;if(S.view==='campaigns'&&S.camp!=null&&S.t>=CAMPS[S.camp][3]+13)S.t=CAMPS[S.camp][2]-3;raf=requestAnimationFrame(tick)}}
 $('play').onclick=()=>play(!S.playing);
 function update(quiet){const t=Math.floor(S.t);$('date').firstChild.nodeValue=dstr(t);draw();cursor();if(!S.playing)syncHash();
-  if(t!==shownDay||!quiet){shownDay=t;if(S.view==='war')ticker();if(S.view==='campaigns')campNow();if(S.view==='regiments')note(S.regs.map(ri=>{const tr=route(ri),p=posAt(tr,S.t);return p?EV[tr[p[1]][3]][3]:tr.length&&S.t<tr[0][0]?'not yet in action':'—'}).join(' · '))}}
+  if(t!==shownDay||!quiet){shownDay=t;if(S.view==='war')ticker();if(S.view==='campaigns')campNow();if(S.view==='regiments')note(S.regs.map(ri=>{const tr=route(ri),p=posAt(tr,S.t);return p?EVX(tr[p[1]][3])[3]:tr.length&&S.t<tr[0][0]?'not yet in action':'—'}).join(' · '))}}
 function ticker(){const t=S.t,act=[];let tot=0;
   for(let i=0;i<EV.length;i++){const e=EV[i];if(e[0]>t)break;if(!S.filt[grp(e)]||!gOK(e))continue;tot++;if(e[1]>=t-6)act.push(i)}
   act.sort((a,b)=>(!!EV[b][11]-!!EV[a][11])||(grp(EV[a])-grp(EV[b]))||((EV[b][8]?.[3]||0)-(EV[a][8]?.[3]||0)));
@@ -820,6 +833,9 @@ function pick(i,scroll){S.pick=i;const e=EV[i],d=$('detail'),regs=e[9]||[],b=e[1
   if(S.t<e[0]||S.t>e[1]+S.fade)setT(e[0]);else draw();
   if(scroll&&matchMedia('(max-width:980px)').matches)d.scrollIntoView({behavior:'smooth',block:'start'});syncHash()}
 function goWar(i){S.pendPick=i;if(S.view==='war')pick(i);else location.hash='#war'}
+const SVK={o:'Organized',m:'Moved',d:'On duty or stationed',x:'Mustered out',h:'In action, from the regimental history'};
+function stPick(e){const d=$('detail'),ri=e[9][0];S.pick=null;d.hidden=false;d.innerHTML=`<h3>${esc(e[12])}</h3><p class="note">${esc(dRange(e[0],e[1]))} · ${esc(SVK[e.sv]||'')}</p><p class="note">From Dyer's regimental history of the ${esc(label(ri))}. Dyer gives the place, not a position: it is placed by matching the name in the USGS gazetteer, near where the unit was.</p><p><button class="chip" data-r="${ri}">${esc(label(ri))}</button></p><button class="mt-s clr">Close</button>`;
+  d.querySelector('[data-r]').onclick=()=>follow(ri,e[0]);d.querySelector('.clr').onclick=()=>{d.hidden=true;draw()};draw()}
 
 /* ---------- histogram ---------- */
 const hc=$('hist'),hx=hc.getContext('2d');let HB=null;
@@ -900,9 +916,10 @@ function regDetail(){
   const ri=S.regs[S.regs.length-1];if(ri<0){const r=RGX(ri),u=UNITS[r.ui];$('rdetail').innerHTML=`<h3>${esc(r[0])}</h3><p class="note" style="color:var(--c)">Confederate · ${esc(u[3])}</p><dl><dt>Principal battles</dt><dd>${fmt(r[3].length)}</dd><dt>First</dt><dd>${esc(r[3].length?dstr(EV[r[3][0]][0]):'–')}</dd><dt>Last</dt><dd>${esc(r[3].length?dstr(EV[r[3][r[3].length-1]][0]):'–')}</dd></dl><p class="note">Dyer covers only Union regiments, so a Confederate unit is traced from battle to battle as the park service's lists place it. The line shows the order of its battles, not the roads it marched.</p><p><a href="#unit-${u[0].toLowerCase()}">Open its unit page</a> · <a href="#story-r${ri}">Read its war as a story</a></p>`;return}
   const U2=S.regs.filter(x=>x>=0),cmpL=U2.length>=2?`<p><a href="#rcmp-${U2[U2.length-2]}-${U2[U2.length-1]}">Compare the last two side by side</a></p>`:`<p><a href="#rcmp-${ri}">Compare with another regiment</a></p>`;
   const r=RG[ri],evs=r[3].map(i=>EV[i]),loss=evs.filter(e=>e[9].length===1).reduce((s,e)=>s+(e[8]?.[3]||0),0),bat=evs.filter(e=>e[11]).length;
-  $('rdetail').innerHTML=cmpL+`<h3>${esc(r[0])}</h3><p><a class="m0 btnlink" href="#story-r${ri}">Read its war as a story</a></p><dl><dt>Events in Dyer</dt><dd>${fmt(evs.length)}</dd><dt>Stops on its route</dt><dd>${fmt(route(ri).length)}</dd><dt>Principal battles</dt><dd>${fmt(bat)}</dd><dt>First</dt><dd>${esc(evs.length?dstr(evs[0][0]):'–')}</dd><dt>Last</dt><dd>${esc(evs.length?dstr(evs[evs.length-1][0]):'–')}</dd><dt>Union loss, fighting alone</dt><dd>${fmt(loss)}</dd>${(()=>{const f=FOX.regs?.[ri],lt=regLeaders(+ri);if(!f)return lt;return lt+`<dt>Killed or died of wounds (Fox)</dt><dd>${fmt(f.k)}${f.q===0?' <span class="note" title="Two readings of Fox disagree">?</span>':''}${f.alt_k!=null&&f.t?` <span class="note">(a scan reads ${fmt(f.alt_k)})</span>`:''}</dd>${f.d!=null?`<dt>Died of disease, accident, prison (Fox)</dt><dd>${fmt(f.d)}</dd>`:''}${f.ko!=null?`<dt>Officers among them</dt><dd>${fmt(f.ko)}</dd>`:''}${f.enr?`<dt>Enrolled</dt><dd>${fmt(f.enr)}</dd>`:''}${f.pct?`<dt>Share killed</dt><dd>${f.pct}%</dd>`:''}${f.f300?'<dt></dt><dd><mark>One of Fox’s “300 fighting regiments”</mark></dd>':''}`})()}</dl>${WINGS[ri]&&!(BATT[ri]&&Object.keys(BATT[ri]).length>1)?`<p class="callout note">Parts of this regiment served in two theaters at the same time, so the map traces its eastern and western wings separately. Each event is assigned to the wing it is nearest.</p>`:btracks(ri)&&btracks(ri).length>1?`<p class="callout note">Dyer names this regiment's batteries separately, and they served in different places, so the map traces each battery on its own: ${btracks(ri).map(x=>x[0]).join(', ')}. ${fmt(r[3].filter(i=>!Object.values(BATT[ri]).some(v=>v.includes(i))).length)} events that name no battery are listed below but not drawn.</p>`:splitOf(ri)?`<p class="callout note">This ${/Artillery/.test(r[2])?'regiment\'s batteries':'regiment\'s companies or battalions'} served in different places at the same time, so its route jumps ${fmt(splitOf(ri))} time${splitOf(ri)>1?'s':''} between distant theaters. Dyer lists them under one regiment; read the trail as several detachments, not one march.</p>`:''}
-  <h4>Service</h4><ul class="svc">${r[3].map(i=>{const e=EV[i];return`<li data-i="${i}"><b>${esc(dshort(e[0]))}, ${dyr(e[0])}</b><span>${e[11]?'<span class="cneg">● </span>':''}${esc(title(e))}${e[5]==null?' <span class="note">(not mapped)</span>':''}</span></li>`}).join('')}</ul><p class="note">● a principal battle. Click an event to jump there.</p>`;
-  for(const li of $('rdetail').querySelectorAll('li[data-i]'))li.onclick=()=>{const e=EV[+li.dataset.i];setT(e[0])}}
+  $('rdetail').innerHTML=cmpL+`<h3>${esc(r[0])}</h3><p><a class="m0 btnlink" href="#story-r${ri}">Read its war as a story</a></p><dl><dt>Events in Dyer</dt><dd>${fmt(evs.length)}</dd><dt>Stops on its route</dt><dd>${fmt(route(ri).length)}</dd>${svAll(ri).length?`<dt>Stations and moves (regimental history)</dt><dd>${fmt(svAll(ri).length)}</dd>`:''}${DY3?.loss?.[ri]?`<dt>Killed and mortally wounded (Dyer)</dt><dd>${fmt(DY3.loss[ri][0]+DY3.loss[ri][1])}</dd><dt>Died of disease (Dyer)</dt><dd>${fmt(DY3.loss[ri][2]+DY3.loss[ri][3])}</dd>`:''}<dt>Principal battles</dt><dd>${fmt(bat)}</dd><dt>First</dt><dd>${esc(evs.length?dstr(evs[0][0]):'–')}</dd><dt>Last</dt><dd>${esc(evs.length?dstr(evs[evs.length-1][0]):'–')}</dd><dt>Union loss, fighting alone</dt><dd>${fmt(loss)}</dd>${(()=>{const f=FOX.regs?.[ri],lt=regLeaders(+ri);if(!f)return lt;return lt+`<dt>Killed or died of wounds (Fox)</dt><dd>${fmt(f.k)}${f.q===0?' <span class="note" title="Two readings of Fox disagree">?</span>':''}${f.alt_k!=null&&f.t?` <span class="note">(a scan reads ${fmt(f.alt_k)})</span>`:''}</dd>${f.d!=null?`<dt>Died of disease, accident, prison (Fox)</dt><dd>${fmt(f.d)}</dd>`:''}${f.ko!=null?`<dt>Officers among them</dt><dd>${fmt(f.ko)}</dd>`:''}${f.enr?`<dt>Enrolled</dt><dd>${fmt(f.enr)}</dd>`:''}${f.pct?`<dt>Share killed</dt><dd>${f.pct}%</dd>`:''}${f.f300?'<dt></dt><dd><mark>One of Fox’s “300 fighting regiments”</mark></dd>':''}`})()}</dl>${WINGS[ri]&&!(BATT[ri]&&Object.keys(BATT[ri]).length>1)?`<p class="callout note">Parts of this regiment served in two theaters at the same time, so the map traces its eastern and western wings separately. Each event is assigned to the wing it is nearest.</p>`:btracks(ri)&&btracks(ri).length>1?`<p class="callout note">Dyer names this regiment's batteries separately, and they served in different places, so the map traces each battery on its own: ${btracks(ri).map(x=>x[0]).join(', ')}. ${fmt(r[3].filter(i=>!Object.values(tracksOf(ri)||{}).some(v=>v.includes(i))).length)} events that name no battery are listed below but not drawn.</p>`:splitOf(ri)?`<p class="callout note">This ${/Artillery/.test(r[2])?'regiment\'s batteries':'regiment\'s companies or battalions'} served in different places at the same time, so its route jumps ${fmt(splitOf(ri))} time${splitOf(ri)>1?'s':''} between distant theaters. Dyer lists them under one regiment; read the trail as several detachments, not one march.</p>`:''}
+  <h4>Service</h4><ul class="svc">${[...r[3],...svAll(ri)].sort((a,b)=>EVX(a)[0]-EVX(b)[0]||b-a).map(i=>{const e=EVX(i);return`<li data-i="${i}"><b>${esc(dshort(e[0]))}, ${dyr(e[0])}</b><span>${e[11]?'<span class="cneg">● </span>':''}${e.sv?'<span class="note">▢ </span>':''}${esc(title(e))}${e[5]==null?' <span class="note">(not mapped)</span>':''}</span></li>`}).join('')}</ul><p class="note">● a principal battle; ▢ a station, move or muster from Dyer's regimental history. Click a line to jump there.</p>${histBox(ri,'rhist')}`;
+  histWire(ri,'rhist');
+  for(const li of $('rdetail').querySelectorAll('li[data-i]'))li.onclick=()=>{const e=EVX(+li.dataset.i);setT(e[0])}}
 
 
 /* ---------- campaign gantt ---------- */
@@ -1062,7 +1079,7 @@ const wkRO=new ResizeObserver(()=>{if(SIDE&&S.view==='losses')drawWeeks()});wkRO
 
 /* ---------- about ---------- */
 function about(){const m=EV.filter(e=>e[5]!=null).length,h={};for(const e of EV)h[e[7]||'']=(h[e[7]||'']||0)+1;
-  $('a-ev').textContent=fmt(EV.length);$('a-nps').textContent=fmt(Object.keys(NPS).length);
+  $('a-ev').textContent=fmt(EV.length);if($('a-stn'))$('a-stn').textContent=SVE.length?`${fmt(SVE.length)} stations for ${fmt(Object.keys(STN).length)} units`:'stations load with the map';$('a-nps').textContent=fmt(Object.keys(NPS).length);
   $('a-map').textContent=`${fmt(m)} events (${Math.round(m/EV.length*100)}%) are on the map; ${fmt(EV.length-m)} could not be placed.`;
   $('cov').innerHTML=[['Events (all lists)',EV.length],['On the map',m],['Linked to a principal battle',EV.filter(e=>e[11]).length],['With a Union loss',EV.filter(e=>e[8]).length],['From Thorpe, not in Dyer',EV.filter(e=>e[14]===1).length],['From the Medical and Surgical History, not in Dyer',EV.filter(e=>e[14]===2).length],['With the Medical and Surgical History’s casualties',EV.filter(e=>e[15]!=null).length],['With both sides’ casualties (Thorpe)',EV.filter(e=>e[13]).length],['With units engaged',EV.filter(e=>e[9].length).length],['Union units',RG.length],['Principal battles (NPS)',Object.keys(NPS).length],['Campaigns',CAMPS.length],['Weeks of casualty estimates (Greer)',SIDE.greer.length]].map(([a,b])=>`<dt>${a}</dt><dd>${fmt(b)}</dd>`).join('');
   const rows=[['n','NPS battlefield'],['g','Gazetteer, one match'],['a','Gazetteer, ambiguous'],['r',"Regiments' position"],['','Not placed']].map(([k,n])=>({n,v:h[k]||0,p:[[h[k]||0,'var(--neu)']]}));bars('howbars',rows,Math.max(...rows.map(r=>r.v)))}
@@ -1306,14 +1323,14 @@ function personPage(pid){const p=PPL.find(x=>x[0]===pid);if(!p)return notFound()
   <div>${sec('Where',miniMap(rows.map(r=>({lat:r.b.lat,lon:r.b.lon,r:4+Math.sqrt(r.b.cas||0)/25,c:r.won==='Won'?'var(--u)':r.won==='Lost'?'var(--red)':'var(--inc)',title:r.b.name+': '+r.won,href:'#battle-'+r.b.id.toLowerCase()})),{line:rows.map(r=>({lat:r.b.lat,lon:r.b.lon})),label:'Battles of '+p[1],pad:1})+'<p class="note">Blue: won · red: lost · grey: inconclusive. The line joins them in order.</p>')}</div></div></div>`}
 function unitPage(code){const u=UNITS.find(x=>x[0].toLowerCase()===code.toLowerCase());if(!u)return notFound();const bs=u[8].map(c=>NPS[c]).filter(Boolean),dy=u[9]>=0?RG[u[9]]:null;
   const cat=[UCATS.type?.[u[4]],UCATS.function?.[u[5]],UCATS.special?.[u[6]],UCATS.ethnic?.[u[7]]].filter(Boolean);
-  const route=dy?dy[3].map(i=>EV[i]).filter(e=>e[5]!=null):[];
+  const route=dy?[...dy[3],...svAll(u[9])].map(EVX).filter(e=>e[5]!=null).sort((a,b)=>a[0]-b[0]):[];
   $('v-page').innerHTML=`<div class="wrap"><p class="note"><a href="#units">All units</a></p><h2>${esc(u[1])}</h2><p class="note" style="color:var(--${u[2]==='U'?'u':'c'})">${u[2]==='U'?'Union':'Confederate'} · ${esc(u[3])}${cat.length?' · '+esc(cat.join(' · ')):''}</p>
   <div class="figs2"><div class="fig2"><b>${bs.length}</b><span>principal battles (NPS)</span></div>${dy?`<div class="fig2"><b>${dy[3].length}</b><span>events in Dyer</span></div>`:''}<div class="fig2"><b>${bs.filter(b=>b.res===(u[2]==='U'?'Union':'Confederate')).length}</b><span>won by its side</span></div></div>
   ${dy||(u[2]==='C'&&bs.length>1)?`<p><button id="trace">${dy?'Trace its route on the war map':'Follow its battles on the regiment map'}</button></p>`:''}
   <div class="two"><div>${sec('Principal battles',bs.length?`<ul class="mh-none svc">${bs.map(b=>`<li class="nocur"><b>${esc(sdate(b.s))}</b><span><a href="#battle-${b.id.toLowerCase()}">${esc(b.name)}</a> <span class="note">· ${esc(b.res)}</span></span></li>`).join('')}</ul>`:'<p class="note">The NPS lists do not place this unit at a principal battle.</p>')}
-  ${dy?sec("Dyer's record",`<ul class="svc">${dy[3].map(i=>`<li data-go="${i}"><b>${esc(dshort(EV[i][0]))}, ${dyr(EV[i][0])}</b><span>${esc(title(EV[i]))}</span></li>`).join('')}</ul>`):''}</div>
-  <div>${sec('Where',miniMap([...route.map(e=>({lat:e[5],lon:e[6],r:2.5,c:colOf(e),title:e[12],hollow:e[7]==='a'||e[7]==='r'||e[7]==='t'})),...bs.map(b=>({lat:b.lat,lon:b.lon,r:6,c:resCol(b.res),title:b.name,href:'#battle-'+b.id.toLowerCase()}))],{line:dy?route.map(e=>({lat:e[5],lon:e[6]})):bs.filter(b=>b.lat!=null).sort((a,b)=>a.s<b.s?-1:1).map(b=>({lat:b.lat,lon:b.lon})),label:'Map of '+u[1],pad:1})+(dy?'<p class="note">Large dots: principal battles, coloured by winner. Small dots and line: its route through Dyer\'s events.</p>':`<p class="note">Dots: the principal battles the NPS places this unit at, coloured by winner. ${bs.length>1?'The line joins them in date order; it shows the order, not the roads the unit took, since Dyer covers only Union regiments.':''}</p>${bs.length>1?`<ol class="upath">${bs.slice().sort((a,b)=>a.s<b.s?-1:1).map((b,i,A)=>{const p=A[i-1],gap=p&&p.lat!=null&&b.lat!=null?Math.round(hav([p.lat,p.lon],[b.lat,b.lon])):null,dd=p?d2t(b.s)-d2t(p.e):null;return`<li><a href="#battle-${b.id.toLowerCase()}">${esc(b.name)}</a> <span class="note">${esc(sdate(b.s))}${gap!=null&&gap>5?` · ${fmt(gap)} miles and ${fmt(dd)} days after ${esc(p.name)}`:''}</span></li>`}).join('')}</ol>`:''}`))}</div></div></div>`;
-  if(dy)$('trace').onclick=()=>follow(u[9],EV[dy[3][0]][0]);else if($('trace')){const ci=-UNITS.indexOf(u)-1,R0=RGX(ci);$('trace').onclick=()=>follow(ci,R0&&R0[3].length?EV[R0[3][0]][0]:S.t)}pageLinks()}
+  ${dy?sec("Dyer's record",`<ul class="svc">${dy[3].map(i=>`<li data-go="${i}"><b>${esc(dshort(EV[i][0]))}, ${dyr(EV[i][0])}</b><span>${esc(title(EV[i]))}</span></li>`).join('')}</ul>`)+sec("Dyer's regimental history",'<div id="uhist"><p class="loading">Loading…</p></div>'):''}</div>
+  <div>${sec('Where',miniMap([...route.map(e=>({lat:e[5],lon:e[6],r:2.5,c:colOf(e),title:e[12],hollow:e[7]==='a'||e[7]==='r'||e[7]==='t'})),...bs.map(b=>({lat:b.lat,lon:b.lon,r:6,c:resCol(b.res),title:b.name,href:'#battle-'+b.id.toLowerCase()}))],{line:dy?route.map(e=>({lat:e[5],lon:e[6]})):bs.filter(b=>b.lat!=null).sort((a,b)=>a.s<b.s?-1:1).map(b=>({lat:b.lat,lon:b.lon})),label:'Map of '+u[1],pad:1})+(dy?'<p class="note">Large dots: principal battles, coloured by winner. Small dots and line: its route through Dyer\'s events and the stations in his regimental history.</p>':`<p class="note">Dots: the principal battles the NPS places this unit at, coloured by winner. ${bs.length>1?'The line joins them in date order; it shows the order, not the roads the unit took, since Dyer covers only Union regiments.':''}</p>${bs.length>1?`<ol class="upath">${bs.slice().sort((a,b)=>a.s<b.s?-1:1).map((b,i,A)=>{const p=A[i-1],gap=p&&p.lat!=null&&b.lat!=null?Math.round(hav([p.lat,p.lon],[b.lat,b.lon])):null,dd=p?d2t(b.s)-d2t(p.e):null;return`<li><a href="#battle-${b.id.toLowerCase()}">${esc(b.name)}</a> <span class="note">${esc(sdate(b.s))}${gap!=null&&gap>5?` · ${fmt(gap)} miles and ${fmt(dd)} days after ${esc(p.name)}`:''}</span></li>`}).join('')}</ol>`:''}`))}</div></div></div>`;
+  if(dy){histHTML(u[9]).then(h=>{const el=$('uhist');if(el)el.innerHTML=h});$('trace').onclick=()=>follow(u[9],(dy[3].length?EV[dy[3][0]]:EVX(svAll(u[9])[0]))[0])}else if($('trace')){const ci=-UNITS.indexOf(u)-1,R0=RGX(ci);$('trace').onclick=()=>follow(ci,R0&&R0[3].length?EV[R0[3][0]][0]:S.t)}pageLinks()}
 function shipPage(i){const s=SHIPS[+i];if(!s)return notFound();const bs=s[6].map(c=>NPS[c]).filter(Boolean);
   $('v-page').innerHTML=`<div class="wrap"><p class="note"><a href="#navy">All ships</a></p><h2>${esc(s[0])}</h2><p class="note" style="color:var(--${s[2]==='U'?'u':'c'})">${s[2]==='U'?'Union':'Confederate'}</p>${s[5]?`<p>${esc(s[5])}</p>`:''}
   <p class="note">${s[3]?`<a href="${esc(s[3].replace('dbpedia.org/resource','en.wikipedia.org/wiki'))}" target="_blank" rel="noopener">Wikipedia</a>`:''}${s[4]?` · <a href="${esc(s[4])}" target="_blank" rel="noopener">Dictionary of American Naval Fighting Ships</a>`:''}</p>
@@ -1546,8 +1563,8 @@ function mvChanged(){mvSave();mvUI();route_(true);syncHash()}
 $('gmv').onchange=()=>{S.mv=$('gmv').checked;mvChanged()};$('gmvu').onchange=()=>{S.mvU=$('gmvu').checked;mvChanged()};$('gmvc').onchange=()=>{S.mvC=$('gmvc').checked;mvChanged()};
 $('gmvby').onchange=()=>{S.mvBy=$('gmvby').value;mvChanged()};$('gsure').onchange=()=>{S.sure=$('gsure').checked;mvChanged()};$('gunder').onchange=()=>{S.under=$('gunder').value;try{localStorage.setItem('acw-under',S.under)}catch(e){}ctyDraw()};$('gbf').onchange=async()=>{S.bf=$('gbf').checked;mvSave();if(S.bf)await bndLoad();paintNet()};$('grr').onchange=()=>{S.rr=$('grr').checked;mvSave();paintNet()};$('grail').onchange=()=>{S.rail=$('grail').checked;mvChanged()};mvUI();
 /* stops: [start, end, lat, lon, approximate] */
-function mstops(ri){const r=RG[ri];return r.ms??=mkStops(r[3])}
-function movers(){if(!MVU&&RG.length)MVU=RG.flatMap((r,ri)=>{const b=tracksOf(ri),ks=b?Object.keys(b).sort():[];if(ks.length>1)return ks.map((L,j)=>({side:'U',ri,n:L.length===1?`Battery ${L}, ${r[0]}`:`${r[0]} (${L})`,arm:r[2],s:mkStops(b[L]),k:ri*13+j}));return[{side:'U',ri,n:r[0],arm:r[2],s:mstops(ri),k:ri}]}).filter(m=>m.s.length);
+function mstops(ri){const r=RG[ri];return r.ms??=mkStops(r[3],svOf(ri))}
+function movers(){if(!MVU&&RG.length)MVU=RG.flatMap((r,ri)=>{const b=tracksOf(ri),ks=b?Object.keys(b).sort():[];if(ks.length>1)return ks.map((L,j)=>({side:'U',ri,n:L.length===1?`Battery ${L}, ${r[0]}`:`${r[0]} (${L})`,arm:r[2],s:mkStops(b[L],svOf(ri,L)),k:ri*13+j}));return[{side:'U',ri,n:r[0],arm:r[2],s:mstops(ri),k:ri}]}).filter(m=>m.s.length);
   if(!MVCS&&UNITS.length){MVCS=[];UNITS.forEach((u,i)=>{if(u[2]!=='C')return;let s=[...new Set([...u[8],...(OOBX[u[0]]||[])])].map(c=>NPS[c]).filter(b=>b&&b.lat!=null).map(b=>[d2t(b.s),d2t(b.e),+b.lat,+b.lon,false]).sort((a,b)=>a[0]-b[0]);s=cleanStops(s);if(s.length)MVCS.push({side:'C',ui:i,n:u[1],f:u[5],s,k:i+7})})}
   const usct=S.view==='story'&&S.mvf==='usct';
   return[...(S.mvU&&MVU?usct?MVU.filter(m=>isBlack(RG[m.ri])):MVU:[]),...(S.mvC&&MVCS&&!usct?MVCS:[])]}
@@ -1712,17 +1729,18 @@ function bvLinks(c){if(c.sum)return'';const out=[];for(const id of c.mark||[]){c
   return out.length?`<p class="ctl">${out.join('')}</p>`:''}
 /* a regiment's war as a scrolling story, built from its route: one chapter per principal battle, the marching between in spells of up to six months */
 const MON=t=>new Date(T0+Math.floor(t)*DAY).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
-function regStory(ri){const r=RGX(ri);if(!r)return null;const steps=route(ri).filter(q=>EV[q[3]]&&EV[q[3]][5]!=null);if(!steps.length)return null;
+function regStory(ri){const r=RGX(ri);if(!r)return null;const steps=route(ri).filter(q=>EVX(q[3])&&EVX(q[3])[5]!=null);if(!steps.length)return null;
   const ch=[],bx=(ps,m)=>{const la=ps.map(e=>e[5]),lo=ps.map(e=>e[6]);let x0=Math.min(...lo),x1=Math.max(...lo),y0=Math.min(...la),y1=Math.max(...la);const cx=(x0+x1)/2,cy=(y0+y1)/2,w=Math.max(x1-x0+m,m*1.6),h=Math.max(y1-y0+m,m);return[cx-w/2,cy-h/2,cx+w/2,cy+h/2]};
-  let buf=[];const flush=()=>{if(!buf.length)return;const es=buf.map(q=>EV[q[3]]),a=buf[0][0],b=buf[buf.length-1][1],sts=[...new Set(es.map(e=>e[4]))];
-    const top=es.slice().sort((x,y)=>(y[8]?.[3]||0)-(x[8]?.[3]||0)).slice(0,4).map(e=>title(e));
-    ch.push({a:ISO(a),b:ISO(Math.max(a,b)),h:MON(a)===MON(b)?MON(a):`${MON(a)} to ${MON(b)}`,txt:`${es.length===1?'One event':es.length+' events'} in the record, in ${sts.join(', ')}: ${top.join('; ')}${es.length>4?', and others':''}.`,box:bx(es,1.4),mark:[]});buf=[]};
-  for(const q of steps){const e=EV[q[3]];if(e[11]&&NPS[e[11]]){flush();const B=NPS[e[11]];
+  let buf=[];const flush=()=>{if(!buf.length)return;const es=buf.map(q=>EVX(q[3])),ee=es.filter(e=>!e.sv),ss=es.filter(e=>e.sv),a=buf[0][0],b=buf[buf.length-1][1],sts=[...new Set(ee.map(e=>e[4]))];
+    const top=ee.slice().sort((x,y)=>(y[8]?.[3]||0)-(x[8]?.[3]||0)).slice(0,4).map(e=>title(e));
+    const tx=(ee.length?`${ee.length===1?'One event':ee.length+' events'} in the record, in ${sts.join(', ')}: ${top.join('; ')}${ee.length>4?', and others':''}.`:'')+(ss.length?`${ee.length?' ':''}From the regimental history: ${ss.slice(0,3).map(e=>e[12].replace(/[.…]$/,'')).join('; ')}${ss.length>3?'; and more':''}.`:'');
+    ch.push({a:ISO(a),b:ISO(Math.max(a,b)),h:MON(a)===MON(b)?MON(a):`${MON(a)} to ${MON(b)}`,txt:tx,box:bx(es,1.4),mark:[]});buf=[]};
+  for(const q of steps){const e=EVX(q[3]);if(e[11]&&NPS[e[11]]){flush();const B=NPS[e[11]];
       ch.push({a:ISO(q[0]),b:ISO(Math.max(q[0],q[1])),h:B.name,txt:`${B.rt||((B.res==='Inconclusive'?'Inconclusive':B.res+' victory')+'.')}${B.cas?` About ${fmt(B.cas)} casualties on both sides.`:''} ${B.st?'In '+(SNAME[B.st]||B.st)+'.':''}`,box:bx([e],.9),mark:[B.id]})}
     else{if(buf.length&&q[0]-buf[0][0]>182)flush();buf.push(q)}}
   flush();
   const nb=ch.filter(c=>c.mark.length).length;
-  return{id:'r'+ri,jr:ri,t:`The war of the ${r[0].replace(/^the /i,'')}`,dek:`${fmt(steps.length)} recorded stops from ${dstr(steps[0][0])} to ${dstr(steps[steps.length-1][1])}, ${nb} of them principal battles. ${ri<0?"Confederate units are traced from battle to battle as the park service's lists place them, so the line shows the order of battles, not the roads marched.":"Traced from Dyer's record of the regiment's service."} The fighting in each event involved more than this regiment, and a given soldier may not have been present for all of it.`,ch}}
+  return{id:'r'+ri,jr:ri,t:`The war of the ${r[0].replace(/^the /i,'')}`,dek:`${fmt(steps.length)} recorded stops from ${dstr(steps[0][0])} to ${dstr(steps[steps.length-1][1])}, ${nb} of them principal battles. ${ri<0?"Confederate units are traced from battle to battle as the park service's lists place them, so the line shows the order of battles, not the roads marched.":"Traced from Dyer's record of the regiment's service, with the stations and moves in his regimental history."} The fighting in each event involved more than this regiment, and a given soldier may not have been present for all of it.`,ch}}
 function storyOpen(id){const jm=/^r(-?\d+)$/.exec(id);if(jm){const st=regStory(+jm[1]);if(!st){$('storyside').innerHTML='<h2>No record to follow</h2><p><a href="#find">Find a regiment</a></p>';STORY=null;return}
     STORY=st;SCH=-1;S.jr=st.jr;S.regs=[st.jr];
     $('storyside').innerHTML=`<div class="stprog" aria-hidden="true"><i id="stprog"></i></div><p class="note"><a href="#find">Find a soldier's regiment</a><a href="#rails">Railroads</a> · <a href="#regiments-r${st.jr}">Trace it on the map</a></p><h2>${esc(st.t)}</h2><p>${esc(st.dek)}</p><p class="note">Scroll down: the map and the date follow the unit's trail.</p>`+
@@ -1820,8 +1838,8 @@ new MutationObserver(()=>{for(const li of document.querySelectorAll(FOC)){if(!li
 document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches?.(FOC)&&!ev.target.closest('#gres')){ev.preventDefault();ev.target.click()}});
 
 /* ---------- views ---------- */
-const VIEWS=['war','stories','campaigns','regiments','battles','units','people','navy','sources','patterns','preserve','events','day','find','rails','states','losses','library','about'];
-const LISTV=['stories','battles','units','people','navy','sources','patterns','preserve','events','day','find','rails','states','losses','library','about'];
+const VIEWS=['war','stories','campaigns','regiments','battles','units','people','navy','sources','patterns','preserve','events','day','find','rails','states','losses','dyer','library','about'];
+const LISTV=['stories','battles','units','people','navy','sources','patterns','preserve','events','day','find','rails','states','losses','dyer','library','about'];
 const MAPV=['war','campaigns','regiments','story'];
 const needX=v=>!['war','campaigns','regiments','battles','sources','events','states','library'].includes(v);
 /* data only some pages use is fetched the first time one of them opens */
@@ -1851,7 +1869,7 @@ function route_(keep){const raw=location.hash.slice(1).toLowerCase(),m=raw.match
     if(tk&&tk.z&&S.view!=='story'){$('zoom').value=tk.z;if(tk.z==='fit')fitSel();else setVB(ZOOMS[tk.z])}}
   if(m&&S.view==='page'){const id=m[2];if(m[1]==='battle')battlePage(id.toUpperCase());else if(m[1]==='compare'){const q=id.split('-');comparePage(q[0].toUpperCase(),(q[1]||'').toUpperCase())}else if(m[1]==='rcmp'){const q=id.split('-');regCompare(+q[0],+q[1])}else if(m[1]==='person')personPage(id);else if(m[1]==='unit')unitPage(id);else shipPage(id)}
   if(S.view==='stories')storiesView();if(S.view==='battles')battlesView();if(S.view==='units')unitsView();if(S.view==='people')peopleView();if(S.view==='navy')navyView();if(S.view==='sources')sourcesView();if(S.view==='patterns')patternsView();if(S.view==='preserve')preserveView();
-  if(S.view==='events')evFilter();if(S.view==='find')findView();if(S.view==='rails')railView();if(S.view==='day'){if(raw==='day'){S.t=todayT();S.dayToday=true}dayView()}if(S.view==='states'){stView();stBars();ctyWar()}if(S.view==='losses')lossView();if(S.view==='about')about();if(S.view==='library')libView();
+  if(S.view==='events')evFilter();if(S.view==='find')findView();if(S.view==='rails')railView();if(S.view==='day'){if(raw==='day'){S.t=todayT();S.dayToday=true}dayView()}if(S.view==='states'){stView();stBars();ctyWar()}if(S.view==='losses')lossView();if(S.view==='dyer')dyerView();if(S.view==='about')about();if(S.view==='library')libView();
   if(S.formTok&&FORMV[S.view]){const F=S.formTok;S.formTok=null;applyForm(S.view,F)}if(S.stTok&&S.view==='states'){const b=$('s-'+S.stTok);S.stTok=null;if(b)b.click()}
   if(keep!==true)scrollTo({top:0});if(S.view==='story')storyScroll(true);syncHash();setTimeout(pageTitle,0)}
 /* the tab title follows the view, so bookmarks and history read sensibly */
@@ -1871,7 +1889,7 @@ function regCompare(a,b){if(!RG[a]){return notFound()}const A=regStats(a),B=RG[b
   ${row('Events in Dyer',v(A.ev),B&&v(B.ev))}${row('Principal battles',v(A.bat),B&&v(B.bat))}${row('First event',A.first!=null?esc(dstr(A.first)):'–',B&&(B.first!=null?esc(dstr(B.first)):'–'))}${row('Last event',A.last!=null?esc(dstr(A.last)):'–',B&&(B.last!=null?esc(dstr(B.last)):'–'))}
   ${row('Union loss when fighting alone (Dyer)',v(A.loss),B&&v(B.loss))}${row('Enrolled (Fox)',v(A.enr),B&&v(B.enr))}${row('Killed or died of wounds (Fox)',v(A.k),B&&v(B.k))}${row('Share killed (Fox)',A.pct!=null?A.pct+'%':'–',B&&(B.pct!=null?B.pct+'%':'–'))}${row('Died of disease and other causes (Fox)',v(A.d),B&&v(B.d))}</tbody></table></div>
   ${B?sec(`Principal battles both fought (${shared.length})`,shared.length?`<ul class="svc mh-none">${shared.map(b=>`<li class="nocur"><b>${esc(sdate(b.s))}</b><span><a href="#battle-${b.id.toLowerCase()}">${esc(b.name)}</a></span></li>`).join('')}</ul>`:'<p class="note">None.</p>'):''}
-  ${sec('Routes',miniMap([...A.route,...(B?B.route:[])].map(q=>{const e=EV[q[3]];return{lat:e[5],lon:e[6],r:2,c:'var(--mute)',title:e[12]}}),{lines:[{pts:A.route.map(q=>({lat:EV[q[3]][5],lon:EV[q[3]][6]})),col:cols[0]},...(B?[{pts:B.route.map(q=>({lat:EV[q[3]][5],lon:EV[q[3]][6]})),col:cols[1]}]:[])],label:'Routes compared',pad:.8})+`<p class="note">Lines: each regiment's route through Dyer's events, <span style="color:${cols[0]}">first</span> and <span style="color:${cols[1]}">second</span>.</p><p><a href="#regiments-r${a}${B?'-r'+b:''}">Play them on the regiment map</a></p>`)}</div>`;
+  ${sec('Routes',miniMap([...A.route,...(B?B.route:[])].map(q=>{const e=EVX(q[3]);return{lat:e[5],lon:e[6],r:2,c:'var(--mute)',title:e[12]}}),{lines:[{pts:A.route.map(q=>({lat:EVX(q[3])[5],lon:EVX(q[3])[6]})),col:cols[0]},...(B?[{pts:B.route.map(q=>({lat:EVX(q[3])[5],lon:EVX(q[3])[6]})),col:cols[1]}]:[])],label:'Routes compared',pad:.8})+`<p class="note">Lines: each regiment's route through Dyer's events, <span style="color:${cols[0]}">first</span> and <span style="color:${cols[1]}">second</span>.</p><p><a href="#regiments-r${a}${B?'-r'+b:''}">Play them on the regiment map</a></p>`)}</div>`;
   $('rc1').value=a;if(B)$('rc2').value=b;const go=()=>{const x=$('rc1').value,y=$('rc2').value;location.hash='#rcmp-'+x+(y!==''?'-'+y:'')};$('rc1').onchange=go;$('rc2').onchange=go;pageLinks()}
 /* ---------- glossary ---------- */
 const GLOSS={
@@ -1960,19 +1978,91 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 $('gtheme').value=document.documentElement.dataset.theme||'';
 $('gtheme').onchange=e=>{const v=e.target.value;try{localStorage.setItem('acw-theme',v)}catch(x){}if(v)document.documentElement.dataset.theme=v;else document.documentElement.removeAttribute('data-theme')};
 
+/* ---------- Dyer's regimental histories: stations on the routes, and the text ---------- */
+function initStations(j,d3j){DY3=d3j||null;if(!j)return;const L=j.L;SVE=[];STN={};
+  for(const ri in j.s){if(!RG[+ri])continue;const o=STN[ri]={};for(const k in j.s[ri])o[k]=j.s[ri][k].map(q=>{const e=[q[0],q[1],16,L[q[5]],'',q[2],q[3],'g',null,[+ri],-1,null,L[q[5]],null,null,null];e.sv=q[4];e.bt=k;SVE.push(e);return -SVE.length})}
+  RG.forEach(r=>{delete r.rt;delete r.ms;delete r.bt});MVU=null;if(S.view==='regiments'&&S.regs.length){regList();regDetail()}draw()}
+const hSlug=s=>s.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+async function histRows(ri){const r=RG[ri];if(!r)return null;const k=hSlug(r[1]);if(!(k in HISTC))HISTC[k]=getJSON(`hist/${k}.json?v=1`).catch(()=>null);const H=await HISTC[k];return H?.[ri]||null}
+const lossTxt=l=>`${fmt(l[0])} officer${l[0]===1?'':'s'} and ${fmt(l[1])} men killed and mortally wounded; ${fmt(l[2])} officer${l[2]===1?'':'s'} and ${fmt(l[3])} men by disease${l[4]!=null?`; total ${fmt(l[4])}`:''}${l[5]?' (Dyer’s printed total does not equal its parts)':''}`;
+async function histHTML(ri){const rows=await histRows(ri);if(!rows||!rows.length)return'<p class="note">Dyer gives no separate history for this unit.</p>';
+  return rows.map(x=>`<div class="dyh">${rows.length>1||x.b?`<h5>${esc(x.h)}</h5>`:''}${x.p.map(p=>`<p class="fs-m">${esc(p).replace(/^SERVICE\.\s*/,'<b>Service.</b> ')}</p>`).join('')}${x.l?`<p class="note">Lost during service: ${lossTxt(x.l)}.</p>`:''}<p class="note">Dyer, <i>Compendium</i>, Part III, page ${x.pg}${x.st?' ('+esc(x.st)+')':''}. Transcribed from a scan; names and figures may carry reading errors.</p></div>`).join('')}
+function histBox(ri,id){return`<details class="mt-m" id="${id}"><summary>Dyer's regimental history</summary><div class="hbody"><p class="loading">Loading…</p></div></details>`}
+function histWire(ri,id){const d=$(id);if(!d)return;d.addEventListener('toggle',async()=>{if(!d.open||d.dataset.done)return;d.dataset.done='1';d.querySelector('.hbody').innerHTML=await histHTML(ri)})}
+
+/* ---------- Dyer's statistical tables ---------- */
+let DYT=null;
+function dyerView(){const el=$('dyerv');if(DYT===null){DYT=getJSON('dyer.json?v=1').catch(()=>false).then(j=>{DYT=j;dyerView()});return}if(DYT instanceof Promise)return;if(!DYT){el.innerHTML='<p class="note">Dyer’s tables could not be loaded.</p>';return}
+  const T=DYT,n=v=>v==null?'':fmt(v),sum=(a,f)=>a.reduce((s,r)=>s+(f(r)||0),0),isTot=r=>/^(Totals?|Grand)/i.test(r[0]);
+  const chk=(lab,got,pr)=>got===pr?`<span class="note">${lab}: rows add to ${fmt(pr)} ✓</span>`:`<span class="note">${lab}: rows add to ${fmt(got)}, Dyer prints ${fmt(pr)} (${got>pr?'+':''}${fmt(got-pr)})</span>`;
+  const pairs=(o,m)=>o==null&&m==null?'':`${n(o)}${o!=null&&m!=null?' / ':''}${n(m)}`;
+  // 1. men furnished
+  const tr=T.troops.rows,tTot=tr.find(isTot),tS=tr.filter(r=>!isTot(r)&&r[5]!=null).sort((a,b)=>b[5]-a[5]);
+  // 2. losses
+  const lr=T.losses.rows,lTot=lr.find(isTot),lS=lr.filter(r=>!isTot(r)&&r[6]!=null).sort((a,b)=>b[6]-a[6]);
+  // 3. causes recap
+  const rc=T.causes.rows.filter(r=>r[0]==='Recapitulation'),cg=rc.find(r=>/Grand/.test(r[1]));
+  const cStates=[...new Set(T.causes.rows.filter(r=>r[0]!=='Recapitulation').map(r=>r[0]))];
+  // 4. orgs
+  const or=T.orgs.rows,oTot=or.find(isTot),oS=or.filter(r=>!isTot(r));
+  // 6. kinds
+  const kr=T.kinds.rows,kTot=kr.find(isTot),kS=kr.filter(r=>!isTot(r)),KC=T.kinds.cols;
+  // 7. battle losses
+  const bl=T.blosses.rows,yrs={};for(const r of bl){const y=yrs[r[1]]??={n:0,k:0,w:0,m:0};y.n++;y.k+=r[4]||0;y.w+=r[5]||0;y.m+=r[6]||0}
+  const blTop=[...bl].sort((a,b)=>(b[7]||0)-(a[7]||0)).slice(0,40);
+  // 8. cemeteries
+  const cm=T.cem.rows,cTot=cm.find(r=>/^Totals?/.test(r[0])),cS=cm.filter(r=>r!==cTot).sort((a,b)=>b[4]-a[4]);
+  const k50=T.k50.rows;
+  const arms=T.orgs.cols;
+  el.innerHTML=`
+  <h3 class="mt-m">Men furnished, by state</h3><div class="keys2"><span><i style="background:var(--u)"></i>White troops</span><span><i style="background:var(--sk)"></i>Sailors and marines</span><span><i style="background:var(--c)"></i>Colored troops</span><span><i style="background:var(--inc)"></i>Indian nations</span></div><div class="bars" id="dyt1"></div>
+  <p>${chk('White troops',sum(tS,r=>r[1]),tTot[1])}<br>${chk('Colored troops',sum(tS,r=>r[3]),tTot[3])}<br>${chk('Aggregate',sum(tS,r=>r[5]),tTot[5])}<br>${chk('Deaths',sum(tr.filter(r=>!isTot(r)),r=>r[6]),tTot[6])}</p>
+  <h3 class="mt-l">Deaths, by state and cause</h3><div class="keys2"><span><i style="background:var(--red)"></i>Killed and mortally wounded</span><span><i style="background:var(--inc)"></i>Disease</span><span><i style="background:var(--c)"></i>As prisoners</span><span><i style="background:var(--sk)"></i>Accident and other</span></div><div class="bars" id="dyt2"></div>
+  <p>${T.losses.cols.slice(0,6).map((c,i)=>chk(c,sum(lr.filter(r=>!isTot(r)),r=>r[i+1]),lTot[i+1])).join('<br>')}</p>
+  <h3 class="mt-l">How 359,528 Union soldiers died</h3><p class="note">Dyer’s recapitulation of deaths by cause, officers / enlisted men. Pick a state for its own table.</p>
+  <select id="dycs" aria-label="State"><option value="">All states (recapitulation)</option>${cStates.map(s=>`<option>${esc(s)}</option>`).join('')}</select><div id="dyt3" class="mt-s"></div>
+  <h3 class="mt-l">Organizations raised, by state</h3><p class="note">Regiments / independent battalions / independent companies or batteries.</p>
+  <div class="scrollx"><table class="data"><thead><tr><th>State</th>${arms.map(a=>`<th class="n">${esc(a)}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${[...oS,oTot].map(r=>`<tr${r===oTot?' class="b"':''}><td>${esc(r[0])}</td>${r.slice(1,7).map(t=>`<td class="n">${t.some(x=>x)?t.join(' / '):''}</td>`).join('')}<td class="n">${n(r[7])}</td></tr>`).join('')}</tbody></table></div>
+  <p>${chk('Organizations',sum(oS,r=>r[7]),oTot[7])}</p>
+  <h3 class="mt-l">Regiments that lost 50 or more killed</h3><p class="note">${fmt(k50.length)} regiments and batteries, officers / men killed and mortally wounded. Click one marked ▸ to trace it on the map. ${k50.filter(r=>r[5]).length} rows where Dyer's officers and men do not add to his total are marked ≠.</p>
+  <input id="dykq" type="search" class="w100" placeholder="e.g. Minnesota" aria-label="Search regiments"><ul class="reglist mh-s" id="dyk"></ul>
+  <h3 class="mt-l">Engagements, by state and kind</h3><p class="note">Dyer’s count of every campaign, battle, skirmish, raid and scout, by the state where it took place.</p>
+  <div class="bars" id="dyt6"></div>
+  <details class="mt-s"><summary>The full table</summary><div class="scrollx"><table class="data fs-s"><thead><tr><th>State</th>${KC.map(c=>`<th class="n">${esc(c)}</th>`).join('')}</tr></thead><tbody>${[...kS,kTot].map(r=>`<tr${r===kTot?' class="b"':''}>${r.map((v,i)=>i?`<td class="n">${n(v)}</td>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>
+  <p>${chk('Engagements',sum(kS,r=>r[17]),kTot[17])}</p>
+  <h3 class="mt-l">Union losses in engagements, by year</h3><p class="note">${fmt(bl.length)} engagements in which Dyer lists Union losses. Killed, wounded and missing.</p><div class="keys2"><span><i style="background:var(--red)"></i>Killed</span><span><i style="background:var(--c)"></i>Wounded</span><span><i style="background:var(--inc)"></i>Missing</span></div><div class="bars" id="dyt7"></div>
+  <details class="mt-s"><summary>The 40 costliest</summary><table class="data"><thead><tr><th>Date</th><th>Place</th><th class="n">Killed</th><th class="n">Wounded</th><th class="n">Missing</th><th class="n">Total</th></tr></thead><tbody>${blTop.map(r=>`<tr><td>${esc(r[2]||'')}, ${r[1]}</td><td>${esc(r[3])}, ${esc(r[0])}</td><td class="n">${n(r[4])}</td><td class="n">${n(r[5])}</td><td class="n">${n(r[6])}</td><td class="n">${n(r[7])}</td></tr>`).join('')}</tbody></table></details>
+  <h3 class="mt-l">National cemeteries</h3><div class="keys2"><span><i style="background:var(--u)"></i>Known</span><span><i style="background:var(--inc)"></i>Unknown</span></div><div class="bars" id="dyt8"></div>
+  ${cTot?`<p>${chk('Known',sum(cS,r=>r[2]),cTot[2])}<br>${chk('Unknown',sum(cS,r=>r[3]),cTot[3])}</p>`:''}<p class="note">Dyer’s totals include 9,300 Confederates, mostly at Camp Butler, Cypress Hills, Finn’s Point, Fort Smith, Hampton, Jefferson City and Woodlawn (Elmira). His known-dead total is misprinted as 17,397 in the scan; 176,397 is the figure his other totals imply. The rows that survive in the scan account for ${fmt(sum(cS,r=>r[4]))} of his ${fmt(cTot[4])} burials.</p>
+  <h3 class="mt-l">Who commanded where</h3><p class="note">The ${T.deps.length} armies and departments in Dyer’s Part I and their commanders.</p>
+  ${T.deps.map(d=>`<details><summary>${esc(d.n)} <span class="note">(${d.c.length})</span></summary>${d.note?`<p class="note">${esc(d.note)}</p>`:''}<ul class="svc">${d.c.map(c=>`<li><b>${esc(c[1]||'')}</b><span>${esc(c[0])}</span></li>`).join('')}</ul></details>`).join('')}
+  <p class="note mt-m">Source: Dyer, <i>A Compendium of the War of the Rebellion</i> (Des Moines, 1908), Part I tables, transcribed from a scan. Totals are Dyer’s own; small differences between his rows and his totals are in the original or come from the scan.</p>`;
+  const mxT=tS[0][5];bars('dyt1',tS.map(r=>({n:r[0],v:r[5],p:[[r[1]||0,'var(--u)'],[r[2]||0,'var(--sk)'],[r[3]||0,'var(--c)'],[r[4]||0,'var(--inc)']]})),mxT);
+  bars('dyt2',lS.map(r=>({n:r[0],v:r[6],p:[[r[1]||0,'var(--red)'],[r[2]||0,'var(--inc)'],[r[3]||0,'var(--c)'],[(r[4]||0)+(r[5]||0),'var(--sk)']]})),lS[0][6]);
+  const ks=[...kS].sort((a,b)=>(b[17]||0)-(a[17]||0));bars('dyt6',ks.map(r=>({n:r[0],v:r[17],p:[[(r[2]||0)+(r[3]||0)+(r[4]||0)+(r[5]||0)+(r[6]||0),'var(--red)'],[r[7]||0,'var(--sk)'],[(r[17]||0)-((r[2]||0)+(r[3]||0)+(r[4]||0)+(r[5]||0)+(r[6]||0)+(r[7]||0)),'var(--ex)']]})),ks[0][17]);
+  $('dyt6').insertAdjacentHTML('beforebegin','<div class="keys2"><span><i style="background:var(--red)"></i>Battles, engagements, combats, actions, assaults</span><span><i style="background:var(--sk)"></i>Skirmishes</span><span><i style="background:var(--ex)"></i>Everything else</span></div>');
+  const Y=Object.keys(yrs).sort();bars('dyt7',Y.map(y=>({n:y+` (${fmt(yrs[y].n)})`,v:yrs[y].k+yrs[y].w+yrs[y].m,p:[[yrs[y].k,'var(--red)'],[yrs[y].w,'var(--c)'],[yrs[y].m,'var(--inc)']]})),Math.max(...Y.map(y=>yrs[y].k+yrs[y].w+yrs[y].m)));
+  bars('dyt8',cS.slice(0,30).map(r=>({n:r[1]+', '+r[0],v:r[4],p:[[r[2]||0,'var(--u)'],[r[3]||0,'var(--inc)']]})),cS[0][4]);
+  const cause=st=>{const rows=st?T.causes.rows.filter(r=>r[0]===st):rc;$('dyt3').innerHTML=`<div class="scrollx"><table class="data fs-s"><thead><tr><th></th>${T.causes.cols.map(c=>`<th class="n">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[1])}</td>${r.slice(2,16).map(p=>`<td class="n">${Array.isArray(p)?pairs(p[0],p[1]):''}</td>`).join('')}<td class="n">${n(r[16])}</td></tr>`).join('')}</tbody></table></div>`};
+  cause('');$('dycs').onchange=e=>cause(e.target.value);
+  const kl=()=>{const q=$('dykq').value.trim().toLowerCase();const L=k50.filter(r=>!q||r[0].toLowerCase().includes(q)).sort((a,b)=>(b[3]||0)-(a[3]||0));
+    $('dyk').innerHTML=L.map(r=>`<li ${r[4]>=0&&RG[r[4]]?`data-r="${r[4]}"`:''}><b>${esc(r[0])}${r[4]>=0&&RG[r[4]]?' ▸':''}</b><span class="note">${pairs(r[1],r[2])} · ${n(r[3])}${r[5]?' ≠':''}</span></li>`).join('');
+    for(const li of $('dyk').querySelectorAll('li[data-r]'))li.onclick=()=>{const ri=+li.dataset.r,e=route(ri)[0];follow(ri,e?e[0]:S.t)}};
+  $('dykq').oninput=kl;kl()}
+
 /* ---------- load ---------- */
 const GOT={};
 async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u);const rd=r.body.getReader();const ch=[];GOT[u]=0;
   for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);GOT[u]+=value.length;if(!EV.length)note(`Loading the data: ${(Object.values(GOT).reduce((a,b)=>a+b,0)/1048576).toFixed(1)} MB`)}return JSON.parse(await new Blob(ch).text())}
 colors();route_();
 (async()=>{try{
-  const[us,ev,nps,rg,bt,wg]=await Promise.all(['states.json','events.json?v=9','nps.json','regs.json?v=2','batts.json?v=2','wings.json'].map(u=>getJSON(u)));BATT=bt||{};WINGS=wg||{};
+  const[us,ev,nps,rg,bt,wg]=await Promise.all(['states.json','events.json?v=10','nps.json','regs.json?v=3','batts.json?v=3','wings.json'].map(u=>getJSON(u)));BATT=bt||{};WINGS=wg||{};
   proj=d3.geoAlbersUsa().scale(1300).translate([487.5,305]);stFeat=topojson.feature(us,us.objects.states).features;
   d3.select('#base').selectAll('path').data(stFeat).join('path').attr('class','st').attr('d',d3.geoPath(proj));
   KIND=ev.kinds;GROUP=ev.group;CAMPS=ev.camps;NPS=nps;RG=rg;EV=ev.fmt===2?ev.ev.map(r=>{while(r.length<16)r.push(null);r[4]=ev.sts[r[4]];if(r[12]===0)r[12]=ev.kinds[r[2]]+', '+r[3];return r}):ev.ev;
   [...new Set(EV.map(e=>e[4]))].sort().forEach(s=>$('est').insertAdjacentHTML('beforeend',`<option>${esc(s)}</option>`));
   HB=bins();drawHist();route_();otdCard();
-  const[side,more,ppl,uj,ships,m2,ox]=await Promise.all(['side.json','more.json','people.json','units.json?v=3','ships.json','more2.json?v=3','oobx.json'].map(u=>getJSON(u).catch(()=>null)));M2=m2||{b:{},sizes:{}};OOBX=ox||{};
+  const[side,more,ppl,uj,ships,m2,ox,stj,d3j]=await Promise.all(['side.json','more.json','people.json','units.json?v=3','ships.json','more2.json?v=3','oobx.json','stations.json?v=1','dyer3.json?v=1'].map(u=>getJSON(u).catch(()=>null)));M2=m2||{b:{},sizes:{}};OOBX=ox||{};initStations(stj,d3j);
   try{S.under=localStorage.getItem('acw-under')||''}catch(e){}if(S.under)ctyDraw();getJSON('states1860.json').then(x=>{ST60=x;if(S.view==='states')stView()});
   if(S.bf)bndLoad().then(()=>paintNet());getJSON('net.json').then(n=>{if(!n)return;netInit(n);netDraw();draw()}).catch(()=>{});
   SIDE=side;otdCard();MORE=more;PPL=ppl;UNITS=uj.units;UCATS=uj.cats;SHIPS=ships;buildIndex();if($('gq').value.trim().length>1)search();
