@@ -28,7 +28,7 @@ F("de-10th-panzer-division", "10th Panzer Division", "X", "DEU", "division", "Fe
 1943-03-23 34.42 8.78 El Guettar
 1943-05-12 37.27 9.87 Surrenders in Tunisia
 """, src=S_DA),
-F("de-1st-panzer-division-1940", "1st Panzer Division", "X", "DEU", "division", "Rudolf Schmidt 1939-09-01 1939-11-01; Friedrich Kirchner 1939-11-01 1941-07-17; Walter Krüger 1941-07-17 1944-01-01; Werner Marcks 1944-02-01 1944-09-01", """
+F("de-1st-panzer-division-1940", "1st Panzer Division", "X", "DEU", "division", "Rudolf Schmidt 1939-09-01 1939-11-02; Friedrich Kirchner 1939-11-02 1941-07-17; Walter Krüger 1941-07-17 1944-01-01; Werner Marcks 1944-02-19 1944-09-25", """
 1939-09-04 50.80 19.10 Poland: Częstochowa to Warsaw
 1940-05-13 49.70 4.94 Sedan crossing (Glaire)
 1940-05-20 49.92 2.30 Amiens
@@ -38,7 +38,7 @@ F("de-1st-panzer-division-1940", "1st Panzer Division", "X", "DEU", "division", 
 1944-02-01 49.50 30.50 Korsun relief
 1945-03-06 47.00 18.30 Spring Awakening
 """, src=S_EF),
-F("de-11th-panzer-division", "11th Panzer Division (Ghost Division)", "X", "DEU", "division", "Hermann Balck 1942-05-16 1943-03-04; Wend von Wietersheim 1944-08-10 1945-05-04", """
+F("de-11th-panzer-division", "11th Panzer Division (Ghost Division)", "X", "DEU", "division", "Hermann Balck 1942-05-16 1943-03-04; Wend von Wietersheim 1943-08-10 1945-04-10", """
 1941-04-12 44.82 20.46 Belgrade
 1942-12-07 48.60 42.70 Chir river: State Farm 79 under Balck
 1943-02-20 48.50 35.50 Manstein's backhand blow
@@ -58,7 +58,7 @@ F("de-9th-ss-hohenstaufen", "9th SS Panzer Division Hohenstaufen", "X", "DEU", "
 1945-03-06 47.00 18.30 Spring Awakening
 1945-05-08 48.30 14.30 Surrenders in Austria
 """, src=S_NW),
-F("de-1st-mountain-division", "1st Mountain Division (Edelweiss)", "X", "DEU", "division", "Ludwig Kübler 1938-04-01 1940-10-25; Hubert Lanz 1940-10-25 1942-12-20", """
+F("de-1st-mountain-division", "1st Mountain Division (Edelweiss)", "X", "DEU", "division", "Ludwig Kübler 1938-04-01 1940-10-25; Hubert Lanz 1940-10-25 1942-12-17", """
 1939-09-15 49.84 24.03 Poland: Lvov
 1941-06-30 49.84 24.03 Barbarossa: Lvov
 1941-08-07 48.75 30.22 Uman
@@ -67,7 +67,7 @@ F("de-1st-mountain-division", "1st Mountain Division (Edelweiss)", "X", "DEU", "
 1943-09-01 40.40 20.70 Balkans: Kefalonia massacre (detachment)
 1944-10-20 44.82 20.46 Belgrade retreat
 """, src=S_EF),
-F("de-6th-army-ll-stalingrad-xiv-pz", "XIV Panzer Corps (Stalingrad)", "X", "DEU", "corps", "Gustav von Wietersheim 1942-03-01 1942-09-15; Hans-Valentin Hube 1942-09-15 1943-01-18", """
+F("de-6th-army-ll-stalingrad-xiv-pz", "XIV Panzer Corps (Stalingrad)", "X", "DEU", "corps", "Gustav von Wietersheim 1942-03-01 1942-09-13; Hans-Valentin Hube 1942-09-14 1943-01-18", """
 1942-07-23 48.70 42.00 Kalach bridgehead battle
 1942-08-23 48.80 44.30 Breaks through to the Volga at Rynok
 1942-09-15 48.82 44.60 Northern Stalingrad / Spartakovka
@@ -101,13 +101,12 @@ F("su-4th-mechanized-corps-uranus", "4th Mechanized Corps (Uranus, 3rd Guards Me
 1943-01-15 47.40 40.20 Pursuit toward Rostov
 1943-02-14 47.23 39.70 Rostov liberated
 """, parent="su-stalingrad-front", src=S_SU),
-F("su-26th-tank-corps-kalach", "26th Tank Corps (Kalach bridge)", "A", "SUN", "corps", "Alexei Rodin 1942-04-01 1942-12-01", """
+F("su-26th-tank-corps-kalach", "26th Tank Corps (Kalach bridge)", "A", "SUN", "corps", "Alexei Rodin 1942-06-24 1942-12-08", """
 1942-11-19 49.50 42.80 Uranus: breaks Romanian 3rd Army at Serafimovich
 1942-11-21 49.00 43.20 Drives southeast
 1942-11-22 48.70 43.60 Lt Col Filippov seizes Don bridge at Kalach by night ruse
 1942-11-23 48.61 43.69 Link-up at Sovetsky
 1942-12-08 48.60 43.20 Becomes 1st Guards Tank Corps
-1943-01-10 48.90 43.60 Operation Ring, Stalingrad
 """, parent="su-southwestern-front", src=S_SU),
 # --------- US / UK further ---------
 F("us-vii-corps", "US VII Corps (Collins)", "A", "USA", "corps", "J. Lawton Collins 1944-02-14 1945-05-08", """
@@ -132,7 +131,7 @@ F("us-xv-corps", "US XV Corps (Haislip)", "A", "USA", "corps", "Wade Haislip 194
 1945-04-20 49.45 11.08 Nuremberg
 1945-04-30 48.14 11.58 Munich
 """, parent="us-3rd-army", src=S_US),
-F("us-viii-corps", "US VIII Corps (Middleton)", "A", "USA", "corps", "Troy Middleton 1944-03-01 1945-06-01", """
+F("us-viii-corps", "US VIII Corps (Middleton)", "A", "USA", "corps", "Troy Middleton 1944-03-15 1945-06-01", """
 1944-07-03 49.30 -1.50 La Haye-du-Puits
 1944-07-28 49.05 -1.45 Coutances
 1944-08-01 48.69 -1.36 Avranches into Brittany
@@ -226,7 +225,7 @@ F("uk-viii-corps", "British VIII Corps (O'Connor)", "A", "GBR", "corps", "Richar
 1945-04-19 53.20 10.40 Lüneburg; Elbe
 1945-05-02 53.87 10.68 Lübeck
 """, parent="uk-2nd-army", src=S_UK),
-F("uk-xiii-corps-compass", "XIII Corps (Western Desert Force, Compass)", "A", "GBR", "corps", "Richard O'Connor 1940-06-17 1941-04-07; Alfred Godwin-Austen 1941-09-01 1942-02-01; William Gott 1942-02-01 1942-08-07; Brian Horrocks 1942-08-15 1943-06-01; Miles Dempsey 1943-06-01 1943-10-01", """
+F("uk-xiii-corps-compass", "XIII Corps (Western Desert Force, Compass)", "A", "GBR", "corps", "Richard O'Connor 1940-06-17 1941-04-07; Alfred Godwin-Austen 1941-09-01 1942-02-01; William Gott 1942-02-01 1942-08-07; Brian Horrocks 1942-08-15 1942-12-12; Miles Dempsey 1942-12-13 1943-10-01", """
 1940-12-09 31.60 25.90 Compass: Sidi Barrani
 1941-01-05 31.76 25.08 Bardia
 1941-01-22 32.08 23.95 Tobruk

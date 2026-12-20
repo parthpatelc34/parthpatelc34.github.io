@@ -176,7 +176,7 @@ F("usmc-3rd-marine-division", "3rd Marine Division", "A", "USA", "division", "Al
 1945-02-24 24.78 141.32 Iwo Jima: central plateau
 1945-03-16 24.79 141.33 Iwo Jima secured
 """, parent="usmc-iii-ac", src=S_MC),
-F("usmc-4th-marine-division", "4th Marine Division", "A", "USA", "division", "Harry Schmidt 1943-08-16 1944-07-11; Clifton Cates 1944-07-12 1945-11-01", """
+F("usmc-4th-marine-division", "4th Marine Division", "A", "USA", "division", "Harry Schmidt 1943-08-18 1944-07-11; Clifton Cates 1944-07-12 1945-11-01", """
 1944-02-01 9.40 167.47 Kwajalein: Roi-Namur
 1944-06-15 15.13 145.70 Saipan: Chalan Kanoa
 1944-07-09 15.27 145.80 Marpi Point
@@ -223,7 +223,7 @@ F("us-7th-infantry-division-pac", "US 7th Infantry Division 'Hourglass'", "A", "
 1945-04-19 26.28 127.75 Kakazu ridge
 1945-06-21 26.10 127.70 Okinawa secured
 """, parent="us-xxiv-corps", src=S_PA),
-F("us-32nd-infantry-division", "US 32nd Infantry Division 'Red Arrow'", "A", "USA", "division", "Edwin Harding 1942-02-01 1942-12-01; William Gill 1943-02-01 1945-11-01", """
+F("us-32nd-infantry-division", "US 32nd Infantry Division 'Red Arrow'", "A", "USA", "division", "Edwin Harding 1942-03-01 1942-12-02; William Gill 1943-02-01 1945-11-01", """
 1942-05-14 -27.47 153.02 Arrives Australia
 1942-10-15 -9.50 149.00 Flown to New Guinea
 1942-11-19 -8.65 148.40 Buna offensive
@@ -310,7 +310,7 @@ F("in-7th-indian-division", "7th Indian Division 'Golden Arrow'", "A", "IND", "d
 1945-03-10 21.00 95.10 Holds Nyaungu bridgehead
 1945-04-15 20.20 94.90 Irrawaddy valley
 """, parent="brit-xv-corps", src=S_BU),
-F("au-7th-division", "7th Australian Division", "A", "AUS", "division", "John Lavarack 1940-04-01 1941-03-01; Arthur Allen 1941-03-01 1942-10-28; George Vasey 1942-10-28 1944-07-01; Edward Milford 1944-07-01 1945-10-01", """
+F("au-7th-division", "7th Australian Division", "A", "AUS", "division", "John Lavarack 1940-04-01 1941-06-18; Arthur Allen 1941-06-18 1942-10-28; George Vasey 1942-10-28 1944-07-01; Edward Milford 1944-07-01 1945-10-01", """
 1941-06-08 33.30 35.20 Syria–Lebanon campaign: Litani
 1941-07-12 33.89 35.50 Damour; Beirut
 1942-08-26 -9.20 147.60 Kokoda track: Isurava

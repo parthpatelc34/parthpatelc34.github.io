@@ -67,7 +67,7 @@ NORMANDY = dict(
         ("x352", "352nd Infantry Division", "X", "division", "Dietrich Kraiss", [
             ("1944-06-06T00:00", 49.330, -0.860), ("1944-06-06T06:30", 49.355, -0.870, "engaged"), ("1944-06-06T18:00", 49.320, -0.860, 0.5),
             ("1944-06-07T12:00", 49.300, -0.880, 0.4), ("1944-06-07T23:59", 49.280, -0.900, 0.35)]),
-        ("kgmeyer", "Kampfgruppe Meyer (Grenadier Regiment 915)", "X", "regiment", "Ernst Meyer", [
+        ("kgmeyer", "Kampfgruppe Meyer (Grenadier Regiment 915)", "X", "regiment", "Karl Meyer", [
             ("1944-06-06T04:00", 49.270, -0.780), ("1944-06-06T08:00", 49.270, -0.960), ("1944-06-06T14:00", 49.290, -0.640),
             ("1944-06-06T19:00", 49.310, -0.600, "routed"), ("1944-06-07T12:00", 49.280, -0.720, 0.3)]),
         ("x716", "716th Static Infantry Division", "X", "division", "Wilhelm Richter", [

@@ -93,7 +93,8 @@ class WorldMap {
       c.fillStyle = COL.occ; c.strokeStyle = COL.front;
       for (const key of ['axisEurope', 'japan']) { const poly = polyAt(D.control[key], t); if (!poly) continue; ln(poly); c.closePath(); c.globalAlpha = .45; c.fill(); c.globalAlpha = .8; c.lineWidth = 1; c.setLineDash([2, 3]); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; }
     }
-    if (L.front && D.control?.fronts) {
+    if (L.front && D.FR) drawFrontsCanvas(c, (lo, la) => this.P(lo, la), t);
+    else if (L.front && D.control?.fronts) {
       c.strokeStyle = COL.front; c.lineWidth = 2.4; c.lineJoin = c.lineCap = 'round';
       for (const [k, list] of Object.entries(D.control.fronts)) { const pts = frontAt(list, t); if (!pts) continue; ln(pts); c.setLineDash([7, 4]); c.globalAlpha = .9; c.stroke(); c.setLineDash([]); c.globalAlpha = 1; }
     }
@@ -204,11 +205,13 @@ VIEWS.war = async function (M, arg) {
     <div class="panel"><h3 id="wkh">This week</h3><ul class="ticker" id="ticker"></ul></div>
     <div class="panel" id="newsp"><h3>The day's news</h3><ul class="ticker chron" id="news"></ul></div>
     <div class="panel" id="statp"><h3>The state of the war</h3><div id="stat"></div></div>
+    <div class="panel" id="otd"><h3>On this day</h3><div id="otdb" class="fs-s"></div></div>
   </aside></div></section>`;
   readCols(); ctrlIndex();
   loadShips().then(() => { WAR?.draw(); H.fill(); H.draw(S.t); });
   loadCamps().then(() => WAR?.draw());
-  loadMoves().then(() => WAR?.draw()); loadConvoys().then(() => WAR?.draw());
+  loadMoves().then(() => WAR?.draw()); loadConvoys().then(() => WAR?.draw()); loadFronts().then(() => WAR?.draw());
+  todayHTML().then(h => { const el = $('#otdb'); if (el) el.innerHTML = h; }).catch(() => $('#otd')?.remove());
   const chronP = loadChron().catch(() => []);
   const stP = loadStories();
   const map = WAR = new WorldMap($('#map'), {box: ZOOMS.world[1], onPick: v => pick(v), label: 'Map of the war. Click a point for details; arrow keys step a week; space plays.'});

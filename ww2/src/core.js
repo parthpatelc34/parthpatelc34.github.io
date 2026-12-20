@@ -147,6 +147,13 @@ async function buildIndex() {
   const FL = await loadFleet(); for (const v of FL) SIX.push([v.n, v.r + ', ' + (v.nv || ''), '#vessel/' + v.id, .9]);
   for (const r of await loadRaids()) SIX.push([r.n, 'Bombing raid, ' + r.d.slice(0, 4), '#raids/' + r.id, 2]);
   for (const c of await loadConvoys()) SIX.push([c.n, 'Convoy, ' + c.d.slice(0, 4), '#convoys/' + c.id, 2]);
+  const opt = async f => { try { await f(); } catch (e) { console.warn(e); } };
+  await opt(async () => { const S = await loadSubs(); for (const b of S.boats) SIX.push([b.n, 'Submarine, ' + cName(b.c), '#subs/' + b.id, b.sunk ? 1.4 : .8]); });
+  await opt(async () => { const A = await loadAces(); for (const a of (A.aces || A)) SIX.push([a.n, 'Air ace, ' + a.kills + ' victories', '#aces/' + a.c, .9]); });
+  await opt(async () => { const I = await loadIntel(); for (const x of (I.items || I)) SIX.push([x.n, 'Intelligence: ' + x.k, '#intel/' + x.id, 2]); });
+  await opt(async () => { const Dc = await loadDocs(); for (const x of (Dc.docs || [])) SIX.push([x.n, 'Document, ' + String(x.d || '').slice(0, 4), '#documents/' + x.id, 2.2]); });
+  for (const [n, d, h] of [['Front lines over time', 'Map', '#fronts'], ['The war economy and production', 'Data', '#economy'], ['Lend-Lease', 'The war economy', '#economy'], ['Gallantry awards: Medal of Honor, Victoria Cross, Knight\'s Cross', 'Data', '#awards'], ['Submarine war and U-boats', 'Data', '#subs'], ['Casualties over time', 'Data', '#casualties'], ['Air aces', 'Data', '#aces'], ['Home fronts: rationing, mobilisation, internment', 'Data', '#homefront'], ['Codebreaking, spies and deception', 'Data', '#intel'], ['Documents, speeches and photographs', 'Data', '#documents'], ['Occupation and resistance', 'Data', '#occupation'], ['Prisoners of war', 'Data', '#pows'], ['Compare two battles or countries', 'Tool', '#compare'], ['Follow a force through the war', 'Tool', '#journey']]) SIX.push([n, d, h, 3]);
+  for (const f of F) SIX.push([f.n + ': its whole war', 'Follow a force', '#journey/' + f.id, .6]);
   for (const r of SIX) r[4] = snorm(r[0]);
   $('#hcount').textContent = (D.E.length + ships.length).toLocaleString('en-US');
 }

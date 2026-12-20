@@ -10,7 +10,7 @@ MODS = {"asia": raids_asia, "axis_europe": raids_axis_europe, "germany": raids_g
         "med_occupied": raids_med_occupied, "japan": raids_japan}
 REQ = ["id", "n", "d", "la", "lo", "city", "c", "by", "force", "txt", "wiki"]
 NUM = ["ac", "tons", "dead", "lost"]
-ORDER = REQ[:3] + ["e"] + REQ[3:] + NUM + ["src"]
+ORDER = REQ[:3] + ["e"] + REQ[3:] + NUM + ["src", "v"]
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 

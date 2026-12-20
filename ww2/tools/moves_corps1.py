@@ -135,7 +135,7 @@ F("de-dak-corps", "Deutsches Afrikakorps", "X", "DEU", "corps", "Erwin Rommel 19
 1943-03-06 33.55 10.70 Medenine
 1943-05-12 36.85 10.95 Surrender at Cap Bon
 """, parent="de-panzer-army-africa", src=S_DA),
-F("de-15th-panzer-division", "15th Panzer Division", "X", "DEU", "corps", "Heinrich von Prittwitz 1941-03-22 1941-04-10; Walter Neumann-Silkow 1941-05-26 1941-12-06; Gustav von Vaerst 1941-12-09 1942-05-26; Heinz von Randow 1942-08-31 1942-11-10; Willibald Borowietz 1942-11-10 1943-05-13", """
+F("de-15th-panzer-division", "15th Panzer Division", "X", "DEU", "corps", "Heinrich von Prittwitz 1941-03-22 1941-04-10; Walter Neumann-Silkow 1941-06-16 1941-12-06; Gustav von Vaerst 1941-12-09 1942-05-28; Heinz von Randow 1942-07-15 1942-08-25; Willibald Borowietz 1942-11-10 1943-05-13", """
 1941-04-25 31.75 25.05 Arrives at Sollum front
 1941-06-15 31.60 25.10 Halfaya; defeats Battleaxe
 1941-11-23 31.73 24.85 Sidi Rezegh
@@ -149,7 +149,7 @@ F("de-15th-panzer-division", "15th Panzer Division", "X", "DEU", "corps", "Heinr
 1943-03-06 33.55 10.70 Medenine
 1943-05-13 36.80 10.70 Surrenders in Tunisia
 """, parent="de-dak-corps", src=S_DA),
-F("de-21st-panzer-division", "21st Panzer Division", "X", "DEU", "corps", "Johann von Ravenstein 1941-08-01 1941-11-29; Georg von Bismarck 1942-02-11 1942-08-31; Heinz von Randow 1942-09-18 1942-12-21; Hans-Georg Hildebrandt 1943-01-01 1943-04-15; Edgar Feuchtinger 1943-07-15 1944-08-01; Werner Marcks 1944-08-01 1945-04-01", """
+F("de-21st-panzer-division", "21st Panzer Division", "X", "DEU", "corps", "Johann von Ravenstein 1941-08-01 1941-11-29; Georg von Bismarck 1942-02-11 1942-08-31; Heinz von Randow 1942-09-18 1942-12-21; Hans-Georg Hildebrandt 1943-01-01 1943-04-25; Edgar Feuchtinger 1943-05-15 1945-01-25; Werner Marcks 1945-02-12 1945-05-08", """
 1941-11-18 31.70 24.40 Crusader: defends Tobruk perimeter
 1941-11-24 31.60 25.20 Rommel's 'dash to the wire'
 1942-05-27 31.50 23.50 Gazala
@@ -166,7 +166,7 @@ F("de-21st-panzer-division", "21st Panzer Division", "X", "DEU", "corps", "Johan
 1945-02-01 52.50 15.00 East to the Oder
 1945-04-20 51.80 14.30 Destroyed in the Halbe pocket
 """, parent="de-dak-corps", src=S_DA),
-F("de-90th-light-division", "90th Light (Afrika) Division", "X", "DEU", "corps", "Max Sümmermann 1941-08-01 1941-12-10; Ulrich Kleemann 1942-04-28 1942-06-14; Theodor Graf von Sponeck 1942-09-22 1943-05-12", """
+F("de-90th-light-division", "90th Light (Afrika) Division", "X", "DEU", "corps", "Max Sümmermann 1941-07-17 1941-11-28; Ulrich Kleemann 1942-04-29 1942-06-14; Theodor Graf von Sponeck 1942-09-22 1943-05-12", """
 1941-11-26 31.95 24.00 Crusader: Tobruk–Bardia front (as Afrika Division)
 1942-05-27 31.50 23.60 Gazala: swings wide to El Adem
 1942-06-11 31.45 23.48 Bir Hakeim falls
@@ -180,7 +180,7 @@ F("de-90th-light-division", "90th Light (Afrika) Division", "X", "DEU", "corps",
 1943-04-20 36.10 10.40 Enfidaville
 1943-05-12 36.45 10.50 Last German division to surrender in Africa
 """, parent="de-dak-corps", src=S_DA),
-F("it-ariete-division", "132nd Armoured Division Ariete", "X", "ITA", "corps", "Ettore Baldassarre 1941-01-01 1941-09-01; Mario Balotta 1941-09-01 1942-01-01; Giuseppe De Stefanis 1942-01-01 1942-06-01; Francesco Arena 1942-06-01 1942-11-21", """
+F("it-ariete-division", "132nd Armoured Division Ariete", "X", "ITA", "corps", "Ettore Baldassarre 1939-11-15 1941-07-10; Mario Balotta 1941-07-22 1942-01-19; Giuseppe De Stefanis 1942-01-20 1942-06-27; Adolfo Infante 1942-07-26 1942-09-16; Francesco Arena 1942-09-17 1942-12-08", """
 1941-02-24 32.90 13.18 Lands at Tripoli
 1941-04-08 32.77 22.64 Mechili taken with Rommel
 1941-11-19 31.40 23.90 Bir el Gubi: halts British 22nd Armoured Brigade
@@ -191,7 +191,7 @@ F("it-ariete-division", "132nd Armoured Division Ariete", "X", "ITA", "corps", "
 1942-11-04 30.80 28.85 Destroyed covering the Axis retreat
 """, parent="de-panzer-army-africa", src=S_DA),
 # ---------------- German, Eastern Front 1942-45 ----------------
-F("de-xlviii-panzer-corps", "XLVIII Panzer Corps", "X", "DEU", "corps", "Werner Kempf 1941-01-06 1942-06-30; Ferdinand Heim 1942-11-01 1942-11-26; Otto von Knobelsdorff 1942-11-30 1943-05-06; Hermann Balck 1943-11-15 1944-08-05; Fritz-Hubert Gräser 1944-08-05 1944-09-21", """
+F("de-xlviii-panzer-corps", "XLVIII Panzer Corps", "X", "DEU", "corps", "Werner Kempf 1941-06-22 1942-09-28; Ferdinand Heim 1942-11-01 1942-11-19; Otto von Knobelsdorff 1942-11-30 1943-05-06; Hermann Balck 1943-11-15 1944-08-04; Fritz-Hubert Gräser 1944-08-19 1944-09-20", """
 1942-06-28 51.40 37.40 Case Blue: drive to Voronezh
 1942-07-07 51.67 39.20 Voronezh
 1942-11-19 49.40 42.80 Uranus: fails to restore Romanian front on the Chir
@@ -295,7 +295,7 @@ F("de-6th-panzer-division-1942", "6th Panzer Division (Winter Storm)", "X", "DEU
 1943-01-10 48.20 41.00 Defence of the lower Donets
 """, parent="de-4th-panzer-army", src=S_EF),
 # ---------------- German, West 1944-45 ----------------
-F("de-hitlerjugend-division", "12th SS Panzer Division Hitlerjugend", "X", "DEU", "corps", "Fritz Witt 1943-07-01 1944-06-14; Kurt Meyer 1944-06-14 1944-09-06; Hugo Kraas 1944-11-15 1945-05-08", """
+F("de-hitlerjugend-division", "12th SS Panzer Division Hitlerjugend", "X", "DEU", "corps", "Fritz Witt 1943-07-01 1944-06-14; Kurt Meyer 1944-06-14 1944-09-06; Hugo Kraas 1944-11-13 1945-05-08", """
 1944-06-06 49.10 0.80 D-Day: moves from Lisieux–Evreux area
 1944-06-07 49.21 -0.42 Ardenne Abbey; Canadian POWs murdered
 1944-06-13 49.20 -0.40 Witt killed; Meyer takes over
@@ -319,7 +319,7 @@ F("de-panzer-lehr-division", "Panzer Lehr Division", "X", "DEU", "corps", "Fritz
 1945-03-10 50.55 7.25 Remagen bridgehead counterattacks
 1945-04-15 51.30 8.20 Destroyed in the Ruhr pocket
 """, src=S_NW),
-F("de-116th-panzer-division", "116th Panzer Division (Windhund)", "X", "DEU", "corps", "Gerhard Graf von Schwerin 1944-05-01 1944-09-13; Siegfried von Waldenburg 1944-09-14 1945-04-18", """
+F("de-116th-panzer-division", "116th Panzer Division (Windhund)", "X", "DEU", "corps", "Gerhard Graf von Schwerin 1944-05-01 1944-09-13; Siegfried von Waldenburg 1944-09-19 1945-04-18", """
 1944-07-20 49.20 -0.60 Arrives in Normandy from the Seine
 1944-08-07 48.70 -1.00 Mortain counterattack
 1944-08-20 48.85 0.00 Escapes Falaise gap
@@ -351,15 +351,15 @@ F("de-hermann-goering-division", "Fallschirm-Panzer Division Hermann Göring", "
 1945-01-20 54.50 21.00 East Prussia
 """, src=S_IT),
 # ---------------- Soviet ----------------
-F("su-1st-guards-tank-corps", "1st Guards Tank Corps", "A", "SUN", "corps", "Mikhail Katukov 1941-11-01 1942-03-31; Mikhail Panov 1942-09-01 1945-05-09", """
-1941-10-06 53.28 36.57 Katukov's 4th Tank Brigade ambushes Guderian at Mtsensk
-1941-11-11 55.90 36.80 Volokolamsk highway, 1st Guards Tank Brigade
-1941-12-06 55.90 37.00 Moscow counteroffensive at Istra
-1942-07-05 52.00 38.70 Voronezh–Bryansk front fighting (Panov, from Sept)
+F("su-1st-guards-tank-corps", "1st Guards Tank Corps (ex-26th Tank Corps)", "A", "SUN", "corps", "Alexei Rodin 1942-12-08 1943-02-05; Alexander Kukushkin 1943-02-05 1943-03-15; Mikhail Panov 1943-03-15 1945-05-09", """
+1942-12-08 48.60 43.20 26th Tank Corps redesignated 1st Guards Tank Corps for its role in Uranus
+1943-01-29 48.90 38.40 Operation Gallop into the Donbas; honorific 'Don' awarded 27 January
+1943-03-01 49.40 36.60 Third Battle of Kharkov
 1943-07-12 53.20 36.00 Kutuzov offensive on the Orel salient
+1943-11-15 52.40 30.40 Gomel-Rechitsa offensive in Belarus
 1944-06-24 52.80 29.30 Bagration: Bobruisk encirclement
 1944-07-08 52.10 26.10 Baranovichi–Pinsk
-1945-02-20 52.80 15.10 Vistula–Oder: Pomerania
+1945-02-20 52.80 15.10 East Pomeranian offensive
 1945-04-25 52.52 13.38 Berlin
 """, src=S_SU),
 F("su-2nd-guards-tank-corps", "2nd Guards Tank Corps (Tatsinskaya)", "A", "SUN", "corps", "Vasily Badanov 1942-12-16 1943-06-01; Alexei Burdeinyi 1943-06-01 1945-05-09", """
@@ -397,7 +397,7 @@ F("su-13th-guards-rifle-division", "13th Guards Rifle Division (Rodimtsev)", "A"
 1945-04-25 51.10 13.70 Elbe at Torgau region
 1945-05-09 50.08 14.42 Prague
 """, parent="su-62nd-army", src=S_SU),
-F("su-1st-guards-cavalry-corps", "1st Guards Cavalry Corps (Belov)", "A", "SUN", "corps", "Pavel Belov 1941-11-26 1944-06-01; Viktor Baranov 1944-06-01 1945-05-09", """
+F("su-1st-guards-cavalry-corps", "1st Guards Cavalry Corps (Belov)", "A", "SUN", "corps", "Pavel Belov 1941-11-26 1942-06-28; Viktor Baranov 1942-06-29 1945-05-09", """
 1941-11-26 54.80 38.25 Kashira counterattack against Guderian
 1941-12-10 53.80 37.80 Moscow counteroffensive south of Tula
 1942-01-27 54.90 34.80 Breaks into German rear toward Vyazma
@@ -423,7 +423,7 @@ F("us-1st-armored-division", "US 1st Armored Division 'Old Ironsides'", "A", "US
 1945-04-20 44.60 11.00 Po valley
 1945-05-02 45.80 9.30 Lake Como
 """, parent="us-5th-army", src=S_US),
-F("us-2nd-armored-division", "US 2nd Armored Division 'Hell on Wheels'", "A", "USA", "corps", "Ernest Harmon 1942-07-17 1943-05-05; Edward Brooks 1944-04-01 1944-09-12; Ernest Harmon 1944-09-12 1945-01-19; Isaac White 1945-01-19 1945-06-01", """
+F("us-2nd-armored-division", "US 2nd Armored Division 'Hell on Wheels'", "A", "USA", "corps", "Ernest Harmon 1942-07-17 1943-04-06; Edward Brooks 1944-04-01 1944-09-12; Ernest Harmon 1944-09-12 1945-01-19; Isaac White 1945-01-19 1945-06-01", """
 1942-11-08 34.00 -6.85 Torch: Safi and Casablanca
 1943-07-10 37.06 14.25 Sicily: Gela / Licata
 1943-07-22 38.11 13.36 Palermo
@@ -535,7 +535,7 @@ F("us-29th-infantry-division", "US 29th Infantry Division 'Blue and Gray'", "A",
 1945-03-01 51.19 6.44 Mönchengladbach
 1945-05-04 53.40 10.40 Elbe
 """, parent="us-1st-army", src=S_US),
-F("us-36th-infantry-division", "US 36th Infantry Division 'Texas'", "A", "USA", "corps", "Fred Walker 1941-09-13 1944-07-06; John Dahlquist 1944-07-06 1945-12-15", """
+F("us-36th-infantry-division", "US 36th Infantry Division 'Texas'", "A", "USA", "corps", "Fred Walker 1941-09-12 1944-07-07; John Dahlquist 1944-07-07 1945-12-15", """
 1943-09-09 40.42 15.00 Salerno: Paestum
 1943-12-15 41.40 13.95 San Pietro
 1944-01-20 41.43 13.83 Rapido river disaster
@@ -709,7 +709,7 @@ F("fr-2e-db", "French 2nd Armoured Division (2e DB, Leclerc)", "A", "FRA", "corp
 1945-02-01 48.10 7.36 Colmar pocket
 1945-05-04 47.63 13.00 Berchtesgaden
 """, parent="us-3rd-army", src=S_NW),
-F("ca-1st-infantry-division", "1st Canadian Infantry Division", "A", "CAN", "corps", "Guy Simonds 1943-04-29 1943-10-31; Chris Vokes 1943-11-01 1944-11-01; Harry Foster 1944-11-01 1945-06-01", """
+F("ca-1st-infantry-division", "1st Canadian Infantry Division", "A", "CAN", "corps", "Guy Simonds 1943-04-29 1943-10-31; Chris Vokes 1943-11-01 1944-11-30; Harry Foster 1944-12-01 1945-06-01", """
 1943-07-10 36.70 15.10 Sicily: Pachino
 1943-07-29 37.65 14.75 Agira
 1943-09-03 38.10 15.65 Reggio di Calabria
@@ -741,7 +741,7 @@ F("ca-3rd-infantry-division", "3rd Canadian Infantry Division", "A", "CAN", "cor
 1945-02-08 51.80 5.90 Veritable
 1945-04-15 53.20 7.00 Emden
 """, parent="ca-1st-army", src=S_CA),
-F("uk-5th-indian-division", "5th Indian Division 'Ball of Fire'", "A", "IND", "corps", "Lewis Heath 1940-01-01 1941-04-14; Harold Briggs 1942-05-01 1944-07-01; Geoffry Evans 1944-07-01 1944-09-01", """
+F("uk-5th-indian-division", "5th Indian Division 'Ball of Fire'", "A", "IND", "corps", "Lewis Heath 1940-07-01 1941-04-14; Harold Briggs 1942-05-01 1944-07-01; Geoffry Evans 1944-07-01 1944-09-01", """
 1940-11-06 15.50 36.50 Sudan: Gallabat
 1941-03-27 15.77 38.45 Keren
 1941-04-08 15.60 39.45 Massawa

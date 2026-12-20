@@ -475,7 +475,7 @@ KASSERINE = dict(
 TARAWA = dict(
     id="battle-of-tarawa", n="Battle of Tarawa (Betio)",
     box=[172.84, 1.31, 172.99, 1.42], start="1943-11-20T04:40", end="1943-11-23T13:30",
-    src="Alexander, Utmost Savagery: The Three Days of Tarawa (1995); Stockman, The Battle for Tarawa (USMC Historical Section, 1947); Crowl & Love, Seizure of the Gilberts and Marshalls (US Army, 1955); Morison, History of US Naval Operations vol. VII (1951)",
+    src="Positions re-fitted Dec 2026 to the OpenStreetMap Betio coastline (west tip ~172.918E, north shore ~1.359N); Wikipedia, Battle of Tarawa; Alexander, Utmost Savagery: The Three Days of Tarawa (1995); Stockman, The Battle for Tarawa (USMC Historical Section, 1947); Crowl & Love, Seizure of the Gilberts and Marshalls (US Army, 1955); Morison, History of US Naval Operations vol. VII (1951)",
     phases=[
         ("1943-11-20T04:40", "Bombardment", "Rear-Admiral Shibasaki's 4,800 men of the 3rd Special Base Force and 7th Sasebo Special Naval Landing Force wait on Betio, a fortified islet about 3 km long, in concrete and coconut-log bunkers. Japanese coast-defence guns open fire on the transports before dawn; the battleships Maryland and Colorado reply and the bombardment of the island begins, interrupted by a mistimed air strike."),
         ("1943-11-20T09:00", "The reef", "The first three waves in amphibian tractors (LVTs) cross the fringing reef and reach Red Beaches 1, 2 and 3 on the lagoon shore, though many are knocked out. A low 'dodging' neap tide leaves too little water over the reef for the following Higgins boats, which ground hundreds of metres out; marines must wade in under machine-gun fire, and losses are terrible."),
@@ -489,31 +489,31 @@ TARAWA = dict(
     ],
     units=[
         ("md2", "2nd Marine Division (headquarters, USS Maryland)", "A", "division", "Julian Smith", [
-            ("1943-11-20T04:40", 1.350, 172.880), ("1943-11-20T12:00", 1.352, 172.885), ("1943-11-22T08:00", 1.356, 172.915), ("1943-11-23T13:30", 1.356, 172.920)]),
+            ("1943-11-20T04:40", 1.350, 172.880), ("1943-11-20T12:00", 1.352, 172.885), ("1943-11-22T08:00", 1.3557, 172.9213), ("1943-11-23T13:30", 1.3557, 172.9250)]),
         ("mar2", "2nd Marines (regimental command)", "A", "regiment", "David Shoup", [
-            ("1943-11-20T04:40", 1.380, 172.900), ("1943-11-20T12:00", 1.3605, 172.9265, "engaged"), ("1943-11-21T12:00", 1.3600, 172.9260, "engaged"),
-            ("1943-11-23T13:30", 1.3590, 172.9300)]),
+            ("1943-11-20T04:40", 1.380, 172.900), ("1943-11-20T12:00", 1.3583, 172.9296, "engaged"), ("1943-11-21T12:00", 1.3580, 172.9292, "engaged"),
+            ("1943-11-23T13:30", 1.3573, 172.9321)]),
         ("b32", "3rd Battalion, 2nd Marines (Red 1)", "A", "battalion", "Michael Ryan / John Schoettel", [
-            ("1943-11-20T04:40", 1.380, 172.905), ("1943-11-20T09:00", 1.3630, 172.9180, "engaged"), ("1943-11-21T06:15", 1.3600, 172.9140, "engaged"),
-            ("1943-11-21T18:00", 1.3560, 172.9140), ("1943-11-23T13:30", 1.3560, 172.9150, 0.4)]),
+            ("1943-11-20T04:40", 1.380, 172.905), ("1943-11-20T09:00", 1.3598, 172.9234, "engaged"), ("1943-11-21T06:15", 1.3580, 172.9206, "engaged"),
+            ("1943-11-21T18:00", 1.3557, 172.9206), ("1943-11-23T13:30", 1.3557, 172.9213, 0.4)]),
         ("b22", "2nd Battalion, 2nd Marines (Red 2)", "A", "battalion", "Herbert Amey / Walter Jordan", [
-            ("1943-11-20T04:40", 1.380, 172.915), ("1943-11-20T09:00", 1.3610, 172.9240, "engaged"), ("1943-11-21T12:00", 1.3540, 172.9250, "engaged"),
-            ("1943-11-23T13:30", 1.3540, 172.9250, 0.4)]),
+            ("1943-11-20T04:40", 1.380, 172.915), ("1943-11-20T09:00", 1.3587, 172.9278, "engaged"), ("1943-11-21T12:00", 1.3540, 172.9285, "engaged"),
+            ("1943-11-23T13:30", 1.3540, 172.9285, 0.4)]),
         ("b28", "2nd Battalion, 8th Marines (Red 3)", "A", "battalion", "Henry Crowe", [
-            ("1943-11-20T04:40", 1.380, 172.930), ("1943-11-20T09:00", 1.3590, 172.9310, "engaged"), ("1943-11-22T08:00", 1.3580, 172.9330, "engaged"),
-            ("1943-11-23T13:30", 1.3560, 172.9360, 0.5)]),
+            ("1943-11-20T04:40", 1.380, 172.930), ("1943-11-20T09:00", 1.3573, 172.9328, "engaged"), ("1943-11-22T08:00", 1.3568, 172.9343, "engaged"),
+            ("1943-11-23T13:30", 1.3557, 172.9364, 0.5)]),
         ("b12", "1st Battalion, 2nd Marines", "A", "battalion", "Wood Kyle", [
-            ("1943-11-20T09:00", 1.385, 172.920), ("1943-11-20T15:00", 1.3610, 172.9230, "engaged"), ("1943-11-21T12:00", 1.3530, 172.9230, "engaged"),
-            ("1943-11-23T13:30", 1.3530, 172.9230, 0.5)]),
+            ("1943-11-20T09:00", 1.385, 172.920), ("1943-11-20T15:00", 1.3587, 172.9271, "engaged"), ("1943-11-21T12:00", 1.3530, 172.9271, "engaged"),
+            ("1943-11-23T13:30", 1.3530, 172.9271, 0.5)]),
         ("b18", "1st Battalion, 8th Marines", "A", "battalion", "Lawrence Hays", [
-            ("1943-11-20T12:00", 1.385, 172.915), ("1943-11-21T06:15", 1.3680, 172.9200, "engaged"), ("1943-11-21T12:00", 1.3620, 172.9200, "engaged"),
-            ("1943-11-22T08:00", 1.3600, 172.9300, "engaged"), ("1943-11-23T13:30", 1.3580, 172.9320, 0.5)]),
+            ("1943-11-20T12:00", 1.385, 172.915), ("1943-11-21T06:15", 1.3628, 172.9250, "engaged"), ("1943-11-21T12:00", 1.3592, 172.9250, "engaged"),
+            ("1943-11-22T08:00", 1.3580, 172.9321, "engaged"), ("1943-11-23T13:30", 1.3568, 172.9335, 0.5)]),
         ("b16", "1st Battalion, 6th Marines", "A", "battalion", "William Jones", [
-            ("1943-11-21T12:00", 1.360, 172.890), ("1943-11-21T18:00", 1.3570, 172.9120), ("1943-11-22T08:00", 1.3520, 172.9300, "engaged"),
-            ("1943-11-22T23:00", 1.3500, 172.9400, "engaged"), ("1943-11-23T06:00", 1.3500, 172.9400, 0.6)]),
+            ("1943-11-21T12:00", 1.360, 172.890), ("1943-11-21T18:00", 1.3562, 172.9192), ("1943-11-22T08:00", 1.3520, 172.9321, "engaged"),
+            ("1943-11-22T23:00", 1.3500, 172.9394, "engaged"), ("1943-11-23T06:00", 1.3500, 172.9394, 0.6)]),
         ("b36", "3rd Battalion, 6th Marines", "A", "battalion", "Kenneth McLeod", [
-            ("1943-11-22T08:00", 1.360, 172.890), ("1943-11-22T18:00", 1.3570, 172.9130), ("1943-11-23T08:00", 1.3500, 172.9400, "engaged"),
-            ("1943-11-23T13:30", 1.3460, 172.9520, "engaged")]),
+            ("1943-11-22T08:00", 1.360, 172.890), ("1943-11-22T18:00", 1.3562, 172.9199), ("1943-11-23T08:00", 1.3500, 172.9394, "engaged"),
+            ("1943-11-23T13:30", 1.3460, 172.9479, "engaged")]),
         ("tf53", "Southern Attack Force (TF 53) transports", "A", "task force", "Harry Hill", [
             ("1943-11-20T04:40", 1.400, 172.860), ("1943-11-20T12:00", 1.395, 172.870), ("1943-11-22T08:00", 1.395, 172.880), ("1943-11-23T13:30", 1.395, 172.880)]),
         ("bbs", "Fire support: battleships Maryland, Colorado, Tennessee", "A", "battleship", "Harry Hill", [
@@ -521,33 +521,33 @@ TARAWA = dict(
             ("1943-11-23T13:30", 1.340, 172.875)]),
         ("dds", "Destroyers Ringgold and Dashiell (in the lagoon)", "A", "destroyer group", "", [
             ("1943-11-20T06:00", 1.380, 172.880, "engaged"), ("1943-11-20T09:00", 1.375, 172.905, "engaged"), ("1943-11-21T12:00", 1.372, 172.910, "engaged"),
-            ("1943-11-22T23:00", 1.340, 172.955, "engaged")]),
+            ("1943-11-22T23:00", 1.3400, 172.9500, "engaged")]),
         ("air", "Carrier aircraft (Task Group 50.3)", "A", "air group", "Alfred Montgomery", [
-            ("1943-11-20T06:00", 1.400, 172.950, "engaged"), ("1943-11-20T09:00", 1.354, 172.930, "engaged"), ("1943-11-21T12:00", 1.353, 172.940, "engaged"),
-            ("1943-11-22T12:00", 1.350, 172.945, "engaged")]),
+            ("1943-11-20T06:00", 1.400, 172.950, "engaged"), ("1943-11-20T09:00", 1.3540, 172.9321, "engaged"), ("1943-11-21T12:00", 1.3530, 172.9394, "engaged"),
+            ("1943-11-22T12:00", 1.3500, 172.9428, "engaged")]),
         ("sbf3", "3rd Special Base Force (headquarters)", "X", "regiment", "Keiji Shibasaki", [
-            ("1943-11-20T04:40", 1.3570, 172.9280, "engaged"), ("1943-11-20T15:00", 1.3530, 172.9300, "routed"), ("1943-11-21T12:00", 1.3540, 172.9350, 0.4),
-            ("1943-11-23T04:00", 1.3500, 172.9450, "routed")]),
+            ("1943-11-20T04:40", 1.3562, 172.9307, "engaged"), ("1943-11-20T15:00", 1.3530, 172.9321, "routed"), ("1943-11-21T12:00", 1.3540, 172.9357, 0.4),
+            ("1943-11-23T04:00", 1.3500, 172.9428, "routed")]),
         ("snlf7", "7th Sasebo Special Naval Landing Force", "X", "battalion", "Takeo Sugai", [
-            ("1943-11-20T04:40", 1.3600, 172.9230, "engaged"), ("1943-11-20T12:00", 1.3600, 172.9230, "engaged"), ("1943-11-21T12:00", 1.3580, 172.9330, 0.5),
-            ("1943-11-22T23:00", 1.3490, 172.9450, "engaged"), ("1943-11-23T13:30", 1.3460, 172.9520, "routed")]),
+            ("1943-11-20T04:40", 1.3580, 172.9271, "engaged"), ("1943-11-20T12:00", 1.3580, 172.9271, "engaged"), ("1943-11-21T12:00", 1.3568, 172.9343, 0.5),
+            ("1943-11-22T23:00", 1.3490, 172.9428, "engaged"), ("1943-11-23T13:30", 1.3460, 172.9479, "routed")]),
         ("guns", "Coast-defence and dual-purpose gun batteries", "X", "battalion", "", [
-            ("1943-11-20T04:40", 1.3540, 172.9130, "engaged"), ("1943-11-20T09:00", 1.3520, 172.9200, "engaged"), ("1943-11-21T06:15", 1.3600, 172.9150, "routed"),
-            ("1943-11-21T18:00", 1.3600, 172.9150, "routed")]),
+            ("1943-11-20T04:40", 1.3540, 172.9199, "engaged"), ("1943-11-20T09:00", 1.3520, 172.9250, "engaged"), ("1943-11-21T06:15", 1.3580, 172.9213, "routed"),
+            ("1943-11-21T18:00", 1.3580, 172.9213, "routed")]),
         ("cu", "111th Pioneers and 4th Construction Unit (Korean labourers)", "X", "battalion", "", [
-            ("1943-11-20T04:40", 1.3530, 172.9350), ("1943-11-21T12:00", 1.3510, 172.9400, "engaged"), ("1943-11-22T23:00", 1.3480, 172.9480, "engaged"),
-            ("1943-11-23T13:30", 1.3460, 172.9530, "routed")]),
+            ("1943-11-20T04:40", 1.3530, 172.9357), ("1943-11-21T12:00", 1.3510, 172.9394, "engaged"), ("1943-11-22T23:00", 1.3480, 172.9449, "engaged"),
+            ("1943-11-23T13:30", 1.3460, 172.9486, "routed")]),
     ],
     lines=[
-        ("1943-11-20T22:00", "A", [(172.912, 1.3610), (172.915, 1.3600), (172.919, 1.3620), (172.922, 1.3595), (172.928, 1.3590), (172.932, 1.3595)]),
-        ("1943-11-21T18:00", "A", [(172.932, 1.3595), (172.930, 1.3560), (172.926, 1.3525)]),
-        ("1943-11-22T23:00", "A", [(172.936, 1.3575), (172.940, 1.3530), (172.940, 1.3490)]),
+        ("1943-11-20T22:00", "A", [(172.9192, 1.3586), (172.9214, 1.3580), (172.9242, 1.3592), (172.9264, 1.3577), (172.9307, 1.3574), (172.9335, 1.3577)]),
+        ("1943-11-21T18:00", "A", [(172.9335, 1.3577), (172.9321, 1.3556), (172.9292, 1.3525)]),
+        ("1943-11-22T23:00", "A", [(172.9364, 1.3565), (172.9393, 1.3530), (172.9393, 1.3490)]),
     ],
     places=[
-        ("Red Beach 1 ('bird's beak')", 1.3630, 172.9180), ("Red Beach 2", 1.3610, 172.9240), ("Red Beach 3", 1.3590, 172.9310),
-        ("Long pier", 1.3640, 172.9270), ("Green Beach", 1.3570, 172.9110), ("Black Beach (south shore)", 1.3520, 172.9250),
-        ("Airfield", 1.3555, 172.9250), ("Burns-Philp pier", 1.3590, 172.9330), ("Bombproof shelter", 1.3570, 172.9330),
-        ("Eastern tip ('tail')", 1.3460, 172.9550), ("Lagoon", 1.3900, 172.9300), ("Transport area", 1.4000, 172.8600),
+        ("Red Beach 1 ('bird's beak')", 1.3598, 172.9235), ("Red Beach 2", 1.3586, 172.9278), ("Red Beach 3", 1.3574, 172.9328),
+        ("Long pier", 1.3604, 172.9300), ("Green Beach", 1.3562, 172.9185), ("Black Beach (south shore)", 1.3520, 172.9285),
+        ("Airfield", 1.3553, 172.9285), ("Burns-Philp pier", 1.3574, 172.9343), ("Bombproof shelter", 1.3562, 172.9343),
+        ("Eastern tip ('tail')", 1.3460, 172.9500), ("Lagoon", 1.3900, 172.9300), ("Transport area", 1.4000, 172.8600),
     ],
 )
 

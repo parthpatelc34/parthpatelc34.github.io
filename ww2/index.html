@@ -402,6 +402,48 @@ dl{grid-template-columns:fit-content(60%) minmax(0,1fr)}
 .tph{list-style:none;padding:0;margin:0;max-height:78vh;overflow:auto}.tph li{padding:.6rem .7rem;border-left:3px solid transparent;cursor:pointer;opacity:.6}.tph li.on{border-color:var(--x);opacity:1}.tph h4{margin:.1rem 0}.tph p{margin:.2rem 0;font-size:.92em}
 .bimg{margin:0 0 1rem}.bimg img{width:100%;height:auto;max-height:360px;object-fit:cover;border-radius:6px}
 .herobtn{display:inline-block;margin-top:.4rem;padding:.45rem .9rem;border:1px solid currentColor;border-radius:999px;font-weight:700;text-decoration:none}
+
+/* compare.js: side-by-side comparisons, force journeys, on this day */
+.cmpk{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;align-items:end}
+.cmpk label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.cmpk input{width:100%;box-sizing:border-box}
+.mir{margin:12px 0 4px}
+.mir .mr{display:grid;grid-template-columns:6.5em 1fr 12em 1fr 6.5em;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mir .mr>b{text-align:center;font:600 13px "Libre Franklin",sans-serif;color:var(--mute)}
+.mir .mt{height:14px;display:flex}.mir .mt.l{justify-content:flex-end}
+.mir .mt i{display:block;height:100%;border-radius:2px}
+.mir .vl{text-align:right;font-variant-numeric:tabular-nums}.mir .vr{font-variant-numeric:tabular-nums}
+.mirh{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-weight:700;margin-top:18px}.mirh span:first-child{text-align:right}
+.cmpt th[scope=row]{color:var(--mute);font-size:13px;white-space:nowrap;text-align:left;vertical-align:top;padding-right:12px}
+.cmpt td{vertical-align:top;padding:5px 10px;border-bottom:1px solid var(--line);width:45%}
+.jgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+@media (max-width:800px){.jgrid{grid-template-columns:1fr}.mir .mr{grid-template-columns:4.5em 1fr 6em 1fr 4.5em;font-size:13px}}
+.jst{max-height:520px;overflow:auto;list-style:none;margin:0;padding:0}
+.jst li{padding:6px 8px;border-left:3px solid transparent;cursor:pointer;font-size:14px}
+.jst li.on{border-left-color:var(--hl);background:var(--blue2)}
+.jst li.fut{opacity:.5}
+.jcmd li.on{font-weight:700}
+.otd{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.otd li{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:14px;line-height:1.35}
+.otd li b{display:block;font:600 12px "Libre Franklin",sans-serif;color:var(--mute);margin-bottom:2px}
+.otd li i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+
+.soc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.soc-ph{border:1px solid var(--line);border-radius:6px;padding:0;background:var(--bg);cursor:pointer;overflow:hidden;text-align:left;color:inherit;font:inherit}
+.soc-ph img{width:100%;height:180px;object-fit:cover;display:block;background:var(--line)}
+.soc-ph span{display:block;font-size:12px;padding:4px 6px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soc-ph:hover{border-color:var(--sel)}
+.soc-lb{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px}
+.soc-lb[hidden]{display:none}
+.soc-lb figure{margin:0;max-width:min(1100px,96vw);max-height:94vh;background:var(--bg);border-radius:8px;padding:10px;position:relative;overflow:auto}
+.soc-lb img{max-width:100%;max-height:76vh;display:block;margin:0 auto}
+.soc-lb figcaption{font-size:14px;margin-top:8px}
+.soc-x{position:absolute;top:4px;right:8px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--ink)}
+.soc-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.soc-doc{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.soc-doc.sel{border-color:var(--sel);box-shadow:0 0 0 2px var(--sel)}
+.soc-doc h4{margin:0 0 4px;font-size:17px}
+.soc-doc blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--x);font-style:italic}
 </style>
 </head>
 <body>
@@ -414,7 +456,7 @@ dl{grid-template-columns:fit-content(60%) minmax(0,1fr)}
 <p>The Second World War, 1937–1945: <span id="hcount">thousands of</span> battles, operations, massacres and ship sinkings on a world map, with the fronts, the occupied lands, the camps, the armies' production and every country's losses.</p>
 <div class="gs" role="search"><input id="gq" type="search" autocomplete="off" placeholder="Search everything…" aria-label="Search everything" aria-controls="gres" aria-expanded="false"><ul id="gres" role="listbox" hidden></ul></div>
 <nav aria-label="Views">
-<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#tactical">Battle maps</a><a href="#campaigns">Campaigns</a><a href="#countries">Countries</a><a href="#people">People</a><a href="#units">Units</a><a href="#forces">Troop movements</a><a href="#navy">The war at sea</a><a href="#fleet">The fleets</a><a href="#convoys">Convoys</a><a href="#air">The air war</a><a href="#raids">Bombing raids</a><a href="#politics">Politics and diplomacy</a><a href="#holocaust">The Holocaust</a><a href="#arsenal">Arsenals</a><a href="#equipment">Weapons</a><a href="#losses">Losses</a><a href="#patterns">Who won, and why</a><a href="#sources">How sure are we?</a><a href="#events">All events</a><a href="#today">The war today</a><a href="#day">On this day</a><a href="#library">Data library</a><a href="#about">About the data</a><a href="../civilwar/">The Civil War →</a>
+<a href="#war">The war, day by day</a><a href="#stories">Stories</a><a href="#battles">Battles</a><a href="#tactical">Battle maps</a><a href="#campaigns">Campaigns</a><a href="#countries">Countries</a><a href="#people">People</a><a href="#units">Units</a><a href="#forces">Troop movements</a><a href="#fronts">Front lines</a><a href="#journey">Follow a force</a><a href="#navy">The war at sea</a><a href="#fleet">The fleets</a><a href="#convoys">Convoys</a><a href="#subs">Submarines</a><a href="#air">The air war</a><a href="#raids">Bombing raids</a><a href="#aces">Air aces</a><a href="#politics">Politics and diplomacy</a><a href="#holocaust">The Holocaust</a><a href="#occupation">Occupation and resistance</a><a href="#pows">Prisoners of war</a><a href="#homefront">Home fronts</a><a href="#intel">Codebreaking and spies</a><a href="#documents">Documents and photos</a><a href="#arsenal">Arsenals</a><a href="#economy">The war economy</a><a href="#equipment">Weapons</a><a href="#losses">Losses</a><a href="#casualties">Casualties over time</a><a href="#awards">Gallantry awards</a><a href="#compare">Compare</a><a href="#patterns">Who won, and why</a><a href="#sources">How sure are we?</a><a href="#events">All events</a><a href="#today">The war today</a><a href="#day">On this day</a><a href="#library">Data library</a><a href="#about">About the data</a><a href="../civilwar/">The Civil War →</a>
 </nav>
 </div></header>
 <div class="gbar"><div class="wrap">
@@ -589,6 +631,13 @@ async function buildIndex() {
   const FL = await loadFleet(); for (const v of FL) SIX.push([v.n, v.r + ', ' + (v.nv || ''), '#vessel/' + v.id, .9]);
   for (const r of await loadRaids()) SIX.push([r.n, 'Bombing raid, ' + r.d.slice(0, 4), '#raids/' + r.id, 2]);
   for (const c of await loadConvoys()) SIX.push([c.n, 'Convoy, ' + c.d.slice(0, 4), '#convoys/' + c.id, 2]);
+  const opt = async f => { try { await f(); } catch (e) { console.warn(e); } };
+  await opt(async () => { const S = await loadSubs(); for (const b of S.boats) SIX.push([b.n, 'Submarine, ' + cName(b.c), '#subs/' + b.id, b.sunk ? 1.4 : .8]); });
+  await opt(async () => { const A = await loadAces(); for (const a of (A.aces || A)) SIX.push([a.n, 'Air ace, ' + a.kills + ' victories', '#aces/' + a.c, .9]); });
+  await opt(async () => { const I = await loadIntel(); for (const x of (I.items || I)) SIX.push([x.n, 'Intelligence: ' + x.k, '#intel/' + x.id, 2]); });
+  await opt(async () => { const Dc = await loadDocs(); for (const x of (Dc.docs || [])) SIX.push([x.n, 'Document, ' + String(x.d || '').slice(0, 4), '#documents/' + x.id, 2.2]); });
+  for (const [n, d, h] of [['Front lines over time', 'Map', '#fronts'], ['The war economy and production', 'Data', '#economy'], ['Lend-Lease', 'The war economy', '#economy'], ['Gallantry awards: Medal of Honor, Victoria Cross, Knight\'s Cross', 'Data', '#awards'], ['Submarine war and U-boats', 'Data', '#subs'], ['Casualties over time', 'Data', '#casualties'], ['Air aces', 'Data', '#aces'], ['Home fronts: rationing, mobilisation, internment', 'Data', '#homefront'], ['Codebreaking, spies and deception', 'Data', '#intel'], ['Documents, speeches and photographs', 'Data', '#documents'], ['Occupation and resistance', 'Data', '#occupation'], ['Prisoners of war', 'Data', '#pows'], ['Compare two battles or countries', 'Tool', '#compare'], ['Follow a force through the war', 'Tool', '#journey']]) SIX.push([n, d, h, 3]);
+  for (const f of F) SIX.push([f.n + ': its whole war', 'Follow a force', '#journey/' + f.id, .6]);
   for (const r of SIX) r[4] = snorm(r[0]);
   $('#hcount').textContent = (D.E.length + ships.length).toLocaleString('en-US');
 }
@@ -816,7 +865,8 @@ class WorldMap {
       c.fillStyle = COL.occ; c.strokeStyle = COL.front;
       for (const key of ['axisEurope', 'japan']) { const poly = polyAt(D.control[key], t); if (!poly) continue; ln(poly); c.closePath(); c.globalAlpha = .45; c.fill(); c.globalAlpha = .8; c.lineWidth = 1; c.setLineDash([2, 3]); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; }
     }
-    if (L.front && D.control?.fronts) {
+    if (L.front && D.FR) drawFrontsCanvas(c, (lo, la) => this.P(lo, la), t);
+    else if (L.front && D.control?.fronts) {
       c.strokeStyle = COL.front; c.lineWidth = 2.4; c.lineJoin = c.lineCap = 'round';
       for (const [k, list] of Object.entries(D.control.fronts)) { const pts = frontAt(list, t); if (!pts) continue; ln(pts); c.setLineDash([7, 4]); c.globalAlpha = .9; c.stroke(); c.setLineDash([]); c.globalAlpha = 1; }
     }
@@ -927,11 +977,13 @@ VIEWS.war = async function (M, arg) {
     <div class="panel"><h3 id="wkh">This week</h3><ul class="ticker" id="ticker"></ul></div>
     <div class="panel" id="newsp"><h3>The day's news</h3><ul class="ticker chron" id="news"></ul></div>
     <div class="panel" id="statp"><h3>The state of the war</h3><div id="stat"></div></div>
+    <div class="panel" id="otd"><h3>On this day</h3><div id="otdb" class="fs-s"></div></div>
   </aside></div></section>`;
   readCols(); ctrlIndex();
   loadShips().then(() => { WAR?.draw(); H.fill(); H.draw(S.t); });
   loadCamps().then(() => WAR?.draw());
-  loadMoves().then(() => WAR?.draw()); loadConvoys().then(() => WAR?.draw());
+  loadMoves().then(() => WAR?.draw()); loadConvoys().then(() => WAR?.draw()); loadFronts().then(() => WAR?.draw());
+  todayHTML().then(h => { const el = $('#otdb'); if (el) el.innerHTML = h; }).catch(() => $('#otd')?.remove());
   const chronP = loadChron().catch(() => []);
   const stP = loadStories();
   const map = WAR = new WorldMap($('#map'), {box: ZOOMS.world[1], onPick: v => pick(v), label: 'Map of the war. Click a point for details; arrow keys step a week; space plays.'});
@@ -1349,6 +1401,13 @@ VIEWS.library = async M => {
     ['equipment.json', 'Weapons and equipment', '418 tanks, guns, aircraft and warships', 'Standard published figures written for this site, not checked item by item; ranges where sources disagree.', 'id, n, c, cat, first, built, crew, weight_t, speed_kmh, range_km, armour_mm, armament, note, wiki, src'],
     ['people.json, wpeople.json', 'People', 'Curated leaders and commanders, plus everyone Wikidata ties to the war with 25+ Wikipedia articles', 'Biographies written for this site; Wikidata.', 'id, n, wiki, c, side, role, born, died, battles, bio, fate'],
     ['stories.json', 'Stories and the guided tour', '15 scroll-driven stories and a 25-stop tour', 'Written for this site.', 'stories[{id, t, when, dek, ch[{h, a, b, box, mark, txt}]}], tour[{d, box, mark, txt}]'],
+    ['fronts.json', 'Front lines over time', '490+ front lines on eight fronts, every two weeks while they moved', 'Hand-drawn from campaign atlases, from memory; in-between frames are straight-line blends.', 'note, src, lines[{d, th, k, pts, v, i}]'],
+    ['oob.json', 'Orders of battle', 'Both sides of the 20 mapped battles, 360+ formations', 'Compiled for this site from the battle histories, from memory.', '{battle id: {sides[{side, name, cmdr, str, units[{n, kind, cmd, parent, uq, fid}]}], src}}'],
+    ['awards.json', 'Gallantry awards', '15,500 awards of the Medal of Honor, Victoria Cross, George Cross, Knight\'s Cross, Hero of the Soviet Union, Virtuti Militari and others', 'Wikidata (award received, P166).', 'awards[{id, q, n, c, grade}], rec[{q, n, a, w, d, c, br}]'],
+    ['subs.json', 'Submarines', '2,180 submarines of every navy, 50 U-boat aces, monthly Atlantic losses', 'Wikipedia lists of U-boats and submarines, Wikidata, uboat.net monthly figures.', 'boats[{id, n, c, type, comm, fate, fd, la, lo, cmd, sunk, grt, pat, w, fl}], aces, monthly[{m, allied_lost_ships, allied_lost_grt, uboats_lost, uboats_operational}]'],
+    ['economy.json', 'The war economy', 'Production by country and year, GDP, resources, Lend-Lease', 'Wikipedia (Harrison; Military production during WWII; Lend-Lease); tanks, artillery, ships and resources by year from Overy and Ellis, from memory (ver:0).', 'prod[{c, y, cat, v, unit}], gdp, gdpx, res, restot, labour, lendlease{routes, recip, items}'],
+    ['casualties.json, aces.json', 'Casualties over time; air aces', 'German and Soviet dead by year, month and front, Japanese dead by area, civilian deaths in 34 cities; 1,070 aces of 15 nations', 'Wikipedia (Overmans, Krivosheev, Japanese Ministry of Health; lists of WWII aces).', 'byYear, byFront, monthly, cities, branch; aces[{n, c, kills, unit, ac, fate, w}], strength, losses'],
+    ['homefront.json, intel.json, documents.json', 'Home fronts, intelligence, documents', 'Rations, mobilisation, women at work, internment camps, 82 posters; 39 codebreaking, spy and deception items; 23 key documents and 119 photographs', 'Written for this site from standard histories (v:0); posters and photographs from Wikimedia Commons.', 'rations, mob, women, intern, evac, posters; items[{id, n, k, d, e, txt, w}]; docs[{id, n, d, txt, ex, w, ws}], photos[{f, thumb, d, desc, by, lic, th}]'],
     ['sites.json', 'Places today', 'War cemeteries, memorials, museums, fortifications and wrecks', 'Wikidata.', '[q, n, kind, la, lo, wiki, desc, type]'],
   ];
   M.innerHTML = section('lib', `<h2>Every table in the collection</h2><p>All the data behind this site, as JSON files you can download and use. Each table's source and fields are listed; see <a href="#about">About the data</a> for how they were made.</p>
@@ -1448,7 +1507,7 @@ VIEWS.person = async (M, id) => {
   const all = [...bs, ...cmd].sort((a, b) => a.t0 - b.t0);
   const W = all.filter(b => b.w === (p.side === 'X' ? 'X' : 'A')).length, L = all.filter(b => b.w && b.w !== 'I' && b.w !== (p.side === 'X' ? 'X' : 'A')).length;
   M.innerHTML = section('pp', `<p class="kick">${esc(p.c ? cName(p.c) : p.cn || '')}${p.side ? ' · ' + esc(SIDE[p.side]) : ''}</p><h2 class="fs-hero">${esc(p.n)}</h2><p class="big">${esc(p.role || p.desc || '')}</p>
-  <div class="two"><div>${p.img ? `<img class="thumb" src="${esc(commons(p.img, 300))}" alt="${esc(p.n)}" loading="lazy" onerror="this.remove()">` : ''}<dl>${p.rank ? `<dt>Rank</dt><dd>${p.rank.map(esc).join(', ')}</dd>` : ''}${p.br ? `<dt>Service</dt><dd>${p.br.map(esc).join(', ')}</dd>` : ''}${p.war?.length ? `<dt>Fought in</dt><dd>${p.war.map(w => { const m = markOf(slug(w)); return m ? `<a href="${m.h}">${esc(w)}</a>` : esc(w); }).join(', ')}</dd>` : ''}<dt>Born</dt><dd>${esc(p.born || '—')}</dd><dt>Died</dt><dd>${esc(p.died || '—')}</dd>${p.fate ? `<dt>Fate</dt><dd>${esc(p.fate)}</dd>` : ''}</dl><p>${esc(p.bio || '')}</p>
+  <div class="two"><div>${p.img ? `<img class="thumb" src="${esc(commons(p.img, 300))}" alt="${esc(p.n)}" loading="lazy" onerror="this.remove()">` : ''}<dl>${p.rank ? `<dt>Rank</dt><dd>${p.rank.map(esc).join(', ')}</dd>` : ''}${p.br ? `<dt>Service</dt><dd>${p.br.map(esc).join(', ')}</dd>` : ''}${p.war?.length ? `<dt>Fought in</dt><dd>${p.war.map(w => { const m = markOf(slug(w)); return m ? `<a href="${m.h}">${esc(w)}</a>` : esc(w); }).join(', ')}</dd>` : ''}<dt>Born</dt><dd>${esc(p.born || '—')}</dd><dt>Died</dt><dd>${esc(p.died || '—')}</dd>${(await loadAwards().catch(() => null)) ? awardsFor(id) || (p.q ? awardsFor(p.q) : '') : ''}${p.fate ? `<dt>Fate</dt><dd>${esc(p.fate)}</dd>` : ''}</dl><p>${esc(p.bio || '')}</p>
   <p>${wlink(p.wiki, 'Wikipedia article')}</p>${all.length ? `<p>In the principal battles listed: <b>${W}</b> won, <b>${L}</b> lost.</p>` : ''}</div>
   <div>${all.length ? `<div id="pmap"></div><h3 class="mt-m">Battles</h3><ul class="ticker">${all.map(b => `<li data-h="#battle/${b.id}"><i style="background:${winCol(b.w)}"></i><span>${esc(b.n)}</span><b>${dyr(b.t0)}</b></li>`).join('')}${pev.map(m => `<li data-h="${m.h}"><i style="background:var(--red)"></i><span>${esc(m.n)}</span><b>${m.e.t0 != null ? dyr(m.e.t0) : ''}</b></li>`).join('')}</ul>` : ''}</div></div>`);
   if (all.length) miniMap($('#pmap'), all.map(b => ({la: b.la, lo: b.lo, c: winCol(b.w), r: 6, n: b.n, h: '#battle/' + b.id, lab: shortName(b.n)})), {pad: 4, line: 1, labels: all.length < 10, h: 300});
@@ -1489,6 +1548,8 @@ async function battleExtra(M, id) {
   const keys = new Set([snorm(b.n), b.wiki ? snorm(decodeURIComponent(b.wiki.split('/wiki/').pop()).replace(/_/g, ' ')) : '', snorm(id.replace(/-/g, ' '))].filter(Boolean));
   const us = U.filter(u => (u.war || []).some(w => keys.has(snorm(w))));
   const near = F.map(f => { let best = null; for (const s of f.st) { if (s.t < b.t0 - 10 || s.t > b.t1 + 10) continue; const d = Math.hypot(s.la - b.la, (s.lo - b.lo) * Math.cos(b.la * Math.PI / 180)) * 111; if (d < 450 && (!best || d < best)) best = d; } return best == null ? null : [f, best]; }).filter(Boolean).sort((a, c) => a[1] - c[1]);
+  { const oh = await oobHTML(id).catch(() => ''); if (oh && location.hash.startsWith('#battle/' + id)) M.insertAdjacentHTML('beforeend', section('oob', `<h3>Order of battle</h3>${oh}`)); }
+  if (location.hash.startsWith('#battle/' + id)) M.insertAdjacentHTML('beforeend', section('bcmp', `<p><a href="#compare/${id}/${id === 'battle-of-kursk' ? 'battle-of-stalingrad' : 'battle-of-kursk'}">Compare this battle with another →</a></p>`));
   if ((!us.length && !near.length) || !location.hash.startsWith('#battle/' + id)) return;
   M.insertAdjacentHTML('beforeend', section('bu', `<h3>Who fought here</h3>${near.length ? `<p><b>Armies, fronts and fleets nearby at the time:</b> ${near.map(([f]) => `${SDOT(f.side)}<a href="#force/${f.id}">${esc(f.n)}</a>`).join(' · ')}</p>` : ''}${us.length ? `<p><b>Units recorded as taking part</b> (${us.length}): ${us.slice(0, 150).map(u => `${SDOT(u.sd)}<a href="#unit/${u.id}">${esc(u.n)}</a>`).join(' · ')}</p>` : ''}`));
 }
@@ -1803,6 +1864,667 @@ VIEWS.story = async (M, id) => {
   addEventListener('scroll', onScroll, {passive: true}); cleanup.push(() => removeEventListener('scroll', onScroll));
   setChap(0, 0);
 };
+
+/* front lines over time (data/fronts.json) and orders of battle (data/oob.json) */
+const FTH = {E: 'Eastern Front', W: 'Western Front', M: 'Mediterranean', C: 'China', B: 'Burma', P: 'Pacific perimeter'};
+async function loadFronts() {
+  if (D.FR) return D.FR; const j = await getJSON('data/fronts.json').catch(() => ({lines: []}));
+  const by = {}; for (const l of j.lines) { l.t = d2t(l.d); if (l.t != null) (by[l.k] ??= []).push(l); }
+  for (const k in by) by[k].sort((a, b) => a.t - b.t); D.FR = {by, src: j.src, note: j.note}; return D.FR;
+}
+/* polylines at day index t: [{k, th, pts}] — interpolated between frames of equal length, else nearest earlier; a line ends 20 days after its last frame */
+function frontsAt(t) {
+  const out = []; if (!D.FR) return out;
+  for (const [k, L] of Object.entries(D.FR.by)) {
+    if (t < L[0].t || t > L[L.length - 1].t + 20) continue;
+    const i = Math.max(0, d3.bisector(l => l.t).right(L, t) - 1), A = L[i], B = L[i + 1];
+    let pts = A.pts;
+    if (B && B.pts.length === A.pts.length && B.t > A.t) { const f = (t - A.t) / (B.t - A.t); pts = A.pts.map((p, j) => [p[0] + (B.pts[j][0] - p[0]) * f, p[1] + (B.pts[j][1] - p[1]) * f]); }
+    out.push({k, th: A.th, pts});
+  }
+  return out;
+}
+/* draw into a d3 <g> selection with a d3 projection (or any [lo,la] => [x,y] function) */
+function drawFronts(g, proj, t) {
+  const P = typeof proj === 'function' ? proj : p => proj(p);
+  const line = pts => { let s = ''; for (const p of pts) { const xy = P(p); if (!xy) continue; s += (s ? 'L' : 'M') + xy[0].toFixed(1) + ',' + xy[1].toFixed(1); } return s; };
+  g.selectAll('path.frontline').data(frontsAt(t), d => d.k).join('path').attr('class', 'frontline').attr('d', d => line(d.pts))
+    .attr('fill', 'none').attr('stroke', '#8b3a1e').attr('stroke-width', 2.2).attr('stroke-dasharray', '6 4').attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('opacity', .9)
+    .attr('vector-effect', 'non-scaling-stroke').selectAll('title').data(d => [d]).join('title').text(d => FTH[d.th] || d.th);
+}
+/* same for a canvas 2d context; P = (lo, la) => [x, y] (e.g. map.js's this.P) */
+function drawFrontsCanvas(c, P, t) {
+  c.save(); c.strokeStyle = '#8b3a1e'; c.lineWidth = 2.4; c.lineJoin = c.lineCap = 'round'; c.setLineDash([7, 4]); c.globalAlpha = .9;
+  for (const f of frontsAt(t)) { c.beginPath(); f.pts.forEach(([lo, la], i) => { const [x, y] = P(lo, la); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); }
+  c.restore();
+}
+
+VIEWS.fronts = async (M, arg) => {
+  M.innerHTML = '<p class="loading band">Loading front lines…</p>';
+  const FR = await loadFronts(); const all = Object.values(FR.by).flat(); if (!all.length) return VIEWS.notfound(M);
+  const t0 = d2t('1937-07-07'), t1 = d2t('1945-09-02'); let t = d2t(arg) ?? d2t('1942-11-18'); t = Math.max(t0, Math.min(t1, t));
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">Front lines</p><h2>Where the fighting was, week by week</h2><p>The front lines in Europe, North Africa, China, Burma and the Pacific from 1937 to 1945. Press Play to watch them move, or drag the slider to any date. Lines are drawn by hand from campaign atlases and are only approximate: between key dates they slide smoothly, while the real fronts moved in jumps.</p></div></section>
+  <section class="band"><div class="wrap"><div class="tacbar"><button id="fplay">Play</button><input id="fsl" type="range" min="${t0}" max="${t1}" step="1" value="${t}" aria-label="Date"><b id="fdate"></b></div>
+  <div id="fmap" class="mt-m" style="border:1px solid var(--line);border-radius:6px;overflow:hidden"></div>
+  <p class="note" id="fnow"></p><p class="note">Dashed lines mark the front between the two sides; in China and the Pacific they show the edge of Japanese-held territory. Hover over a line to see which front it is.</p>${cites(FR.src || [])}</div></section>`;
+  const box = $('#fmap'), W = box.clientWidth || 900, H = Math.round(W * .5);
+  const proj = d3.geoNaturalEarth1().rotate([-75, 0]).fitExtent([[0, 0], [W, H]], {type: 'MultiPoint', coordinates: [[-12, -14], [180, 72], [-12, 72], [180, -14], [80, 74]]});
+  const land = D.landF ??= topojson.feature(D.world, D.world.objects.countries);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;background:var(--sea);cursor:grab"><g id="fz"><path d="${d3.geoPath(proj)(land)}" fill="var(--land)" stroke="var(--line)" stroke-width=".5" vector-effect="non-scaling-stroke"/><g id="flines"></g></g></svg>`;
+  const svg = d3.select(box).select('svg'), g = svg.select('#flines');
+  svg.call(d3.zoom().scaleExtent([1, 12]).on('zoom', ev => svg.select('#fz').attr('transform', ev.transform)));
+  const draw = v => { t = +v; drawFronts(g, proj, t); $('#fdate').textContent = dstr(t); const on = [...new Set(frontsAt(t).map(f => FTH[f.th]))]; $('#fnow').textContent = on.length ? 'Showing: ' + on.join(', ') + '.' : 'No land front at this date in the areas covered.'; };
+  const sl = $('#fsl'); sl.oninput = () => draw(sl.value); draw(t);
+  let timer = null; const stopP = () => { clearInterval(timer); timer = null; const b = $('#fplay'); if (b) b.textContent = 'Play'; };
+  $('#fplay').onclick = () => { if (timer) return stopP(); if (+sl.value >= t1) sl.value = t0; $('#fplay').textContent = 'Pause'; timer = setInterval(() => { if (!$('#fsl')) return stopP(); const v = Math.min(t1, +sl.value + 4); sl.value = v; draw(v); if (v >= t1) stopP(); }, 40); };
+  VIEWS.fronts.update = a => { const v = d2t(a); if (v != null) { sl.value = v; draw(v); } };
+};
+
+/* order of battle as nested HTML for battle pages ('' when none) */
+async function oobHTML(id) {
+  const O = D.OOB ??= await getJSON('data/oob.json').catch(() => ({})); const b = O[id]; if (!b) return '';
+  await Promise.all([loadUnits().catch(() => 0), loadPeople().catch(() => 0)]);
+  const PN = D.PN ??= Object.fromEntries((D.P || []).map(p => [p.n, p.id]));
+  const who = n => n ? n.split(/\s*\/\s*|, later /).map(x => PN[x] ? `<a href="#person/${PN[x]}">${esc(x)}</a>` : esc(x)).join(' / ') : '';
+  const row = (u, us) => { const kids = us.filter(c => c.parent === u.id);
+    const nm = u.uq && D.UI?.[u.uq] ? uLink(u.uq, u.n) : esc(u.n);
+    return `<li>${nm} <span class="note">${esc(u.kind)}${u.cmd ? ' · ' + who(u.cmd) : ''}${u.str ? ' · ' + esc(u.str) : ''}${u.fid ? ` · <a href="#force/${esc(u.fid)}">movements</a>` : ''}</span>${kids.length ? `<ul>${kids.map(c => row(c, us)).join('')}</ul>` : ''}</li>`; };
+  return `<div class="two oob">${b.sides.map(s => `<div><h4>${SDOT(s.side)} ${esc(s.name)}</h4><p>Commander: ${who(s.cmdr)}<br>Strength: ${esc(s.str)}</p><ul>${s.units.filter(u => !u.parent).map(u => row(u, s.units)).join('')}</ul></div>`).join('')}</div>${cites([b.src])}`;
+}
+
+/* the war economy: production, GDP, resources, Lend-Lease */
+async function loadEconomy() { return D.EC ??= await getJSON('data/economy.json'); }
+const ECAT = {aircraft: 'Aircraft', tanks: 'Tanks and self-propelled guns', artillery: 'Artillery pieces', 'major warships': 'Major warships', submarines: 'Submarines (U-boats)', 'merchant tonnage': 'Merchant shipping (million GRT)', munitions: 'Munitions output ($ billion, 1944 prices)'};
+const ecSide = c => c === 'FRA' ? 'A' : D.C[c]?.side === 'X' ? 'X' : 'A';
+const ecUnit = r => r.unit || ({aircraft: 'aircraft', tanks: 'tanks', artillery: 'guns', 'major warships': 'ships', submarines: 'boats'}[r.cat] || '');
+const ecVal = v => v < 100 && v % 1 ? v.toFixed(v < 10 ? 2 : 1).replace(/0$/, '') : fmt(v);
+/* for country pages: a short html summary of one country's war output, or '' */
+async function econSummary(c) { const E = await loadEconomy(); const P = E.prod.filter(r => r.c === c && ['aircraft', 'tanks', 'artillery'].includes(r.cat));
+  if (!P.length) return ''; const t = k => sum(P.filter(r => r.cat === k), r => r.v);
+  return figs([[fmt(t('aircraft')), 'aircraft built 1939–45'], [fmt(t('tanks')), 'tanks and SP guns'], [fmt(t('artillery')), 'artillery pieces']].filter(f => f[0] !== '0')) + `<p class="note"><a href="#economy">More on the war economy</a></p>`; }
+VIEWS.economy = async (M, arg) => {
+  M.innerHTML = '<p class="loading band">Loading the war economy…</p>';
+  const E = await loadEconomy(); const P = E.prod, YR = d3.range(1939, 1946), LL = E.lendlease;
+  const cats = Object.keys(ECAT).filter(k => P.some(r => r.cat === k)); const cat = cats.includes(arg) ? arg : 'aircraft';
+  const tot = (k, s) => sum(P.filter(r => r.cat === k && ecSide(r.c) === s), r => r.v);
+  const gdp44 = s => sum(E.gdp.filter(r => r.y === 1944 && ecSide(r.c) === s && r.c !== 'ITA' && r.c !== 'FRA'), r => r.v);
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">The war economy</p><h2>Factories, oil and steel: how the Allies outbuilt the Axis</h2>
+  <p>Battles were won at the front, but the war was decided in the shipyards of California, the tank plants beyond the Urals and the coal mines of Britain and the Ruhr. These are the standard figures for what each power produced, how large its economy was, the raw materials it could draw on, and the flow of American aid to its allies.</p>
+  ${figs([[fmt(tot('aircraft', 'A')) + ' v ' + fmt(tot('aircraft', 'X')), 'aircraft built, Allies v Axis, 1939–45'], [fmt(tot('tanks', 'A')) + ' v ' + fmt(tot('tanks', 'X')), 'tanks and SP guns'], ['$' + gdp44('A').toLocaleString() + 'bn v $' + gdp44('X').toLocaleString() + 'bn', 'GDP in 1944, US, UK, USSR v Germany, Japan (1990 $)'], ['$' + LL.total_bn + ' billion', 'in American Lend-Lease aid']], 'figs')}</div></section>
+  ${section('ecp', `<h3>Output by year</h3><p class="note">One panel per weapon. Each line is a country; blue shades are Allied powers, warm shades Axis. Hover for values.</p><div id="ecsm" class="ecsm"></div>${legend([...new Set(P.map(r => r.c))].map((c, i) => ({n: cName(c), c: natCol(c, i)})))}
+  <div class="two mt-l"><div><h3>Allies against Axis</h3><div class="ctl"><select id="ecc" aria-label="Category">${cats.map(k => `<option value="${k}"${k === cat ? ' selected' : ''}>${esc(ECAT[k])}</option>`).join('')}</select></div><div id="ecax"></div>${legend([{n: 'Allies', c: 'var(--a)'}, {n: 'Axis', c: 'var(--x)'}])}<p class="note">Totals of the countries listed, so smaller producers are missing. France counts for the Allies.</p></div>
+  <div><h3>Gross domestic product</h3><div id="ecgdp"></div><p class="note">Billions of international dollars at 1990 prices (Harrison). Home territory only; Germany's figure leaves out what it took from occupied Europe, which at its height in 1941–42 nearly tripled the economy at its disposal.</p></div></div>`)}
+  ${section('ecr', `<h3>Raw materials</h3><p class="note">Coal, steel and oil were the foundations of every war economy. Germany made up its lack of oil with synthetic fuel from coal, and the Allied bombing of those plants in 1944 crippled it.</p><div class="two"><div><h4>Steel, million tonnes a year</h4><div id="ecst"></div></div><div><h4>Oil, million tonnes a year</h4><div id="ecoil"></div></div></div>
+  <h4 class="mt-l">Whole-war totals, million tonnes</h4><div id="ecrt"></div>
+  <h4 class="mt-l">Women at work</h4><p class="note">Women as a share of the civilian labour force, before and during the war.</p><div id="eclab"></div>`)}
+  ${section('ecll', `<h3>Lend-Lease</h3><p>From March 1941 the United States supplied its allies with $${LL.total_bn} billion of weapons, vehicles, food and fuel, about 17% of its war spending. Some 17.5 million tons went to the Soviet Union by five routes, half of it across the North Pacific in Soviet ships.</p>
+  <div id="eclm" class="mapbox" style="aspect-ratio:2/1"></div><div id="eclr" class="mt-m"></div>
+  <div class="two mt-l"><div><h3>Who received it</h3><div id="ecrec"></div><p class="note">Billions of US dollars. Reverse Lend-Lease, mostly from the British Empire, came to $${LL.reverse_bn} billion.</p></div><div><h3>Tons shipped to the USSR by year</h3><div id="ecly"></div></div></div>
+  <h3 class="mt-l">What went to the Soviet Union</h3><div id="ecit"></div>`)}
+  ${section('ect', `<h3>Every figure</h3><div class="ctl"><input id="ecq" type="search" placeholder="Filter by country or category" aria-label="Filter figures"></div><div id="ectab"></div>
+  ${cites(['Wikipedia: "World War II aircraft production", "Military production during World War II", "Lend-Lease" (fetched December 2026; these figures are marked checked).', 'Harrison (ed.), The Economics of World War II (1998); Overy, Why the Allies Won (1995); Ellis, The World War II Databook (1993); USSBS Oil Division Final Report (1945); Motter, The Persian Corridor and Aid to Russia (1952). Tank, artillery, warship, shipping, resource-by-year and labour figures were compiled from these standard works and not checked line by line; sources often differ by 10% or more.'])}`)}`;
+  // small multiples
+  const sm = $('#ecsm'); sm.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px';
+  for (const k of cats) { const d = document.createElement('div'); d.innerHTML = `<h4><a href="#economy/${encodeURIComponent(k)}">${esc(ECAT[k])}</a></h4><div></div>`; sm.append(d);
+    const R = P.filter(r => r.cat === k), cs = [...new Set(R.map(r => r.c))], xs = k === 'munitions' ? d3.range(1940, 1945) : YR;
+    lineChart($('div', d), xs, cs.map(c => ({n: cName(c), c: natCol(c, [...new Set(P.map(r => r.c))].indexOf(c)), v: xs.map(y => R.find(r => r.c === c && r.y === y)?.v ?? null)})), {h: 190, tf: ecVal, label: ECAT[k]}); }
+  const drawAx = k => { $('#ecax').innerHTML = ''; const R = P.filter(r => r.cat === k); const xs = [...new Set(R.map(r => r.y))].sort();
+    colChart($('#ecax'), xs.map(y => ({x: String(y), A: sum(R.filter(r => r.y === y && ecSide(r.c) === 'A'), r => r.v), X: sum(R.filter(r => r.y === y && ecSide(r.c) === 'X'), r => r.v)})), [{k: 'A', n: 'Allies', c: 'var(--a)'}, {k: 'X', n: 'Axis', c: 'var(--x)'}], {tf: ecVal, label: ECAT[k]}); };
+  drawAx(cat); $('#ecc').onchange = e => drawAx(e.target.value);
+  const gx = d3.range(1938, 1946), gc = [...new Set(E.gdp.filter(r => r.y > 1938).map(r => r.c))];
+  lineChart($('#ecgdp'), gx, gc.map((c, i) => ({n: cName(c), c: natCol(c, i), v: gx.map(y => E.gdp.find(r => r.c === c && r.y === y)?.v ?? null)})), {label: 'GDP'});
+  const resLine = (box, k) => { const R = E.res.filter(r => k.includes(r.k)), cs = [...new Set(R.map(r => r.c + '|' + r.k))];
+    lineChart(box, YR, cs.map((ck, i) => { const [c, kk] = ck.split('|'); return {n: cName(c) + (kk !== k[0] ? ' (' + kk + ')' : ''), c: natCol(c, i), v: YR.map(y => R.find(r => r.c === c && r.k === kk && r.y === y)?.v ?? null)}; }), {h: 220, tf: ecVal}); };
+  resLine($('#ecst'), ['steel']); resLine($('#ecoil'), ['oil', 'synthetic oil']);
+  $('#ecst').insertAdjacentHTML('afterend', legend([...new Set(E.res.filter(r => r.k === 'steel').map(r => r.c))].map((c, i) => ({n: cName(c), c: natCol(c, i)}))));
+  $('#ecoil').insertAdjacentHTML('afterend', legend([...new Set(E.res.filter(r => /oil/.test(r.k)).map(r => r.c + '|' + r.k))].map((ck, i) => ({n: cName(ck.split('|')[0]) + (/synth/.test(ck) ? ' (synthetic)' : ''), c: natCol(ck.split('|')[0], i)}))) + '<p class="note">US output dwarfs everyone else: in 1944 it pumped about twelve times the Soviet total and some sixty times Germany\'s synthetic production.</p>');
+  const rc = [...new Set(E.restot.map(r => r.c))], rk = ['coal', 'iron ore', 'oil', 'steel'];
+  sortable($('#ecrt'), rc.map(c => Object.assign({c, s: ecSide(c)}, ...rk.map(k => ({[k]: E.restot.find(r => r.c === c && r.k === k)?.v ?? null})))), [{t: 'Country', k: 'c', f: r => cName(r.c), h: r => cLink(r.c)}, {t: 'Side', f: r => SIDE[r.s]}, ...rk.map(k => ({t: k[0].toUpperCase() + k.slice(1), k, n: 1, h: r => r[k] == null ? '—' : ecVal(r[k])}))], {sort: 2});
+  $('#eclab').innerHTML = bars(E.labour.map(r => ({n: cName(r.c) + ', ' + r.y, v: r.v, vt: r.v + '%', c: ecSide(r.c) === 'X' ? 'var(--x)' : 'var(--a)', h: '#country/' + r.c})), {max: 60}); wireBars($('#eclab'));
+  // Lend-Lease map
+  const box = $('#eclm'), bb = box.getBoundingClientRect(), W = bb.width || 900, H = bb.height || 450;
+  const proj = d3.geoNaturalEarth1().rotate([-100, 0]).fitExtent([[0, 0], [W, H]], {type: 'MultiPoint', coordinates: [[-79, 72], [-79, -40], [-121, 72], [-121, -40]]}), path = d3.geoPath(proj);
+  const lw = d3.scaleSqrt([0, d3.max(LL.routes, r => r.tons)], [1.5, 11]), RC = ['var(--a)', 'var(--cat2)', 'var(--cat1)', 'var(--cat4)', 'var(--cat5)'];
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;display:block;background:var(--sea)"><path d="${path(D.landF ??= topojson.feature(D.world, D.world.objects.countries))}" fill="var(--land)" stroke="var(--line)" stroke-width=".5"/>${LL.routes.map((r, i) => `<path data-i="${i}" d="${path({type: 'LineString', coordinates: r.pts})}" fill="none" stroke="${RC[i]}" stroke-width="${lw(r.tons)}" stroke-linecap="round" stroke-linejoin="round" opacity=".8" style="cursor:pointer"><title>${esc(r.n)}: ${fmt(r.tons)} tons (${Math.round(r.share * 100)}%)</title></path>`).join('')}</svg>`;
+  $('#eclr').innerHTML = bars(LL.routes.map((r, i) => ({n: r.n, v: r.tons, vt: fmt(r.tons) + ' tons · ' + Math.round(r.share * 100) + '%', c: RC[i]}))) + `<p class="note">${LL.routes.map(r => `<b>${esc(r.n)}.</b> ${esc(r.note)}`).join(' ')} Line width shows tonnage. Route lines are schematic.</p>`;
+  $('#ecrec').innerHTML = bars(LL.recip.map(r => ({n: r.n, v: r.usd_bn, vt: '$' + r.usd_bn + 'bn', c: 'var(--a)', h: r.c ? '#country/' + r.c : null}))); wireBars($('#ecrec'));
+  colChart($('#ecly'), LL.years.map(r => ({x: String(r.y), t: r.tons})), [{k: 't', n: 'Tons', c: 'var(--a)'}], {h: 220});
+  sortable($('#ecit'), LL.items, [{t: 'Item', k: 'n'}, {t: 'Quantity', k: 'v', n: 1}, {t: 'Unit', k: 'unit'}], {sort: 1});
+  // all figures
+  const ALL = [...P.map(r => ({...r, kind: ECAT[r.cat] || r.cat})), ...E.gdp.map(r => ({...r, kind: 'GDP ($ billion, 1990)'})), ...E.res.map(r => ({...r, kind: r.k[0].toUpperCase() + r.k.slice(1) + ' (' + r.unit + ')'}))];
+  const draw = () => { const q = snorm($('#ecq').value); sortable($('#ectab'), ALL.filter(r => !q || snorm(cName(r.c) + ' ' + r.kind).includes(q)), [{t: 'Country', f: r => cName(r.c), h: r => cLink(r.c)}, {t: 'Year', k: 'y', n: 1, h: r => String(r.y)}, {t: 'Figure', k: 'kind'}, {t: 'Value', k: 'v', n: 1, h: r => ecVal(r.v)}, {t: 'Checked', f: r => r.ver ? 'yes' : 'no'}, {t: 'Source', k: 'src', h: r => `<small>${esc(r.src)}</small>`}], {sort: 1, dir: 1, per: 60, csv: 'ww2-economy'}); };
+  $('#ecq').addEventListener('input', debounce(draw, 120)); draw();
+  if (arg && cats.includes(arg)) $('#ecp').scrollIntoView({block: 'start'});
+};
+
+/* gallantry awards: recipients from Wikidata */
+async function loadAwards() { if (D.AW) return D.AW; const j = await getJSON('data/awards.json').catch(() => ({awards: [], rec: []}));
+  const A = Object.fromEntries(j.awards.map(a => [a.id, a])); const byP = {};
+  for (const r of j.rec) { r.pid = r.w ? slug(r.w) : null; r.t0 = d2t(r.d); (byP[r.q] ??= []).push(r); if (r.pid) (byP[r.pid] ??= []).push(r); }
+  return D.AW = {A, awards: j.awards, rec: j.rec, byP}; }
+const awCol = a => `var(${NATCOL[a.c] || '--inc'})`;
+const awPerson = r => r.pid && D.PI?.[r.pid] ? `<a href="#person/${r.pid}">${esc(r.n)}</a>` : r.w ? `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(r.w.replace(/ /g, '_'))}" target="_blank" rel="noopener">${esc(r.n)}</a>` : esc(r.n);
+/* for person pages: key is the person id (slug of the Wikipedia title) or a Wikidata QID. Call `await loadAwards()` first. */
+function awardsFor(key) { const L = D.AW?.byP[key]; if (!L?.length) return '';
+  return `<dt>Awards</dt><dd>${[...new Set(L)].map(r => `<a href="#awards/${r.a}">${esc(D.AW.A[r.a].n)}</a>${r.d ? ' (' + esc(dstr(r.t0)) + ')' : ''}`).join('; ')}</dd>`; }
+VIEWS.awards = async (M, arg) => {
+  M.innerHTML = '<p class="loading band">Loading awards…</p>';
+  const [W] = await Promise.all([loadAwards(), loadPeople().catch(() => [])]); const {A, awards, rec} = W;
+  const cnt = d3.rollup(rec, v => v.length, r => r.a), dated = rec.filter(r => r.t0 != null);
+  const yrs = d3.range(1937, 1947).map(y => Object.assign({x: String(y)}, ...awards.map(a => ({[a.id]: dated.filter(r => r.a === a.id && r.d.startsWith(y)).length}))));
+  const nats = [...new Set(awards.map(a => a.c))];
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">Gallantry</p><h2>${fmt(rec.length)} awards for bravery, from the Victoria Cross to the Hero of the Soviet Union</h2>
+  <p>Each warring nation had a highest decoration for courage in battle. Here are the recipients that Wikidata records for thirteen of them: the American Medal of Honor, Navy Cross and Distinguished Service Cross, the British Victoria Cross and George Cross, the Soviet Hero of the Soviet Union, the German Knight's Cross in its four grades, Italy's Gold Medal of Military Valour, Poland's Virtuti Militari and Japan's Order of the Golden Kite.</p>
+  ${figs([[fmt(new Set(rec.map(r => r.q)).size), 'people'], [fmt(cnt.get('hsu') || 0), 'Heroes of the Soviet Union'], [fmt((cnt.get('rk') || 0) + (cnt.get('rke') || 0) + (cnt.get('rks') || 0) + (cnt.get('rkd') || 0)), "Knight's Cross awards, all grades"], [fmt((cnt.get('moh') || 0) + (cnt.get('vc') || 0)), 'Medals of Honor and Victoria Crosses']], 'figs')}</div></section>
+  ${section('awv', `<div class="two"><div><h3>Recipients by award</h3><div id="awb"></div></div><div><h3>Dated awards by year</h3><div id="awy"></div>${legend(nats.map(c => ({n: cName(c), c: `var(${NATCOL[c] || '--inc'})`})))}<p class="note">Only ${fmt(dated.length)} of the records carry a date in Wikidata, so this shows the shape of what is dated, not the true totals.</p></div></div>
+  <h3 class="mt-l">Every recipient</h3><div class="ctl m-ctl"><input id="awq" type="search" placeholder="Filter by name or service" aria-label="Filter recipients"><select id="aws" aria-label="Award"><option value="">Every award</option>${awards.map(a => `<option value="${a.id}"${a.id === arg ? ' selected' : ''}>${esc(a.n)} (${fmt(cnt.get(a.id) || 0)})</option>`).join('')}</select></div><div id="awt"></div>
+  <p class="note">These lists are only as complete as Wikidata. Some awards are well covered; others, such as the Navy Cross, the Distinguished Service Cross and the Golden Kite, are far from complete. Undated awards are kept when the recipient was born between 1901 and 1928 or is recorded as serving in the war; a few pre-war or post-war awards may have slipped in.</p>
+  ${cites(['Wikidata, property P166 (award received), queried December 2026.', 'https://www.wikidata.org/wiki/Property:P166'])}`)}`;
+  $('#awb').innerHTML = bars(awards.map(a => ({n: a.n, v: cnt.get(a.id) || 0, c: awCol(a), h: '#awards/' + a.id})).sort((a, b) => b.v - a.v)); wireBars($('#awb'));
+  const keys = nats.map(c => ({k: c, n: cName(c), c: `var(${NATCOL[c] || '--inc'})`}));
+  colChart($('#awy'), yrs.map(y => Object.assign({x: y.x}, ...nats.map(c => ({[c]: sum(awards.filter(a => a.c === c), a => y[a.id])})))), keys, {label: 'Dated awards by year'});
+  const draw = () => { const q = snorm($('#awq').value), s = $('#aws').value;
+    sortable($('#awt'), rec.filter(r => (!s || r.a === s) && (!q || snorm([r.n, r.br, A[r.a].n].join(' ')).includes(q))), [{t: 'Recipient', k: 'n', h: awPerson}, {t: 'Award', f: r => A[r.a].n, h: r => `<a href="#awards/${r.a}">${esc(A[r.a].n)}</a>`}, {t: 'Date', k: 't0', h: r => r.d ? esc(dstr(r.t0)) : '—'}, {t: 'Country', f: r => r.c ? cName(r.c) : ''}, {t: 'Service', f: r => r.br || ''}], {sort: 0, dir: 1, per: 60}); };
+  for (const id of ['awq', 'aws']) $('#' + id).addEventListener('input', debounce(draw, 150));
+  draw();
+};
+
+/* the submarine war */
+async function loadSubs() { if (D.SB) return D.SB; const s = await getJSON('data/subs.json').catch(() => ({boats: [], aces: [], monthly: []}));
+  s.boats.forEach(b => { b.t0 = d2t(b.comm && b.comm.length >= 7 ? b.comm : null); b.tf = d2t(b.fd && b.fd.length >= 7 ? b.fd : null); });
+  s.byId = Object.fromEntries(s.boats.map(b => [b.id, b])); s.byName = Object.fromEntries(s.boats.map(b => [b.n, b])); return D.SB = s; }
+/* helpers other views can use: link a boat by name ("U-47", "USS Tang") or by fleet.json Wikidata id */
+const subHref = (s, n) => { const b = s?.byName[n] || s?.boats.find(x => x.fl === n); return b ? '#subs/' + b.id : null; };
+const SUBNAT = ['DEU', 'USA', 'GBR', 'ITA', 'JPN', 'FRA', 'SUN'];
+const FK = {sunk: 'Sunk', scuttled: 'Scuttled', missing: 'Missing', captured: 'Captured', surrendered: 'Surrendered', decommissioned: 'Paid off or survived', other: 'Other or not recorded'};
+const subCol = c => ['DEU', 'ITA', 'JPN'].includes(c) ? 'var(--x)' : 'var(--a)';
+function subMonthChart(box, M) {
+  box.classList.add('chartbox'); const W = box.clientWidth || 640, H = 320, m = {t: 14, r: 44, b: 26, l: 54}, mid0 = m.t + (H - m.t - m.b) * .64;
+  const x = d3.scaleBand().domain(M.map(r => r.m)).range([m.l, W - m.r]).padding(.12);
+  const yg = d3.scaleLinear().domain([0, d3.max(M, r => r.allied_lost_grt)]).nice().range([mid0, m.t]);
+  const yu = d3.scaleLinear().domain([0, d3.max(M, r => r.uboats_lost)]).nice().range([mid0, H - m.b]);
+  const yc = d3.scaleLinear().domain([0, d3.max(M, r => r.uboats_operational) || 1]).nice().range([mid0, m.t]);
+  const svg = d3.select(box).append('svg').attr('class', 'chart').attr('viewBox', `0 0 ${W} ${H}`).style('height', H + 'px').attr('role', 'img').attr('aria-label', 'Allied tonnage sunk by U-boats and U-boats lost, by month');
+  svg.append('g').selectAll('line').data(yg.ticks(4)).join('line').attr('class', 'gl').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yg).attr('y2', yg);
+  svg.append('g').selectAll('text').data(yg.ticks(4)).join('text').attr('x', m.l - 6).attr('y', d => yg(d) + 4).attr('text-anchor', 'end').text(d3.format('~s'));
+  svg.append('g').selectAll('text').data(yu.ticks(3).filter(d => d)).join('text').attr('x', m.l - 6).attr('y', d => yu(d) + 4).attr('text-anchor', 'end').text(d => d);
+  svg.append('g').selectAll('text').data(yc.ticks(4)).join('text').attr('x', W - m.r + 6).attr('y', d => yc(d) + 4).attr('fill', 'var(--ink)').attr('opacity', .6).text(d => d);
+  svg.append('g').selectAll('rect').data(M).join('rect').attr('x', r => x(r.m)).attr('width', x.bandwidth()).attr('y', r => yg(r.allied_lost_grt)).attr('height', r => mid0 - yg(r.allied_lost_grt)).attr('fill', 'var(--a)');
+  svg.append('g').selectAll('rect').data(M).join('rect').attr('x', r => x(r.m)).attr('width', x.bandwidth()).attr('y', mid0).attr('height', r => yu(r.uboats_lost) - mid0).attr('fill', 'var(--x)');
+  svg.append('path').attr('d', d3.line().x(r => x(r.m) + x.bandwidth() / 2).y(r => yc(r.uboats_operational))(M)).attr('fill', 'none').attr('stroke', 'var(--ink)').attr('stroke-width', 1.5).attr('stroke-dasharray', '4 3').attr('opacity', .7);
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', mid0).attr('y2', mid0).attr('stroke', 'var(--ink)');
+  svg.append('g').selectAll('text').data(M.filter(r => r.m.endsWith('-01'))).join('text').attr('x', r => x(r.m)).attr('y', H - 6).text(r => r.m.slice(0, 4));
+  svg.append('text').attr('x', m.l + 4).attr('y', m.t + 10).attr('font-size', 11).text('Allied tonnage sunk by U-boats (GRT)');
+  svg.append('text').attr('x', m.l + 4).attr('y', H - m.b - 4).attr('font-size', 11).text('U-boats lost');
+  const tip = chartTip(box);
+  svg.on('pointermove', ev => { const [px] = d3.pointer(ev); const r = M[Math.floor((px - m.l) / x.step())]; if (!r) { tip.hidden = true; return; }
+    placeTip(tip, box, (x(r.m) + x.bandwidth()) * box.clientWidth / W, 10, `<b>${MONTHS[+r.m.slice(5) - 1]} ${r.m.slice(0, 4)}</b><br>${fmt(r.allied_lost_ships)} ships sunk, ${fmt(r.allied_lost_grt)} GRT<br>${fmt(r.uboats_lost)} U-boats lost<br>${fmt(r.uboats_operational)} U-boats in commission<br>${r.uboats_lost ? fmt(r.allied_lost_grt / r.uboats_lost) + ' GRT sunk per U-boat lost' : 'No U-boats lost'}`); })
+    .on('pointerleave', () => tip.hidden = true);
+}
+VIEWS.subs = async (M, arg) => {
+  M.innerHTML = '<p class="loading band">Loading the submarine war…</p>';
+  const S = await loadSubs(), B = S.boats, MO = S.monthly; const sel = arg && S.byId[arg];
+  const de = B.filter(b => b.c === 'DEU'), deLost = de.filter(b => ['sunk', 'missing', 'captured'].includes(b.fk));
+  const yr = y => MO.filter(r => r.m.startsWith(y)); const peak = [...MO].sort((a, b) => b.allied_lost_grt - a.allied_lost_grt)[0];
+  const nat = SUBNAT.map(c => { const bs = B.filter(b => b.c === c); return {c, n: bs.length, lost: bs.filter(b => ['sunk', 'missing', 'captured', 'scuttled'].includes(b.fk)).length, grt: sum(bs, b => b.grt), sunk: sum(bs, b => b.sunk), pos: bs.filter(b => b.la != null).length}; }).filter(r => r.n);
+  const pts = B.filter(b => b.la != null);
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">The war under the sea</p><h2>${fmt(B.length)} submarines, from the U-boat packs to the American war on Japanese shipping</h2>
+  <p>Germany's U-boats came close to cutting Britain's lifeline in 1941 and 1942, and then lost the Battle of the Atlantic in a few weeks in May 1943. In the Pacific, American submarines sank most of Japan's merchant fleet. This page follows every boat it can: when it was commissioned, what it sank, who commanded it and how it was lost.</p>
+  ${figs([[fmt(de.length), 'German U-boats'], [fmt(deLost.length), 'U-boats sunk, missing or captured'], [fmtM(sum(MO, r => r.allied_lost_grt)), 'tons (GRT) of shipping sunk by U-boats'], [fmt(sum(MO, r => r.allied_lost_ships)), 'ships sunk by U-boats']], 'figs')}</div></section>
+  ${section('sbv', `${sel ? '<div id="sbd"></div>' : ''}
+  <h3>The Atlantic exchange, month by month</h3><div id="sbm"></div>${legend([{n: 'Allied tonnage sunk by U-boats', c: 'var(--a)'}, {n: 'U-boats lost', c: 'var(--x)'}, {n: 'U-boats in commission (dashed, right scale)', c: 'var(--ink)'}])}
+  <p class="note">The worst month was ${MONTHS[+peak.m.slice(5) - 1]} ${peak.m.slice(0, 4)}, when U-boats sank ${fmt(peak.allied_lost_ships)} ships of ${fmt(peak.allied_lost_grt)} tons. In May 1943 ${fmt(MO.find(r => r.m === '1943-05')?.uboats_lost)} U-boats were lost, and Dönitz pulled his packs out of the North Atlantic. Ships sunk counts every ship sunk or written off by U-boats in all seas, warships included; damaged ships are left out. "In commission" counts boats commissioned and not yet lost, including training boats, so it is far higher than the number at sea.</p>
+  <h3 class="mt-l">Where the boats were lost</h3><div id="sbmap" class="mapbox" style="aspect-ratio:2/1"></div><p class="note">${fmt(pts.length)} boats with a known loss position. Red-brown for Axis boats, blue for Allied. Click one for its story.</p>
+  <div class="two mt-l"><div><h3>The U-boat aces</h3><div id="sbace"></div><p class="note">Merchant tonnage sunk, as listed by Wikipedia from uboat.net. Warships and damaged ships are not counted.</p></div>
+  <div><h3>The deadliest boats</h3><div id="sbtop"></div><p class="note">German boats by ships sunk and written off; American boats by the postwar JANAC assessment, which is lower than wartime claims.</p></div></div>
+  <h3 class="mt-l">By navy</h3><div id="sbnat"></div>
+  <h3 class="mt-l">Every boat</h3><div class="ctl m-ctl"><input id="sbq" type="search" placeholder="Filter by boat, type or commander" aria-label="Filter boats"><select id="sbc" aria-label="Navy"><option value="">Every navy</option>${nat.map(r => `<option value="${r.c}">${esc(cName(r.c))} (${r.n})</option>`).join('')}</select><select id="sbf" aria-label="Fate"><option value="">Every fate</option>${Object.entries(FK).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div><div id="sbt"></div>
+  ${cites(['Wikipedia: List of German U-boats in World War II (1–599 and 600–4712); List of World War II U-boat commanders; List of submarines of World War II; List of most successful American submarines in World War II (JANAC figures); individual boat articles for patrols and loss positions', 'Wikidata: commissioning dates and positions', 'uboat.net (Guðmundur Helgason): Ships hit by U-boats, by month; Chart of U-boat losses 1939–1945', 'https://uboat.net/fates/losses/chart.htm'])}`)}`;
+  subMonthChart($('#sbm'), MO);
+  $('#sbace').innerHTML = bars(S.aces.slice(0, 15).map(a => ({n: a.n, v: a.grt, vt: fmt(a.grt) + ' GRT', c: 'var(--x)', h: a.boats?.[0] && S.byName[a.boats[0]] ? '#subs/' + S.byName[a.boats[0]].id : null, html: `${esc(a.n)} <small>${esc((a.boats || []).join(', '))}</small>`}))); wireBars($('#sbace'));
+  $('#sbtop').innerHTML = bars([...B].filter(b => b.grt).sort((a, b) => b.grt - a.grt).slice(0, 15).map(b => ({n: b.n, v: b.grt, vt: fmt(b.grt) + ' GRT', c: subCol(b.c), h: '#subs/' + b.id}))); wireBars($('#sbtop'));
+  const nt = $('#sbnat'); sortable(nt, nat, [{t: 'Navy', k: 'c', h: r => cLink(r.c), f: r => cName(r.c)}, {t: 'Boats listed', k: 'n', n: 1}, {t: 'Lost', k: 'lost', n: 1}, {t: 'Ships sunk (where known)', k: 'sunk', n: 1}, {t: 'Tonnage sunk (where known)', k: 'grt', n: 1}, {t: 'Loss positions', k: 'pos', n: 1}], {sort: 1, per: 20});
+  // map
+  const box = $('#sbmap'), bb = box.getBoundingClientRect(), W = bb.width || 900, H = bb.height || 450;
+  const proj = d3.geoNaturalEarth1().fitExtent([[0, 0], [W, H]], {type: 'MultiPoint', coordinates: [[-95, 72], [150, -40], [-60, -40], [160, 60]]}), path = d3.geoPath(proj);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;display:block;background:var(--sea)"><path d="${D.world ? path(D.landF ??= topojson.feature(D.world, D.world.objects.countries)) : ''}" fill="var(--land)" stroke="var(--line)" stroke-width=".5"/>${pts.map(b => { const p = proj([b.lo, b.la]); return p ? `<circle data-id="${b.id}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${b === sel ? 7 : 2.6 + Math.sqrt(b.grt || 0) / 120}" fill="${subCol(b.c)}" fill-opacity="${sel ? (b === sel ? 1 : .15) : .5}" stroke="${b === sel ? 'var(--ink)' : 'var(--bg)'}" stroke-width="${b === sel ? 2 : .4}" style="cursor:pointer"><title>${esc(b.n)}${b.fd ? ', ' + esc(b.fd) : ''}</title></circle>` : ''; }).join('')}</svg>`;
+  $$('#sbmap circle').forEach(c => c.onclick = () => go('subs/' + c.dataset.id));
+  if (sel) { const a = S.aces.filter(x => (x.boats || []).includes(sel.n));
+    $('#sbd').innerHTML = `<div class="mb-l"><p class="kick">${esc(cName(sel.c))} · ${esc(sel.type || 'submarine')}</p><h3>${esc(sel.n)}</h3>
+    <p>${sel.comm ? 'Commissioned ' + esc(sel.comm.length >= 10 ? dstr(d2t(sel.comm)) : sel.comm) + '. ' : ''}${sel.fate ? esc(sel.fate) + (sel.fd && !sel.fate.includes(sel.fd.slice(0, 4)) ? ', ' + esc(sel.fd.length >= 10 ? dstr(d2t(sel.fd)) : sel.fd) : '') + '.' : sel.fd ? 'Out of service ' + esc(sel.fd) + '.' : ''}${sel.la != null ? ` Lost at ${sel.la.toFixed(2)}, ${sel.lo.toFixed(2)}.` : ''}</p>
+    ${figs([[sel.sunk != null ? fmt(sel.sunk) : '—', 'ships sunk'], [sel.grt != null ? fmt(sel.grt) : '—', 'tons sunk (GRT and warship tons)'], [sel.pat != null ? fmt(sel.pat) : '—', 'patrols'], [sel.dam != null ? fmt(sel.dam) : '—', 'ships damaged']])}
+    ${sel.cmd ? `<p><b>Commanders:</b> ${sel.cmd.map(esc).join(', ')}</p>` : ''}${a.length ? `<p><b>Aces who commanded her:</b> ${a.map(x => `${esc(x.n)} (${fmt(x.grt)} GRT in all${x.kia ? ', killed in action' : ''})`).join('; ')}</p>` : ''}
+    <p class="note">${esc(sel.src)}${sel.v ? '' : ' (from memory, unchecked)'}</p>
+    <p>${wlink('https://en.wikipedia.org/wiki/' + encodeURIComponent(sel.w.replace(/ /g, '_')), 'Wikipedia ↗')}${sel.fd && sel.fd.length >= 10 ? ` · <a href="#war/${sel.fd}">See the day on the war map</a>` : ''} · <a href="#subs">All boats</a></p></div>`; }
+  const draw = () => { const q = snorm($('#sbq').value), c = $('#sbc').value, f = $('#sbf').value;
+    sortable($('#sbt'), B.filter(b => (!c || b.c === c) && (!f || b.fk === f) && (!q || snorm([b.n, b.type, ...(b.cmd || [])].join(' ')).includes(q))), [
+      {t: 'Boat', k: 'n', h: b => `<a href="#subs/${b.id}">${esc(b.n)}</a>`, f: b => b.n.replace(/\d+/, d => d.padStart(5, '0'))}, {t: 'Navy', f: b => cName(b.c)}, {t: 'Type', k: 'type'},
+      {t: 'Commissioned', k: 'comm'}, {t: 'Fate', f: b => FK[b.fk] || ''}, {t: 'Date', k: 'fd'}, {t: 'Ships sunk', k: 'sunk', n: 1}, {t: 'Tonnage', k: 'grt', n: 1}, {t: 'Patrols', k: 'pat', n: 1}],
+      {sort: 7, href: b => '#subs/' + b.id, per: 60, csv: 'submarines'}); };
+  for (const id of ['sbq', 'sbc', 'sbf']) $('#' + id).addEventListener('input', debounce(draw, 120));
+  draw();
+  if (sel) $('#sbd').scrollIntoView({block: 'start'});
+};
+
+/* casualties over time, civilian deaths by city, and air aces */
+async function loadCas() { return D.cas ??= await getJSON('data/casualties.json'); }
+async function loadAces() { return D.aces ??= await getJSON('data/aces.json'); }
+const CAUSEC = {bombing: ['Bombing', '--sk'], atomic: ['Atomic bomb', '--red'], siege: ['Siege and famine', '--wnd'], massacre: ['Massacre', '--camp'], battle: ['Battle for the city', '--cat4']};
+const FATE = {KIA: 'Killed in action', KIFA: 'Killed in a flying accident', MIA: 'Missing in action', POW: 'Taken prisoner', Survived: 'Survived the war'};
+const wikiU = t => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(String(t).replace(/ /g, '_'));
+// Link to an ace: the person page when the site has one, otherwise Wikipedia. Other views may call this.
+function aceLink(a) { const id = slug(a.w || a.n); if (D.PI?.[id]) return `<a href="#person/${id}">${esc(a.n)}</a>`; if (D.PI?.[slug(a.n)]) return `<a href="#person/${slug(a.n)}">${esc(a.n)}</a>`; return a.w ? `<a href="${esc(wikiU(a.w))}" target="_blank" rel="noopener">${esc(a.n)}</a>` : esc(a.n); }
+// Civilian deaths in a city, for other views: casualtiesFor('Hamburg') -> [{n, dead, cause, d, src}]
+async function casualtiesFor(q) { const C = await loadCas(); const k = slug(q); return C.cities.filter(c => slug(c.n).includes(k)); }
+
+VIEWS.casualties = async (M, arg) => {
+  M.innerHTML = '<p class="loading band">Loading casualty figures…</p>';
+  const C = await loadCas(); const cs = [...C.cities].sort((a, b) => mid(b.dead) - mid(a.dead)); const sel = arg && cs.find(c => slug(c.n) === arg);
+  const yr = c => C.byYear.filter(r => r.c === c).sort((a, b) => a.y - b.y);
+  const deM = C.monthly.filter(r => r.c === 'DEU' && r.kind === 'dead').sort((a, b) => a.m < b.m ? -1 : 1);
+  const okw = C.monthly.filter(r => r.c === 'DEU' && r.kind.startsWith('okw-'));
+  const suQ = [...new Set(C.monthly.filter(r => r.c === 'SUN').map(r => r.m))].sort().map(m => ({x: m.slice(0, 4) + ' Q' + ((+m.slice(5) + 2) / 3), ir: C.monthly.find(r => r.c === 'SUN' && r.m === m && r.kind === 'irrecoverable')?.v, wd: C.monthly.find(r => r.c === 'SUN' && r.m === m && r.kind === 'wounded-sick')?.v}));
+  const fronts = [...new Set(C.byFront.map(r => r.c))];
+  const peak = deM.reduce((a, b) => b.v > a.v ? b : a, deM[0]);
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">Losses over time</p><h2>When and where the dead fell</h2>
+  <p>The country totals on the <a href="#losses">losses page</a> hide when the killing happened. Here are the German and Soviet military dead year by year and month by month, as their own archives counted them; Japan's dead by the place they died; and the civilian toll in the cities that were bombed, besieged or massacred.</p>
+  ${figs([[fmt(peak?.v), `German military dead in ${MONTHS[+peak?.m.slice(5) - 1]} ${peak?.m.slice(0, 4)}, the worst month`], [fmtM(sum(yr('SUN').filter(r => r.y === 1941), r => r.mil)), 'Soviet irrecoverable losses in the six months of 1941'], [fmt(C.byFront.find(r => r.c === 'JPN' && /Philippines/.test(r.front))?.mil), 'Japanese servicemen died in the Philippines'], [cs.length, 'cities with civilian tolls']], 'figs')}</div></section>
+  ${section('csv', `<h3>Military dead by year</h3><div class="two"><div><h4>Germany (Overmans)</h4><div id="cyDEU"></div></div><div><h4>Soviet Union (Krivosheev)</h4><div id="cySUN"></div></div></div>
+  <p class="note">German figures are Rüdiger Overmans's count of dead from all causes by year of death, including prisoners who died in captivity after the war. Soviet figures are the sums of Krivosheev's quarterly field reports of irrecoverable losses (killed, died of wounds and disease, missing and captured), before missing men later re-conscripted and prisoners who came home are taken off; the net total is 8,668,400.</p>
+  <h3 class="mt-l">Germany, month by month</h3><div id="cmDEU"></div>${legend([{n: 'Dead, all causes (Overmans)', c: 'var(--x)'}, {n: 'Dead reported by the OKW at the time', c: 'var(--inc)'}])}<p class="note">The OKW's own reports, compiled during the war, fell further and further behind the real toll; Overmans worked from the personnel records after the war. The spikes are Stalingrad (January 1943), the collapse of Army Group Centre and the battle of Normandy (summer 1944) and the last battles of 1945.</p>
+  <h3 class="mt-l">Soviet Union, quarter by quarter</h3><div id="cqSUN"></div>${legend([{n: 'Irrecoverable losses', c: 'var(--red)'}, {n: 'Wounded and sick', c: 'var(--wnd)'}])}
+  <h3 class="mt-l">Where they died</h3><div class="ctl m-ctl"><select id="cfr" aria-label="Country">${fronts.map(c => `<option value="${c}">${esc(cName(c))}</option>`).join('')}</select></div><div id="cfront"></div><p class="note" id="cfrn"></p>
+  <h3 class="mt-l">Killed and missing by branch of service</h3><div class="ctl m-ctl"><select id="cbr" aria-label="Country">${[...new Set(C.branch.map(r => r.c))].map(c => `<option value="${c}">${esc(cName(c))}</option>`).join('')}</select></div><div id="cbranch"></div>
+  <h3 class="mt-l">Civilian dead in the cities</h3><div id="cmap" class="mapbox" style="aspect-ratio:2/1"></div>${legend(Object.values(CAUSEC).map(([n, c]) => ({n, c: `var(${c})`})))}<p class="note">Circles are sized by the midpoint of the range. Click one for details.</p><div id="cdet" class="mt-m"></div>
+  <div class="two mt-l"><div><h3>The deadliest</h3><div id="ctop"></div></div><div><h3>Every city</h3><div id="ctab"></div></div></div>
+  ${cites([...new Set([...C.byYear, ...C.byFront, ...C.monthly].map(r => r.src.replace(/ \(sum of.*$/, ''))), 'Civilian tolls: the infoboxes of the Wikipedia article on each raid, siege or massacre (December 2026), or the standard estimates where marked.'])}`)}`;
+  for (const c of ['DEU', 'SUN']) colChart($('#cy' + c), yr(c).map(r => ({x: String(r.y), v: r.mil})), [{k: 'v', n: 'Military dead', c: c === 'DEU' ? 'var(--x)' : 'var(--red)'}], {h: 200});
+  const okwD = Object.fromEntries(okw.filter(r => r.kind === 'okw-dead').map(r => [r.m, r.v]));
+  lineChart($('#cmDEU'), deM.map(r => r.m), [{n: 'Overmans', c: 'var(--x)', v: deM.map(r => r.v)}, {n: 'OKW reports', c: 'var(--inc)', v: deM.map(r => okwD[r.m] ?? null)}], {xf: (m, full) => full ? MONTHS[+m.slice(5) - 1] + ' ' + m.slice(0, 4) : m.slice(5) === '01' ? m.slice(0, 4) : '', every: 1});
+  colChart($('#cqSUN'), suQ, [{k: 'ir', n: 'Irrecoverable', c: 'var(--red)'}, {k: 'wd', n: 'Wounded and sick', c: 'var(--wnd)'}], {xf: (x, full) => full ? x : x.endsWith('Q1') || x === '1941 Q3' ? x.slice(0, 4) : '', every: 1});
+  const drawFront = () => { const c = $('#cfr').value; const rs = C.byFront.filter(r => r.c === c).sort((a, b) => b.mil - a.mil);
+    $('#cfront').innerHTML = bars(rs.map(r => ({n: r.front, v: r.mil, segs: r.army != null ? [[r.army, 'var(--cat4)'], [r.navy, 'var(--u)']] : null, c: c === 'DEU' ? 'var(--x)' : 'var(--red)'})));
+    $('#cfrn').textContent = (rs[0]?.army != null ? 'Army (brown) and navy (blue) dead. ' : '') + 'Total ' + fmt(sum(rs, r => r.mil)) + '. Source: ' + (rs[0]?.src || ''); };
+  $('#cfr').onchange = drawFront; drawFront();
+  const drawBr = () => { const rs = C.branch.filter(r => r.c === $('#cbr').value); $('#cbranch').innerHTML = bars(rs.map(r => ({n: r.b, v: hi(r.dead), vt: fmt(r.dead), c: /total/i.test(r.b) ? 'var(--ink)' : 'var(--red)'}))); };
+  $('#cbr').onchange = drawBr; drawBr();
+  const box = $('#cmap'), bb = box.getBoundingClientRect(), W = bb.width || 900, H = bb.height || 450;
+  const proj = d3.geoNaturalEarth1().rotate([-60, 0]).fitExtent([[0, 0], [W, H]], {type: 'MultiPoint', coordinates: [[-12, 60], [150, -15], [140, 45]]}), path = d3.geoPath(proj);
+  const rr = d3.scaleSqrt().domain([0, d3.max(cs, c => mid(c.dead))]).range([3, 34]); const col = c => `var(${CAUSEC[c.cause][1]})`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;display:block;background:var(--sea)">${D.world ? `<path d="${path(D.landF ??= topojson.feature(D.world, D.world.objects.countries))}" fill="var(--land)" stroke="var(--line)" stroke-width=".5"/>` : ''}${cs.map(c => { const p = proj([c.lo, c.la]); return p ? `<circle data-id="${slug(c.n)}" cx="${p[0]}" cy="${p[1]}" r="${rr(mid(c.dead))}" fill="${col(c)}" fill-opacity="${sel ? (c === sel ? .9 : .15) : .45}" stroke="${c === sel ? 'var(--ink)' : 'var(--bg)'}" stroke-width="${c === sel ? 2 : .6}" style="cursor:pointer"><title>${esc(c.n)}: ${fmt(c.dead)} dead</title></circle>` : ''; }).join('')}</svg>`;
+  $$('#cmap circle').forEach(c => c.onclick = () => go('casualties/' + c.dataset.id));
+  if (sel) { $('#cdet').innerHTML = `<h3>${esc(sel.n)}</h3><p class="note">${cLink(sel.c)} · ${esc(CAUSEC[sel.cause][0])} · from ${esc(dstr(d2t(sel.d)))}</p>${figs([[fmt(sel.dead), 'civilians killed']])}<p class="note">${esc(sel.src)}${sel.v ? '' : ' (not checked against a fetched source)'}. ${wlink(sel.wiki, 'Wikipedia ↗')}</p>`; $('#cdet').scrollIntoView({block: 'center'}); }
+  $('#ctop').innerHTML = bars(cs.slice(0, 16).map(c => ({n: c.n, v: mid(c.dead), vt: fmt(c.dead), c: col(c), h: '#casualties/' + slug(c.n)}))); wireBars($('#ctop'));
+  sortable($('#ctab'), cs, [{t: 'City', k: 'n', h: c => `<a href="#casualties/${slug(c.n)}">${esc(c.n)}</a>`}, {t: 'Cause', f: c => CAUSEC[c.cause][0]}, {t: 'From', k: 'd', h: c => esc(dshort(d2t(c.d)))}, {t: 'Dead', n: 1, f: c => mid(c.dead), h: c => fmt(c.dead)}], {sort: 3, per: 40, href: c => '#casualties/' + slug(c.n), csv: 'ww2-civilian-dead-by-city'});
+};
+
+VIEWS.aces = async (M, arg) => {
+  M.innerHTML = '<p class="loading band">Loading aces…</p>';
+  const [A] = await Promise.all([loadAces(), loadPeople().catch(() => {})]); const all = A.aces;
+  const nat = d3.rollups(all, v => v.length, a => a.c).sort((a, b) => d3.max(all.filter(x => x.c === b[0]), x => x.kills) - d3.max(all.filter(x => x.c === a[0]), x => x.kills));
+  const f = arg && nat.some(([c]) => c === arg) ? arg : '';
+  const top1 = nat.map(([c]) => all.filter(a => a.c === c).sort((a, b) => b.kills - a.kills)[0]);
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">The air war</p><h2>The aces: ${fmt(all.length)} fighter pilots from ${nat.length} nations</h2>
+  <p>An ace shot down five or more enemy aircraft. The Germans, fighting for years on end against huge numbers on the Eastern Front, ran up totals no Allied pilot came near: more than a hundred Luftwaffe pilots claimed over a hundred victories. Allied pilots flew a tour and went home to teach. Claims were counted differently by every air force and are disputed; these are the totals the standard lists give.</p>
+  ${figs([[fmt(all[0].kills), esc(all[0].n) + ', the highest-scoring ace in history'], [all.filter(a => a.kills >= 100).length, 'pilots here with 100 or more'], [fmt(top1.find(a => a.c === 'SUN')?.kills), 'for ' + esc(top1.find(a => a.c === 'SUN')?.n || '') + ', the top Allied ace'], [fmt(top1.find(a => a.c === 'USA')?.kills), 'for ' + esc(top1.find(a => a.c === 'USA')?.n || '') + ', the top American']], 'figs')}</div></section>
+  ${section('acv', `<div class="ctl m-ctl"><select id="acn" aria-label="Nation"><option value="">Every nation</option>${nat.map(([c, n]) => `<option value="${c}"${c === f ? ' selected' : ''}>${esc(cName(c))} (${n})</option>`).join('')}</select><input id="acq" type="search" placeholder="Filter by name, unit or aircraft" aria-label="Filter aces"></div>
+  <div class="two"><div><h3 id="act">Top aces</h3><div id="actop"></div></div><div><h3>How many victories</h3><div id="achist"></div><p class="note">Number of aces in each band of victories, for the nation chosen.</p><h3 class="mt-l">Each nation's top ace</h3><div id="acnat"></div></div></div>
+  <div class="two mt-l"><div><h3>Air force strength</h3><div id="acstr"></div><div id="acstrl"></div><p class="note">Strength is counted differently in every source: the whole inventory (trainers and transports too), combat aircraft only, or operational first-line machines. Only figures with a clear definition are shown; the aircraft each country built are on the <a href="#air">air war page</a>.</p></div><div><h3>Soviet aircraft lost each year</h3><div id="acloss"></div><p class="note">Combat and non-combat losses (Krivosheev); not checked against a fetched source.</p></div></div>
+  <h3 class="mt-l">Every ace</h3><div id="actab"></div>
+  ${cites([...new Set(all.map(a => a.src))].sort().concat([...new Set([...A.strength, ...A.losses].map(r => r.src))]))}`)}`;
+  const tm = all.filter(a => a.v === 0).length;
+  const draw = () => { const c = $('#acn').value, q = $('#acq').value.trim().toLowerCase();
+    const rs = all.filter(a => (!c || a.c === c) && (!q || [a.n, a.unit, a.ac].some(s => s && s.toLowerCase().includes(q))));
+    $('#act').textContent = c ? `The top aces of ${cName(c)}` : 'The top aces of the war';
+    $('#actop').innerHTML = bars(rs.slice(0, 25).map(a => ({n: a.n, html: aceLink(a) + (c ? '' : ` <span class="note">${esc(cName(a.c))}</span>`), v: a.kills, vt: String(a.kills), c: natCol(a.c, 0)})));
+    const B = [[5, 10], [10, 20], [20, 40], [40, 70], [70, 100], [100, 150], [150, 200], [200, 400]];
+    $('#achist').innerHTML = ''; colChart($('#achist'), B.map(([a, b]) => ({x: b >= 400 ? a + '+' : a + '–' + (b - 1), v: rs.filter(r => r.kills >= a && r.kills < b).length})), [{k: 'v', n: 'Aces', c: c ? natCol(c, 0) : 'var(--sk)'}], {h: 200, every: 1});
+    $('#actab').innerHTML = ''; $$('.csvb', $('#actab').parentNode).forEach(b => b.remove());
+    sortable($('#actab'), rs, [{t: 'Pilot', k: 'n', h: aceLink}, {t: 'Nation', f: a => cName(a.c)}, {t: 'Victories', n: 1, k: 'kills'}, {t: 'Unit or service', k: 'unit'}, {t: 'Aircraft', k: 'ac'}, {t: 'Fate', f: a => FATE[a.fate] || ''}], {sort: 2, per: 50, csv: 'ww2-aces'});
+    history.replaceState(null, '', '#aces' + (c ? '/' + c : '')); };
+  $('#acn').onchange = draw; $('#acq').oninput = debounce(draw); draw();
+  $('#acnat').innerHTML = bars(top1.map(a => ({n: a.n, html: aceLink(a) + ` <span class="note">${esc(cName(a.c))}</span>`, v: a.kills, vt: String(a.kills), c: natCol(a.c, 0)})));
+  const yrs = d3.range(1939, 1946), S = d3.groups(A.strength, r => r.c + '|' + r.kind).filter(([, v]) => v.length > 1);
+  const KN = {inventory: 'all aircraft', combat: 'combat aircraft', operational: 'operational', 'first-line': 'first-line'};
+  lineChart($('#acstr'), yrs, S.map(([k, v], i) => ({n: cName(v[0].c) + ', ' + KN[v[0].kind], c: i ? 'var(--cat1)' : natCol(v[0].c, i), v: yrs.map(y => v.find(r => r.y === y)?.v ?? null)})), {h: 220});
+  $('#acstrl').innerHTML = legend(S.map(([k, v], i) => ({n: cName(v[0].c) + ', ' + KN[v[0].kind], c: i ? 'var(--cat1)' : natCol(v[0].c, i)}))) + `<p class="note">Single readings: ${A.strength.filter(r => !S.some(([k]) => k === r.c + '|' + r.kind)).map(r => `${esc(cName(r.c))} ${r.y}, ${fmt(r.v)} ${KN[r.kind]}${r.ok ? '' : ' (approximate)'}`).join('; ')}.</p>`;
+  colChart($('#acloss'), A.losses.map(r => ({x: String(r.y), v: r.v})), [{k: 'v', n: 'Aircraft lost', c: 'var(--red)'}], {h: 200});
+  if (tm) $('#actab').insertAdjacentHTML('beforebegin', `<p class="note">${tm} pilots (the leading German aces, whom the fetched list does not total, and the French) are entered from the standard references and not checked against a fetched source.</p>`);
+};
+
+/* home fronts, intelligence and deception, documents and photographs */
+const loadHomefront = () => D.HF ??= getJSON('data/homefront.json');
+const loadIntel = () => D.INT ??= getJSON('data/intel.json').then(d => d.items.map(x => ({...x, t0: d2t(x.d), t1: d2t(x.e) ?? d2t(x.d)})));
+const loadDocs = () => D.DOC ??= getJSON('data/documents.json').then(d => ({...d, docs: d.docs.map(x => ({...x, t0: d2t(x.d)}))}));
+const SOC_C = ['GBR', 'DEU', 'SUN', 'JPN', 'USA'];
+function lightbox(p) {
+  let L = $('#soclb'); if (!L) { L = document.createElement('div'); L.id = 'soclb'; L.className = 'soc-lb'; document.body.append(L); L.onclick = e => { if (e.target === L || e.target.closest('.soc-x')) L.hidden = true; }; document.addEventListener('keydown', e => { if (e.key === 'Escape') L.hidden = true; }); }
+  L.innerHTML = `<figure><button class="soc-x" aria-label="Close">×</button><img src="${esc(p.thumb.replace(/\/400px-/, '/1024px-'))}" onerror="this.onerror=null;this.src='${esc(p.thumb)}'" alt="${esc(p.desc || p.f)}"><figcaption><b>${esc(p.art || p.desc || p.f)}</b>${p.art && p.desc ? `<br>${esc(p.desc)}` : ''}<br><span class="note">${esc([p.d || p.y, p.by, p.lic].filter(Boolean).join(' · '))} · <a href="${esc(p.url)}" target="_blank" rel="noopener">Wikimedia Commons ↗</a>${p.w ? ` · <a href="${esc(p.w)}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ''}</span></figcaption></figure>`;
+  L.hidden = false;
+}
+const socGrid = (list, cap) => `<div class="soc-grid">${list.map((p, i) => `<button class="soc-ph" data-i="${i}" title="${esc(p.desc || p.f)}"><img loading="lazy" src="${esc(p.thumb)}" alt="${esc(p.desc || p.f)}"><span>${cap(p)}</span></button>`).join('')}</div>`;
+const wireGrid = (el, list) => $$('.soc-ph', el).forEach(b => b.onclick = () => lightbox(list[+b.dataset.i]));
+function socWorld(box, pts, opt) {
+  const bb = box.getBoundingClientRect(), W = bb.width, H = bb.height;
+  const proj = d3.geoNaturalEarth1().fitExtent([[4, 4], [W - 4, H - 4]], {type: 'Sphere'}), path = d3.geoPath(proj);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;display:block;background:var(--sea)"><path d="${path(D.landF ??= topojson.feature(D.world, D.world.objects.countries))}" fill="var(--land)" stroke="var(--line)" stroke-width=".5"/>${pts.map(p => { const q = proj([p.lo, p.la]); return q ? `<circle data-id="${p.id}" cx="${q[0]}" cy="${q[1]}" r="${opt.r(p)}" fill="${opt.c(p)}" fill-opacity="${opt.sel ? (p.id === opt.sel ? .95 : .2) : .6}" stroke="${p.id === opt.sel ? 'var(--ink)' : 'var(--bg)'}" stroke-width="${p.id === opt.sel ? 2 : .8}" style="cursor:pointer"><title>${esc(opt.t(p))}</title></circle>` : ''; }).join('')}</svg>`;
+  $$('circle', box).forEach(c => c.onclick = () => opt.click(c.dataset.id));
+}
+
+VIEWS.homefront = async (M, arg) => {
+  M.innerHTML = '<p class="loading band">Loading home fronts…</p>';
+  const H = await loadHomefront();
+  const totI = sum(H.internTotals, x => x.v);
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">Home fronts</p><h2>Ration books, call-up papers and camps behind the wire</h2>
+  <p>Total war reached every kitchen and factory. Governments rationed food, called up tens of millions of men, drew women into work on a scale never seen before, moved children and whole industries out of danger, and locked up people they decided were enemies.</p>
+  ${figs([[fmtM(sum(H.mob, m => mid(m.n)) * 1e6), 'men and women mobilised by the countries shown'], [H.women.find(w => w.c === 'SUN').b + '%', 'of Soviet civilian workers were women by 1943'], [fmt(totI), 'civilians interned in four Allied countries'], [H.posters.length, 'posters from seven countries']], 'figs')}</div></section>
+  ${section('hfr', `<h3>What a ration bought</h3><div class="ctl"><select id="hfk" aria-label="Item">${[['kcal', 'Calories a day (average intake)'], ['meat', 'Meat, grams a week'], ['fat', 'Fats, grams a week'], ['sugar', 'Sugar, grams a week'], ['bread', 'Bread or staple grain, grams a week']].map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></div>
+  <div id="hfch"></div>${legend(SOC_C.map((c, i) => ({n: cName(c), c: natCol(c, i)})))}<p class="note">Ordinary adult civilian; heavy workers, soldiers and children got different rations. A missing bar means the item was not rationed or the figure is unknown. Britain never rationed bread during the war, and the US ration was generous by any standard. Soviet ration cards often could not be honoured.</p>
+  <div id="hfnotes" class="note"></div>
+  <h3 class="mt-l">Bread in the Soviet Union and besieged Leningrad</h3><div id="hfsg"></div><p class="note">Grams of bread a week. In Leningrad in November 1941 most people got 125 g a day, mixed with sawdust and cellulose.</p>
+  ${cites([H.src.rations])}`)}
+  ${section('hfm', `<div class="two"><div><h3>Who was called up</h3><p class="note">Men and women mobilised into the armed forces during the war, as a share of the 1939 population.</p><div id="hfmob"></div>${cites([H.src.mob])}</div>
+  <div><h3>Women in the workforce</h3><p class="note">Women as a share of the civilian labour force, before the war and at its height.</p><div id="hfw"></div>${legend([{n: 'About 1939', c: 'var(--inc)'}, {n: 'About 1944', c: 'var(--cat1)'}])}<div id="hfwn" class="note"></div>${cites([H.src.women])}</div></div>`)}
+  ${section('hfi', `<h3>Internment</h3><p>After Pearl Harbor the United States removed ${fmt(120000)} people of Japanese descent, two-thirds of them American citizens, from the West Coast to camps inland. Canada did the same to its Japanese Canadians; Britain and Australia interned 'enemy aliens', many of them refugees from Nazism.</p>
+  <div id="hfmap" class="mapbox" style="aspect-ratio:2/1"></div><p class="note">Circles sized by peak population. Click one for details.</p><div id="hfid" class="mt-m"></div>
+  <div class="mt-m">${bars(H.internTotals.map(x => ({n: x.n, v: x.v, c: 'var(--camp)'})))}</div><div id="hfit" class="mt-m"></div>${cites([H.src.intern])}`)}
+  ${section('hfe', `<h3>Evacuations</h3><div class="cards">${H.evac.map(e => `<div class="card" style="cursor:default"><h3>${esc(e.n)}</h3><p class="note">${esc(cName(e.c))} · ${esc(dRange(d2t(e.d), d2t(e.e)))} · ${fmt(e.people)} people</p><p>${esc(e.txt)}</p><p>${wlink(e.w, 'Wikipedia ↗')}</p></div>`).join('')}</div>${cites([H.src.evac])}`)}
+  ${section('hfp', `<h3>Posters</h3><div class="ctl"><select id="hfpc" aria-label="Country"><option value="">Every country</option>${[...new Set(H.posters.map(p => p.c))].map(c => `<option value="${c}">${esc(cName(c))}</option>`).join('')}</select></div><div id="hfpg"></div><p class="note">Click a poster to enlarge it. Years come from Commons metadata and are often approximate.</p>${cites([H.src.posters])}`)}`;
+  const yrs = d3.range(1939, 1946);
+  const drawR = () => { const k = $('#hfk').value, box = $('#hfch'); box.innerHTML = '';
+    const rows = yrs.map(y => Object.assign({x: String(y)}, ...SOC_C.map(c => { const r = H.rations.find(r => r.c === c && r.y === y); return {[c]: r ? mid(r[k]) : null}; }))).filter(r => SOC_C.some(c => r[c]));
+    colChart(box, rows, SOC_C.map((c, i) => ({k: c, n: cName(c), c: natCol(c, i)})), {group: 1, yf: d3.format(','), tf: v => v == null ? 'not rationed or unknown' : fmt(v) + (k === 'kcal' ? ' kcal' : ' g')});
+    $('#hfnotes').innerHTML = H.rations.filter(r => r.note).map(r => `<p><b>${esc(cName(r.c))} ${r.y}:</b> ${esc(r.note)}</p>`).join(''); };
+  $('#hfk').onchange = drawR; drawR();
+  $('#hfsg').innerHTML = bars(H.siege.map(s => ({n: s.n, v: s.bread, vt: fmt(s.bread) + ' g', c: /Leningrad/.test(s.n) ? 'var(--x)' : 'var(--red)'})));
+  $('#hfmob').innerHTML = bars([...H.mob].sort((a, b) => mid(b.n) / b.pop - mid(a.n) / a.pop).map((m, i) => ({n: cName(m.c), v: 100 * mid(m.n) / m.pop, vt: `${(100 * mid(m.n) / m.pop).toFixed(1)}%`, html: `${esc(cName(m.c))} <small class="note">${Array.isArray(m.n) ? m.n.join('–') : m.n}m</small>`, c: natCol(m.c, i), h: '#country/' + m.c})), {max: 25}); wireBars($('#hfmob'));
+  colChart($('#hfw'), H.women.map(w => ({x: cName(w.c), a: w.a, b: w.b})), [{k: 'a', n: 'About 1939', c: 'var(--inc)'}, {k: 'b', n: 'About 1944', c: 'var(--cat1)'}], {group: 1, ymax: 60, yf: v => v + '%', tf: v => v + '%', every: 1});
+  $('#hfwn').innerHTML = H.women.filter(w => w.note).map(w => `${esc(cName(w.c))}: ${esc(w.note)}.`).join(' ');
+  const IN = H.intern, sel = IN.find(x => x.id === arg), rr = d3.scaleSqrt([0, d3.max(IN, x => x.pop)], [3, 18]);
+  socWorld($('#hfmap'), IN, {extent: [[-125, 55], [150, -38], [-3, 56]], r: x => rr(x.pop), c: x => ({USA: 'var(--u)', CAN: 'var(--cat1)', GBR: 'var(--cat6)', AUS: 'var(--ex)'})[x.c] || 'var(--camp)', sel: sel?.id, t: x => `${x.n}: ${fmt(x.pop)}`, click: id => go('homefront/' + id)});
+  if (sel) { $('#hfid').innerHTML = `<h3>${esc(sel.n)}</h3><p class="note">${esc(sel.k)} · ${esc(cName(sel.c))} · ${esc(dRange(d2t(sel.d), d2t(sel.e)))} · peak ${fmt(sel.pop)}</p><p>${esc(sel.txt)}</p><p>${wlink(sel.w, 'Wikipedia ↗')}</p>`; $('#hfi').scrollIntoView(); }
+  sortable($('#hfit'), IN, [{t: 'Camp', k: 'n', h: x => `<a href="#homefront/${x.id}">${esc(x.n)}</a>`}, {t: 'Kind', k: 'k'}, {t: 'Country', f: x => cName(x.c)}, {t: 'Opened', k: 'd'}, {t: 'Closed', k: 'e'}, {t: 'Peak population', n: 1, k: 'pop', h: x => fmt(x.pop)}], {sort: 5});
+  const drawP = () => { const c = $('#hfpc').value, L = H.posters.filter(p => !c || p.c === c); $('#hfpg').innerHTML = socGrid(L, p => esc(cName(p.c)) + (p.y ? ' · ' + p.y : '')); wireGrid($('#hfpg'), L); };
+  $('#hfpc').onchange = drawP; drawP();
+};
+
+const INTK = {codebreaking: ['Codebreaking', 'var(--cat1)'], 'spy ring': ['Spies and spy rings', 'var(--x)'], deception: ['Deception', 'var(--cat4)'], agency: ['Agencies', 'var(--inc)']};
+VIEWS.intel = async (M, arg) => {
+  M.innerHTML = '<p class="loading band">Loading…</p>';
+  const R = await loadIntel(), sel = R.find(x => x.id === arg);
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">The secret war</p><h2>Codebreakers, spies and the art of deception</h2>
+  <p>Bletchley Park read Hitler's signals, American codebreakers found the Japanese fleet at Midway, a Soviet agent in Tokyo told Stalin Japan would not attack, and a dead man carrying fake letters sent German divisions to Greece. This is the war fought with ciphers, double agents, rubber tanks and radio noise.</p>
+  ${figs(Object.entries(INTK).map(([k, [n]]) => [R.filter(x => x.k === k).length, n.toLowerCase()]), 'figs')}</div></section>
+  ${section('intl', `<div id="intt"></div>${legend(Object.values(INTK).map(([n, c]) => ({n, c})))}<p class="note">Bars span the years an operation or network was active. Click one to read about it.</p><div id="intd" class="mt-m"></div>
+  ${Object.entries(INTK).map(([k, [n]]) => `<h3 class="mt-l">${n}</h3><div class="cards">${R.filter(x => x.k === k).sort((a, b) => a.t0 - b.t0).map(x => `<a class="card" id="int-${x.id}" href="#intel/${x.id}"${x === sel ? ' style="border-color:var(--sel)"' : ''}><h3>${esc(x.n)}</h3><p>${esc(cName(x.c))} · ${esc(dRange(x.t0, x.t1, {month: 1}))}</p></a>`).join('')}</div>`).join('')}
+  ${cites([R[0]?.src, 'Compiled for this site from standard histories; not checked line by line against a fetched source.'])}`)}`;
+  const box = $('#intt'), W = box.clientWidth || 800, lanes = Object.keys(INTK), rows = [];
+  const x = d3.scaleTime().domain([new Date(Date.UTC(1932, 0, 1))]).clamp(true).domain([new Date(Date.UTC(1932, 0, 1)), new Date(Date.UTC(1946, 0, 1))]).range([110, W - 10]);
+  const T = d => new Date(T0 + d * 864e5);
+  const items = [...R].sort((a, b) => a.t0 - b.t0).map(it => { const L = lanes.indexOf(it.k); rows[L] ??= []; let r = rows[L].findIndex(e => e < x(T(it.t0)) - 4); if (r < 0) { r = rows[L].length; rows[L].push(0); } rows[L][r] = Math.max(x(T(it.t1)), x(T(it.t0)) + 8); return {...it, L, r}; });
+  const off = lanes.map((_, i) => 20 + lanes.slice(0, i).reduce((s, l, j) => s + (rows[j]?.length || 1) * 12 + 14, 0)), Ht = off[lanes.length - 1] + (rows[lanes.length - 1]?.length || 1) * 12 + 24;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${Ht}" style="width:100%;height:${Ht}px" class="chart">${x.ticks(d3.timeYear.every(2)).map(t => `<line class="gl" x1="${x(t)}" x2="${x(t)}" y1="10" y2="${Ht - 16}"/><text x="${x(t)}" y="${Ht - 4}" text-anchor="middle">${t.getUTCFullYear()}</text>`).join('')}
+  ${lanes.map((l, i) => `<text x="0" y="${off[i] + 9}">${INTK[l][0]}</text>`).join('')}
+  ${items.map(it => { const x0 = x(T(it.t0)), x1 = Math.max(x(T(it.t1)), x0 + 6); return `<rect data-id="${it.id}" x="${x0}" y="${off[it.L] + it.r * 12}" width="${x1 - x0}" height="9" rx="3" fill="${INTK[it.k][1]}" opacity="${sel && sel !== R.find(z => z.id === it.id) ? .35 : 1}" style="cursor:pointer"><title>${esc(it.n)}: ${esc(dRange(it.t0, it.t1))}</title></rect>`; }).join('')}</svg>`;
+  $$('rect[data-id]', box).forEach(r => r.onclick = () => go('intel/' + r.dataset.id));
+  if (sel) { $('#intd').innerHTML = `<h3>${esc(sel.n)}</h3><p class="note">${esc(INTK[sel.k][0])} · ${cLink(sel.c)} · ${esc(dRange(sel.t0, sel.t1))}</p><p>${esc(sel.txt)}</p><p>${wlink(sel.w, 'Wikipedia ↗')}${sel.la != null ? ` · <a href="#war/${sel.d < '1937-07-07' ? '1937-07-07' : sel.d}">See the war on this date</a>` : ''}</p>`; }
+};
+
+const DOCK = {speech: 'Speeches and broadcasts', treaty: 'Treaties and declarations', order: 'Orders and directives'};
+VIEWS.documents = async (M, arg) => {
+  M.innerHTML = '<p class="loading band">Loading…</p>';
+  const {docs, photos} = await loadDocs(), sel = docs.find(x => x.id === arg);
+  const ths = Object.keys(TH).filter(t => photos.some(p => p.th === t));
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">Primary sources</p><h2>The words and pictures of the war</h2>
+  <p>The speeches that rallied nations, the pacts that started and ended the war, the orders that unleashed invasions and atrocities, and the photographs that fixed the war in memory.</p>
+  ${figs([[docs.filter(d => d.k === 'speech').length, 'speeches'], [docs.filter(d => d.k === 'treaty').length, 'treaties and declarations'], [docs.filter(d => d.k === 'order').length, 'orders'], [photos.length, 'photographs']], 'figs')}</div></section>
+  ${section('docd', `${Object.entries(DOCK).map(([k, n]) => `<h3 class="mt-l">${n}</h3><div class="soc-docs">${docs.filter(d => d.k === k).sort((a, b) => a.t0 - b.t0).map(d => `<article class="soc-doc${d === sel ? ' sel' : ''}" id="doc-${d.id}"><h4>${esc(d.n)}</h4><p class="note">${esc(dstr(d.t0))} · ${esc(d.place)} · ${esc(d.by)}</p><blockquote>${esc(d.q)}</blockquote><p>${esc(d.txt)}</p><p class="note">${wlink(d.w, 'Wikipedia ↗')}${d.ws ? ' · ' + wlink(d.ws, 'Full text on Wikisource ↗') : ''} · <a href="#war/${d.d < '1937-07-07' ? '1937-07-07' : d.d}">The war that day</a></p></article>`).join('')}</div>`).join('')}
+  ${cites([docs[0]?.src, 'Summaries written for this site; excerpts are the widely quoted English versions.'])}`)}
+  ${section('docp', `<h3>Photographs</h3><div class="ctl"><select id="dpth" aria-label="Theatre"><option value="">Every theatre</option>${ths.map(t => `<option value="${t}">${esc(TH[t] === 'Elsewhere' ? 'Politics and home fronts' : TH[t])}</option>`).join('')}</select><select id="dpy" aria-label="Year"><option value="">Every year</option>${[...new Set(photos.map(p => p.y))].sort().map(y => `<option>${y}</option>`).join('')}</select></div><div id="dpg"></div>
+  <p class="note">The lead photograph of each Wikipedia article, with its Commons description, author and licence. Click to enlarge.</p>${cites(['Wikimedia Commons and English Wikipedia (fetched via their APIs)'])}`)}`;
+  const draw = () => { const t = $('#dpth').value, y = $('#dpy').value; const L = photos.filter(p => (!t || p.th === t) && (!y || p.y == y)).sort((a, b) => a.y - b.y);
+    $('#dpg').innerHTML = (t ? [t] : ths).map(th => { const G = L.filter(p => p.th === th); return G.length ? `<h4 class="mt-m">${esc(TH[th] === 'Elsewhere' ? 'Politics and home fronts' : TH[th])}</h4>` + socGrid(G, p => esc(p.art) + ' · ' + p.y) : ''; }).join('');
+    $$('.soc-grid', $('#dpg')).forEach((g, i) => { const th = (t ? [t] : ths).filter(h => L.some(p => p.th === h))[i]; wireGrid(g, L.filter(p => p.th === th)); }); };
+  for (const id of ['dpth', 'dpy']) $('#' + id).onchange = draw; draw();
+  if (sel) $('#doc-' + sel.id)?.scrollIntoView({block: 'center'});
+};
+/* helpers other views can call: intelFor(battleId-ish words), docsOn(iso date) */
+async function docsOn(iso) { const {docs} = await loadDocs(); return docs.filter(d => d.d === iso); }
+async function intelAt(t) { const R = await loadIntel(); return R.filter(x => x.t0 <= t && x.t1 >= t); }
+
+/* occupation, resistance, reprisals, Holocaust detail; prisoners of war */
+async function loadOcc() { return D.occ ??= await getJSON('data/occupation.json'); }
+async function loadPows() { return D.pows ??= await getJSON('data/pows.json'); }
+const REGK = {A: 'Annexed', O: 'Military occupation', C: 'Client state', P: 'Puppet government'};
+const REGC = {A: 'var(--x)', O: 'var(--axl)', C: 'var(--sk)', P: 'var(--camp)'};
+const oDate = (a, b) => dRange(d2t(a), b ? d2t(b) : null);
+const oWiki = r => r.w ? `<a href="${esc(r.w)}" target="_blank" rel="noopener">Wikipedia ↗</a>` : '';
+const oChk = r => r.v ? ' <span class="note" title="Figure checked against a fetched Wikipedia summary">✓</span>' : '';
+// svg point map; pts [{la, lo, r, c, n, h, op}], lines [{a:[lo,la], b:[lo,la], c, n}]
+function occMap(box, pts, lines = [], opt = {}) {
+  const W = box.clientWidth || 640, H = opt.h || Math.round(W * .55);
+  const all = [...pts.map(p => [p.lo, p.la]), ...lines.flatMap(l => [l.a, l.b])];
+  const proj = (opt.proj || d3.geoNaturalEarth1()).fitExtent([[10, 10], [W - 10, H - 10]], {type: 'MultiPoint', coordinates: opt.fit || all}), path = d3.geoPath(proj);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;background:var(--sea);border:1px solid var(--line);border-radius:6px">${D.world ? `<path d="${path(D.landF ??= topojson.feature(D.world, D.world.objects.countries))}" fill="var(--land)" stroke="var(--line)" stroke-width=".5"/>` : ''}
+  ${lines.map(l => { const a = proj(l.a), b = proj(l.b); return a && b ? `<path d="M${a}Q${(a[0] + b[0]) / 2},${Math.min(a[1], b[1]) - 25} ${b}" fill="none" stroke="${l.c}" stroke-width="2.5" stroke-dasharray="5 3" marker-end=""><title>${esc(l.n)}</title></path>` : ''; }).join('')}
+  ${pts.map(p => { const q = proj([p.lo, p.la]); return q ? `<circle cx="${q[0]}" cy="${q[1]}" r="${p.r}" fill="${p.c}" fill-opacity="${p.op ?? .55}" stroke="var(--bg)" stroke-width=".8"${p.h ? ` data-h="${esc(p.h)}" style="cursor:pointer"` : ''}><title>${esc(p.n)}</title></circle>` : ''; }).join('')}</svg>`;
+  $$('circle[data-h]', box).forEach(c => c.onclick = () => { const h = c.dataset.h; if (/^https?:/.test(h)) window.open(h, '_blank', 'noopener'); else location.hash = h; });
+}
+// gantt-like rows: [{label, segs:[{a,b,c,n}]}]
+function occGantt(box, rows, y0 = 1938, y1 = 1946) {
+  const W = box.clientWidth || 800, rh = 18, L = Math.min(260, W * .38), H = rows.length * rh + 26;
+  const x = d3.scaleUtc().domain([Date.UTC(y0, 0, 1), Date.UTC(y1, 0, 1)]).range([L, W - 8]);
+  const X = d => x(Math.max(Date.UTC(y0, 0, 1), Math.min(Date.UTC(y1, 0, 1), Date.parse(d))));
+  box.innerHTML = `<div class="scroll"><svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:560px;display:block;font-size:11px">
+  ${d3.range(y0, y1 + 1).map(y => `<line x1="${x(Date.UTC(y, 0, 1))}" x2="${x(Date.UTC(y, 0, 1))}" y1="0" y2="${H - 18}" stroke="var(--line)"/><text x="${x(Date.UTC(y, 0, 1))}" y="${H - 4}" text-anchor="middle" fill="var(--ink)" opacity=".7">${y}</text>`).join('')}
+  ${rows.map((r, i) => `<text x="${L - 6}" y="${i * rh + 13}" text-anchor="end" fill="var(--ink)">${esc(r.label.length > 44 ? r.label.slice(0, 42) + '…' : r.label)}</text>${r.segs.map(s => `<rect x="${X(s.a)}" y="${i * rh + 3}" width="${Math.max(2, X(s.b) - X(s.a))}" height="${rh - 6}" rx="2" fill="${s.c}"><title>${esc(s.n)}</title></rect>`).join('')}`).join('')}</svg></div>`;
+}
+
+VIEWS.occupation = async M => {
+  M.innerHTML = '<p class="loading band">Loading…</p>';
+  const O = await loadOcc(); const V = O.victims.slice().sort((a, b) => b.dead - a.dead);
+  const REP = O.reprisals, MAS = O.massacres;
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">Occupation and resistance</p><h2>Most of Europe and East Asia lived under Axis rule</h2>
+  <p>How each country was ruled after it fell, from outright annexation to puppet governments; the resistance movements that fought back and the reprisals that answered them; and the shootings and deportations that made up the Holocaust outside the killing centres. See also <a href="#holocaust">the Holocaust</a> and <a href="#pows">prisoners of war</a>.</p>
+  ${figs([[O.regimes.length, 'occupation regimes'], [O.resistance.length, 'resistance movements'], [REP.length, 'reprisals'], [fmt(sum(V, v => v.dead)), 'Jews murdered in the countries listed'], [fmt(O.reinhard.total), 'deported to the Reinhard camps by the end of 1942']], 'figs')}</div></section>
+  ${section('ocv', `<div class="two"><div><h3>Jews murdered, by country</h3><div id="ovd"></div></div><div><h3>Share of the pre-war Jewish population murdered</h3><div id="ovp"></div><p class="note">Estimates from Lucy Dawidowicz (1975); the Soviet republics are within their 1941 borders. Other estimates differ by up to a fifth.</p></div></div>
+  <h3 class="mt-l">Massacres and reprisals</h3><div id="omap"></div>${legend([{n: 'Holocaust mass shooting or pogrom', c: 'var(--camp)'}, {n: 'Reprisal against civilians or hostages', c: 'var(--red)'}])}<p class="note">Circles sized by the number killed; click one to read more. Sook Ching (Singapore) and the Manila massacre are in the table below but off this map.</p>
+  <div class="two mt-m"><div><h3>Mass shootings of the Holocaust</h3><div id="omas"></div></div><div><h3>Reprisals</h3><div id="orep"></div></div></div>
+  <h3 class="mt-l">Deportation transports</h3><p class="note">Jews deported from each country to the camps in the East, and how many came back.</p><div id="otr"></div>
+  <div class="two mt-l"><div><h3>Aktion Reinhard, arrivals to 31 December 1942</h3><div id="orh"></div><p class="note">From the Höfle telegram, an SS radio message decoded by British intelligence: ${fmt(O.reinhard.total)} in all.</p></div><div><h3>When the camps were liberated</h3><div id="olib"></div></div></div>
+  <h3 class="mt-l">Who ruled where</h3>${legend(Object.entries(REGK).map(([k, n]) => ({n, c: REGC[k]})))}<div id="ogantt"></div><p class="note">Hover a bar for the occupying power and dates. Manchukuo (1932) starts before the left edge.</p>
+  <h3 class="mt-l">Resistance movements</h3><div id="ores"></div>
+  ${cites(['Dawidowicz, The War Against the Jews (1975); Hilberg, The Destruction of the European Jews (2003); USHMM Holocaust Encyclopedia; Wikipedia articles linked from each row. A ✓ marks a figure checked against the Wikipedia summary; the rest are standard published figures compiled for this site.'])}`)}`;
+  $('#ovd').innerHTML = bars(V.map(v => ({n: v.n, v: v.dead, c: 'var(--camp)', h: v.c ? '#country/' + v.c : null}))); wireBars($('#ovd'));
+  $('#ovp').innerHTML = bars(V.slice().sort((a, b) => b.pct - a.pct).map(v => ({n: v.n, v: v.pct, vt: v.pct + '% of ' + fmt(v.pre), c: 'var(--camp)'})), {max: 100});
+  const rr = d3.scaleSqrt([0, 50000], [3, 24]).clamp(true), eu = [...MAS, ...REP].filter(r => r.lo > -12 && r.lo < 45);
+  occMap($('#omap'), [...MAS.map(m => ({...m, c: 'var(--camp)'})), ...REP.map(m => ({...m, c: 'var(--red)'}))].filter(r => r.lo < 45).sort((a, b) => mid(b.dead) - mid(a.dead)).map(r => ({la: r.la, lo: r.lo, r: rr(mid(r.dead) || 0), c: r.c, n: `${r.n}, ${oDate(r.d0, r.d1)}: ${fmt(r.dead)} killed`, h: r.w})), [], {fit: eu.map(r => [r.lo, r.la]), proj: d3.geoConicConformal().rotate([-15, 0]).parallels([40, 60]), h: 460});
+  sortable($('#omas'), MAS, [{t: 'Massacre', k: 'n', h: r => `<a href="${esc(r.w)}" target="_blank" rel="noopener" title="${esc(r.txt)}">${esc(r.n)}</a>`}, {t: 'Date', k: 'd0', h: r => esc(oDate(r.d0, r.d1))}, {t: 'Place', k: 'place'}, {t: 'Killed', n: 1, f: r => mid(r.dead), h: r => fmt(r.dead) + oChk(r)}], {sort: 1, dir: 1, csv: 'ww2-holocaust-shootings'});
+  sortable($('#orep'), REP, [{t: 'Reprisal', k: 'n', h: r => `<a href="${esc(r.w)}" target="_blank" rel="noopener" title="${esc(r.why + ' · ' + r.unit)}">${esc(r.n)}</a>`}, {t: 'Date', k: 'd0', h: r => esc(oDate(r.d0, r.d1))}, {t: 'Country', f: r => cName(r.c)}, {t: 'Killed', n: 1, f: r => mid(r.dead), h: r => fmt(r.dead) + oChk(r)}], {sort: 1, dir: 1, csv: 'ww2-reprisals'});
+  sortable($('#otr'), O.transports, [{t: 'From', k: 'n', h: r => `<a href="${esc(r.w)}" target="_blank" rel="noopener">${esc(r.n)}</a>`}, {t: 'Dates', k: 'd0', h: r => esc(oDate(r.d0, r.d1))}, {t: 'Leaving from', k: 'frm'}, {t: 'To', k: 'to'}, {t: 'Trains', n: 1, k: 'trains'}, {t: 'Deported', n: 1, f: r => mid(r.dep), h: r => fmt(r.dep) + oChk(r)}, {t: 'Survived', n: 1, k: 'surv'}], {sort: 5, csv: 'ww2-deportations'});
+  $('#orh').innerHTML = bars(O.reinhard.camps.map(c => ({n: c.n, v: c.v, c: 'var(--camp)'})));
+  $('#olib').innerHTML = `<div class="scroll"><table class="data"><tbody>${O.liberation.map(l => `<tr><td>${esc(dstr(d2t(l.d)))}</td><td>${l.q ? `<a href="#camp/${esc(l.q)}">${esc(l.n)}</a>` : esc(l.n)}</td><td>${esc(cName(l.by))}</td></tr>`).join('')}</tbody></table></div>`;
+  const byC = d3.groups(O.regimes, r => r.c);
+  occGantt($('#ogantt'), O.regimes.slice().sort((a, b) => byC.findIndex(g => g[0] === a.c) - byC.findIndex(g => g[0] === b.c) || a.d0.localeCompare(b.d0)).map(r => ({label: r.n, segs: [{a: r.d0, b: r.d1, c: REGC[r.k], n: `${r.n}: ${REGK[r.k]} by ${cName(r.by)}, ${oDate(r.d0, r.d1)}`}]})), 1938, 1946);
+  sortable($('#ores'), O.resistance, [{t: 'Movement', k: 'n', h: r => `<a href="${esc(r.w)}" target="_blank" rel="noopener" title="${esc(r.txt)}">${esc(r.n)}</a>`}, {t: 'Country', f: r => cName(r.c), h: r => cLink(r.c)}, {t: 'Active', k: 'd0', h: r => esc(dyr(d2t(r.d0)) + '–' + dyr(d2t(r.d1)))}, {t: 'Peak strength', n: 1, f: r => mid(r.peak), h: r => fmt(r.peak) + ' (' + r.py + ')' + oChk(r)}, {t: 'About', k: 'txt'}], {sort: 3, csv: 'ww2-resistance'});
+};
+
+VIEWS.pows = async M => {
+  M.innerHTML = '<p class="loading band">Loading…</p>';
+  const P = await loadPows(); const T = P.totals.map(t => ({...t, rate: t.died != null ? 100 * mid(t.died) / mid(t.taken) : null}));
+  const pair = t => `${cName(t.captive)} held by ${cName(t.captor)}`;
+  const sideC = c => ['DEU', 'JPN', 'ITA', 'FIN'].includes(c) ? 'var(--x)' : 'var(--a)';
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">Prisoners of war</p><h2>Whose prisoner you were decided whether you lived</h2>
+  <p>Allied soldiers taken by Germany mostly came home; Soviet soldiers taken by Germany mostly did not. Prisoners of Japan died at seven times the rate of those held by Germany, worked to death on railways and marched through jungle. Germans and Japanese held by the Soviet Union stayed for years.</p>
+  ${figs([[fmtM(mid(T[0].died)), 'Soviet prisoners died in German hands'], [Math.round(T[0].rate) + '%', 'of all Soviet prisoners'], [Math.round(T.find(t => t.captor === 'JPN' && t.captive === 'USA').rate) + '%', 'of Americans held by Japan died'], [Math.round(T.find(t => t.captor === 'DEU' && t.captive === 'USA').rate * 10) / 10 + '%', 'of Americans held by Germany died']], 'figs')}</div></section>
+  ${section('pwv', `<div class="two"><div><h3>Share of prisoners who died</h3><div id="pwr"></div><p class="note">Bar colour shows the captor: red-brown for the Axis and Finland, blue for the Allies. Where sources differ the midpoint is used.</p></div><div><h3>Prisoners taken and dead</h3><div id="pwn"></div>${legend([{n: 'Died', c: 'var(--red)'}, {n: 'Survived', c: 'var(--ex)'}])}</div></div>
+  <h3 class="mt-l">Camps and death marches</h3><div id="pwmap"></div>${legend([{n: 'Camp run by the Axis', c: 'var(--x)'}, {n: 'Camp run by the Allies', c: 'var(--a)'}, {n: 'Death march or forced-labour route', c: 'var(--red)'}])}
+  <h3 class="mt-l">Death marches</h3><div id="pwm"></div>
+  <h3 class="mt-l">Camps</h3><div id="pwc"></div>
+  <h3 class="mt-l">The totals</h3><div id="pwt"></div>
+  ${cites(['Streit, Keine Kameraden (1978); Krivosheev (1997); Overmans (2000); US Army, Battle Casualties and Non-battle Deaths (1953); Australian War Memorial; Tokyo war crimes tribunal; Wikipedia articles linked from each row. A ✓ marks a figure checked against the Wikipedia summary; the rest are standard published figures compiled for this site.'])}`)}`;
+  const R = T.filter(t => t.rate != null).sort((a, b) => b.rate - a.rate);
+  $('#pwr').innerHTML = bars(R.map(t => ({n: pair(t), v: t.rate, vt: t.rate.toFixed(t.rate < 5 ? 1 : 0) + '%', c: sideC(t.captor)})), {max: 100});
+  $('#pwn').innerHTML = bars(T.slice().sort((a, b) => mid(b.taken) - mid(a.taken)).map(t => ({n: pair(t), v: mid(t.taken), vt: fmt(t.taken) + (t.died != null ? ', ' + fmt(t.died) + ' died' : ''), segs: t.died != null ? [[mid(t.died), 'var(--red)'], [mid(t.taken) - mid(t.died), 'var(--ex)']] : [[mid(t.taken), 'var(--ex)']]})));
+  occMap($('#pwmap'), P.camps.map(c => ({la: c.la, lo: c.lo, r: 4 + Math.sqrt(c.held || 2000) / 40, c: sideC(c.by), op: .8, n: `${c.n}: ${CN(c.who)} prisoners held by ${CN(c.by)}`, h: c.w})), P.marches.map(m => ({a: [m.lo0, m.la0], b: [m.lo1, m.la1], c: 'var(--red)', n: `${m.n}, ${fmt(m.dead)} dead`})), {proj: d3.geoNaturalEarth1().rotate([-75, 0]), h: 420});
+  function CN(c) { return c ? cName(c) : 'Mixed'; }
+  $('#pwm').innerHTML = P.marches.map(m => `<div class="mt-m"><h4>${wlink(m.w, m.n)}</h4><p class="note">${esc(oDate(m.d, m.e))} · ${esc(m.frm)} to ${esc(m.to)} · ${fmt(m.dead)} dead${oChk(m)}</p><p>${esc(m.txt)}</p></div>`).join('');
+  sortable($('#pwc'), P.camps, [{t: 'Camp', k: 'n', h: c => `<a href="${esc(c.w)}" target="_blank" rel="noopener" title="${esc(c.txt)}">${esc(c.n)}</a>`}, {t: 'Run by', f: c => cName(c.by)}, {t: 'Prisoners mostly', f: c => CN(c.who)}, {t: 'Open', k: 'd0', h: c => esc(dyr(d2t(c.d0)) + '–' + dyr(d2t(c.d1)))}, {t: 'Held', n: 1, k: 'held', h: c => fmt(c.held) + oChk(c)}, {t: 'About', k: 'txt'}], {sort: 4, csv: 'ww2-pow-camps'});
+  sortable($('#pwt'), T, [{t: 'Prisoners', f: t => cName(t.captive)}, {t: 'Held by', f: t => cName(t.captor)}, {t: 'Taken', n: 1, f: t => mid(t.taken), h: t => fmt(t.taken)}, {t: 'Died', n: 1, f: t => mid(t.died), h: t => fmt(t.died)}, {t: 'Death rate', n: 1, k: 'rate', h: t => t.rate == null ? '—' : t.rate.toFixed(1) + '%'}, {t: 'Source', k: 'src'}], {sort: 4, csv: 'ww2-pow-totals'});
+};
+
+/* side-by-side comparisons, one force's whole war, and "on this day" */
+const CMP_DEF_B = ['battle-of-stalingrad', 'battle-of-kursk'], CMP_DEF_C = ['DEU', 'SUN'];
+const cmpDays = b => b.t0 == null ? null : (b.t1 ?? b.t0) - b.t0 + 1;
+/* mirrored bars: rows [{n, a, b, f?}] — a grows left, b grows right, each row on its own scale */
+function mirror(rows, ca = 'var(--cat1)', cb = 'var(--cat2)') {
+  rows = rows.filter(r => r.a != null || r.b != null);
+  if (!rows.length) return '<p class="note">No comparable figures recorded.</p>';
+  return `<div class="mir">${rows.map(r => { const a = mid(r.a), b = mid(r.b), mx = Math.max(a || 0, b || 0) || 1, f = r.f || fmt;
+    return `<div class="mr"><span class="vl">${r.a == null ? '—' : f(r.a)}</span><span class="mt l"><i style="width:${100 * (a || 0) / mx}%;background:${ca}"></i></span><b>${esc(r.n)}</b><span class="mt"><i style="width:${100 * (b || 0) / mx}%;background:${cb}"></i></span><span class="vr">${r.b == null ? '—' : f(r.b)}</span></div>`; }).join('')}</div>`;
+}
+const cmpPick = (id, lab, val, list) => `<div><label for="${id}">${esc(lab)}</label><input id="${id}" type="search" list="${id}l" value="${esc(val)}" placeholder="Type to search" autocomplete="off"><datalist id="${id}l">${list.map(x => `<option value="${esc(x)}">`).join('')}</datalist></div>`;
+const ratio = (x, y) => x && y ? (x / y >= 10 ? Math.round(x / y) : (x / y).toFixed(1)) + ' : 1' : '—';
+const pcf = v => v == null ? '—' : (+v).toFixed(v < 10 ? 1 : 0) + '%';
+
+VIEWS.compare = async (M, arg) => {
+  let [a, b] = (arg || '').split('/');
+  const isC = x => x && D.C[x], isB = x => x && D.BI[x];
+  const mode = isC(a) && isC(b) ? 'c' : 'b';
+  if (mode === 'b') { if (!isB(a)) a = CMP_DEF_B[0]; if (!isB(b)) b = CMP_DEF_B[1]; }
+  const head = `<section class="hero"><div class="wrap"><p class="kick">Compare</p><h2>Two ${mode === 'b' ? 'battles' : 'countries'}, side by side</h2><p>Pick any two ${mode === 'b' ? 'battles' : 'countries'} to set their dates, strengths, losses and results against each other. Each pair of bars shares a scale, so the longer bar is the bigger number.</p>
+  <p><a class="herobtn" href="#compare/${mode === 'b' ? CMP_DEF_C.join('/') : CMP_DEF_B.join('/')}">Compare ${mode === 'b' ? 'countries' : 'battles'} instead →</a></p></div></section>`;
+  if (mode === 'b') return cmpBattles(M, D.BI[a], D.BI[b], head);
+  return cmpCountries(M, D.C[a], D.C[b], head);
+};
+
+function cmpWire(names, map, a, b, path) {
+  const set = (k, v) => { const id = map[v]; if (!id) return; go('compare/' + (k ? [a, id] : [id, b]).join('/')); };
+  $('#cpa').onchange = e => set(0, e.target.value); $('#cpb').onchange = e => set(1, e.target.value);
+}
+
+function cmpBattles(M, A, B, head) {
+  const list = D.B.slice().sort((x, y) => (y.P - x.P) || x.n.localeCompare(y.n));
+  const lab = x => `${x.n} (${dyr(x.t0)})`; const map = Object.fromEntries(list.map(x => [lab(x), x.id]));
+  const losP = (x, s) => { const st = mid(s === 'A' ? x.strA : x.strX), l = bTot(x, s); return st && l ? Math.min(100, 100 * l / st) : null; };
+  const tot = x => (bTot(x, 'A') || 0) + (bTot(x, 'X') || 0) || null;
+  const row = (n, f) => `<tr><th scope="row">${esc(n)}</th><td>${f(A)}</td><td>${f(B)}</td></tr>`;
+  const ppl = l => (l || []).map(n => typeof personLink === 'function' ? personLink(n) : esc(n)).join(', ') || '—';
+  M.innerHTML = head + section('cmp', `<div class="cmpk">${cmpPick('cpa', 'First battle', lab(A), list.map(lab))}${cmpPick('cpb', 'Second battle', lab(B), list.map(lab))}</div>
+  <div class="tw mt-m"><table class="cmpt"><thead><tr><th></th><th>${bLink(A)}</th><th>${bLink(B)}</th></tr></thead><tbody>
+  ${row('Dates', x => esc(dRange(x.t0, x.t1)))}${row('Length', x => fmt(cmpDays(x)) + ' days')}${row('Theatre', x => esc(TH[x.th] || '—'))}${row('Campaign', x => x.camp ? `<a href="#campaign/${encodeURIComponent(x.camp)}">${esc(x.camp)}</a>` : '—')}
+  ${row('Result', x => badge(x.w) + (x.res ? `<br><span class="note">${esc(x.res)}</span>` : ''))}${row('Allies', x => (x.allies || []).map(cLink).join(', ') || '—')}${row('Axis', x => (x.axis || []).map(cLink).join(', ') || '—')}
+  ${row('Allied commanders', x => ppl(x.cA))}${row('Axis commanders', x => ppl(x.cX))}</tbody></table></div>
+  <div class="mirh"><span>${esc(A.n)}</span><span>${esc(B.n)}</span></div>
+  <h3 class="mt-m">Size and cost</h3>${mirror([{n: 'Days', a: cmpDays(A), b: cmpDays(B)}, {n: 'Allied strength', a: A.strA, b: B.strA}, {n: 'Axis strength', a: A.strX, b: B.strX}, {n: 'Allied tanks', a: A.tanksA, b: B.tanksA}, {n: 'Axis tanks', a: A.tanksX, b: B.tanksX}, {n: 'Allied aircraft', a: A.aircraftA, b: B.aircraftA}, {n: 'Axis aircraft', a: A.aircraftX, b: B.aircraftX}])}
+  <h3 class="mt-m">Losses</h3>${mirror([{n: 'Allied losses', a: bTot(A, 'A'), b: bTot(B, 'A')}, {n: 'Axis losses', a: bTot(A, 'X'), b: bTot(B, 'X')}, {n: 'Allied killed', a: A.losA?.k, b: B.losA?.k}, {n: 'Axis killed', a: A.losX?.k, b: B.losX?.k}, {n: 'Captured (Axis)', a: A.losX?.c, b: B.losX?.c}, {n: 'Civilians', a: A.civ, b: B.civ}, {n: 'All losses', a: tot(A), b: tot(B)}, {n: 'Losses per day', a: tot(A) && tot(A) / cmpDays(A), b: tot(B) && tot(B) / cmpDays(B)}])}
+  <h3 class="mt-m">Share of each army lost</h3>${mirror([{n: 'Allied', a: losP(A, 'A'), b: losP(B, 'A'), f: pcf}, {n: 'Axis', a: losP(A, 'X'), b: losP(B, 'X'), f: pcf}])}
+  <p class="note">Loss ratio, Allied to Axis: <b>${ratio(bTot(A, 'A'), bTot(A, 'X'))}</b> at ${esc(A.n)}; <b>${ratio(bTot(B, 'A'), bTot(B, 'X'))}</b> at ${esc(B.n)}. Losses include killed, wounded, missing and captured where the sources give them; where they disagree the higher figure of a range is used for totals and the middle for bars. ${[A, B].filter(x => x.note).map(x => esc(x.n + ': ' + x.note)).join(' ')}</p>
+  <div class="two mt-m"><div><h3>${esc(A.n)}</h3><div id="cma"></div></div><div><h3>${esc(B.n)}</h3><div id="cmb"></div></div></div>${cites([...new Set([...(A.src || []), ...(B.src || [])])])}`);
+  for (const [x, el] of [[A, '#cma'], [B, '#cmb']]) if (x.la != null) miniMap($(el), [{la: x.la, lo: x.lo, r: 7, c: winCol(x.w), n: x.n}], {pad: 9, h: 240});
+  cmpWire(null, map, A.id, B.id);
+}
+
+async function cmpCountries(M, A, B, head) {
+  const list = D.countries.slice().sort((x, y) => x.n.localeCompare(y.n)); const map = Object.fromEntries(list.map(x => [x.n, x.c]));
+  const E = await getJSON('data/economy.json').catch(() => null);
+  const fought = c => D.B.filter(b => (b.allies || []).includes(c.c) || (b.axis || []).includes(c.c));
+  const won = c => fought(c).filter(b => (b.allies || []).includes(c.c) ? b.w === 'A' : b.w === 'X');
+  const dead = c => c.mil == null && c.civ == null ? null : (mid(c.mil) || 0) + (mid(c.civ) || 0);
+  const pct = c => c.pctPop == null ? null : mid(c.pctPop);
+  const bl = x => fought(x).reduce((s, b) => s + ((b.allies || []).includes(x.c) ? bTot(b, 'A') : bTot(b, 'X')) || 0, 0) || null;
+  const er = cmpEcon(E, A.c, B.c);
+  M.innerHTML = head + section('cmp', `<div class="cmpk">${cmpPick('cpa', 'First country', A.n, list.map(x => x.n))}${cmpPick('cpb', 'Second country', B.n, list.map(x => x.n))}</div>
+  <div class="tw mt-m"><table class="cmpt"><thead><tr><th></th><th>${cLink(A.c)}</th><th>${cLink(B.c)}</th></tr></thead><tbody>
+  ${[['Side', x => esc(SIDE[x.side] || '—')], ['Entered the war', x => x.join ? esc(dstr(d2t(x.join))) : '—'], ['Left the war', x => x.end ? esc(dstr(d2t(x.end))) : '—'], ['Note', x => `<span class="note">${esc(x.note || '')}</span>`]].map(([n, f]) => `<tr><th scope="row">${n}</th><td>${f(A)}</td><td>${f(B)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="mirh"><span>${esc(A.n)}</span><span>${esc(B.n)}</span></div>
+  <h3 class="mt-m">People</h3>${mirror([{n: 'Population, 1939', a: A.pop39, b: B.pop39, f: fmtM}, {n: 'Mobilised', a: A.mob, b: B.mob, f: fmtM}, {n: 'Military dead', a: A.mil, b: B.mil}, {n: 'Civilian dead', a: A.civ, b: B.civ}, {n: 'All dead', a: dead(A), b: dead(B), f: fmtM}, {n: 'Share of people who died', a: pct(A), b: pct(B), f: pcf}, {n: 'Jewish victims', a: A.jew, b: B.jew}, {n: 'Prisoners taken from it', a: A.pow, b: B.pow}])}
+  <h3 class="mt-m">Battles in this atlas</h3>${mirror([{n: 'Battles fought', a: fought(A).length, b: fought(B).length}, {n: 'Battles won', a: won(A).length, b: won(B).length}, {n: 'Win rate', a: fought(A).length ? 100 * won(A).length / fought(A).length : null, b: fought(B).length ? 100 * won(B).length / fought(B).length : null, f: pcf}, {n: 'Losses with its side', a: bl(A), b: bl(B)}])}
+  <p class="note">A battle counts for a country if it is listed among the combatants; "won" means its side won. "Losses with its side" adds up the whole Allied or Axis loss in those battles, not only that country's own.</p>
+  <h3 class="mt-m">Economy</h3>${mirror([{n: 'GDP 1938 ($bn, 1990 prices)', a: A.gdp38, b: B.gdp38}, ...er])}${E ? '' : '<p class="note">Wartime production figures are not loaded yet.</p>'}
+  ${cites([...new Set([...(A.src || []), ...(B.src || [])])])}`);
+  cmpWire(null, map, A.c, B.c);
+}
+/* economy.json shape is not fixed yet: accept [{c,...}], {countries:[...]}, or {CODE:{...}}; numbers or per-year series (summed) */
+function cmpEcon(E, a, b) {
+  if (!E) return [];
+  const arr = Array.isArray(E) ? E : Array.isArray(E.countries) ? E.countries : Array.isArray(E.rows) ? E.rows : null;
+  const get = c => arr ? arr.find(r => r.c === c || r.code === c) : E[c];
+  const A = get(a), B = get(b); if (!A && !B) return [];
+  const num = v => typeof v === 'number' ? v : Array.isArray(v) && v.every(x => x == null || typeof x === 'number') ? (v.length === 2 && v[0] <= v[1] ? mid(v) : sum(v)) : v && typeof v === 'object' && Object.values(v).every(x => x == null || typeof x === 'number') ? sum(Object.values(v)) : null;
+  const L = {tanks: 'Tanks built', aircraft: 'Aircraft built', planes: 'Aircraft built', ships: 'Warships built', steel: 'Steel (million t)', coal: 'Coal (million t)', oil: 'Oil (million t)', gdp: 'GDP', artillery: 'Artillery built', trucks: 'Trucks built', guns: 'Guns built', mil: 'Military spending'};
+  const keys = [...new Set([...Object.keys(A || {}), ...Object.keys(B || {})])].filter(k => !/^(c|code|n|name|src|v|note|side)$/.test(k) && (num(A?.[k]) != null || num(B?.[k]) != null));
+  return keys.slice(0, 12).map(k => ({n: L[k] || L[k.replace(/\d+$/, '')] || k, a: num(A?.[k]), b: num(B?.[k])}));
+}
+
+/* ---------- one force's whole war ---------- */
+VIEWS.journey = async (M, id) => {
+  M.innerHTML = '<p class="loading band">Loading…</p>';
+  const F = await loadMoves(); if (!F.length) return VIEWS.notfound(M);
+  const f = D.MVI[id] || D.MVI['us-3rd-army'] || F[0];
+  const col = f.side === 'X' ? 'var(--x)' : 'var(--a)';
+  /* battles: the force was within 150 km of the battle while it was going on */
+  const pAt = t => { const st = f.st; if (t < f.t0 || t > f.t1) return null; let i = d3.bisector(s => s.t).right(st, t) - 1; if (i < 0) i = 0; const a = st[i], b = st[i + 1]; if (!b || b.t === a.t) return a; const k = (t - a.t) / (b.t - a.t); return {la: a.la + (b.la - a.la) * k, lo: a.lo + (b.lo - a.lo) * k}; };
+  const BT = D.B.filter(b => b.la != null && b.t0 != null && b.t0 <= f.t1 && b.t1 >= f.t0).filter(b => { const s = Math.max(b.t0, f.t0), e = Math.min(b.t1, f.t1), step = Math.max(1, Math.ceil((e - s) / 30));
+    for (let t = s; t <= e; t += step) { const p = pAt(t); if (p && hav(b, p) < 150) return true; } const p = pAt(e); if (p && hav(b, p) < 150) return true;
+    return f.st.some(q => q.t >= b.t0 - 3 && q.t <= b.t1 + 3 && hav(b, q) < 150); }).sort((a, b) => a.t0 - b.t0);
+  const opts = () => { const g = {}; for (const x of F) (g[cName(x.c) + ' — ' + x.kind] ??= []).push(x); return Object.keys(g).sort().map(k => `<optgroup label="${esc(k)}">${g[k].sort((a, b) => a.t0 - b.t0).map(x => `<option value="${x.id}"${x === f ? ' selected' : ''}>${esc(x.n)}</option>`).join('')}</optgroup>`).join(''); };
+  const cmd = f.cmd || [];
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick"><a href="#forces">Troop movements</a> · Journey</p><h2>${SDOT(f.side)}${esc(f.n)}</h2><p>${esc(cName(f.c))} · ${esc(f.kind)} · ${esc(dRange(f.t0, f.t1))}</p>
+  ${figs([[fmt(f.t1 - f.t0 + 1), 'days followed'], [f.st.length, 'dated positions'], [fmt(Math.round(d3.sum(f.st.slice(1), (q, i) => hav(f.st[i], q)))), 'km between headquarters'], [BT.length, 'battles nearby']], 'figs')}
+  <p><a class="herobtn" href="#force/${f.id}">Full record of this force →</a></p></div></section>
+  ${section('jv', `<div class="ctl m-ctl"><input id="jq" type="search" placeholder="Find a force by name" aria-label="Find a force"><select id="jf" aria-label="Force" style="max-width:100%">${opts()}</select></div>
+  <div class="tacbar mt-m"><button id="jplay">Play</button><input id="jsl" type="range" min="${f.t0}" max="${f.t1}" step="1" value="${f.t0}" aria-label="Date"><b id="jtime"></b></div>
+  <div class="jgrid"><div><div id="jmap" style="border:1px solid var(--line);border-radius:6px;overflow:hidden"></div>${legend([{n: 'Route so far', c: col}, {n: 'Battle fought nearby', c: 'var(--red)'}])}<p class="note">Headquarters positions joined in date order; the route between them is a straight line, not the road taken. Scroll or pinch to zoom.</p>
+  ${cmd.length ? `<h3 class="mt-m">Commanders</h3><ul class="ticker jcmd">${cmd.map((c, i) => `<li data-i="${i}"><i style="background:${col}"></i><span>${typeof personLink === 'function' ? personLink(c.n) : esc(c.n)}</span><b>${esc(c.a ? dshort(d2t(c.a)) : '')} – ${esc(c.b ? dshort(d2t(c.b)) : '')}</b></li>`).join('')}</ul>` : ''}</div>
+  <div><h3>Stops</h3><ol class="jst" id="jst">${f.st.map((s, i) => `<li data-i="${i}"><b>${esc(dstr(s.t))}</b> — ${esc(s.note || '')}</li>`).join('')}</ol></div></div>
+  <h3 class="mt-m">Battles it was near</h3>${BT.length ? `<div id="jbt"></div><p class="note">Battles whose dates overlap the force's presence within about 150 km of the battle. Losses are for the whole ${f.side === 'X' ? 'Axis' : 'Allied'} side in that battle, not this force alone.</p>` : '<p class="note">No battles in this atlas fall on its route.</p>'}${cites(f.src)}`)}`;
+  if (BT.length) sortable($('#jbt'), BT, [{t: 'Battle', k: 'n', h: b => bLink(b)}, {t: 'Dates', k: 't0', h: b => esc(dRange(b.t0, b.t1))}, {t: 'Result', k: 'w', h: b => badge(b.w)}, {t: 'Side strength', n: 1, f: b => mid(f.side === 'X' ? b.strX : b.strA)}, {t: 'Side losses', n: 1, f: b => bTot(b, f.side)}, {t: 'Enemy losses', n: 1, f: b => bTot(b, f.side === 'X' ? 'A' : 'X')}], {sort: 1, dir: 1, href: b => '#battle/' + b.id, per: 40});
+  /* picker */
+  $('#jf').onchange = e => go('journey/' + e.target.value);
+  $('#jq').oninput = debounce(() => { const q = snorm($('#jq').value); $$('#jf option').forEach(o => o.hidden = q && !snorm(o.textContent).includes(q)); const m = $$('#jf option').find(o => !o.hidden); if (q && m && m.value !== f.id) { $('#jf').value = m.value; } }, 150);
+  $('#jq').onkeydown = e => { if (e.key === 'Enter') go('journey/' + $('#jf').value); };
+  /* map */
+  const box = $('#jmap'), W = box.clientWidth || 700, H = Math.round(W * .7), pts = f.st;
+  const ref = pts[0].lo, adj = lo => { let d = lo - ref; while (d > 180) d -= 360; while (d < -180) d += 360; return d + ref; };
+  const lo = d3.extent(pts, p => adj(p.lo)), la = d3.extent(pts, p => p.la), sp = Math.max(1.5, (lo[1] - lo[0]) * .12, (la[1] - la[0]) * .12);
+  const cx = (lo[0] + lo[1]) / 2, proj = d3.geoMercator().rotate([-cx, 0]).fitExtent([[6, 6], [W - 6, H - 6]], {type: 'MultiPoint', coordinates: [[lo[0] - sp, la[0] - sp], [lo[1] + sp, la[1] + sp]]});
+  let ZT = d3.zoomIdentity; const P = (lo, la) => ZT.apply(proj([lo, la])); const land = D.landF ??= topojson.feature(D.world, D.world.objects.countries);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;background:var(--sea);cursor:grab"><g id="jz"><path d="${d3.geoPath(proj)(land)}" fill="var(--land)" stroke="var(--line)" stroke-width=".6" vector-effect="non-scaling-stroke"/></g><g id="jall"></g><g id="jbat"></g><g id="jrt"></g></svg>`;
+  const svg = d3.select(box).select('svg'); svg.call(d3.zoom().scaleExtent([1, 30]).on('zoom', ev => { ZT = ev.transform; svg.select('#jz').attr('transform', ZT); draw(+$('#jsl').value); }));
+  const LI = $$('#jst li'), CI = $$('.jcmd li'); let lastI = -2;
+  const draw = t => { $('#jtime').textContent = dstr(t);
+    const done = pts.filter(q => q.t <= t).map(q => P(q.lo, q.la)), cur = pAt(t) || pts.filter(q => q.t <= t).at(-1) || pts[0], [x, y] = P(cur.lo, cur.la); done.push([x, y]);
+    $('#jall').innerHTML = `<path d="${d3.line()(pts.map(q => P(q.lo, q.la)))}" fill="none" stroke="${col}" stroke-width="1.2" stroke-dasharray="3 4" opacity=".35"/>`;
+    const bx0 = [[x - 12, y - 14, 220, 20]]; $("#jbat").innerHTML = BT.filter(b => b.t0 <= t).map(b => { const [bx, by] = P(b.lo, b.la), lb = [bx + 8, by - 17, b.n.length * 5, 14], free = !bx0.some(q => lb[0] < q[0] + q[2] && q[0] < lb[0] + lb[2] && lb[1] < q[1] + q[3] && q[1] < lb[1] + lb[3]), on = b.t1 >= t, sh = on && free; if (sh) bx0.push(lb); return `<a href="#battle/${b.id}"><circle cx="${bx}" cy="${by}" r="${on ? 7 : 4.5}" fill="var(--red)" opacity="${on ? .9 : .45}" stroke="var(--bg)"><title>${esc(b.n)}, ${esc(dRange(b.t0, b.t1))}</title></circle>${sh ? `<text x="${bx + 9}" y="${by - 6}" font-size="11" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="3">${esc(b.n.replace(/^(First |Second |Third )?(Battle|Siege|Operation) (of|for) (the )?/, ''))}</text>` : ''}</a>`; }).join('');
+    $('#jrt').innerHTML = `<path d="${d3.line()(done)}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linejoin="round" opacity=".9"/>${pts.filter(q => q.t <= t).map(q => { const [qx, qy] = P(q.lo, q.la); return `<circle cx="${qx}" cy="${qy}" r="2.6" fill="${col}"/>`; }).join('')}<g transform="translate(${x},${y})"><rect x="-9" y="-6" width="18" height="12" fill="var(--bg)" stroke="${col}" stroke-width="2"/><path d="M-9 -6L9 6M9 -6L-9 6" stroke="${col}"/></g><text x="${x + 12}" y="${y + 4}" font-size="11.5" font-weight="700" fill="${col}" paint-order="stroke" stroke="var(--bg)" stroke-width="3">${esc(f.ab || f.n)}</text>`;
+    let si = -1; pts.forEach((q, i) => { if (q.t <= t) si = i; }); LI.forEach((li, i) => { li.classList.toggle('on', i === si); li.classList.toggle('fut', i > si); });
+    if (si !== lastI) { lastI = si; const li = LI[si], ol = $('#jst'); if (li && ol) ol.scrollTo({top: li.offsetTop - ol.offsetTop - 8, behavior: 'smooth'}); }
+    CI.forEach((li, i) => { const c = cmd[i], a = d2t(c.a) ?? -1e9, b = d2t(c.b) ?? 1e9; li.classList.toggle('on', t >= a && t <= b); }); };
+  const sl = $('#jsl'); sl.oninput = () => draw(+sl.value);
+  LI.forEach(li => li.onclick = () => { stopP(); sl.value = pts[+li.dataset.i].t; draw(+sl.value); });
+  let timer = null; const stopP = () => { clearInterval(timer); timer = null; const b = $('#jplay'); if (b) b.textContent = 'Play'; };
+  $('#jplay').onclick = () => { if (timer) return stopP(); if (+sl.value >= f.t1) sl.value = f.t0; $('#jplay').textContent = 'Pause'; const step = Math.max(.25, (f.t1 - f.t0) / 500); let v = +sl.value; timer = setInterval(() => { v = Math.min(f.t1, v + step); sl.value = Math.round(v); draw(Math.round(v)); if (v >= f.t1) stopP(); }, 40); };
+  cleanup.push(stopP); draw(f.t0);
+};
+
+/* ---------- on this day: a compact card list for the landing page ---------- */
+async function todayHTML(date = new Date(), max = 9) {
+  const m = date.getMonth() + 1, d = date.getDate(), md = String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  const ch = await loadChron().catch(() => []);
+  const isDay = t => { const x = tDate(t); return x.getUTCMonth() + 1 === m && x.getUTCDate() === d; };
+  const items = [];
+  for (const b of D.B) if (b.t0 != null && isDay(b.t0)) items.push({t: b.t0, w: (b.P ? 3 : 2) + (b.turn ? 1 : 0), h: '#battle/' + b.id, x: 'Starts: ' + b.n, c: winCol(b.w)});
+  for (const b of D.B) if (b.t1 != null && b.t1 !== b.t0 && isDay(b.t1) && b.P) items.push({t: b.t1, w: 2.5 + (b.turn ? 1 : 0), h: '#battle/' + b.id, x: 'Ends: ' + b.n + (b.w ? ' (' + WIN[b.w].toLowerCase() + ')' : ''), c: winCol(b.w)});
+  for (const e of D.E) if (!e.b && e.t0 != null && isDay(e.t0) && e.wiki) items.push({t: e.t0, w: 1, h: '#event/' + e.q, x: e.n, c: `var(${KCOLV[e.k] || '--ex'})`});
+  for (const c of ch) if (isDay(c.t) && c.t >= d2t('1937-01-01') && c.t <= d2t('1945-12-31')) items.push({t: c.t, w: 1.5, h: '#war/' + tISO(Math.max(0, c.t)), x: c.x.length > 150 ? c.x.slice(0, 147).replace(/\s\S*$/, '') + '…' : c.x, c: 'var(--mute)'});
+  // one or two per year first, then fill by weight
+  items.sort((a, b) => b.w - a.w); const pick = [], yrs = new Set();
+  for (const it of items) { const y = dyr(it.t); if (!yrs.has(y) && pick.length < max) { yrs.add(y); pick.push(it); } }
+  for (const it of items) if (pick.length < max && !pick.includes(it)) pick.push(it);
+  pick.sort((a, b) => a.t - b.t);
+  return `<div class="otdw"><h3>On this day: ${d} ${MONTHS[m - 1]}</h3>${pick.length ? `<ul class="otd">${pick.map(it => `<li><b>${dyr(it.t)}</b><i style="background:${it.c}"></i><a href="${esc(it.h)}">${esc(it.x)}</a></li>`).join('')}</ul>` : '<p class="note">Nothing recorded for this date.</p>'}<p class="note mt-s"><a href="#day/${md}">Everything that happened on ${d} ${MONTHS[m - 1]} →</a></p></div>`;
+}
 
 /* ---------- start ---------- */
 (async function main() {

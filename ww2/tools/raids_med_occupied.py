@@ -67,7 +67,7 @@ RAIDS = [
    "Heaviest raid on Livorno killed about 300.", "Livorno"),
  r("ploesti_tidal", "Operation Tidal Wave (Ploiești)", "1943-08-01", "Ploiești", "ROU", 44.94, 26.04, "USA", "USAAF Ninth Air Force (with 8th AF groups)",
    "Low-level B-24 attack from Libya on the refineries; 53 aircraft lost and five Medals of Honor awarded.", "Operation Tidal Wave",
-   ac=178, dead=[116, 116], lost=53, src=S),
+   ac=177, lost=53, src=S, v=1),
  r("ploesti44", "Ploiești oil campaign (1944)", "1944-04-05", "Ploiești", "ROU", 44.94, 26.04, "USA", E15,
    "Twenty major raids (with RAF 205 Group night raids) cut Ploiești output to a fraction before Soviet capture.", "Ploiești",
    e="1944-08-19", ac=[5287, 5287], tons=[13469, 13469], lost=[223, 237], src=S),

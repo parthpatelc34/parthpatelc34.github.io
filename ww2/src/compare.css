@@ -1,0 +1,24 @@
+/* compare.js: side-by-side comparisons, force journeys, on this day */
+.cmpk{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;align-items:end}
+.cmpk label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.cmpk input{width:100%;box-sizing:border-box}
+.mir{margin:12px 0 4px}
+.mir .mr{display:grid;grid-template-columns:6.5em 1fr 12em 1fr 6.5em;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mir .mr>b{text-align:center;font:600 13px "Libre Franklin",sans-serif;color:var(--mute)}
+.mir .mt{height:14px;display:flex}.mir .mt.l{justify-content:flex-end}
+.mir .mt i{display:block;height:100%;border-radius:2px}
+.mir .vl{text-align:right;font-variant-numeric:tabular-nums}.mir .vr{font-variant-numeric:tabular-nums}
+.mirh{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-weight:700;margin-top:18px}.mirh span:first-child{text-align:right}
+.cmpt th[scope=row]{color:var(--mute);font-size:13px;white-space:nowrap;text-align:left;vertical-align:top;padding-right:12px}
+.cmpt td{vertical-align:top;padding:5px 10px;border-bottom:1px solid var(--line);width:45%}
+.jgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+@media (max-width:800px){.jgrid{grid-template-columns:1fr}.mir .mr{grid-template-columns:4.5em 1fr 6em 1fr 4.5em;font-size:13px}}
+.jst{max-height:520px;overflow:auto;list-style:none;margin:0;padding:0}
+.jst li{padding:6px 8px;border-left:3px solid transparent;cursor:pointer;font-size:14px}
+.jst li.on{border-left-color:var(--hl);background:var(--blue2)}
+.jst li.fut{opacity:.5}
+.jcmd li.on{font-weight:700}
+.otd{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.otd li{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:14px;line-height:1.35}
+.otd li b{display:block;font:600 12px "Libre Franklin",sans-serif;color:var(--mute);margin-bottom:2px}
+.otd li i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}

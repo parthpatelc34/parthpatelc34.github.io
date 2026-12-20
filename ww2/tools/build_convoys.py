@@ -6,7 +6,8 @@ import convoys_atlantic, convoys_arctic, convoys_med_pacific
 
 REQ = ["id", "n", "route", "d", "e", "side", "attackers", "pts", "txt", "wiki", "src"]
 NUM = ["ships", "esc", "sunk", "grt_sunk", "lost_esc"]
-ORDER = REQ[:6] + NUM + REQ[6:]
+FLAG = ["v"]
+ORDER = REQ[:6] + NUM + REQ[6:] + FLAG
 ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 def validate(c, errs):
@@ -14,7 +15,7 @@ def validate(c, errs):
     for k in REQ:
         if k not in c: w(f"missing {k}")
     for k in c:
-        if k not in REQ and k not in NUM: w(f"unknown key {k}")
+        if k not in REQ and k not in NUM and k not in FLAG: w(f"unknown key {k}")
     d, e = c.get("d", ""), c.get("e", "")
     if not (ISO.match(d) and ISO.match(e)): w("bad date format")
     elif not ("1939-09-01" <= d <= e <= "1945-08-31"): w(f"date order/range {d}..{e}")
