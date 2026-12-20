@@ -133,8 +133,8 @@ const legend = items => `<div class="legend">${items.map(([lab, col, cls]) => `<
 const yfmt = d => d >= 1e6 ? d / 1e6 + 'M' : d >= 1e3 ? d / 1e3 + 'k' : d;
 
 /* Stacked bars over time: rows [{x, k1, k2…}], keys, colours. */
-function stackBars(el, rows, keys, cols, {label = 'people', step = 5, desc = '', h = 300, tip} = {}) {
-  const {svg, g, W, H} = frame(el, {h});
+function stackBars(el, rows, keys, cols, {label = 'people', step = 5, desc = '', h = 300, w = 760, tip} = {}) {
+  const {svg, g, W, H} = frame(el, {h, w});
   svg.attr('aria-label', desc);
   const x = d3.scaleLinear().domain([d3.min(rows, d => d.x), d3.max(rows, d => d.x) + step]).range([0, W]);
   const st = d3.stack().keys(keys)(rows);
@@ -409,14 +409,15 @@ function resistance(el) {
     `Captives resisted at every stage: on the coast, on board and at sea. The database records resistance on ${fmt(V.filter(v => v.res).length)} voyages; historians believe revolts broke out on about one voyage in ten, most never written down.`);
   if (empty(el, list)) return;
   const types = d3.rollups(rs, v => v.length, v => v.res).sort((a, b) => b[1] - a[1]);
-  el.insertAdjacentHTML('beforeend', barList(types.map(([k, n]) => ({label: L.resist[k], v: n}))));
+  const gr = document.createElement('div'); gr.className = 'grid2'; el.append(gr);
+  gr.insertAdjacentHTML('beforeend', '<div><h3>What the records describe</h3>' + barList(types.map(([k, n]) => ({label: L.resist[k], v: n}))) + '</div>');
   const rows = byBin(list, 10, (vs, x) => ({x, 'Recorded resistance': vs.filter(v => v.res).length}));
-  stackBars(fig(el, 'Voyages with recorded resistance, by decade', null), rows, ['Recorded resistance'], [css('--c4')], {step: 10, label: 'voyages', desc: 'Resistance by decade'});
+  stackBars(fig(gr, 'Voyages with recorded resistance, by decade', null), rows, ['Recorded resistance'], [css('--c4')], {step: 10, label: 'voyages', desc: 'Resistance by decade', h: 240, w: 460});
   const lost = rs.filter(v => [56, 66, 69].includes(v.fate));
   el.insertAdjacentHTML('beforeend', `<p class="prose">On ${fmt(lost.length)} of these voyages the captives or people on shore took the ship, destroyed it or stopped it from reaching the Americas.</p>
     <h2>Every recorded act of resistance</h2><div class="tablewrap"><table><thead><tr><th class="n">Year</th><th>Vessel</th><th>What happened</th><th>Where captives were bought</th><th>Outcome</th></tr></thead><tbody>
-    ${rs.map((v, i) => `<tr${i >= 25 ? ' hidden' : ''}><td class="n">${v.yr}</td><td><a href="#voyage/${v.id}">${esc(v.ship || 'Unnamed')}</a></td><td>${esc(L.resist[v.res])}</td><td>${esc(placeName(v.buy))}</td><td>${esc(L.fates[v.fate] || '')}</td></tr>`).join('')}</tbody></table></div>
-    ${rs.length > 25 ? `<p><button type="button" id="rsall">Show all ${fmt(rs.length)}</button></p>` : ''}`);
+    ${rs.map((v, i) => `<tr${i >= 12 ? ' hidden' : ''}><td class="n">${v.yr}</td><td><a href="#voyage/${v.id}">${esc(v.ship || 'Unnamed')}</a></td><td>${esc(L.resist[v.res])}</td><td>${esc(placeName(v.buy))}</td><td>${esc(L.fates[v.fate] || '')}</td></tr>`).join('')}</tbody></table></div>
+    ${rs.length > 12 ? `<p><button type="button" id="rsall">Show all ${fmt(rs.length)}</button></p>` : ''}`);
   const b = $('#rsall'); if (b) b.onclick = () => { el.querySelectorAll('tr[hidden]').forEach(r => r.hidden = false); b.remove(); };
 }
 
@@ -589,7 +590,7 @@ function about(el) {
   <p>County and state figures for 1790–1860 come from the U.S. census as tabulated by the <a href="https://www.nhgis.org/" rel="noopener">National Historical Geographic Information System</a> (Steven Manson et al., IPUMS NHGIS, University of Minnesota), with county boundaries as prepared by Lincoln Mullen for <a href="https://github.com/lmullen/slavery-map" rel="noopener">The Spread of U.S. Slavery, 1790–1860</a> (doi:10.5281/zenodo.9825). The 1790 Southwest Territory figures and the official national totals are from the census returns as given in Wikipedia's articles on the 1790 census and on slavery in the United States. State totals are sums of counties; they match the official national totals exactly in some years and within 0.3% in all.</p>
   <h2>Voyages within the Americas</h2><p>The “Within the Americas” view uses the <a href="https://www.slavevoyages.org/blog/downloads-intra-american" rel="noopener">Intra-American Slave Trade Database</a>, version 1.0 (2019), from SlaveVoyages, edited by Gregory O’Malley and Alex Borucki: 11,521 voyages that carried enslaved people from one place in the Americas to another. It uses the same place codes and imputation methods as the trans-Atlantic database.</p>
   <h2>Words</h2><p>The sources were written by the traders and use their language. This site says “enslaved people” and “captives” for the people who were bought and sold, except when quoting the database's own labels.</p>
-  <h2>Code</h2><p>The data files are built by <code>tools/build.py</code> from the SPSS file. The map uses Natural Earth land outlines. Charts use D3.</p>
+  <h2>Code</h2><p>The data files are built by <code>tools/build.py</code> (trans-Atlantic voyages), <code>tools/intra.py</code> (voyages within the Americas) and the scripts in <code>tools/us/</code> (census), as described in <code>tools/README.md</code>. The map uses Natural Earth land outlines. Charts use D3.</p>
   </div>`);
 }
 

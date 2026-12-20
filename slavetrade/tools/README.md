@@ -25,3 +25,13 @@ geo2topo -q 1e5 c1790=DIR/counties_1790.geojson … c1860=DIR/counties_1860.geoj
 ```
 
 Known gaps: the 1790–1810 NHGIS files repeat Massachusetts and Virginia as whole-state rows, which are left out of the sums. Small independent cities have no county outline. State sums are within 0.3% of the official national totals in every year; the page uses the official totals for the national figures.
+
+## Voyages within the Americas (`data/intra.json`)
+
+From the SlaveVoyages Intra-American Slave Trade Database, version 1.0: download `I-Am1.0.csv` and `I-Am1.0.sav` from https://www.slavevoyages.org/blog/downloads-intra-american, then
+
+```
+python3 tools/intra.py /path/to/I-Am1.0.csv /path/to/I-Am1.0.sav
+```
+
+The .sav is read only for place names (needs `pyreadstat`). Region coordinates come from `REGION_AT` in `build.py`, plus four inland regions set in `intra.py`.
