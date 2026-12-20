@@ -570,7 +570,7 @@ let SIX = null;
 async function buildIndex() {
   const ppl = await loadPeople().catch(() => []); const ships = await loadShips().catch(() => []); const camps = await loadCamps().catch(() => []);
   SIX = [];
-  for (const b of D.B) SIX.push([b.n, 'Principal battle, ' + dyr(b.t0), '#battle/' + b.id, 3]);
+  for (const b of D.B) SIX.push([b.n, (b.P ? 'Principal battle, ' : 'Battle, ') + dyr(b.t0), '#battle/' + b.id, 3]);
   for (const e of D.E) if (!e.b) SIX.push([e.n, (KIND[e.k] || 'Event') + (e.t0 != null ? ', ' + dyr(e.t0) : ''), '#event/' + e.q, 1]);
   for (const c of D.countries) SIX.push([c.n, 'Country', '#country/' + c.c, 3]);
   for (const p of ppl) SIX.push([p.n, p.role || p.desc || 'Person', '#person/' + p.id, p.cur ? 2.5 : 1.5]);
@@ -578,6 +578,12 @@ async function buildIndex() {
   for (const c of camps) SIX.push([c.n, CAMPK[c.k] || 'Camp', '#camp/' + c.q, 1.5]);
   const st = await loadStories(); for (const s of st.stories) SIX.push([s.t, 'Story', '#story/' + s.id, 4]);
   const camp = [...new Set(D.B.map(b => b.camp).filter(Boolean))]; for (const c of camp) SIX.push([c, 'Campaign', '#campaign/' + encodeURIComponent(c), 2.5]);
+  const [U, F, EQ, POL, TX] = await Promise.all([loadUnits(), loadMoves(), loadEquip(), loadPolitics(), loadTacIndex()]);
+  for (const u of U) SIX.push([u.n, (u.ech || 'Unit') + ((u.c || [])[0] ? ', ' + u.c[0] : ''), '#unit/' + u.id, 1.2]);
+  for (const f of F) SIX.push([f.n, 'Troop movements: ' + f.kind, '#force/' + f.id, 2]);
+  for (const e of EQ) SIX.push([e.n, 'Weapon: ' + (EQC[e.cat] || e.cat) + ', ' + e.c, '#equipment/' + encodeURIComponent(e.cat), 1.8]);
+  for (const p of POL) SIX.push([p.n, (PK[p.k]?.[0] || 'Politics') + ', ' + p.d.slice(0, 4), '#war/' + (p.d < '1937-07-07' ? '1937-07-07' : p.d), 1.6]);
+  for (const x of TX) SIX.push([x.n, 'Battle map, hour by hour', '#tactical/' + x.id, 3.5]);
   for (const r of SIX) r[4] = snorm(r[0]);
   $('#hcount').textContent = (D.E.length + ships.length).toLocaleString('en-US');
 }
@@ -1325,7 +1331,13 @@ VIEWS.library = async M => {
     ['countries.json', 'Countries', `${D.countries.length} belligerents and neutrals`, 'Population, mobilization, military and civilian dead, Holocaust victims, entry into the war (Wikipedia "World War II casualties" and its sources: Ellis, Overmans, Krivosheev, USHMM, Harrison).', 'c code, n, num ISO numeric, side, join, sw switch, end, pop39, mob, mil, civ, jew, wia, pow, pctPop, gdp38, note, src'],
     ['control.json', 'Who held what, and the fronts', 'Status of every country by date; front lines on six fronts; outlines of the Axis-held areas', 'Hand-digitised for this site from standard campaign atlases (Wikipedia campaign maps, the West Point atlas). Approximate.', 'countries[{num, n, st[{a, b, s}]}], fronts{eastern, italy, west, nafrica, china, burma: [{d, line}]}, japan[{d, poly}], axisEurope[{d, poly}]'],
     ['series.json', 'Numbers over time', 'Production, the Battle of the Atlantic, bombing, Soviet losses, the Holocaust, armed forces', 'Harrison (1998), Ellis (1993), Roskill, USSBS, Krivosheev (1997), Hilberg (2003).', 'prod{years, aircraft, tanks, steel, coal, oil, gdp}, atlantic{months, sunk_grt, uboats_lost}, bombing, sov_losses, holocaust, armies'],
-    ['chron.json', 'Chronology', '1,600+ dated entries', 'Wikipedia "Timeline of World War II (1939)"–"(1945)".', '[date, text]'],
+    ['chron.json', 'Chronology', '10,000+ dated entries', 'Wikipedia "Timeline of World War II (1939)"–"(1945)" and the month-by-month pages "July 1937"–"September 1945" (war-related entries only).', '[date, text]'],
+    ['battles2.json', 'More battles', '500+ further battles, sieges, landings, naval actions and raids', 'Compiled for this site from standard histories, written from memory and not checked item by item; figures only where standard.', 'same fields as battles.json'],
+    ['units.json', 'Military units', '5,600+ army groups, armies, corps, divisions, brigades, regiments and squadrons', 'Wikidata: military-unit items with a Second World War conflict (P607); country, branch, parent, commanders, battles.', 'id, n, d, ty, c, br, f, x, p[[id, n]], k, cmd, war, hq, w, img'],
+    ['moves.json', 'Troop movements', '240 army groups, fronts, armies and fleets with dated headquarters positions', 'Compiled for this site from the official histories and campaign atlases; positions approximate and not checked one by one.', 'forces[{id, n, side, c, kind, parent, cmd[{n, a, b}], st[{d, la, lo, note}], src}]'],
+    ['tactical/*.json', 'Battle maps', '10 battles hour by hour: units, tracks, front lines, phases', 'Compiled for this site from the standard battle histories cited in each file; coordinates approximate.', 'id, n, box, start, end, phases[{t, h, txt}], units[{id, n, side, kind, cmd, track[{t, la, lo, s}]}], lines, places, src'],
+    ['politics.json', 'Politics, diplomacy and the home front', '550+ dated entries, 1933–1946', 'Written for this site from standard references (Dear & Foot, USHMM); not checked item by item.', 'id, n, d, la, lo, k, c[], txt, wiki, src'],
+    ['equipment.json', 'Weapons and equipment', '418 tanks, guns, aircraft and warships', 'Standard published figures written for this site, not checked item by item; ranges where sources disagree.', 'id, n, c, cat, first, built, crew, weight_t, speed_kmh, range_km, armour_mm, armament, note, wiki, src'],
     ['people.json, wpeople.json', 'People', 'Curated leaders and commanders, plus everyone Wikidata ties to the war with 25+ Wikipedia articles', 'Biographies written for this site; Wikidata.', 'id, n, wiki, c, side, role, born, died, battles, bio, fate'],
     ['stories.json', 'Stories and the guided tour', '15 scroll-driven stories and a 25-stop tour', 'Written for this site.', 'stories[{id, t, when, dek, ch[{h, a, b, box, mark, txt}]}], tour[{d, box, mark, txt}]'],
     ['sites.json', 'Places today', 'War cemeteries, memorials, museums, fortifications and wrecks', 'Wikidata.', '[q, n, kind, la, lo, wiki, desc, type]'],
@@ -1357,7 +1369,8 @@ function lossTable(b) {
   const rows = [['Strength', b.strA, b.strX], ['Tanks', b.tanksA, b.tanksX], [/aircraft[^.]*lost/i.test(b.note || '') ? 'Aircraft lost' : 'Aircraft', b.aircraftA, b.aircraftX], ['Killed', b.losA?.k, b.losX?.k], ['Wounded', b.losA?.w, b.losX?.w], ['Missing', b.losA?.m, b.losX?.m], ['Captured', b.losA?.c, b.losX?.c], ['Total losses', b.losA?.t ?? (bTot(b, 'A') || null), b.losX?.t ?? (bTot(b, 'X') || null)]].filter(r => r[1] != null || r[2] != null);
   return `<div class="tw"><table><thead><tr><th></th><th class="n cu">Allies</th><th class="n cc">Axis</th></tr></thead><tbody>${rows.map(([n, a, x]) => `<tr><th>${n}</th><td class="n">${fmt(a)}</td><td class="n">${fmt(x)}</td></tr>`).join('')}</tbody></table></div>`;
 }
-VIEWS.battle = async (M, id) => {
+VIEWS.battle = async (M, id) => { const _r = await battleCore(M, id); if (_r !== false) battleExtra(M, id); };
+const battleCore = async (M, id) => {
   const b = D.BI[id]; if (!b) return VIEWS.notfound(M); const tac = (await loadTacIndex()).some(x => x.id === id);
   await loadPeople().catch(() => {}); const st = await loadStories(); const sh = await loadShips().catch(() => []);
   const near = nearby(b, 300, 3).slice(0, 40);
@@ -1431,6 +1444,9 @@ VIEWS.person = async (M, id) => {
   <div>${all.length ? `<div id="pmap"></div><h3 class="mt-m">Battles</h3><ul class="ticker">${all.map(b => `<li data-h="#battle/${b.id}"><i style="background:${winCol(b.w)}"></i><span>${esc(b.n)}</span><b>${dyr(b.t0)}</b></li>`).join('')}${pev.map(m => `<li data-h="${m.h}"><i style="background:var(--red)"></i><span>${esc(m.n)}</span><b>${m.e.t0 != null ? dyr(m.e.t0) : ''}</b></li>`).join('')}</ul>` : ''}</div></div>`);
   if (all.length) miniMap($('#pmap'), all.map(b => ({la: b.la, lo: b.lo, c: winCol(b.w), r: 6, n: b.n, h: '#battle/' + b.id, lab: shortName(b.n)})), {pad: 4, line: 1, labels: all.length < 10, h: 300});
   $$('#pp li[data-h]').forEach(li => li.onclick = () => location.hash = li.dataset.h);
+  const [U, F] = await Promise.all([loadUnits(), loadMoves()]); const k = snorm(p.n);
+  const uc = U.filter(u => (u.cmd || []).some(c => snorm(c) === k)), fc = F.filter(f => (f.cmd || []).some(c => snorm(c.n) === k));
+  if ((uc.length || fc.length) && location.hash.startsWith('#person/' + id)) M.insertAdjacentHTML('beforeend', section('pu', `<h3>Commands</h3>${fc.length ? `<p><b>On the map:</b> ${fc.map(f => `<a href="#force/${f.id}">${esc(f.n)}</a> <span class="note">(${esc((f.cmd.find(c => snorm(c.n) === k) || {}).a || '')} – ${esc((f.cmd.find(c => snorm(c.n) === k) || {}).b || '')})</span>`).join(', ')}</p>` : ''}${uc.length ? `<p><b>Units:</b> ${uc.map(u => `<a href="#unit/${u.id}">${esc(u.n)}</a>`).join(' · ')}</p>` : ''}`));
 };
 VIEWS.ship = async (M, i) => {
   const sh = await loadShips(); const s = sh[+i]; if (!s) return VIEWS.notfound(M);
@@ -1454,6 +1470,15 @@ VIEWS.camp = async (M, q) => {
   miniMap($('#cpmap'), [...near.map(x => ({la: x.la, lo: x.lo, c: 'var(--neu)', r: 3, n: x.n, h: '#camp/' + x.q})), {la: c.la, lo: c.lo, c: 'var(--camp)', r: 8, n: c.n, lab: c.n}], {pad: 5, labels: 1, h: 300});
   $$('#cmp li[data-h]').forEach(li => li.onclick = () => location.hash = li.dataset.h);
 };
+
+async function battleExtra(M, id) {
+  const b = D.BI[id]; if (!b) return; const [U, F] = await Promise.all([loadUnits(), loadMoves()]);
+  const keys = new Set([snorm(b.n), b.wiki ? snorm(decodeURIComponent(b.wiki.split('/wiki/').pop()).replace(/_/g, ' ')) : '', snorm(id.replace(/-/g, ' '))].filter(Boolean));
+  const us = U.filter(u => (u.war || []).some(w => keys.has(snorm(w))));
+  const near = F.map(f => { let best = null; for (const s of f.st) { if (s.t < b.t0 - 10 || s.t > b.t1 + 10) continue; const d = Math.hypot(s.la - b.la, (s.lo - b.lo) * Math.cos(b.la * Math.PI / 180)) * 111; if (d < 450 && (!best || d < best)) best = d; } return best == null ? null : [f, best]; }).filter(Boolean).sort((a, c) => a[1] - c[1]);
+  if ((!us.length && !near.length) || !location.hash.startsWith('#battle/' + id)) return;
+  M.insertAdjacentHTML('beforeend', section('bu', `<h3>Who fought here</h3>${near.length ? `<p><b>Armies, fronts and fleets nearby at the time:</b> ${near.map(([f]) => `${SDOT(f.side)}<a href="#force/${f.id}">${esc(f.n)}</a>`).join(' · ')}</p>` : ''}${us.length ? `<p><b>Units recorded as taking part</b> (${us.length}): ${us.slice(0, 150).map(u => `${SDOT(u.sd)}<a href="#unit/${u.id}">${esc(u.n)}</a>`).join(' · ')}</p>` : ''}`));
+}
 
 /* military units (Wikidata) */
 const AXC = /Nazi Germany|^Germany|Kingdom of Italy|Italian Social|Empire of Japan|Japan|Hungary|Romania|Bulgaria|Slovak|Croatia|Manchukuo|Thailand|Vichy/;
@@ -1504,7 +1529,7 @@ VIEWS.unit = async (M, id) => {
 };
 
 /* weapons and equipment */
-const EQC = {tank: 'Tanks', spg: 'Assault guns & SPGs', armoured_car: 'Armoured cars & APCs', vehicle: 'Vehicles', at_gun: 'Anti-tank guns', artillery: 'Artillery', aa_gun: 'Anti-aircraft guns', rocket: 'Rockets & missiles', small_arm: 'Rifles & small arms', mg: 'Machine guns', fighter: 'Fighters', bomber: 'Bombers', attack: 'Attack & dive bombers', naval_air: 'Naval aircraft', transport: 'Transport & recon aircraft', battleship: 'Battleships', carrier: 'Carriers', cruiser: 'Cruisers', destroyer: 'Destroyers', submarine: 'Submarines', escort: 'Escorts & other ships'};
+const EQC = {tank: 'Tanks', 'assault gun/SPG': 'Assault guns & SPGs', 'armoured car/APC': 'Armoured cars & APCs', vehicle: 'Vehicles', 'anti-tank gun': 'Anti-tank guns', artillery: 'Artillery', 'anti-aircraft gun': 'Anti-aircraft guns', 'rocket/missile': 'Rockets & missiles', 'rifle/small arm': 'Rifles & small arms', 'machine gun': 'Machine guns', fighter: 'Fighters', bomber: 'Bombers', 'attack/dive bomber': 'Attack & dive bombers', 'naval aircraft': 'Naval aircraft', 'transport/recon aircraft': 'Transport & recon aircraft', battleship: 'Battleships', carrier: 'Carriers', cruiser: 'Cruisers', destroyer: 'Destroyers', submarine: 'Submarines', 'escort/other ship': 'Escorts & other ships'};
 const eqV = v => Array.isArray(v) ? (v[0] + v[1]) / 2 : v;
 const eqF = (v, k) => v == null ? '' : k === 'first' ? String(v) : Array.isArray(v) ? fmt(v[0]) + '–' + fmt(v[1]) : fmt(v);
 async function loadEquip() { return D.EQ ??= await getJSON('data/equipment.json').catch(() => []); }
@@ -1515,8 +1540,8 @@ VIEWS.equipment = async (M, arg) => {
   const XS = ['DEU', 'ITA', 'JPN', 'HUN', 'ROU'];
   M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">Weapons and equipment</p><h2>${E.length} tanks, guns, aircraft and warships, compared</h2>
   <p>The main weapons of every major army, air force and navy, with production numbers and specifications. Pick a category, then compare them on the chart: each dot is one design, sized by how many were built.</p>
-  ${figs([[fmt(sum(E.filter(e => e.cat === 'tank'), e => eqV(e.built) || 0)), 'tanks built, in these designs'], [fmt(sum(E.filter(e => /fighter|bomber|attack|naval_air|transport/.test(e.cat)), e => eqV(e.built) || 0)), 'aircraft'], [fmt(sum(E.filter(e => /battleship|carrier|cruiser|destroyer|submarine|escort/.test(e.cat)), e => eqV(e.built) || 0)), 'warships'], [cats.length, 'categories']], 'figs')}</div></section>
-  ${section('eqv', `<div class="ctl m-ctl"><select id="ecat" aria-label="Category">${cats.map(c => `<option value="${c}"${c === (arg || 'tank') ? ' selected' : ''}>${lab(c)} (${E.filter(e => e.cat === c).length})</option>`).join('')}</select>
+  ${figs([[fmt(sum(E.filter(e => e.cat === 'tank'), e => eqV(e.built) || 0)), 'tanks built, in these designs'], [fmt(sum(E.filter(e => /fighter|bomber|naval aircraft|transport/.test(e.cat)), e => eqV(e.built) || 0)), 'aircraft'], [fmt(sum(E.filter(e => /battleship|carrier|cruiser|destroyer|submarine|escort/.test(e.cat)), e => eqV(e.built) || 0)), 'warships'], [cats.length, 'categories']], 'figs')}</div></section>
+  ${section('eqv', `<div class="ctl m-ctl"><select id="ecat" aria-label="Category">${cats.map(c => `<option value="${c}"${c === (arg ? decodeURIComponent(arg) : 'tank') ? ' selected' : ''}>${lab(c)} (${E.filter(e => e.cat === c).length})</option>`).join('')}</select>
   <label>Across <select id="ex"></select></label><label>Up <select id="ey"></select></label></div>
   <div class="two"><div><div id="esc"></div>${legend([{n: 'Allied', c: 'var(--a)'}, {n: 'Axis', c: 'var(--x)'}])}</div><div><h3>Most built</h3><div id="ebar"></div></div></div>
   <h3 class="mt-l">Every design in this category</h3><div id="etab"></div><p class="note">Figures are standard published values; where sources disagree a range is shown. Ships are counted by class.</p>${cites(E[0]?.src)}`)}`;

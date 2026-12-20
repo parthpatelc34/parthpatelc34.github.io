@@ -7,7 +7,8 @@ function lossTable(b) {
   const rows = [['Strength', b.strA, b.strX], ['Tanks', b.tanksA, b.tanksX], [/aircraft[^.]*lost/i.test(b.note || '') ? 'Aircraft lost' : 'Aircraft', b.aircraftA, b.aircraftX], ['Killed', b.losA?.k, b.losX?.k], ['Wounded', b.losA?.w, b.losX?.w], ['Missing', b.losA?.m, b.losX?.m], ['Captured', b.losA?.c, b.losX?.c], ['Total losses', b.losA?.t ?? (bTot(b, 'A') || null), b.losX?.t ?? (bTot(b, 'X') || null)]].filter(r => r[1] != null || r[2] != null);
   return `<div class="tw"><table><thead><tr><th></th><th class="n cu">Allies</th><th class="n cc">Axis</th></tr></thead><tbody>${rows.map(([n, a, x]) => `<tr><th>${n}</th><td class="n">${fmt(a)}</td><td class="n">${fmt(x)}</td></tr>`).join('')}</tbody></table></div>`;
 }
-VIEWS.battle = async (M, id) => {
+VIEWS.battle = async (M, id) => { const _r = await battleCore(M, id); if (_r !== false) battleExtra(M, id); };
+const battleCore = async (M, id) => {
   const b = D.BI[id]; if (!b) return VIEWS.notfound(M); const tac = (await loadTacIndex()).some(x => x.id === id);
   await loadPeople().catch(() => {}); const st = await loadStories(); const sh = await loadShips().catch(() => []);
   const near = nearby(b, 300, 3).slice(0, 40);
@@ -81,6 +82,9 @@ VIEWS.person = async (M, id) => {
   <div>${all.length ? `<div id="pmap"></div><h3 class="mt-m">Battles</h3><ul class="ticker">${all.map(b => `<li data-h="#battle/${b.id}"><i style="background:${winCol(b.w)}"></i><span>${esc(b.n)}</span><b>${dyr(b.t0)}</b></li>`).join('')}${pev.map(m => `<li data-h="${m.h}"><i style="background:var(--red)"></i><span>${esc(m.n)}</span><b>${m.e.t0 != null ? dyr(m.e.t0) : ''}</b></li>`).join('')}</ul>` : ''}</div></div>`);
   if (all.length) miniMap($('#pmap'), all.map(b => ({la: b.la, lo: b.lo, c: winCol(b.w), r: 6, n: b.n, h: '#battle/' + b.id, lab: shortName(b.n)})), {pad: 4, line: 1, labels: all.length < 10, h: 300});
   $$('#pp li[data-h]').forEach(li => li.onclick = () => location.hash = li.dataset.h);
+  const [U, F] = await Promise.all([loadUnits(), loadMoves()]); const k = snorm(p.n);
+  const uc = U.filter(u => (u.cmd || []).some(c => snorm(c) === k)), fc = F.filter(f => (f.cmd || []).some(c => snorm(c.n) === k));
+  if ((uc.length || fc.length) && location.hash.startsWith('#person/' + id)) M.insertAdjacentHTML('beforeend', section('pu', `<h3>Commands</h3>${fc.length ? `<p><b>On the map:</b> ${fc.map(f => `<a href="#force/${f.id}">${esc(f.n)}</a> <span class="note">(${esc((f.cmd.find(c => snorm(c.n) === k) || {}).a || '')} – ${esc((f.cmd.find(c => snorm(c.n) === k) || {}).b || '')})</span>`).join(', ')}</p>` : ''}${uc.length ? `<p><b>Units:</b> ${uc.map(u => `<a href="#unit/${u.id}">${esc(u.n)}</a>`).join(' · ')}</p>` : ''}`));
 };
 VIEWS.ship = async (M, i) => {
   const sh = await loadShips(); const s = sh[+i]; if (!s) return VIEWS.notfound(M);
@@ -104,3 +108,12 @@ VIEWS.camp = async (M, q) => {
   miniMap($('#cpmap'), [...near.map(x => ({la: x.la, lo: x.lo, c: 'var(--neu)', r: 3, n: x.n, h: '#camp/' + x.q})), {la: c.la, lo: c.lo, c: 'var(--camp)', r: 8, n: c.n, lab: c.n}], {pad: 5, labels: 1, h: 300});
   $$('#cmp li[data-h]').forEach(li => li.onclick = () => location.hash = li.dataset.h);
 };
+
+async function battleExtra(M, id) {
+  const b = D.BI[id]; if (!b) return; const [U, F] = await Promise.all([loadUnits(), loadMoves()]);
+  const keys = new Set([snorm(b.n), b.wiki ? snorm(decodeURIComponent(b.wiki.split('/wiki/').pop()).replace(/_/g, ' ')) : '', snorm(id.replace(/-/g, ' '))].filter(Boolean));
+  const us = U.filter(u => (u.war || []).some(w => keys.has(snorm(w))));
+  const near = F.map(f => { let best = null; for (const s of f.st) { if (s.t < b.t0 - 10 || s.t > b.t1 + 10) continue; const d = Math.hypot(s.la - b.la, (s.lo - b.lo) * Math.cos(b.la * Math.PI / 180)) * 111; if (d < 450 && (!best || d < best)) best = d; } return best == null ? null : [f, best]; }).filter(Boolean).sort((a, c) => a[1] - c[1]);
+  if ((!us.length && !near.length) || !location.hash.startsWith('#battle/' + id)) return;
+  M.insertAdjacentHTML('beforeend', section('bu', `<h3>Who fought here</h3>${near.length ? `<p><b>Armies, fronts and fleets nearby at the time:</b> ${near.map(([f]) => `${SDOT(f.side)}<a href="#force/${f.id}">${esc(f.n)}</a>`).join(' · ')}</p>` : ''}${us.length ? `<p><b>Units recorded as taking part</b> (${us.length}): ${us.slice(0, 150).map(u => `${SDOT(u.sd)}<a href="#unit/${u.id}">${esc(u.n)}</a>`).join(' · ')}</p>` : ''}`));
+}

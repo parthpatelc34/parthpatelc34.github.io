@@ -130,7 +130,7 @@ let SIX = null;
 async function buildIndex() {
   const ppl = await loadPeople().catch(() => []); const ships = await loadShips().catch(() => []); const camps = await loadCamps().catch(() => []);
   SIX = [];
-  for (const b of D.B) SIX.push([b.n, 'Principal battle, ' + dyr(b.t0), '#battle/' + b.id, 3]);
+  for (const b of D.B) SIX.push([b.n, (b.P ? 'Principal battle, ' : 'Battle, ') + dyr(b.t0), '#battle/' + b.id, 3]);
   for (const e of D.E) if (!e.b) SIX.push([e.n, (KIND[e.k] || 'Event') + (e.t0 != null ? ', ' + dyr(e.t0) : ''), '#event/' + e.q, 1]);
   for (const c of D.countries) SIX.push([c.n, 'Country', '#country/' + c.c, 3]);
   for (const p of ppl) SIX.push([p.n, p.role || p.desc || 'Person', '#person/' + p.id, p.cur ? 2.5 : 1.5]);
@@ -138,6 +138,12 @@ async function buildIndex() {
   for (const c of camps) SIX.push([c.n, CAMPK[c.k] || 'Camp', '#camp/' + c.q, 1.5]);
   const st = await loadStories(); for (const s of st.stories) SIX.push([s.t, 'Story', '#story/' + s.id, 4]);
   const camp = [...new Set(D.B.map(b => b.camp).filter(Boolean))]; for (const c of camp) SIX.push([c, 'Campaign', '#campaign/' + encodeURIComponent(c), 2.5]);
+  const [U, F, EQ, POL, TX] = await Promise.all([loadUnits(), loadMoves(), loadEquip(), loadPolitics(), loadTacIndex()]);
+  for (const u of U) SIX.push([u.n, (u.ech || 'Unit') + ((u.c || [])[0] ? ', ' + u.c[0] : ''), '#unit/' + u.id, 1.2]);
+  for (const f of F) SIX.push([f.n, 'Troop movements: ' + f.kind, '#force/' + f.id, 2]);
+  for (const e of EQ) SIX.push([e.n, 'Weapon: ' + (EQC[e.cat] || e.cat) + ', ' + e.c, '#equipment/' + encodeURIComponent(e.cat), 1.8]);
+  for (const p of POL) SIX.push([p.n, (PK[p.k]?.[0] || 'Politics') + ', ' + p.d.slice(0, 4), '#war/' + (p.d < '1937-07-07' ? '1937-07-07' : p.d), 1.6]);
+  for (const x of TX) SIX.push([x.n, 'Battle map, hour by hour', '#tactical/' + x.id, 3.5]);
   for (const r of SIX) r[4] = snorm(r[0]);
   $('#hcount').textContent = (D.E.length + ships.length).toLocaleString('en-US');
 }
