@@ -22,3 +22,5 @@ svg text{fill:var(--ink);font:11px system-ui}.chart{background:var(--card);borde
 .mlist h3{font-size:1rem;margin:1.2rem 0 .3rem}select{font:13px system-ui;padding:2px 4px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}button.more{font:14px system-ui;padding:6px 14px;cursor:pointer}
 .maplay{display:grid;grid-template-columns:1fr 300px;gap:1rem}@media(max-width:850px){.maplay{grid-template-columns:1fr}}
 .loc{cursor:pointer}.loc:hover>*:first-child,.loc.sel>*:first-child{stroke:var(--acc);stroke-width:3}.panel{position:sticky;top:80px;align-self:start}
+.floorlay{display:grid;grid-template-columns:90px 1fr;gap:.8rem}.floornav{display:flex;flex-direction:column;gap:4px}
+.floornav button{font:13px system-ui;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:5px;cursor:pointer}.floornav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}

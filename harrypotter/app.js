@@ -10,7 +10,7 @@ const BOOKC = ['#7f0909', '#1a6b3c', '#5b3a8a', '#b8860b', '#1f3f8f', '#2f6f6f',
 const tip = document.createElement('div'); tip.className = 'tip'; document.body.appendChild(tip);
 document.addEventListener('mousemove', e => { const t = e.target.closest('[data-tip]'); if (t) { tip.style.display = 'block'; tip.textContent = t.dataset.tip; tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px'; } else tip.style.display = 'none'; });
 
-fetch('data.json?v=2').then(r => r.json()).then(d => {
+fetch('data.json?v=3').then(r => r.json()).then(d => {
   D = d; D.entities.forEach((e, ix) => { e.ix = ix; e.slug = slug(e.name); BYSLUG[e.slug] = e; e.books = [1, 2, 3, 4, 5, 6, 7].map(b => D.chapters.reduce((s, c, i) => s + (c.b === b ? e.per[i] : 0), 0)); });
   D.totalWords = D.books.reduce((s, b) => s + b.words, 0);
   window.addEventListener('hashchange', route); route();
@@ -107,7 +107,7 @@ function entity(s) {
   <h2>Most connected entries</h2><p class="muted">Ranked by how often they share chapters with ${esc(e.name)}.</p>
   ${Object.entries(CATS).map(([k, v]) => { const r = rel.filter(x => x.o.cat === k).slice(0, 8); return r.length ? `<p><b>${v}:</b> ${r.map(x => link(x.o)).join(' · ')}</p>` : ''; }).join('')}
   <h2 id="mentions">Every mention (${fmt(e.total)})</h2><div id="mx" class="muted">Loading mentions…</div>`);
-  fetch('m/' + e.ix + '.json?v=2').then(r => r.json()).then(d => mentions(e, d));
+  fetch('m/' + e.ix + '.json?v=3').then(r => r.json()).then(d => mentions(e, d));
 }
 function mentions(e, d) {
   const st = { book: 0, with: -1, ch: -1, shown: 150 }, box = $('#mx'); if (!box) return;
@@ -189,22 +189,71 @@ const GROUNDS = [ // [entity name or label, shape, geometry, note]
   ['Hogsmeade', 'rect', '880,20,110,60', 'Village beyond the school gates, reached by a lane past the winged-boar gates.'],
   ['Shrieking Shack', 'rect', '930,110,50,30', 'Derelict house on a slope above Hogsmeade, linked to the Whomping Willow by tunnel.'],
 ];
-const FLOORS = [
-  ['Towers', [['Astronomy Tower', 'The tallest tower; night-time Astronomy lessons.'], ['Divination Tower', 'Top of the North Tower, via trapdoor.'], ['Gryffindor Tower', 'Reached through the Fat Lady\'s portrait.'], ['Ravenclaw Tower', 'West side; riddle-answering door knocker.'], ['Owlery', 'Top of the West Tower.'], ['Headmaster\'s Office', 'Behind the gargoyle, up a moving spiral stair.']]],
-  ['Seventh floor', [['Fat Lady', 'Portrait guarding Gryffindor Tower.'], ['Room of Requirement', 'Opposite the tapestry of Barnabas the Barmy.']]],
-  ['Third floor', [['Trophy Room', 'Awards and plaques.'], ['Third-floor corridor', 'Out of bounds in Harry\'s first year: Fluffy guarded the trapdoor here.', 1]]],
-  ['Second floor', [['Moaning Myrtle\'s Bathroom', 'Hides the entrance to the Chamber.']]],
-  ['First floor', [['Defence Against the Dark Arts Classroom', 'With an office up a short stair.'], ['Hospital Wing', 'Madam Pomfrey\'s infirmary.'], ['Library', 'Restricted Section at the back. The books don\'t give its exact floor.']]],
-  ['Ground floor', [['Entrance Hall', 'Oak front doors, marble staircase, house-point hourglasses.'], ['Great Hall', 'Four house tables and the staff table; enchanted ceiling.'], ['Grand Staircase', 'Staircases that move and trick steps.']]],
-  ['Basement', [['Kitchens', 'Directly below the Great Hall.'], ['Hufflepuff Basement', 'Near the kitchens.']]],
-  ['Dungeons', [['Dungeons', 'Potions classroom; Snape\'s office.'], ['Slytherin Common Room', 'Under the lake.']]],
-  ['Far below', [['Chamber of Secrets', 'Deep beneath the school, below the lake.']]],
+// Floor plans: canvas 1000x560, castle outline x 60-940, y 40-520. Room: [name, x, y, w, h, note, kind] kind: r=room, c=corridor, s=stairs, t=tower, o=outside
+const STAIRS = ['Grand Staircase', 440, 230, 120, 110, 'The moving staircases rise through the middle of the castle and link every floor. Some steps vanish and some doors only open when asked politely.', 's'];
+const FLOORPLANS = [
+  { f: 'Towers', h: 'Tops of the castle towers', rooms: [
+    ['Astronomy Tower', 430, 60, 140, 140, 'The tallest tower. Astronomy is taught on its parapets at midnight; Dumbledore died here.', 't'],
+    ['Divination Tower', 720, 70, 130, 130, 'Top of the North Tower. A trapdoor and silver ladder lead to Trelawney\'s stuffy, perfumed classroom.', 't'],
+    ['Owlery', 120, 330, 130, 130, 'Top of the West Tower: a cold stone room open to the air, its floor strewn with straw and owl droppings.', 't'],
+    ['Ravenclaw Tower', 120, 80, 130, 130, 'West side of the castle. The door has no handle, only an eagle knocker that asks a riddle.', 't'],
+    ['Gryffindor Tower', 720, 340, 130, 130, 'Circular common room with squashy armchairs and a fire. Boys\' and girls\' dormitories are up spiral stairs.', 't'],
+    ['Headmaster\'s Office', 430, 340, 140, 130, 'Circular office at the top of a moving spiral stair behind a stone gargoyle, lined with portraits of past heads. The books don\'t say which floor the gargoyle is on.', 't'] ] },
+  { f: '7th', h: 'Seventh floor', rooms: [
+    ['Fat Lady', 640, 360, 200, 90, 'Portrait of a large woman in pink silk who guards the entrance to Gryffindor Tower and asks for the password.', 'r'],
+    ['Room of Requirement', 120, 80, 260, 120, 'Appears only to someone who walks past it three times thinking hard about what they need. It sits opposite the tapestry of Barnabas the Barmy teaching trolls ballet.', 'r'],
+    ['Tapestry of Barnabas the Barmy', 120, 230, 260, 50, 'Tapestry showing trolls clubbing their would-be ballet teacher, opposite the Room of Requirement.', 'r'],
+    ['Corridor', 60, 290, 880, 50, '', 'c'], STAIRS ] },
+  { f: '6th', h: 'Sixth floor', rooms: [
+    ['Sixth-floor boys\' bathroom', 640, 90, 220, 120, 'Where Harry used Sectumsempra on Draco in Half-Blood Prince, with Moaning Myrtle watching.', 'r'],
+    ['Corridor', 60, 290, 880, 50, '', 'c'], STAIRS ] },
+  { f: '5th', h: 'Fifth floor', rooms: [
+    ['Prefects\' bathroom', 120, 90, 240, 130, 'Fourth door left of the statue of Boris the Bewildered. Has a swimming-pool-sized bath with a hundred taps; Cedric tells Harry to bathe here with the golden egg.', 'r'],
+    ['Statue of Boris the Bewildered', 120, 240, 240, 40, 'Landmark statue near the prefects\' bathroom.', 'r'],
+    ['Corridor', 60, 290, 880, 50, '', 'c'], STAIRS ] },
+  { f: '4th', h: 'Fourth floor', rooms: [
+    ['Classrooms', 120, 90, 300, 130, 'The books mention many unnamed classrooms on the upper floors.', 'r'],
+    ['Corridor', 60, 290, 880, 50, '', 'c'], STAIRS ] },
+  { f: '3rd', h: 'Third floor', rooms: [
+    ['Third-floor corridor', 620, 90, 270, 130, 'Out of bounds to everyone in Harry\'s first year. Behind a locked door, Fluffy the three-headed dog guarded the trapdoor to the Philosopher\'s Stone.', 'r'],
+    ['Trophy Room', 120, 90, 240, 130, 'Glass cases of cups, shields, plates and statues, including a Special Award for Services to the School to T. M. Riddle.', 'r'],
+    ['One-eyed witch statue', 620, 380, 200, 70, 'Humpbacked one-eyed witch. Tap it and say "Dissendium" to open a secret passage to Honeydukes\' cellar in Hogsmeade.', 'r'],
+    ['Corridor', 60, 290, 880, 50, '', 'c'], STAIRS ] },
+  { f: '2nd', h: 'Second floor', rooms: [
+    ['Moaning Myrtle\'s Bathroom', 640, 90, 230, 140, 'Out-of-order girls\' bathroom haunted by Myrtle. A sink carved with a snake opens onto the pipe down to the Chamber of Secrets; the Polyjuice Potion was brewed in a cubicle here.', 'r'],
+    ['Writing on the wall', 380, 380, 240, 60, '"The Chamber of Secrets has been opened": the message daubed on the corridor wall, near where Mrs. Norris was found Petrified.', 'r'],
+    ['Corridor', 60, 290, 880, 50, '', 'c'], STAIRS ] },
+  { f: '1st', h: 'First floor', rooms: [
+    ['Hospital Wing', 640, 80, 250, 150, 'Madam Pomfrey\'s long ward of white beds, with her office at one end.', 'r'],
+    ['Defence Against the Dark Arts Classroom', 120, 80, 260, 150, 'Classroom with a staircase up to the teacher\'s office.', 'r'],
+    ['Library', 120, 370, 280, 120, 'Thousands of shelves under Madam Pince\'s eye, with a roped-off Restricted Section at the back. The books don\'t give its floor.', 'r'],
+    ['Corridor', 60, 290, 880, 50, '', 'c'], STAIRS ] },
+  { f: 'Ground', h: 'Ground floor', rooms: [
+    ['Great Hall', 300, 60, 400, 160, 'Four long house tables and a staff table on a dais beneath an enchanted ceiling that mirrors the sky; lit by floating candles.', 'r'],
+    ['Entrance Hall', 380, 350, 240, 110, 'Flagstoned hall with the oak front doors, a marble staircase, and giant hourglasses that count house points.', 'r'],
+    ['Antechamber', 720, 80, 150, 100, 'Small side room off the Great Hall where the Triwizard champions gathered.', 'r'],
+    ['Classroom Eleven', 100, 80, 160, 100, 'Ground-floor classroom Firenze turns into a forest glade for Divination.', 'r'],
+    ['Courtyard', 100, 350, 200, 130, 'Open courtyards where students pass the time between lessons.', 'r'],
+    ['Front doors', 450, 470, 100, 50, 'Oak doors opening onto the stone steps and the grounds.', 'o'],
+    ['Corridor', 60, 290, 880, 50, '', 'c'], STAIRS ] },
+  { f: 'Basement', h: 'Basement', rooms: [
+    ['Kitchens', 300, 60, 400, 160, 'Directly beneath the Great Hall, run by more than a hundred house-elves. Enter by tickling the pear in a painting of a fruit bowl.', 'r'],
+    ['Hufflepuff Basement', 640, 370, 240, 110, 'Near the kitchens. A cosy, earthy common room reached by tapping the right barrel in the right rhythm.', 'r'],
+    ['Corridor', 60, 290, 880, 50, '', 'c'] ] },
+  { f: 'Dungeons', h: 'Dungeons', rooms: [
+    ['Dungeons', 120, 80, 260, 150, 'Snape\'s cold Potions classroom, lined with jars of pickled things. His office is nearby.', 'r'],
+    ['Slytherin Common Room', 560, 80, 320, 150, 'A long, low room behind a bare stone wall, lit green by lamps and the lake water above.', 'r'],
+    ['Deathday party dungeon', 120, 370, 260, 110, 'Where Nearly Headless Nick held his 500th Deathday party.', 'r'],
+    ['Corridor', 60, 290, 880, 50, '', 'c'] ] },
+  { f: 'Chamber', h: 'Far below the school', rooms: [
+    ['Chamber of Secrets', 300, 90, 400, 360, 'Down a long pipe from the second floor: tunnels full of rodent bones, then a long chamber lined with stone serpents and a giant statue of Salazar Slytherin.', 'r'] ] },
 ];
+
 function hmap(tab) {
   tab = tab || 'grounds';
   const E = n => D.entities.find(e => e.name === n);
   h(`<h1>Hogwarts Castle &amp; Grounds</h1><p class="muted">A schematic drawn from how the novels describe where things are. Distances are approximate: the books give directions and landmarks, not measurements. Click a location to see its details and how often it is mentioned.</p>
-  <div class="filters"><button class="${tab === 'grounds' ? 'on' : ''}" onclick="location.hash='#/map/grounds'">Grounds</button><button class="${tab === 'castle' ? 'on' : ''}" onclick="location.hash='#/map/castle'">Castle, floor by floor</button></div>
+  <div class="filters"><button class="${tab === 'grounds' ? 'on' : ''}" onclick="location.hash='#/map/grounds'">Grounds</button><button class="${tab.startsWith('castle') ? 'on' : ''}" onclick="location.hash='#/map/castle-8'">Castle, floor by floor</button></div>
   <div class="maplay"><div class="chart" id="mapsvg"></div><div class="card panel" id="mpanel"><b>Select a location</b><p class="muted">Locations shaded darker are mentioned more often.</p></div></div>`);
   const maxT = Math.max(...D.entities.filter(e => e.cat === 'place' && e.name !== 'Hogwarts').map(e => e.total));
   const shade = n => { const e = E(n); return e ? .25 + .65 * Math.sqrt(Math.min(1, e.total / maxT)) : .25; };
@@ -223,18 +272,32 @@ function hmap(tab) {
     });
     s += `<text x="20" y="690" opacity=".7">N ↑ (orientation approximate)</text></svg>`;
   } else {
-    const rh = 70, W = 1000; s = `<svg viewBox="0 0 ${W} ${FLOORS.length * rh + 10}" width="100%">`;
-    FLOORS.forEach(([fl, rooms], r) => {
-      const y = r * rh + 5, cw = (W - 150) / rooms.length;
-      s += `<rect x="0" y="${y}" width="${W}" height="${rh - 6}" fill="${r >= 6 ? '#4a4a55' : '#b9a98a'}" opacity="${r >= 6 ? .25 : .18}"/><text x="10" y="${y + rh / 2}" style="font-weight:600">${fl}</text>`;
-      rooms.forEach(([n, note, noent], j) => { const x = 150 + j * cw; s += `<g class="loc" data-f="${r}" data-j="${j}"><rect x="${x + 4}" y="${y + 6}" width="${cw - 8}" height="${rh - 18}" rx="6" fill="var(--acc)" fill-opacity="${noent ? .2 : shade(n)}"/><text x="${x + cw / 2}" y="${y + rh / 2}" text-anchor="middle" style="fill:#fff;font-weight:600">${esc(n.length > 28 ? n.replace('Defence Against the Dark Arts', 'DADA') : n)}</text></g>`; });
+    const fi = Math.max(0, Math.min(FLOORPLANS.length - 1, +(tab.split('-')[1] ?? 8))), F = FLOORPLANS[fi];
+    s = `<div class="floorlay"><div class="floornav">${FLOORPLANS.map((x, i) => `<button class="${i === fi ? 'on' : ''}" onclick="location.hash='#/map/castle-${i}'">${x.f}</button>`).join('')}<p class="muted" style="font-size:12px">↑ ↓ keys change floor</p></div><div>
+    <h3 style="margin:.2rem 0">${F.h}</h3><svg viewBox="0 0 1000 560" width="100%" style="background:#efe6d2;border-radius:8px">
+    <defs><pattern id="flag" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#d9ccb0"/><path d="M0 0H40V40" fill="none" stroke="#c4b594" stroke-width="1"/></pattern></defs>`;
+    if (F.f === 'Towers') s += `<text x="500" y="30" text-anchor="middle" opacity=".6">Each circle is the top of a separate tower; positions are relative, not to scale</text>`;
+    else if (F.f === 'Chamber') s += `<rect x="40" y="40" width="920" height="480" fill="#3a3530" opacity=".8" rx="30"/>`;
+    else s += `<rect x="60" y="40" width="880" height="480" fill="url(#flag)" stroke="#5b4a35" stroke-width="10"/>` + [[60, 40], [940, 40], [60, 520], [940, 520]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="26" fill="#a89574" stroke="#5b4a35" stroke-width="6"/>`).join('');
+    F.rooms.forEach(([n, x, y, w, hh, note, k], j) => {
+      const op = shade(n), cls = k === 'c' ? '' : 'loc';
+      let shape;
+      if (k === 't') shape = `<circle cx="${x + w / 2}" cy="${y + hh / 2}" r="${w / 2}" fill="var(--acc)" fill-opacity="${op}" stroke="#5b4a35" stroke-width="4"/>`;
+      else if (k === 'c') shape = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#c9b892"/>`;
+      else if (k === 's') shape = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#8a7454" stroke="#5b4a35" stroke-width="3"/>` + [0, 1, 2, 3, 4, 5, 6].map(i => `<line x1="${x + 10}" x2="${x + w - 10}" y1="${y + 12 + i * 14}" y2="${y + 12 + i * 14}" stroke="#efe6d2" stroke-opacity=".6"/>`).join('');
+      else if (k === 'o') shape = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#7a5a32" stroke="#5b4a35" stroke-width="3"/>`;
+      else shape = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="var(--acc)" fill-opacity="${op}" stroke="#5b4a35" stroke-width="4"/>`;
+      const label = n.length > 26 ? n.replace('Defence Against the Dark Arts', 'DADA') : n;
+      s += `<g class="${cls}" data-f="${fi}" data-j="${j}">${shape}${k === 'c' ? `<text x="${x + 12}" y="${y + hh / 2 + 4}" opacity=".6" style="font-size:15px">corridor</text>` : `<text x="${x + w / 2}" y="${y + hh / 2 + 4}" text-anchor="middle" style="fill:#fff;font-weight:600;font-size:18px;paint-order:stroke;stroke:#3a2a1a;stroke-width:3px">${esc(label)}</text>`}</g>`;
     });
-    s += '</svg>';
+    if (F.f !== 'Towers' && F.f !== 'Chamber' && F.rooms.includes(STAIRS)) s += `<text x="500" y="358" text-anchor="middle" style="font-size:11px">${fi > 1 ? '↑ up' : ''}  ${fi < 9 ? '↓ down' : ''}</text>`;
+    s += `</svg><p class="muted" style="font-size:12px">Schematic. Rooms are placed on the floors the books name; where a book gives no position within a floor, the placement is illustrative.</p></div></div>`;
+    document.onkeydown = ev => { if (!location.hash.startsWith('#/map/castle')) return; if (ev.key === 'ArrowUp' && fi > 0) location.hash = '#/map/castle-' + (fi - 1); if (ev.key === 'ArrowDown' && fi < FLOORPLANS.length - 1) location.hash = '#/map/castle-' + (fi + 1); };
   }
   $('#mapsvg').innerHTML = s;
   $('#mapsvg').querySelectorAll('.loc').forEach(g => g.onclick = () => {
     $('#mapsvg').querySelectorAll('.loc').forEach(x => x.classList.remove('sel')); g.classList.add('sel');
-    let n, note; if (g.dataset.i) [n, , , note] = GROUNDS[+g.dataset.i]; else [n, note] = FLOORS[+g.dataset.f][1][+g.dataset.j];
+    let n, note; if (g.dataset.i) [n, , , note] = GROUNDS[+g.dataset.i]; else { const R = FLOORPLANS[+g.dataset.f].rooms[+g.dataset.j]; n = R[0]; note = R[5]; }
     const e = E(n);
     $('#mpanel').innerHTML = `<h3 style="margin-top:0">${esc(n)}</h3><p>${esc(note)}</p>` + (e ? `<p class="muted">${esc(e.desc)}</p><div class="kpi"><b>${fmt(e.total)}</b><span>mentions · ${e.per.filter(v => v).length} chapters</span></div><p>${spark(e.books)}</p>${e.first != null ? `<p class="muted">First appears in <a href="#/ch/${e.first}">${esc(chName(e.first))}</a></p>` : ''}<p><a href="#/e/${e.slug}">Open entry and all mentions →</a></p>` : '<p class="muted">No separate entry.</p>');
   });
