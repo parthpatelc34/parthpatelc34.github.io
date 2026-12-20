@@ -102,7 +102,7 @@ RAIDS = [
  blitz("baedeker_norwich", "Baedeker raids on Norwich", "1942-04-27", "Norwich", 52.63, 1.30,
    "Raids of 27-29 April 1942.", "Norwich Blitz", e="1942-04-29", dead=[229, 229]),
  blitz("baedeker_york", "Baedeker raid on York", "1942-04-29", "York", 53.96, -1.08,
-   "The Guildhall and parts of the old city burned.", "York Blitz", dead=[79, 92]),
+   "The Guildhall and parts of the old city burned.", "Baedeker Blitz", dead=[79, 92]),
  blitz("baedeker_canterbury", "Baedeker raid on Canterbury", "1942-06-01", "Canterbury", 51.28, 1.08,
    "Reprisal for the Cologne thousand-bomber raid.", "Baedeker Blitz", dead=43),
  blitz("steinbock", "Operation Steinbock ('Baby Blitz')", "1944-01-21", "London", 51.51, -0.13,

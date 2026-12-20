@@ -145,6 +145,8 @@ async function buildIndex() {
   for (const p of POL) SIX.push([p.n, (PK[p.k]?.[0] || 'Politics') + ', ' + p.d.slice(0, 4), '#war/' + (p.d < '1937-07-07' ? '1937-07-07' : p.d), 1.6]);
   for (const x of TX) SIX.push([x.n, 'Battle map, hour by hour', '#tactical/' + x.id, 3.5]);
   const FL = await loadFleet(); for (const v of FL) SIX.push([v.n, v.r + ', ' + (v.nv || ''), '#vessel/' + v.id, .9]);
+  for (const r of await loadRaids()) SIX.push([r.n, 'Bombing raid, ' + r.d.slice(0, 4), '#raids/' + r.id, 2]);
+  for (const c of await loadConvoys()) SIX.push([c.n, 'Convoy, ' + c.d.slice(0, 4), '#convoys/' + c.id, 2]);
   for (const r of SIX) r[4] = snorm(r[0]);
   $('#hcount').textContent = (D.E.length + ships.length).toLocaleString('en-US');
 }
