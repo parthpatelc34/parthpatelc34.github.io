@@ -34,3 +34,12 @@ GIB_MALTA = [[-5.4, 36.0], [-1, 36.9], [4, 37.6], [8.5, 37.9], [10.6, 37.7], [11
 ALEX_MALTA = [[29.85, 31.25], [27, 32.3], [24, 33.6], [21, 34.3], [18, 35], [16, 35.5], [14.52, 35.9]]
 MALTA_ALEX_ON = [[14.52, 35.9], [18, 35], [22, 34.2], [26, 32.9], [29.85, 31.25]]
 NAPLES_TRIPOLI = [[14.2, 40.75], [14.5, 39.5], [13.5, 38.6], [12.2, 37.9], [11.8, 37.0], [11.9, 35.6], [12.6, 33.6], [13.2, 32.95]]
+
+W = "https://en.wikipedia.org/wiki/"
+ARCTIC_LIST = W + "Arctic_convoys_of_World_War_II"
+def C(id, n, route, d, e, side, pts, txt, attackers="", wiki=None, src=("Wikipedia",), **kw):
+    o = dict(id=id, n=n, route=route, d=d, e=e, side=side, attackers=attackers,
+             pts=[list(p) for p in pts], txt=txt,
+             wiki=wiki or W + n.replace(" ", "_"), src=list(src))
+    o.update({k: v for k, v in kw.items() if v is not None})
+    return o
