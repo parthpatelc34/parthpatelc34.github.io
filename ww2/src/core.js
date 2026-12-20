@@ -77,7 +77,7 @@ async function loadCamps() { return D.camps ??= (await getJSON('data/camps.json'
 async function loadChron() { return D.chron ??= (await getJSON('data/chron.json')).map(([d, x, th]) => ({t: d2t(d), x, th})).filter(c => c.t != null).sort((a, b) => a.t - b.t); }
 async function loadPeople() { if (D.P) return D.P; const [cur, wp] = await Promise.all([getJSON('data/people.json').catch(() => []), getJSON('data/wpeople.json').catch(() => [])]);
   const seen = new Set(cur.map(p => p.id)); D.P = cur.map(p => ({...p, cur: 1}));
-  for (const w of wp) { const id = wikiSlug(w.wiki) || 'q' + w.q; if (seen.has(id)) { const p = D.P.find(p => p.id === id); if (p) { p.img ??= w.img; p.sl = w.sl; p.desc ??= w.desc; } continue; } seen.add(id); D.P.push({id, n: w.n, wiki: w.wiki, born: w.born, died: w.died, cn: w.c, img: w.img, sl: w.sl, desc: w.desc}); }
+  for (const w of wp) { const id = wikiSlug(w.wiki) || 'q' + w.q; if (seen.has(id)) { const p = D.P.find(p => p.id === id); if (p) { p.img ??= w.img; p.sl = w.sl; p.desc ??= w.desc; p.rank = w.rank; p.br = w.br; p.war = w.war; } continue; } seen.add(id); D.P.push({id, n: w.n, wiki: w.wiki, born: w.born, died: w.died, cn: w.c, img: w.img, sl: w.sl, desc: w.desc, rank: w.rank, br: w.br, war: w.war}); }
   D.PI = Object.fromEntries(D.P.map(p => [p.id, p])); return D.P; }
 async function loadSeries() { return D.ser ??= await getJSON('data/series.json'); }
 async function loadStories() { return D.st ??= await getJSON('data/stories.json').catch(() => ({stories: [], tour: []})); }

@@ -630,3 +630,169 @@ ANZIO = dict(
         ("Albano (Alban Hills)", 41.730, 12.660), ("Latina (Littoria)", 41.467, 12.904),
     ],
 )
+
+BAGRATION = dict(
+    id="operation-bagration", n="Operation Bagration",
+    box=[23.00, 51.50, 32.50, 56.60], start="1944-06-22T05:00", end="1944-08-29T18:00",
+    src="Glantz & Orenstein (trans.), Belorussia 1944: The Soviet General Staff Study (2001); Zaloga, Bagration 1944 (Osprey, 1996); Dunn, Soviet Blitzkrieg (2000); Frieser et al., Germany and the Second World War vol. VIII (2007); Niepold, Battle for White Russia (1987)",
+    phases=[
+        ("1944-06-22T05:00", "Reconnaissance in force", "Three years to the day after Barbarossa, battalions of the 1st Baltic and 3rd Belorussian Fronts probe the German lines around Vitebsk. Some 1.7 million Soviet troops with 5,800 tanks and over 7,000 aircraft face Army Group Centre's roughly 850,000 men. German intelligence expects the main blow in Ukraine, where the panzer reserves are concentrated."),
+        ("1944-06-23T06:00", "The main offensive", "After a massive bombardment, all four fronts attack. Bagramyan's 1st Baltic and Chernyakhovsky's 3rd Belorussian Fronts strike north and south of Vitebsk; the 2nd Belorussian Front attacks toward Mogilev. Partisans have cut the railways behind Army Group Centre in over 10,000 places in the preceding nights."),
+        ("1944-06-24T06:00", "Bobruisk axis", "Rokossovsky's 1st Belorussian Front attacks on both sides of the Berezina toward Bobruisk, sending tanks and infantry through the Pripet marshes where the Germans thought movement impossible. The 1st Guards Tank Corps and the 65th Army break through the German 9th Army's front within a day."),
+        ("1944-06-27T12:00", "Vitebsk and Bobruisk pockets", "The LIII Army Corps, ordered by Hitler to hold Vitebsk as a 'fortress', is surrounded and destroyed; only a few hundred men escape. At Bobruisk some 70,000 men of the 9th Army are encircled and battered by Soviet aircraft; perhaps 15,000 break out. Orsha falls to the 11th Guards Army and Mogilev is taken on the 28th."),
+        ("1944-06-28T12:00", "Model takes over", "Hitler dismisses Field Marshal Busch and gives Army Group Centre to Walter Model. The 5th Panzer Division, rushed from Ukraine, fights delaying actions at Borisov on the Berezina, but the 5th Guards Tank Army and Oslikovsky's cavalry-mechanised group cross the river north and south of it, driving for Minsk."),
+        ("1944-07-03T06:00", "Minsk", "The 2nd Guards Tank Corps enters Minsk from the north-east on 3 July and links up with the 1st Belorussian Front's 1st Guards Tank Corps coming from the south. East of the city the bulk of the German 4th Army, some 100,000 men retreating from Mogilev and the Berezina, is trapped. Most are killed or captured within a week."),
+        ("1944-07-13T12:00", "Vilnius and Baranovichi", "Soviet forces drive west through a 400 km gap. Vilnius, declared a fortress, falls on 13 July after Polish Home Army troops join in the fighting; Baranovichi, Molodechno and Pinsk are taken. On 17 July some 57,000 German prisoners from the Minsk pocket are paraded through Moscow."),
+        ("1944-07-28T12:00", "Brest and the Neman", "The 1st Belorussian Front's left wing, launched toward Lublin on 18 July, surrounds Brest, which falls on 28 July. Kaunas and Bialystok are taken. To the north, the 1st Baltic Front cuts through to the Gulf of Riga at Tukums at the end of July, briefly isolating Army Group North."),
+        ("1944-08-29T18:00", "The offensive ends", "Exhausted and at the end of their supply lines, the Soviet fronts halt on the East Prussian border, along the Narew and on the Vistula opposite Warsaw. Army Group Centre has lost some 28 divisions and around 400,000 men killed, wounded and captured, the worst defeat in German military history. Soviet losses are about 180,000 dead and missing."),
+    ],
+    units=[
+        ("agc", "Army Group Centre (headquarters)", "X", "army group", "Ernst Busch / Walter Model", [
+            ("1944-06-22T05:00", 53.900, 27.560), ("1944-07-01T12:00", 53.900, 27.560), ("1944-07-13T12:00", 53.130, 25.000), ("1944-08-29T18:00", 53.130, 23.200)]),
+        ("pa3", "3rd Panzer Army", "X", "army", "Georg-Hans Reinhardt", [
+            ("1944-06-22T05:00", 55.200, 29.900, "engaged"), ("1944-06-27T12:00", 55.000, 29.000, "routed"), ("1944-07-13T12:00", 54.900, 25.500, 0.3),
+            ("1944-08-29T18:00", 55.200, 23.400, 0.4)]),
+        ("liii", "LIII Army Corps (Vitebsk)", "X", "corps", "Friedrich Gollwitzer", [
+            ("1944-06-22T05:00", 55.190, 30.200, "engaged"), ("1944-06-25T12:00", 55.190, 30.200, "surrounded"), ("1944-06-27T12:00", 55.150, 30.000, "routed"),
+            ("1944-06-28T12:00", 55.150, 29.900, "routed")]),
+        ("a4", "4th Army", "X", "army", "Kurt von Tippelskirch", [
+            ("1944-06-22T05:00", 54.200, 30.600, "engaged"), ("1944-06-28T12:00", 54.000, 29.000, "routed"), ("1944-07-05T12:00", 53.900, 28.200, "surrounded"),
+            ("1944-07-11T12:00", 53.900, 28.000, "routed"), ("1944-08-29T18:00", 53.500, 23.500, 0.2)]),
+        ("a9", "9th Army", "X", "army", "Hans Jordan / Nikolaus von Vormann", [
+            ("1944-06-22T05:00", 53.200, 29.800, "engaged"), ("1944-06-27T12:00", 53.140, 29.220, "surrounded"), ("1944-06-29T12:00", 53.140, 29.220, "routed"),
+            ("1944-07-13T12:00", 53.100, 25.800, 0.2), ("1944-08-29T18:00", 52.900, 23.200, 0.3)]),
+        ("xxxv", "XXXV Army Corps (Bobruisk)", "X", "corps", "Kurt-Jürgen von Lützow", [
+            ("1944-06-22T05:00", 53.200, 29.900, "engaged"), ("1944-06-25T12:00", 53.150, 29.500, "engaged"), ("1944-06-27T12:00", 53.140, 29.220, "surrounded"),
+            ("1944-06-29T12:00", 53.150, 29.000, "routed")]),
+        ("pd5", "5th Panzer Division", "X", "division", "Karl Decker", [
+            ("1944-06-26T12:00", 54.000, 27.000), ("1944-06-28T12:00", 54.230, 28.500, "engaged"), ("1944-07-03T06:00", 54.100, 27.300, "engaged"),
+            ("1944-07-13T12:00", 54.300, 25.800, "engaged"), ("1944-08-29T18:00", 54.600, 23.500, 0.4)]),
+        ("a2", "2nd Army", "X", "army", "Walter Weiss", [
+            ("1944-06-22T05:00", 52.100, 27.000), ("1944-07-13T12:00", 52.500, 25.500, "engaged"), ("1944-07-28T12:00", 52.200, 23.600, "engaged"),
+            ("1944-08-29T18:00", 52.800, 23.200, "engaged")]),
+        ("bf1b", "1st Baltic Front", "A", "front", "Ivan Bagramyan", [
+            ("1944-06-22T05:00", 55.700, 30.200, "engaged"), ("1944-06-27T12:00", 55.300, 29.300, "engaged"), ("1944-07-13T12:00", 55.400, 26.500, "engaged"),
+            ("1944-08-29T18:00", 55.900, 23.500, "engaged")]),
+        ("bf3", "3rd Belorussian Front", "A", "front", "Ivan Chernyakhovsky", [
+            ("1944-06-22T05:00", 54.800, 31.000, "engaged"), ("1944-06-27T12:00", 54.500, 30.300, "engaged"), ("1944-07-03T06:00", 54.100, 27.800, "engaged"),
+            ("1944-07-13T12:00", 54.690, 25.280, "engaged"), ("1944-08-29T18:00", 54.700, 23.200, "engaged")]),
+        ("bf2", "2nd Belorussian Front", "A", "front", "Georgy Zakharov", [
+            ("1944-06-22T05:00", 54.000, 31.300), ("1944-06-28T12:00", 53.900, 30.340, "engaged"), ("1944-07-05T12:00", 53.900, 28.300, "engaged"),
+            ("1944-07-28T12:00", 53.300, 24.000, "engaged"), ("1944-08-29T18:00", 53.300, 23.200, "engaged")]),
+        ("bf1", "1st Belorussian Front", "A", "front", "Konstantin Rokossovsky", [
+            ("1944-06-22T05:00", 52.800, 30.000), ("1944-06-24T06:00", 52.900, 29.800, "engaged"), ("1944-07-03T06:00", 53.300, 27.300, "engaged"),
+            ("1944-07-28T12:00", 52.100, 23.700, "engaged"), ("1944-08-29T18:00", 52.300, 23.200, "engaged")]),
+        ("gta5", "5th Guards Tank Army", "A", "army", "Pavel Rotmistrov", [
+            ("1944-06-24T12:00", 54.700, 31.200), ("1944-06-28T12:00", 54.300, 28.600, "engaged"), ("1944-07-03T06:00", 53.950, 27.600, "engaged"),
+            ("1944-07-13T12:00", 54.690, 25.300, "engaged"), ("1944-08-01T12:00", 54.900, 24.000, 0.5)]),
+        ("kmg", "Cavalry-Mechanised Group", "A", "corps", "Nikolai Oslikovsky", [
+            ("1944-06-24T12:00", 55.100, 30.700), ("1944-06-28T12:00", 54.400, 28.800, "engaged"), ("1944-07-03T06:00", 54.300, 27.000, "engaged"),
+            ("1944-07-13T12:00", 54.700, 25.400, "engaged")]),
+        ("gtc1", "1st Guards Tank Corps", "A", "corps", "Mikhail Panov", [
+            ("1944-06-24T06:00", 52.900, 29.700, "engaged"), ("1944-06-27T12:00", 53.140, 29.100, "engaged"), ("1944-07-03T06:00", 53.850, 27.550, "engaged"),
+            ("1944-07-13T12:00", 53.130, 26.000, "engaged")]),
+        ("a65", "65th Army", "A", "army", "Pavel Batov", [
+            ("1944-06-24T06:00", 52.800, 29.600, "engaged"), ("1944-06-27T12:00", 53.100, 29.200, "engaged"), ("1944-07-03T06:00", 53.000, 27.600, "engaged"),
+            ("1944-07-28T12:00", 52.600, 24.500, "engaged")]),
+        ("ga11", "11th Guards Army", "A", "army", "Kuzma Galitsky", [
+            ("1944-06-23T06:00", 54.550, 30.800, "engaged"), ("1944-06-27T12:00", 54.510, 30.420, "engaged"), ("1944-07-03T06:00", 54.100, 27.900, "engaged"),
+            ("1944-07-28T12:00", 54.900, 23.900, "engaged")]),
+    ],
+    lines=[
+        ("1944-06-22T05:00", "X", [(29.50, 56.20), (30.10, 55.45), (30.60, 55.20), (31.00, 54.60), (30.90, 54.10), (30.40, 53.50), (30.00, 52.90), (29.20, 52.30), (27.00, 51.90), (25.00, 51.90)]),
+        ("1944-07-03T06:00", "X", [(28.00, 55.90), (27.00, 55.20), (26.80, 54.50), (27.20, 53.60), (26.80, 53.00), (26.00, 52.30), (25.00, 52.00)]),
+        ("1944-07-13T12:00", "X", [(26.00, 56.00), (25.00, 55.20), (24.80, 54.50), (25.20, 53.80), (25.60, 53.10), (25.00, 52.40), (24.50, 51.80)]),
+        ("1944-08-29T18:00", "X", [(23.20, 55.80), (23.00, 55.00), (23.10, 54.40), (23.40, 53.90), (23.30, 53.30), (23.20, 52.60), (23.10, 51.80)]),
+    ],
+    places=[
+        ("Vitebsk", 55.190, 30.200), ("Orsha", 54.510, 30.420), ("Mogilev", 53.910, 30.340), ("Bobruisk", 53.140, 29.220),
+        ("Borisov (Berezina)", 54.230, 28.500), ("Minsk", 53.900, 27.560), ("Polotsk", 55.490, 28.790), ("Molodechno", 54.310, 26.840),
+        ("Vilnius", 54.690, 25.280), ("Kaunas", 54.900, 23.900), ("Grodno", 53.680, 23.830), ("Bialystok", 53.130, 23.160),
+        ("Baranovichi", 53.130, 26.010), ("Slutsk", 53.030, 27.550), ("Pinsk", 52.110, 26.100), ("Brest", 52.100, 23.690),
+    ],
+)
+
+OKINAWA = dict(
+    id="battle-of-okinawa", n="Battle of Okinawa",
+    box=[127.40, 25.95, 128.50, 26.95], start="1945-04-01T08:30", end="1945-06-22T12:00",
+    src="Appleman et al., Okinawa: The Last Battle (US Army, 1948); Frank & Shaw, Victory and Occupation (USMC History vol. V, 1968); Feifer, Tennozan (1992); Yahara, The Battle for Okinawa (1995); Sloan, The Ultimate Battle (2016)",
+    phases=[
+        ("1945-04-01T08:30", "L-Day", "Lieutenant-General Simon Bolivar Buckner's Tenth Army lands on the Hagushi beaches on Okinawa's west coast, Easter Sunday, after a week of bombardment and the capture of the Kerama islands. Some 60,000 troops come ashore virtually unopposed, and Yontan and Kadena airfields fall within hours. General Ushijima's 32nd Army has withdrawn into prepared positions in the south."),
+        ("1945-04-06T12:00", "Kikusui", "The first mass kamikaze attack, Kikusui No. 1, strikes the fleet with some 355 suicide aircraft; radar picket destroyers north of the island suffer terribly. On 7 April carrier aircraft sink the battleship Yamato, sent on a one-way mission, far to the north. Ten Kikusui waves will sink 36 ships and damage hundreds more over the campaign."),
+        ("1945-04-09T06:00", "Kakazu Ridge", "The XXIV Corps runs into the Shuri defence line. The 96th Division's attacks on Kakazu Ridge are thrown back with heavy losses by the 62nd Division, dug into caves and reverse-slope positions. A major Japanese night counterattack on 12–13 April fails. In the north, the 6th Marine Division clears the Motobu Peninsula by 20 April."),
+        ("1945-04-19T06:40", "Offensive on the Shuri line", "Three Army divisions attack after the largest artillery bombardment of the Pacific war, but gain little. The 77th Division takes Ie Shima, where war correspondent Ernie Pyle is killed. By the end of April the 27th Division is relieved by the 1st Marine Division, and the 77th replaces the exhausted 96th."),
+        ("1945-05-04T05:00", "Japanese counteroffensive", "Against the advice of his operations officer Colonel Yahara, Ushijima launches a counteroffensive with the 24th Division, including amphibious landings behind American lines. It fails at a cost of some 5,000 men and much of the 32nd Army's artillery, which had to come out of its caves to fire."),
+        ("1945-05-12T06:00", "Sugar Loaf and Conical Hill", "The 6th Marine Division attacks Sugar Loaf Hill on the western anchor of the Shuri line, taking it on 18 May after a week of fighting that costs over 2,600 casualties. In the east, the 96th Division takes Conical Hill above Yonabaru. Torrential rains turn the battlefield into mud."),
+        ("1945-05-29T12:00", "Shuri falls", "Under cover of the rain, the 32nd Army withdraws south to the Kiyan Peninsula. Marines of the 1st Division occupy the ruins of Shuri Castle on 29 May. The 6th Marine Division lands on the Oroku Peninsula on 4 June; Admiral Ota's naval troops fight to the end, and Ota kills himself on 13 June."),
+        ("1945-06-10T06:00", "The last line", "The Japanese hold a final line along Kunishi Ridge, Yaeju-dake and Yuza-dake. The 1st Marine and 7th and 96th Divisions break it in close fighting. Civilians caught between the lines die in huge numbers; many are pressured by Japanese soldiers into suicide."),
+        ("1945-06-18T13:00", "Buckner killed", "General Buckner is killed by Japanese artillery fire while watching the 8th Marines' advance near Mezado; Roy Geiger takes command, the only Marine to command a field army. Organised resistance collapses as American troops reach the southern cliffs."),
+        ("1945-06-22T12:00", "End of the battle", "Ushijima and his chief of staff Cho commit suicide near Mabuni on 22 June. About 77,000 to 110,000 Japanese soldiers and between 40,000 and 150,000 Okinawan civilians have died; American casualties exceed 49,000, including over 12,000 killed. The cost shapes American planning for the invasion of Japan."),
+    ],
+    units=[
+        ("a10", "US Tenth Army (headquarters)", "A", "army", "Simon B. Buckner / Roy Geiger", [
+            ("1945-04-01T08:30", 26.380, 127.730), ("1945-05-04T05:00", 26.330, 127.760), ("1945-06-10T06:00", 26.200, 127.730), ("1945-06-22T12:00", 26.200, 127.730)]),
+        ("iii", "III Amphibious Corps", "A", "corps", "Roy Geiger", [
+            ("1945-04-01T08:30", 26.400, 127.740, "engaged"), ("1945-04-19T06:40", 26.500, 127.850), ("1945-05-12T06:00", 26.240, 127.700, "engaged"),
+            ("1945-06-10T06:00", 26.130, 127.680, "engaged"), ("1945-06-22T12:00", 26.090, 127.700)]),
+        ("xxiv", "XXIV Corps", "A", "corps", "John Hodge", [
+            ("1945-04-01T08:30", 26.340, 127.750, "engaged"), ("1945-04-09T06:00", 26.290, 127.760, "engaged"), ("1945-05-12T06:00", 26.230, 127.760, "engaged"),
+            ("1945-06-10T06:00", 26.130, 127.740, "engaged"), ("1945-06-22T12:00", 26.100, 127.740)]),
+        ("md1", "1st Marine Division", "A", "division", "Pedro del Valle", [
+            ("1945-04-01T08:30", 26.390, 127.745, "engaged"), ("1945-04-15T12:00", 26.420, 127.830), ("1945-05-04T05:00", 26.250, 127.720, "engaged"),
+            ("1945-05-29T12:00", 26.217, 127.719, "engaged"), ("1945-06-10T06:00", 26.110, 127.690, "engaged"), ("1945-06-22T12:00", 26.090, 127.690)]),
+        ("md6", "6th Marine Division", "A", "division", "Lemuel Shepherd", [
+            ("1945-04-01T08:30", 26.410, 127.730, "engaged"), ("1945-04-09T06:00", 26.660, 127.930, "engaged"), ("1945-05-12T06:00", 26.225, 127.695, "engaged"),
+            ("1945-06-04T12:00", 26.190, 127.660, "engaged"), ("1945-06-22T12:00", 26.080, 127.680)]),
+        ("id7", "US 7th Infantry Division", "A", "division", "Archibald Arnold", [
+            ("1945-04-01T08:30", 26.345, 127.750, "engaged"), ("1945-04-09T06:00", 26.280, 127.790, "engaged"), ("1945-05-29T12:00", 26.180, 127.760, "engaged"),
+            ("1945-06-10T06:00", 26.120, 127.740, "engaged"), ("1945-06-22T12:00", 26.090, 127.730)]),
+        ("id96", "US 96th Infantry Division", "A", "division", "James Bradley", [
+            ("1945-04-01T08:30", 26.335, 127.745, "engaged"), ("1945-04-09T06:00", 26.272, 127.745, "engaged"), ("1945-05-12T06:00", 26.225, 127.770, "engaged"),
+            ("1945-06-10T06:00", 26.120, 127.730, "engaged"), ("1945-06-22T12:00", 26.100, 127.740)]),
+        ("id27", "US 27th Infantry Division", "A", "division", "George Griner", [
+            ("1945-04-09T12:00", 26.370, 127.740), ("1945-04-19T06:40", 26.265, 127.730, "engaged"), ("1945-04-30T12:00", 26.300, 127.740, 0.5),
+            ("1945-05-15T12:00", 26.600, 127.950)]),
+        ("id77", "US 77th Infantry Division", "A", "division", "Andrew Bruce", [
+            ("1945-04-16T08:00", 26.715, 127.790, "engaged"), ("1945-04-21T12:00", 26.715, 127.800), ("1945-05-04T05:00", 26.240, 127.740, "engaged"),
+            ("1945-05-29T12:00", 26.215, 127.725, "engaged"), ("1945-06-22T12:00", 26.150, 127.730)]),
+        ("tf58", "Fast Carrier Task Force (TF 58)", "A", "carrier", "Marc Mitscher", [
+            ("1945-04-01T08:30", 26.600, 128.400, "engaged"), ("1945-04-06T12:00", 26.700, 128.450, "engaged"), ("1945-05-12T06:00", 26.600, 128.400, "engaged"),
+            ("1945-06-10T06:00", 26.500, 128.400)]),
+        ("rp", "Radar picket destroyers", "A", "destroyer group", "", [
+            ("1945-04-01T08:30", 26.900, 127.600), ("1945-04-06T12:00", 26.900, 127.650, "engaged"), ("1945-05-04T05:00", 26.880, 127.550, "engaged"),
+            ("1945-05-28T12:00", 26.900, 127.600, 0.5)]),
+        ("a32", "Japanese 32nd Army (Shuri headquarters)", "X", "army", "Mitsuru Ushijima", [
+            ("1945-04-01T08:30", 26.217, 127.719), ("1945-05-04T05:00", 26.217, 127.719, "engaged"), ("1945-05-29T12:00", 26.100, 127.720, "engaged"),
+            ("1945-06-22T12:00", 26.092, 127.725, "routed")]),
+        ("d62", "62nd Division", "X", "division", "Takeo Fujioka", [
+            ("1945-04-01T08:30", 26.270, 127.750), ("1945-04-09T06:00", 26.272, 127.745, "engaged"), ("1945-05-12T06:00", 26.230, 127.730, "engaged"),
+            ("1945-06-10T06:00", 26.120, 127.730, 0.2), ("1945-06-22T12:00", 26.090, 127.720, "routed")]),
+        ("d24", "24th Division", "X", "division", "Tatsumi Amamiya", [
+            ("1945-04-01T08:30", 26.150, 127.700), ("1945-05-04T05:00", 26.240, 127.760, "engaged"), ("1945-05-12T06:00", 26.225, 127.770, "engaged"),
+            ("1945-06-10T06:00", 26.110, 127.690, "engaged"), ("1945-06-22T12:00", 26.085, 127.690, "routed")]),
+        ("imb44", "44th Independent Mixed Brigade", "X", "brigade", "Shigeji Suzuki", [
+            ("1945-04-01T08:30", 26.350, 127.800), ("1945-04-20T12:00", 26.230, 127.700), ("1945-05-12T06:00", 26.225, 127.695, "engaged"),
+            ("1945-06-10T06:00", 26.110, 127.740, "engaged"), ("1945-06-22T12:00", 26.090, 127.740, "routed")]),
+        ("nbf", "Okinawa Naval Base Force (Oroku)", "X", "brigade", "Minoru Ota", [
+            ("1945-04-01T08:30", 26.190, 127.660), ("1945-05-12T06:00", 26.190, 127.660), ("1945-06-04T12:00", 26.190, 127.660, "engaged"),
+            ("1945-06-13T12:00", 26.185, 127.665, "routed")]),
+        ("kik", "Kamikaze attacks (Kikusui operations)", "X", "air group", "Matome Ugaki", [
+            ("1945-04-06T12:00", 26.900, 127.650, "engaged"), ("1945-04-12T12:00", 26.400, 127.600, "engaged"), ("1945-05-11T10:00", 26.700, 128.350, "engaged"),
+            ("1945-06-10T12:00", 26.500, 127.550, "engaged"), ("1945-06-22T12:00", 26.600, 127.600, 0.2)]),
+    ],
+    lines=[
+        ("1945-04-01T18:00", "A", [(127.73, 26.43), (127.76, 26.42), (127.78, 26.36), (127.76, 26.32), (127.74, 26.32)]),
+        ("1945-04-09T06:00", "X", [(127.73, 26.275), (127.76, 26.272), (127.80, 26.265), (127.82, 26.26)]),
+        ("1945-05-12T06:00", "X", [(127.69, 26.23), (127.72, 26.235), (127.76, 26.235), (127.78, 26.22)]),
+        ("1945-06-10T06:00", "X", [(127.67, 26.11), (127.70, 26.115), (127.74, 26.12), (127.77, 26.12)]),
+    ],
+    places=[
+        ("Hagushi beaches", 26.360, 127.740), ("Yontan airfield", 26.400, 127.750), ("Kadena airfield", 26.355, 127.770),
+        ("Kakazu Ridge", 26.272, 127.745), ("Shuri Castle", 26.217, 127.719), ("Naha", 26.212, 127.680), ("Sugar Loaf Hill", 26.225, 127.695),
+        ("Conical Hill", 26.225, 127.770), ("Yonabaru", 26.200, 127.755), ("Oroku Peninsula", 26.190, 127.660), ("Kunishi Ridge", 26.110, 127.690),
+        ("Mabuni (Hill 89)", 26.092, 127.725), ("Itoman", 26.124, 127.665), ("Motobu Peninsula (Yae-dake)", 26.660, 127.930),
+        ("Ie Shima", 26.715, 127.790), ("Nakagusuku Bay", 26.280, 127.850),
+    ],
+)
+
+BATTLES = [SEDAN, PEARL, CRETE, MOSCOW, DIEPPE, KASSERINE, TARAWA, ANZIO, BAGRATION, OKINAWA]

@@ -10,7 +10,7 @@ Module format (compact literals):
 import sys, os, json
 sys.path.insert(0, os.path.dirname(__file__))
 from ww2lib import DATA, words
-import tactical_west, tactical_east, tactical_pacific
+import tactical_west, tactical_east, tactical_pacific, tactical_more
 
 KINDS = {"division", "regiment", "brigade", "corps", "army", "carrier", "battleship", "cruiser",
          "destroyer group", "air group", "battalion", "task force", "fleet", "front", "army group", "submarine"}
@@ -27,7 +27,7 @@ def inbox(box, la, lo, w, slack=0.02):
 
 def build(b, ids):
     i = b["id"]
-    if i not in ids: err(f"{i}: not in battles.json")
+    if i not in ids: err(f"{i}: not in battles.json/battles2.json")
     box, st, en = b["box"], b["start"], b["end"]
     W, S, E, N = box
     if not (W < E and S < N): err(f"{i}: bad box")
@@ -83,9 +83,13 @@ def build(b, ids):
                 lines=lines, places=places, src=b["src"])
 
 def main():
-    ids = {x["id"] for x in json.load(open(os.path.join(DATA, "battles.json")))}
+    ids = set()
+    for fn in ("battles.json", "battles2.json"):
+        fp = os.path.join(DATA, fn)
+        if os.path.exists(fp):
+            ids |= {x["id"] for x in json.load(open(fp))}
     out = []
-    for m in (tactical_west, tactical_east, tactical_pacific):
+    for m in (tactical_west, tactical_east, tactical_pacific, tactical_more):
         for b in m.BATTLES:
             out.append(build(b, ids))
     if errs:

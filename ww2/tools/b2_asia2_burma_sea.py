@@ -8,7 +8,7 @@ DEI = 'Dutch East Indies campaign'
 BO = 'Borneo campaign'
 
 b('Japanese invasion of French Indochina', '1940-09-22', '1940-09-26', 21.85, 106.76, 'B', 'Second Sino-Japanese War', 'X', 'battle', 'VFR', 'JPN',
-  'Maurice Martin', 'Nakamura Aketo', None, None, {'k': 824}, None,
+  'Maurice Martin', 'Nakamura Aketo', None, None, {'t': 900}, {'k': 67, 'w': 205},
   'Japan occupies northern Indochina', 'Japanese troops attacked French positions at Lang Son after a basing agreement. The occupation closed the Haiphong route to China and prompted a US scrap-metal embargo.')
 b('Franco-Thai War', '1940-10-01', '1941-05-09', 13.5, 103.0, 'B', 'Franco-Thai War', 'I', 'battle', 'VFR', 'THA',
   'Jean Decoux', 'Plaek Phibunsongkhram', 50000, 60000, {'t': 321}, {'t': 400},

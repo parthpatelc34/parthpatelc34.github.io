@@ -54,7 +54,7 @@ b('Battle of Suixian–Zaoyang', '1939-04-20', '1939-05-24', 31.85, 113.0, 'C', 
 b('Battle of Wuyuan', '1940-03-16', '1940-04-03', 41.1, 108.27, 'C', SJ, 'A', 'battle', 'CHN', 'JPN',
   'Fu Zuoyi', 'Mizuno Takeshi', None, None, None, None,
   'Chinese recapture Wuyuan in Suiyuan', 'Fu Zuoyi\'s troops retook Wuyuan, killing the local Japanese commander. It was one of few Chinese victories in Inner Mongolia.')
-b('Battle of South Shanxi', '1941-05-07', '1941-06-15', 35.2, 111.7, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
+b('Battle of South Shanxi', '1941-05-07', '1941-05-27', 35.2, 111.7, 'C', SJ, 'X', 'battle', 'CHN', 'JPN',
   'Wei Lihuang', 'Tada Hayao', 180000, 100000, {'k': 42000, 'c': 35000}, {'t': 3000},
   'Chinese driven from Zhongtiao mountains', 'Also called the Battle of Zhongtiao Mountains. A crushing Japanese victory that destroyed the Nationalist presence north of the Yellow River in Shanxi.')
 b('New Fourth Army incident', '1941-01-04', '1941-01-14', 30.45, 118.2, 'C', SJ, 'I', 'battle', 'CHN', '',

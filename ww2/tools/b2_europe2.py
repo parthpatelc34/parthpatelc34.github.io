@@ -49,8 +49,8 @@ B('Battle of Tallinn (1941)', '1941-08-05', '1941-08-28', (59.44, 24.75), 'E', B
   'Vladimir Tributs', 'Georg von Küchler', None, None,
   'Soviet Baltic Fleet base captured; evacuation heavily mined',
   'German forces took the Estonian capital, forcing the Baltic Fleet to evacuate through minefields. The Tallinn evacuation lost dozens of ships and over 10,000 people.')
-B('Soviet evacuation of Tallinn', '1941-08-27', '1941-08-29', (59.8, 24.0), 'E', BAR, 'X', 'naval', 'SUN', 'DEU FIN',
-  'Vladimir Tributs', 'Hermann Göring', None, (L(k=[12400, 14000]), None),
+B('Soviet evacuation of Tallinn', '1941-08-27', '1941-08-31', (59.8, 24.0), 'E', BAR, 'X', 'naval', 'SUN', 'DEU FIN',
+  'Vladimir Tributs', 'Hermann Göring', None, (L(k=[12400, 14968]), None),
   'Baltic Fleet reaches Kronstadt after losing scores of ships',
   'The convoy ran through dense German and Finnish minefields and air attack. It was one of the bloodiest naval disasters of the war, sometimes called the "Soviet Dunkirk".')
 B('Battle of Moonsund (1941)', '1941-09-08', '1941-10-21', (58.4, 22.5), 'E', BAR, 'X', 'amphibious', 'SUN', 'DEU',
@@ -62,7 +62,7 @@ B('Battle of Hanko (1941)', '1941-06-22', '1941-12-02', (59.83, 22.97), 'E', CW,
   'Sergei Kabanov', 'Aaro Pajari', (25300, None), None,
   'Soviet base on Hanko peninsula evacuated after siege',
   'The Soviet lease on Hanko, extracted after the Winter War, was besieged by Finland. The garrison was evacuated by sea with heavy losses.')
-B('Battle of Vyazma', '1941-10-02', '1941-10-13', (55.21, 34.3), 'E', 'Battle of Moscow', 'X', 'battle', 'SUN', 'DEU',
+B('Battle of Vyazma (1941)', '1941-10-02', '1941-10-13', (55.21, 34.3), 'E', 'Battle of Moscow', 'X', 'battle', 'SUN', 'DEU',
   'Ivan Konev;Semyon Budyonny', 'Fedor von Bock', None, (L(c=[600000, 688000]), None),
   'Huge Soviet encirclements at Vyazma and Bryansk',
   'Operation Typhoon\'s opening trapped four Soviet armies west of Vyazma. With Bryansk, around 600,000 Soviet soldiers were captured, but the pockets delayed the German drive on Moscow.',

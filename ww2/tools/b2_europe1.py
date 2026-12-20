@@ -90,8 +90,8 @@ B('Second Battle of Narvik', '1940-04-13', '1940-04-13', (68.43, 17.42), 'W', NO
   'William Whitworth', 'Erich Bey', None, (L(k=28), L(k=128)),
   'HMS Warspite and destroyers sink all eight remaining German destroyers',
   'The battleship Warspite led destroyers into the fjord and wiped out the German flotilla. Germany lost half its destroyer fleet in the Narvik battles.')
-B('Operation Juno', '1940-06-08', '1940-06-09', (67.5, 4.0), 'A', NOR, 'X', 'naval', 'GBR', 'DEU',
-  'Guy D\'Oyly-Hughes', 'Wilhelm Marschall', None, (L(k=1519), L(k=48)),
+B('Operation Juno', '1940-06-08', '1940-06-08', (67.5, 4.0), 'A', NOR, 'X', 'naval', 'GBR', 'DEU',
+  'Guy D\'Oyly-Hughes', 'Wilhelm Marschall', None, (L(k=1519), L(k=50)),
   'Scharnhorst and Gneisenau sink carrier HMS Glorious and two destroyers',
   'The German battleships caught HMS Glorious during the evacuation from Norway. Over 1,500 British sailors and airmen died, but Scharnhorst was torpedoed by HMS Acasta.')
 B('Battle of Maastricht', '1940-05-10', '1940-05-10', (50.85, 5.69), 'W', FR, 'X', 'battle', 'NLD', 'DEU',
@@ -111,11 +111,11 @@ B('Battle of Rotterdam', '1940-05-10', '1940-05-14', (51.92, 4.48), 'W', 'Battle
   'German airborne troops hold Maas bridges until city surrenders',
   'German paratroops seized the Rotterdam bridges but Dutch marines held the north bank for four days. Resistance ended after the city centre was bombed.')
 B('Battle of the Afsluitdijk', '1940-05-12', '1940-05-14', (53.07, 5.33), 'W', 'Battle of the Netherlands', 'A', 'battle', 'NLD', 'DEU',
-  'Christiaan Boers', 'Kurt Feldt', None, (L(k=2), L(k=[2, 12])),
+  'Christiaan Boers', 'Kurt Feldt', None, (L(k=1, w=2), L(k=5, w=25)),
   'Dutch Kornwerderzand fortifications repel German attacks',
   'Casemates on the enclosure dam repelled a German cavalry division. It was one of the few clear Dutch defensive successes of the campaign.')
 B('Battle of Gembloux (1940)', '1940-05-14', '1940-05-15', (50.56, 4.69), 'W', FR, 'I', 'battle', 'FRA', 'DEU',
-  'René Prioux;Georges Blanchard', 'Erich Hoepner', None, (L(k=2000), L(k=304, w=413)),
+  'René Prioux;Georges Blanchard', 'Erich Hoepner', None, (None, L(k=304, w=413)),
   'French First Army halts XVI Panzer Corps, then withdraws',
   'French troops checked German armour on the Dyle line. They had to retreat anyway because of the breakthrough at Sedan.')
 B('Battle of Montcornet', '1940-05-17', '1940-05-17', (49.69, 4.02), 'W', FR, 'X', 'battle', 'FRA', 'DEU',
@@ -146,7 +146,7 @@ B('Battle of Saint-Valery-en-Caux', '1940-06-04', '1940-06-12', (49.87, 0.71), '
   'Victor Fortune', 'Erwin Rommel', None, (L(c=10000), None),
   '51st (Highland) Division surrounded and forced to surrender',
   'Rommel\'s 7th Panzer Division trapped the Highland Division against the coast. Fog prevented evacuation, and around 10,000 British troops surrendered.')
-B('Battle of Saumur (1940)', '1940-06-19', '1940-06-20', (47.26, -0.08), 'W', FR, 'X', 'battle', 'FRA', 'DEU',
+B('Battle of Saumur (1940)', '1940-06-18', '1940-06-20', (47.26, -0.08), 'W', FR, 'X', 'battle', 'FRA', 'DEU',
   'Charles Michon', 'Kurt Feldt', (2500, None), None,
   'Cavalry cadets hold Loire crossings for two days',
   'Officer cadets of the Saumur cavalry school defended the Loire bridges after the armistice was requested. It became a celebrated act of French defiance.')
@@ -181,7 +181,7 @@ B('The Hardest Day', '1940-08-18', '1940-08-18', (51.3, 0.0), 'G', BB, 'I', 'air
   'Both sides suffer their heaviest losses of the battle',
   'Large raids on Kenley, Biggin Hill and other sector stations caused heavy damage. The Luftwaffe lost so many Ju 87s that it withdrew them from the battle.')
 B('Battle of Britain Day', '1940-09-15', '1940-09-15', (51.5, -0.1), 'G', BB, 'A', 'air', 'GBR', 'DEU',
-  'Keith Park;Trafford Leigh-Mallory', 'Albert Kesselring', None, (L(k=[23, 29]), L(k=[56, 61])),
+  'Keith Park;Trafford Leigh-Mallory', 'Albert Kesselring', None, (L(k=[14, 16], w=14), L(k=[63, 81], c=[63, 65])),
   'Two massive German raids on London repelled',
   'Fighter Command met two large daylight raids with every available squadron. Two days later Hitler postponed the invasion of Britain indefinitely.', turn=True)
 B('Convoy HX 84', '1940-11-05', '1940-11-05', (52.8, -32.2), 'A', BA, 'X', 'naval', 'GBR', 'DEU',
@@ -192,7 +192,7 @@ B('Convoy HX 72', '1940-09-20', '1940-09-22', (55.0, -22.0), 'A', BA, 'X', 'nava
   'Unknown', 'Otto Kretschmer;Joachim Schepke;Günther Prien', None, None,
   'U-boat wolf pack sinks 11 ships',
   'One of the first wolf-pack attacks of the "Happy Time". Surfaced U-boats attacked at night when escorts were scarce.')
-B('Convoy OB 293', '1941-03-06', '1941-03-08', (60.0, -20.0), 'A', BA, 'A', 'naval', 'GBR', 'DEU',
+B('Convoy OB 293', '1941-03-02', '1941-03-08', (60.0, -20.0), 'A', BA, 'A', 'naval', 'GBR', 'DEU',
   'James Rowland', 'Günther Prien;Otto Kretschmer', None, (None, L(k=45)),
   'Escorts sink U-47 and U-70 and damage U-99 and U-A',
   'U-47 under Günther Prien, the ace who had sunk HMS Royal Oak, was lost with all hands. Along with the loss of Kretschmer and Schepke days later, it ended the first "Happy Time".')
@@ -263,7 +263,7 @@ B('Battle of the Duisburg Convoy', '1941-11-09', '1941-11-09', (37.0, 18.0), 'M'
   'Force K from Malta destroys an entire Axis convoy',
   'Radar-equipped British cruisers sank all seven merchant ships and a destroyer in a night action. Axis supplies to North Africa fell sharply, aiding Operation Crusader.')
 B('Battle of Cape Spada', '1940-07-19', '1940-07-19', (35.7, 23.8), 'M', 'Battle of the Mediterranean', 'A', 'naval', 'AUS GBR', 'ITA',
-  'John Collins', 'Ferdinando Casardi', None, (L(k=1), L(k=121, c=525)),
+  'John Collins', 'Ferdinando Casardi', None, (L(k=1), L(k=121, c=555)),
   'HMAS Sydney sinks Italian cruiser Bartolomeo Colleoni',
   'An Australian cruiser and British destroyers caught two Italian cruisers off Crete. The action boosted Allied confidence early in the naval war.')
 B('Battle of Cape Passero (1940)', '1940-10-12', '1940-10-12', (36.5, 15.5), 'M', 'Battle of the Mediterranean', 'A', 'naval', 'GBR', 'ITA',
@@ -275,7 +275,7 @@ B('Battle of Cape Spartivento', '1940-11-27', '1940-11-27', (38.0, 9.0), 'M', 'B
   'Inconclusive clash; British convoy reaches Malta',
   'Force H and the Italian fleet exchanged fire south of Sardinia before both withdrew. Somerville was briefly investigated for not pressing the attack.')
 B('Battle of the Tarigo Convoy', '1941-04-16', '1941-04-16', (34.9, 11.5), 'M', 'Battle of the Mediterranean', 'A', 'naval', 'GBR', 'ITA DEU',
-  'Philip Mack', 'Pietro de Cristofaro', None, (L(k=[41, 43]), L(k=1700)),
+  'Philip Mack', 'Pietro de Cristofaro', None, (L(k=[41, 43]), L(k=[350, 1800])),
   'British destroyers wipe out an Axis convoy off Kerkennah',
   'Four British destroyers sank all five merchant ships and three escorting destroyers. Hundreds of Afrika Korps troops and equipment were lost.')
 B('Operation Excess', '1941-01-06', '1941-01-11', (37.0, 13.0), 'M', 'Siege of Malta (World War II)', 'X', 'naval', 'GBR', 'DEU ITA',
@@ -318,7 +318,7 @@ B('Capture of Tobruk', '1941-01-21', '1941-01-22', (32.08, 23.96), 'M', 'Western
   'Iven Mackay', 'Petassi Manella', None, (L(k=49, w=306), L(c=25000)),
   'Australian 6th Division captures Tobruk',
   'Tobruk\'s fall gave the British a deep-water port in Libya. The same fortifications were later used in its long siege.')
-B('Italian invasion of Egypt', '1940-09-09', '1940-09-16', (31.6, 25.9), 'M', 'Western Desert campaign', 'I', 'operation', 'GBR', 'ITA',
+B('Italian invasion of Egypt', '1940-09-09', '1940-09-16', (31.6, 25.9), 'M', 'Western Desert campaign', 'X', 'operation', 'GBR', 'ITA',
   'Richard O\'Connor', 'Rodolfo Graziani', None, (L(k=40), L(k=120, w=410)),
   'Italian Tenth Army advances to Sidi Barrani and halts',
   'Italy advanced about 100 km into Egypt before digging in. The pause gave the British time to plan Operation Compass.')
@@ -339,12 +339,12 @@ B('Battle of Bir el Gubi', '1941-11-19', '1941-12-07', (31.68, 23.68), 'M', 'Wes
   'Willoughby Norrie', 'Mario Balotta', None, None,
   'Italian Ariete Division repulses British armour',
   'The Ariete armoured division beat off 22nd Armoured Brigade. It was a rare Italian armoured success in the desert war.')
-B('Siege of Giarabub', '1940-12-09', '1941-03-21', (29.74, 24.52), 'M', 'Western Desert campaign', 'A', 'siege', 'AUS GBR', 'ITA',
+B('Siege of Giarabub', '1940-12-25', '1941-03-21', (29.74, 24.52), 'M', 'Western Desert campaign', 'A', 'siege', 'AUS GBR', 'ITA',
   'George Wootten', 'Salvatore Castagna', None, (L(k=17, w=77), L(k=250, c=1300)),
   'Australians capture the isolated Italian oasis fortress',
   'The Italian garrison held out for over three months after the coast was lost. Its stand was celebrated in Italian propaganda.')
 B('Capture of Kufra', '1941-01-31', '1941-03-01', (24.2, 23.3), 'M', 'Western Desert campaign', 'A', 'siege', 'FRA', 'ITA',
-  'Philippe Leclerc', 'Lorenzo Colonna', (400, 1200), (L(k=4, w=21), L(c=[300, 352])),
+  'Philippe Leclerc', 'Lorenzo Colonna', (426, 430), (L(k=4, w=21), L(k=3, w=4, c=282)),
   'Free French column captures Kufra oasis fort',
   'Leclerc\'s small force crossed the Sahara from Chad to seize the Italian fort. His troops swore to fight until the French flag flew over Strasbourg.')
 B('Battle of Gondar', '1941-11-13', '1941-11-27', (12.6, 37.47), 'M', 'East African campaign (World War II)', 'A', 'battle', 'GBR IND', 'ITA',
@@ -360,7 +360,7 @@ B('Battle of Culqualber', '1941-08-06', '1941-11-21', (12.36, 37.67), 'M', 'East
   'Italian carabinieri position falls after three months',
   'A battalion of Carabinieri defended a pass near Gondar in a prolonged siege. Their resistance earned the unit Italy\'s highest military honour.')
 B('Italian conquest of British Somaliland', '1940-08-03', '1940-08-19', (9.56, 44.06), 'M', 'East African campaign (World War II)', 'X', 'operation', 'GBR IND', 'ITA',
-  'Arthur Reginald Chater;Alfred Godwin-Austen', 'Guglielmo Nasi', (4000, 24000), (L(k=38, w=102, m=120), L(k=465, w=1530)),
+  'Arthur Reginald Chater;Alfred Godwin-Austen', 'Guglielmo Nasi', (4507, 24000), (L(k=50, w=105, m=120), L(k=465, w=1530)),
   'British evacuate Berbera after Battle of Tug Argan',
   'The only Italian conquest of British territory in the war. It was reversed in March 1941.')
 B('Operation Appearance', '1941-03-16', '1941-03-16', (10.44, 45.02), 'M', 'East African campaign (World War II)', 'A', 'amphibious', 'GBR IND', 'ITA',
@@ -368,7 +368,7 @@ B('Operation Appearance', '1941-03-16', '1941-03-16', (10.44, 45.02), 'M', 'East
   'British retake Berbera from the sea',
   'An amphibious landing from Aden recaptured British Somaliland. It reopened a supply route to the advance into Ethiopia.')
 B('East African campaign (World War II)', '1940-06-10', '1941-11-27', (9.0, 38.75), 'M', 'East African campaign (World War II)', 'A', 'operation', 'GBR IND ZAF BEL', 'ITA',
-  'Archibald Wavell;William Platt;Alan Cunningham', 'Prince Amedeo, Duke of Aosta', (250000, 350000), None,
+  'Archibald Wavell;William Platt;Alan Cunningham', 'Prince Amedeo, Duke of Aosta', (None, 250000), None,
   'Italian East Africa conquered',
   'Commonwealth forces with Ethiopian patriots destroyed Italy\'s East African empire. Haile Selassie returned to Addis Ababa in May 1941.')
 B('Battle of Habbaniya', '1941-04-30', '1941-05-06', (33.37, 43.57), 'M', 'Anglo-Iraqi War', 'A', 'siege', 'GBR', 'IRQ',

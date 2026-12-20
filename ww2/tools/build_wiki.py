@@ -304,12 +304,19 @@ print('camps', len(camps), collections.Counter(c['k'] for c in camps), 'dated', 
 
 # ---------------- people ----------------
 pp = {}
-for x in B('people.json'):
+import os as _os
+for x in B('people.json') + (B('people2_raw.json') if _os.path.exists(RAW / 'people2_raw.json') else []):
     q = x['h']['value'].rsplit('/', 1)[1]; n = val(x, 'hLabel')
     if re.fullmatch(r'Q\d+', n or ''): continue
     r = pp.setdefault(q, {'q': q, 'n': n, 'desc': val(x, 'hDescription'), 'born': day(val(x, 'born')), 'died': day(val(x, 'died')), 'c': val(x, 'ctryLabel'), 'img': val(x, 'img'), 'sl': int(val(x, 'sl') or 0), 'wiki': val(x, 'art')})
     if not r.get('img') and val(x, 'img'): r['img'] = val(x, 'img')
+    for k, f in (('rankLabel', 'rank'), ('brLabel', 'br'), ('awLabel', 'aw'), ('warLabel', 'war')):
+        v = val(x, k)
+        if v and not re.fullmatch(r'Q\d+', v):
+            L = r.setdefault(f, [])
+            if v not in L: L.append(v)
 for r in pp.values():
+    if 'war' in r: r['war'] = [w for w in r['war'] if w != 'World War II'][:20]
     if r['img']: r['img'] = r['img'].replace('http://commons.wikimedia.org/wiki/Special:FilePath/', '')
 json.dump(sorted(pp.values(), key=lambda r: -r['sl']), open(OUT / 'wpeople.json', 'w'), separators=(',', ':'), ensure_ascii=False)
 print('people', len(pp))
