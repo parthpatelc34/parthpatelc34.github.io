@@ -236,7 +236,28 @@ for f in sorted((RAW / 'wk').glob('Timeline_of_World_War_II_*.txt')):
         if len(t) < 12 or not dd: continue
         try: chron.append([f'{yr}-{mo:02d}-{dd:02d}', t[:400]])
         except Exception: pass
+# Wikipedia's month-by-month pages ("June 1942"): every dated war-related entry
+WARW = re.compile(r'war|army|armies|navy|naval|fleet|division|corps|regiment|brigade|battalion|troops|forces|offensive|attack|invad|invasion|occup|bomb|raid|air ?force|Luftwaffe|RAF|USAAF|submarine|U-boat|torpedo|sunk|sank|convoy|battle|siege|front|surrender|armistice|treaty|pact|declar|Hitler|Mussolini|Churchill|Roosevelt|Stalin|Chiang|Tojo|Hirohito|Nazi|Wehrmacht|SS |Gestapo|Jew|ghetto|camp|deport|massacre|execut|partisan|resistance|guerrilla|Allied|Axis|Soviet|Red Army|Japanese|German|Italian|landing|parachut|captur|liberat|evacuat|retreat|advance|encircl|garrison|airfield|warship|destroyer|cruiser|battleship|carrier|kamikaze|atomic|radar|Enigma|ration|conscript|mobiliz', re.I)
+MSKIP = re.compile(r"^'''(Born|Died)|^(Born|Died):", re.I)
+seen = {(c[0], c[1][:50].lower()) for c in chron}; nm = 0
+for f in sorted((RAW / 'months').glob('*.txt')):
+    mo_name, yr = f.stem.split('_'); mo = MON.index(mo_name) + 1; dd = None
+    for line in f.read_text().split('\n'):
+        h = re.match(r'^==\s*\[*([A-Za-z]+) (\d{1,2})\]*', line)
+        if h: dd = int(h.group(2)) if h.group(1) == mo_name else None; continue
+        if line.startswith('=='): dd = None; continue
+        if not dd or not re.match(r'^\*[^*]', line): continue
+        t = line[1:].strip()
+        if MSKIP.search(t): continue
+        t = clean(t)
+        if len(t) < 20 or not WARW.search(t): continue
+        d = f'{yr}-{mo:02d}-{dd:02d}'
+        if not ('1937-07-01' <= d <= '1945-09-30'): continue
+        if (d, t[:50].lower()) in seen: continue
+        seen.add((d, t[:50].lower())); chron.append([d, t[:400]]); nm += 1
+print('month pages added', nm)
 chron = [c for c in chron if re.match(r'\d{4}-\d\d-\d\d', c[0])]
+chron.sort(key=lambda c: c[0])
 json.dump(chron, open(OUT / 'chron.json', 'w'), separators=(',', ':'), ensure_ascii=False)
 print('chron', len(chron), collections.Counter(c[0][:4] for c in chron))
 
