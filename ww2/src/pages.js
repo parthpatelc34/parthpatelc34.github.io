@@ -16,7 +16,7 @@ const battleCore = async (M, id) => {
   const inStories = st.stories.filter(s => s.ch.some(c => markKeys(c.mark).has(b.id)));
   const sibs = D.B.filter(x => x.camp && x.camp === b.camp && x !== b).sort((a, c) => a.t0 - c.t0);
   const desc = b.ev?.desc;
-  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">${esc(TH[b.th] || '')}${b.camp ? ' · <a href="#campaign/' + encodeURIComponent(b.camp) + '">' + esc(b.camp) + '</a>' : ''}</p><h2>${esc(b.n)}</h2>${tac ? `<p><a class="mapbtn" href="#tactical/${id}">Watch the battle hour by hour →</a></p>` : ''}<p>${badge(b.w)} ${esc(dRange(b.t0, b.t1))}${b.turn ? ' · <b>a turning point</b>' : ''}</p><p class="big">${esc(b.res || '')}</p>
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">${esc(TH[b.th] || '')}${b.camp ? ' · <a href="#campaign/' + encodeURIComponent(b.camp) + '">' + esc(b.camp) + '</a>' : ''}</p><h2>${esc(b.n)}</h2>${tac ? `<p><a class="herobtn" href="#tactical/${id}">Watch the battle hour by hour →</a></p>` : ''}<p>${badge(b.w)} ${esc(dRange(b.t0, b.t1))}${b.turn ? ' · <b>a turning point</b>' : ''}</p><p class="big">${esc(b.res || '')}</p>
   <p><a class="btnlink" style="margin:0" href="#war/${tISO(b.t0)}">See it on the war map</a> ${b.wiki ? ' &nbsp;' + wlink(b.wiki, 'Wikipedia article') : ''}</p></div></section>
   ${section('bp', `<div class="two"><div><h3>What happened</h3><p>${esc(b.sig || '')}</p>${desc ? `<p class="note">${esc(desc)}</p>` : ''}${b.note && !/^aircraft fields/i.test(b.note) ? `<p class="warn">${esc(b.note)}</p>` : ''}
   <h3 class="mt-m">The two sides</h3><dl><dt>Allies</dt><dd>${(b.allies || []).map(cLink).join(', ') || '—'}</dd><dt>Axis</dt><dd>${(b.axis || []).map(cLink).join(', ') || '—'}</dd><dt>Allied commanders</dt><dd>${(b.cA || []).map(personLink).join(', ') || '—'}</dd><dt>Axis commanders</dt><dd>${(b.cX || []).map(personLink).join(', ') || '—'}</dd></dl>
@@ -32,11 +32,11 @@ const battleCore = async (M, id) => {
   miniMap($('#bmap'), pts, {pad: 2.5, labels: 1, h: 340});
   $$('#bp li[data-h]').forEach(li => li.onclick = () => location.hash = li.dataset.h);
 };
-VIEWS.event = async (M, q) => {
+VIEWS.event = async (M, q) => { await loadImages();
   const e = D.EI[q]; if (!e) return VIEWS.notfound(M); if (e.b) return go('battle/' + e.b.id);
   const near = nearby(e, 200, 7).slice(0, 30);
   M.innerHTML = section('ep', `<p class="kick">${esc(KIND[e.k] || 'Event')} · ${esc(TH[e.th] || '')}</p><h2 class="fs-hero">${esc(e.n)}</h2><p class="big">${esc(dRange(e.t0, e.t1))}${e.camp ? ` · part of ${esc(e.camp)}` : ''}</p>
-  <div class="two"><div>${e.img ? `<img class="thumb" src="${esc(commons(e.img.replace(/^.*FilePath\//, '')))}" alt="" loading="lazy" onerror="this.remove()">` : ''}<p>${esc(e.desc || 'No description.')}</p>${e.dead ? `<p><b>${fmt(e.dead)}</b> dead, according to Wikidata.</p>` : ''}
+  <div class="two"><div>${(e.img ||= D.IMG[wtitle(e.wiki)]) ? `<img class="thumb" src="${esc(commons(e.img.replace(/^.*FilePath\//, ''), 500))}" alt="" loading="lazy" onerror="this.remove()">` : ''}<p>${esc(e.desc || 'No description.')}</p>${e.dead ? `<p><b>${fmt(e.dead)}</b> dead, according to Wikidata.</p>` : ''}
   <p><a class="btnlink" style="margin:0" href="#war/${tISO(e.t0)}">See it on the war map</a> &nbsp;${wlink(e.wiki, 'Wikipedia article')} · <a href="https://www.wikidata.org/wiki/${esc(e.q)}" target="_blank" rel="noopener">Wikidata ${esc(e.q)}</a></p>
   ${near.length ? `<h3 class="mt-m">Other actions nearby at the time</h3><ul class="ticker">${near.map(x => `<li data-h="#${x.b ? 'battle/' + x.b.id : 'event/' + x.q}"><i style="background:${x.b ? winCol(x.b.w) : `var(${KCOLV[x.k]})`}"></i><span>${esc(x.n)}</span><b>${esc(dshort(x.t0))}</b></li>`).join('')}</ul>` : ''}</div><div><div id="emap"></div></div></div>`);
   miniMap($('#emap'), [{la: e.la, lo: e.lo, c: `var(${KCOLV[e.k]})`, r: 8, n: e.n, lab: shortName(e.n)}, ...near.map(x => ({la: x.la, lo: x.lo, c: 'var(--neu)', r: 4, n: x.n, h: '#' + (x.b ? 'battle/' + x.b.id : 'event/' + x.q)}))], {pad: 3, labels: 1, h: 320});
@@ -110,8 +110,11 @@ VIEWS.camp = async (M, q) => {
   $$('#cmp li[data-h]').forEach(li => li.onclick = () => location.hash = li.dataset.h);
 };
 
+async function loadImages() { return D.IMG ??= await getJSON('data/images.json').catch(() => ({})); }
+const wtitle = u => u ? decodeURIComponent(u.split('/wiki/').pop()).replace(/_/g, ' ') : '';
 async function battleExtra(M, id) {
-  const b = D.BI[id]; if (!b) return; const [U, F] = await Promise.all([loadUnits(), loadMoves()]);
+  const b = D.BI[id]; if (!b) return;
+  { const im = (await loadImages())[wtitle(b.wiki)]; const col = M.querySelector('.two > div'); if (im && col && location.hash.startsWith('#battle/' + id)) col.insertAdjacentHTML('afterbegin', `<figure class="bimg"><img src="${esc(commons(im, 640))}" alt="${esc(b.n)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption class="note">Wikipedia's lead image for this article (Wikimedia Commons).</figcaption></figure>`); } const [U, F] = await Promise.all([loadUnits(), loadMoves()]);
   const keys = new Set([snorm(b.n), b.wiki ? snorm(decodeURIComponent(b.wiki.split('/wiki/').pop()).replace(/_/g, ' ')) : '', snorm(id.replace(/-/g, ' '))].filter(Boolean));
   const us = U.filter(u => (u.war || []).some(w => keys.has(snorm(w))));
   const near = F.map(f => { let best = null; for (const s of f.st) { if (s.t < b.t0 - 10 || s.t > b.t1 + 10) continue; const d = Math.hypot(s.la - b.la, (s.lo - b.lo) * Math.cos(b.la * Math.PI / 180)) * 111; if (d < 450 && (!best || d < best)) best = d; } return best == null ? null : [f, best]; }).filter(Boolean).sort((a, c) => a[1] - c[1]);

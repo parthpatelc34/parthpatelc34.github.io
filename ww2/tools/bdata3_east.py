@@ -12,7 +12,7 @@ B('Operation Barbarossa', '1941-06-22', '1941-12-05', (54.0, 30.0), 'E', BB, 'I'
   'Axis conquers vast territory but fails to defeat the USSR',
   'The largest invasion in history. The Wehrmacht destroyed most of the pre-war Red Army and reached the gates of Moscow and Leningrad, but the Soviet state survived and the plan for a quick victory failed.',
   turn=True, tanksA=[11000, 23000], tanksX=[3350, 3795],
-  note='strA is Soviet forces in the western military districts at the start.',
+  note='The Allied strength is Soviet forces in the western military districts at the start.',
   figs=[('Krivosheev (1997), 22 Jun–31 Dec 1941', 4473820, None), ('German army records', None, 881685, 'to early Dec 1941'), ('Glantz & House', [4000000, 4500000], None)],
   src=[KR, GH])
 B('Battle of Białystok–Minsk', '1941-06-22', '1941-07-03', (53.5, 25.5), 'E', BB, 'X', 'battle', 'SUN', 'DEU',
@@ -102,7 +102,7 @@ B('Battle of Stalingrad', '1942-08-23', '1943-02-02', (48.71, 44.51), 'E', CB, '
   'Sixth Army destroyed; first surrender of a German field army',
   'Months of street fighting in the ruins of Stalin\'s namesake city, followed by Operation Uranus\'s encirclement of 300,000 Axis troops. The surrender of Paulus\'s Sixth Army marked the turn of the war in the East.',
   turn=True,
-  note='strA/strX are strengths at the start of the Soviet counter-offensive (Nov 1942).',
+  note='The strengths are those at the start of the Soviet counter-offensive (Nov 1942).',
   figs=[('Krivosheev (1997)', 1129619, None), ('Wikipedia infobox', 1129619, [747300, 868374]), ('Glantz & House', 1129619, [800000, 800000])],
   src=[KR, GH, 'Beevor, Stalingrad (1998)'])
 B('Operation Uranus', '1942-11-19', '1942-11-23', (49.4, 43.5), 'E', CB, 'A', 'operation', 'SUN', 'DEU ROU',

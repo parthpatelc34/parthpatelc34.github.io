@@ -400,6 +400,8 @@ dl{grid-template-columns:fit-content(60%) minmax(0,1fr)}
 .ptl{list-style:none;padding:0;margin:1rem 0}.ptl li{padding:.6rem 0;border-bottom:1px solid var(--rule,#ddd4);line-height:1.5}
 .tacbar{display:flex;gap:.8rem;align-items:center;margin:.8rem 0}.tacbar input{flex:1}.tacgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.4rem}@media(max-width:900px){.tacgrid{grid-template-columns:1fr}}
 .tph{list-style:none;padding:0;margin:0;max-height:78vh;overflow:auto}.tph li{padding:.6rem .7rem;border-left:3px solid transparent;cursor:pointer;opacity:.6}.tph li.on{border-color:var(--x);opacity:1}.tph h4{margin:.1rem 0}.tph p{margin:.2rem 0;font-size:.92em}
+.bimg{margin:0 0 1rem}.bimg img{width:100%;height:auto;max-height:360px;object-fit:cover;border-radius:6px}
+.herobtn{display:inline-block;margin-top:.4rem;padding:.45rem .9rem;border:1px solid currentColor;border-radius:999px;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -1383,7 +1385,7 @@ const battleCore = async (M, id) => {
   const inStories = st.stories.filter(s => s.ch.some(c => markKeys(c.mark).has(b.id)));
   const sibs = D.B.filter(x => x.camp && x.camp === b.camp && x !== b).sort((a, c) => a.t0 - c.t0);
   const desc = b.ev?.desc;
-  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">${esc(TH[b.th] || '')}${b.camp ? ' · <a href="#campaign/' + encodeURIComponent(b.camp) + '">' + esc(b.camp) + '</a>' : ''}</p><h2>${esc(b.n)}</h2>${tac ? `<p><a class="mapbtn" href="#tactical/${id}">Watch the battle hour by hour →</a></p>` : ''}<p>${badge(b.w)} ${esc(dRange(b.t0, b.t1))}${b.turn ? ' · <b>a turning point</b>' : ''}</p><p class="big">${esc(b.res || '')}</p>
+  M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">${esc(TH[b.th] || '')}${b.camp ? ' · <a href="#campaign/' + encodeURIComponent(b.camp) + '">' + esc(b.camp) + '</a>' : ''}</p><h2>${esc(b.n)}</h2>${tac ? `<p><a class="herobtn" href="#tactical/${id}">Watch the battle hour by hour →</a></p>` : ''}<p>${badge(b.w)} ${esc(dRange(b.t0, b.t1))}${b.turn ? ' · <b>a turning point</b>' : ''}</p><p class="big">${esc(b.res || '')}</p>
   <p><a class="btnlink" style="margin:0" href="#war/${tISO(b.t0)}">See it on the war map</a> ${b.wiki ? ' &nbsp;' + wlink(b.wiki, 'Wikipedia article') : ''}</p></div></section>
   ${section('bp', `<div class="two"><div><h3>What happened</h3><p>${esc(b.sig || '')}</p>${desc ? `<p class="note">${esc(desc)}</p>` : ''}${b.note && !/^aircraft fields/i.test(b.note) ? `<p class="warn">${esc(b.note)}</p>` : ''}
   <h3 class="mt-m">The two sides</h3><dl><dt>Allies</dt><dd>${(b.allies || []).map(cLink).join(', ') || '—'}</dd><dt>Axis</dt><dd>${(b.axis || []).map(cLink).join(', ') || '—'}</dd><dt>Allied commanders</dt><dd>${(b.cA || []).map(personLink).join(', ') || '—'}</dd><dt>Axis commanders</dt><dd>${(b.cX || []).map(personLink).join(', ') || '—'}</dd></dl>
@@ -1399,11 +1401,11 @@ const battleCore = async (M, id) => {
   miniMap($('#bmap'), pts, {pad: 2.5, labels: 1, h: 340});
   $$('#bp li[data-h]').forEach(li => li.onclick = () => location.hash = li.dataset.h);
 };
-VIEWS.event = async (M, q) => {
+VIEWS.event = async (M, q) => { await loadImages();
   const e = D.EI[q]; if (!e) return VIEWS.notfound(M); if (e.b) return go('battle/' + e.b.id);
   const near = nearby(e, 200, 7).slice(0, 30);
   M.innerHTML = section('ep', `<p class="kick">${esc(KIND[e.k] || 'Event')} · ${esc(TH[e.th] || '')}</p><h2 class="fs-hero">${esc(e.n)}</h2><p class="big">${esc(dRange(e.t0, e.t1))}${e.camp ? ` · part of ${esc(e.camp)}` : ''}</p>
-  <div class="two"><div>${e.img ? `<img class="thumb" src="${esc(commons(e.img.replace(/^.*FilePath\//, '')))}" alt="" loading="lazy" onerror="this.remove()">` : ''}<p>${esc(e.desc || 'No description.')}</p>${e.dead ? `<p><b>${fmt(e.dead)}</b> dead, according to Wikidata.</p>` : ''}
+  <div class="two"><div>${(e.img ||= D.IMG[wtitle(e.wiki)]) ? `<img class="thumb" src="${esc(commons(e.img.replace(/^.*FilePath\//, ''), 500))}" alt="" loading="lazy" onerror="this.remove()">` : ''}<p>${esc(e.desc || 'No description.')}</p>${e.dead ? `<p><b>${fmt(e.dead)}</b> dead, according to Wikidata.</p>` : ''}
   <p><a class="btnlink" style="margin:0" href="#war/${tISO(e.t0)}">See it on the war map</a> &nbsp;${wlink(e.wiki, 'Wikipedia article')} · <a href="https://www.wikidata.org/wiki/${esc(e.q)}" target="_blank" rel="noopener">Wikidata ${esc(e.q)}</a></p>
   ${near.length ? `<h3 class="mt-m">Other actions nearby at the time</h3><ul class="ticker">${near.map(x => `<li data-h="#${x.b ? 'battle/' + x.b.id : 'event/' + x.q}"><i style="background:${x.b ? winCol(x.b.w) : `var(${KCOLV[x.k]})`}"></i><span>${esc(x.n)}</span><b>${esc(dshort(x.t0))}</b></li>`).join('')}</ul>` : ''}</div><div><div id="emap"></div></div></div>`);
   miniMap($('#emap'), [{la: e.la, lo: e.lo, c: `var(${KCOLV[e.k]})`, r: 8, n: e.n, lab: shortName(e.n)}, ...near.map(x => ({la: x.la, lo: x.lo, c: 'var(--neu)', r: 4, n: x.n, h: '#' + (x.b ? 'battle/' + x.b.id : 'event/' + x.q)}))], {pad: 3, labels: 1, h: 320});
@@ -1477,8 +1479,11 @@ VIEWS.camp = async (M, q) => {
   $$('#cmp li[data-h]').forEach(li => li.onclick = () => location.hash = li.dataset.h);
 };
 
+async function loadImages() { return D.IMG ??= await getJSON('data/images.json').catch(() => ({})); }
+const wtitle = u => u ? decodeURIComponent(u.split('/wiki/').pop()).replace(/_/g, ' ') : '';
 async function battleExtra(M, id) {
-  const b = D.BI[id]; if (!b) return; const [U, F] = await Promise.all([loadUnits(), loadMoves()]);
+  const b = D.BI[id]; if (!b) return;
+  { const im = (await loadImages())[wtitle(b.wiki)]; const col = M.querySelector('.two > div'); if (im && col && location.hash.startsWith('#battle/' + id)) col.insertAdjacentHTML('afterbegin', `<figure class="bimg"><img src="${esc(commons(im, 640))}" alt="${esc(b.n)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption class="note">Wikipedia's lead image for this article (Wikimedia Commons).</figcaption></figure>`); } const [U, F] = await Promise.all([loadUnits(), loadMoves()]);
   const keys = new Set([snorm(b.n), b.wiki ? snorm(decodeURIComponent(b.wiki.split('/wiki/').pop()).replace(/_/g, ' ')) : '', snorm(id.replace(/-/g, ' '))].filter(Boolean));
   const us = U.filter(u => (u.war || []).some(w => keys.has(snorm(w))));
   const near = F.map(f => { let best = null; for (const s of f.st) { if (s.t < b.t0 - 10 || s.t > b.t1 + 10) continue; const d = Math.hypot(s.la - b.la, (s.lo - b.lo) * Math.cos(b.la * Math.PI / 180)) * 111; if (d < 450 && (!best || d < best)) best = d; } return best == null ? null : [f, best]; }).filter(Boolean).sort((a, c) => a[1] - c[1]);
@@ -1595,7 +1600,7 @@ VIEWS.forces = async M => {
   const F = await loadMoves(); const kinds = [...new Set(F.map(f => f.kind))];
   M.innerHTML = `<section class="hero"><div class="wrap"><p class="kick">Troop movements</p><h2>${F.length} armies, fronts, fleets, corps and divisions, tracked across the map</h2>
   <p>The headquarters positions of every army group, Soviet front, field army and main fleet, dated through the war, with what each was doing. On the war map they move day by day (zoom in to see corps and divisions); here you can follow any one of them from start to finish.</p>
-  ${figs([[F.filter(f => f.side === 'X').length, 'Axis forces'], [F.filter(f => f.side === 'A').length, 'Allied forces'], [fmt(sum(F, f => f.st.length)), 'dated positions']], 'figs')}<p><a class="mapbtn" href="#war/1941-07-15">See them move on the war map →</a></p></div></section>
+  ${figs([[F.filter(f => f.side === 'X').length, 'Axis forces'], [F.filter(f => f.side === 'A').length, 'Allied forces'], [fmt(sum(F, f => f.st.length)), 'dated positions']], 'figs')}<p><a class="herobtn" href="#war/1941-07-15">See them move on the war map →</a></p></div></section>
   ${section('fv', `<div class="ctl m-ctl"><input id="fq" type="search" placeholder="Filter by name or commander" aria-label="Filter"><select id="fs" aria-label="Side"><option value="">Both sides</option><option value="A">Allies</option><option value="X">Axis</option></select><select id="fk" aria-label="Kind"><option value="">Every kind</option>${kinds.map(k => `<option>${esc(k)}</option>`).join('')}</select></div><div id="ftab"></div>`)}`;
   const draw = () => { const q = snorm($('#fq').value), s = $('#fs').value, k = $('#fk').value;
     sortable($('#ftab'), F.filter(f => (!s || f.side === s) && (!k || f.kind === k) && (!q || snorm(f.n + ' ' + (f.cmd || []).map(c => c.n).join(' ')).includes(q))), [{t: 'Force', k: 'n', h: f => `${SDOT(f.side)}<a href="#force/${f.id}">${esc(f.n)}</a>`}, {t: 'Kind', f: f => f.kind}, {t: 'Country', f: f => cName(f.c)}, {t: 'From', k: 't0', h: f => dshort(f.t0)}, {t: 'To', k: 't1', h: f => dshort(f.t1)}, {t: 'Positions', n: 1, f: f => f.st.length}, {t: 'Commanders', f: f => (f.cmd || []).map(c => c.n).join(', ')}], {sort: 3, href: f => '#force/' + f.id, per: 60}); };
@@ -1625,19 +1630,21 @@ VIEWS.tactical = async (M, id) => {
   const L = T.lines.map(l => ({...l, ms: tms(l.t)})); const b = D.BI[id];
   M.innerHTML = `<section class="band"><div class="wrap"><p class="kick"><a href="#tactical">Battle maps</a>${b ? ` · <a href="#battle/${id}">${esc(b.n)}</a>` : ''}</p><h2>${esc(T.n)}</h2>
   <div class="tacbar"><button id="tplay">Play</button><input id="tsl" type="range" min="${t0}" max="${t1}" step="60000" value="${t0}" aria-label="Time"><b id="ttime"></b></div>
-  <div class="tacgrid"><div><div id="tmap" style="border:1px solid var(--line);border-radius:6px;overflow:hidden"></div>${legend([{n: 'Allied', c: 'var(--a)'}, {n: 'Axis', c: 'var(--x)'}])}<p class="note">Positions are headquarters or main lines of advance, not full frontages. Dashed lines are each side's front. Faded units have been destroyed, routed or sunk; a bar under a unit shows its remaining strength where known. Thick borders mark units in action.</p></div>
+  <div class="tacgrid"><div><div id="tmap" style="border:1px solid var(--line);border-radius:6px;overflow:hidden"></div>${legend([{n: 'Allied', c: 'var(--a)'}, {n: 'Axis', c: 'var(--x)'}])}<p class="note">Positions are headquarters or main lines of advance, not full frontages. Dashed lines are each side's front. Faded units have been destroyed, routed or sunk; a bar under a unit shows its remaining strength where known. Thick borders mark units in action. Scroll or pinch to zoom; drag to pan.</p></div>
   <div><ol class="tph" id="tph">${ph.map((p, i) => `<li data-i="${i}"><b>${esc(tfmt(p.ms))}</b><h4>${esc(p.h)}</h4><p>${esc(p.txt)}</p></li>`).join('')}</ol></div></div>${cites([T.src].flat())}</div></section>`;
   const box = $('#tmap'); const W = box.clientWidth || 700, H = Math.round(W * .72);
   const [w, s, e, n] = T.box, pad = .06 * Math.max(e - w, n - s), cx = (w + e) / 2;
   const proj = d3.geoMercator().rotate([-cx, 0]).fitExtent([[0, 0], [W, H]], {type: 'MultiPoint', coordinates: [[w - pad, s - pad], [e + pad, n + pad]]});
-  const P = (lo, la) => proj([lo, la]); const land = D.landF ??= topojson.feature(D.world, D.world.objects.countries);
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;background:var(--sea)"><path d="${d3.geoPath(proj)(land)}" fill="var(--land)" stroke="var(--line)" stroke-width=".6"/><g id="tlines"></g><g>${T.places.map(p => { const [x, y] = P(p.lo, p.la); return `<circle cx="${x}" cy="${y}" r="2.2" fill="var(--ink)" opacity=".6"/><text x="${x + 4}" y="${y - 3}" font-size="10" fill="var(--ink)" opacity=".75" paint-order="stroke" stroke="var(--bg)" stroke-width="2.5">${esc(p.n)}</text>`; }).join('')}</g><g id="tunits"></g></svg>`;
+  let ZT = d3.zoomIdentity; const P = (lo, la) => ZT.apply(proj([lo, la])); const land = D.landF ??= topojson.feature(D.world, D.world.objects.countries);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;background:var(--sea);cursor:grab"><g id="tz"><path d="${d3.geoPath(proj)(land)}" fill="var(--land)" stroke="var(--line)" stroke-width=".6" vector-effect="non-scaling-stroke"/></g><g id="tlines"></g><g id="tplaces"></g><g id="tunits"></g></svg>`;
+  const places = () => $('#tplaces').innerHTML = T.places.map(p => { const [x, y] = P(p.lo, p.la); return `<circle cx="${x}" cy="${y}" r="2.2" fill="var(--ink)" opacity=".6"/><text x="${x + 4}" y="${y - 3}" font-size="10" fill="var(--ink)" opacity=".75" paint-order="stroke" stroke="var(--bg)" stroke-width="2.5">${esc(p.n)}</text>`; }).join('');
+  places(); { const svg = d3.select(box).select('svg'); svg.call(d3.zoom().scaleExtent([1, 40]).on('zoom', ev => { ZT = ev.transform; svg.select('#tz').attr('transform', ZT); places(); draw(+$('#tsl').value); })); }
   const pos = (u, ms) => { const tr = u.tr; if (ms < tr[0].ms) return null; const i = d3.bisector(q => q.ms).right(tr, ms) - 1; const a = tr[i], c = tr[i + 1]; let st = null, str = null;
     for (let j = 0; j <= i; j++) { if (typeof tr[j].s === 'string') st = tr[j].s; else if (typeof tr[j].s === 'number') str = tr[j].s; else st = null; }
     if (!c) return {la: a.la, lo: a.lo, st, str}; const k = (ms - a.ms) / (c.ms - a.ms); return {la: a.la + (c.la - a.la) * k, lo: a.lo + (c.lo - a.lo) * k, st, str}; };
   const labs = ms => { const bx = []; let out = '';
-    for (const u of [...U].sort((a, b) => (/army|corps|fleet|carrier|front/.test(b.kind) ? 1 : 0) - (/army|corps|fleet|carrier|front/.test(a.kind) ? 1 : 0))) { const p = pos(u, ms); if (!p) continue; const [x, y] = P(p.lo, p.la); const nm = u.n.replace(/\s*\(.*?\)/, ''); const w2 = nm.length * 5.6, r = [x + 12, y - 6, w2, 12];
-      if (bx.some(b => r[0] < b[0] + b[2] && b[0] < r[0] + r[2] && r[1] < b[1] + b[3] && b[1] < r[1] + r[3])) continue; bx.push(r, [x - 10, y - 7, 20, 14]);
+    for (const u of [...U].sort((a, b) => (/army|corps|fleet|carrier|front/.test(b.kind) ? 1 : 0) - (/army|corps|fleet|carrier|front/.test(a.kind) ? 1 : 0))) { const p = pos(u, ms); if (!p) continue; const [x, y] = P(p.lo, p.la); const nm = u.n.replace(/\s*\(.*?\)/, ''); const kk = 1, w2 = nm.length * 5.6 / kk, r = [x + 12 / kk, y - 6 / kk, w2, 12 / kk];
+      if (bx.some(b => r[0] < b[0] + b[2] && b[0] < r[0] + r[2] && r[1] < b[1] + b[3] && b[1] < r[1] + r[3])) continue; bx.push(r, [x - 10 / kk, y - 7 / kk, 20 / kk, 14 / kk]);
       out += `<text x="${x + 12}" y="${y + 4}" font-size="10.5" font-weight="600" fill="${u.side === 'X' ? 'var(--x)' : 'var(--a)'}" paint-order="stroke" stroke="var(--bg)" stroke-width="3" opacity="${/sunk|destroyed|routed/.test(p.st || '') ? .45 : 1}">${esc(nm)}</text>`; }
     return out; };
   const draw = ms => { $('#ttime').textContent = tfmt(ms);
