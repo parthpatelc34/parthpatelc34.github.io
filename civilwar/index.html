@@ -481,7 +481,9 @@ const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06'
 <p class="note">If you know which state a soldier served from and his branch, this narrows the 7,011 units in the National Park Service's list to the few he could have been in, and shows where each one fought. The number matters most: "20th Maine" is enough.</p>
 <div class="two"><div>
 <form class="m-ctl ctl" id="fform" onsubmit="return false"><select id="fside" aria-label="Side"><option value="">Either side</option><option value="U">Union</option><option value="C">Confederate</option></select><select id="fst" aria-label="State"><option value="">Any state</option></select><select id="ffn" aria-label="Branch"><option value="">Any branch</option><option value="I">Infantry</option><option value="C">Cavalry</option><option value="A">Artillery</option><option value="E">Engineers</option><option value="S">Sharpshooters</option></select><input id="fnum" type="search" inputmode="numeric" placeholder="Number, e.g. 20" aria-label="Regiment number" size="12"><input id="fname" type="search" placeholder="or part of the name, e.g. Zouaves" aria-label="Part of the unit name"></form>
-<p class="note" id="finfo" aria-live="polite"></p><div id="fres"></div></div>
+<p class="note" id="finfo" aria-live="polite"></p><div id="fres"></div>
+<h3 class="mt-l">Search Dyer's regimental histories</h3><p class="note">Every word of the 2,099 Union regimental histories in Dyer's Part III: search for a camp, a town, a commander or a battle to find the regiments whose history names it. (Loads about 5 MB the first time.)</p>
+<form class="m-ctl ctl" id="hsf" onsubmit="return false"><input class="w100" id="hsq" type="search" placeholder="e.g. Camp Nelson, Pittsburg Landing, Kilpatrick" aria-label="Search the histories"></form><p class="note" id="hsn" aria-live="polite"></p><ul class="reglist mh-none" id="hsr"></ul></div>
 <div><h3>Finding the soldier himself</h3>
 <p>The battles a regiment fought are not always the ones a particular soldier saw: men were wounded, captured, detached, sick, or joined late. His own records tell you which.</p>
 <ul class="svc mh-none">
@@ -992,6 +994,15 @@ function dyState(n){if(!DYT||DYT instanceof Promise)return'';const T=DYT,f=(k,x)
   ${og?`<dt>Regiments raised</dt><dd>${fmt(og.slice(1,7).reduce((s,t)=>s+t[0],0))} <span class="note">(of ${fmt(og[7])} organizations)</span></dd>`:''}
   ${kd?`<dt>Engagements fought in the state</dt><dd>${fmt(kd[17])} <span class="note">(${fmt(kd[7])} skirmishes)</span></dd>`:''}
   ${cm.length?`<dt>National cemeteries</dt><dd>${cm.map(r=>`${esc(r[1])} (${fmt(r[4])})`).join(', ')}</dd>`:''}</dl><p class="note"><a href="#dyer">All of Dyer's tables</a></p></details>`}
+const HSHARDS=["alabama", "arkansas", "california", "colorado", "connecticut", "dakota", "delaware", "district-of-columbia", "florida", "illinois", "indiana", "iowa", "kansas", "kentucky", "louisiana", "maine", "maryland", "massachusetts", "michigan", "minnesota", "mississippi", "missouri", "nebraska", "nevada", "new-hampshire", "new-jersey", "new-mexico", "new-york", "north-carolina", "ohio", "oregon", "pennsylvania", "rhode-island", "south-carolina", "tennessee", "texas", "united-states", "vermont", "washington", "west-virginia", "wisconsin"];let HALL=null;
+async function histSearch(){const q=$('hsq').value.trim();if(q.length<3){$('hsn').textContent='';$('hsr').innerHTML='';return}
+  if(!HALL){$('hsn').textContent='Loading the histories…';HALL=Promise.all(HSHARDS.map(k=>(HISTC[k]??=getJSON(`hist/${k}.json?v=2`).catch(()=>null)))).then(a=>{const L=[];a.forEach(H=>{if(H)for(const ri in H)for(const x of H[ri])L.push([+ri,x,x.p.join(' ')])});return L})}
+  const L=await HALL;if($('hsq').value.trim()!==q)return;const rx=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+'),'i'),R=[];
+  for(const[ri,x,t]of L){const m=rx.exec(t);if(m&&RG[ri])R.push([ri,x,t,m.index,m[0].length])}
+  $('hsn').textContent=`${fmt(R.length)} histor${R.length===1?'y names':'ies name'} “${q}”.`;
+  $('hsr').innerHTML=R.slice(0,300).map(([ri,x,t,i,n])=>{const a=Math.max(0,i-90),b=Math.min(t.length,i+n+90);return`<li data-r="${ri}"><b>${esc(RG[ri][0])}${x.b?` (Battery ${esc(x.b)})`:''}</b><span class="note">${a?'…':''}${esc(t.slice(a,i))}<mark>${esc(t.slice(i,i+n))}</mark>${esc(t.slice(i+n,b))}${b<t.length?'…':''}</span></li>`}).join('')+(R.length>300?'<li class="note">Showing the first 300.</li>':'');
+  for(const li of $('hsr').querySelectorAll('li[data-r]'))li.onclick=()=>{const ri=+li.dataset.r,u=UNITS.find(u=>u[9]===ri);if(u)location.hash='#unit-'+u[0].toLowerCase();else{const e=route(ri)[0];follow(ri,e?e[0]:S.t)}}}
+{let HT=0;$('hsq').addEventListener('input',()=>{clearTimeout(HT);HT=setTimeout(histSearch,350)})}
 /* ---------- fighting by county ---------- */
 let CW=null,CWF=null,CWM=0,CWSEL=null;
 
@@ -2046,6 +2057,7 @@ function dyerView(){const el=$('dyerv');if(DYT===null||DYT instanceof Promise){l
   el.innerHTML=`
   <h3 class="mt-m">Union regiments in the field, month by month</h3><p class="note">Each regiment and battery counted from its organization to its muster-out, as Dyer's histories date them (where a history gives no date, its first and last recorded events). By arm of service:</p>
   <div id="dyf1"></div>
+  <h3 class="mt-m">Raised and sent home</h3><p class="note">Regiments and batteries organized (up) and mustered out (down) each month, from the histories' own dates.</p><div id="dyf3"></div>
   <h3 class="mt-m">The same regiments, by the army they were attached to</h3><p class="note">From the “Attached to” passage of each history. Grey: a district, post or department outside the main armies, or not stated.</p><div id="dyf2"></div>
   <h3 class="mt-l">Who served in a corps</h3><p class="note">Pick a corps and a month for its regiments, brigade by brigade, as Dyer's histories place them. Click a regiment to trace it.</p>
   <div class="fr2"><select id="dyc1" aria-label="Corps">${[...Array(25)].map((_,i)=>`<option value="${i+1}">${ordS(i+1)} Corps</option>`).join('')}</select><input type="month" id="dyc2" min="1861-04" max="1866-06" value="1863-07" aria-label="Month"></div><button class="lnkb mt-s" id="dyc4">Show this corps moving on the map</button><div id="dyc3"></div>
@@ -2100,6 +2112,7 @@ function dyerFox(){const el=$('dyfx');if(!DY3||!FOX?.regs){el.innerHTML='<p clas
   <g font-size="11" fill="currentColor">${x.ticks(5).map(v=>`<text x="${x(v)}" y="${H-12}" text-anchor="middle">${v}</text><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}<text x="${(m.l+W)/2}" y="${H}" text-anchor="middle">Fox</text><text transform="translate(11,${H/2}) rotate(-90)" text-anchor="middle">Dyer</text></g></svg>
   <div><p>${fmt(P.length)} regiments: ${fmt(same)} agree exactly, ${fmt(near)} within 10% (or 5 men).</p><h4>Widest disagreements</h4><ul class="reglist">${far.map(p=>`<li data-r="${p.ri}"><b>${esc(RG[p.ri][0])}</b><span class="note">Fox ${fmt(p.f)} · Dyer ${fmt(p.d)}</span></li>`).join('')}</ul><p class="note">Large gaps usually mean one source counts a consolidated or reorganized regiment and the other does not, or a misreading in the scan.</p></div></div>`;
   for(const n of el.querySelectorAll('[data-r]'))n.onclick=()=>{const ri=+n.dataset.r,e=route(ri)[0];follow(ri,e?e[0]:S.t)}}
+const orgPlace=t=>{const m=t.replace(/^.*?(?:Organized|Mustered in|Recruited)\s+(?:at|in)\s+/i,'').split(/,?\s+(?:and|for|to|by|under|from|as)\s+|\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|Jany?|Feb|Mch|Apr|Aug|Sept?|Oct|Nov|Dec)\b|;\s|(?<!\b(?:St|Ft|Mt|Pt|D|C|N|Y))\.\s/)[0];return m.replace(/,\s*$/,'').slice(0,40)};
 /* regiments in service each month, by arm and by army */
 function dyerForce(){if(!SVE.length){$('dyf1').innerHTML='<p class="loading">Loading…</p>';setTimeout(dyerForce,800);return}
   const M=[];for(let y=1861;y<=1866;y++)for(let m=1;m<=12;m++){if(y===1866&&m>6)break;M.push(d2t(`${y}-${String(m).padStart(2,'0')}-15`))}
@@ -2108,6 +2121,14 @@ function dyerForce(){if(!SVE.length){$('dyf1').innerHTML='<p class="loading">Loa
   const A=M.map(()=>Object.fromEntries(AK.map(k=>[k,0]))),B=M.map(()=>({}));
   RG.forEach((r,ri)=>{const sp=span(ri);if(!sp)return;const k=armOf(r);M.forEach((t,j)=>{if(t>=sp[0]&&t<=sp[1]){A[j][k]++;const q=attAt(ri,t),a=q&&q[5]>=0&&ARMYTOP.includes(q[5])?ATT.A[q[5]]:'Other';B[j][a]=(B[j][a]||0)+1}})});
   const BK=[...ARMYTOP.map(a=>ATT.A[a]),'Other'];
+  {const up=M.map(()=>0),dn=M.map(()=>0),pl={};const mi=t=>{for(let j=M.length-1;j>=0;j--)if(t>=M[j]-14)return j;return 0};
+   for(const e of SVE){if(e.sv==='o'&&!e.bt){up[mi(e[0])]++;if(e[5]!=null){const k=e[5].toFixed(1)+','+e[6].toFixed(1);(pl[k]??={lat:e[5],lon:e[6],n:0,nm:orgPlace(e[3])}).n++}}if(e.sv==='x'&&!e.bt)dn[mi(e[0])]++}
+   const W=900,H=240,m={l:44,r:10,t:8,b:22},x=d3.scaleBand().domain(M.map((_,j)=>j)).range([m.l,W-m.r]).padding(.15),mx=Math.max(...up,...dn),y=d3.scaleLinear().domain([-mx,mx]).range([H-m.b,m.t]);
+   const P=Object.values(pl).sort((a,b)=>b.n-a.n);
+   $('dyf3').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Regiments organized and mustered out by month">${M.map((t,j)=>`<rect x="${x(j)}" width="${x.bandwidth()}" y="${y(up[j])}" height="${y(0)-y(up[j])}" fill="var(--u)"><title>${mstr(t)}: ${up[j]} organized</title></rect><rect x="${x(j)}" width="${x.bandwidth()}" y="${y(0)}" height="${y(-dn[j])-y(0)}" fill="var(--inc)"><title>${mstr(t)}: ${dn[j]} mustered out</title></rect>`).join('')}
+   <line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" opacity=".4"/><g font-size="11" fill="currentColor">${[1861,1862,1863,1864,1865,1866].map(yr=>`<text x="${x(M.findIndex(t=>t2d(t).getUTCFullYear()===yr))}" y="${H-6}">${yr}</text>`).join('')}<text x="${m.l-6}" y="${y(mx)+10}" text-anchor="end">${mx}</text><text x="${m.l-6}" y="${y(-mx)}" text-anchor="end">${mx}</text></g></svg>
+   <div class="keys2"><span><i style="background:var(--u)"></i>Organized (${fmt(d3.sum(up))})</span><span><i style="background:var(--inc)"></i>Mustered out (${fmt(d3.sum(dn))})</span></div>
+   <h4 class="mt-m">Where they were organized</h4>${miniMap(P.slice(0,400).map(p=>({lat:p.lat,lon:p.lon,r:2+Math.sqrt(p.n)*2.2,c:'var(--u)',title:`${p.nm}: ${p.n}`})),{label:'Where Union regiments were organized'})}<p class="note">Dot size: regiments and batteries organized there. Largest: ${P.slice(0,8).map(p=>`${esc(p.nm.replace(/^Organized at\s*/,'').slice(0,40))} (${p.n})`).join(', ')}.</p>`}
   areaChart('dyf1',M,A,AK,['var(--ai)','var(--ac)','var(--aa)','#b07aa1','var(--inc)']);
   areaChart('dyf2',M,B.map(o=>Object.fromEntries(BK.map(k=>[k,o[k]||0]))),BK,[...ARMYTOP.map(armyCol),'#9a9a9a'])}
 function areaChart(el,M,D,K,C){const W=900,H=260,m={l:44,r:10,t:10,b:24};const x=d3.scaleTime().domain([t2d(M[0]),t2d(M[M.length-1])]).range([m.l,W-m.r]);
