@@ -55,10 +55,11 @@ async function usView(el, arg) {
   const svg = d3.select(box).insert('svg', ':first-child').attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img');
   const root = svg.append('g'), gC = root.append('g'), gS = root.append('path').attr('class', 'usst');
   svg.call(d3.zoom().scaleExtent([1, 10]).on('zoom', e => root.attr('transform', e.transform)));
-  const colShare = d3.scaleSequential(d3.interpolateRgbBasis(['#f3efe6', '#d9b68c', '#a8553a', '#5e1414'])).domain([0, 0.8]).clamp(true);
-  const colFree = d3.scaleSequential(d3.interpolateRgbBasis(['#f3efe6', '#9cc0c4', '#2f6f78', '#123c44'])).domain([0, 1]);
-  const scales = {share: colShare, count: d3.scaleSequentialSqrt(d3.interpolateRgbBasis(['#f3efe6', '#d9b68c', '#a8553a', '#5e1414'])).domain([0, 25000]).clamp(true),
-    free: colFree, hold: d3.scaleSequentialSqrt(d3.interpolateRgbBasis(['#f3efe6', '#c3a0cf', '#6a4c8c', '#2e1a45'])).domain([0, 2500]).clamp(true)};
+  const lo = rc('--land');
+  const ramp = cs => d3.interpolateRgbBasis([lo, ...cs]);
+  const colShare = d3.scaleSequential(ramp(['#d9b68c', '#a8553a', '#5e1414'])).domain([0, 0.8]).clamp(true);
+  const scales = {share: colShare, count: d3.scaleSequentialSqrt(ramp(['#d9b68c', '#a8553a', '#5e1414'])).domain([0, 25000]).clamp(true),
+    free: d3.scaleSequential(ramp(['#9cc0c4', '#2f6f78', '#123c44'])).domain([0, 1]), hold: d3.scaleSequentialSqrt(ramp(['#c3a0cf', '#6a4c8c', '#2e1a45'])).domain([0, 2500]).clamp(true)};
   const fmtM = {share: d => pct(d, 0), count: fmt, free: d => pct(d, 0), hold: fmt};
   const key = f => f.properties.n + '|' + f.properties.s;
 

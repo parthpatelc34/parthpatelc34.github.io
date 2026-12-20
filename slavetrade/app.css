@@ -160,3 +160,11 @@ ul.sea i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-ri
 .kl{display:flex;justify-content:space-between;font:12px "Libre Franklin",sans-serif;color:var(--mute);gap:8px}
 .chip[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--bg)}
 tr.cur td{background:var(--panel);font-weight:600}
+@media(max-width:640px){
+ .watch .era{position:static;margin:6px 0 0;max-width:none;background:var(--panel)}
+ .watch .mapbox{overflow:hidden}
+ .hud>b{font-size:30px}.hud>span{font-size:11px}.hud>span b{font-size:13px}
+ .mlab{font-size:9px}
+ .filters{position:static}
+ .usmap .hud{display:none}
+}

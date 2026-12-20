@@ -51,9 +51,10 @@ async function watchView(el, arg) {
 
   /* ---------- geometry ---------- */
   const box = $('#mbox'), dpr = Math.min(2, devicePixelRatio || 1);
-  const w = box.clientWidth || 900, h = Math.round(w * 0.62);
+  const w = box.clientWidth || 900, h = Math.round(w * (w < 640 ? 1.05 : 0.62));
   box.style.height = h + 'px';
-  const proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [w - 6, h - 6]], {type: 'MultiPoint', coordinates: [[-96, 44], [44, 44], [-96, -38], [44, -38]]});
+  if (w < 640) box.after($('#hera'));
+  const proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [w - 6, h - 6]], {type: 'MultiPoint', coordinates: w < 640 ? [[-82, 30], [30, 30], [-82, -32], [30, -32]] : [[-96, 44], [44, 44], [-96, -38], [44, -38]]});
   const svg = d3.select(box).insert('svg', ':first-child').attr('viewBox', `0 0 ${w} ${h}`).attr('aria-hidden', 'true');
   const gLand = svg.append('g');
   gLand.append('path').datum(topojson.feature(LAND, LAND.objects.land)).attr('class', 'land').attr('d', d3.geoPath(proj));
@@ -299,7 +300,7 @@ async function watchView(el, arg) {
     };
     raf = requestAnimationFrame(step);
   }
-  function pause() { playing = false; cancelAnimationFrame(raf); btn.setAttribute('aria-pressed', 'false'); btn.textContent = '▶ Play'; watchView.t = t; if (document.body.contains(box)) history.replaceState(null, '', '#map/' + Math.floor(t)); }
+  function pause(leaving) { playing = false; cancelAnimationFrame(raf); btn.setAttribute('aria-pressed', 'false'); btn.textContent = '▶ Play'; watchView.t = t; if (!leaving && location.hash.startsWith('#map')) history.replaceState(null, '', '#map/' + Math.floor(t)); }
   btn.addEventListener('click', () => playing ? pause() : play());
   $('#wcol').addEventListener('change', e => { colorBy = e.target.value; colCache.clear(); legendHTML(); rebuildTrail(); frame(true); });
   $('#wtrail').addEventListener('change', rebuildTrail);
@@ -312,7 +313,7 @@ async function watchView(el, arg) {
   addEventListener('keydown', key);
   let rs; const onResize = () => { clearTimeout(rs); rs = setTimeout(() => { if (Math.abs(box.clientWidth - w) > 40) { watchView.t = t; route(); } }, 300); };
   addEventListener('resize', onResize);
-  route.cleanup = () => { pause(); removeEventListener('keydown', key); removeEventListener('resize', onResize); };
+  route.cleanup = () => { pause(true); removeEventListener('keydown', key); removeEventListener('resize', onResize); };
 
   $('#wnote').textContent = undrawn ? `${fmt(undrawn)} people sailed on voyages whose African region or place of landing is not recorded. They count in the totals above but have no ship on the map.` : '';
   legendHTML(); rebuildTrail(); frame(true);
