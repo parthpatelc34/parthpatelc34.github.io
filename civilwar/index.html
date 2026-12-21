@@ -54,8 +54,7 @@ nav a[aria-current=page]{background:#fff;color:var(--blue);border-color:#fff}
 #v-page .stdnav a{text-decoration:none;font-weight:600;color:inherit;padding:2px 0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-bottom:2px solid transparent!important}
 #v-page .stdnav a.on{border-bottom-color:currentColor!important}#v-page .stdnav a.off{color:var(--mute,#999);font-weight:400}
 #v-page .stdg{padding:22px 0 8px;border-bottom:1px solid var(--line,#ddd)}#v-page .stdg>h2{font-size:21px;margin:0 0 12px}
-#v-page .stdgb{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:8px 36px;align-items:start}
-#v-page .stdgb>section.pg:has(table),#v-page .stdgb>section.pg:has(.minimap),#v-page .stdgb>section.pg:has(svg){grid-column:1/-1}
+#v-page .stdgb,#v-page .stdlead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px;align-items:start}#v-page .stdlead{margin-bottom:8px}#v-page .stdl section.pg{display:flex;flex-direction:column}#v-page .stdl section.pg>h3{order:-1}#v-page .stdl section.pg>figure{order:5}#v-page .stdlead:not(:has(section)){display:none}#v-page .stdgb>section.pg,#v-page .stdlead section.pg{overflow-x:auto;min-width:0}@media(max-width:900px){#v-page .stdgb,#v-page .stdlead{grid-template-columns:1fr}}
 #v-page .stdg.empty>h2{color:var(--mute,#999)}#v-page .stdg.empty{padding:14px 0 4px}
 body.dash main{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 body.dash main>.band:not([hidden]){flex:1 1 0;min-height:0;overflow:hidden;padding-top:10px;padding-bottom:10px}
@@ -1359,7 +1358,7 @@ for(const th of $('btab').tHead.rows[0].cells)if(th.dataset.k)th.onclick=()=>{co
 
 /* ---------- entity pages ---------- */
 const STD={
- battle:{noun:'battle',g:[
+ battle:{noun:'battle',lead:[/^What happened/,[/^The battlefield$/,/^Where/]],g:[
   ['Overview',[/^What happened/,/^What the reports say/,/^Outcome in other/]],
   ['Map',[/^The battlefield$/,/^Where/,/^Maps in the/]],
   ['Forces and losses',[/^Share of each side/,/^Sources compared/,/^Fox/,/^Casualty returns/]],
@@ -1367,20 +1366,20 @@ const STD={
   ['Reports',[/^(The reports|Read the reports)/,/^Reports in/]],
   ['Context',[/^In the news/,/^Battles most like/]],
   ['The site today',[/^The battlefield today/]]]},
- person:{noun:'person',g:[
+ person:{noun:'person',lead:[/^Biography/,[/^Where/]],g:[
   ['Overview',[/^Biography/,/^Further reading/]],
   ['Commands',[/^Commands, from Dyer/,/^Commands/]],
   ['Battles',[/^Battles/,/^Where/]],
   ['Reports',[/^Reports/]],
   ['Correspondence',[/^(Correspondence|Letters|Written)/]],
   ['In the records',[/^In the Official/]]]},
- unit:{noun:'unit',g:[
+ unit:{noun:'unit',lead:[/^History/,[/^Where/]],g:[
   ['Overview',[/^History/,/^Service at a glance/]],
   ['Service',[/^(Principal battles|Battles)/,/^Dyer's record/,/^Positions/,/^Where/,/^Routes/]],
   ['Organization',[/^Brigade/,/^Organization/]],
   ['Losses',[/^Losses/,/^Other casualty/,/^Fox/]],
   ['Reports and records',[/^Reports/,/^In the Official/,/^Records/]]]},
- ship:{noun:'ship',g:[
+ ship:{noun:'ship',lead:[/^History/,[/^Where/]],g:[
   ['Overview',[/^History/]],
   ['Battles',[/^Battles/,/^Where/]],
   ['Navy records',[/^In the Navy records/,/^Captures/]],
@@ -1395,7 +1394,7 @@ function pgOrg(kind){const C=STD[kind],pg=$('v-page'),wr=pg.querySelector(':scop
  const body=document.createElement('div');body.className='stdbody';body.dataset.kind=kind;
  const G=[...C.g.map(g=>g[0]),SRCG];
  nav.innerHTML=G.map(n=>`<a href="#" data-g="${esc(n)}">${esc(n)}</a>`).join('');
- body.innerHTML=G.map(n=>`<section class="stdg" data-g="${esc(n)}"><h2>${esc(n)}</h2><div class="stdgb"></div><p class="note stde">Nothing in the sources on this for this ${C.noun}.</p></section>`).join('');
+ body.innerHTML=G.map((n,gi)=>`<section class="stdg" data-g="${esc(n)}"><h2>${esc(n)}</h2>${gi?'':'<div class="stdlead"><div class="stdl"></div><div class="stdr"></div></div>'}<div class="stdgb"></div><p class="note stde">Nothing in the sources on this for this ${C.noun}.</p></section>`).join('');
  const sg=body.lastElementChild.querySelector('.stdgb');for(const e of tail)sg.append(e);
  wr.append(nav,body,src);
  for(const a of nav.querySelectorAll('a'))a.onclick=ev=>{ev.preventDefault();const g=body.querySelector(`.stdg[data-g="${a.dataset.g}"]`);if(g){const y=g.getBoundingClientRect().top+scrollY-nav.offsetHeight-8;scrollTo({top:y,behavior:'smooth'})}};
@@ -1405,9 +1404,13 @@ function pgSync(){const pg=$('v-page'),body=pg.querySelector('.stdbody'),src=pg.
  const fresh=[...src.querySelectorAll('section.pg')].filter(x=>!x.parentElement.closest('section.pg'));
  if(fresh.length){const byC=new Map();for(const x of fresh){const c=x.parentElement.closest('[id]');const cid=c&&c!==src&&src.contains(c)?c.id:'';x.dataset.from=cid;byC.set(cid,1)}
   for(const cid of byC.keys())if(cid)for(const o of body.querySelectorAll(`section.pg[data-from="${cid}"]`))if(!fresh.includes(o))o.remove();
-  for(const x of fresh){const t=x.querySelector('h3')?.textContent||'';const[i,j]=pgSlot(kind,t);x.dataset.o=j;const gb=GS[Math.min(i,GS.length-1)].querySelector('.stdgb');const nx=[...gb.children].find(c=>+(c.dataset.o??99)>j);gb.insertBefore(x,nx||null)}}
+  const LD=STD[kind].lead,lead=body.querySelector('.stdlead'),put=(x,t)=>{const[i,j]=pgSlot(kind,t);x.dataset.o=j;const gb=GS[Math.min(i,GS.length-1)].querySelector('.stdgb');const nx=[...gb.children].find(c=>+(c.dataset.o??99)>j);gb.insertBefore(x,nx||null)};
+ for(const x of fresh){const t=x.querySelector('h3')?.textContent||'';
+  if(LD&&lead){if(LD[0].test(t)&&!lead.querySelector('.stdl').children.length){lead.querySelector('.stdl').append(x);continue}
+   const rp=LD[1].findIndex(r=>r.test(t));if(rp>=0){const R=lead.querySelector('.stdr'),cur=R.firstElementChild;if(!cur||rp<+cur.dataset.rp){x.dataset.rp=rp;R.append(x);if(cur){cur.remove();put(cur,cur.querySelector('h3')?.textContent||'')}continue}}}
+  const[i,j]=pgSlot(kind,t);x.dataset.o=j;const gb=GS[Math.min(i,GS.length-1)].querySelector('.stdgb');const nx=[...gb.children].find(c=>+(c.dataset.o??99)>j);gb.insertBefore(x,nx||null)}}
  const nav=pg.querySelector('.stdnav'),busy=!!src.querySelector('.loading');
- for(const g of GS){const n=g.querySelector('.stdgb').children.length;g.classList.toggle('empty',!n);const e=g.querySelector('.stde');e.hidden=!!n;e.textContent=n?'':busy?'Loading…':`Nothing in the sources on this for this ${STD[kind].noun}.`;const a=nav&&nav.querySelector(`a[data-g="${g.dataset.g}"]`);if(a)a.classList.toggle('off',!n)}if(!busy&&typeof addCite==='function')addCite()}
+ for(const g of GS){const n=g.querySelector('.stdgb').children.length+(g.querySelector('.stdlead')?.querySelectorAll('section.pg').length||0);g.classList.toggle('empty',!n);const e=g.querySelector('.stde');e.hidden=!!n;e.textContent=n?'':busy?'Loading…':`Nothing in the sources on this for this ${STD[kind].noun}.`;const a=nav&&nav.querySelector(`a[data-g="${g.dataset.g}"]`);if(a)a.classList.toggle('off',!n)}if(!busy&&typeof addCite==='function')addCite()}
 function pgToc(){pgSync()}
 let PGT=0;new MutationObserver(()=>{clearTimeout(PGT);PGT=setTimeout(pgSync,60)}).observe(document.getElementById('v-page'),{childList:true,subtree:true});
 addEventListener('scroll',()=>{const nav=document.querySelector('#v-page .stdnav');if(!nav||$('v-page').hidden)return;let cur=null;for(const g of document.querySelectorAll('#v-page .stdg'))if(g.getBoundingClientRect().top<nav.offsetHeight+60)cur=g.dataset.g;for(const a of nav.querySelectorAll('a'))a.classList.toggle('on',a.dataset.g===cur)},{passive:true});
