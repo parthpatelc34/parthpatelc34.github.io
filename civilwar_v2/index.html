@@ -59,19 +59,22 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--land);padding:14px;bord
 .card dt{font:600 14px "Libre Franklin",sans-serif;color:var(--mute)}.card dd{margin:0}
 .fn{font-size:12px;color:var(--mute);font-family:"Libre Franklin",sans-serif;cursor:help;border-bottom:1px dotted var(--mute)}
 details{border-top:1px solid var(--line);padding:8px 0}details>summary{cursor:pointer;font:700 15px "Libre Franklin",sans-serif;padding:4px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font:13px "Libre Franklin",sans-serif;margin:6px 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}.legend i.ring{border:2px solid var(--mute);background:none}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 ul.cols{columns:2 300px;padding-left:18px}ul.cols li{break-inside:avoid;margin:2px 0}
 </style>
 </head>
 <body>
 <header>
 <h1>The Civil War from its own records</h1>
-<p>Built only from Dyer's <i>Compendium of the War of the Rebellion</i> and the <i>Confederate Military History</i>. Every fact below names the book and PDF page it came from.</p>
+<p>Built only from Dyer's <i>Compendium of the War of the Rebellion</i> and the <i>Confederate Military History</i>. Every fact below names the book and PDF page it came from. Map locations are the one addition from outside them.</p>
 <nav id="nav">
 <a href="#/">Overview</a><a href="#/events">Engagements</a><a href="#/units">Units</a><a href="#/people">People</a><a href="#/places">Places</a><a href="#/sources">Sources &amp; checks</a>
 </nav>
 </header>
 <main id="app" aria-live="polite"><p>Loading…</p></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cache={}, J=u=>cache[u]??=fetch('data/'+u).then(r=>r.json());
@@ -104,6 +107,7 @@ async function overview(app){const o=await J('overview.json');const c=o.counts;
  <div class="fig"><b>${fmt(c.ships)}</b><span>vessels</span></div>
  <div class="fig"><b>${fmt(c.records_verified)}</b><span>cited facts kept after checking</span></div>
  </div>
+ <h3>Where the fighting happened</h3><div class="bar seg" id="yrs">${['All','1861','1862','1863','1864','1865'].map((y,i)=>`<button aria-pressed="${!i}" data-y="${y}">${y}</button>`).join('')}<select id="mt" aria-label="Type"><option value="">All types</option>${Object.keys(TCOL).map(t=>`<option>${esc(t)}</option>`).join('')}</select><span id="mc" class="muted"></span></div><div id="bigmap"></div>${legendHTML(Object.keys(TCOL))}
  <h3>Engagements per month, as Dyer lists them</h3><div id="tl"></div>
  <p class="muted">Bars: Dyer Part 2 entries by month. Line: events the CMH and Dyer Pt. 1 readers dated to that month.</p>
  <div class="two"><div><h3>By state (Dyer Part 2)</h3><div id="st"></div></div><div><h3>By type (all engagements)</h3><div id="nk"></div></div></div>`;
@@ -116,6 +120,8 @@ async function overview(app){const o=await J('overview.json');const c=o.counts;
  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(months.filter(k=>k.endsWith('-01'))).tickFormat(k=>k.slice(0,4)));
  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
  hbars('#st',Object.entries(o.by_state).sort((a,b)=>b[1]-a[1]).slice(0,20));
+ J('events.json').then(ev=>{let y='All',t='';const go=async()=>{const r=ev.filter(x=>(y==='All'||x[2].startsWith(y))&&(!t||x[4]===t));const n=await bigMap($('#bigmap'),r);$('#mc').textContent=`${fmt(n)} engagements on the map of ${fmt(r.length)}`};
+  document.querySelectorAll('#yrs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#yrs button').forEach(x=>x.setAttribute('aria-pressed',x===b));y=b.dataset.y;go()});$('#mt').onchange=e=>{t=e.target.value;go()};go()});
  hbars('#nk',Object.entries(o.counts.by_type).sort((a,b)=>b[1]-a[1]).slice(0,16));}
 function hbars(sel,rows){const W=560,rh=22,H=rows.length*rh+10,x=d3.scaleLinear([0,d3.max(rows,r=>r[1])],[150,W-50]);
  const g=d3.select(sel).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('width','100%').selectAll('g').data(rows).join('g').attr('transform',(r,i)=>`translate(0,${i*rh})`);
@@ -123,19 +129,19 @@ function hbars(sel,rows){const W=560,rh=22,H=rows.length*rh+10,x=d3.scaleLinear(
  g.append('rect').attr('x',150).attr('y',4).attr('height',14).attr('width',r=>x(r[1])-150).attr('fill','var(--neu)');
  g.append('text').attr('x',r=>x(r[1])+4).attr('y',15).text(r=>fmt(r[1]));}
 
-function listView(app,{title,intro,file,cols,filters,row,key,def}){
+function listView(app,{title,intro,file,cols,filters,row,key,def,map}){
  J(file).then(rows=>{let q='',f=Object.fromEntries(filters.map((fl,i)=>[i,fl.init||''])),sort=def?def[0]:null,dir=def?def[1]:-1,shown=200;
-  app.innerHTML=`<h2>${title}</h2><p>${intro}</p><div class="bar"><input type="search" id="q" placeholder="Search names…" aria-label="Search">${filters.map((fl,i)=>`<select data-i="${i}" aria-label="${fl.label}"><option value="">${fl.label}: all</option>${[...new Set(rows.map(fl.get))].filter(v=>v!=null&&v!=='').sort().map(v=>`<option${fl.init===v?' selected':''}>${esc(v)}</option>`).join('')}</select>`).join('')}<span id="cnt" class="muted"></span></div><table><thead><tr>${cols.map((c,i)=>`<th data-i="${i}" class="${c.num?'num':''}">${c.h}</th>`).join('')}</tr></thead><tbody id="tb"></tbody></table><div class="more"><button id="mo">Show more</button></div>`;
+  app.innerHTML=`<h2>${title}</h2><p>${intro}</p>${map?'<details id="lmap"><summary>Map of the engagements listed</summary><div id="lm"></div>'+legendHTML(Object.keys(TCOL))+'</details>':''}<div class="bar"><input type="search" id="q" placeholder="Search names…" aria-label="Search">${filters.map((fl,i)=>`<select data-i="${i}" aria-label="${fl.label}"><option value="">${fl.label}: all</option>${[...new Set(rows.map(fl.get))].filter(v=>v!=null&&v!=='').sort().map(v=>`<option${fl.init===v?' selected':''}>${esc(v)}</option>`).join('')}</select>`).join('')}<span id="cnt" class="muted"></span></div><table><thead><tr>${cols.map((c,i)=>`<th data-i="${i}" class="${c.num?'num':''}">${c.h}</th>`).join('')}</tr></thead><tbody id="tb"></tbody></table><div class="more"><button id="mo">Show more</button></div>`;
   const draw=()=>{let r=rows.filter(x=>(!q||x[1]&&x[1].toLowerCase().includes(q))&&filters.every((fl,i)=>!f[i]||String(fl.get(x))===f[i]));
    if(sort!=null){const g=cols[sort].v;r=[...r].sort((a,b)=>{const A=g(a),B=g(b);return(A>B?1:A<B?-1:0)*dir})}
    $('#cnt').textContent=`${fmt(r.length)} shown of ${fmt(rows.length)}`;
-   $('#tb').innerHTML=r.slice(0,shown).map(x=>`<tr>${cols.map(c=>`<td class="${c.num?'num':''}">${c.f(x)}</td>`).join('')}</tr>`).join('');$('#mo').hidden=r.length<=shown};
+   $('#tb').innerHTML=r.slice(0,shown).map(x=>`<tr>${cols.map(c=>`<td class="${c.num?'num':''}">${c.f(x)}</td>`).join('')}</tr>`).join('');$('#mo').hidden=r.length<=shown;if(map){clearTimeout(window._mt);window._mt=setTimeout(()=>{if($('#lmap')?.open)bigMap($('#lm'),r);window._lr=r},250)}};
   $('#q').oninput=e=>{q=e.target.value.toLowerCase();shown=200;draw()};
   app.querySelectorAll('select').forEach(s=>s.onchange=()=>{f[s.dataset.i]=s.value;shown=200;draw()});
   app.querySelectorAll('th').forEach(t=>t.onclick=()=>{const i=+t.dataset.i;dir=sort===i?-dir:(cols[i].num?-1:1);sort=i;draw()});
-  $('#mo').onclick=()=>{shown+=400;draw()};draw()})}
+  $('#mo').onclick=()=>{shown+=400;draw()};if(map)$('#lmap').ontoggle=()=>{if($('#lmap').open&&window._lr)bigMap($('#lm'),window._lr)};draw()})}
 
-function events(app){listView(app,{title:'Engagements',intro:'Every battle, skirmish, siege, raid, expedition and naval action in Dyer Part 2 and the CMH and Dyer Pt. 1 reads, under one set of types. Click a column to sort.',file:'events.json',def:[0,1],
+function events(app){listView(app,{title:'Engagements',intro:'Every battle, skirmish, siege, raid, expedition and naval action in Dyer Part 2 and the CMH and Dyer Pt. 1 reads, under one set of types. Click a column to sort.',file:'events.json',def:[0,1],map:1,
  filters:[{label:'Type',get:r=>r[4]},{label:'State',get:r=>r[3]},{label:'Year',get:r=>r[2].slice(0,4)==='0000'?'Undated':r[2].slice(0,4)}],
  cols:[{h:'Date',v:r=>r[2].startsWith('0000')?'9999':r[2],f:r=>dstr(r[2])},{h:'Engagement',v:r=>r[1],f:r=>link(r[0],r[1])},{h:'Type',v:r=>r[4]||'',f:r=>esc(r[4])},{h:'State',v:r=>r[3]||'',f:r=>esc(r[3])},
   {h:'Units named',num:1,v:r=>r[5],f:r=>r[5]?fmt(r[5]):''}]})}
@@ -156,6 +162,8 @@ async function sources(app){const o=await J('overview.json'),c=o.counts,s=o.stat
  <p>Only two works were used: Dyer's <i>Compendium</i> (three parts, 4,945 PDF pages) and the <i>Confederate Military History</i> (17 unique PDF volumes, 11,687 pages). Two duplicate North Carolina files were excluded after their checksums matched.</p>
  <h3>What is included</h3>
  <p>This is a resource on the armies and navies. Engagements are the military events of 1860–1866, under one set of ten types (battle, engagement or action, skirmish, siege or bombardment, assault, raid, expedition or reconnaissance, campaign or operations, naval action, capture or surrender); the original wording is kept on each page. People are those the pages show in military service, veterans included; ${fmt(c.scope?.people_civilian)} civilians and ${fmt(c.scope?.people_junk)} entries that were not people were left out. ${fmt((c.scope?.events_not_military||0)+(c.scope?.events_outside_1860_66||0))} non-military or out-of-period events and ${fmt(c.scope?.places_without_event)} places with no engagement were also left out. Ships are listed with the units.</p>
+ <h3>Map locations</h3>
+ <p>The two works name places but give no coordinates, so locations come from outside them. Each engagement's place was matched against the USGS Geographic Names Information System (GNIS, 2021 national file, which keeps historical forts, fords and landings). Every match was then reviewed against the engagement's description and the geography of the war, and confirmed or corrected (a match often landed on the town a scout set out from, or on another place of the same name). Names the gazetteer lacks, such as farms, mills, plantations and old spellings, were placed from the description. Each point shows how it was located: ${fmt(c.geo?.v)} gazetteer matches confirmed on review, ${fmt(c.geo?.m)} placed from the description, ${fmt(c.geo?.n)} within about 15 km, ${fmt(c.geo?.a)} at county or district level only. ${fmt((c.geo?.s||0)+(c.geo?.none||0))} engagements could be placed only in their state, or not at all, and are left off the maps.</p>
  <h3>How the data was made</h3>
  <p>Dyer Parts 2 and 3 are regular enough to parse by rule; the parsers were checked against Dyer's own control totals. Every page of the CMH and Dyer Part 1 was read in full by two independent readers, who recorded each fact with its page and a supporting quote. Facts both readers found were kept. Facts only one reader found were checked against the page by a third reader, who confirmed, corrected or rejected each one.</p>
  <div class="grid"><div class="fig"><b>${fmt(c.both_reads)}</b><span>found by both readers</span></div><div class="fig"><b>${fmt(c.single_supported)}</b><span>one reader, confirmed on check</span></div><div class="fig"><b>${fmt(c.single_corrected)}</b><span>one reader, corrected on check</span></div><div class="fig"><b>${fmt(c.focused_read)}</b><span>from a focused re-read of pages both readers left empty</span></div><div class="fig"><b>${fmt(c.records_removed)}</b><span>removed as unsupported</span></div><div class="fig"><b>${fmt(c.duplicates_removed)}</b><span>duplicate copies removed</span></div></div>
@@ -173,6 +181,7 @@ async function sources(app){const o=await J('overview.json'),c=o.counts,s=o.stat
  <tr><td>Engagement given the right type</td><td class=num>—</td><td class=num>—</td><td class=num>58 of 60 (round 79)</td></tr>
  <tr><td>People and events left out were rightly left out</td><td class=num>—</td><td class=num>—</td><td class=num>67 of 70 (round 79)</td></tr>
  <tr><td>Summary facts stated on their cited page</td><td class=num>—</td><td class=num>36 of 50 (round 79)</td><td class=num>66 of 70 (round 83, units and people)</td></tr>
+ <tr><td>Map point within about 15 km of the engagement</td><td class=num>—</td><td class=num>77 of 100 (round 84, before review)</td><td class=num>97 of 100, 3 unclear, none wrong (round 85)</td></tr>
  <tr><td>Dyer Pt. 3 loss lines read as printed</td><td class=num>42 of 52</td><td class=num>49 of 52*</td><td class=num>49 of 52*</td></tr></table>
  <p class="muted">* after the parser fixes, judged cases re-checked; 2 lines are illegible. Remaining known error patterns: civilian or enlisted namesakes of a general merged with him when no rank is given; battalions merged with regiments of the same number; U.S. Colored Troops or U.S. Volunteers merged with regulars of the same number. Each entity page lists every passage it was built from, so a wrong merge can be seen in its citations.</p>
  <div class="note">Known limits: Dyer's own Part 2 summary table counts 10,455 engagements; 9,949 were parsed as separate entries because Dyer counts multi-day entries once per day. 52 Part 3 loss lines don't add up as printed and are flagged on their unit pages. Dates without a printed year carry “year inferred from context”.</div>
@@ -182,20 +191,56 @@ function sec(t,body){return body?`<h3>${t}</h3>${body}`:''}
 function mlist(arr,fn,lim=60){if(!arr||!arr.length)return'';const id='m'+Math.random().toString(36).slice(2);
  const h=arr.slice(0,lim).map(fn).join('');return h+(arr.length>lim?`<div class="more"><button onclick="this.parentNode.outerHTML=window['${id}']()">Show all ${fmt(arr.length)}</button></div>`:'')+(window[id]=()=>arr.slice(lim).map(fn).join(''),'')}
 async function show(app,id){app.innerHTML='<p>Loading…</p>';BOOKS=await J('books.json');const d=await detail(id);if(!d){app.innerHTML='<p>Not found.</p>';return}
- const T={dyer_event:vDyerEvent,cmh_event:vCmhEvent,dyer_unit:vDyerUnit,agent_unit:vAgentUnit,group_unit:vGroupUnit,person:vPerson,ship:vShip,place:vPlace}[d.t];try{app.innerHTML=await T(d,id)}catch(e){app.innerHTML='<p>Could not show this page: '+esc(e.message)+'</p>';console.error(e)}}
+ const T={dyer_event:vDyerEvent,cmh_event:vCmhEvent,dyer_unit:vDyerUnit,agent_unit:vAgentUnit,group_unit:vGroupUnit,person:vPerson,ship:vShip,place:vPlace}[d.t];AFTER=[];try{app.innerHTML=await T(d,id);for(const f of AFTER)await f()}catch(e){app.innerHTML='<p>Could not show this page: '+esc(e.message)+'</p>';console.error(e)}}
 async function names(ids,file,ix=1){const rows=await J(file);const m=new Map(rows.map(r=>[r[0],r]));return ids.map(i=>m.get(i)||[i,i])}
+// ---- maps (geocodes: USGS GNIS gazetteer, then a model read for historical names; precision shown on every point)
+const PREC={v:'named place (gazetteer match, confirmed on review)',p:'named place (gazetteer match)',q:'named place; same name elsewhere in the state, nearest to other engagements chosen',m:'located from the description',n:'within about 15 km',a:'county or district only',c:'county centre',s:'state only (place not found)'};
+const EXACT=p=>'vpqm'.includes(p);
+function cssCol(v){const e=document.createElement('i');e.style.color=`var(${v})`;document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c}
+let _bm;function basemap(){return _bm??=Promise.all([d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json'),d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json')]).then(([s,c])=>({states:topojson.feature(s,s.objects.states),borders:topojson.mesh(s,s.objects.states,(a,b)=>a!==b),counties:topojson.mesh(c,c.objects.counties,(a,b)=>a!==b&&(a.id/1000|0)===(b.id/1000|0))}))}
+const TCOL={'Battle':'#c1121f','Siege or bombardment':'#9d4edd','Assault or attack':'#e85d04','Engagement or action':'#f48c06','Skirmish':'#6c757d','Raid':'#2a9d8f','Expedition, scout or reconnaissance':'#4895ef','Campaign, march or operations':'#577590','Naval action':'#023e8a','Capture, surrender, occupation or evacuation':'#8d6e63'};
+function legendHTML(types){return `<div class="legend">${types.map(t=>`<span><i style="background:${TCOL[t]||'#888'}"></i>${esc(t)}</span>`).join('')}<span><i class="ring"></i>approximate</span></div><p class="muted" style="font-size:13px">Points come from the USGS place-name gazetteer, or for names it lacks (farms, fords, old spellings) from a reading of the place description; engagements placed only at state level are left off the map.</p>`}
+// big map: canvas, whole country, many points; rows are events.json rows
+async function bigMap(el,rows){const bm=await basemap();const W=Math.min(1200,el.clientWidth||900),H=Math.round(W*.62);
+ el.innerHTML=`<canvas width="${W*2}" height="${H*2}" style="width:100%;max-width:${W}px;cursor:pointer"></canvas><div class="tip muted" style="min-height:22px;font-size:14px"></div>`;
+ const cv=el.querySelector('canvas'),ctx=cv.getContext('2d');ctx.scale(2,2);const pr=d3.geoAlbersUsa().fitExtent([[8,8],[W-8,H-8]],bm.states);const pa=d3.geoPath(pr,ctx);
+ ctx.fillStyle=cssCol('--land');ctx.beginPath();pa(bm.states);ctx.fill();ctx.strokeStyle=cssCol('--mute');ctx.lineWidth=.7;ctx.beginPath();pa(bm.borders);ctx.stroke();
+ const pts=[];for(const r of rows){if(r[8]==null||!'vpqmna'.includes(r[10]))continue;const xy=pr([r[9],r[8]]);if(!xy)continue;pts.push([xy[0],xy[1],r])}
+ const order={'Skirmish':0};pts.sort((a,b)=>(order[a[2][4]]??1)-(order[b[2][4]]??1));
+ for(const[x,y,r]of pts){ctx.globalAlpha=r[4]==='Skirmish'?.45:.8;ctx.fillStyle=TCOL[r[4]]||'#888';ctx.strokeStyle=TCOL[r[4]]||'#888';ctx.beginPath();const rad=r[4]==='Battle'?3.6:2.2;ctx.arc(x,y,rad,0,7);EXACT(r[10])?ctx.fill():ctx.stroke()}ctx.globalAlpha=1;
+ const qt=d3.quadtree(pts,p=>p[0],p=>p[1]),tip=el.querySelector('.tip');const at=ev=>{const b=cv.getBoundingClientRect(),s=W/b.width;return qt.find((ev.clientX-b.left)*s,(ev.clientY-b.top)*s,10)};
+ cv.onmousemove=ev=>{const p=at(ev);tip.innerHTML=p?`${dstr(p[2][2])} · <b>${esc(p[2][1])}</b> · ${esc(p[2][4])} · ${esc(p[2][3]||'')}`:'&nbsp;'};cv.onclick=ev=>{const p=at(ev);if(p)location.hash='#/x/'+encodeURIComponent(p[2][0])};
+ return pts.length}
+// small map: svg zoomed to the points; pts [{lat,lon,label,id,prec,color,n}], route=true joins them in order
+async function smallMap(el,pts,{route=false,note=''}={}){pts=pts.filter(p=>p.lat!=null&&p.prec!=='s'&&p.prec!=='c');if(!pts.length){el.innerHTML=note?`<p class="muted" style="font-size:13px">${note}</p>`:'';return}if(pts.length>25)route=false;
+ const bm=await basemap();const W=Math.min(760,el.clientWidth||700),H=Math.round(W*.6);
+ const lo=d3.extent(pts,p=>p.lon),la=d3.extent(pts,p=>p.lat),pad=Math.max(.6,(lo[1]-lo[0])*.12,(la[1]-la[0])*.12);
+ const box={type:'LineString',coordinates:[[lo[0]-pad,la[0]-pad],[lo[1]+pad,la[1]+pad]]};const pr=d3.geoMercator().fitExtent([[10,10],[W-10,H-10]],box),pa=d3.geoPath(pr);
+ const ex=pts.length<=14;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;background:var(--bg);border:1px solid var(--line);border-radius:10px" role="img" aria-label="Map">
+ <clipPath id="cl"><rect width="${W}" height="${H}" rx="10"/></clipPath><g clip-path="url(#cl)">
+ <path d="${pa(bm.states)}" fill="var(--land)"/><path d="${pa(bm.counties)}" fill="none" stroke="var(--line)" stroke-width=".4" opacity=".7"/><path d="${pa(bm.borders)}" fill="none" stroke="var(--mute)" stroke-width="1"/>
+ ${route&&pts.length>1?`<path d="${d3.line()(pts.filter(p=>p.dated!==false).map(p=>pr([p.lon,p.lat])))}" fill="none" stroke="var(--hl)" stroke-width="1.6" opacity=".8"/>`:''}
+ ${pts.map((p,i)=>{const[x,y]=pr([p.lon,p.lat]);const c=p.color||'var(--red)';const t=`${p.label||''}${p.prec?' — '+PREC[p.prec]:''}`;
+  return `<a href="${p.id?'#/x/'+encodeURIComponent(p.id):'javascript:void 0'}"><g><title>${esc(t)}</title>${'an'.includes(p.prec)?`<circle cx="${x}" cy="${y}" r="16" fill="${c}" opacity=".15" stroke="${c}" stroke-dasharray="3 3"/>`:''}<circle cx="${x}" cy="${y}" r="${route?6:7}" fill="${EXACT(p.prec)?c:'var(--bg)'}" stroke="${c}" stroke-width="2"/>${route?`<text x="${x}" y="${y+3.5}" text-anchor="middle" style="font-size:9px;fill:${EXACT(p.prec)?'#fff':c};font-weight:700">${p.n??i+1}</text>`:''}${ex&&p.label?`<text x="${x+10}" y="${y-8}" style="font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px">${esc(p.label.slice(0,34))}</text>`:''}</g></a>`}).join('')}</g></svg>${note?`<p class="muted" style="font-size:13px">${note}</p>`:''}`}
+function geoNote(g){return g?`Location: ${esc(g[3]||'')} · ${esc(PREC[g[2]]||'')}`:''}
+
+let AFTER=[];
 function bshort(b){const n=BOOKS[b]||'';const m=n.match(/Confederate Military History,\s*([^(]+)/);if(m)return 'CMH '+m[1].trim();const d=n.match(/Pt\.?\s*(\d)/);return d?'Dyer Pt. '+d[1]:n}
 function fn(c){return c?` <span class="fn" title="${esc(BOOKS[c[0]])}, PDF page ${esc(c[1])}">${esc(bshort(c[0]))} p.${esc(c[1])}</span>`:''}
 function card(rows){rows=rows.filter(r=>r&&r[1]);return rows.length?`<div class="card"><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`:''}
 function det(t,body){return body?`<details><summary>${t}</summary>${body}</details>`:''}
 const evli=e=>`<li>${dstr(e[2])}: ${link(e[0],e[1])}${e[4]?` <span class="muted">${esc(e[4])}</span>`:''}</li>`;
-async function evList(ids){const r=(await names(ids,'events.json')).filter(x=>x.length>2);r.sort((a,b)=>(a[2]||'').localeCompare(b[2]||''));return r.length?`<ul class="cols">${r.slice(0,80).map(evli).join('')}</ul>${r.length>80?det(`All ${r.length} engagements`,`<ul class="cols">${r.slice(80).map(evli).join('')}</ul>`):''}`:''}
+async function evList(ids){const r=(await names(ids,'events.json')).filter(x=>x.length>2);r.sort((a,b)=>(a[2]||'').localeCompare(b[2]||''));
+ const r0=r.filter(e=>!e[2].startsWith('0000'));const mp=r.map(e=>{const k=r0.indexOf(e);return {lat:e[8],lon:e[9],prec:e[10],id:e[0],label:dstr(e[2])+': '+e[1],n:k<0?'·':k+1,dated:k>=0,color:TCOL[e[4]]}}).filter(p=>p.lat!=null&&p.prec!=='s'&&p.prec!=='c');
+ if(mp.length)AFTER.push(()=>smallMap($('#umap'),mp,{route:true,note:`${mp.length} of ${r.length} engagements placed on the map, numbered in date order${mp.length>25?'':' and joined in that order'} (undated ones marked ·); hover a point for its name.`}));return r.length?`<h3>Engagements (${r.length})</h3><div id="umap"></div><ul class="cols">${r.slice(0,80).map(evli).join('')}</ul>${r.length>80?det(`All ${r.length} engagements`,`<ul class="cols">${r.slice(80).map(evli).join('')}</ul>`):''}`:''}
 function lossTxt(l){return typeof l==='string'?l:(l.text||[l.killed!=null?fmt(l.killed)+' killed':'',l.wounded!=null?fmt(l.wounded)+' wounded':'',l.missing!=null?fmt(l.missing)+' captured and missing':'',l.total!=null?'total '+fmt(l.total):''].filter(Boolean).join(', '))}
 async function vDyerEvent(d){const e=d.e;const us=await names(d.units,'units.json');const cm=await Promise.all(d.cmh.map(detail));
  const cmd=[...new Set(cm.flatMap(c=>c?.e?.commanders_confederate||[]))];
  return `<p class="muted"><a href="#/events">Engagements</a></p><h2>${esc(e.title)}</h2>
  ${card([['Type',esc(e.etype)],['Date',`${esc(e.date_text)} ${e.year||''}`],['State',esc(e.state)],['Union losses',e.loss?esc(lossTxt(e.loss))+fn(d.cite):(d.losses[0]?`${fmt(d.losses[0].aggregate)} (killed ${fmt(d.losses[0].killed)}, wounded ${fmt(d.losses[0].wounded)}, captured or missing ${fmt(d.losses[0].captured_missing)})`+fn(d.losses[0].cite):'')],
   ['Union units',us.length?us.map(u=>link(u[0],u[1])).join(' · '):(e.troops||[]).map(t=>esc(t.state+': '+t.units)).join('; ')],['Confederate commanders',cmd.map(esc).join(', ')]])}
+ <div id="emap"></div>${(AFTER.push(()=>smallMap($('#emap'),[{lat:d.geo?.[0],lon:d.geo?.[1],label:e.location||e.title,prec:d.geo?.[2]}],{note:geoNote(d.geo)})),'')}
  ${det('Dyer\'s entry as printed',`<div class="ment">${cite(d.cite)}</div><ul>${(e.troops||[]).map(t=>`<li>${esc(t.state)}: ${esc(t.units)}</li>`).join('')}</ul>${d.losses.map(l=>`<p>${esc(l.location)}: killed ${fmt(l.killed)}, wounded ${fmt(l.wounded)}, captured/missing ${fmt(l.captured_missing)}, total ${fmt(l.aggregate)}${l.tallies===false?' <span class="tag-c">parts don\'t add to total as printed</span>':''} ${fn(l.cite)}</p>`).join('')}`)}
  ${cm.filter(Boolean).map(c=>cmhBlock(c)).join('')}`}
 function cmhBlock(d){const n=d.m.length+d.part.length+d.cas.length+d.str.length;
@@ -211,6 +256,7 @@ function cmhFacts(d){const side=s=>[...new Set(d.part.map(m=>m.slice(3).filter(v
 async function vCmhEvent(d){const e=d.e;const us=await names(e.units||[],'units.json');
  return `<p class="muted"><a href="#/events">Engagements</a></p><h2>${esc(e.name)}</h2>
  ${card([['Type',esc(e.etype)+(e.kind&&e.kind.toLowerCase()!==String(e.etype).toLowerCase()?` <span class="muted">(as written: ${esc(e.kind)})</span>`:'')],['Date',dstr(`${e.year||0}-${e.month||0}-${e.day||0}`)],['Place',esc([e.place,e.state].filter(Boolean).join(', '))],['Dyer Part 2',e.dyer2?link(e.dyer2,'Dyer\'s entry for this engagement'):''],['Units present',us.map(u=>link(u[0],u[1])).join(' · ')],['Confederate commanders',(e.commanders_confederate||[]).map(esc).join(', ')],...cmhFacts(d)])}
+ <div id="emap"></div>${(AFTER.push(()=>smallMap($('#emap'),[{lat:d.geo?.[0],lon:d.geo?.[1],label:e.place||e.name,prec:d.geo?.[2]}],{note:geoNote(d.geo)})),'')}
  ${e.aliases?.length>1?det('Other names',`<p>${e.aliases.slice(1).map(esc).join(' · ')}</p>`):''}${cmhBlock(d)}`}
 async function vDyerUnit(d){const u=d.u,l=u.losses;const ag=(await Promise.all(d.agent.map(detail))).filter(Boolean);
  const cm=ag.flatMap(a=>a.sum?.commanders||[]),ev=[...new Set([...d.events,...ag.flatMap(a=>a.sum?.events||[])])];
@@ -220,7 +266,7 @@ async function vDyerUnit(d){const u=d.u,l=u.losses;const ag=(await Promise.all(d
   ['Commanders',cm.map(c=>(c[2]?link(c[2],c[0]+' '+c[1]):esc(c[0]+' '+c[1]))+fn(c[3])).join(' · ')],
   ['Assigned to',u.attachments?.length?`<ul class="svc">${u.attachments.slice(0,8).map(a=>`<li>${esc(a.assignment)}${a.until?' — to '+esc(a.until):''}</li>`).join('')}</ul>${u.attachments.length>8?det(`All ${u.attachments.length} assignments`,`<ul class="svc">${u.attachments.slice(8).map(a=>`<li>${esc(a.assignment)}${a.until?' — to '+esc(a.until):''}</li>`).join('')}</ul>`):''}`:''],
   ['Batteries and companies',(d.parts||[]).map(p=>link(p[0],p[1])).join(' · ')]])}
- ${ev.length?sec(`Engagements (${ev.length})`,await evList(ev)):''}
+ ${ev.length?await evList(ev):''}
  ${d.also_listed?.length?`<p class="muted">Dyer also lists this unit as: ${d.also_listed.map(p=>link(p[0],p[1])).join(' · ')}</p>`:''}
  ${det('Dyer\'s history as printed',`<div class="ment">${cite(d.cite)}${d.pp&&d.pp[1]&&d.pp[1]!==d.pp[0]?`<span class="cite"> to p. ${d.pp[1]}</span>`:''}</div><p>${esc(u.text||'')}</p>`)}
  ${u.service?.length?det(`Service record (${u.service.length} entries)`,`<ul class="svc">${u.service.map(s=>`<li>${esc(s.text)}</li>`).join('')}</ul>`):''}
@@ -234,7 +280,7 @@ async function vAgentUnit(d){const u=d.u,s=d.sum||{};const n=Object.values(d.rol
  ${card([['Side',`<span class="${sideCls(u.side)}">${esc(u.side)}</span>`],['State',esc(u.state)],['Arm',esc(arm(u.arm))],['Dyer Part 3',u.dyer3?link(u.dyer3,'Dyer\'s history of this regiment'):''],
   ['Commanders',(s.commanders||[]).map(c=>(c[2]?link(c[2],c[0]+' '+c[1]):esc(c[0]+' '+c[1]))+fn(c[3])).join(' · ')],
   ['Served in',(s.formations||[]).map(f=>esc(f[0])+fn(f[1])).join(' · ')],['Batteries and companies',(d.parts||[]).map(p=>link(p[0],p[1])).join(' · ')]])}
- ${s.events?.length?sec(`Engagements (${s.events.length})`,await evList(s.events)):''}
+ ${s.events?.length?await evList(s.events):''}
  ${u.dyer3_candidates?`<p class="muted">Several Dyer records share this number and arm: ${u.dyer3_candidates.map(i=>link(i,i.replace(/^u-/,''))).join(', ')}</p>`:''}
  ${u.aliases?.length>1?det('Other names in the sources',`<p>${u.aliases.slice(1).map(esc).join(' · ')}</p>`):''}
  ${det(`All passages (${n})`,roleBlock(d.roles))}`}
@@ -251,7 +297,7 @@ async function vShip(d){const ex=k=>[...new Set(d.m.map(m=>m[m.length-1]?.[k]).f
  return `<p class="muted"><a href="#/units">Units</a></p><h2 class="${sideCls(d.s.side)}">${esc(d.s.name)}</h2>
  ${card([['Side',esc(d.s.side||'not stated')+(d.s.sides&&Object.keys(d.s.sides).length>1?` <span class="muted">(named as ${Object.entries(d.s.sides).map(([k,v])=>`${esc(k)} in ${v}`).join(', ')}; vessels changed hands and shared names)</span>`:'')],['Class',ex('class_text')],['Guns',ex('guns_text')],['Commanders',ex('commander')],['Fate',ex('fate_text')]])}
  ${det(`All passages (${d.m.length})`,mlist(d.m,m=>`<div class="ment">${extras(m[m.length-1])}<br>${cite(m.slice(0,-1))}</div>`))}`}
-async function vPlace(d){return `<p class="muted"><a href="#/places">Places</a></p><h2>${esc(d.p.name)}</h2>${card([['Kind',esc(d.p.kind)],['State',esc(d.p.state)],['Described as',[...new Set(d.m.map(m=>m[m.length-1]).filter(Boolean))].slice(0,3).map(esc).join('<br>')]])}${det(`All passages (${d.m.length})`,mlist(d.m,m=>`<div class="ment">${esc(m[m.length-1])}<br>${cite(m.slice(0,-1))}</div>`))}`}
+async function vPlace(d){AFTER.push(()=>smallMap($('#pmap'),[{lat:d.geo?.[0],lon:d.geo?.[1],label:d.p.name,prec:d.geo?.[2]}],{note:geoNote(d.geo)}));return `<p class="muted"><a href="#/places">Places</a></p><h2>${esc(d.p.name)}</h2>${card([['Kind',esc(d.p.kind)],['State',esc(d.p.state)],['Described as',[...new Set(d.m.map(m=>m[m.length-1]).filter(Boolean))].slice(0,3).map(esc).join('<br>')]])}<div id="pmap"></div>${det(`All passages (${d.m.length})`,mlist(d.m,m=>`<div class="ment">${esc(m[m.length-1])}<br>${cite(m.slice(0,-1))}</div>`))}`}
 J('books.json').then(b=>{BOOKS=b;route()});
 </script>
 </body>
