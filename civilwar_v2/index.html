@@ -132,7 +132,7 @@ function events(app){listView(app,{title:'Engagements',intro:'Dyer Part 2 entrie
  filters:[{label:'Period',init:'1860–1865',get:r=>{const y=+r[2].slice(0,4);return !y?'Undated':y<1860?'Before 1860':y>1865?'After 1865':'1860–1865'}},{label:'State',get:r=>r[3]},{label:'Kind',get:r=>r[4]},{label:'Source',get:r=>r[7]==='D'?'Dyer Pt. 2':'CMH / Dyer Pt. 1 only'}],
  cols:[{h:'Date',v:r=>r[2].startsWith('0000')?'9999':r[2],f:r=>dstr(r[2])},{h:'Engagement',v:r=>r[1],f:r=>link(r[0],r[1])},{h:'State',v:r=>r[3]||'',f:r=>esc(r[3])},{h:'Kind',v:r=>r[4]||'',f:r=>esc(r[4])},
   {h:'Union units listed',num:1,v:r=>r[7]==='D'?r[5]:0,f:r=>r[7]==='D'?fmt(r[5]):''},{h:'CMH accounts',num:1,v:r=>r[6],f:r=>fmt(r[6])}]})}
-function units(app){listView(app,{title:'Units',intro:'Union organizations from Dyer Part 3, and every other unit named in the CMH and Dyer Pt. 1 reads. Union units mentioned in the CMH appear under their Dyer record. Brigades, divisions, corps and departments are listed under Kind: Formation, and companies or detachments of a regiment under their own Kind, so they are not counted as units.',file:'units.json',def:[5,-1],
+function units(app){listView(app,{title:'Units',intro:'Union organizations from Dyer Part 3, and every other unit named in the CMH and Dyer Pt. 1 reads. Union units mentioned in the CMH appear under their Dyer record. Brigades, divisions, corps and departments are listed under Kind: Formation, Batteries and companies that belong to a regiment are listed on the regiment's page, not here.',file:'units.json',def:[5,-1],
  filters:[{label:'Kind',init:'Regiment, battalion or battery',get:r=>r[9]},{label:'Side',get:r=>r[2]},{label:'State',get:r=>r[3]},{label:'Arm',get:r=>r[4]},{label:'Source',get:r=>r[8]==='D'?'Dyer Pt. 3':'CMH / Dyer Pt. 1'}],
  cols:[{h:'Unit',v:r=>r[1],f:r=>link(r[0],r[1])},{h:'Side',v:r=>r[2],f:r=>`<span class="${sideCls(r[2])}">${esc(r[2])}</span>`},{h:'State',v:r=>r[3]||'',f:r=>esc(r[3])},{h:'Arm',v:r=>r[4]||'',f:r=>esc(r[4])},
   {h:'Service entries',num:1,v:r=>r[5],f:r=>r[5]?fmt(r[5]):''},{h:'Engagements / mentions',num:1,v:r=>r[6],f:r=>fmt(r[6])},{h:'Total deaths',num:1,v:r=>r[7]??-1,f:r=>fmt(r[7])}]})}
@@ -157,7 +157,8 @@ async function sources(app){const o=await J('overview.json'),c=o.counts,s=o.stat
  <table style="max-width:640px"><tr><th>Check (fresh random sample each time)</th><th class=num>First check</th><th class=num>Second</th><th class=num>Latest</th></tr>
  <tr><td>CMH event tied to the right Dyer entry</td><td class=num>89 of 100</td><td class=num>90 of 100</td><td class=num>98 of 100</td></tr>
  <tr><td>Person entries: all spellings are one person</td><td class=num>54 of 80</td><td class=num>69 of 80</td><td class=num>118 of 120 (round 56)</td></tr>
- <tr><td>Unit entries: all spellings are one unit</td><td class=num>63 of 80</td><td class=num>64 of 80</td><td class=num>114 of 120 (round 62, side and state also checked)</td></tr>
+ <tr><td>Unit entries: all spellings are one unit</td><td class=num>63 of 80</td><td class=num>64 of 80</td><td class=num>112 of 120 (round 66, side, state and arm checked)</td></tr>
+ <tr><td>Batteries and companies listed under the right regiment</td><td class=num>—</td><td class=num>31 of 40</td><td class=num>35 of 40 (round 67)</td></tr>
  <tr><td>Dyer Pt. 3 loss lines read as printed</td><td class=num>42 of 52</td><td class=num>49 of 52*</td><td class=num>49 of 52*</td></tr></table>
  <p class="muted">* after the parser fixes, judged cases re-checked; 2 lines are illegible. Remaining known error patterns: civilian or enlisted namesakes of a general merged with him when no rank is given; battalions merged with regiments of the same number; U.S. Colored Troops or U.S. Volunteers merged with regulars of the same number. Each entity page lists every passage it was built from, so a wrong merge can be seen in its citations.</p>
  <div class="note">Known limits: Dyer's own Part 2 summary table counts 10,455 engagements; 9,949 were parsed as separate entries because Dyer counts multi-day entries once per day. 52 Part 3 loss lines don't add up as printed and are flagged on their unit pages. Dates without a printed year carry “year inferred from context”.</div>
@@ -167,7 +168,7 @@ function sec(t,body){return body?`<h3>${t}</h3>${body}`:''}
 function mlist(arr,fn,lim=60){if(!arr||!arr.length)return'';const id='m'+Math.random().toString(36).slice(2);
  const h=arr.slice(0,lim).map(fn).join('');return h+(arr.length>lim?`<div class="more"><button onclick="this.parentNode.outerHTML=window['${id}']()">Show all ${fmt(arr.length)}</button></div>`:'')+(window[id]=()=>arr.slice(lim).map(fn).join(''),'')}
 async function show(app,id){app.innerHTML='<p>Loading…</p>';BOOKS=await J('books.json');const d=await detail(id);if(!d){app.innerHTML='<p>Not found.</p>';return}
- const T={dyer_event:vDyerEvent,cmh_event:vCmhEvent,dyer_unit:vDyerUnit,agent_unit:vAgentUnit,person:vPerson,ship:vShip,place:vPlace}[d.t];app.innerHTML=await T(d,id)}
+ const T={dyer_event:vDyerEvent,cmh_event:vCmhEvent,dyer_unit:vDyerUnit,agent_unit:vAgentUnit,group_unit:vGroupUnit,person:vPerson,ship:vShip,place:vPlace}[d.t];app.innerHTML=await T(d,id)}
 async function names(ids,file,ix=1){const rows=await J(file);const m=new Map(rows.map(r=>[r[0],r]));return ids.map(i=>m.get(i)||[i,i])}
 async function vDyerEvent(d){const e=d.e;const us=await names(d.units,'units.json');const cm=await Promise.all(d.cmh.map(detail));
  return `<p class="muted"><a href="#/events">Engagements</a></p><h2>${esc(e.title)}</h2><p><span class="pill">${esc(e.nature)}</span> ${esc(e.date_text)} ${e.year||''} · ${esc(e.state)}</p>
@@ -196,13 +197,15 @@ async function vDyerUnit(d){const u=d.u,l=u.losses;const evs=await names(d.event
  ${u.attachments?.length?sec('Brigade, division and corps assignments',`<ul class="svc">${u.attachments.map(a=>`<li>${esc(a.assignment)}${a.until?' — to '+esc(a.until):''}</li>`).join('')}</ul>`):''}
  ${evs.length?sec(`Engagements in Dyer Part 2 (${evs.length})`,`<ul class="svc">${evs.map(e=>`<li>${dstr(e[2])}: ${link(e[0],e[1])}</li>`).join('')}</ul>`):''}
  ${u.service?.length?sec(`Service record (Dyer Part 3, ${u.service.length} entries)`,`<ul class="svc">${u.service.map(s=>`<li>${esc(s.text)}</li>`).join('')}</ul>`):''}
- ${ag.length?`<h3>Elsewhere in the reads</h3>`+ag.map(a=>roleBlock(a.roles)).join(''):''}`}
+ ${partsBlock(d)}${ag.length?`<h3>Elsewhere in the reads</h3>`+ag.map(a=>roleBlock(a.roles)).join(''):''}`}
+function partsBlock(d){return (d.parts?.length?sec(`Batteries and companies (${d.parts.length})`,`<ul>${d.parts.map(p=>`<li>${link(p[0],p[1])}</li>`).join('')}</ul>`):'')+(d.also_listed?.length?`<p class="muted">Dyer also lists this unit as: ${d.also_listed.map(p=>link(p[0],p[1])).join(' · ')}</p>`:'')}
+async function vGroupUnit(d){const u=d.u;return `<p class="muted"><a href="#/units">Units</a></p><h2 class="${sideCls(u.side)}">${esc(u.name)}</h2><p><span class="pill">${esc(u.side)}</span> ${esc(u.state)}</p><p class="muted">${esc(d.note)}</p>${partsBlock(d)}`}
 function roleBlock(roles){const L={unit:'Described',assignment:'Assignments',command:'Commanders',participation:'In engagements'};
  return Object.entries(roles).map(([k,v])=>sec(`${L[k]||k} (${v.length})`,mlist(v,m=>`<div class="ment">${cite(m)}</div>`,25))).join('')}
 async function vAgentUnit(d){const u=d.u;
  return `<p class="muted"><a href="#/units">Units</a></p><h2 class="${sideCls(u.side)}">${esc(u.name)}</h2><p><span class="pill">${esc(u.side)}</span> ${esc(u.state)} ${u.arm?'· '+esc(u.arm):''}</p>
  ${u.dyer3?`<p>Dyer Part 3 record: ${link(u.dyer3,'open')}</p>`:''}${u.dyer3_candidates?`<p class="muted">Several Dyer records share this number and arm: ${u.dyer3_candidates.map(i=>link(i,i.replace(/^u-/,''))).join(', ')}</p>`:''}
- ${u.aliases?.length>1?`<p class="muted">Also written: ${u.aliases.slice(1).map(esc).join(' · ')}</p>`:''}${roleBlock(d.roles)}`}
+ ${u.aliases?.length>1?`<p class="muted">Also written: ${u.aliases.slice(1).map(esc).join(' · ')}</p>`:''}${partsBlock(d)}${roleBlock(d.roles)}`}
 function extras(o){return Object.entries(o||{}).filter(([k])=>k!=='resolved_by').map(([k,v])=>`<span class="muted">${esc(k.replace(/_text$/,'').replace(/_/g,' '))}:</span> ${esc(v)}`).join(' · ')}
 async function vPerson(d){const p=d.p;
  return `<p class="muted"><a href="#/people">People</a></p><h2 class="${sideCls(p.side)}">${esc(p.name)}</h2><p><span class="pill">${esc(p.side)}</span> ${p.ranks.map(esc).join(' · ')}</p>
