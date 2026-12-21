@@ -12,7 +12,7 @@
 --bg:light-dark(#ffffff,#0d1320);--ink:light-dark(#141821,#e8ebf1);--mute:light-dark(#5b6372,#9aa3b5);
 --blue:light-dark(#1d3557,#111c30);--blue2:light-dark(#dbe4ef,#1a2740);--land:light-dark(#eef2f7,#1a253b);--line:light-dark(#c9d2df,#2e3c58);
 --lnk:light-dark(#1f4e8c,#9cc0f0);--hl:light-dark(#e09f00,#ffc23d);
---u:light-dark(#1f5fd1,#6fa1ff);--c:light-dark(#9a6a1c,#d8a957);--neu:light-dark(#4b5568,#a3adbf);--red:light-dark(#c1121f,#ff5a5f)}
+--u:light-dark(#1f5fd1,#6fa1ff);--c:light-dark(#9a6a1c,#d8a957);--neu:light-dark(#4b5568,#a3adbf);--red:light-dark(#c1121f,#ff5a5f);--sk:light-dark(#e07a1f,#f4a259);--ex:light-dark(#6b7f8e,#9fb2c0);}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif}
 h1,h2,h3,h4,button,label,th,nav a,.lab,.pill,input,select{font-family:"Libre Franklin",system-ui,sans-serif}
@@ -61,6 +61,12 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--land);padding:14px;bord
 details{border-top:1px solid var(--line);padding:8px 0}details>summary{cursor:pointer;font:700 15px "Libre Franklin",sans-serif;padding:4px 0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font:13px "Libre Franklin",sans-serif;margin:6px 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}.legend i.ring{border:2px solid var(--mute);background:none}
 .seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px}@media(max-width:900px){.mapgrid{grid-template-columns:1fr}}
+.mapbox{position:relative;width:100%;aspect-ratio:975/610;background:var(--bg)}.mapbox svg,.mapbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.mtip{position:absolute;max-width:240px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:13px/1.35 "Libre Franklin",sans-serif;pointer-events:none;box-shadow:0 2px 8px #0003}
+.pan{border-top:2px solid var(--ink);padding-top:6px;margin-bottom:18px}.pan h3{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+ul.tick{list-style:none;padding:0;margin:0;font-size:15px}ul.tick li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--line)}ul.tick li i{width:9px;height:9px;border-radius:50%;display:inline-block}ul.tick b{font:600 13px "Libre Franklin",sans-serif;color:var(--mute);white-space:nowrap}
 ul.cols{columns:2 300px;padding-left:18px}ul.cols li{break-inside:avoid;margin:2px 0}
 </style>
 </head>
@@ -69,7 +75,7 @@ ul.cols{columns:2 300px;padding-left:18px}ul.cols li{break-inside:avoid;margin:2
 <h1>The Civil War from its own records</h1>
 <p>Built only from Dyer's <i>Compendium of the War of the Rebellion</i> and the <i>Confederate Military History</i>. Every fact below names the book and PDF page it came from. Map locations are the one addition from outside them.</p>
 <nav id="nav">
-<a href="#/">Overview</a><a href="#/events">Engagements</a><a href="#/units">Units</a><a href="#/people">People</a><a href="#/places">Places</a><a href="#/sources">Sources &amp; checks</a>
+<a href="#/">Overview</a><a href="#/map">Map</a><a href="#/events">Engagements</a><a href="#/units">Units</a><a href="#/people">People</a><a href="#/places">Places</a><a href="#/sources">Sources &amp; checks</a>
 </nav>
 </header>
 <main id="app" aria-live="polite"><p>Loading…</p></main>
@@ -92,7 +98,7 @@ function sideCls(s){return s==='Union'?'U':s==='Confederate'?'C':''}
 function setNav(h){document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#/'+h.split('/')[1]))}
 window.addEventListener('hashchange',route);
 async function route(){const h=location.hash.slice(1)||'/';setNav(h);const[,v,arg]=h.split('/');const app=$('#app');window.scrollTo(0,0);
- try{({'':overview,events,units,people,ships,places,sources,x:show}[v]||overview)(app,decodeURIComponent(arg||''))}catch(e){app.innerHTML='<p>Error: '+esc(e)+'</p>'}}
+ try{({'':overview,map:warMap,events,units,people,ships,places,sources,x:show}[v]||overview)(app,decodeURIComponent(arg||''))}catch(e){app.innerHTML='<p>Error: '+esc(e)+'</p>'}}
 
 async function overview(app){const o=await J('overview.json');const c=o.counts;
  app.innerHTML=`<h2>What the two works record</h2>
@@ -107,7 +113,7 @@ async function overview(app){const o=await J('overview.json');const c=o.counts;
  <div class="fig"><b>${fmt(c.ships)}</b><span>vessels</span></div>
  <div class="fig"><b>${fmt(c.records_verified)}</b><span>cited facts kept after checking</span></div>
  </div>
- <h3>Where the fighting happened</h3><div class="bar seg" id="yrs">${['All','1861','1862','1863','1864','1865'].map((y,i)=>`<button aria-pressed="${!i}" data-y="${y}">${y}</button>`).join('')}<select id="mt" aria-label="Type"><option value="">All types</option>${Object.keys(TCOL).map(t=>`<option>${esc(t)}</option>`).join('')}</select><span id="mc" class="muted"></span></div><div id="bigmap"></div>${legendHTML(Object.keys(TCOL))}
+ <h3>Where the fighting happened</h3><p><a href="#/map"><b>Open the map: the war, day by day →</b></a> Play through 1861–1865 week by week, or drag along the timeline.</p>
  <h3>Engagements per month, as Dyer lists them</h3><div id="tl"></div>
  <p class="muted">Bars: Dyer Part 2 entries by month. Line: events the CMH and Dyer Pt. 1 readers dated to that month.</p>
  <div class="two"><div><h3>By state (Dyer Part 2)</h3><div id="st"></div></div><div><h3>By type (all engagements)</h3><div id="nk"></div></div></div>`;
@@ -120,8 +126,6 @@ async function overview(app){const o=await J('overview.json');const c=o.counts;
  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(months.filter(k=>k.endsWith('-01'))).tickFormat(k=>k.slice(0,4)));
  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
  hbars('#st',Object.entries(o.by_state).sort((a,b)=>b[1]-a[1]).slice(0,20));
- J('events.json').then(ev=>{let y='All',t='';const go=async()=>{const r=ev.filter(x=>(y==='All'||x[2].startsWith(y))&&(!t||x[4]===t));const n=await bigMap($('#bigmap'),r);$('#mc').textContent=`${fmt(n)} engagements on the map of ${fmt(r.length)}`};
-  document.querySelectorAll('#yrs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#yrs button').forEach(x=>x.setAttribute('aria-pressed',x===b));y=b.dataset.y;go()});$('#mt').onchange=e=>{t=e.target.value;go()};go()});
  hbars('#nk',Object.entries(o.counts.by_type).sort((a,b)=>b[1]-a[1]).slice(0,16));}
 function hbars(sel,rows){const W=560,rh=22,H=rows.length*rh+10,x=d3.scaleLinear([0,d3.max(rows,r=>r[1])],[150,W-50]);
  const g=d3.select(sel).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('width','100%').selectAll('g').data(rows).join('g').attr('transform',(r,i)=>`translate(0,${i*rh})`);
@@ -141,7 +145,7 @@ function listView(app,{title,intro,file,cols,filters,row,key,def,map}){
   app.querySelectorAll('th').forEach(t=>t.onclick=()=>{const i=+t.dataset.i;dir=sort===i?-dir:(cols[i].num?-1:1);sort=i;draw()});
   $('#mo').onclick=()=>{shown+=400;draw()};if(map)$('#lmap').ontoggle=()=>{if($('#lmap').open&&window._lr)bigMap($('#lm'),window._lr)};draw()})}
 
-function events(app){listView(app,{title:'Engagements',intro:'Every battle, skirmish, siege, raid, expedition and naval action in Dyer Part 2 and the CMH and Dyer Pt. 1 reads, under one set of types. Click a column to sort.',file:'events.json',def:[0,1],map:1,
+function events(app){listView(app,{title:'Engagements',intro:'Every battle, skirmish, siege, raid, expedition and naval action in Dyer Part 2 and the CMH and Dyer Pt. 1 reads, under one set of types. Click a column to sort.',file:'events.json',def:[0,1],
  filters:[{label:'Type',get:r=>r[4]},{label:'State',get:r=>r[3]},{label:'Year',get:r=>r[2].slice(0,4)==='0000'?'Undated':r[2].slice(0,4)}],
  cols:[{h:'Date',v:r=>r[2].startsWith('0000')?'9999':r[2],f:r=>dstr(r[2])},{h:'Engagement',v:r=>r[1],f:r=>link(r[0],r[1])},{h:'Type',v:r=>r[4]||'',f:r=>esc(r[4])},{h:'State',v:r=>r[3]||'',f:r=>esc(r[3])},
   {h:'Units named',num:1,v:r=>r[5],f:r=>r[5]?fmt(r[5]):''}]})}
@@ -163,6 +167,7 @@ async function sources(app){const o=await J('overview.json'),c=o.counts,s=o.stat
  <h3>What is included</h3>
  <p>This is a resource on the armies and navies. Engagements are the military events of 1860–1866, under one set of ten types (battle, engagement or action, skirmish, siege or bombardment, assault, raid, expedition or reconnaissance, campaign or operations, naval action, capture or surrender); the original wording is kept on each page. People are those the pages show in military service, veterans included; ${fmt(c.scope?.people_civilian)} civilians and ${fmt(c.scope?.people_junk)} entries that were not people were left out. ${fmt((c.scope?.events_not_military||0)+(c.scope?.events_outside_1860_66||0))} non-military or out-of-period events and ${fmt(c.scope?.places_without_event)} places with no engagement were also left out. Ships are listed with the units.</p>
  <h3>Map locations</h3>
+ <p>Base map layers, also from outside the two works: state outlines from the U.S. Census Bureau via us-atlas; rivers from Natural Earth (10m river centerlines); railroads in operation by 1861 from Jeremy Atack, "Historical Transportation Shapefiles" (Vanderbilt University).</p>
  <p>The two works name places but give no coordinates, so locations come from outside them. Each engagement's place was matched against the USGS Geographic Names Information System (GNIS, 2021 national file, which keeps historical forts, fords and landings). Every match was then reviewed against the engagement's description and the geography of the war, and confirmed or corrected (a match often landed on the town a scout set out from, or on another place of the same name). Names the gazetteer lacks, such as farms, mills, plantations and old spellings, were placed from the description. Each point shows how it was located: ${fmt(c.geo?.v)} gazetteer matches confirmed on review, ${fmt(c.geo?.m)} placed from the description, ${fmt(c.geo?.n)} within about 15 km, ${fmt(c.geo?.a)} at county or district level only. ${fmt((c.geo?.s||0)+(c.geo?.none||0))} engagements could be placed only in their state, or not at all, and are left off the maps.</p>
  <h3>How the data was made</h3>
  <p>Dyer Parts 2 and 3 are regular enough to parse by rule; the parsers were checked against Dyer's own control totals. Every page of the CMH and Dyer Part 1 was read in full by two independent readers, who recorded each fact with its page and a supporting quote. Facts both readers found were kept. Facts only one reader found were checked against the page by a third reader, who confirmed, corrected or rejected each one.</p>
@@ -197,32 +202,87 @@ async function names(ids,file,ix=1){const rows=await J(file);const m=new Map(row
 const PREC={v:'named place (gazetteer match, confirmed on review)',p:'named place (gazetteer match)',q:'named place; same name elsewhere in the state, nearest to other engagements chosen',m:'located from the description',n:'within about 15 km',a:'county or district only',c:'county centre',s:'state only (place not found)'};
 const EXACT=p=>'vpqm'.includes(p);
 function cssCol(v){const e=document.createElement('i');e.style.color=`var(${v})`;document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c}
-let _bm;function basemap(){return _bm??=Promise.all([d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json'),d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json')]).then(([s,c])=>({states:topojson.feature(s,s.objects.states),borders:topojson.mesh(s,s.objects.states,(a,b)=>a!==b),counties:topojson.mesh(c,c.objects.counties,(a,b)=>a!==b&&(a.id/1000|0)===(b.id/1000|0))}))}
 const TCOL={'Battle':'#c1121f','Siege or bombardment':'#9d4edd','Assault or attack':'#e85d04','Engagement or action':'#f48c06','Skirmish':'#6c757d','Raid':'#2a9d8f','Expedition, scout or reconnaissance':'#4895ef','Campaign, march or operations':'#577590','Naval action':'#023e8a','Capture, surrender, occupation or evacuation':'#8d6e63'};
 function legendHTML(types){return `<div class="legend">${types.map(t=>`<span><i style="background:${TCOL[t]||'#888'}"></i>${esc(t)}</span>`).join('')}<span><i class="ring"></i>approximate</span></div><p class="muted" style="font-size:13px">Points come from the USGS place-name gazetteer, or for names it lacks (farms, fords, old spellings) from a reading of the place description; engagements placed only at state level are left off the map.</p>`}
 // big map: canvas, whole country, many points; rows are events.json rows
-async function bigMap(el,rows){const bm=await basemap();const W=Math.min(1200,el.clientWidth||900),H=Math.round(W*.62);
- el.innerHTML=`<canvas width="${W*2}" height="${H*2}" style="width:100%;max-width:${W}px;cursor:pointer"></canvas><div class="tip muted" style="min-height:22px;font-size:14px"></div>`;
- const cv=el.querySelector('canvas'),ctx=cv.getContext('2d');ctx.scale(2,2);const pr=d3.geoAlbersUsa().fitExtent([[8,8],[W-8,H-8]],bm.states);const pa=d3.geoPath(pr,ctx);
- ctx.fillStyle=cssCol('--land');ctx.beginPath();pa(bm.states);ctx.fill();ctx.strokeStyle=cssCol('--mute');ctx.lineWidth=.7;ctx.beginPath();pa(bm.borders);ctx.stroke();
- const pts=[];for(const r of rows){if(r[8]==null||!'vpqmna'.includes(r[10]))continue;const xy=pr([r[9],r[8]]);if(!xy)continue;pts.push([xy[0],xy[1],r])}
- const order={'Skirmish':0};pts.sort((a,b)=>(order[a[2][4]]??1)-(order[b[2][4]]??1));
- for(const[x,y,r]of pts){ctx.globalAlpha=r[4]==='Skirmish'?.45:.8;ctx.fillStyle=TCOL[r[4]]||'#888';ctx.strokeStyle=TCOL[r[4]]||'#888';ctx.beginPath();const rad=r[4]==='Battle'?3.6:2.2;ctx.arc(x,y,rad,0,7);EXACT(r[10])?ctx.fill():ctx.stroke()}ctx.globalAlpha=1;
- const qt=d3.quadtree(pts,p=>p[0],p=>p[1]),tip=el.querySelector('.tip');const at=ev=>{const b=cv.getBoundingClientRect(),s=W/b.width;return qt.find((ev.clientX-b.left)*s,(ev.clientY-b.top)*s,10)};
- cv.onmousemove=ev=>{const p=at(ev);tip.innerHTML=p?`${dstr(p[2][2])} · <b>${esc(p[2][1])}</b> · ${esc(p[2][4])} · ${esc(p[2][3]||'')}`:'&nbsp;'};cv.onclick=ev=>{const p=at(ev);if(p)location.hash='#/x/'+encodeURIComponent(p[2][0])};
- return pts.length}
-// small map: svg zoomed to the points; pts [{lat,lon,label,id,prec,color,n}], route=true joins them in order
-async function smallMap(el,pts,{route=false,note=''}={}){pts=pts.filter(p=>p.lat!=null&&p.prec!=='s'&&p.prec!=='c');if(!pts.length){el.innerHTML=note?`<p class="muted" style="font-size:13px">${note}</p>`:'';return}if(pts.length>25)route=false;
- const bm=await basemap();const W=Math.min(760,el.clientWidth||700),H=Math.round(W*.6);
- const lo=d3.extent(pts,p=>p.lon),la=d3.extent(pts,p=>p.lat),pad=Math.max(.6,(lo[1]-lo[0])*.12,(la[1]-la[0])*.12);
- const box={type:'LineString',coordinates:[[lo[0]-pad,la[0]-pad],[lo[1]+pad,la[1]+pad]]};const pr=d3.geoMercator().fitExtent([[10,10],[W-10,H-10]],box),pa=d3.geoPath(pr);
- const ex=pts.length<=14;
- el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;background:var(--bg);border:1px solid var(--line);border-radius:10px" role="img" aria-label="Map">
- <clipPath id="cl"><rect width="${W}" height="${H}" rx="10"/></clipPath><g clip-path="url(#cl)">
- <path d="${pa(bm.states)}" fill="var(--land)"/><path d="${pa(bm.counties)}" fill="none" stroke="var(--line)" stroke-width=".4" opacity=".7"/><path d="${pa(bm.borders)}" fill="none" stroke="var(--mute)" stroke-width="1"/>
- ${route&&pts.length>1?`<path d="${d3.line()(pts.filter(p=>p.dated!==false).map(p=>pr([p.lon,p.lat])))}" fill="none" stroke="var(--hl)" stroke-width="1.6" opacity=".8"/>`:''}
- ${pts.map((p,i)=>{const[x,y]=pr([p.lon,p.lat]);const c=p.color||'var(--red)';const t=`${p.label||''}${p.prec?' — '+PREC[p.prec]:''}`;
-  return `<a href="${p.id?'#/x/'+encodeURIComponent(p.id):'javascript:void 0'}"><g><title>${esc(t)}</title>${'an'.includes(p.prec)?`<circle cx="${x}" cy="${y}" r="16" fill="${c}" opacity=".15" stroke="${c}" stroke-dasharray="3 3"/>`:''}<circle cx="${x}" cy="${y}" r="${route?6:7}" fill="${EXACT(p.prec)?c:'var(--bg)'}" stroke="${c}" stroke-width="2"/>${route?`<text x="${x}" y="${y+3.5}" text-anchor="middle" style="font-size:9px;fill:${EXACT(p.prec)?'#fff':c};font-weight:700">${p.n??i+1}</text>`:''}${ex&&p.label?`<text x="${x+10}" y="${y-8}" style="font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px">${esc(p.label.slice(0,34))}</text>`:''}</g></a>`}).join('')}</g></svg>${note?`<p class="muted" style="font-size:13px">${note}</p>`:''}`}
+// ---- the war, day by day (same design as /civilwar's map; data: this site's engagements and geocodes)
+const GRP=t=>['Battle','Engagement or action','Assault or attack','Siege or bombardment','Naval action'].includes(t)?0:['Skirmish','Capture, surrender, occupation or evacuation'].includes(t)?1:2;
+const GNAME=['Battles, engagements, actions','Skirmishes, captures, affairs','Expeditions, scouts, raids, operations'];
+const T0=Date.UTC(1860,10,1)/864e5,d2t=s=>{const[y,m,d]=s.split('-').map(Number);return y?Date.UTC(y,(m||6)-1,d||15)/864e5-T0:null},t2s=t=>new Date((t+T0)*864e5).toISOString().slice(0,10);
+const START=d2t('1861-01-01'),END=d2t('1865-12-31');
+const ZOOMS={all:[0,0,975,610],east:[640,170,300,187.7],west:[470,250,330,206.5],trans:[330,250,330,206.5],far:[0,40,520,325]};
+let GEO_;function geoBase(){return GEO_??=Promise.all([d3.json('geo/states.json'),d3.json('geo/net.json')]).then(([us,net])=>({us,states:topojson.feature(us,us.objects.states),net}))}
+const PROJ=()=>d3.geoAlbersUsa().scale(1300).translate([487.5,305]);
+async function warMap(app,arg){const g=await geoBase(),rows=await J('events.json'),pr=PROJ();
+ const EVM=[];for(const r of rows){if(r[8]==null||!'vpqmna'.includes(r[10]))continue;const d=d2t(r[2]);if(d==null)continue;const p=pr([r[9],r[8]]);if(!p)continue;EVM.push({d,g:GRP(r[4]),x:p[0],y:p[1],r,ap:!EXACT(r[10]),big:r[4]==='Battle'})}
+ EVM.sort((a,b)=>a.d-b.d);
+ const S={t:arg&&d2t(arg)!=null?d2t(arg):d2t('1861-04-12'),vb:ZOOMS.all.slice(),filt:[1,1,1],fade:75,playing:false,net:true};
+ app.innerHTML=`<div class="mapgrid"><div><h2 id="mdate" style="font-size:clamp(30px,4vw,44px);margin:0"></h2><p class="muted" id="mnote" style="margin:0 0 10px;font-weight:600;font-family:'Libre Franklin',sans-serif"></p>
+ <div class="bar"><button id="mplay" aria-pressed="false">Play</button><select id="mzoom" aria-label="Area"><option value="all">Whole country</option><option value="east">Eastern theater</option><option value="west">Western theater</option><option value="trans">Trans-Mississippi</option><option value="far">Far West</option></select><select id="mspeed" aria-label="Speed"><option value="7">1 week/sec</option><option value="30" selected>1 month/sec</option><option value="91">3 months/sec</option></select></div>
+ <div class="mapbox" id="mapbox"><svg id="mbase" viewBox="0 0 975 610" aria-hidden="true"></svg><canvas id="mnet" aria-hidden="true"></canvas><canvas id="mcv" tabindex="0" aria-label="Map of the war. Click a point to open it; arrow keys step a week; space plays."></canvas><div class="mtip" id="mtip" hidden></div></div>
+ <canvas id="mhist" style="width:100%;height:70px;cursor:ew-resize;display:block;margin-top:8px" aria-label="Engagements per week; drag to move through the war" role="slider"></canvas>
+ <p class="muted" style="font-size:14px">Drag along this chart to move through the war; each bar is one week of engagements.</p>
+ <div class="legend">${GNAME.map((n,i)=>`<span><i style="background:${['var(--red)','var(--sk)','var(--ex)'][i]}"></i>${n}</span>`).join('')}<span><i style="background:none;border:2px solid var(--ink)"></i>Battle</span><span><i class="ring" style="border-color:var(--sk)"></i>Approximate position</span></div>
+ <p class="muted" style="font-size:13px">Positions: USGS place names, reviewed, or placed from the description where the gazetteer lacks the name (see Sources). Rivers: Natural Earth. Railroads in operation by 1861: Jeremy Atack, Vanderbilt University.</p></div>
+ <aside><section class="pan"><h3>Showing</h3><div class="seg" id="mgrp">${GNAME.map((n,i)=>`<button aria-pressed="true" data-g="${i}">${n.split(',')[0]}</button>`).join('')}</div><label style="display:block;margin-top:8px;font-family:'Libre Franklin',sans-serif;font-size:15px"><input type="checkbox" id="mnetck" checked> Rivers and 1861 railroads</label></section>
+ <section class="pan"><h3>Under way this week</h3><ul class="tick" id="mtick"></ul></section></aside></div>`;
+ const base=d3.select('#mbase'),pa=d3.geoPath(pr);base.append('path').attr('d',pa(g.states)).attr('fill','var(--land)').attr('stroke','var(--line)').attr('stroke-width',.8);
+ const cv=$('#mcv'),nc=$('#mnet'),ctx=cv.getContext('2d'),hc=$('#mhist'),hx=hc.getContext('2d');let W,H,K,DPR,raf,last=0;
+ const NP={rv:g.net.rivers.flatMap(r=>r.l).map(l=>new Path2D(d3.line()(l.map(c=>pr(c)).filter(Boolean)))),rr:g.net.rails.map(l=>new Path2D(d3.line()(l.map(c=>pr(c)).filter(Boolean))))};
+ const X=x=>(x-S.vb[0])*K,Y=y=>(y-S.vb[1])*K;
+ function size(){const b=$('#mapbox').getBoundingClientRect();DPR=devicePixelRatio||1;W=b.width;H=b.height;K=W/S.vb[2];for(const c of[cv,nc]){c.width=Math.round(W*DPR);c.height=Math.round(H*DPR)}base.attr('viewBox',S.vb.join(' '));paintNet();draw();hist()}
+ function paintNet(){const x=nc.getContext('2d');x.setTransform(DPR*K,0,0,DPR*K,-S.vb[0]*K*DPR,-S.vb[1]*K*DPR);x.clearRect(S.vb[0],S.vb[1],S.vb[2],S.vb[3]);if(!S.net)return;x.lineCap='round';
+  x.strokeStyle=cssCol('--u');x.globalAlpha=.55;x.lineWidth=1.1/K;for(const p of NP.rv)x.stroke(p);x.strokeStyle=cssCol('--mute');x.globalAlpha=.5;x.lineWidth=.7/K;x.setLineDash([3/K,2/K]);for(const p of NP.rr)x.stroke(p);x.setLineDash([]);x.globalAlpha=1}
+ const COLS=()=>[cssCol('--red'),cssCol('--sk'),cssCol('--ex')];let CC=COLS(),INK=cssCol('--ink'),HL=cssCol('--hl'),vis=[];
+ const rad=e=>(e.big?5.5:e.g===0?3.6:2.4)*Math.max(.8,Math.min(2.2,K*.9));
+ function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);const t=S.t;vis=[];
+  for(const e of EVM){if(e.d>t)break;if(!S.filt[e.g])continue;const a=Math.max(0,1-(t-e.d)/S.fade);if(a<=0&&!e.big)continue;vis.push(e)}
+  vis.sort((a,b)=>rad(b)-rad(a));
+  for(const e of vis){const on=t-e.d<=6,a=on?1:Math.max(0,1-(t-e.d)/S.fade),x=X(e.x),y=Y(e.y);ctx.globalAlpha=.15+.65*a;ctx.fillStyle=CC[e.g];ctx.strokeStyle=CC[e.g];ctx.beginPath();ctx.arc(x,y,rad(e),0,7);
+   if(e.ap){ctx.lineWidth=1.4;ctx.stroke()}else ctx.fill();if(e.big){ctx.globalAlpha=.35+.65*a;ctx.lineWidth=on?2:1.2;ctx.strokeStyle=INK;ctx.stroke()}}
+  ctx.globalAlpha=1;const fs=Math.round(Math.max(12,Math.min(15,13*W/975)));ctx.font=`700 ${fs}px "Libre Franklin",sans-serif`;ctx.textBaseline='middle';let n=0;
+  const placed=[];for(const e of vis.filter(e=>t-e.d<=4&&(e.big||e.g===0&&e.r[5]>=10)).sort((a,b)=>b.big-a.big||b.r[5]-a.r[5])){if(placed.some(([x,y])=>Math.abs(x-X(e.x))<120&&Math.abs(y-Y(e.y))<18))continue;placed.push([X(e.x),Y(e.y)]);const s=e.r[1].length>26?e.r[1].slice(0,24)+'…':e.r[1];ctx.lineWidth=3;ctx.strokeStyle=cssCol('--bg');ctx.strokeText(s,X(e.x)+rad(e)+5,Y(e.y));ctx.fillStyle=INK;ctx.fillText(s,X(e.x)+rad(e)+5,Y(e.y));if(++n>=6)break}
+  $('#mdate').textContent=new Date((t+T0)*864e5).toLocaleDateString('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'});
+  const wk=EVM.filter(e=>S.filt[e.g]&&e.d<=t&&e.d>=t-6),tot=EVM.reduce((s,e)=>s+(e.d<=t&&S.filt[e.g]?1:0),0);
+  $('#mnote').textContent=`${fmt(wk.length)} under way this week · ${fmt(tot)} so far`;
+  wk.sort((a,b)=>a.g-b.g||b.big-a.big||b.r[5]-a.r[5]);
+  $('#mtick').innerHTML=wk.slice(0,12).map(e=>`<li><i style="background:${['var(--red)','var(--sk)','var(--ex)'][e.g]}"></i><span>${link(e.r[0],e.r[1])}<span class="muted"> · ${esc(e.r[3]||'')}</span></span><b>${esc(dstr(e.r[2]).replace(/ \d{4}$/,''))}</b></li>`).join('')+(wk.length>12?`<li><span></span><span class="muted">and ${wk.length-12} more</span></li>`:'')||'<li class="muted">Nothing recorded this week.</li>';
+  cursor()}
+ const NB=Math.ceil((END-START)/7);let HB;
+ function bins(){HB=Array.from({length:NB},()=>[0,0,0]);for(const e of EVM){const k=Math.floor((e.d-START)/7);if(k>=0&&k<NB)HB[k][e.g]++}}
+ function hist(){const w=hc.clientWidth,h=hc.clientHeight;hc.width=Math.round(w*DPR);hc.height=Math.round(h*DPR);hx.setTransform(DPR,0,0,DPR,0,0);hx.clearRect(0,0,w,h);
+  const mx=Math.max(1,...HB.map(b=>b.reduce((s,v,i)=>s+(S.filt[i]?v:0),0))),bw=w/NB;
+  HB.forEach((b,i)=>{let y=h-15;for(const k of[0,1,2]){if(!S.filt[k])continue;const bh=b[k]/mx*(h-20);hx.globalAlpha=.75;hx.fillStyle=CC[k];hx.fillRect(i*bw,y-bh,Math.max(1,bw-.3),bh);y-=bh}});
+  hx.globalAlpha=1;hx.fillStyle=cssCol('--mute');hx.font='600 12px "Libre Franklin",sans-serif';hx.textBaseline='bottom';for(let y=1862;y<=1865;y++){const x=(d2t(y+'-01-01')-START)/(END-START)*w;hx.fillRect(x,h-15,1,5);hx.fillText(String(y),x+3,h)}cursor()}
+ function cursor(){const w=hc.clientWidth,x=(S.t-START)/(END-START)*w;hc.style.background=`linear-gradient(to right,transparent ${x-1}px,${INK} ${x-1}px,${INK} ${x+1}px,transparent ${x+1}px)`}
+ function setT(t){S.t=Math.max(START,Math.min(END,t));draw();if(!S.playing)history.replaceState(null,'','#/map/'+t2s(Math.floor(S.t)))}
+ const hj=ev=>{const r=hc.getBoundingClientRect();setT(START+(ev.clientX-r.left)/r.width*(END-START))};
+ hc.onpointerdown=ev=>{hj(ev);hc.setPointerCapture(ev.pointerId)};hc.onpointermove=ev=>{if(ev.buttons)hj(ev)};
+ function tick(ts){if(!S.playing||!document.body.contains(cv))return;const dt=last?Math.min(100,ts-last):16;last=ts;S.t+=+$('#mspeed').value*dt/1000;if(S.t>=END){S.t=END;play(false)}draw();raf=requestAnimationFrame(tick)}
+ function play(on){S.playing=on;$('#mplay').setAttribute('aria-pressed',on);$('#mplay').textContent=on?'Pause':'Play';cancelAnimationFrame(raf);last=0;if(on){if(S.t>=END)S.t=START;raf=requestAnimationFrame(tick)}else setT(S.t)}
+ $('#mplay').onclick=()=>play(!S.playing);
+ $('#mzoom').onchange=e=>{S.vb=ZOOMS[e.target.value].slice();size()};
+ $('#mnetck').onchange=e=>{S.net=e.target.checked;paintNet()};
+ document.querySelectorAll('#mgrp button').forEach(b=>b.onclick=()=>{const i=+b.dataset.g;S.filt[i]=S.filt[i]?0:1;b.setAttribute('aria-pressed',!!S.filt[i]);hist();draw()});
+ const near=ev=>{const b=cv.getBoundingClientRect(),mx=ev.clientX-b.left,my=ev.clientY-b.top;let best=null,bd=100;for(const e of vis){const d=(X(e.x)-mx)**2+(Y(e.y)-my)**2;if(d<bd){bd=d;best=e}}return best};
+ cv.onmousemove=ev=>{const e=near(ev),tp=$('#mtip');if(!e){tp.hidden=true;cv.style.cursor='';return}cv.style.cursor='pointer';tp.hidden=false;tp.innerHTML=`<b>${esc(e.r[1])}</b><br>${esc(dstr(e.r[2]))} · ${esc(e.r[4])} · ${esc(e.r[3]||'')}${e.ap?'<br><span class="muted">position approximate</span>':''}`;tp.style.left=Math.min(X(e.x)+12,W-240)+'px';tp.style.top=(Y(e.y)+12)+'px'};
+ cv.onmouseleave=()=>$('#mtip').hidden=true;cv.onclick=ev=>{const e=near(ev);if(e)location.hash='#/x/'+encodeURIComponent(e.r[0])};
+ cv.onkeydown=ev=>{if(ev.key==='ArrowRight'){setT(S.t+7);ev.preventDefault()}else if(ev.key==='ArrowLeft'){setT(S.t-7);ev.preventDefault()}else if(ev.key===' '){play(!S.playing);ev.preventDefault()}};
+ bins();new ResizeObserver(()=>size()).observe($('#mapbox'));size()}
+// small static map in the same style as /civilwar's: states, points, optional line; pts [{lat,lon,label,id,prec,color,n,dated}]
+async function smallMap(el,pts,{route=false,note='',t=null}={}){if(t==='@'){const id=decodeURIComponent(location.hash.split('/')[2]||'');const r=(await J('events.json')).find(r=>r[0]===id);t=r&&!r[2].startsWith('0000')?r[2].replace(/-00/g,'-01'):null}pts=pts.filter(p=>p.lat!=null&&p.prec!=='s'&&p.prec!=='c');if(!pts.length){el.innerHTML=note?`<p class="muted" style="font-size:13px">${note}</p>`:'';return}if(pts.length>25)route=false;
+ const g=await geoBase(),w=640,h=380,pad=pts.length===1?1.2:.6;
+ const pr=d3.geoConicEqualArea().parallels([29.5,45.5]).rotate([96,0]),lo=d3.extent(pts,p=>p.lon),la=d3.extent(pts,p=>p.lat);
+ pr.fitExtent([[12,12],[w-12,h-12]],{type:'MultiPoint',coordinates:[[lo[0]-pad,la[0]-pad],[lo[1]+pad,la[1]+pad],[lo[0]-pad,la[1]+pad],[lo[1]+pad,la[0]-pad]]});const pa=d3.geoPath(pr);
+ const rv=g.net.rivers.flatMap(r=>r.l).map(l=>l.map(c=>pr(c))).filter(l=>l.some(([x,y])=>x>-50&&x<w+50&&y>-50&&y<h+50));
+ const lab=pts.length<=12;
+ let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;background:var(--bg);display:block" role="img" aria-label="Map of ${pts.length} place${pts.length>1?'s':''}"><defs><clipPath id="mc"><rect width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#mc)"><path d="${pa(g.states)}" fill="var(--land)" stroke="var(--line)" stroke-width=".8"/>${rv.map(l=>`<path d="${d3.line()(l)}" fill="none" stroke="var(--u)" stroke-width=".9" opacity=".45"/>`).join('')}`;
+ if(route&&pts.length>1){const L=pts.filter(p=>p.dated!==false).map(p=>pr([p.lon,p.lat]));if(L.length>1)s+=`<polyline points="${L.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--hl)" stroke-width="1.6" opacity=".55"/>`}
+ for(const p of pts){const[x,y]=pr([p.lon,p.lat]),c=p.color||'var(--red)',ap='an'.includes(p.prec),r=route?5:6;
+  const t=`${p.label||''}${p.prec?' — '+PREC[p.prec]:''}`,dot=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${ap?'none':c}" stroke="${ap?c:'var(--bg)'}" stroke-width="${ap?1.6:.8}" fill-opacity=".85"><title>${esc(t)}</title></circle>`;
+  s+=p.id?`<a href="#/x/${encodeURIComponent(p.id)}">${dot}</a>`:dot;
+  if(lab&&p.label)s+=`<text x="${x+r+4}" y="${y+4}" font-size="13" font-weight="700" fill="var(--ink)" stroke="var(--bg)" stroke-width="3" paint-order="stroke" font-family="Libre Franklin,sans-serif">${esc(p.label.length>38?p.label.slice(0,36)+'…':p.label)}</text>`}
+ el.innerHTML=s+`</g></svg>${note||t?`<p class="muted" style="font-size:13px">${note}${t?` · <a href="#/map/${t}">See it on the war map</a>`:''}</p>`:''}`}
 function geoNote(g){return g?`Location: ${esc(g[3]||'')} · ${esc(PREC[g[2]]||'')}`:''}
 
 let AFTER=[];
@@ -232,15 +292,15 @@ function card(rows){rows=rows.filter(r=>r&&r[1]);return rows.length?`<div class=
 function det(t,body){return body?`<details><summary>${t}</summary>${body}</details>`:''}
 const evli=e=>`<li>${dstr(e[2])}: ${link(e[0],e[1])}${e[4]?` <span class="muted">${esc(e[4])}</span>`:''}</li>`;
 async function evList(ids){const r=(await names(ids,'events.json')).filter(x=>x.length>2);r.sort((a,b)=>(a[2]||'').localeCompare(b[2]||''));
- const r0=r.filter(e=>!e[2].startsWith('0000'));const mp=r.map(e=>{const k=r0.indexOf(e);return {lat:e[8],lon:e[9],prec:e[10],id:e[0],label:dstr(e[2])+': '+e[1],n:k<0?'·':k+1,dated:k>=0,color:TCOL[e[4]]}}).filter(p=>p.lat!=null&&p.prec!=='s'&&p.prec!=='c');
- if(mp.length)AFTER.push(()=>smallMap($('#umap'),mp,{route:true,note:`${mp.length} of ${r.length} engagements placed on the map, numbered in date order${mp.length>25?'':' and joined in that order'} (undated ones marked ·); hover a point for its name.`}));return r.length?`<h3>Engagements (${r.length})</h3><div id="umap"></div><ul class="cols">${r.slice(0,80).map(evli).join('')}</ul>${r.length>80?det(`All ${r.length} engagements`,`<ul class="cols">${r.slice(80).map(evli).join('')}</ul>`):''}`:''}
+ const r0=r.filter(e=>!e[2].startsWith('0000'));const mp=r.map(e=>{const k=r0.indexOf(e);return {lat:e[8],lon:e[9],prec:e[10],id:e[0],label:dstr(e[2])+': '+e[1],n:k<0?'·':k+1,dated:k>=0,color:['var(--red)','var(--sk)','var(--ex)'][GRP(e[4])]}}).filter(p=>p.lat!=null&&p.prec!=='s'&&p.prec!=='c');
+ if(mp.length)AFTER.push(()=>smallMap($('#umap'),mp,{route:true,note:`${mp.length} of ${r.length} engagements placed on the map${mp.length>25?'':', joined in date order'}; hover a point for its name.`}));return r.length?`<h3>Engagements (${r.length})</h3><div id="umap"></div><ul class="cols">${r.slice(0,80).map(evli).join('')}</ul>${r.length>80?det(`All ${r.length} engagements`,`<ul class="cols">${r.slice(80).map(evli).join('')}</ul>`):''}`:''}
 function lossTxt(l){return typeof l==='string'?l:(l.text||[l.killed!=null?fmt(l.killed)+' killed':'',l.wounded!=null?fmt(l.wounded)+' wounded':'',l.missing!=null?fmt(l.missing)+' captured and missing':'',l.total!=null?'total '+fmt(l.total):''].filter(Boolean).join(', '))}
 async function vDyerEvent(d){const e=d.e;const us=await names(d.units,'units.json');const cm=await Promise.all(d.cmh.map(detail));
  const cmd=[...new Set(cm.flatMap(c=>c?.e?.commanders_confederate||[]))];
  return `<p class="muted"><a href="#/events">Engagements</a></p><h2>${esc(e.title)}</h2>
  ${card([['Type',esc(e.etype)],['Date',`${esc(e.date_text)} ${e.year||''}`],['State',esc(e.state)],['Union losses',e.loss?esc(lossTxt(e.loss))+fn(d.cite):(d.losses[0]?`${fmt(d.losses[0].aggregate)} (killed ${fmt(d.losses[0].killed)}, wounded ${fmt(d.losses[0].wounded)}, captured or missing ${fmt(d.losses[0].captured_missing)})`+fn(d.losses[0].cite):'')],
   ['Union units',us.length?us.map(u=>link(u[0],u[1])).join(' · '):(e.troops||[]).map(t=>esc(t.state+': '+t.units)).join('; ')],['Confederate commanders',cmd.map(esc).join(', ')]])}
- <div id="emap"></div>${(AFTER.push(()=>smallMap($('#emap'),[{lat:d.geo?.[0],lon:d.geo?.[1],label:e.location||e.title,prec:d.geo?.[2]}],{note:geoNote(d.geo)})),'')}
+ <div id="emap"></div>${(AFTER.push(()=>smallMap($('#emap'),[{lat:d.geo?.[0],lon:d.geo?.[1],label:e.location||e.title,prec:d.geo?.[2]}],{note:geoNote(d.geo),t:'@'})),'')}
  ${det('Dyer\'s entry as printed',`<div class="ment">${cite(d.cite)}</div><ul>${(e.troops||[]).map(t=>`<li>${esc(t.state)}: ${esc(t.units)}</li>`).join('')}</ul>${d.losses.map(l=>`<p>${esc(l.location)}: killed ${fmt(l.killed)}, wounded ${fmt(l.wounded)}, captured/missing ${fmt(l.captured_missing)}, total ${fmt(l.aggregate)}${l.tallies===false?' <span class="tag-c">parts don\'t add to total as printed</span>':''} ${fn(l.cite)}</p>`).join('')}`)}
  ${cm.filter(Boolean).map(c=>cmhBlock(c)).join('')}`}
 function cmhBlock(d){const n=d.m.length+d.part.length+d.cas.length+d.str.length;
@@ -256,7 +316,7 @@ function cmhFacts(d){const side=s=>[...new Set(d.part.map(m=>m.slice(3).filter(v
 async function vCmhEvent(d){const e=d.e;const us=await names(e.units||[],'units.json');
  return `<p class="muted"><a href="#/events">Engagements</a></p><h2>${esc(e.name)}</h2>
  ${card([['Type',esc(e.etype)+(e.kind&&e.kind.toLowerCase()!==String(e.etype).toLowerCase()?` <span class="muted">(as written: ${esc(e.kind)})</span>`:'')],['Date',dstr(`${e.year||0}-${e.month||0}-${e.day||0}`)],['Place',esc([e.place,e.state].filter(Boolean).join(', '))],['Dyer Part 2',e.dyer2?link(e.dyer2,'Dyer\'s entry for this engagement'):''],['Units present',us.map(u=>link(u[0],u[1])).join(' · ')],['Confederate commanders',(e.commanders_confederate||[]).map(esc).join(', ')],...cmhFacts(d)])}
- <div id="emap"></div>${(AFTER.push(()=>smallMap($('#emap'),[{lat:d.geo?.[0],lon:d.geo?.[1],label:e.place||e.name,prec:d.geo?.[2]}],{note:geoNote(d.geo)})),'')}
+ <div id="emap"></div>${(AFTER.push(()=>smallMap($('#emap'),[{lat:d.geo?.[0],lon:d.geo?.[1],label:e.place||e.name,prec:d.geo?.[2]}],{note:geoNote(d.geo),t:'@'})),'')}
  ${e.aliases?.length>1?det('Other names',`<p>${e.aliases.slice(1).map(esc).join(' · ')}</p>`):''}${cmhBlock(d)}`}
 async function vDyerUnit(d){const u=d.u,l=u.losses;const ag=(await Promise.all(d.agent.map(detail))).filter(Boolean);
  const cm=ag.flatMap(a=>a.sum?.commanders||[]),ev=[...new Set([...d.events,...ag.flatMap(a=>a.sum?.events||[])])];
