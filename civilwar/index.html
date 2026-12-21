@@ -2484,7 +2484,7 @@ function attHTML(ri){const R=attRows(ri);if(!R||!R.length)return'';return`<h4>Br
 const hSlug=s=>s.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
 async function histRows(ri){const r=RG[ri];if(!r)return null;const k=hSlug(r[1]);if(!(k in HISTC))HISTC[k]=getJSON(`hist/${k}.json?v=3`).catch(()=>null);const H=await HISTC[k];return H?.[ri]||null}
 const lossTxt=l=>`${fmt(l[0])} officer${l[0]===1?'':'s'} and ${fmt(l[1])} men killed and mortally wounded; ${fmt(l[2])} officer${l[2]===1?'':'s'} and ${fmt(l[3])} men by disease${l[4]!=null?`; total ${fmt(l[4])}`:''}${l[5]===2?' (one figure is misread or unreadable in the scan; it is restored from Dyer’s total)':l[5]?' (Dyer’s printed total does not equal its parts)':''}`;
-const NARR={};function narr(k){return NARR[k]??=fetch(`narr/${k}.json?v=2`).then(r=>r.ok?r.json():{}).catch(()=>({}))}
+const NARR={};function narr(k){return NARR[k]??=fetch(`narr/${k}.json?v=3`).then(r=>r.ok?r.json():{}).catch(()=>({}))}
 let NB={};narr('battle').then(j=>{NB=j||{}});
 const nPlain=o=>o&&o.t?o.t.replace(/\[\d+\]/g,'').replace(/\s+/g,' ').trim():'';
 function narrHTML(o,lead){if(!o||!o.t)return'';const t=esc(o.t).replace(/\[(\d+)\]/g,(m,n)=>fnRef(n));return`<div class="prose">${t.split(/\n\n+/).map(p=>`<p>${p}</p>`).join('')}</div>${fnHTML(o.n.map(esc))}<p class="note">${lead||'Written for this site from the sources in the notes.'}</p>`}
