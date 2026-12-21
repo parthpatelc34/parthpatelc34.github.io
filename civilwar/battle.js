@@ -147,7 +147,7 @@ function updatePanel(){
 function select(id,pan){sel=id;const u=D.units.find(x=>x.id===id);if(!u)return;
   const c=$('card');c.className='card '+u.s;
   const regs=(u.r||[]).map(r=>r[0]?`<li><a href="./#unit-${esc(r[0].toLowerCase())}">${esc(r[1])}</a></li>`:`<li>${esc(r[1])}</li>`).join('');
-  c.innerHTML=`<button class="x" id="cx" aria-label="Close">✕</button><p class="uname">${esc(u.n)}</p><p class="meta">${u.s==='U'?'Union':'Confederate'} · ${esc(u.c)}<br>${esc(u.o)}</p>
+  c.innerHTML=`<button class="x" id="cx" aria-label="Close">✕</button><p class="uname">${esc(u.n)}</p><p class="meta">${u.s==='U'?'Union':'Confederate'} · ${esc(u.c)}<br>${esc(u.o)}${u.src?`<br><span class="src">${esc(u.src)}</span>`:''}${u.nv?' <span class="src">(not found in the OR table)</span>':''}</p>
    <ol id="kl">${u.kk.map((k,i)=>`<li data-t="${k.t}" data-i="${i}"><time>${fmtDs(k.t)}<br>${fmtT(k.t)}</time><span>${esc(k.n||{L:'In line',H:'Held back',M:'On the march',A:'Attacks',R:'Falls back',X:'Leaves the field'}[k.s])}</span></li>`).join('')}</ol>
    ${regs?`<details style="margin-top:8px"><summary class="note" style="cursor:pointer">Regiments and batteries (${u.r.length})</summary><ul class="regs">${regs}</ul></details>`:''}`;
   $('cx').onclick=()=>{sel=null;c.className='';c.innerHTML='';render();writeHash()};
@@ -205,7 +205,7 @@ const BATTLES=[['antietam','Antietam'],['bullrun','First Bull Run'],['chancellor
 const BNAME=(()=>{const b=window.BV||new URLSearchParams(location.search).get('b');return /^[a-z]{3,24}$/.test(b||'')?b:'gettysburg'})();
 $('others').innerHTML+=BATTLES.filter(b=>b[0]!==BNAME).map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('');
 $('others').onchange=e=>{if(e.target.value)location.href=e.target.value+'.html'};
-fetch(`battles/${BNAME}.json`).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(data=>{
+fetch(`battles/${BNAME}.json?v=2`).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(data=>{
   D=data;const ME=D.meta;START=Date.parse(ME.start+'T00:00:00Z');
   document.title=ME.title;$('ttl').textContent=ME.title;$('sub').textContent=ME.sub;
   document.querySelector('meta[name=description]').content=ME.desc;
