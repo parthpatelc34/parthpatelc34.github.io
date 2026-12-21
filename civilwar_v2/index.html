@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Civil War from its own records: Dyer and the Confederate Military History</title>
+<meta name="description" content="Every engagement, regiment, commander and ship drawn from Dyer's Compendium and the Confederate Military History, each fact cited to book and PDF page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1320);--ink:light-dark(#141821,#e8ebf1);--mute:light-dark(#5b6372,#9aa3b5);
+--blue:light-dark(#1d3557,#111c30);--blue2:light-dark(#dbe4ef,#1a2740);--land:light-dark(#eef2f7,#1a253b);--line:light-dark(#c9d2df,#2e3c58);
+--lnk:light-dark(#1f4e8c,#9cc0f0);--hl:light-dark(#e09f00,#ffc23d);
+--u:light-dark(#1f5fd1,#6fa1ff);--c:light-dark(#9a6a1c,#d8a957);--neu:light-dark(#4b5568,#a3adbf);--red:light-dark(#c1121f,#ff5a5f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif}
+h1,h2,h3,h4,button,label,th,nav a,.lab,.pill,input,select{font-family:"Libre Franklin",system-ui,sans-serif}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800;max-width:30ch;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,32px);line-height:1.1;margin:0 0 10px;font-weight:800}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--lnk)}
+header{background:var(--blue);color:#fff;padding:28px max(4vw,16px) 18px}
+header p{color:#d6deea}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 15px;border-radius:22px;border:1.5px solid #4b6287}
+nav a[aria-current=page]{background:#fff;color:var(--blue);border-color:#fff}
+main{padding:24px max(4vw,16px) 60px;max-width:1320px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0 24px}
+.fig{background:var(--land);border-radius:10px;padding:14px 16px}
+.fig b{display:block;font:800 28px/1.1 "Libre Franklin",sans-serif}
+.fig span{color:var(--mute);font-size:14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
+input[type=search],select{font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=search]{min-width:min(420px,100%)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);border-bottom:2px solid var(--line);padding:6px 8px;cursor:pointer;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+tr:hover td{background:var(--land)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--blue2);color:var(--ink);margin-right:4px}
+.U{color:var(--u)}.C{color:var(--c)}
+.side-Union{border-left:4px solid var(--u)}.side-Confederate{border-left:4px solid var(--c)}
+.cite{font-size:13px;color:var(--mute);font-family:"Libre Franklin",sans-serif}
+.q{display:block;font-style:italic;color:var(--ink);opacity:.85;font-size:15px;margin-top:2px}
+.ment{padding:8px 0 8px 12px;border-bottom:1px solid var(--line)}
+.more{margin:10px 0}
+button{font-size:14px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--land);color:var(--ink);cursor:pointer}
+.muted{color:var(--mute)}
+.svc li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:860px){.two{grid-template-columns:1fr}}
+svg text{font:12px "Libre Franklin",sans-serif;fill:var(--mute)}
+.note{background:var(--land);border-left:4px solid var(--hl);padding:10px 14px;border-radius:6px;margin:12px 0;max-width:80ch}
+pre{white-space:pre-wrap;font-size:13px;background:var(--land);padding:14px;border-radius:8px;max-height:70vh;overflow:auto}
+.tag-c{color:var(--red);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<h1>The Civil War from its own records</h1>
+<p>Built only from Dyer's <i>Compendium of the War of the Rebellion</i> and the <i>Confederate Military History</i>. Every fact below names the book and PDF page it came from.</p>
+<nav id="nav">
+<a href="#/">Overview</a><a href="#/events">Engagements</a><a href="#/units">Units</a><a href="#/people">People</a><a href="#/ships">Ships</a><a href="#/places">Places</a><a href="#/sources">Sources &amp; checks</a>
+</nav>
+</header>
+<main id="app" aria-live="polite"><p>Loading…</p></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cache={}, J=u=>cache[u]??=fetch('data/'+u).then(r=>r.json());
+const fmt=n=>n==null?'':Number(n).toLocaleString();
+let BOOKS={};
+const MON=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dstr(iso){const[y,m,d]=iso.split('-').map(Number);return y?`${d?d+' ':''}${m?MON[m]+' ':''}${y}`:'—'}
+function crc32(s){let c,crc=0xFFFFFFFF;for(let i=0;i<s.length;i++){c=(crc^s.charCodeAt(i))&0xFF;for(let k=0;k<8;k++)c=c&1?(c>>>1)^0xEDB88320:c>>>1;crc=(crc>>>8)^c}return(crc^0xFFFFFFFF)>>>0}
+const detail=id=>J(`d/${crc32(id)%384}.json`).then(d=>d[id]);
+function cite(c){const[b,p,q,...f]=c;return `<span class="cite">${esc(BOOKS[b])}, PDF p. ${p??'?'}${f.includes('c')?' · <span class="tag-c">corrected on check</span>':''}${f.includes('y')?' · year inferred from context':''}${f.includes('s')?' · state taken from volume':''}</span>${q?`<span class="q">“${esc(q)}”</span>`:''}`}
+const link=(id,t)=>`<a href="#/x/${encodeURIComponent(id)}">${esc(t)}</a>`;
+function sideCls(s){return s==='Union'?'U':s==='Confederate'?'C':''}
+
+function setNav(h){document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#/'+h.split('/')[1]))}
+window.addEventListener('hashchange',route);
+async function route(){const h=location.hash.slice(1)||'/';setNav(h);const[,v,arg]=h.split('/');const app=$('#app');window.scrollTo(0,0);
+ try{({'':overview,events,units,people,ships,places,sources,x:show}[v]||overview)(app,decodeURIComponent(arg||''))}catch(e){app.innerHTML='<p>Error: '+esc(e)+'</p>'}}
+
+async function overview(app){const o=await J('overview.json');const c=o.counts;
+ app.innerHTML=`<h2>What the two works record</h2>
+ <p>Dyer's Part 2 lists each engagement by state and date, with the Union regiments present; Part 3 gives each Union regiment's organization, brigade assignments, service and losses. The <i>Confederate Military History</i> narrates the war state by state, regiment by regiment. Two independent readers extracted facts from every page of both works, and each fact found by only one reader was checked against its page.</p>
+ <div class="grid">
+ <div class="fig"><b>${fmt(c.dyer_events)}</b><span>engagements in Dyer's Part 2</span></div>
+ <div class="fig"><b>${fmt(c.dyer_units)}</b><span>Union organizations in Dyer's Part 3</span></div>
+ <div class="fig"><b>${fmt(c.links)}</b><span>regiment-in-engagement listings</span></div>
+ <div class="fig"><b>${fmt(c.cmh_events)}</b><span>events named in the CMH and Dyer Pt. 1 reads</span></div>
+ <div class="fig"><b>${fmt(c.people_resolved)}</b><span>people resolved to one identity</span></div>
+ <div class="fig"><b>${fmt(c.ships)}</b><span>vessels</span></div>
+ <div class="fig"><b>${fmt(c.records_verified)}</b><span>cited facts kept after checking</span></div>
+ </div>
+ <h3>Engagements per month, as Dyer lists them</h3><div id="tl"></div>
+ <p class="muted">Bars: Dyer Part 2 entries by month. Line: events the CMH and Dyer Pt. 1 readers dated to that month.</p>
+ <div class="two"><div><h3>By state (Dyer Part 2)</h3><div id="st"></div></div><div><h3>By kind (Dyer Part 2)</h3><div id="nk"></div></div></div>`;
+ const months=Object.keys(o.by_month).filter(k=>k>='1861-01'&&k<='1865-12').sort();
+ const W=Math.min(1200,app.clientWidth),H=230,m={l:40,r:10,t:10,b:24};
+ const x=d3.scaleBand(months,[m.l,W-m.r]).padding(.12),y=d3.scaleLinear([0,d3.max(months,k=>Math.max(o.by_month[k],o.cmh_month[k]||0))],[H-m.b,m.t]).nice();
+ const svg=d3.select('#tl').append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('width','100%').attr('role','img').attr('aria-label','Engagements per month, 1861 to 1865');
+ svg.append('g').selectAll('rect').data(months).join('rect').attr('x',k=>x(k)).attr('width',x.bandwidth()).attr('y',k=>y(o.by_month[k])).attr('height',k=>y(0)-y(o.by_month[k])).attr('fill','var(--u)').attr('opacity',.75).append('title').text(k=>`${k}: ${o.by_month[k]} in Dyer, ${o.cmh_month[k]||0} in CMH reads`);
+ svg.append('path').datum(months).attr('fill','none').attr('stroke','var(--c)').attr('stroke-width',2).attr('d',d3.line(k=>x(k)+x.bandwidth()/2,k=>y(o.cmh_month[k]||0)));
+ svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(months.filter(k=>k.endsWith('-01'))).tickFormat(k=>k.slice(0,4)));
+ svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
+ hbars('#st',Object.entries(o.by_state).sort((a,b)=>b[1]-a[1]).slice(0,20));
+ hbars('#nk',Object.entries(o.by_nature).sort((a,b)=>b[1]-a[1]).slice(0,16));}
+function hbars(sel,rows){const W=560,rh=22,H=rows.length*rh+10,x=d3.scaleLinear([0,d3.max(rows,r=>r[1])],[150,W-50]);
+ const g=d3.select(sel).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('width','100%').selectAll('g').data(rows).join('g').attr('transform',(r,i)=>`translate(0,${i*rh})`);
+ g.append('text').attr('x',145).attr('y',15).attr('text-anchor','end').text(r=>r[0]||'—');
+ g.append('rect').attr('x',150).attr('y',4).attr('height',14).attr('width',r=>x(r[1])-150).attr('fill','var(--neu)');
+ g.append('text').attr('x',r=>x(r[1])+4).attr('y',15).text(r=>fmt(r[1]));}
+
+function listView(app,{title,intro,file,cols,filters,row,key,def}){
+ J(file).then(rows=>{let q='',f=Object.fromEntries(filters.map((fl,i)=>[i,fl.init||''])),sort=def?def[0]:null,dir=def?def[1]:-1,shown=200;
+  app.innerHTML=`<h2>${title}</h2><p>${intro}</p><div class="bar"><input type="search" id="q" placeholder="Search names…" aria-label="Search">${filters.map((fl,i)=>`<select data-i="${i}" aria-label="${fl.label}"><option value="">${fl.label}: all</option>${[...new Set(rows.map(fl.get))].filter(v=>v!=null&&v!=='').sort().map(v=>`<option${fl.init===v?' selected':''}>${esc(v)}</option>`).join('')}</select>`).join('')}<span id="cnt" class="muted"></span></div><table><thead><tr>${cols.map((c,i)=>`<th data-i="${i}" class="${c.num?'num':''}">${c.h}</th>`).join('')}</tr></thead><tbody id="tb"></tbody></table><div class="more"><button id="mo">Show more</button></div>`;
+  const draw=()=>{let r=rows.filter(x=>(!q||x[1]&&x[1].toLowerCase().includes(q))&&filters.every((fl,i)=>!f[i]||String(fl.get(x))===f[i]));
+   if(sort!=null){const g=cols[sort].v;r=[...r].sort((a,b)=>{const A=g(a),B=g(b);return(A>B?1:A<B?-1:0)*dir})}
+   $('#cnt').textContent=`${fmt(r.length)} shown of ${fmt(rows.length)}`;
+   $('#tb').innerHTML=r.slice(0,shown).map(x=>`<tr>${cols.map(c=>`<td class="${c.num?'num':''}">${c.f(x)}</td>`).join('')}</tr>`).join('');$('#mo').hidden=r.length<=shown};
+  $('#q').oninput=e=>{q=e.target.value.toLowerCase();shown=200;draw()};
+  app.querySelectorAll('select').forEach(s=>s.onchange=()=>{f[s.dataset.i]=s.value;shown=200;draw()});
+  app.querySelectorAll('th').forEach(t=>t.onclick=()=>{const i=+t.dataset.i;dir=sort===i?-dir:(cols[i].num?-1:1);sort=i;draw()});
+  $('#mo').onclick=()=>{shown+=400;draw()};draw()})}
+
+function events(app){listView(app,{title:'Engagements',intro:'Dyer Part 2 entries, each with the Union regiments he lists, plus events from the CMH and Dyer Pt. 1 reads that did not match a Dyer entry by place and date. Click a column to sort.',file:'events.json',def:[0,1],
+ filters:[{label:'Period',init:'1860–1865',get:r=>{const y=+r[2].slice(0,4);return !y?'Undated':y<1860?'Before 1860':y>1865?'After 1865':'1860–1865'}},{label:'State',get:r=>r[3]},{label:'Kind',get:r=>r[4]},{label:'Source',get:r=>r[7]==='D'?'Dyer Pt. 2':'CMH / Dyer Pt. 1 only'}],
+ cols:[{h:'Date',v:r=>r[2].startsWith('0000')?'9999':r[2],f:r=>dstr(r[2])},{h:'Engagement',v:r=>r[1],f:r=>link(r[0],r[1])},{h:'State',v:r=>r[3]||'',f:r=>esc(r[3])},{h:'Kind',v:r=>r[4]||'',f:r=>esc(r[4])},
+  {h:'Union units listed',num:1,v:r=>r[7]==='D'?r[5]:0,f:r=>r[7]==='D'?fmt(r[5]):''},{h:'CMH accounts',num:1,v:r=>r[6],f:r=>fmt(r[6])}]})}
+function units(app){listView(app,{title:'Units',intro:'Union organizations from Dyer Part 3, and every other unit named in the CMH and Dyer Pt. 1 reads. Union units mentioned in the CMH appear under their Dyer record.',file:'units.json',def:[5,-1],
+ filters:[{label:'Side',get:r=>r[2]},{label:'State',get:r=>r[3]},{label:'Arm',get:r=>r[4]},{label:'Source',get:r=>r[8]==='D'?'Dyer Pt. 3':'CMH / Dyer Pt. 1'}],
+ cols:[{h:'Unit',v:r=>r[1],f:r=>link(r[0],r[1])},{h:'Side',v:r=>r[2],f:r=>`<span class="${sideCls(r[2])}">${esc(r[2])}</span>`},{h:'State',v:r=>r[3]||'',f:r=>esc(r[3])},{h:'Arm',v:r=>r[4]||'',f:r=>esc(r[4])},
+  {h:'Service entries',num:1,v:r=>r[5],f:r=>r[5]?fmt(r[5]):''},{h:'Engagements / mentions',num:1,v:r=>r[6],f:r=>fmt(r[6])},{h:'Total deaths',num:1,v:r=>r[7]??-1,f:r=>fmt(r[7])}]})}
+function people(app){listView(app,{title:'People',intro:'Every named person, with variant spellings merged only when the given names agree. People named by surname alone, where the chunk names no single full-named match, are kept separate and marked unresolved.',file:'people.json',def:[3,-1],
+ filters:[{label:'Side',get:r=>r[2]},{label:'Identity',get:r=>r[5]?'unresolved':'resolved'}],
+ cols:[{h:'Name',v:r=>r[1],f:r=>link(r[0],r[1])+(r[5]?' <span class="pill">unresolved</span>':'')},{h:'Side',v:r=>r[2],f:r=>`<span class="${sideCls(r[2])}">${esc(r[2])}</span>`},{h:'Rank as printed',v:r=>r[3],f:r=>esc(r[3])},{h:'Mentions',num:1,v:r=>r[4],f:r=>fmt(r[4])}]})}
+function ships(app){listView(app,{title:'Ships',intro:'Vessels named in the CMH Navy volume and elsewhere.',file:'ships.json',def:[2,-1],filters:[{label:'Side',get:r=>r[2]}],
+ cols:[{h:'Vessel',v:r=>r[1],f:r=>link(r[0],r[1])},{h:'Side',v:r=>r[2]||'',f:r=>`<span class="${sideCls(r[2])}">${esc(r[2])}</span>`},{h:'Mentions',num:1,v:r=>r[3],f:r=>fmt(r[3])}]})}
+function places(app){listView(app,{title:'Places',intro:'Places the readers recorded as places in their own right (forts, rivers, towns, counties).',file:'places.json',def:[3,-1],filters:[{label:'State',get:r=>r[2]},{label:'Kind',get:r=>r[3]}],
+ cols:[{h:'Place',v:r=>r[1],f:r=>link(r[0],r[1])},{h:'State',v:r=>r[2]||'',f:r=>esc(r[2])},{h:'Kind',v:r=>r[3]||'',f:r=>esc(r[3])},{h:'Mentions',num:1,v:r=>r[4],f:r=>fmt(r[4])}]})}
+
+async function sources(app){const o=await J('overview.json'),c=o.counts,s=o.stats;
+ app.innerHTML=`<h2>Sources and checks</h2>
+ <p>Only two works were used: Dyer's <i>Compendium</i> (three parts, 4,945 PDF pages) and the <i>Confederate Military History</i> (17 unique PDF volumes, 11,687 pages). Two duplicate North Carolina files were excluded after their checksums matched.</p>
+ <h3>How the data was made</h3>
+ <p>Dyer Parts 2 and 3 are regular enough to parse by rule; the parsers were checked against Dyer's own control totals. Every page of the CMH and Dyer Part 1 was read in full by two independent readers, who recorded each fact with its page and a supporting quote. Facts both readers found were kept. Facts only one reader found were checked against the page by a third reader, who confirmed, corrected or rejected each one.</p>
+ <div class="grid"><div class="fig"><b>${fmt(c.both_reads)}</b><span>found by both readers</span></div><div class="fig"><b>${fmt(c.single_supported)}</b><span>one reader, confirmed on check</span></div><div class="fig"><b>${fmt(c.single_corrected)}</b><span>one reader, corrected on check</span></div><div class="fig"><b>${fmt(c.records_removed)}</b><span>removed as unsupported</span></div></div>
+ <h3>Linking</h3>
+ <div class="grid"><div class="fig"><b>${fmt(s.units_dyer3)}</b><span>CMH/Pt. 1 units tied to a Dyer Pt. 3 record</span></div><div class="fig"><b>${fmt(s.events_dyer2)}</b><span>CMH/Pt. 1 events tied to a Dyer Pt. 2 entry (same place words, within 3 days)</span></div><div class="fig"><b>${fmt(s.people_ambiguous)}</b><span>surname-only mentions left unresolved rather than guessed</span></div></div>
+ <div class="note">Known limits: Dyer's own Part 2 summary table counts 10,455 engagements; 9,949 were parsed as separate entries because Dyer counts multi-day entries once per day. 52 Part 3 loss lines don't add up as printed and are flagged on their unit pages. Dates without a printed year carry “year inferred from context”.</div>
+ <h3>Reconciliation log</h3><pre>${esc(o.qa_log)}</pre>`}
+
+function sec(t,body){return body?`<h3>${t}</h3>${body}`:''}
+function mlist(arr,fn,lim=60){if(!arr||!arr.length)return'';const id='m'+Math.random().toString(36).slice(2);
+ const h=arr.slice(0,lim).map(fn).join('');return h+(arr.length>lim?`<div class="more"><button onclick="this.parentNode.outerHTML=window['${id}']()">Show all ${fmt(arr.length)}</button></div>`:'')+(window[id]=()=>arr.slice(lim).map(fn).join(''),'')}
+async function show(app,id){app.innerHTML='<p>Loading…</p>';BOOKS=await J('books.json');const d=await detail(id);if(!d){app.innerHTML='<p>Not found.</p>';return}
+ const T={dyer_event:vDyerEvent,cmh_event:vCmhEvent,dyer_unit:vDyerUnit,agent_unit:vAgentUnit,person:vPerson,ship:vShip,place:vPlace}[d.t];app.innerHTML=await T(d,id)}
+async function names(ids,file,ix=1){const rows=await J(file);const m=new Map(rows.map(r=>[r[0],r]));return ids.map(i=>m.get(i)||[i,i])}
+async function vDyerEvent(d){const e=d.e;const us=await names(d.units,'units.json');const cm=await Promise.all(d.cmh.map(detail));
+ return `<p class="muted"><a href="#/events">Engagements</a></p><h2>${esc(e.title)}</h2><p><span class="pill">${esc(e.nature)}</span> ${esc(e.date_text)} ${e.year||''} · ${esc(e.state)}</p>
+ ${e.loss?`<p><b>Loss as Dyer prints it:</b> ${esc(typeof e.loss==='string'?e.loss:(e.loss.text||[e.loss.killed!=null?fmt(e.loss.killed)+' killed':'',e.loss.wounded!=null?fmt(e.loss.wounded)+' wounded':'',e.loss.missing!=null?fmt(e.loss.missing)+' captured and missing':'',e.loss.total!=null?'total '+fmt(e.loss.total):''].filter(Boolean).join(', ')))}</p>`:''}
+ <div class="ment">${cite(d.cite)}</div>
+ ${sec('Union troops Dyer lists',`<ul>${(e.troops||[]).map(t=>`<li>${esc(t.state)}: ${esc(t.units)}</li>`).join('')}</ul>`)}
+ ${sec(`Resolved to ${us.length} Dyer Part 3 units`,`<ul>${us.map(u=>`<li>${link(u[0],u[1]+(u[3]?' ('+u[3]+')':''))}</li>`).join('')}</ul>`)}
+ ${d.losses.length?sec('Union losses (Dyer Part 2 table of principal battles)',`<table><tr><th>Place</th><th class=num>Killed</th><th class=num>Wounded</th><th class=num>Captured/missing</th><th class=num>Total</th></tr>${d.losses.map(l=>`<tr><td>${esc(l.location)}${l.tallies===false?' <span class="tag-c">parts don\'t add to total as printed</span>':''}<br>${cite(l.cite)}</td><td class=num>${fmt(l.killed)}</td><td class=num>${fmt(l.wounded)}</td><td class=num>${fmt(l.captured_missing)}</td><td class=num>${fmt(l.aggregate)}</td></tr>`).join('')}</table>`):''}
+ ${cm.length?`<h3>In the Confederate Military History and Dyer Pt. 1</h3>`+cm.map(c=>cmhBlock(c)).join('<hr>'):''}`}
+function cmhBlock(d){const e=d.e;return `${e.commanders_confederate?.length?`<p><b>Confederate commanders named:</b> ${e.commanders_confederate.map(esc).join(', ')}</p>`:''}
+ ${sec('Accounts',mlist(d.m,m=>`<div class="ment">${m[m.length-1]?`<b>${esc(m[m.length-1])}</b><br>`:''}${cite(m)}</div>`,20))}
+ ${sec('Who took part',mlist(d.part,m=>{const[a,b,c,...r]=m;const x=r.filter(v=>v!=='c'&&v!=='y');return `<div class="ment side-${esc(x[1])}"><b>${esc(x[0])}</b>${x[2]?' — '+esc(x[2]):''}${x[3]?' · <i>'+esc(x[3])+'</i>':''}<br>${cite(m.slice(0,3))}</div>`},30))}
+ ${sec('Losses reported',mlist(d.cas,m=>{const x=m.slice(3).filter(v=>v!=='c'&&v!=='y');return `<div class="ment"><b>${esc(x[0])}</b>: ${esc(x[5]||[x[1]!=null?x[1]+' killed':'',x[2]!=null?x[2]+' wounded':'',x[3]!=null?x[3]+' missing':''].filter(Boolean).join(', '))}<br>${cite(m.slice(0,3))}</div>`}))}
+ ${sec('Strength reported',mlist(d.str,m=>{const x=m.slice(3).filter(v=>v!=='c'&&v!=='y');return `<div class="ment"><b>${esc(x[0])}</b>: ${esc(x[1])} ${esc(x[2])}<br>${cite(m.slice(0,3))}</div>`}))}`}
+async function vCmhEvent(d){const e=d.e;const us=await names(e.units||[],'units.json');
+ return `<p class="muted"><a href="#/events">Engagements</a></p><h2>${esc(e.name)}</h2><p>${e.kind?`<span class="pill">${esc(e.kind)}</span>`:''} ${dstr(`${e.year||0}-${e.month||0}-${e.day||0}`)} ${e.place?'· '+esc(e.place):''} ${e.state?'· '+esc(e.state):''}</p>
+ ${e.dyer2?`<p>Matches Dyer Part 2 entry: ${link(e.dyer2,'open the Dyer record')}</p>`:''}
+ ${e.aliases?.length>1?`<p class="muted">Also written: ${e.aliases.slice(1).map(esc).join(' · ')}</p>`:''}
+ ${us.length?sec('Units named as present',`<ul>${us.map(u=>`<li>${link(u[0],u[1])}</li>`).join('')}</ul>`):''}${cmhBlock(d)}`}
+async function vDyerUnit(d){const u=d.u,l=u.losses;const evs=await names(d.events,'events.json');evs.sort((a,b)=>(a[2]||'').localeCompare(b[2]||''));
+ const ag=await Promise.all(d.agent.map(detail));
+ return `<p class="muted"><a href="#/units">Units</a></p><h2 class="U">${esc(u.name)}</h2><p><span class="pill">Union</span> ${esc(u.state)} · ${esc(u.type)}</p>
+ <div class="ment">${cite(d.cite)}${d.pp&&d.pp[1]&&d.pp[1]!==d.pp[0]?`<span class="cite"> to p. ${d.pp[1]}</span>`:''}</div>
+ <p>${esc(u.text?.slice(0,1200))}${u.text?.length>1200?'…':''}</p>
+ ${l?sec('Losses (Dyer Part 3)',`<p>Killed and mortally wounded: ${fmt(l.killed_officers)} officers, ${fmt(l.killed_enlisted)} enlisted. Died of disease: ${fmt(l.disease_officers)} officers, ${fmt(l.disease_enlisted)} enlisted. <b>Total ${fmt(l.total)}</b>.${l.flag?` <span class="tag-c">The parts as printed don't add up to the printed total.</span>`:''}</p>`):''}
+ ${u.attachments?.length?sec('Brigade, division and corps assignments',`<ul class="svc">${u.attachments.map(a=>`<li>${esc(a.assignment)}${a.until?' — to '+esc(a.until):''}</li>`).join('')}</ul>`):''}
+ ${evs.length?sec(`Engagements in Dyer Part 2 (${evs.length})`,`<ul class="svc">${evs.map(e=>`<li>${dstr(e[2])}: ${link(e[0],e[1])}</li>`).join('')}</ul>`):''}
+ ${u.service?.length?sec(`Service record (Dyer Part 3, ${u.service.length} entries)`,`<ul class="svc">${u.service.map(s=>`<li>${esc(s.text)}</li>`).join('')}</ul>`):''}
+ ${ag.length?`<h3>Elsewhere in the reads</h3>`+ag.map(a=>roleBlock(a.roles)).join(''):''}`}
+function roleBlock(roles){const L={unit:'Described',assignment:'Assignments',command:'Commanders',participation:'In engagements'};
+ return Object.entries(roles).map(([k,v])=>sec(`${L[k]||k} (${v.length})`,mlist(v,m=>`<div class="ment">${cite(m)}</div>`,25))).join('')}
+async function vAgentUnit(d){const u=d.u;
+ return `<p class="muted"><a href="#/units">Units</a></p><h2 class="${sideCls(u.side)}">${esc(u.name)}</h2><p><span class="pill">${esc(u.side)}</span> ${esc(u.state)} ${u.arm?'· '+esc(u.arm):''}</p>
+ ${u.dyer3?`<p>Dyer Part 3 record: ${link(u.dyer3,'open')}</p>`:''}${u.dyer3_candidates?`<p class="muted">Several Dyer records share this number and arm: ${u.dyer3_candidates.map(i=>link(i,i.replace(/^u-/,''))).join(', ')}</p>`:''}
+ ${u.aliases?.length>1?`<p class="muted">Also written: ${u.aliases.slice(1).map(esc).join(' · ')}</p>`:''}${roleBlock(d.roles)}`}
+function extras(o){return Object.entries(o||{}).filter(([k])=>k!=='resolved_by').map(([k,v])=>`<span class="muted">${esc(k.replace(/_text$/,'').replace(/_/g,' '))}:</span> ${esc(v)}`).join(' · ')}
+async function vPerson(d){const p=d.p;
+ return `<p class="muted"><a href="#/people">People</a></p><h2 class="${sideCls(p.side)}">${esc(p.name)}</h2><p><span class="pill">${esc(p.side)}</span> ${p.ranks.map(esc).join(' · ')}</p>
+ ${p.ambiguous?`<div class="note">Named only by surname or initials in these passages, and the surrounding pages don't settle which person is meant. Kept separate rather than guessed.</div>`:''}
+ ${p.aliases.length>1?`<p class="muted">Also written: ${p.aliases.slice(1).map(esc).join(' · ')}</p>`:''}
+ ${sec(`Mentions (${d.m.length})`,mlist(d.m,m=>{const o=m[m.length-1],r=m[m.length-2];return `<div class="ment"><span class="pill">${esc(r)}</span> ${extras(o)}<br>${cite(m.slice(0,-2))}</div>`},40))}`}
+async function vShip(d){return `<p class="muted"><a href="#/ships">Ships</a></p><h2 class="${sideCls(d.s.side)}">${esc(d.s.name)}</h2><p><span class="pill">${esc(d.s.side||'side not stated')}</span></p>${sec('Mentions',mlist(d.m,m=>`<div class="ment">${extras(m[m.length-1])}<br>${cite(m.slice(0,-1))}</div>`))}`}
+async function vPlace(d){return `<p class="muted"><a href="#/places">Places</a></p><h2>${esc(d.p.name)}</h2><p>${esc(d.p.kind||'')} ${d.p.state?'· '+esc(d.p.state):''}</p>${sec('Mentions',mlist(d.m,m=>`<div class="ment">${esc(m[m.length-1])}<br>${cite(m.slice(0,-1))}</div>`))}`}
+J('books.json').then(b=>{BOOKS=b;route()});
+</script>
+</body>
+</html>
