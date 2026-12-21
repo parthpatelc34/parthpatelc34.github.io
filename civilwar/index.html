@@ -1800,7 +1800,7 @@ Object.assign(ORV,{
 async function orRepHTML(id){const L=await fetch(`or/rep/${id}.json?v=1`).then(r=>r.ok?r.json():null).catch(()=>null);if(!L||!L.length)return'';const n=L.reduce((s,o)=>s+o[2].length,0);
   return`<p class="note">${fmt(n)} reports printed in the <i>Official Records</i> under ${L.length} operation heading${L.length>1?'s':''} that cover this battle. Campaign headings include reports on other actions of the campaign too.</p>${L.map((o,i)=>`<details${i===0&&L.length<4?' open':''}><summary>${esc(o[1])} <span class="note">· Vol. ${esc(o[0])} · ${o[2].length} reports</span></summary><ul class="svc mh-l">${o[2].map(r=>`<li class="nocur"><b>No. ${r[0]}</b><span>${esc(r[1]?r[1]+' ':'')}${esc(r[2])}${r[3]?`, <span class="note">${esc(r[3])}</span>`:''} <span class="note">· ${r[4]?`pt. ${r[4]}, `:''}p. ${r[5]}</span></span></li>`).join('')}</ul></details>`).join('')}`}
 /* ---------- Confederate regimental histories ---------- */
-let CSAI=null;const csaIdx=()=>CSAI??=fetch('csa/index.json?v=1').then(r=>r.ok?r.json():null).catch(()=>null);
+let CSAI=null;const csaIdx=()=>CSAI??=fetch('csa/index.json?v=2').then(r=>r.ok?r.json():null).catch(()=>null);
 const CSAJ={};const csaUnit=c=>CSAJ[c]??=fetch(`csa/${c}.json?v=4`).then(r=>r.ok?r.json():null).catch(()=>null);
 const THC={E:'#4e79a7',W:'#c8553d',T:'#8c6bb1',C:'#d08c2b',G:'#3f8f6b',X:'#9a948a'},OTHN={E:'Virginia and the East',W:'Tennessee, Kentucky, Mississippi and Georgia',T:'Missouri, Arkansas and beyond the Mississippi',C:'South Atlantic coast and the Carolinas',G:'Gulf coast and Louisiana',X:'More than one theater'};
 const CSRC={N:'NPS',T:'OR organization table for the battle',R:'report in the OR',K:'OR casualty return',S:'CMH sketch',P:'CMH passage'};
