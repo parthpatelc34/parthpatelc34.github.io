@@ -153,12 +153,12 @@ async function sources(app){const o=await J('overview.json'),c=o.counts,s=o.stat
  <div class="grid"><div class="fig"><b>${fmt(s.units_dyer3)}</b><span>CMH/Pt. 1 units tied to a Dyer Pt. 3 record</span></div><div class="fig"><b>${fmt(s.events_dyer2)}</b><span>CMH/Pt. 1 events tied to a Dyer Pt. 2 entry (same place words, within 3 days)</span></div><div class="fig"><b>${fmt(s.people_ambiguous)}</b><span>surname-only mentions left unresolved rather than guessed</span></div></div>
  <h3>Measured accuracy</h3>
  <p>Independent judges checked random samples against the page text. Results before and after the fixes the first check led to (QA rounds 34–36 and 47):</p>
- <table style="max-width:640px"><tr><th>Check (random sample)</th><th class=num>Before fixes</th><th class=num>After fixes</th></tr>
- <tr><td>CMH event tied to the right Dyer entry</td><td class=num>89 of 100</td><td class=num>90 of 100</td></tr>
- <tr><td>Person entries: all spellings are one person</td><td class=num>54 of 80</td><td class=num>69 of 80</td></tr>
- <tr><td>Unit entries: all spellings are one unit</td><td class=num>63 of 80</td><td class=num>64 of 80</td></tr>
- <tr><td>Dyer Pt. 3 loss lines read as printed</td><td class=num>42 of 52</td><td class=num>49 of 52*</td></tr></table>
- <p class="muted">* after the parser fixes, judged cases re-checked; 2 lines are illegible. Remaining known error patterns: a Union and a Confederate officer with the same initials and surname merged; junior officers folded into a general of the same name; regiments of different arms or service terms (3 months vs 3 years, Emergency) sharing a number. Each entity page lists every passage it was built from, so a wrong merge can be seen in its citations.</p>
+ <table style="max-width:640px"><tr><th>Check (fresh random sample each time)</th><th class=num>First check</th><th class=num>Second</th><th class=num>Latest</th></tr>
+ <tr><td>CMH event tied to the right Dyer entry</td><td class=num>89 of 100</td><td class=num>90 of 100</td><td class=num>98 of 100</td></tr>
+ <tr><td>Person entries: all spellings are one person</td><td class=num>54 of 80</td><td class=num>69 of 80</td><td class=num>73 of 80</td></tr>
+ <tr><td>Unit entries: all spellings are one unit</td><td class=num>63 of 80</td><td class=num>64 of 80</td><td class=num>68 of 80</td></tr>
+ <tr><td>Dyer Pt. 3 loss lines read as printed</td><td class=num>42 of 52</td><td class=num>49 of 52*</td><td class=num>49 of 52*</td></tr></table>
+ <p class="muted">* after the parser fixes, judged cases re-checked; 2 lines are illegible. Remaining known error patterns: civilian or enlisted namesakes of a general merged with him when no rank is given; battalions merged with regiments of the same number; U.S. Colored Troops or U.S. Volunteers merged with regulars of the same number. Each entity page lists every passage it was built from, so a wrong merge can be seen in its citations.</p>
  <div class="note">Known limits: Dyer's own Part 2 summary table counts 10,455 engagements; 9,949 were parsed as separate entries because Dyer counts multi-day entries once per day. 52 Part 3 loss lines don't add up as printed and are flagged on their unit pages. Dates without a printed year carry “year inferred from context”.</div>
  <h3>Reconciliation log</h3><pre>${esc(o.qa_log)}</pre>`}
 
