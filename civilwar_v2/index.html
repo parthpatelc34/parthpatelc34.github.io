@@ -168,7 +168,7 @@ async function sources(app){const o=await J('overview.json'),c=o.counts,s=o.stat
  <h3>What is included</h3>
  <p>This is a resource on the armies and navies. Engagements are the military events of 1860–1866, under one set of ten types (battle, engagement or action, skirmish, siege or bombardment, assault, raid, expedition or reconnaissance, campaign or operations, naval action, capture or surrender); the original wording is kept on each page. People are those the pages show in military service, veterans included; ${fmt(c.scope?.people_civilian)} civilians and ${fmt(c.scope?.people_junk)} entries that were not people were left out. ${fmt((c.scope?.events_not_military||0)+(c.scope?.events_outside_1860_66||0))} non-military or out-of-period events and ${fmt(c.scope?.places_without_event)} places with no engagement were also left out. Ships are listed with the units.</p>
  <h3>Campaigns and troop movements on the map</h3>
- <p>Campaigns are Dyer's campaign and operations entries lasting three days or more, and his sieges lasting a week or more. Each is drawn as the area around the engagements, fought within its dates by the regiments Dyer lists in it, that lie within 120 miles of their centre: dashed for the whole campaign, solid for the part fought so far. Union regiments move between the engagements Dyer's Part 2 lists them in; Confederate units between the engagements the CMH places them at. Long sieges and operations count at their start only. A unit is moved in a straight line between two engagements under 120 days apart and under 200 miles apart or at 25 miles a day or less; otherwise it is held at its last place for 30 days and then left off, not guessed.</p>
+ <p>Campaigns are Dyer's campaign and operations entries lasting three days or more, and his sieges lasting a week or more. Each is drawn as the area around the engagements, fought within its dates by the regiments Dyer lists in it, that lie within 120 miles of their centre: dashed for the whole campaign, solid for the part fought so far. Union regiments move between the engagements Dyer's Part 2 lists them in; Confederate units between the engagements the CMH places them at. The rules are the ones /civilwar uses. Each path is cleaned first: a long record (siege, campaign, operations) that contains a shorter one is dropped; when a unit appears in two places far apart within two days, the place that continues its route is kept; a single stop far out and straight back within 45 days is dropped; a stop impossible both to reach and to leave (over 150 miles at more than 25 miles a day) is dropped; a long record the unit could not have reached in time starts when it could have arrived; and an approximate position that forces an impossible move is dropped. A unit is then moved between two stops under 120 days apart when they are under 200 miles apart, at 25 miles a day or less, or along the 1861 railroads at 150 miles a day or less (moves follow the track where it is not much longer than the straight line); otherwise it is held at its last place for 30 days and then left off, not guessed. Artillery regiments whose batteries Dyer names separately are traced battery by battery.</p>
  <h3>Map locations</h3>
  <p>Base map layers, also from outside the two works: state outlines from the U.S. Census Bureau via us-atlas; rivers from Natural Earth (10m river centerlines); railroads in operation by 1861 from Jeremy Atack, "Historical Transportation Shapefiles" (Vanderbilt University).</p>
  <p>The two works name places but give no coordinates, so locations come from outside them. Each engagement's place was matched against the USGS Geographic Names Information System (GNIS, 2021 national file, which keeps historical forts, fords and landings). Every match was then reviewed against the engagement's description and the geography of the war, and confirmed or corrected (a match often landed on the town a scout set out from, or on another place of the same name). Names the gazetteer lacks, such as farms, mills, plantations and old spellings, were placed from the description. Each point shows how it was located: ${fmt(c.geo?.v)} gazetteer matches confirmed on review, ${fmt(c.geo?.m)} placed from the description, ${fmt(c.geo?.n)} within about 15 km, ${fmt(c.geo?.a)} at county or district level only. ${fmt((c.geo?.s||0)+(c.geo?.none||0))} engagements could be placed only in their state, or not at all, and are left off the maps.</p>
@@ -216,14 +216,50 @@ const START=d2t('1861-01-01'),END=d2t('1865-12-31');
 const ZOOMS={all:[0,0,975,610],east:[640,170,300,187.7],west:[470,250,330,206.5],trans:[330,250,330,206.5],far:[0,40,520,325]};
 let GEO_;function geoBase(){return GEO_??=Promise.all([d3.json('geo/states.json'),d3.json('geo/net.json')]).then(([us,net])=>({us,states:topojson.feature(us,us.objects.states),net}))}
 const PROJ=()=>d3.geoAlbersUsa().scale(1300).translate([487.5,305]);
-// ---- troop movements and campaigns (same rules and look as /civilwar)
-const hvM=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 7917.6*Math.asin(Math.min(1,Math.sqrt(x)))};
-const MVHOLD=30,MVGAP=120;
-const mvLeg=(a,b)=>{const dt=b[0]-a[1];if(dt>=MVGAP)return false;const d=hvM(a[2],a[3],b[2],b[3]);return d<200||d/Math.max(1,dt)<=25};
+// ---- troop movements: the /civilwar rules, ported unchanged
+const hav=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 7918*Math.asin(Math.sqrt(x))};
+/* stops: [start, end, lat, lon, approximate, -, umbrella]. Paths are cleaned: umbrella campaign records, detachment duplicates and one-stop spikes are left out */
+function cleanStops(s0){
+  const D=(a,b)=>hav([a[2],a[3]],[b[2],b[3]]);let s=s0.slice().sort((a,b)=>a[0]-b[0]||(a[1]-a[0])-(b[1]-b[0]));
+  // 1. umbrella records: a stop of 8+ days that contains a shorter stop is dropped
+  s=s.filter(a=>a[7]||a[1]-a[0]<8||!s.some(b=>b!==a&&b[1]-b[0]<a[1]-a[0]&&b[0]>=a[0]&&b[0]<=a[1]));
+  // 2. near-simultaneous stops far apart (detachments): keep the one that continues the route
+  const out=[];
+  for(let i=0;i<s.length;){let j=i;while(j+1<s.length&&s[j+1][0]-s[i][0]<=2)j++;
+    let grp=s.slice(i,j+1);
+    if(grp.length>1){const prev=out[out.length-1],nxt=s[j+1],ref=prev||nxt;
+      if(ref){const best=grp.reduce((m,x)=>(D(x,ref)+(x[4]?40:0))<(D(m,ref)+(m[4]?40:0))?x:m);grp=grp.filter(x=>D(x,best)<=60)}}
+    out.push(...grp);i=j+1}
+  // 3. one-stop spikes: out far and straight back within 45 days
+  let ch=true;let r=out;
+  while(ch){ch=false;const k=[];for(let i=0;i<r.length;i++){const a=k[k.length-1],b=r[i],c=r[i+1];
+      if(a&&c){const ab=D(a,b),bc=D(b,c),ac=D(a,c);if(ab>100&&bc>100&&ac<Math.min(ab,bc)/3&&(c[0]-a[1]<=45||(ab>300&&bc>300&&c[0]-a[1]<=90))){ch=true;continue}}k.push(b)}r=k}
+  // 5. a stop impossible to reach and impossible to leave (both moves over 150 miles at more than 25 miles a day) is left off
+  const imp=(a,b)=>{const d=D(a,b);return d>150&&d/Math.max(1,b[0]-a[1])>25};
+  ch=true;while(ch){ch=false;for(let i=1;i<r.length-1;i++)if(imp(r[i-1],r[i])&&imp(r[i],r[i+1])){r.splice(i,1);ch=true;break}}
+  // 6. a long record (a siege, a campaign) the unit could not have reached by its start date starts when it could have arrived
+  r=r.map(x=>x.slice());for(let i=1;i<r.length;i++){const a=r[i-1],b=r[i];if((b[1]-b[0]>=8||b[6])&&imp(a,b)){const need=Math.ceil(D(a,b)/25),arr=a[1]+need;if(arr<=b[1])b[0]=arr;else if(b[6]){b[0]=arr;b[1]=arr}}}
+  ch=true;while(ch){ch=false;for(let i=0;i<r.length-1;i++)if(r[i][6]&&imp(r[i],r[i+1])){r.splice(i,1);ch=true;break}}
+  // 4. a guessed position that forces an impossible move is left off
+  ch=true;while(ch){ch=false;for(let i=1;i<r.length;i++){const a=r[i-1],b=r[i],d=D(a,b),g=Math.max(1,b[0]-a[1]);
+      if(d>150&&d/g>25&&(a[4]||b[4])){r.splice(b[4]?i:i-1,1);ch=true;break}}}
+  return r.sort((a,b)=>a[0]-b[0])}
+/* 1861 rail network: long moves run along the track when it is not much longer than the straight line */
+let NETG=null,NADJ=null,NGRID=null,RAILON=true;const RAILPACE=150,MVJ=200,MVGAP=120,MVHOLD=30,MVPACE=25;
+function netInit(g){if(NETG)return;NETG=g;const N=g.n;NADJ=N.map(()=>[]);for(const[a,b,m]of g.e){NADJ[a].push(b,m);NADJ[b].push(a,m)}NGRID=new Map();N.forEach((p,i)=>{const k=Math.round(p[0]*4)+','+Math.round(p[1]*4);let v=NGRID.get(k);if(!v)NGRID.set(k,v=[]);v.push(i)})}
+function nearNode(lat,lon){const N=NETG.n,gx=Math.round(lon*4),gy=Math.round(lat*4);let best=-1,bd=25;for(let x=gx-1;x<=gx+1;x++)for(let y=gy-1;y<=gy+1;y++)for(const i of NGRID.get(x+','+y)||[]){const d=hav([lat,lon],[N[i][1],N[i][0]]);if(d<bd){bd=d;best=i}}return best}
+function railPath(la,lo,lb,mb){const d=hav([la,lo],[lb,mb]);if(d<60)return null;const s=nearNode(la,lo),t=nearNode(lb,mb);if(s<0||t<0||s===t)return null;
+  const lim=1.5*d+40,dist=new Map([[s,0]]),prev=new Map(),H=[[0,s]];const push=x=>{H.push(x);let i=H.length-1;while(i){const p=(i-1)>>1;if(H[p][0]<=H[i][0])break;[H[p],H[i]]=[H[i],H[p]];i=p}},pop=()=>{const top=H[0],l=H.pop();if(H.length){H[0]=l;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<H.length&&H[a][0]<H[m][0])m=a;if(b<H.length&&H[b][0]<H[m][0])m=b;if(m===i)break;[H[m],H[i]]=[H[i],H[m]];i=m}}return top};
+  while(H.length){const[du,u]=pop();if(u===t)break;if(du>dist.get(u)||du>lim)continue;const A=NADJ[u];for(let k=0;k<A.length;k+=2){const v=A[k],nd=du+A[k+1];if(nd<(dist.get(v)??1e9)){dist.set(v,nd);prev.set(v,u);push([nd,v])}}}
+  if(!dist.has(t)||dist.get(t)>lim)return null;const N=NETG.n,ids=[t];while(ids[ids.length-1]!==s)ids.push(prev.get(ids[ids.length-1]));ids.reverse();
+  const pts=[[la,lo],...ids.map(i=>[N[i][1],N[i][0]]),[lb,mb]],cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+hav(pts[i-1],pts[i]));return{pts,cum,len:cum[cum.length-1]}}
+const RAILC=new Map();function railFor(a,b){if(!RAILON||!NETG)return null;const k=a[2]+','+a[3]+'>'+b[2]+','+b[3];if(!RAILC.has(k))RAILC.set(k,railPath(a[2],a[3],b[2],b[3]));return RAILC.get(k)}
+function alongRail(r,f){const x=f*r.len;let i=1;while(i<r.cum.length-1&&r.cum[i]<x)i++;const a=r.pts[i-1],b=r.pts[i],seg=Math.max(1e-9,r.cum[i]-r.cum[i-1]),g=(x-r.cum[i-1])/seg;return[a[0]+(b[0]-a[0])*g,a[1]+(b[1]-a[1])*g]}
+const mvLeg=(a,b)=>{const g=b[0]-a[1];if(g>MVGAP)return false;const d=hav([a[2],a[3]],[b[2],b[3]]);if(d<=MVJ||d/Math.max(1,g)<=MVPACE)return true;const r=railFor(a,b);return!!r&&r.len/Math.max(1,g)<=RAILPACE};
 function mvAt(s,t){let lo=0,hi=s.length-1,k=-1;while(lo<=hi){const m=(lo+hi)>>1;if(s[m][0]<=t){k=m;lo=m+1}else hi=m-1}
- if(k<0)return null;const a=s[k];if(t<=a[1])return[a[2],a[3],1,a[4]];const b=s[k+1];
- if(!b||!mvLeg(a,b))return t-a[1]<=MVHOLD?[a[2],a[3],.45,1]:null;
- const f=(t-a[1])/Math.max(1,b[0]-a[1]);return[a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f,1-.5*Math.min(1,(b[0]-a[1])/MVGAP),1]}
+  if(k<0)return null;const a=s[k];if(t<=a[1])return[a[2],a[3],1,a[4]];const b=s[k+1];
+  if(!b||!mvLeg(a,b))return t-a[1]<=MVHOLD?[a[2],a[3],.45,true]:null;
+  const f=(t-a[1])/Math.max(1,b[0]-a[1]),rl=railFor(a,b);if(rl){const q=alongRail(rl,f);return[q[0],q[1],1-.5*Math.min(1,(b[0]-a[1])/MVGAP),true]}return[a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f,1-.5*Math.min(1,(b[0]-a[1])/MVGAP),true]}
 function mvShape(g,side,x,y,r){if(side==='U')g.fillRect(x-r,y-r,2*r,2*r);else{r*=1.3;g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r,y);g.lineTo(x,y+r);g.lineTo(x-r,y);g.closePath();g.fill()}}
 const CATC=['#7b3fa0','#1b8a6b','#b5527a','#3d6fb6','#a5761c','#5b7d2a'];
 async function warMap(app,arg){const g=await geoBase(),rows=await J('events.json'),MV=await J('moves.json'),pr=PROJ();
@@ -231,8 +267,8 @@ async function warMap(app,arg){const g=await geoBase(),rows=await J('events.json
  EVM.sort((a,b)=>a.d-b.d);
  const EVID=new Map(rows.map(r=>[r[0],r]));
  const CAMPS=MV.camps.map((c,i)=>({n:c[0],id:c[1],t0:c[2],t1:c[3],col:CATC[i%CATC.length],pts:c[4].map(i=>EVID.get(i)).filter(r=>r&&r[8]!=null).map(r=>({d:d2t(r[2]),p:pr([r[9],r[8]])})).filter(o=>o.p)}));
- const MOV=MV.moves.map((m,k)=>({id:m[0],n:m[1],side:m[2],s:m[4],k}));let MVH=[],CH=[];
- const S={t:arg&&d2t(arg)!=null?d2t(arg):d2t('1861-04-12'),vb:ZOOMS.all.slice(),filt:[1,1,1],fade:75,mvU:1,mvC:1,camp:1,playing:false,net:true};
+ netInit(g.net.g);const MOV=MV.moves.map((m,k)=>({id:m[0],n:m[1],side:m[2],s:cleanStops(m[4]),k})).filter(m=>m.s.length);let MVH=[],CH=[];
+ const S={t:arg&&d2t(arg)!=null?d2t(arg):d2t('1861-04-12'),vb:ZOOMS.all.slice(),filt:[1,1,1],fade:75,mvU:1,mvC:1,camp:1,sure:0,playing:false,net:true};
  app.innerHTML=`<div class="mapgrid"><div><h2 id="mdate" style="font-size:clamp(30px,4vw,44px);margin:0"></h2><p class="muted" id="mnote" style="margin:0 0 10px;font-weight:600;font-family:'Libre Franklin',sans-serif"></p>
  <div class="bar"><button id="mplay" aria-pressed="false">Play</button><select id="mzoom" aria-label="Area"><option value="all">Whole country</option><option value="east">Eastern theater</option><option value="west">Western theater</option><option value="trans">Trans-Mississippi</option><option value="far">Far West</option></select><select id="mspeed" aria-label="Speed"><option value="7">1 week/sec</option><option value="30" selected>1 month/sec</option><option value="91">3 months/sec</option></select></div>
  <div class="mapbox" id="mapbox"><svg id="mbase" viewBox="0 0 975 610" aria-hidden="true"></svg><canvas id="mnet" aria-hidden="true"></canvas><canvas id="mcv" tabindex="0" aria-label="Map of the war. Click a point to open it; arrow keys step a week; space plays."></canvas><div class="mtip" id="mtip" hidden></div></div>
@@ -240,7 +276,7 @@ async function warMap(app,arg){const g=await geoBase(),rows=await J('events.json
  <p class="muted" style="font-size:14px">Drag along this chart to move through the war; each bar is one week of engagements.</p>
  <div class="legend">${GNAME.map((n,i)=>`<span><i style="background:${['var(--red)','var(--sk)','var(--ex)'][i]}"></i>${n}</span>`).join('')}<span><i style="background:none;border:2px solid var(--ink)"></i>Battle</span><span><i class="ring" style="border-color:var(--sk)"></i>Approximate position</span></div>
  <p class="muted" style="font-size:13px">Positions: USGS place names, reviewed, or placed from the description where the gazetteer lacks the name (see Sources). Rivers: Natural Earth. Railroads in operation by 1861: Jeremy Atack, Vanderbilt University.</p></div>
- <aside><section class="pan"><h3>Showing</h3><div class="seg" id="mgrp">${GNAME.map((n,i)=>`<button aria-pressed="true" data-g="${i}">${n.split(',')[0]}</button>`).join('')}</div><label style="display:block;margin-top:8px;font-family:'Libre Franklin',sans-serif;font-size:15px"><input type="checkbox" id="mnetck" checked> Rivers and 1861 railroads</label><label class="ck"><input type="checkbox" id="mcamp" checked> Campaigns</label><label class="ck"><input type="checkbox" id="mmvu" checked> Union troop movements <span class="muted">■</span></label><label class="ck"><input type="checkbox" id="mmvc" checked> Confederate troop movements <span class="muted">◆</span></label><div id="mvkey" class="muted" style="font-size:13px;margin-top:6px"></div></section>
+ <aside><section class="pan"><h3>Showing</h3><div class="seg" id="mgrp">${GNAME.map((n,i)=>`<button aria-pressed="true" data-g="${i}">${n.split(',')[0]}</button>`).join('')}</div><label style="display:block;margin-top:8px;font-family:'Libre Franklin',sans-serif;font-size:15px"><input type="checkbox" id="mnetck" checked> Rivers and 1861 railroads</label><label class="ck"><input type="checkbox" id="mcamp" checked> Campaigns</label><label class="ck"><input type="checkbox" id="mmvu" checked> Union troop movements <span class="muted">■</span></label><label class="ck"><input type="checkbox" id="mmvc" checked> Confederate troop movements <span class="muted">◆</span></label><label class="ck" title="Long moves travel along the 1861 rail network when it is close to the straight line"><input type="checkbox" id="mrail" checked> Moves follow the railroads</label><label class="ck" title="Fade every position that is estimated rather than recorded"><input type="checkbox" id="msure"> Fade guessed positions</label><div id="mvkey" class="muted" style="font-size:13px;margin-top:6px"></div></section>
  <section class="pan"><h3>Campaigns under way</h3><ul class="tick" id="mcl"></ul></section>
  <section class="pan"><h3>Under way this week</h3><ul class="tick" id="mtick"></ul></section></aside></div>`;
  const base=d3.select('#mbase'),pa=d3.geoPath(pr);base.append('path').attr('d',pa(g.states)).attr('fill','var(--land)').attr('stroke','var(--line)').attr('stroke-width',.8);
@@ -280,9 +316,9 @@ async function warMap(app,arg){const g=await geoBase(),rows=await J('events.json
  function drawMoves(t){MVH=[];const n={U:0,C:0},cu=cssCol('--u'),cc=cssCol('--c');ctx.lineCap='round';
   for(const m of MOV){if(m.side==='U'?!S.mvU:!S.mvC)continue;const q=mvAt(m.s,t);if(!q)continue;const p=pr([q[1],q[0]]);if(!p)continue;const c=m.side==='U'?cu:cc,jx=((m.k*37)%7-3)*.7,jy=((m.k*61)%7-3)*.7;ctx.strokeStyle=ctx.fillStyle=c;
    const T=[[X(p[0])+jx,Y(p[1])+jy]];let len=0;for(let d=1;d<=14;d++){const o=mvAt(m.s,t-d);if(!o)break;const pp=pr([o[1],o[0]]);if(!pp)break;const x2=X(pp[0])+jx,y2=Y(pp[1])+jy,l=T[T.length-1],gg=Math.hypot(x2-l[0],y2-l[1]);if(gg>30)break;if(gg<.4)continue;T.push([x2,y2]);len+=gg}
-   if(T.length>2&&len>2){const n0=T.length-1;for(let b=0;b<3;b++){const i0=Math.floor(n0*b/3),i1=Math.floor(n0*(b+1)/3);if(i1<=i0)continue;ctx.globalAlpha=.3*(1-b/3)**1.5;ctx.lineWidth=1.3-.35*b;ctx.beginPath();ctx.moveTo(T[i0][0],T[i0][1]);for(let i=i0+1;i<=i1;i++)ctx.lineTo(T[i][0],T[i][1]);ctx.stroke()}}
-   const x=T[0][0],y=T[0][1];ctx.globalAlpha=.3+.6*q[2];mvShape(ctx,m.side,x,y,1.8);MVH.push([x,y,m]);n[m.side]++}
-  ctx.globalAlpha=1;$('#mvkey').textContent=(S.mvU||S.mvC)?`${S.mvU?fmt(n.U)+' Union':''}${S.mvU&&S.mvC?', ':''}${S.mvC?fmt(n.C)+' Confederate':''} regiments and batteries on the map. Union units move between the engagements Dyer lists them in; Confederate units between those the CMH places them at. A unit is moved in a straight line between two recorded engagements under 120 days apart and under 200 miles apart or at 25 miles a day or less; otherwise it is held at its last stop for 30 days, then left off.`:''}
+   if(T.length>2&&len>2){const n0=T.length-1;for(let b=0;b<3;b++){const i0=Math.floor(n0*b/3),i1=Math.floor(n0*(b+1)/3);if(i1<=i0)continue;ctx.globalAlpha=(S.sure&&q[3]?.4:1)*.3*(1-b/3)**1.5;ctx.lineWidth=1.3-.35*b;ctx.beginPath();ctx.moveTo(T[i0][0],T[i0][1]);for(let i=i0+1;i<=i1;i++)ctx.lineTo(T[i][0],T[i][1]);ctx.stroke()}}
+   const x=T[0][0],y=T[0][1],dim=S.sure&&q[3];ctx.globalAlpha=dim?.12:.3+.6*q[2];mvShape(ctx,m.side,x,y,1.8);MVH.push([x,y,m]);n[m.side]++}
+  ctx.globalAlpha=1;$('#mvkey').textContent=(S.mvU||S.mvC)?`${S.mvU?fmt(n.U)+' Union':''}${S.mvU&&S.mvC?', ':''}${S.mvC?fmt(n.C)+' Confederate':''} regiments and batteries on the map. Union units move between the engagements Dyer lists them in; Confederate units between those the CMH places them at. A unit is moved in a straight line between two recorded engagements under 120 days apart and under 200 miles apart or at 25 miles a day or less; otherwise it is held at its last stop for 30 days, then left off. Long moves follow the 1861 railroads where the track is not much longer than the straight line.${S.sure?' Faded: positions estimated between records.':''}`:''}
  const NB=Math.ceil((END-START)/7);let HB;
  function bins(){HB=Array.from({length:NB},()=>[0,0,0]);for(const e of EVM){const k=Math.floor((e.d-START)/7);if(k>=0&&k<NB)HB[k][e.g]++}}
  function hist(){const w=hc.clientWidth,h=hc.clientHeight;hc.width=Math.round(w*DPR);hc.height=Math.round(h*DPR);hx.setTransform(DPR,0,0,DPR,0,0);hx.clearRect(0,0,w,h);
@@ -298,7 +334,7 @@ async function warMap(app,arg){const g=await geoBase(),rows=await J('events.json
  $('#mplay').onclick=()=>play(!S.playing);
  $('#mzoom').onchange=e=>{S.vb=ZOOMS[e.target.value].slice();size()};
  $('#mnetck').onchange=e=>{S.net=e.target.checked;paintNet()};
- $('#mcamp').onchange=e=>{S.camp=e.target.checked;draw()};$('#mmvu').onchange=e=>{S.mvU=e.target.checked;draw()};$('#mmvc').onchange=e=>{S.mvC=e.target.checked;draw()};
+ $('#mcamp').onchange=e=>{S.camp=e.target.checked;draw()};$('#mmvu').onchange=e=>{S.mvU=e.target.checked;draw()};$('#mmvc').onchange=e=>{S.mvC=e.target.checked;draw()};$('#mrail').onchange=e=>{RAILON=e.target.checked;draw()};$('#msure').onchange=e=>{S.sure=e.target.checked;draw()};
  document.querySelectorAll('#mgrp button').forEach(b=>b.onclick=()=>{const i=+b.dataset.g;S.filt[i]=S.filt[i]?0:1;b.setAttribute('aria-pressed',!!S.filt[i]);hist();draw()});
  const near=ev=>{const b=cv.getBoundingClientRect(),mx=ev.clientX-b.left,my=ev.clientY-b.top;let best=null,bd=100;for(const e of vis){const d=(X(e.x)-mx)**2+(Y(e.y)-my)**2;if(d<bd){bd=d;best=e}}return best};
  const nearMv=ev=>{const b=cv.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;let best=null,bd=36;for(const q of MVH){const d=(q[0]-x)**2+(q[1]-y)**2;if(d<bd){bd=d;best=q[2]}}return best};
