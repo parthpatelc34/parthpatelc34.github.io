@@ -1458,7 +1458,7 @@ function yearPage(y){y=+y;if(!(y>=1861&&y<=1865))return notFound();const bs=Obje
  ${sec('Losses by week',L.length&&`<p>Greer's weekly count gives about ${fmt(lu)} Union and ${fmt(lc)} Confederate casualties for ${y}.</p><p class="note">From the weekly series on the <a href="#losses">cost of the war</a> page.</p>`)}</div>
  <div>${bs.length?sec('Where',miniMap(bs.map(b=>({lat:b.lat,lon:b.lon,r:3+Math.sqrt(+b.cas||0)/25,c:resCol(b.res),title:b.name,href:'#battle-'+b.id.toLowerCase()})),{label:'Battles of '+y,pad:1})+'<p class="note">Dots: principal battles, coloured by winner and sized by casualties.</p>'):''}</div></div></div>`;
  pgOrg('year');pageLinks()}
-let FORMS=null;function formsLoad(){return FORMS??=getJSON('or/forms.json?v=3').catch(()=>({}))}
+let FORMS=null;function formsLoad(){return FORMS??=getJSON('or/forms.json?v=4').catch(()=>({}))}
 function pName(pid){const p=PPL.find(x=>x[0]===pid);return p?`<a href="#person-${PALIAS[pid]||pid}">${esc(p[1])}</a>`:esc(pid)}
 function pByName(nm){const w=nm.replace(/\./g,' ').split(/\s+/).filter(Boolean),sur=w[w.length-1].toLowerCase(),ini=w[0][0];const c=PPL.filter(p=>!PALIAS[p[0]]&&p[1].toLowerCase().endsWith(' '+sur)&&p[1][0]===ini);return c.length===1?`<a href="#person-${c[0][0]}">${esc(nm)}</a>`:esc(nm)}
 async function formPage(k){$('v-page').innerHTML='<div class="wrap"><p class="loading">Loading…</p></div>';const F=await formsLoad(),f=F&&F[k];if(!f)return notFound();
