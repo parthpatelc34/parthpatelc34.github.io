@@ -67,6 +67,7 @@ details{border-top:1px solid var(--line);padding:8px 0}details>summary{cursor:po
 .pan{border-top:2px solid var(--ink);padding-top:6px;margin-bottom:18px}.pan h3{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 ul.tick{list-style:none;padding:0;margin:0;font-size:15px}ul.tick li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--line)}ul.tick li i{width:9px;height:9px;border-radius:50%;display:inline-block}ul.tick b{font:600 13px "Libre Franklin",sans-serif;color:var(--mute);white-space:nowrap}
+.ck{display:block;margin-top:6px;font-family:'Libre Franklin',sans-serif;font-size:15px}
 ul.cols{columns:2 300px;padding-left:18px}ul.cols li{break-inside:avoid;margin:2px 0}
 </style>
 </head>
@@ -166,6 +167,8 @@ async function sources(app){const o=await J('overview.json'),c=o.counts,s=o.stat
  <p>Only two works were used: Dyer's <i>Compendium</i> (three parts, 4,945 PDF pages) and the <i>Confederate Military History</i> (17 unique PDF volumes, 11,687 pages). Two duplicate North Carolina files were excluded after their checksums matched.</p>
  <h3>What is included</h3>
  <p>This is a resource on the armies and navies. Engagements are the military events of 1860–1866, under one set of ten types (battle, engagement or action, skirmish, siege or bombardment, assault, raid, expedition or reconnaissance, campaign or operations, naval action, capture or surrender); the original wording is kept on each page. People are those the pages show in military service, veterans included; ${fmt(c.scope?.people_civilian)} civilians and ${fmt(c.scope?.people_junk)} entries that were not people were left out. ${fmt((c.scope?.events_not_military||0)+(c.scope?.events_outside_1860_66||0))} non-military or out-of-period events and ${fmt(c.scope?.places_without_event)} places with no engagement were also left out. Ships are listed with the units.</p>
+ <h3>Campaigns and troop movements on the map</h3>
+ <p>Campaigns are Dyer's campaign and operations entries lasting three days or more. Each is drawn as the area around the engagements, fought within its dates by the regiments Dyer lists in it, that lie within 120 miles of their centre: dashed for the whole campaign, solid for the part fought so far. Union regiments move between the engagements Dyer's Part 2 lists them in; Confederate units between the engagements the CMH places them at. Long sieges and operations count at their start only. A unit is moved in a straight line between two engagements under 120 days apart and under 200 miles apart or at 25 miles a day or less; otherwise it is held at its last place for 30 days and then left off, not guessed.</p>
  <h3>Map locations</h3>
  <p>Base map layers, also from outside the two works: state outlines from the U.S. Census Bureau via us-atlas; rivers from Natural Earth (10m river centerlines); railroads in operation by 1861 from Jeremy Atack, "Historical Transportation Shapefiles" (Vanderbilt University).</p>
  <p>The two works name places but give no coordinates, so locations come from outside them. Each engagement's place was matched against the USGS Geographic Names Information System (GNIS, 2021 national file, which keeps historical forts, fords and landings). Every match was then reviewed against the engagement's description and the geography of the war, and confirmed or corrected (a match often landed on the town a scout set out from, or on another place of the same name). Names the gazetteer lacks, such as farms, mills, plantations and old spellings, were placed from the description. Each point shows how it was located: ${fmt(c.geo?.v)} gazetteer matches confirmed on review, ${fmt(c.geo?.m)} placed from the description, ${fmt(c.geo?.n)} within about 15 km, ${fmt(c.geo?.a)} at county or district level only. ${fmt((c.geo?.s||0)+(c.geo?.none||0))} engagements could be placed only in their state, or not at all, and are left off the maps.</p>
@@ -213,10 +216,23 @@ const START=d2t('1861-01-01'),END=d2t('1865-12-31');
 const ZOOMS={all:[0,0,975,610],east:[640,170,300,187.7],west:[470,250,330,206.5],trans:[330,250,330,206.5],far:[0,40,520,325]};
 let GEO_;function geoBase(){return GEO_??=Promise.all([d3.json('geo/states.json'),d3.json('geo/net.json')]).then(([us,net])=>({us,states:topojson.feature(us,us.objects.states),net}))}
 const PROJ=()=>d3.geoAlbersUsa().scale(1300).translate([487.5,305]);
-async function warMap(app,arg){const g=await geoBase(),rows=await J('events.json'),pr=PROJ();
+// ---- troop movements and campaigns (same rules and look as /civilwar)
+const hvM=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 7917.6*Math.asin(Math.min(1,Math.sqrt(x)))};
+const MVHOLD=30,MVGAP=120;
+const mvLeg=(a,b)=>{const dt=b[0]-a[1];if(dt>=MVGAP)return false;const d=hvM(a[2],a[3],b[2],b[3]);return d<200||d/Math.max(1,dt)<=25};
+function mvAt(s,t){let lo=0,hi=s.length-1,k=-1;while(lo<=hi){const m=(lo+hi)>>1;if(s[m][0]<=t){k=m;lo=m+1}else hi=m-1}
+ if(k<0)return null;const a=s[k];if(t<=a[1])return[a[2],a[3],1,a[4]];const b=s[k+1];
+ if(!b||!mvLeg(a,b))return t-a[1]<=MVHOLD?[a[2],a[3],.45,1]:null;
+ const f=(t-a[1])/Math.max(1,b[0]-a[1]);return[a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f,1-.5*Math.min(1,(b[0]-a[1])/MVGAP),1]}
+function mvShape(g,side,x,y,r){if(side==='U')g.fillRect(x-r,y-r,2*r,2*r);else{r*=1.3;g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r,y);g.lineTo(x,y+r);g.lineTo(x-r,y);g.closePath();g.fill()}}
+const CATC=['#7b3fa0','#1b8a6b','#b5527a','#3d6fb6','#a5761c','#5b7d2a'];
+async function warMap(app,arg){const g=await geoBase(),rows=await J('events.json'),MV=await J('moves.json'),pr=PROJ();
  const EVM=[];for(const r of rows){if(r[8]==null||!'vpqmna'.includes(r[10]))continue;const d=d2t(r[2]);if(d==null)continue;const p=pr([r[9],r[8]]);if(!p)continue;EVM.push({d,g:GRP(r[4]),x:p[0],y:p[1],r,ap:!EXACT(r[10]),big:r[4]==='Battle'})}
  EVM.sort((a,b)=>a.d-b.d);
- const S={t:arg&&d2t(arg)!=null?d2t(arg):d2t('1861-04-12'),vb:ZOOMS.all.slice(),filt:[1,1,1],fade:75,playing:false,net:true};
+ const EVID=new Map(rows.map(r=>[r[0],r]));
+ const CAMPS=MV.camps.map((c,i)=>({n:c[0],id:c[1],t0:c[2],t1:c[3],col:CATC[i%CATC.length],pts:c[4].map(i=>EVID.get(i)).filter(r=>r&&r[8]!=null).map(r=>({d:d2t(r[2]),p:pr([r[9],r[8]])})).filter(o=>o.p)}));
+ const MOV=MV.moves.map((m,k)=>({id:m[0],n:m[1],side:m[2],s:m[4],k}));let MVH=[],CH=[];
+ const S={t:arg&&d2t(arg)!=null?d2t(arg):d2t('1861-04-12'),vb:ZOOMS.all.slice(),filt:[1,1,1],fade:75,mvU:1,mvC:1,camp:1,playing:false,net:true};
  app.innerHTML=`<div class="mapgrid"><div><h2 id="mdate" style="font-size:clamp(30px,4vw,44px);margin:0"></h2><p class="muted" id="mnote" style="margin:0 0 10px;font-weight:600;font-family:'Libre Franklin',sans-serif"></p>
  <div class="bar"><button id="mplay" aria-pressed="false">Play</button><select id="mzoom" aria-label="Area"><option value="all">Whole country</option><option value="east">Eastern theater</option><option value="west">Western theater</option><option value="trans">Trans-Mississippi</option><option value="far">Far West</option></select><select id="mspeed" aria-label="Speed"><option value="7">1 week/sec</option><option value="30" selected>1 month/sec</option><option value="91">3 months/sec</option></select></div>
  <div class="mapbox" id="mapbox"><svg id="mbase" viewBox="0 0 975 610" aria-hidden="true"></svg><canvas id="mnet" aria-hidden="true"></canvas><canvas id="mcv" tabindex="0" aria-label="Map of the war. Click a point to open it; arrow keys step a week; space plays."></canvas><div class="mtip" id="mtip" hidden></div></div>
@@ -224,7 +240,8 @@ async function warMap(app,arg){const g=await geoBase(),rows=await J('events.json
  <p class="muted" style="font-size:14px">Drag along this chart to move through the war; each bar is one week of engagements.</p>
  <div class="legend">${GNAME.map((n,i)=>`<span><i style="background:${['var(--red)','var(--sk)','var(--ex)'][i]}"></i>${n}</span>`).join('')}<span><i style="background:none;border:2px solid var(--ink)"></i>Battle</span><span><i class="ring" style="border-color:var(--sk)"></i>Approximate position</span></div>
  <p class="muted" style="font-size:13px">Positions: USGS place names, reviewed, or placed from the description where the gazetteer lacks the name (see Sources). Rivers: Natural Earth. Railroads in operation by 1861: Jeremy Atack, Vanderbilt University.</p></div>
- <aside><section class="pan"><h3>Showing</h3><div class="seg" id="mgrp">${GNAME.map((n,i)=>`<button aria-pressed="true" data-g="${i}">${n.split(',')[0]}</button>`).join('')}</div><label style="display:block;margin-top:8px;font-family:'Libre Franklin',sans-serif;font-size:15px"><input type="checkbox" id="mnetck" checked> Rivers and 1861 railroads</label></section>
+ <aside><section class="pan"><h3>Showing</h3><div class="seg" id="mgrp">${GNAME.map((n,i)=>`<button aria-pressed="true" data-g="${i}">${n.split(',')[0]}</button>`).join('')}</div><label style="display:block;margin-top:8px;font-family:'Libre Franklin',sans-serif;font-size:15px"><input type="checkbox" id="mnetck" checked> Rivers and 1861 railroads</label><label class="ck"><input type="checkbox" id="mcamp" checked> Campaigns</label><label class="ck"><input type="checkbox" id="mmvu" checked> Union troop movements <span class="muted">■</span></label><label class="ck"><input type="checkbox" id="mmvc" checked> Confederate troop movements <span class="muted">◆</span></label><div id="mvkey" class="muted" style="font-size:13px;margin-top:6px"></div></section>
+ <section class="pan"><h3>Campaigns under way</h3><ul class="tick" id="mcl"></ul></section>
  <section class="pan"><h3>Under way this week</h3><ul class="tick" id="mtick"></ul></section></aside></div>`;
  const base=d3.select('#mbase'),pa=d3.geoPath(pr);base.append('path').attr('d',pa(g.states)).attr('fill','var(--land)').attr('stroke','var(--line)').attr('stroke-width',.8);
  const cv=$('#mcv'),nc=$('#mnet'),ctx=cv.getContext('2d'),hc=$('#mhist'),hx=hc.getContext('2d');let W,H,K,DPR,raf,last=0;
@@ -235,11 +252,12 @@ async function warMap(app,arg){const g=await geoBase(),rows=await J('events.json
   x.strokeStyle=cssCol('--u');x.globalAlpha=.55;x.lineWidth=1.1/K;for(const p of NP.rv)x.stroke(p);x.strokeStyle=cssCol('--mute');x.globalAlpha=.5;x.lineWidth=.7/K;x.setLineDash([3/K,2/K]);for(const p of NP.rr)x.stroke(p);x.setLineDash([]);x.globalAlpha=1}
  const COLS=()=>[cssCol('--red'),cssCol('--sk'),cssCol('--ex')];let CC=COLS(),INK=cssCol('--ink'),HL=cssCol('--hl'),vis=[];
  const rad=e=>(e.big?5.5:e.g===0?3.6:2.4)*Math.max(.8,Math.min(2.2,K*.9));
- function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);const t=S.t;vis=[];
+ function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);const t=S.t;vis=[];drawCamps(t);
   for(const e of EVM){if(e.d>t)break;if(!S.filt[e.g])continue;const a=Math.max(0,1-(t-e.d)/S.fade);if(a<=0&&!e.big)continue;vis.push(e)}
   vis.sort((a,b)=>rad(b)-rad(a));
   for(const e of vis){const on=t-e.d<=6,a=on?1:Math.max(0,1-(t-e.d)/S.fade),x=X(e.x),y=Y(e.y);ctx.globalAlpha=.15+.65*a;ctx.fillStyle=CC[e.g];ctx.strokeStyle=CC[e.g];ctx.beginPath();ctx.arc(x,y,rad(e),0,7);
    if(e.ap){ctx.lineWidth=1.4;ctx.stroke()}else ctx.fill();if(e.big){ctx.globalAlpha=.35+.65*a;ctx.lineWidth=on?2:1.2;ctx.strokeStyle=INK;ctx.stroke()}}
+  drawMoves(t);
   ctx.globalAlpha=1;const fs=Math.round(Math.max(12,Math.min(15,13*W/975)));ctx.font=`700 ${fs}px "Libre Franklin",sans-serif`;ctx.textBaseline='middle';let n=0;
   const placed=[];for(const e of vis.filter(e=>t-e.d<=4&&(e.big||e.g===0&&e.r[5]>=10)).sort((a,b)=>b.big-a.big||b.r[5]-a.r[5])){if(placed.some(([x,y])=>Math.abs(x-X(e.x))<120&&Math.abs(y-Y(e.y))<18))continue;placed.push([X(e.x),Y(e.y)]);const s=e.r[1].length>26?e.r[1].slice(0,24)+'…':e.r[1];ctx.lineWidth=3;ctx.strokeStyle=cssCol('--bg');ctx.strokeText(s,X(e.x)+rad(e)+5,Y(e.y));ctx.fillStyle=INK;ctx.fillText(s,X(e.x)+rad(e)+5,Y(e.y));if(++n>=6)break}
   $('#mdate').textContent=new Date((t+T0)*864e5).toLocaleDateString('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'});
@@ -248,6 +266,23 @@ async function warMap(app,arg){const g=await geoBase(),rows=await J('events.json
   wk.sort((a,b)=>a.g-b.g||b.big-a.big||b.r[5]-a.r[5]);
   $('#mtick').innerHTML=wk.slice(0,12).map(e=>`<li><i style="background:${['var(--red)','var(--sk)','var(--ex)'][e.g]}"></i><span>${link(e.r[0],e.r[1])}<span class="muted"> · ${esc(e.r[3]||'')}</span></span><b>${esc(dstr(e.r[2]).replace(/ \d{4}$/,''))}</b></li>`).join('')+(wk.length>12?`<li><span></span><span class="muted">and ${wk.length-12} more</span></li>`:'')||'<li class="muted">Nothing recorded this week.</li>';
   cursor()}
+
+ function hull(pts,t){const P=[],r=Math.max(9,11*K);for(const o of pts){if(t!=null&&o.d>t)continue;const x=X(o.p[0]),y=Y(o.p[1]);for(let a=0;a<12;a++)P.push([x+r*Math.cos(a*Math.PI/6),y+r*Math.sin(a*Math.PI/6)])}return P.length>2?d3.polygonHull(P):null}
+ const hp=h=>{ctx.beginPath();h.forEach((q,k)=>k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath()};
+ function drawCamps(t){CH=[];const act=S.camp?CAMPS.filter(c=>c.t0-5<=t&&t<=c.t1+10&&c.pts.length>=3).sort((a,b)=>((a.t0<=t&&t<=a.t1)?0:1)-((b.t0<=t&&t<=b.t1)?0:1)||b.pts.length-a.pts.length):[];
+  $('#mcl').innerHTML=act.length?act.map(c=>`<li><i style="background:${c.col}"></i><span>${link(c.id,c.n)}</span><b>${t<c.t0?'soon':t>c.t1?'ended':'day '+(Math.floor(t-c.t0)+1)+' of '+(c.t1-c.t0+1)}</b></li>`).join(''):`<li class="muted">${S.camp?'None this week.':'Campaigns are switched off.'}</li>`;
+  const lab=[];for(const c of act){const full=hull(c.pts),now=hull(c.pts,t);if(!full)continue;CH.push([full,c]);ctx.lineJoin='round';ctx.fillStyle=ctx.strokeStyle=c.col;
+   hp(full);ctx.globalAlpha=.05;ctx.fill();ctx.globalAlpha=.5;ctx.setLineDash([6,5]);ctx.lineWidth=1.4;ctx.stroke();ctx.setLineDash([]);
+   if(now){hp(now);ctx.globalAlpha=.12;ctx.fill();ctx.globalAlpha=.6;ctx.stroke()}
+   let top=full[0];for(const q of full)if(q[1]<top[1])top=q;const nm=c.n.replace(/^(Operations|Campaign) (in|against|on|about) /,'').slice(0,40),st=t<c.t0?'begins in '+Math.ceil(c.t0-t)+' days':t>c.t1+1?'ended':'day '+(Math.floor(t-c.t0)+1)+' of '+(c.t1-c.t0+1);
+   if(t>c.t1+1||t<c.t0||lab.some(([x,y])=>Math.abs(x-top[0])<180&&Math.abs(y-top[1])<30))continue;lab.push(top);ctx.globalAlpha=1;ctx.textBaseline='bottom';ctx.lineWidth=3;ctx.strokeStyle=cssCol('--bg');ctx.font='800 13px "Libre Franklin",sans-serif';const lx=Math.max(4,Math.min(top[0]-20,W-ctx.measureText(nm).width-6)),ly=Math.max(30,top[1]);ctx.strokeText(nm,lx,ly-16);ctx.fillStyle=c.col;ctx.fillText(nm,lx,ly-16);ctx.font='600 11px "Libre Franklin",sans-serif';ctx.strokeText(st,lx,ly-3);ctx.fillText(st,lx,ly-3)}
+  ctx.globalAlpha=1}
+ function drawMoves(t){MVH=[];const n={U:0,C:0},cu=cssCol('--u'),cc=cssCol('--c');ctx.lineCap='round';
+  for(const m of MOV){if(m.side==='U'?!S.mvU:!S.mvC)continue;const q=mvAt(m.s,t);if(!q)continue;const p=pr([q[1],q[0]]);if(!p)continue;const c=m.side==='U'?cu:cc,jx=((m.k*37)%7-3)*.7,jy=((m.k*61)%7-3)*.7;ctx.strokeStyle=ctx.fillStyle=c;
+   const T=[[X(p[0])+jx,Y(p[1])+jy]];let len=0;for(let d=1;d<=14;d++){const o=mvAt(m.s,t-d);if(!o)break;const pp=pr([o[1],o[0]]);if(!pp)break;const x2=X(pp[0])+jx,y2=Y(pp[1])+jy,l=T[T.length-1],gg=Math.hypot(x2-l[0],y2-l[1]);if(gg>30)break;if(gg<.4)continue;T.push([x2,y2]);len+=gg}
+   if(T.length>2&&len>2){const n0=T.length-1;for(let b=0;b<3;b++){const i0=Math.floor(n0*b/3),i1=Math.floor(n0*(b+1)/3);if(i1<=i0)continue;ctx.globalAlpha=.3*(1-b/3)**1.5;ctx.lineWidth=1.3-.35*b;ctx.beginPath();ctx.moveTo(T[i0][0],T[i0][1]);for(let i=i0+1;i<=i1;i++)ctx.lineTo(T[i][0],T[i][1]);ctx.stroke()}}
+   const x=T[0][0],y=T[0][1];ctx.globalAlpha=.3+.6*q[2];mvShape(ctx,m.side,x,y,1.8);MVH.push([x,y,m]);n[m.side]++}
+  ctx.globalAlpha=1;$('#mvkey').textContent=(S.mvU||S.mvC)?`${S.mvU?fmt(n.U)+' Union':''}${S.mvU&&S.mvC?', ':''}${S.mvC?fmt(n.C)+' Confederate':''} regiments and batteries on the map. Union units move between the engagements Dyer lists them in; Confederate units between those the CMH places them at. A unit is moved in a straight line between two recorded engagements under 120 days apart and under 200 miles apart or at 25 miles a day or less; otherwise it is held at its last stop for 30 days, then left off.`:''}
  const NB=Math.ceil((END-START)/7);let HB;
  function bins(){HB=Array.from({length:NB},()=>[0,0,0]);for(const e of EVM){const k=Math.floor((e.d-START)/7);if(k>=0&&k<NB)HB[k][e.g]++}}
  function hist(){const w=hc.clientWidth,h=hc.clientHeight;hc.width=Math.round(w*DPR);hc.height=Math.round(h*DPR);hx.setTransform(DPR,0,0,DPR,0,0);hx.clearRect(0,0,w,h);
@@ -263,10 +298,13 @@ async function warMap(app,arg){const g=await geoBase(),rows=await J('events.json
  $('#mplay').onclick=()=>play(!S.playing);
  $('#mzoom').onchange=e=>{S.vb=ZOOMS[e.target.value].slice();size()};
  $('#mnetck').onchange=e=>{S.net=e.target.checked;paintNet()};
+ $('#mcamp').onchange=e=>{S.camp=e.target.checked;draw()};$('#mmvu').onchange=e=>{S.mvU=e.target.checked;draw()};$('#mmvc').onchange=e=>{S.mvC=e.target.checked;draw()};
  document.querySelectorAll('#mgrp button').forEach(b=>b.onclick=()=>{const i=+b.dataset.g;S.filt[i]=S.filt[i]?0:1;b.setAttribute('aria-pressed',!!S.filt[i]);hist();draw()});
  const near=ev=>{const b=cv.getBoundingClientRect(),mx=ev.clientX-b.left,my=ev.clientY-b.top;let best=null,bd=100;for(const e of vis){const d=(X(e.x)-mx)**2+(Y(e.y)-my)**2;if(d<bd){bd=d;best=e}}return best};
- cv.onmousemove=ev=>{const e=near(ev),tp=$('#mtip');if(!e){tp.hidden=true;cv.style.cursor='';return}cv.style.cursor='pointer';tp.hidden=false;tp.innerHTML=`<b>${esc(e.r[1])}</b><br>${esc(dstr(e.r[2]))} · ${esc(e.r[4])} · ${esc(e.r[3]||'')}${e.ap?'<br><span class="muted">position approximate</span>':''}`;tp.style.left=Math.min(X(e.x)+12,W-240)+'px';tp.style.top=(Y(e.y)+12)+'px'};
- cv.onmouseleave=()=>$('#mtip').hidden=true;cv.onclick=ev=>{const e=near(ev);if(e)location.hash='#/x/'+encodeURIComponent(e.r[0])};
+ const nearMv=ev=>{const b=cv.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;let best=null,bd=36;for(const q of MVH){const d=(q[0]-x)**2+(q[1]-y)**2;if(d<bd){bd=d;best=q[2]}}return best};
+ const inCamp=ev=>{const b=cv.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;const h=CH.filter(([h])=>d3.polygonContains(h,[x,y]));return h.length?h.sort((a,b)=>Math.abs(d3.polygonArea(a[0]))-Math.abs(d3.polygonArea(b[0])))[0][1]:null};
+ cv.onmousemove=ev=>{const e=near(ev),tp=$('#mtip');if(!e){const m=nearMv(ev),c=m?null:inCamp(ev),b=cv.getBoundingClientRect();if(!m&&!c){tp.hidden=true;cv.style.cursor='';return}cv.style.cursor='pointer';tp.hidden=false;tp.innerHTML=m?`<b>${esc(m.n)}</b><br>${m.side==='U'?'Union':'Confederate'} · click to open`:`<b>${esc(c.n)}</b><br>${dstr(t2s(c.t0))} to ${dstr(t2s(c.t1))} · click to open`;tp.style.left=Math.min(ev.clientX-b.left+12,W-240)+'px';tp.style.top=(ev.clientY-b.top+12)+'px';return}cv.style.cursor='pointer';tp.hidden=false;tp.innerHTML=`<b>${esc(e.r[1])}</b><br>${esc(dstr(e.r[2]))} · ${esc(e.r[4])} · ${esc(e.r[3]||'')}${e.ap?'<br><span class="muted">position approximate</span>':''}`;tp.style.left=Math.min(X(e.x)+12,W-240)+'px';tp.style.top=(Y(e.y)+12)+'px'};
+ cv.onmouseleave=()=>$('#mtip').hidden=true;cv.onclick=ev=>{const e=near(ev);if(e){location.hash='#/x/'+encodeURIComponent(e.r[0]);return}const m=nearMv(ev);if(m){location.hash='#/x/'+encodeURIComponent(m.id);return}const c=inCamp(ev);if(c)location.hash='#/x/'+encodeURIComponent(c.id)};
  cv.onkeydown=ev=>{if(ev.key==='ArrowRight'){setT(S.t+7);ev.preventDefault()}else if(ev.key==='ArrowLeft'){setT(S.t-7);ev.preventDefault()}else if(ev.key===' '){play(!S.playing);ev.preventDefault()}};
  bins();new ResizeObserver(()=>size()).observe($('#mapbox'));size()}
 // small static map in the same style as /civilwar's: states, points, optional line; pts [{lat,lon,label,id,prec,color,n,dated}]
