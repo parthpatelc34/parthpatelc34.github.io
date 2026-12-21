@@ -537,7 +537,7 @@ const BVSTART={gettysburg:'1863-07-01',antietam:'1862-09-17',shiloh:'1862-04-06'
 <h2>The war on the water</h2><div class="figs2" id="nfigs"></div>
 <div class="two"><div><div id="nmap"></div><h3 class="mt-m">Most ships in one battle</h3><div class="keys2"><span><i class="bg-u"></i>Union</span><span><i class="bg-c"></i>Confederate</span></div><div class="bars" id="nbars"></div></div>
 <div><h3>Every ship</h3><div class="ctl"><input id="nq" type="search" placeholder="Ship name" aria-label="Search ships"><select id="nside" aria-label="Side"><option value="">Both sides</option><option value="U">Union</option><option value="C">Confederate</option></select></div><ul class="mh-l reglist" id="nlist"></ul></div></div>
-<h3 class="mt-l">From the Navy Official Records</h3><div id="nvor"><p class="loading">Loading…</p></div>
+<p class="mt-m"><button id="nvmap">Show ships at sea on the war map</button> <span class="note">1,076 positions from the Navy records, shown for the two weeks after each one is reported.</span></p><h3 class="mt-l">From the Navy Official Records</h3><div id="nvor"><p class="loading">Loading…</p></div>
 <h3 class="mt-l">The Union Navy, year by year</h3><p class="note">Ships in commission on January 1, and ships lost in action, from Eicher’s <i>Civil War High Commands</i>.</p><div id="nship"></div>
 <h3 class="mt-l">Killed and wounded aboard ship</h3><p class="note">Losses in action on Union and Confederate vessels, from Fox’s <i>Regimental Losses</i> (1898). Fox’s Confederate list covers only the best-documented fights.</p><div class="keys2"><span><i class="bg-u"></i>Union</span><span><i class="bg-c"></i>Confederate</span></div><div id="nloss"></div>
 </div></section>
@@ -855,7 +855,7 @@ function tick(ts){if(!S.playing)return;const dt=lastTs?Math.min(100,ts-lastTs):1
 function play(on){S.playing=on;$('play').setAttribute('aria-pressed',on);$('play').textContent=on?'Pause':'Play';cancelAnimationFrame(raf);lastTs=0;
   if(!on)syncHash();if(on){if(S.t>=END-1)S.t=START;if(S.view==='campaigns'&&S.camp!=null&&S.t>=CAMPS[S.camp][3]+13)S.t=CAMPS[S.camp][2]-3;raf=requestAnimationFrame(tick)}}
 $('play').onclick=()=>play(!S.playing);
-function update(quiet){const t=Math.floor(S.t);$('date').firstChild.nodeValue=dstr(t);draw();cursor();if(!S.playing)syncHash();
+function update(quiet){const t=Math.floor(S.t);if(S.view==='war')dayDeb();$('date').firstChild.nodeValue=dstr(t);draw();cursor();if(!S.playing)syncHash();
   if(t!==shownDay||!quiet){shownDay=t;if(S.view==='war')ticker();if(S.view==='campaigns')campNow();if(S.view==='regiments')note(S.regs.map(ri=>{const tr=route(ri),p=posAt(tr,S.t);return p?EVX(tr[p[1]][3])[3]:tr.length&&S.t<tr[0][0]?'not yet in action':'—'}).join(' · '))}}
 function ticker(){const t=S.t,act=[];let tot=0;
   for(let i=0;i<EV.length;i++){const e=EV[i];if(e[0]>t)break;if(!S.filt[grp(e)]||!gOK(e))continue;tot++;if(e[1]>=t-6)act.push(i)}
@@ -1470,7 +1470,7 @@ const orNavy=()=>orLoad('navy','or/navy.json?v=1');
 const NVF=['Kind','Class','Rate','Tonnage','Dimensions','Battery','Acquired','Cost','Disposition','Remarks'];
 function nvShip(x){return`<dl>${NVF.map((f,i)=>x[i+1]?`<dt>${f}</dt><dd>${esc(String(x[i+1]).replace(/\.$/,''))}</dd>`:'').join('')}</dl><p class="note">“Statistical data of Union ships”, <i>Official Records of the Union and Confederate Navies</i>, Series II, Vol. 1. Figures are as printed; some OCR damage to fractions may remain.</p>`}
 Object.assign(ORV,{async navy(el){const N=await orNavy();if(!N){el.innerHTML='<p class="note">Could not load.</p>';return}
-  S.nvt??='ev';const T=[['ev','Principal events'],['cap','Captures'],['pos','Positions at sea'],['cmd','Squadrons'],['lists','Squadron lists'],['ships','Union ships']];
+  S.nvt??='ev';const T=[['ev','Principal events'],['cap','Captures'],['cmd','Squadrons'],['lists','Squadron lists'],['ships','Union ships']];
   const yr=S.nvy||'',q=(S.nvq||'').toLowerCase(),M=s=>!q||s.toLowerCase().includes(q);
   let body='';
   if(S.nvt==='ev'){const L=N.ev.filter(e=>(!yr||e[0].startsWith(yr))&&M(e[2]+' '+e[6].join(' '))).sort((a,b)=>a[0].localeCompare(b[0]));
@@ -1690,7 +1690,7 @@ let CSAIX=null;function unitsView(){kindsChart();if(!CSAIX)csaIdx().then(I=>{if(
 /* ---------- navy ---------- */
 function navShips(){const el=$('nship'),n=FOXT.ns;if(!el||el.dataset.done||!n)return;el.dataset.done=1;const mx=Math.max(...n.inCommission);
   el.innerHTML=`<div class="bars">${n.years.map((y,i)=>`<div class="nocur bar"><span class="nm">${y}</span><span class="tr"><i style="width:${n.inCommission[i]/mx*100}%;background:var(--u)"></i></span><span class="v">${fmt(n.inCommission[i])}${n.lostAction[i]?` <span class="note">· ${n.lostAction[i]} lost in action</span>`:''}</span></div>`).join('')}</div><p class="note">The fleet grew sevenfold by 1865, then ${fmt(n.decom[4])} ships were decommissioned in 1865 alone.</p>`}
-function navyView(){navShips();{const el=$('nvor');if(el&&!el.dataset.done){el.dataset.done=1;ORV.navy(el)}}if(!$('nloss').dataset.done&&FOXT.nv.length){$('nloss').dataset.done=1;$('nloss').innerHTML=navTable(FOXT.nv.slice().sort((a,b)=>(b[8]||0)-(a[8]||0)))}const q=$('nq').value.trim().toLowerCase(),sd=$('nside').value;const L=SHIPS.map((s,i)=>[s,i]).filter(([s])=>(!sd||s[2]===sd)&&(!q||s[0].toLowerCase().includes(q))).sort((a,b)=>b[0][6].length-a[0][6].length);
+function navyView(){navShips();$('nvmap').onclick=()=>{S.nvp=true;$('gnvp').checked=true;location.hash='#war'};{const el=$('nvor');if(el&&!el.dataset.done){el.dataset.done=1;ORV.navy(el)}}if(!$('nloss').dataset.done&&FOXT.nv.length){$('nloss').dataset.done=1;$('nloss').innerHTML=navTable(FOXT.nv.slice().sort((a,b)=>(b[8]||0)-(a[8]||0)))}const q=$('nq').value.trim().toLowerCase(),sd=$('nside').value;const L=SHIPS.map((s,i)=>[s,i]).filter(([s])=>(!sd||s[2]===sd)&&(!q||s[0].toLowerCase().includes(q))).sort((a,b)=>b[0][6].length-a[0][6].length);
   $('nlist').innerHTML=L.map(([s,i])=>`<li><a href="#ship-${i}" style="color:var(--${s[2]==='U'?'u':'c'})">${esc(s[0])}</a><span>${s[6].length} battle${s[6].length===1?'':'s'}</span></li>`).join('');
   if($('nmap').dataset.done!==mvKey()){$('nmap').dataset.done=mvKey();const cnt={};SHIPS.forEach(s=>s[6].forEach(c=>{const o=cnt[c]??={U:0,C:0};o[s[2]]++}));const ids=Object.keys(cnt).filter(c=>NPS[c]);
     $('nfigs').innerHTML=[[SHIPS.length,'ships in the collection'],[SHIPS.filter(s=>s[2]==='U').length,'Union'],[SHIPS.filter(s=>s[2]==='C').length,'Confederate'],[ids.length,'principal battles with ships']].map(([b,s])=>`<div class="fig2"><b>${fmt(b)}</b><span>${s}</span></div>`).join('');
@@ -2157,16 +2157,18 @@ new MutationObserver(()=>{for(const li of document.querySelectorAll(FOC)){if(!li
 document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches?.(FOC)&&!ev.target.closest('#gres')){ev.preventDefault();ev.target.click()}});
 
 /* ---------- views ---------- */
-const SECT=[['map','Map','war',[['war','The war, day by day'],['day','On this day'],['stories','Stories']]],
- ['battles','Battles and campaigns','battles',[['battles','Principal battles'],['events','Every event'],['campaigns','Campaigns on the map']]],
+const SECT=[['map','Map','war',[['war','The war, day by day'],['stories','Stories']]],
+ ['battles','Battles and campaigns','battles',[['battles','Battles and events'],['campaigns','Campaigns on the map']]],
  ['units','Units','units',[['units','All units'],['find',"Find a soldier's regiment"],['regiments','Trace on the map']]],
  ['people','People','people',[['people','Commanders and generals']]],
  ['navy','Navy','navy',[['navy','The war on the water']]],
  ['analysis','Analysis','losses',[['losses','The cost of the war'],['patterns','Who won, and why'],['states','Where the fighting was'],['rails','Railroads'],['sources','How sure are we?'],['preserve','Battlefields today']]],
  ['data','Sources and data','records',[['records','Official Records'],['atlas','Atlas'],['dyer',"Dyer's army tables"],['library','Data library'],['about','How this was built']]]];
-const SECOF={},VNAME={};for(const[k,,,L]of SECT)for(const[v,n]of L){SECOF[v]=k;VNAME[v]=n}
+const STACK={analysis:['losses','patterns','states','rails','sources','preserve'],battles:['battles','events']};
+const SECOF={day:'map',events:'battles'},VNAME={day:'On this day',events:'Every recorded event'};for(const[k,,,L]of SECT)for(const[v,n]of L){SECOF[v]=k;VNAME[v]=n}
 const VALIAS={map:'war',analysis:'losses',data:'records',home:'war'};
 $('secnav').innerHTML=SECT.map(([k,n,v],i)=>`<a href="#${v}" data-sec="${k}">${n}</a>`).join('')+'<a href="../revolutionarywar/">The Revolutionary War →</a>';
+function stackOf(v){const L=STACK[SECOF[v]];return L&&L.includes(v)?L:null}
 function subnav(v,ent){const k=SECOF[v],el=$('subnav');const S0=SECT.find(x=>x[0]===k);if(!S0||(S0[3].length<2&&!ent)){el.hidden=true;return}el.hidden=false;$('subt').textContent=S0[1];
  $('subb').innerHTML=S0[3].map(([w,n])=>`<a href="#${w}"${!ent&&w===v?' aria-current="page"':''}>${esc(n)}</a>`).join('')}
 const VIEWS=['war','stories','campaigns','regiments','battles','units','people','navy','sources','patterns','preserve','events','day','find','rails','states','losses','dyer','atlas','records','library','about'];
@@ -2182,12 +2184,12 @@ function route_(keep){{const a=VALIAS[location.hash.slice(1).toLowerCase()];if(a
   S.view=m?(m[1]==='story'?'story':'page'):VIEWS.includes(base)?base:'war';const nv=m?({battle:'battles',compare:'battles',rcmp:'regiments',person:'people',unit:'units',ship:'navy',story:'stories'})[m[1]]:S.view;
   for(const a of document.querySelectorAll('#secnav a[data-sec]')){if(a.dataset.sec===SECOF[nv])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}subnav(nv,!!m);
   const map=MAPV.includes(S.view);$('stage').hidden=!map;$('v-page').hidden=S.view!=='page';
-  for(const v of LISTV)$('v-'+v).hidden=S.view!==v;
+  const SL=stackOf(S.view)||[S.view];if(keep!==true)S.scrollV=S.view;for(const v of LISTV)$('v-'+v).hidden=!SL.includes(v)&&!(v==='day'&&S.view==='war');
   $('warside').hidden=S.view!=='war';$('campside').hidden=S.view!=='campaigns';$('regside').hidden=S.view!=='regiments';$('storyside').hidden=S.view!=='story';document.body.classList.toggle('story',S.view==='story');
   if(S.view!=='story'){S.mvf=null;SMARK=[];S.jr=null}
   if(!EV.length)return;
-  if(!MORE&&needX(S.view)){if(S.view==='page')$('v-page').innerHTML='<div class="wrap"><p class="loading">Loading…</p></div>';if(S.view==='story')$('storyside').innerHTML='<p class="loading">Loading the story…</p>';return}
-  if(!LAZYOK&&LAZYV.includes(S.view)){lazyLoad().then(()=>route_(true));if(S.view==='page')$('v-page').innerHTML='<div class="wrap"><p class="loading">Loading…</p></div>';return}
+  if(!MORE&&SL.some(needX)){if(S.view==='page')$('v-page').innerHTML='<div class="wrap"><p class="loading">Loading…</p></div>';if(S.view==='story')$('storyside').innerHTML='<p class="loading">Loading the story…</p>';return}
+  if(!LAZYOK&&SL.some(v=>LAZYV.includes(v))){lazyLoad().then(()=>route_(true));if(S.view==='page')$('v-page').innerHTML='<div class="wrap"><p class="loading">Loading…</p></div>';return}
   if(S.playing&&keep!==true)play(false);
   let tk=null;if(S.tok){S.formTok=null;tk=applyTokens(S.tok);S.tok=null}
   if(map){if(S.view==='story'){$('detail').hidden=true;S.pick=null}else if(keep!==true){$('detail').hidden=true;S.pick=null;if(S.view!=='campaigns'||S.camp==null){if(S.view!=='regiments'||!S.regs.length){$('zoom').value='all';setVB(ZOOMS.all)}}}
@@ -2199,10 +2201,14 @@ function route_(keep){{const a=VALIAS[location.hash.slice(1).toLowerCase()];if(a
     size();update();if(S.view==='war'){if(S.pendPick!=null){pick(S.pendPick);S.pendPick=null}if(S.pendTour){const f=S.pendTour;S.pendTour=null;f()}if(tk&&tk.p!=null&&EV[tk.p])pick(tk.p)}
     if(tk&&tk.z&&S.view!=='story'){$('zoom').value=tk.z;if(tk.z==='fit')fitSel();else setVB(ZOOMS[tk.z])}}
   if(m&&S.view==='page'){const id=m[2];if(m[1]==='battle')battlePage(id.toUpperCase());else if(m[1]==='compare'){const q=id.split('-');comparePage(q[0].toUpperCase(),(q[1]||'').toUpperCase())}else if(m[1]==='rcmp'){const q=id.split('-');regCompare(+q[0],+q[1])}else if(m[1]==='person')personPage(id);else if(m[1]==='unit')unitPage(id);else shipPage(id)}
+  if(SL.length>1)for(const v of SL)if(v!==S.view)VINIT[v]();if(S.view==='war')dayDeb(true);
   if(S.view==='stories')storiesView();if(S.view==='battles')battlesView();if(S.view==='units')unitsView();if(S.view==='people')peopleView();if(S.view==='navy')navyView();if(S.view==='sources')sourcesView();if(S.view==='patterns')patternsView();if(S.view==='preserve')preserveView();
   if(S.view==='events')evFilter();if(S.view==='find')findView();if(S.view==='rails')railView();if(S.view==='day'){if(raw==='day'){S.t=todayT();S.dayToday=true}dayView()}if(S.view==='states'){stView();stBars();ctyWar()}if(S.view==='losses')lossView();if(S.view==='dyer')dyerView();if(S.view==='atlas')atlasView();if(S.view==='records')recordsView();if(S.view==='about')about();if(S.view==='library')libView();
   if(S.formTok&&FORMV[S.view]){const F=S.formTok;S.formTok=null;applyForm(S.view,F)}if(S.stTok&&S.view==='states'){const b=$('s-'+S.stTok);S.stTok=null;if(b)b.click()}
-  if(keep!==true)scrollTo({top:0});if(S.view==='story')storyScroll(true);syncHash();setTimeout(pageTitle,0)}
+  if(S.scrollV===S.view&&(LAZYOK||!SL.some(v=>LAZYV.includes(v)))){S.scrollV=null;if(SL.length>1&&SL[0]!==S.view)setTimeout(()=>{const el=$('v-'+S.view);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-56})},60);else scrollTo({top:0})}if(S.view==='story')storyScroll(true);syncHash();setTimeout(pageTitle,0)}
+const VINIT={battles:battlesView,events:evFilter,losses:lossView,patterns:patternsView,states:()=>{stView();stBars();ctyWar()},rails:railView,sources:sourcesView,preserve:preserveView};
+/* On this day sits under the war map and follows its date */
+let DDT=0;function dayDeb(now){clearTimeout(DDT);if(S.view!=='war'||S.playing)return;DDT=setTimeout(()=>{if(S.view==='war'&&!S.playing&&typeof SIDE!=='undefined'&&SIDE&&SIDE.chron)dayView()},now?0:700)}
 /* the tab title follows the view, so bookmarks and history read sensibly */
 const TITLE0=document.title;new MutationObserver(()=>{if(S.view==='page')pageTitle()}).observe($('v-page'),{childList:true});function pageTitle(){const base='The Civil War, day by day';let h='';
   if(S.view==='story')h=$('storyside')?.querySelector('h2')?.textContent;else if(S.view==='page')h=document.querySelector('#v-page h2, #v-page h1')?.textContent;else if(S.view!=='war'){h=VNAME[S.view]}
@@ -2273,7 +2279,7 @@ function todayT(){const n=new Date(),md=String(n.getMonth()+1).padStart(2,'0')+'
     const sc=BL().filter(b=>d2t(b.s)<=t&&d2t(b.e)>=t).length*1000+EV.filter(e=>gOK(e)&&e[0]<=t&&e[1]>=t).length;if(sc>bs){bs=sc;best=t}}
   return best??START}
 const ISO=t=>new Date(T0+Math.floor(t)*DAY).toISOString().slice(0,10);
-function dayView(){const t=Math.max(0,Math.min(1825,Math.floor(S.t))),iso=ISO(t);corDay(iso);{const n=new Date(),md=String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'),el=$('dtoday');el.hidden=!(S.dayToday&&iso.slice(5)===md);if(!el.hidden)el.textContent=`Today is ${n.toLocaleDateString('en-US',{month:'long',day:'numeric'})}. This is the same date in ${iso.slice(0,4)}, the war year with the most under way on it; the other years are listed below.`;if(iso.slice(5)!==md)S.dayToday=false}$('dpick').value=iso;$('dayh').textContent=dstr(t);
+function dayView(){const t=Math.max(0,Math.min(1825,Math.floor(S.t))),iso=ISO(t);$('dwar').hidden=S.view==='war';if(S.view==='war'){$('date').firstChild.nodeValue=dstr(t);draw();cursor()}corDay(iso);{const n=new Date(),md=String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'),el=$('dtoday');el.hidden=!(S.dayToday&&iso.slice(5)===md);if(!el.hidden)el.textContent=`Today is ${n.toLocaleDateString('en-US',{month:'long',day:'numeric'})}. This is the same date in ${iso.slice(0,4)}, the war year with the most under way on it; the other years are listed below.`;if(iso.slice(5)!==md)S.dayToday=false}$('dpick').value=iso;$('dayh').textContent=dstr(t);
   const L=EV.map((e,i)=>[e,i]).filter(([e])=>gOK(e)&&e[0]<=t&&e[1]>=t).sort((a,b)=>grp(a[0])-grp(b[0])||(b[0][8]?.[3]||0)-(a[0][8]?.[3]||0));
   const starts=L.filter(([e])=>e[0]===t).length,bs=BL().filter(b=>d2t(b.s)<=t&&d2t(b.e)>=t);
   $('dfigs').innerHTML=`<div class="fig2"><b>${fmt(L.length)}</b><span>events under way</span></div><div class="fig2"><b>${fmt(starts)}</b><span>began this day</span></div><div class="fig2"><b>${fmt(bs.length)}</b><span>principal battle${bs.length===1?'':'s'}</span></div>`;
@@ -2286,7 +2292,7 @@ function dayView(){const t=Math.max(0,Math.min(1825,Math.floor(S.t))),iso=ISO(t)
   const md=iso.slice(5);$('dyears').innerHTML=[1861,1862,1863,1864,1865].map(y=>{const tt=d2t(y+'-'+md);if(isNaN(tt))return'';const n=EV.filter(e=>gOK(e)&&e[0]<=tt&&e[1]>=tt).length,b=BL().find(b=>d2t(b.s)<=tt&&d2t(b.e)>=tt);return`<li data-t="${tt}"${tt===t?' aria-current="true"':''}><b>${y}</b><span>${fmt(n)} events${b?' · '+esc(b.name):''}</span></li>`}).join('');
   for(const li of $('dyears').querySelectorAll('li[data-t]'))li.onclick=()=>{S.t=+li.dataset.t;S.dayToday=false;dayView();syncHash()}}
 $('dpick').onchange=e=>{const v=e.target.value;if(/^186[1-5]-/.test(v)){S.t=d2t(v);dayView();syncHash()}};
-$('dprev').onclick=()=>{S.t=Math.max(0,Math.floor(S.t)-1);dayView();syncHash()};$('dnext').onclick=()=>{S.t=Math.min(1825,Math.floor(S.t)+1);dayView();syncHash()};
+$('dprev').onclick=()=>{S.t=Math.max(0,Math.floor(S.t)-1);if(S.view==='war')setT(S.t);dayView();syncHash()};$('dnext').onclick=()=>{S.t=Math.min(1825,Math.floor(S.t)+1);if(S.view==='war')setT(S.t);dayView();syncHash()};
 $('dwar').onclick=()=>{location.hash='#war'};$('dtodayb').onclick=()=>{S.t=todayT();S.dayToday=true;dayView();syncHash()};$('drand').onclick=()=>{let t,n=0;do{t=START+Math.floor(Math.random()*(END-START));n++}while(n<20&&!EV.some(e=>e[0]<=t&&e[1]>=t&&e[11]));S.t=t;dayView();syncHash()};
 /* ---------- first visit ---------- */
 {let seen=false;try{seen=!!localStorage.getItem('acw-intro')}catch(e){}const done=()=>{$('intro').hidden=true;try{localStorage.setItem('acw-intro','1')}catch(e){}};
