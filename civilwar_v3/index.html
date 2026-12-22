@@ -19,7 +19,7 @@
 --u:light-dark(#1f5fd1,#6fa1ff);--c:light-dark(#9a6a1c,#d8a957);--red:light-dark(#c1121f,#ff5a5f);
 --cat1:light-dark(#0f766e,#2dd4bf);--cat2:light-dark(#b5179e,#f472d0);--cat3:light-dark(#6d28d9,#a78bfa);
 --cat4:light-dark(#4d7c0f,#a3e635);--cat5:light-dark(#9a3412,#fb923c);--cat6:light-dark(#0e7490,#67e8f9);--neu:light-dark(#4b5568,#a3adbf);
---card:light-dark(#f7f9fc,#121b2d)}
+--card:light-dark(#f7f9fc,#121b2d);--sk:light-dark(#e07a1f,#f4a259);--ex:light-dark(#6b7f8e,#9fb2c0);--inc:light-dark(#8d99ae,#7d889c);}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Serif 4",Georgia,serif}
 h1,h2,h3,.ui,button,select,input,th,.tabs,.stat b{font-family:"Libre Franklin",system-ui,sans-serif}
@@ -35,8 +35,6 @@ header p{margin:0;max-width:820px;opacity:.9}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--hl)}
 main{padding:16px 20px 40px;max-width:1500px;margin:0 auto}
 .view{display:none}.view.on{display:block}
-#mapwrap{display:grid;grid-template-columns:1fr 380px;gap:16px}
-@media(max-width:1000px){#mapwrap{grid-template-columns:1fr}}
 #map{width:100%;height:auto;display:block;background:var(--bg)}
 .state{fill:var(--land);stroke:var(--line);stroke-width:.6}
 .state.sec{fill:light-dark(#f3ebdc,#2a2416)}
@@ -54,7 +52,6 @@ input[type=search]{cursor:text;min-width:240px}
 .legend label{display:flex;align-items:center;gap:5px;cursor:pointer}
 .sw{width:11px;height:11px;border-radius:50%;display:inline-block}
 .ln{width:18px;height:3px;display:inline-block;border-radius:2px}
-#panel{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:16px;max-height:80vh;overflow:auto;position:sticky;top:56px}
 #panel h2{margin:0 0 4px;font-size:21px;line-height:1.2}
 .meta{font:500 13px "Libre Franklin";color:var(--mute)}
 .pill{display:inline-block;font:700 11px "Libre Franklin";text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:10px;background:var(--blue2);color:var(--ink);margin:0 4px 4px 0}
@@ -80,6 +77,34 @@ tr:hover td{background:var(--card)}
 #drawer.on{transform:none}#drawer .x{float:right}
 footer{padding:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 #tip{position:fixed;pointer-events:none;background:var(--blue);color:#fff;font:500 12px "Libre Franklin";padding:5px 8px;border-radius:5px;display:none;z-index:30;max-width:280px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px}@media(max-width:1000px){.stage{grid-template-columns:1fr}}
+.dhead{display:grid;gap:8px;margin-bottom:8px}
+.bigdate{font:800 30px/1 "Libre Franklin",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bigdate small{display:block;font-size:15px;font-weight:600;color:var(--mute);margin-top:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.mapbox{position:relative;width:100%;aspect-ratio:975/610}
+.mapbox svg,.mapbox canvas{position:absolute;inset:0;width:100%;height:100%}
+#ncv{pointer-events:none}
+.mapbox .st{fill:var(--land);stroke:var(--line);stroke-width:.8;vector-effect:non-scaling-stroke}
+.mapbox .st.sec{fill:light-dark(#f3ebdc,#2a2416)}
+#cv{cursor:pointer;outline:none}
+.tipb{position:absolute;pointer-events:none;background:var(--blue);color:#fff;font:500 12px "Libre Franklin";padding:5px 8px;border-radius:5px;max-width:280px;z-index:3}
+#hist{width:100%;height:70px;display:block;cursor:pointer;touch-action:none;margin-top:10px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 14px "Libre Franklin";color:var(--mute);align-items:center;margin-top:8px}
+.keys label{display:flex;align-items:center;gap:2px;cursor:pointer}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.keys i.ring{background:none;border:2px solid}.ring-ink{border-color:var(--ink)!important}.ring-sk{border-color:var(--sk)!important}
+.keys .full{flex-basis:100%;font-size:13px}
+.keys.mt{margin-top:4px}
+.note{color:var(--mute)}.fs-s{font-size:13px;margin:4px 0}
+.warside .panel{border-top:4px solid var(--blue);padding-top:10px;margin-bottom:22px}
+.warside .panel h3{font:800 20px "Libre Franklin";margin:0 0 6px}
+#panel{max-height:none}
+.ticker{list-style:none;margin:8px 0 0;padding:0}
+.ticker li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.ticker li:hover{background:var(--blue2)}
+.ticker i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ticker b{font:600 13px "Libre Franklin",sans-serif;color:var(--mute);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -96,18 +121,40 @@ footer{padding:20px;border-top:1px solid var(--line);font-size:13px;color:var(--
 </nav>
 <main>
 <section class="view on" id="v-map">
-  <div class="ctrl">
-    <button class="btn" id="play">▶ Play</button>
-    <span class="date" id="date"></span>
-    <input type="range" id="slider" min="0" max="1" value="0">
-    <select id="chap"><option value="">All chapters</option></select>
-    <label class="ui" style="font-size:13px"><input type="checkbox" id="showmv" checked> Movements</label>
+ <div class="stage">
+  <div class="mapcol">
+   <div class="dhead">
+    <div class="bigdate" id="date">April 12, 1861<small id="dnote">Loading…</small></div>
+    <div class="ctl">
+     <button class="btn" id="play" aria-pressed="false">Play</button>
+     <select id="zoom" aria-label="Map area"><option value="all">Whole country</option><option value="sc">Charleston Harbor</option><option value="carolina">The Carolinas and Georgia</option><option value="gulf">Gulf coast and Florida</option><option value="pens">Pensacola Bay</option><option value="tx">Texas</option><option value="sw">New Mexico and Arizona</option><option value="ark">Arkansas and Indian Territory</option></select>
+     <select id="speed" aria-label="Speed"><option value="1">1 day/sec</option><option value="3" selected>3 days/sec</option><option value="7">1 week/sec</option><option value="30">1 month/sec</option></select>
+     <select id="chap" aria-label="Chapter"><option value="">All chapters</option></select>
+    </div>
+   </div>
+   <div class="mapbox" id="mapbox"><svg id="base" viewBox="0 0 975 610" aria-hidden="true"></svg><canvas id="ncv" aria-hidden="true"></canvas><canvas id="cv" tabindex="0" aria-label="Map of events. Click a point for details; arrow keys step a week; space plays."></canvas><div id="mvtip" class="tipb" hidden></div></div>
+   <canvas id="hist" tabindex="0" role="slider" aria-label="Date. Bars show events per week; click or drag to move in time"></canvas>
+   <div class="keys" id="mvkey"></div>
+   <p class="note fs-s">Drag along this chart to move through the crisis; each bar is one week of events. Arrow keys step a week, space plays.</p>
+   <div class="keys">
+    <label><input type="checkbox" id="f0" checked><i style="background:var(--red)"></i>Fighting and bombardment</label>
+    <label><input type="checkbox" id="f1" checked><i style="background:var(--sk)"></i>Seizures and surrenders</label>
+    <label><input type="checkbox" id="f2" checked><i style="background:var(--ex)"></i>Orders, negotiations, expeditions</label>
+    <span><i class="ring ring-ink"></i>Key event (four or more reports)</span><span><i class="ring ring-sk"></i>Approximate position</span>
+   </div>
+   <div class="keys mt">
+    <label><input type="checkbox" id="gmv" checked> Troop and officer movements</label>
+    <label><input type="checkbox" id="gnv" checked> Ships</label>
+    <label><input type="checkbox" id="grr" checked> Railroads and rivers, 1861</label>
+    <label><input type="checkbox" id="grail" checked> Moves follow the railroads</label>
+    <label><input type="checkbox" id="gsure"> Fade guessed positions</label>
+   </div>
   </div>
-  <div class="legend" id="legend"></div>
-  <div id="mapwrap">
-    <svg id="map" viewBox="0 0 975 610" role="img" aria-label="Map of events"></svg>
-    <aside id="panel"><div class="meta">Click a dot on the map, or press Play to watch the crisis unfold. Scroll or pinch to zoom (Charleston Harbor and Pensacola are crowded). Faded dots happened earlier; lines are troop, officer and ship movements under way in the last two weeks.</div><div id="recent"></div></aside>
-  </div>
+  <aside class="warside">
+   <div class="panel" id="panel" hidden></div>
+   <div class="panel" id="weekp"><h3>Under way this week</h3><ul class="ticker" id="ticker"></ul></div>
+  </aside>
+ </div>
 </section>
 <section class="view" id="v-events"><div class="tblbar"><input type="search" placeholder="Search events…" data-t="events"><select id="evcat"><option value="">All categories</option></select><span class="count"></span></div><div class="tw"></div></section>
 <section class="view" id="v-officers"><div class="tblbar"><input type="search" placeholder="Search people…" data-t="officers"><select id="pside"><option value="">Both sides</option><option value="U">Union</option><option value="C">Confederate / state</option><option value="O">Civilian / other</option></select><span class="count"></span></div><div class="tw"></div></section>
@@ -137,7 +184,7 @@ footer{padding:20px;border-top:1px solid var(--line);font-size:13px;color:var(--
 <script>
 const CAT={combat:['Combat','var(--red)'],bloodless_seizure:['Seizure','var(--cat5)'],capitulation:['Surrender','var(--cat2)'],negotiation:['Negotiation','var(--cat3)'],logistical:['Logistics','var(--cat6)'],political:['Political','var(--cat4)'],operation:['Operation','var(--neu)']};
 const SECEDED=['South Carolina','Mississippi','Florida','Alabama','Georgia','Louisiana','Texas','Virginia','Arkansas','North Carolina','Tennessee'];
-let D,proj,days=[],dayIdx=0,timer=null,catOn=new Set(Object.keys(CAT)),sel=null;
+let D;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sideOf=s=>!s?'O':/^USA$|^USA[^-]|^US_/.test(s)&&!/CSA|STATE/.test(s)?'U':/CSA|STATE/.test(s)?'C':s.startsWith('USA')?'U':'O';
 const sideName={U:'Union',C:'Confederate / state',O:'Other'};
@@ -165,56 +212,146 @@ function init(){
 function show(v){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const h=new URLSearchParams(location.hash.slice(1));h.set('tab',v);history.replaceState(null,'','#'+h)}
 function route(){const h=new URLSearchParams(location.hash.slice(1));if(h.get('tab'))show(h.get('tab'));for(const k of['event','person','unit','loc','vessel','naval','doc'])if(h.get(k)){openRec(k,h.get(k),true)}}
 
-/* ---------- map ---------- */
+/* ---------- map (same drawing model as /civilwar: canvas over SVG states, continuous time) ---------- */
+const DAY=864e5,T0=Date.UTC(1860,10,1);
+const d2t=s=>{if(!s)return null;const m=String(s).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/);if(!m)return null;return(Date.UTC(+m[1],+m[2]-1,m[3]?+m[3]:15)-T0)/DAY};
+const dstr=t=>new Date(T0+Math.floor(t)*DAY).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+const dshort=t=>new Date(T0+Math.floor(t)*DAY).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const hav=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 7918*Math.asin(Math.sqrt(x))};
+const S={t:d2t('1861-04-12'),playing:false,fade:30,filt:[true,true,true],mv:true,nv:true,rr:true,rail:true,sure:false,pick:null,chap:''};
+const ZOOMS={all:[0,0,975,610]};const ZB={sc:[[-80.25,32.55],[-79.6,32.95]],carolina:[[-85.5,30.5],[-75.5,36.8]],gulf:[[-98,24.3],[-79.8,31.8]],pens:[[-87.6,30.25],[-86.9,30.55]],tx:[[-106.7,25.8],[-93.5,36.6]],sw:[[-114.8,31.2],[-103,37.2]],ark:[[-100.2,33],[-89.6,37.2]]};
+const GROUPC=()=>[COL.r,COL.s,COL.e];
+let proj,cv,ctx,W=0,H=0,K=1,DPR=1,VB=[0,0,975,610],VBA=0,NET=null,NETP=null,NADJ,NGRID,RAILC=new Map(),stFeat,COL={},EVM=[],MOVERS=[],HB=null,START=0,END=1,LBOX=[],HITS=[],raf=0,lastTs=0,shownDay=-1,RZ=1;
+const X=p=>(p[0]-VB[0])*K,Y=p=>(p[1]-VB[1])*K;
+const rc=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#888';
+function colors(){const probe=document.createElement('span');document.body.appendChild(probe);const get=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+  COL={r:get('--red'),s:get('--sk'),e:get('--ex'),u:get('--u'),c:get('--c'),ink:get('--ink'),bg:get('--bg'),hl:get('--hl'),mute:get('--mute'),inc:get('--inc'),line:get('--line')};probe.remove()}
+const grp=e=>e.category==='combat'||/bombard|engage|skirmish|siege/.test(e.event_type||'')?0:(e.category==='bloodless_seizure'||e.category==='capitulation'||/seiz|surrender|capture|evacua|occupa/.test(e.event_type||''))?1:2;
+const num0=v=>{const m=String(v||'').replace(/,/g,'').match(/\d+/);return m?+m[0]:0};
 function buildMap(){
-  const svg=d3.select('#map'),topo=null;
-  fetch('states.json').then(r=>r.json()).then(t=>{
-    const st=topojson.feature(t,t.objects.states);
-    proj=d3.geoAlbersUsa().scale(1250).translate([487,305]);
-    const path=d3.geoPath(proj);
-    svg.insert('g',':first-child').selectAll('path').data(st.features).join('path').attr('class',d=>'state'+(SECEDED.includes(d.properties.name)?' sec':'')).attr('d',path);
-    const z=svg.append('g').attr('id','gz');z.node().appendChild(svg.select('g').node());z.append('g').attr('id','gmv');z.append('g').attr('id','gev');z.append('g').attr('id','glbl');svg.call(d3.zoom().scaleExtent([1,40]).on('zoom',ev=>{z.attr('transform',ev.transform);const k=ev.transform.k;z.selectAll('circle').attr('r',function(){return (+this.dataset.r)/Math.sqrt(k)}).attr('stroke-width',1/k);z.selectAll('.mv').attr('stroke-width',1.6/Math.sqrt(k));z.selectAll('.lbl').attr('font-size',11/Math.sqrt(k)).attr('stroke-width',3/k)}));
-    const lab=[['Charleston',32.78,-79.93],['Pensacola',30.42,-87.21],['San Antonio',29.42,-98.49],['Santa Fe',35.69,-105.94],['Washington',38.9,-77.03],['New Orleans',29.95,-90.07],['Fort Smith',35.39,-94.4]];
-    d3.select('#glbl').selectAll('text').data(lab).join('text').attr('class','lbl').attr('x',d=>(proj([d[2],d[1]])||[0])[0]+6).attr('y',d=>(proj([d[2],d[1]])||[0,0])[1]-6).text(d=>d[0]);
-    drawMap();
-  });
-  // timeline
-  const all=D.events.flatMap(e=>[e.date_start,e.date_end]).concat(D.moves.flatMap(m=>[m.date_depart,m.date_arrive])).filter(x=>x&&x.length===10&&x>='1860-11-01'&&x<='1861-09-30').sort();
-  for(let t=new Date(all[0]+'T12:00');t<=new Date(all.at(-1)+'T12:00');t.setDate(t.getDate()+1))days.push(t.toISOString().slice(0,10));
-  const sl=$('#slider');sl.max=days.length-1;dayIdx=days.indexOf('1861-04-12');if(dayIdx<0)dayIdx=days.length-1;sl.value=dayIdx;
-  sl.oninput=()=>{dayIdx=+sl.value;drawMap()};
-  $('#play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('#play').textContent='▶ Play';return}if(dayIdx>=days.length-1)dayIdx=0;$('#play').textContent='❚❚ Pause';timer=setInterval(()=>{dayIdx++;if(dayIdx>=days.length){clearInterval(timer);timer=null;$('#play').textContent='▶ Play';dayIdx=days.length-1}sl.value=dayIdx;drawMap()},120)};
+  colors();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{colors();paintNet();draw();drawHist()});
+  /* events -> drawable records */
+  EVM=D.events.filter(e=>e.category!=='operation').map(e=>{const l=L(e.primary_loc_id||(e.locs||[])[0]);const s=d2t(e.date_start);if(s==null||!l||l.lat==null)return null;
+    const loss=['usa_killed','usa_wounded','usa_missing_captured','opp_killed','opp_wounded','opp_missing_captured'].reduce((a,k)=>a+num0(e[k]),0),men=num0(e.usa_strength)+num0(e.opp_strength);
+    const approx=/state_centroid|parent/.test(l.geocode_method||'')||/state|county|approx/.test(l.geocode_precision||'');
+    return{e,s,end:d2t(e.date_end)??s,lat:l.lat,lon:l.lon,g:grp(e),key:(+e.source_count||0)>=4,approx,loss,size:loss?2.6+Math.sqrt(loss)/2.2:men?2.6+Math.sqrt(men)/9:[4.6,4,3][grp(e)]}}).filter(Boolean).sort((a,b)=>a.s-b.s);
+  /* movers: one track per unit / person / ship, stations [arrive, leave, lat, lon, guessed, mode] */
+  const by={};
+  for(const m of D.moves){const a=L(m.from_loc_id),b=L(m.to_loc_id);if(!a||!b||a.lat==null||b.lat==null)continue;let t0=d2t(m.date_depart),t1=d2t(m.date_arrive);if(t0==null&&t1==null)continue;
+    const guess=t0==null||t1==null||(m.date_depart||'').length<10||(m.date_arrive||'').length<10;
+    const sea=/steam|sail|boat|ship/.test(m.mode||'')||m.mover_type==='vessel';if(t0==null)t0=t1-Math.max(1,Math.round(hav([a.lat,a.lon],[b.lat,b.lon])/(sea?150:20)));if(t1==null)t1=t0+Math.max(1,Math.round(hav([a.lat,a.lon],[b.lat,b.lon])/(sea?150:20)));if(t1<t0)t1=t0;
+    const k=m.unit_id||m.person_id||m.vessel_id||m.movement_id;(by[k]??={k,kind:m.vessel_id&&!m.unit_id&&!m.person_id?'ship':m.unit_id?'unit':'person',side:sideOf(m.side),name:m.unit_id?U(m.unit_id)?.designation_normalized:m.person_id?P(m.person_id)?.name_normalized:D.vessels[m.vessel_id]?.name_normalized||m.mover_type,legs:[]}).legs.push({t0,t1,a,b,guess,sea,m})}
+  let ki=0;for(const o of Object.values(by)){o.legs.sort((x,y)=>x.t0-y.t0);const s=[];for(const g of o.legs){const last=s[s.length-1];if(last&&Math.abs(last[2]-g.a.lat)<.01&&Math.abs(last[3]-g.a.lon)<.01)last[1]=Math.max(last[0],g.t0);else s.push([g.t0-1,g.t0,g.a.lat,g.a.lon,g.guess,g.sea,g.m]);s.push([g.t1,g.t1,g.b.lat,g.b.lon,g.guess,g.sea,g.m])}o.s=s;o.n=ki++;MOVERS.push(o)}
+  /* timeline */
+  const all=EVM.map(o=>o.s).concat(MOVERS.flatMap(m=>m.s.map(x=>x[0])));START=Math.max(d2t('1860-11-01'),Math.min(...all))-3;END=Math.min(d2t('1861-09-30'),Math.max(...EVM.map(o=>o.end)))+7;
+  HB=[];for(const o of EVM){const w=Math.floor((o.s-START)/7);if(w<0)continue;(HB[w]??=[0,0,0])[o.g]++}for(let i=0;i<HB.length;i++)HB[i]??=[0,0,0];
+  /* chapters */
   const ch=[...new Set(D.events.map(e=>e.chapter+'|'+(e.chapter_title||'')))].filter(c=>!c.startsWith('undefined')).sort((a,b)=>roman(a)-roman(b));
   $('#chap').innerHTML+=ch.map(c=>{const[k,t]=c.split('|');return`<option value="${k}">Ch. ${k}: ${esc(t.replace(/\s*\(.*$/,''))}</option>`}).join('');
-  $('#chap').onchange=drawMap;$('#showmv').onchange=drawMap;
-  $('#legend').innerHTML=Object.entries(CAT).map(([k,[n,c]])=>`<label><input type="checkbox" checked data-c="${k}"><span class="sw" style="background:${c}"></span>${n}</label>`).join('')+`<span><span class="ln" style="background:var(--u)"></span> Union move</span><span><span class="ln" style="background:var(--c)"></span> Confederate/state move</span>`;
-  document.querySelectorAll('#legend input').forEach(i=>i.onchange=()=>{i.checked?catOn.add(i.dataset.c):catOn.delete(i.dataset.c);drawMap()});
+  /* base map */
+  proj=d3.geoAlbersUsa().scale(1300).translate([487.5,305]);
+  for(const[k,b]of Object.entries(ZB)){const p0=proj(b[0]),p1=proj(b[1]);if(!p0||!p1)continue;let x0=Math.min(p0[0],p1[0]),x1=Math.max(p0[0],p1[0]),y0=Math.min(p0[1],p1[1]),y1=Math.max(p0[1],p1[1]),w=(x1-x0)*1.1,h=(y1-y0)*1.1;if(w/h>975/610)h=w*610/975;else w=h*975/610;ZOOMS[k]=[(x0+x1)/2-w/2,(y0+y1)/2-h/2,w,h]}
+  cv=document.getElementById('cv');ctx=cv.getContext('2d');
+  fetch('states.json').then(r=>r.json()).then(t=>{stFeat=topojson.feature(t,t.objects.states).features;d3.select('#base').selectAll('path').data(stFeat).join('path').attr('class','st').attr('d',d3.geoPath(proj));size()});
+  fetch('net.json').then(r=>r.json()).then(n=>{NET=n;const N=n.g.n;NADJ=N.map(()=>[]);for(const[a,b,m]of n.g.e){NADJ[a].push(b,m);NADJ[b].push(a,m)}NGRID=new Map();N.forEach((p,i)=>{const k=Math.round(p[0]*4)+','+Math.round(p[1]*4);let v=NGRID.get(k);if(!v)NGRID.set(k,v=[]);v.push(i)});
+    const pa=d3.geoPath(proj),Lp=c=>new Path2D(pa({type:'LineString',coordinates:c})||'');NETP={rv:n.rivers.flatMap(r=>r.l).map(Lp),rr:n.rails.map(Lp)};paintNet();draw()}).catch(()=>{});
+  new ResizeObserver(size).observe(document.getElementById('mapbox'));new ResizeObserver(drawHist).observe(document.getElementById('hist'));
+  /* controls */
+  $('#play').onclick=()=>play(!S.playing);
+  $('#zoom').onchange=()=>tweenVB(ZOOMS[$('#zoom').value]||ZOOMS.all);
+  $('#chap').onchange=()=>{S.chap=$('#chap').value;update()};
+  [0,1,2].forEach(g=>$('#f'+g).onchange=()=>{S.filt[g]=$('#f'+g).checked;drawHist();update()});
+  $('#gmv').onchange=()=>{S.mv=$('#gmv').checked;draw()};$('#gnv').onchange=()=>{S.nv=$('#gnv').checked;draw()};$('#grr').onchange=()=>{S.rr=$('#grr').checked;paintNet()};$('#grail').onchange=()=>{S.rail=$('#grail').checked;draw()};$('#gsure').onchange=()=>{S.sure=$('#gsure').checked;draw()};
+  const hc=document.getElementById('hist'),hj=ev=>{const r=hc.getBoundingClientRect();setT(START+(ev.clientX-r.left)/r.width*(END-START))};
+  hc.addEventListener('pointerdown',ev=>{hj(ev);hc.setPointerCapture(ev.pointerId)});hc.addEventListener('pointermove',ev=>{if(ev.buttons)hj(ev)});
+  const keys=ev=>{const k={ArrowRight:7,ArrowUp:7,ArrowLeft:-7,ArrowDown:-7,PageUp:30,PageDown:-30}[ev.key];if(k!=null){ev.preventDefault();setT(S.t+k)}else if(ev.key===' '){ev.preventDefault();play(!S.playing)}};
+  hc.addEventListener('keydown',keys);cv.addEventListener('keydown',keys);
+  cv.addEventListener('mousemove',ev=>{const h=hit(ev),tp=document.getElementById('mvtip');if(!h){tp.hidden=true;return}tp.hidden=false;tp.innerHTML=h.html;const r=cv.getBoundingClientRect();tp.style.left=Math.min(ev.clientX-r.left+12,r.width-290)+'px';tp.style.top=(ev.clientY-r.top+12)+'px'});
+  cv.addEventListener('mouseleave',()=>document.getElementById('mvtip').hidden=true);
+  cv.addEventListener('click',ev=>{const h=hit(ev);if(!h)return;if(h.ev)pickEv(h.ev.e.event_id);else if(h.m)openRec('move',h.m.m.movement_id)});
+  const zq=new URLSearchParams(location.hash.slice(1)).get('zoom');if(zq&&ZOOMS[zq]){$('#zoom').value=zq;setTimeout(()=>setVB(ZOOMS[zq]),0)}
+  update();
 }
-function roman(s){return{I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8}[s.split('|')[0]]||9}
-function xy(locId){const l=L(locId);if(!l||l.lat==null||!proj)return null;return proj([l.lon,l.lat])}
-function drawMap(){
-  if(!proj)return;const day=days[dayIdx];$('#date').textContent=fmt(day);
-  const chap=$('#chap').value;
-  const evs=D.events.filter(e=>e.category!=='operation'&&catOn.has(e.category)&&(!chap||e.chapter===chap)&&e.date_start&&e.date_start.slice(0,10)<=day).map(e=>({e,p:xy(e.primary_loc_id||e.locs[0])})).filter(o=>o.p);
-  const recentStart=new Date(day+'T12:00');recentStart.setDate(recentStart.getDate()-14);const rs=recentStart.toISOString().slice(0,10);
-  d3.select('#gev').selectAll('circle').data(evs,o=>o.e.event_id).join('circle').attr('class',o=>'ev'+((o.e.date_end||o.e.date_start)<rs?' old':'')+(sel===o.e.event_id?' sel':''))
-    .attr('cx',o=>o.p[0]+jit(o.e.event_id)).attr('cy',o=>o.p[1]+jit(o.e.event_id+'y')).attr('data-r',o=>o.e.category==='combat'?8:5.5).attr('r',function(o){const k=d3.zoomTransform(document.getElementById('map')).k;return(o.e.category==='combat'?8:5.5)/Math.sqrt(k)}).attr('fill',o=>CAT[o.e.category]?.[1]||'var(--neu)')
-    .on('click',(ev,o)=>{sel=o.e.event_id;showEvent(o.e,$('#panel'));drawMap()}).on('mousemove',(ev,o)=>tip(ev,`<b>${esc(o.e.name_normalized)}</b><br>${range(o.e.date_start,o.e.date_end)}`)).on('mouseleave',()=>tip());
-  const mv=$('#showmv').checked?D.moves.filter(m=>{const a=m.date_depart||m.date_arrive,b=m.date_arrive||m.date_depart;return a&&a.length===10&&a<=day&&(b.length===10?b:a)>=rs}).map(m=>({m,a:xy(m.from_loc_id),b:xy(m.to_loc_id)})).filter(o=>o.a&&o.b&&(o.a[0]!==o.b[0]||o.a[1]!==o.b[1])):[];
-  d3.select('#gmv').selectAll('path').data(mv,o=>o.m.movement_id).join('path').attr('class',o=>'mv '+({U:'u',C:'c'}[sideOf(o.m.side)]||'o'))
-    .attr('d',o=>{const[x1,y1]=o.a,[x2,y2]=o.b,dx=x2-x1,dy=y2-y1,r=Math.hypot(dx,dy)*.8;return`M${x1},${y1}A${r},${r} 0 0,1 ${x2},${y2}`})
-    .on('mousemove',(ev,o)=>tip(ev,moveLabel(o.m))).on('mouseleave',()=>tip()).on('click',(ev,o)=>openRec('move',o.m.movement_id)).style('cursor','pointer');
-  if(!sel){const rec=evs.filter(o=>(o.e.date_end||o.e.date_start)>=rs).sort((a,b)=>b.e.date_start.localeCompare(a.e.date_start)).slice(0,12);
-    $('#recent').innerHTML=rec.length?`<h3 class="ui" style="font-size:14px;margin:14px 0 6px">In the last two weeks</h3>`+rec.map(o=>`<div style="margin-bottom:8px;font-size:14px"><span class="sw" style="background:${CAT[o.e.category][1]}"></span> ${evl(o.e.event_id)}<br><span class="meta">${range(o.e.date_start,o.e.date_end)}</span></div>`).join(''):''}
-}
-function jit(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return((h%7)-3)*1.2}
-function moveLabel(m){const who=m.unit_id?U(m.unit_id)?.designation_normalized:m.person_id?P(m.person_id)?.name_normalized:m.vessel_id?D.vessels[m.vessel_id]?.name_normalized:m.mover_type;return`<b>${esc(who||'')}</b><br>${esc(L(m.from_loc_id)?.name_normalized||'')} → ${esc(L(m.to_loc_id)?.name_normalized||'')}<br>${range(m.date_depart,m.date_arrive)}`}
-function tip(ev,h){const t=$('#tip');if(!ev){t.style.display='none';return}t.innerHTML=h;t.style.display='block';t.style.left=Math.min(ev.clientX+12,innerWidth-290)+'px';t.style.top=(ev.clientY+12)+'px'}
+function roman(s){return{I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8}[String(s).split('|')[0]]||9}
+function size(){const r=document.getElementById('mapbox').getBoundingClientRect();if(!r.width||!cv)return;DPR=devicePixelRatio||1;W=r.width;H=r.height;K=W/VB[2];cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);paintNet();draw()}
+function setVB(v){VB=v.slice();document.getElementById('base').setAttribute('viewBox',VB.join(' '));size()}
+function tweenVB(to){cancelAnimationFrame(VBA);const from=VB.slice();if(matchMedia('(prefers-reduced-motion: reduce)').matches){setVB(to);return}const t0=performance.now();
+  const f=now=>{const k=Math.min(1,(now-t0)/750),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;setVB(from.map((v,i)=>v+(to[i]-v)*e));if(k<1)VBA=requestAnimationFrame(f)};VBA=requestAnimationFrame(f)}
+function paintNet(){const c=document.getElementById('ncv');if(!c||!W)return;c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);const g=c.getContext('2d');g.setTransform(DPR*K,0,0,DPR*K,-VB[0]*K*DPR,-VB[1]*K*DPR);
+  if(S.rr&&NETP){g.lineCap='round';g.strokeStyle=COL.u;g.globalAlpha=.55;g.lineWidth=1.1/K;for(const p of NETP.rv)g.stroke(p);g.strokeStyle=COL.mute;g.globalAlpha=.5;g.lineWidth=.7/K;g.setLineDash([3/K,2/K]);for(const p of NETP.rr)g.stroke(p);g.setLineDash([]);g.globalAlpha=1}}
+/* rail routing, as on /civilwar */
+function nearNode(lat,lon){const N=NET.g.n,gx=Math.round(lon*4),gy=Math.round(lat*4);let best=-1,bd=25;for(let x=gx-1;x<=gx+1;x++)for(let y=gy-1;y<=gy+1;y++)for(const i of NGRID.get(x+','+y)||[]){const d=hav([lat,lon],[N[i][1],N[i][0]]);if(d<bd){bd=d;best=i}}return best}
+function railPath(la,lo,lb,mb){const d=hav([la,lo],[lb,mb]);if(d<60)return null;const s=nearNode(la,lo),t=nearNode(lb,mb);if(s<0||t<0||s===t)return null;
+  const lim=1.5*d+40,dist=new Map([[s,0]]),prev=new Map(),Hp=[[0,s]];const push=x=>{Hp.push(x);let i=Hp.length-1;while(i){const p=(i-1)>>1;if(Hp[p][0]<=Hp[i][0])break;[Hp[p],Hp[i]]=[Hp[i],Hp[p]];i=p}},pop=()=>{const top=Hp[0],l=Hp.pop();if(Hp.length){Hp[0]=l;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<Hp.length&&Hp[a][0]<Hp[m][0])m=a;if(b<Hp.length&&Hp[b][0]<Hp[m][0])m=b;if(m===i)break;[Hp[m],Hp[i]]=[Hp[i],Hp[m]];i=m}}return top};
+  while(Hp.length){const[du,u]=pop();if(u===t)break;if(du>dist.get(u)||du>lim)continue;const A=NADJ[u];for(let k=0;k<A.length;k+=2){const v=A[k],nd=du+A[k+1];if(nd<(dist.get(v)??1e9)){dist.set(v,nd);prev.set(v,u);push([nd,v])}}}
+  if(!dist.has(t)||dist.get(t)>lim)return null;const N=NET.g.n,ids=[t];while(ids[ids.length-1]!==s)ids.push(prev.get(ids[ids.length-1]));ids.reverse();
+  const pts=[[la,lo],...ids.map(i=>[N[i][1],N[i][0]]),[lb,mb]],cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+hav(pts[i-1],pts[i]));return{pts,cum,len:cum[cum.length-1]}}
+function alongRail(r,f){const x=f*r.len;let i=1;while(i<r.cum.length-1&&r.cum[i]<x)i++;const a=r.pts[i-1],b=r.pts[i],seg=Math.max(1e-9,r.cum[i]-r.cum[i-1]),g=(x-r.cum[i-1])/seg;return[a[0]+(b[0]-a[0])*g,a[1]+(b[1]-a[1])*g]}
+function railFor(a,b){if(!S.rail||!NET||b[5])return null;const k=a[2]+','+a[3]+'>'+b[2]+','+b[3];if(!RAILC.has(k))RAILC.set(k,railPath(a[2],a[3],b[2],b[3]));return RAILC.get(k)}
+const MVHOLD=21,TSTEP=1,TDAYS=14,TJUMP=30;
+/* position of a mover at time t: [lat, lon, certainty, guessed] */
+function mvAt(s,t){let lo=0,hi=s.length-1,k=-1;while(lo<=hi){const m=(lo+hi)>>1;if(s[m][0]<=t){k=m;lo=m+1}else hi=m-1}
+  if(k<0)return null;const a=s[k];if(t<=a[1])return[a[2],a[3],1,a[4]];const b=s[k+1];
+  if(!b)return t-a[1]<=MVHOLD?[a[2],a[3],.45,true]:null;
+  if(b[0]-a[1]>60)return t-a[1]<=MVHOLD?[a[2],a[3],.45,true]:null;
+  const f=(t-a[1])/Math.max(1,b[0]-a[1]),rl=railFor(a,b);if(rl){const q=alongRail(rl,f);return[q[0],q[1],1,b[4]]}return[a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f,1,b[4]]}
+function mvShape(g,m,x,y,r){if(m.kind==='ship'){r*=1.6;g.lineWidth=1.4;g.beginPath();g.moveTo(x-r,y);g.lineTo(x,y-r);g.lineTo(x+r,y);g.lineTo(x,y+r);g.closePath();g.stroke();return}
+  if(m.side==='U')g.fillRect(x-r,y-r,2*r,2*r);else{r*=1.3;g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r,y);g.lineTo(x,y+r);g.lineTo(x-r,y);g.closePath();g.fill()}}
+const mvCol=m=>m.side==='U'?COL.u:m.side==='C'?COL.c:COL.inc;
+function drawMoves(t){ctx.lineCap='round';ctx.lineJoin='round';const n={U:0,C:0,O:0,ship:0};
+  for(const m of MOVERS){if(m.kind==='ship'?!S.nv:!S.mv)continue;const q=mvAt(m.s,t);if(!q)continue;const p=proj([q[1],q[0]]);if(!p)continue;const c=mvCol(m),jx=((m.n*37)%7-3)*.7,jy=((m.n*61)%7-3)*.7,dim=S.sure&&q[3];
+    ctx.strokeStyle=c;ctx.fillStyle=c;
+    /* tail: where it was over the last two weeks, drawn as one smooth fading line */
+    const T=[[X(p)+jx,Y(p)+jy]];let len=0;for(let d=TSTEP;d<=TDAYS;d+=TSTEP){const o=mvAt(m.s,t-d);if(!o)break;const pp=proj([o[1],o[0]]);if(!pp)break;const x2=X(pp)+jx,y2=Y(pp)+jy,l=T[T.length-1],g=Math.hypot(x2-l[0],y2-l[1]);if(g>TJUMP*Math.max(1,K))break;if(g<.4)continue;T.push([x2,y2]);len+=g}
+    if(T.length>2&&len>2){const a0=(dim?.4:1)*.45,n0=T.length-1,B=3;for(let b=0;b<B;b++){const i0=Math.floor(n0*b/B),i1=Math.floor(n0*(b+1)/B);if(i1<=i0)continue;ctx.globalAlpha=a0*(1-b/B)**1.5;ctx.lineWidth=(1.6-.4*b)*Math.min(1.6,Math.max(1,K/1.3));ctx.beginPath();ctx.moveTo(T[i0][0],T[i0][1]);for(let i=i0+1;i<=i1;i++){const pm=T[i-1],pc=T[i];ctx.quadraticCurveTo(pm[0],pm[1],(pm[0]+pc[0])/2,(pm[1]+pc[1])/2)}ctx.lineTo(T[i1][0],T[i1][1]);ctx.stroke()}}
+    const x=X(p)+jx,y=Y(p)+jy,rr=2.2*Math.min(2,Math.max(1,K/1.5));ctx.globalAlpha=dim?.15:.35+.6*q[2];mvShape(ctx,m,x,y,rr);
+    const st=m.s.find(s=>s[0]<=t+.5&&s[0]>=t-TDAYS)||m.s.filter(s=>s[0]<=t).pop();HITS.push({x,y,r:6,m:{...m,m:st?st[6]:m.legs[0].m},html:`<b>${esc(m.name||'')}</b><br>${m.kind==='ship'?'Ship':sideName[m.side]} · ${esc(moveNote(m,t))}`});if(m.kind==='ship')n.ship++;else n[m.side]++}
+  ctx.globalAlpha=1;mvLegend(n)}
+function moveLabel(m){const who=m.unit_id?U(m.unit_id)?.designation_normalized:m.person_id?P(m.person_id)?.name_normalized:m.vessel_id?D.vessels[m.vessel_id]?.name_normalized:m.mover_type;return`${who||''} ${L(m.from_loc_id)?.name_normalized||''} ${L(m.to_loc_id)?.name_normalized||''}`}
+function moveNote(m,t){const g=m.legs.find(g=>t>=g.t0-.5&&t<=g.t1+.5)||m.legs.filter(g=>g.t1<=t).pop();if(!g)return'';return`${g.a.name_normalized} → ${g.b.name_normalized}, ${dshort(g.t0)}–${dshort(g.t1)}${g.m.mode?' by '+g.m.mode:''}`}
+function mvLegend(n){const sq=c=>`<i style="background:${c};border-radius:1px"></i>`,di=c=>`<i style="background:${c};border-radius:1px;transform:rotate(45deg) scale(.85)"></i>`,sh=`<i style="border:1.5px solid ${COL.inc};background:none;border-radius:1px;transform:rotate(45deg) scale(.85)"></i>`;
+  document.getElementById('mvkey').innerHTML=(S.mv?`<span>${sq(COL.u)}Union troops and officers (${n.U})</span><span>${di(COL.c)}Confederate and state forces (${n.C})</span>${n.O?`<span>${sq(COL.inc)}Other (${n.O})</span>`:''}`:'')+(S.nv?`<span>${sh}Ships (${n.ship})</span>`:'')+`<span class="full">Each marker travels between the places the reports put it, following the 1861 railroads where a land move runs close to them; the tail shows the last two weeks.${S.sure?' Faded: dates estimated from distance.':''}</span>`}
+function lbHit(a,b,c,d){return LBOX.some(q=>a<q[2]&&c>q[0]&&b<q[3]&&d>q[1])}
+function lab(s,p,r,col,fs){ctx.font=`700 ${fs}px "Libre Franklin",sans-serif`;ctx.textBaseline='middle';const w=ctx.measureText(s).width,y=Y(p);let x=X(p)+r+6,al='start';
+  const box=(x,al)=>al==='end'?[x-w,y-fs*.6,x,y+fs*.6]:[x,y-fs*.6,x+w,y+fs*.6];
+  if(x+w>W-4||lbHit(...box(x,al))){x=X(p)-r-6;al='end'}if(lbHit(...box(x,al)))return false;LBOX.push(box(x,al));
+  ctx.textAlign=al;ctx.lineWidth=4;ctx.strokeStyle=COL.bg;ctx.strokeText(s,x,y);ctx.fillStyle=col;ctx.fillText(s,x,y);ctx.textAlign='start';return true}
+function visible(){const t=S.t,out=[];for(const o of EVM){if(o.s>t)break;if(o.end+S.fade<t||!S.filt[o.g]||(S.chap&&o.e.chapter!==S.chap))continue;out.push(o)}return out}
+function drawWar(){const vis=visible(),t=S.t;vis.sort((a,b)=>b.size-a.size);RZ=Math.max(.75,Math.min(K,W/975*1.8));const rad=o=>o.size*RZ,cols=GROUPC();
+  for(const o of vis){const p=proj([o.lon,o.lat]);if(!p)continue;const on=t<=o.end+1,a=on?1:Math.max(0,1-(t-o.end)/S.fade);
+    ctx.globalAlpha=(.15+.65*a)*(S.sure&&o.approx?.3:1);ctx.fillStyle=cols[o.g];ctx.beginPath();ctx.arc(X(p),Y(p),rad(o),0,7);if(o.approx){ctx.lineWidth=1.4;ctx.strokeStyle=cols[o.g];ctx.stroke()}else ctx.fill();
+    if(o.key){ctx.globalAlpha=.35+.65*a;ctx.lineWidth=on?2:1.2;ctx.strokeStyle=COL.ink;ctx.stroke()}
+    HITS.push({x:X(p),y:Y(p),r:Math.max(5,rad(o)+2),ev:o,html:`<b>${esc(o.e.name_normalized)}</b><br>${range(o.e.date_start,o.e.date_end)}`})}
+  ctx.globalAlpha=1;
+  if(S.pick){const o=EVM.find(x=>x.e.event_id===S.pick);const p=o&&o.s<=t&&proj([o.lon,o.lat]);if(p){ctx.lineWidth=3;ctx.strokeStyle=COL.hl;ctx.beginPath();ctx.arc(X(p),Y(p),rad(o)+6,0,7);ctx.stroke()}}
+  const fs=Math.round(Math.max(12,Math.min(15,13*W/975)));let n=0;
+  for(const o of vis){if(t>o.end+4||!(o.key||o.g===0))continue;const nm=o.e.name_normalized;if(lab(nm.length>30?nm.slice(0,28)+'…':nm,proj([o.lon,o.lat]),rad(o),COL.ink,fs)&&++n>=6)break}}
+const CITIES=[['Washington',-77.03,38.9],['Charleston',-79.93,32.78],['Pensacola',-87.21,30.42],['New Orleans',-90.07,29.95],['San Antonio',-98.49,29.42],['Santa Fe',-105.94,35.69],['Fort Smith',-94.4,35.39],['Montgomery',-86.3,32.37],['Savannah',-81.09,32.08],['Mobile',-88.04,30.69],['Little Rock',-92.29,34.75],['Raleigh',-78.64,35.78],['Austin',-97.74,30.27],['New York',-74.0,40.71]];
+function drawCities(){if(VB[2]>620)return;const fs=Math.round(Math.max(11,Math.min(13,12*W/975)));ctx.globalAlpha=.85;
+  for(const[n,lo,la]of CITIES){const p=proj([lo,la]);if(!p)continue;const x=X(p),y=Y(p);if(x<0||y<0||x>W||y>H)continue;ctx.fillStyle=COL.mute;ctx.fillRect(x-2.5,y-2.5,5,5);lab(n,p,3,COL.mute,fs)}ctx.globalAlpha=1}
+function draw(){if(!W||!proj||!ctx)return;LBOX=[];HITS=[];ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);drawMoves(S.t);drawWar();drawCities()}
+function hit(ev){const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let best=null,bd=1e9;for(const h of HITS){const d=Math.hypot(h.x-x,h.y-y);if(d<=h.r+3&&d<bd){bd=d;best=h}}return best}
+function drawHist(){const hc=document.getElementById('hist'),hx=hc.getContext('2d'),w=hc.clientWidth,h=hc.clientHeight;if(!w||!HB)return;hc.width=Math.round(w*DPR);hc.height=Math.round(h*DPR);hx.setTransform(DPR,0,0,DPR,0,0);hx.clearRect(0,0,w,h);
+  const mx=Math.max(1,...HB.map(b=>b.reduce((s,v,i)=>s+(S.filt[i]?v:0),0))),bw=w/((END-START)/7),cols=GROUPC();
+  HB.forEach((b,i)=>{let y=h-15;for(const g of[0,1,2]){if(!S.filt[g])continue;const bh=b[g]/mx*(h-20);hx.globalAlpha=.75;hx.fillStyle=cols[g];hx.fillRect(i*bw,y-bh,Math.max(1,bw-.6),bh);y-=bh}});
+  hx.globalAlpha=1;hx.fillStyle=COL.mute;hx.font='600 12px "Libre Franklin",sans-serif';hx.textBaseline='bottom';
+  for(let mo=0;mo<12;mo++){const tt=(Date.UTC(1860,10+mo,1)-T0)/DAY;if(tt<START||tt>END)continue;const x=(tt-START)/(END-START)*w;hx.fillRect(x,h-15,1,5);hx.fillText(new Date(T0+tt*DAY).toLocaleDateString('en-US',{month:'short',timeZone:'UTC'})+(mo===2?' 1861':''),x+3,h)}cursor()}
+function cursor(){const hc=document.getElementById('hist'),w=hc.clientWidth,x=(S.t-START)/(END-START)*w;hc.style.background=`linear-gradient(to right,transparent ${x-1}px,${COL.ink} ${x-1}px,${COL.ink} ${x+1}px,transparent ${x+1}px)`}
+function setT(t){S.t=Math.max(START,Math.min(END,t));update()}
+function play(on){S.playing=on;$('#play').setAttribute('aria-pressed',on);$('#play').textContent=on?'Pause':'Play';cancelAnimationFrame(raf);lastTs=0;if(on){if(S.t>=END-1)S.t=START;raf=requestAnimationFrame(tick)}}
+function tick(ts){if(!S.playing)return;const dt=lastTs?Math.min(100,ts-lastTs):16;lastTs=ts;S.t+=+$('#speed').value*dt/1000;if(S.t>=END){S.t=END;play(false)}update(true);if(S.playing)raf=requestAnimationFrame(tick)}
+function update(quiet){const t=Math.floor(S.t);const d=document.getElementById('date');d.firstChild.nodeValue=dstr(t);draw();cursor();if(t!==shownDay||!quiet){shownDay=t;ticker()}}
+function ticker(){const t=S.t,act=[];let tot=0;for(const o of EVM){if(o.s>t)break;if(!S.filt[o.g]||(S.chap&&o.e.chapter!==S.chap))continue;tot++;if(o.end>=t-6)act.push(o)}
+  act.sort((a,b)=>(b.key-a.key)||(a.g-b.g)||(b.loss-a.loss));document.getElementById('dnote').textContent=`${act.length} under way this week · ${tot} so far`;const cols=GROUPC();
+  document.getElementById('ticker').innerHTML=act.slice(0,12).map(o=>`<li data-e="${o.e.event_id}"><i style="background:${cols[o.g]}"></i><span>${esc(o.e.name_normalized)}<span class="note"> · ${esc(o.e.state||'')}</span></span><b>${o.loss?o.loss+' lost':esc(dshort(o.s))}</b></li>`).join('')||'<li class="note" style="cursor:default;display:block">Nothing under way this week.</li>';
+  document.querySelectorAll('#ticker li[data-e]').forEach(li=>li.onclick=()=>pickEv(li.dataset.e))}
+function pickEv(id){const e=D.byEv[id];if(!e)return;S.pick=id;const p=$('#panel');p.hidden=false;showEvent(e,p);p.insertAdjacentHTML('afterbegin','<button class="btn" style="float:right" onclick="unpick()">✕</button>');const o=EVM.find(x=>x.e.event_id===id);if(o&&(S.t<o.s||S.t>o.end+S.fade))S.t=o.s;update();setHash('event',id)}
+function unpick(){S.pick=null;$('#panel').hidden=true;draw();const h=new URLSearchParams(location.hash.slice(1));h.delete('event');history.replaceState(null,'','#'+h)}
 
 /* ---------- records ---------- */
 function openRec(kind,id,fromRoute){
   const box=$('#dbody');
-  if(kind==='event'){const e=D.byEv[id];if(!e)return;if($('#v-map').classList.contains('on')){sel=id;showEvent(e,$('#panel'));const i=days.indexOf((e.date_start||'').slice(0,10));if(i>=0&&days[dayIdx]<e.date_start){dayIdx=i;$('#slider').value=i}drawMap();setHash(kind,id);return}showEvent(e,box)}
+  if(kind==='event'){const e=D.byEv[id];if(!e)return;if($('#v-map').classList.contains('on')){pickEv(id);return}showEvent(e,box)}
   else if(kind==='person')showPerson(id,box);else if(kind==='unit')showUnit(id,box);else if(kind==='loc')showLoc(id,box);
   else if(kind==='vessel')showVessel(id,box);else if(kind==='naval')showNaval(id,box);else if(kind==='doc')showDoc(id,box);else if(kind==='move')showMove(id,box);
   $('#drawer').classList.add('on');$('#drawer').scrollTop=0;setHash(kind,id);
@@ -233,7 +370,7 @@ function showEvent(e,box){
   box.innerHTML=`<span class="pill">${esc(CAT[e.category]?.[0]||e.category)}</span><span class="pill">${esc((e.event_type||'').replace(/_/g,' '))}</span>
   <h2>${esc(e.name_normalized)}</h2><div class="meta">${range(e.date_start,e.date_end)}${e.duration_days>1?` · ${e.duration_days} days`:''} · ${(e.locs||[]).slice(0,4).map(ll).join(', ')}${(e.locs||[]).length>4?` <span>+${e.locs.length-4} more</span>`:''}</div>
   ${accounts(e.summary)}
-  ${kv([['Result',esc((e.result||'').split('||')[0])],['Terms',esc(e.terms_of_surrender)],['Times',esc(e.time_notes)],['Campaign',esc(e.campaign)],['Part of',e.parent_event_id?evl(e.parent_event_id):'']])}
+  ${kv([['Result',esc((e.result||'').split('||')[0])],['Terms',esc((e.terms_of_surrender||'').split('||')[0])],['Times',esc((e.time_notes||'').split('||')[0])],['Campaign',esc(e.campaign)],['Part of',e.parent_event_id?evl(e.parent_event_id):'']])}
   <div class="sides"><div class="u"><h4>Union</h4>${(e.uc||[]).map(pl).join(', ')||'<span class="meta">No commander recorded</span>'}${e.usa_strength?`<div><b>Strength:</b> ${esc(e.usa_strength)}</div>`:''}${cas(e,'usa')?`<div>${cas(e,'usa')}</div>`:''}${side('U')?`<div class="meta" style="margin-top:4px">${side('U')}</div>`:''}</div>
   <div class="c"><h4>${esc(e.opp_side&&!/CSA/.test(e.opp_side)?e.opp_side.replace('STATE-','State: '):'Confederate / state')}</h4>${(e.oc||[]).map(pl).join(', ')||'<span class="meta">No commander recorded</span>'}${e.opp_strength?`<div><b>Strength:</b> ${esc(e.opp_strength)}</div>`:''}${cas(e,'opp')?`<div>${cas(e,'opp')}</div>`:''}${side('C')?`<div class="meta" style="margin-top:4px">${side('C')}</div>`:''}</div></div>
   ${e.casualty_notes?`<p class="meta">${esc(e.casualty_notes)}</p>`:''}
@@ -316,9 +453,9 @@ function render(key){
   wrap.innerHTML=`<table><thead><tr>${t.cols.map((c,i)=>`<th data-i="${i}">${c.h}${t.sort===i?(t.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,600).map(r=>`<tr>${t.cols.map(c=>`<td>${c.f?c.f(r):esc(c.v(r))}</td>`).join('')}</tr>`).join('')}</tbody></table>${rows.length>600?'<p class="meta">Showing the first 600 rows — search to narrow, or download the full table.</p>':''}`;
   wrap.querySelectorAll('th').forEach(th=>th.onclick=()=>{const i=+th.dataset.i;t.dir=t.sort===i?-t.dir:1;t.sort=i;render(key)});
 }
-const S=o=>Object.values(o).filter(v=>typeof v==='string').join(' ').toLowerCase();
+const SRCH=o=>Object.values(o).filter(v=>typeof v==='string').join(' ').toLowerCase();
 function buildTables(){
-  const ev=D.events.map(e=>({...e,_s:S(e)}));
+  const ev=D.events.map(e=>({...e,_s:SRCH(e)}));
   $('#evcat').innerHTML+=Object.entries(CAT).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('');
   table('events','#v-events .tw',[
     {h:'Dates',v:r=>r.date_start,f:r=>`<span class="meta">${range(r.date_start,r.date_end)}</span>`},
@@ -331,7 +468,7 @@ function buildTables(){
     {h:'Result',v:r=>r.result,f:r=>`<span style="font-size:13px">${esc((r.result||'').split('||')[0].slice(0,140))}</span>`},
     {h:'Sources',v:r=>+r.source_count||0}],ev,r=>!$('#evcat').value||r.category===$('#evcat').value);
   T.events.sort=0;render('events');$('#evcat').onchange=()=>render('events');
-  const ps=Object.entries(D.persons).map(([id,p])=>({id,...p,_s:S(p)}));
+  const ps=Object.entries(D.persons).map(([id,p])=>({id,...p,_s:SRCH(p)}));
   table('officers','#v-officers .tw',[
     {h:'Name',v:r=>r.name_normalized,f:r=>lk('person',r.id,r.name_normalized)},
     {h:'Highest rank',v:r=>r.highest_rank_in_volume},
@@ -339,19 +476,19 @@ function buildTables(){
     {h:'Side',v:r=>r.sides_over_time||r.side,f:r=>`<span class="pill ${sideOf(r.side).toLowerCase()}">${esc(r.sides_over_time||r.side)}</span>`},
     {h:'Branch',v:r=>r.branch},{h:'Office',v:r=>r.civil_office},{h:'Pages',v:r=>r.src_or_pages,f:r=>pages(r.src_or_pages)}],ps,r=>!$('#pside').value||sideOf(r.side)===$('#pside').value);
   T.officers.sort=2;T.officers.dir=-1;render('officers');$('#pside').onchange=()=>render('officers');
-  const mv=D.moves.map(m=>({...m,_s:(S(m)+' '+moveLabel(m)).toLowerCase()}));
+  const mv=D.moves.map(m=>({...m,_s:(SRCH(m)+' '+moveLabel(m)).toLowerCase()}));
   table('moves','#v-moves .tw',[
     {h:'Depart',v:r=>r.date_depart||r.date_arrive,f:r=>`<span class="meta">${range(r.date_depart,r.date_arrive)}</span>`},
     {h:'Who',v:r=>r.unit_id||r.person_id||r.vessel_id,f:r=>`<a onclick="openRec('move','${r.movement_id}')">${esc(r.unit_id?U(r.unit_id)?.designation_normalized:r.person_id?P(r.person_id)?.name_normalized:r.vessel_id?D.vessels[r.vessel_id]?.name_normalized:r.mover_type)}</a>`},
     {h:'Side',v:r=>r.side},{h:'From',v:r=>L(r.from_loc_id)?.name_normalized,f:r=>ll(r.from_loc_id)},{h:'To',v:r=>L(r.to_loc_id)?.name_normalized,f:r=>ll(r.to_loc_id)},
     {h:'Mode',v:r=>r.mode},{h:'km',v:r=>+r.distance_km||0,f:r=>r.distance_km?Math.round(r.distance_km):''},{h:'Purpose',v:r=>r.purpose}],mv);
   T.moves.sort=0;render('moves');
-  const vs=Object.entries(D.vessels).map(([id,v])=>({id,...v,_s:S(v)}));
+  const vs=Object.entries(D.vessels).map(([id,v])=>({id,...v,_s:SRCH(v)}));
   table('vessels','#tw-vessels',[{h:'Ship',v:r=>r.name_normalized,f:r=>lk('vessel',r.id,r.name_normalized)},{h:'Type',v:r=>(r.vessel_type||'').replace(/_/g,' ')},{h:'Service',v:r=>r.service},{h:'Guns',v:r=>+r.guns||0,f:r=>esc(r.guns||'')}],vs);
-  const ne=D.naval.map(n=>({...n,_s:S(n)}));
+  const ne=D.naval.map(n=>({...n,_s:SRCH(n)}));
   table('naval','#tw-naval',[{h:'Date',v:r=>r.date_start,f:r=>`<span class="meta">${range(r.date_start,r.date_end)}</span>`},{h:'Event',v:r=>r.name_normalized,f:r=>lk('naval',r.naval_event_id,r.name_normalized)},{h:'Action',v:r=>(r.action_type||'').replace(/_/g,' ')}],ne);
   T.naval.sort=0;render('naval');
-  const ds=D.docs.map(x=>({...x,_s:S(x)}));
+  const ds=D.docs.map(x=>({...x,_s:SRCH(x)}));
   table('docs','#v-docs .tw',[{h:'Date',v:r=>r.date_written,f:r=>`<span class="meta">${fmt(r.date_written)}</span>`},{h:'Type',v:r=>(r.doc_type||'').replace(/_/g,' ')},
     {h:'Document',v:r=>r.title_or_heading,f:r=>lk('doc',r.doc_id,r.title_or_heading||r.doc_type)},{h:'From',v:r=>r.author_raw,f:r=>r.author_person_id?pl(r.author_person_id):esc(r.author_raw)},
     {h:'To',v:r=>r.recipient_raw,f:r=>r.recipient_person_id?pl(r.recipient_person_id):esc(r.recipient_raw)},{h:'OR page',v:r=>+r.or_page_start||0,f:r=>esc(r.or_page_start||'')}],ds,r=>!$('#dside').value||sideOf(r.author_side)===$('#dside').value);
