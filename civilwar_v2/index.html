@@ -452,7 +452,7 @@ async function vFormation(d){const f=d.f;
  return `<div class="${C?'cf':''}"><p class="muted"><a href="#/units">Units</a> · ${esc(f.level)}</p><h2 class="${sc}">${esc(f.name)}</h2>
  ${card([['Level',esc(f.level)],['Side',`<span class="${sc}">${C?'Confederate':'Union'}</span>`],['In service',f.from?esc(ymTxt(f.from)+' – '+ymTxt(f.to)):''],['Units under it',fmt(new Set(d.units.map(u=>u[0])).size)]])}
  ${d.parents.length?gantt(d.parents.map(p=>[p[0],p[1],p[3],p[4],0,p[2]]),{title:'Part of'}):''}
- ${subsBy.map(([lv,s])=>gantt(s.map(x=>[x[0],x[1],x[3],x[4],0]),{title:(lv==='Army, department or district'?'Districts':(lv==='Corps'?lv:lv+'s')')+' under it'})).join('')}
+ ${subsBy.map(([lv,s])=>gantt(s.map(x=>[x[0],x[1],x[3],x[4],0]),{title:(lv==='Army, department or district'?'Districts':(lv==='Corps'?lv:lv+'s'))+' under it'})).join('')}
  ${gantt(direct,{title:subsBy.length?'Units directly under it':'Units under it'})}
  ${nod.length?sec(`Named as part of it, no date given (${nod.length})`,`<ul class="cols">${nod.map(u=>`<li>${link(u[0],u[1])}</li>`).join('')}</ul>`):''}
  ${d.stm?.length?det(`As stated in the CMH (${d.stm.length})`,mlist(d.stm,m=>`<div class="ment"><b>${link(m[1],m[2])}</b>${m[3]?' — '+esc(m[3]):''} ${cite(m[0])}</div>`,50)):''}
