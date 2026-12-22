@@ -49,6 +49,8 @@ tr:hover td{background:var(--land)}
 button{font-size:14px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--land);color:var(--ink);cursor:pointer}
 .muted{color:var(--mute)}
 .svc li{margin:3px 0}
+.gt{margin:6px 0 14px}.gt-row{display:grid;grid-template-columns:minmax(180px,32%) 1fr minmax(120px,18%);gap:10px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)}.gt-n{font-size:15px}.gt-d{font-size:12px;color:var(--muted,#667)}.gt-bar{position:relative;height:12px;background:var(--land)}.gt-bar b{position:absolute;top:0;height:12px;background:var(--u,#2b4c7e);border-radius:2px}.gt-bar b.ap{background:repeating-linear-gradient(45deg,var(--u,#2b4c7e) 0 3px,transparent 3px 6px)}.gt-ax{border:0}.gt-ax .gt-bar{background:none;height:16px}.gt-ax i{position:absolute;font-style:normal;font-size:12px;color:var(--muted,#667);transform:translateX(-50%)}
+@media(max-width:700px){.gt-row{grid-template-columns:1fr}.gt-d{display:none}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:860px){.two{grid-template-columns:1fr}}
 svg text{font:12px "Libre Franklin",sans-serif;fill:var(--mute)}
 .note{background:var(--land);border-left:4px solid var(--hl);padding:10px 14px;border-radius:6px;margin:12px 0;max-width:80ch}
@@ -151,10 +153,11 @@ function events(app){listView(app,{title:'Engagements',intro:'Every battle, skir
  filters:[{label:'Type',get:r=>r[4]},{label:'State',get:r=>r[3]},{label:'Year',get:r=>r[2].slice(0,4)==='0000'?'Undated':r[2].slice(0,4)}],
  cols:[{h:'Date',v:r=>r[2].startsWith('0000')?'9999':r[2],f:r=>dstr(r[2])},{h:'Engagement',v:r=>r[1],f:r=>link(r[0],r[1])},{h:'Type',v:r=>r[4]||'',f:r=>esc(r[4])},{h:'State',v:r=>r[3]||'',f:r=>esc(r[3])},
   {h:'Units named',num:1,v:r=>r[5],f:r=>r[5]?fmt(r[5]):''}]})}
-function units(app){listView(app,{title:'Units',intro:'Union organizations from Dyer Part 3, and every other unit named in the CMH and Dyer Pt. 1 reads. Union units mentioned in the CMH appear under their Dyer record. Ships are under Kind: Ship; brigades, divisions, corps and departments under Kind: Formation. Batteries and companies that belong to a regiment are listed on the regiment\'s page, not here.',file:'units.json',def:[5,-1],
- filters:[{label:'Kind',init:'Regiment, battalion or battery',get:r=>r[9]},{label:'Side',get:r=>r[2]},{label:'State',get:r=>r[3]},{label:'Arm',get:r=>arm(r[4])},],
+const FORM=r=>String(r[0]).startsWith('f-');
+function units(app){listView(app,{title:'Units',intro:'Pick a level: armies and departments, corps, divisions, brigades, regiments, companies or ships. Only units at that level are listed and counted. Each Union formation\'s page shows which units served under it and when, from the assignments Dyer Part 3 prints for every regiment; each regiment\'s page shows the brigades, divisions and corps it served in. Confederate formations are named in the CMH without dates, so they are listed but not yet filled in. Batteries and companies that belong to a regiment are listed on the regiment\'s page.',file:'units.json',def:[5,-1],
+ filters:[{label:'Level',init:'Regiment, battalion or battery',get:r=>r[9]},{label:'Side',get:r=>r[2]},{label:'State',get:r=>r[3]},{label:'Arm',get:r=>arm(r[4])},],
  cols:[{h:'Unit',v:r=>r[1],f:r=>link(r[0],r[1])},{h:'Side',v:r=>r[2],f:r=>`<span class="${sideCls(r[2])}">${esc(r[2])}</span>`},{h:'State',v:r=>r[3]||'',f:r=>esc(r[3])},{h:'Arm',v:r=>r[4]||'',f:r=>esc(arm(r[4]))},
-  {h:'Engagements',num:1,v:r=>r[5],f:r=>r[5]?fmt(r[5]):''},{h:'Deaths (Dyer)',num:1,v:r=>r[7]??-1,f:r=>fmt(r[7])}]})}
+  {h:'Engagements',num:1,v:r=>FORM(r)?-1:r[5],f:r=>!FORM(r)&&r[5]?fmt(r[5]):''},{h:'Units under it',num:1,v:r=>FORM(r)?r[5]:-1,f:r=>FORM(r)&&r[5]?fmt(r[5]):''},{h:'Deaths (Dyer)',num:1,v:r=>r[7]??-1,f:r=>fmt(r[7])}]})}
 function people(app){listView(app,{title:'People',intro:'Everyone the two works show in military service: officers, soldiers, sailors and veterans. Civilians who never served are left out. Spellings are merged only when the given names agree; surname-only mentions that can\'t be settled are marked unresolved.',file:'people.json',def:[3,-1],
  filters:[{label:'Side',get:r=>r[2]},{label:'Identity',get:r=>r[5]?'unresolved':'resolved'}],
  cols:[{h:'Name',v:r=>r[1],f:r=>link(r[0],r[1])+(r[5]?' <span class="pill">unresolved</span>':'')},{h:'Side',v:r=>r[2],f:r=>`<span class="${sideCls(r[2])}">${esc(r[2])}</span>`},{h:'Rank as printed',v:r=>r[3],f:r=>esc(r[3])},{h:'Passages',num:1,v:r=>r[4],f:r=>fmt(r[4])}]})}
@@ -200,7 +203,8 @@ function sec(t,body){return body?`<h3>${t}</h3>${body}`:''}
 function mlist(arr,fn,lim=60){if(!arr||!arr.length)return'';const id='m'+Math.random().toString(36).slice(2);
  const h=arr.slice(0,lim).map(fn).join('');return h+(arr.length>lim?`<div class="more"><button onclick="this.parentNode.outerHTML=window['${id}']()">Show all ${fmt(arr.length)}</button></div>`:'')+(window[id]=()=>arr.slice(lim).map(fn).join(''),'')}
 async function show(app,id){app.innerHTML='<p>Loading…</p>';BOOKS=await J('books.json');const d=await detail(id);if(!d){app.innerHTML='<p>Not found.</p>';return}
- const T={dyer_event:vDyerEvent,cmh_event:vCmhEvent,dyer_unit:vDyerUnit,agent_unit:vAgentUnit,group_unit:vGroupUnit,person:vPerson,ship:vShip,place:vPlace}[d.t];AFTER=[];try{app.innerHTML=await T(d,id);for(const f of AFTER)await f()}catch(e){app.innerHTML='<p>Could not show this page: '+esc(e.message)+'</p>';console.error(e)}}
+ if(d.t==='redirect'){location.replace('#/x/'+encodeURIComponent(d.to));return}
+ const T={formation:vFormation,dyer_event:vDyerEvent,cmh_event:vCmhEvent,dyer_unit:vDyerUnit,agent_unit:vAgentUnit,group_unit:vGroupUnit,person:vPerson,ship:vShip,place:vPlace}[d.t];AFTER=[];try{app.innerHTML=await T(d,id);for(const f of AFTER)await f()}catch(e){app.innerHTML='<p>Could not show this page: '+esc(e.message)+'</p>';console.error(e)}}
 async function names(ids,file,ix=1){const rows=await J(file);const m=new Map(rows.map(r=>[r[0],r]));return ids.map(i=>m.get(i)||[i,i])}
 // ---- maps (geocodes: USGS GNIS gazetteer, then a model read for historical names; precision shown on every point)
 const PREC={v:'named place (gazetteer match, confirmed on review)',p:'named place (gazetteer match)',q:'named place; same name elsewhere in the state, nearest to other engagements chosen',m:'located from the description',n:'within about 15 km',a:'county or district only',c:'county centre',s:'state only (place not found)'};
@@ -408,7 +412,7 @@ async function vCmhEvent(d){const e=d.e;const us=await names(e.units||[],'units.
  ${e.aliases?.length>1?det('Other names',`<p>${e.aliases.slice(1).map(esc).join(' · ')}</p>`):''}${cmhBlock(d)}`}
 async function vDyerUnit(d){const u=d.u,l=u.losses;const ag=(await Promise.all(d.agent.map(detail))).filter(Boolean);
  const cm=ag.flatMap(a=>a.sum?.commanders||[]),ev=[...new Set([...d.events,...ag.flatMap(a=>a.sum?.events||[])])];
- return `<p class="muted"><a href="#/units">Units</a></p><h2 class="U">${esc(u.name)}</h2>
+ return `<p class="muted"><a href="#/units">Units</a></p><h2 class="U">${esc(u.display||u.name)}</h2>${servedIn(d.hier)}
  ${card([['Side','<span class="U">Union</span>'],['State',esc(u.state)],['Arm',esc(arm(u.type))],['Organized',esc(typeof u.organized==='string'?u.organized:(u.organized?.text||''))],['Mustered out',esc(typeof u.mustered_out==='string'?u.mustered_out:(u.mustered_out?.text||''))],
   ['Losses',l?`${fmt((l.killed_officers||0)+(l.killed_enlisted||0))} killed and mortally wounded, ${fmt((l.disease_officers||0)+(l.disease_enlisted||0))} died of disease; <b>total ${fmt(l.total)}</b>${l.flag?' <span class="tag-c">parts don\'t add up as printed</span>':''}`+fn(d.cite):''],
   ['Commanders',cm.map(c=>(c[2]?link(c[2],c[0]+' '+c[1]):esc(c[0]+' '+c[1]))+fn(c[3])).join(' · ')],
@@ -423,6 +427,35 @@ function partsBlock(d){return (d.parts?.length?sec(`Batteries and companies (${d
 async function vGroupUnit(d){const u=d.u;return `<p class="muted"><a href="#/units">Units</a></p><h2 class="${sideCls(u.side)}">${esc(u.name)}</h2>${card([['Side',esc(u.side)],['State',esc(u.state)],['Arm',esc(arm(u.arm))]])}<p class="muted">${esc(d.note)}</p>${partsBlock(d)}`}
 function roleBlock(roles){const L={unit:'Described',assignment:'Assignments',command:'Commanders',participation:'In engagements'};
  return Object.entries(roles).map(([k,v])=>sec(`${L[k]||k} (${v.length})`,mlist(v,m=>`<div class="ment">${cite(m)}</div>`,25))).join('')}
+
+// ---- QA round 101: order of battle. Bars on a 1861-1865 axis; a bar is one stretch of service under that formation.
+const GX0=Date.UTC(1861,0,1),GX1=Date.UTC(1866,0,1);
+function gx(ym,end){if(!ym)return null;const [y,m]=ym.split('-').map(Number);return (Date.UTC(y,m-1+(end?1:0),1)-GX0)/(GX1-GX0)*100}
+function ymTxt(ym){if(!ym)return'';const [y,m]=ym.split('-').map(Number);return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+y}
+function gantt(rows,{title='',lim=80}={}){   // rows: [id, name, from, to, approx, extra-label]
+ if(!rows.length)return'';const by=new Map();for(const r of rows){if(!by.has(r[0]))by.set(r[0],{id:r[0],name:r[1],sp:[],ap:0,x:r[5]||''});const g=by.get(r[0]);g.sp.push([r[2],r[3]]);g.ap|=r[4]?1:0}
+ for(const g of by.values()){g.sp.sort((a,b)=>(a[0]||'').localeCompare(b[0]||''));const o=[];for(const s of g.sp){const l=o[o.length-1];if(l&&s[0]&&l[1]&&s[0]<=l[1]){if((s[1]||'')>(l[1]||''))l[1]=s[1]}else o.push([...s])}g.sp=o}
+ const L=[...by.values()].sort((a,b)=>(a.sp[0][0]||'9').localeCompare(b.sp[0][0]||'9')||a.name.localeCompare(b.name));
+ const axis=`<div class="gt-row gt-ax"><span></span><div class="gt-bar">${[1861,1862,1863,1864,1865].map(y=>`<i style="left:${(Date.UTC(y,0,1)-GX0)/(GX1-GX0)*100}%">${y}</i>`).join('')}</div><span></span></div>`;
+ const row=g=>`<div class="gt-row"><span class="gt-n">${link(g.id,g.name)}${g.x?` <span class="muted">${esc(g.x)}</span>`:''}</span><div class="gt-bar">${g.sp.map(([a,b])=>{const l=gx(a),r=gx(b,1);return l==null?'':`<b class="${g.ap?'ap':''}" style="left:${Math.max(0,l)}%;width:${Math.max(.6,(r??l+1)-l)}%" title="${esc(ymTxt(a)+' – '+ymTxt(b))}"></b>`}).join('')}</div><span class="gt-d">${g.sp.map(([a,b])=>ymTxt(a)+'–'+ymTxt(b)).join('; ')}</span></div>`;
+ return `${title?`<h3>${title} (${fmt(L.length)})</h3>`:''}<div class="gt">${axis}${mlist(L,row,lim)}</div>`}
+const LVORD=['Army, department or district','Corps','Division','Brigade'];
+function servedIn(h){if(!h||!h.length)return'';
+ const R=LVORD.map(lv=>[lv,h.filter(x=>x[1]===lv)]).filter(x=>x[1].length);
+ AFTER.push(async()=>{const el=$('#srvin');if(!el)return;const nm=new Map((await names([...new Set(h.map(x=>x[0]))],'units.json')).map(r=>[r[0],r[1]]));
+  el.innerHTML=R.map(([lv,r])=>`<h4>${esc(lv==='Army, department or district'?'Army or department':lv)}</h4>`+gantt(r.map(x=>[x[0],nm.get(x[0])||x[0],x[2],x[3],x[4]]),{lim:40})).join('')});
+ return `<section class="pan"><h3>Served in</h3><p class="muted">From the assignments printed in Dyer Part 3 (listed as printed further down). Hatched bars: a start or end date Dyer does not print, estimated.</p><div id="srvin">Loading…</div></section>`}
+async function vFormation(d){const f=d.f;
+ const subsBy=LVORD.map(lv=>[lv,d.subs.filter(s=>s[2]===lv)]).filter(x=>x[1].length);
+ const direct=d.units.filter(u=>u[5]).map(u=>u.slice(0,5)),via=d.units.filter(u=>!u[5]).map(u=>u.slice(0,5));
+ const merged=await Promise.all((d.merged||[]).map(async m=>m[2]&&m[2].t==='agent_unit'?det(`${esc(m[1])} — as named in the CMH and Dyer Pt. 1`,await vAgentUnit(m[2])):''));
+ return `<p class="muted"><a href="#/units">Units</a> · ${esc(f.level)}</p><h2 class="U">${esc(f.name)}</h2>
+ ${card([['Level',esc(f.level)],['Side','<span class="U">Union</span>'],['In service',f.from?esc(ymTxt(f.from)+' – '+ymTxt(f.to)):''],['Units under it',fmt(new Set(d.units.map(u=>u[0])).size)]])}
+ ${d.parents.length?gantt(d.parents.map(p=>[p[0],p[1],p[3],p[4],0,p[2]]),{title:'Part of'}):''}
+ ${subsBy.map(([lv,s])=>gantt(s.map(x=>[x[0],x[1],x[3],x[4],0]),{title:(lv==='Army, department or district'?'Districts':lv+'s')+' under it'})).join('')}
+ ${gantt(direct,{title:subsBy.length?'Units directly under it':'Units under it'})}
+ ${via.length?det(`All units that served in it through a lower formation (${fmt(new Set(via.map(u=>u[0])).size)})`,gantt(via,{lim:200})):''}
+ <p class="muted">${esc(d.note)} Hatched bars: a start or end date Dyer does not print, estimated.</p>${merged.join('')}`}
 async function vAgentUnit(d){const u=d.u,s=d.sum||{};const n=Object.values(d.roles).reduce((k,v)=>k+v.length,0);
  return `<p class="muted"><a href="#/units">Units</a></p><h2 class="${sideCls(u.side)}">${esc(u.name)}</h2>
  ${card([['Side',`<span class="${sideCls(u.side)}">${esc(u.side)}</span>`],['State',esc(u.state)],['Arm',esc(arm(u.arm))],['Dyer Part 3',u.dyer3?link(u.dyer3,'Dyer\'s history of this regiment'):''],
