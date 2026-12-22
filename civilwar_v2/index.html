@@ -410,7 +410,7 @@ async function vCmhEvent(d){const e=d.e;const us=await names(e.units||[],'units.
  ${card([['Type',esc(e.etype)+(e.kind&&e.kind.toLowerCase()!==String(e.etype).toLowerCase()?` <span class="muted">(as written: ${esc(e.kind)})</span>`:'')],['Date',dstr(`${e.year||0}-${e.month||0}-${e.day||0}`)],['Place',esc([e.place,e.state].filter(Boolean).join(', '))],['Dyer Part 2',e.dyer2?link(e.dyer2,'Dyer\'s entry for this engagement'):''],['Units present',us.map(u=>link(u[0],u[1])).join(' · ')],['Confederate commanders',(e.commanders_confederate||[]).map(esc).join(', ')],...cmhFacts(d)])}
  <div id="emap"></div>${(AFTER.push(()=>smallMap($('#emap'),[{lat:d.geo?.[0],lon:d.geo?.[1],label:e.place||e.name,prec:d.geo?.[2]}],{note:geoNote(d.geo),t:'@'})),'')}
  ${e.aliases?.length>1?det('Other names',`<p>${e.aliases.slice(1).map(esc).join(' · ')}</p>`):''}${cmhBlock(d)}`}
-async function vDyerUnit(d){const u=d.u,l=u.losses;const ag=(await Promise.all(d.agent.map(detail))).filter(Boolean);
+async function vDyerUnit(d){const u=d.u,l=u.losses;const ag=(await Promise.all(d.agent.map(detail))).filter(Boolean).concat((d.merged||[]).map(m=>m[2]).filter(x=>x&&x.roles));
  const cm=ag.flatMap(a=>a.sum?.commanders||[]),ev=[...new Set([...d.events,...ag.flatMap(a=>a.sum?.events||[])])];
  return `<p class="muted"><a href="#/units">Units</a></p><h2 class="U">${esc(u.display||u.name)}</h2>${servedIn(d.hier)}
  ${card([['Side','<span class="U">Union</span>'],['State',esc(u.state)],['Arm',esc(arm(u.type))],['Organized',esc(typeof u.organized==='string'?u.organized:(u.organized?.text||''))],['Mustered out',esc(typeof u.mustered_out==='string'?u.mustered_out:(u.mustered_out?.text||''))],
@@ -440,24 +440,26 @@ function gantt(rows,{title='',lim=80}={}){   // rows: [id, name, from, to, appro
  const row=g=>`<div class="gt-row"><span class="gt-n">${link(g.id,g.name)}${g.x?` <span class="muted">${esc(g.x)}</span>`:''}</span><div class="gt-bar">${g.sp.map(([a,b])=>{const l=gx(a),r=gx(b,1);return l==null?'':`<b class="${g.ap?'ap':''}" style="left:${Math.max(0,l)}%;width:${Math.max(.6,(r??l+1)-l)}%" title="${esc(ymTxt(a)+' – '+ymTxt(b))}"></b>`}).join('')}</div><span class="gt-d">${g.sp.map(([a,b])=>ymTxt(a)+'–'+ymTxt(b)).join('; ')}</span></div>`;
  return `${title?`<h3>${title} (${fmt(L.length)})</h3>`:''}<div class="gt">${axis}${mlist(L,row,lim)}</div>`}
 const LVORD=['Army, department or district','Corps','Division','Brigade'];
-function servedIn(h){if(!h||!h.length)return'';
+function servedIn(h,src){if(!h||!h.length)return'';h=h.filter(x=>x[2]);if(!h.length)return'';
  const R=LVORD.map(lv=>[lv,h.filter(x=>x[1]===lv)]).filter(x=>x[1].length);
  AFTER.push(async()=>{const el=$('#srvin');if(!el)return;const nm=new Map((await names([...new Set(h.map(x=>x[0]))],'units.json')).map(r=>[r[0],r[1]]));
   el.innerHTML=R.map(([lv,r])=>`<h4>${esc(lv==='Army, department or district'?'Army or department':lv)}</h4>`+gantt(r.map(x=>[x[0],nm.get(x[0])||x[0],x[2],x[3],x[4]]),{lim:40})).join('')});
- return `<section class="pan"><h3>Served in</h3><p class="muted">From the assignments printed in Dyer Part 3 (listed as printed further down). Hatched bars: a start or end date Dyer does not print, estimated.</p><div id="srvin">Loading…</div></section>`}
+ return `<section class="pan"><h3>Served in</h3><p class="muted">${src||'From the assignments printed in Dyer Part 3 (listed as printed further down). Hatched bars: a start or end date Dyer does not print, estimated.'}</p><div id="srvin">Loading…</div></section>`}
 async function vFormation(d){const f=d.f;
  const subsBy=LVORD.map(lv=>[lv,d.subs.filter(s=>s[2]===lv)]).filter(x=>x[1].length);
- const direct=d.units.filter(u=>u[5]).map(u=>u.slice(0,5)),via=d.units.filter(u=>!u[5]).map(u=>u.slice(0,5));
+ const C=f.side==='Confederate',sc=C?'C':'U',nod=d.units.filter(u=>!u[2]),dated=d.units.filter(u=>u[2]);const direct=dated.filter(u=>u[5]).map(u=>u.slice(0,5)),via=dated.filter(u=>!u[5]).map(u=>u.slice(0,5));
  const merged=await Promise.all((d.merged||[]).map(async m=>m[2]&&m[2].t==='agent_unit'?det(`${esc(m[1])} — as named in the CMH and Dyer Pt. 1`,await vAgentUnit(m[2])):''));
- return `<p class="muted"><a href="#/units">Units</a> · ${esc(f.level)}</p><h2 class="U">${esc(f.name)}</h2>
- ${card([['Level',esc(f.level)],['Side','<span class="U">Union</span>'],['In service',f.from?esc(ymTxt(f.from)+' – '+ymTxt(f.to)):''],['Units under it',fmt(new Set(d.units.map(u=>u[0])).size)]])}
+ return `<p class="muted"><a href="#/units">Units</a> · ${esc(f.level)}</p><h2 class="${sc}">${esc(f.name)}</h2>
+ ${card([['Level',esc(f.level)],['Side',`<span class="${sc}">${C?'Confederate':'Union'}</span>`],['In service',f.from?esc(ymTxt(f.from)+' – '+ymTxt(f.to)):''],['Units under it',fmt(new Set(d.units.map(u=>u[0])).size)]])}
  ${d.parents.length?gantt(d.parents.map(p=>[p[0],p[1],p[3],p[4],0,p[2]]),{title:'Part of'}):''}
  ${subsBy.map(([lv,s])=>gantt(s.map(x=>[x[0],x[1],x[3],x[4],0]),{title:(lv==='Army, department or district'?'Districts':lv+'s')+' under it'})).join('')}
  ${gantt(direct,{title:subsBy.length?'Units directly under it':'Units under it'})}
+ ${nod.length?sec(`Named as part of it, no date given (${nod.length})`,`<ul class="cols">${nod.map(u=>`<li>${link(u[0],u[1])}</li>`).join('')}</ul>`):''}
+ ${d.stm?.length?det(`As stated in the CMH (${d.stm.length})`,mlist(d.stm,m=>`<div class="ment"><b>${link(m[1],m[2])}</b>${m[3]?' — '+esc(m[3]):''} ${cite(m[0])}</div>`,50)):''}
  ${via.length?det(`All units that served in it through a lower formation (${fmt(new Set(via.map(u=>u[0])).size)})`,gantt(via,{lim:200})):''}
- <p class="muted">${esc(d.note)} Hatched bars: a start or end date Dyer does not print, estimated.</p>${merged.join('')}`}
+ <p class="muted">${esc(d.note)}${C?'':' Hatched bars: a start or end date Dyer does not print, estimated.'}</p>${merged.join('')}`}
 async function vAgentUnit(d){const u=d.u,s=d.sum||{};const n=Object.values(d.roles).reduce((k,v)=>k+v.length,0);
- return `<p class="muted"><a href="#/units">Units</a></p><h2 class="${sideCls(u.side)}">${esc(u.name)}</h2>
+ return `<p class="muted"><a href="#/units">Units</a></p><h2 class="${sideCls(u.side)}">${esc(u.name)}</h2>${servedIn(d.hier,'From statements in the Confederate Military History that name this unit as part of a brigade, division, corps or army (quoted on each formation\'s page). A bar runs from the first to the last month the CMH places it there; hatched: only one dated statement.')}
  ${card([['Side',`<span class="${sideCls(u.side)}">${esc(u.side)}</span>`],['State',esc(u.state)],['Arm',esc(arm(u.arm))],['Dyer Part 3',u.dyer3?link(u.dyer3,'Dyer\'s history of this regiment'):''],
   ['Commanders',(s.commanders||[]).map(c=>(c[2]?link(c[2],c[0]+' '+c[1]):esc(c[0]+' '+c[1]))+fn(c[3])).join(' · ')],
   ['Served in',(s.formations||[]).map(f=>esc(f[0])+fn(f[1])).join(' · ')],['Batteries and companies',(d.parts||[]).map(p=>link(p[0],p[1])).join(' · ')]])}
