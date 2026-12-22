@@ -1,0 +1,713 @@
+merge_id,entity_type,canonical_id,canonical_name,merged_local_ids,basis,confidence
+MRG-0001,person,PER-0002,"Abadie, Eugene H.",c12-P21;c13-P14,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0002,person,PER-0007,"Adams, Henry A.",c08-P48;c09-P11;c10-P94,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0003,person,PER-0010,"Alexander, J. A.",c10-P71;c11-P4,"auto: identical normalized surname+given names; side/unit/role context consistent; J. A. Alexander, CS lieutenant Apalachicola",
+MRG-0004,person,PER-0011,"Allen, Harvey Abner",c09-P44;c10-P79,"Capt. Allen, 2d Artillery, Florida theater; only Capt. Allen in that context (medium)",
+MRG-0005,person,PER-0013,"Allston, Charles, Jr.",c01-P30;c02-P109;c06-P119,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0006,person,PER-0014,"Allston, Benjamin",c01-P95;c06-P113;c11-P61,"auto: identical normalized surname+given names; side/unit/role context consistent; Benjamin Allston, captain, Simons brigade; Capt. Allston c06 same Charleston context (medium)",
+MRG-0007,person,PER-0016,"Anderson, Robert",c01-P1;c02-P7;c03-P12;c04-P3;c05-P17;c06-P1;c13-P123;c15-P103,auto: identical normalized surname+given names; side/unit/role context consistent; Robert Anderson,
+MRG-0008,person,PER-0022,"Armstrong, N.",c01-P68;c02-P58,"Lt. (N.) Armstrong, Citadel Academy cadets, Charleston bombardment",
+MRG-0009,person,PER-0025,"Arnold, Lewis Golding",c08-P21;c09-P28;c10-P83,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0010,person,PER-0026,"Arthur, Benjamin F.",c03-P26;c06-P102,"Benjamin F./B. F. Arthur, Clerk of SC Convention",
+MRG-0011,person,PER-0027,Ashby,c13-P65;c14-P104,"Capt. Ashby, H. E. McCulloch cavalry, Texas 1861",
+MRG-0012,person,PER-0036,"Backus, Electus",c12-P43;c13-P40,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0013,person,PER-0041,"Balch, George T.",c08-P87;c09-P32,"Balch, 1st Lt ordnance (George T. Balch); ""T."" initial/OCR variant (medium)",
+MRG-0014,person,PER-0047,"Barron, Samuel",c08-P79;c10-P96,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0015,person,PER-0048,"Barry, William Farquhar",c08-P89;c09-P16;c10-P76,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0016,person,PER-0052,"Baylor, John Robert",c13-P70;c14-P94,"John R./John Robert Baylor, Lt Col Texas mounted troops",
+MRG-0017,person,PER-0053,"Beauregard, Pierre Gustave Toutant",c01-P24;c02-P8;c04-P51;c05-P28;c06-P2;c10-P60;c11-P29;c12-P1,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0018,person,PER-0054,"Belknap, George E.",c08-P104;c09-P36,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0019,person,PER-0056,"Benjamin, Judah Philip",c10-P20;c11-P45,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0020,person,PER-0062,"Bickley, George W. L.",c14-P87;c14-P88,"Bickley, K.G.C. leader styled Major/General",
+MRG-0021,person,PER-0065,"Bissell, (Sergeant)",c01-P163;c02-P64,"Sergeant Bissell, Palmetto Guard (orderly sergeant)",
+MRG-0022,person,PER-0070,"Blair, William B.",c12-P32;c13-P108,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0023,person,PER-0072,"Blake, F. D.",c01-P119;c02-P23,"auto: identical normalized surname+given names; side/unit/role context consistent; F. D. Blake, volunteer acting engineer, Fort Moultrie/Sumter battery",
+MRG-0024,person,PER-0074,"Blanding, (first name unknown)",c01-P113;c02-P28,"Lt. Blanding, SC artillery mortar battery",
+MRG-0025,person,PER-0080,Bogges,c13-P66;c14-P105,"Capt. Bogges, McCulloch cavalry",
+MRG-0026,person,PER-0083,"Bonham, Milledge Luke",c03-P34;c06-P10,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0027,person,PER-0088,"Bowman, A. W.",c12-P47;c13-P43,"Capt. (A. W.) Bowman, Third Infantry, Texas",
+MRG-0028,person,PER-0095,"Bragg, Braxton",c06-P67;c08-P37;c09-P5;c10-P33;c11-P55;c14-P14,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0029,person,PER-0098,"Brannan, John Milton",c08-P18;c09-P73,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0030,person,PER-0101,"Brewster, Henry Percy",c06-P65;c14-P32,"Henry P./Henry Percy Brewster, Texas agent",
+MRG-0031,person,PER-0106,"Brooks, Horace",c09-P43;c10-P82,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0032,person,PER-0109,"Brown, Joseph Emerson",c07-P6;c10-P59,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0033,person,PER-0110,"Brown, Harvey",c08-P40;c09-P1;c10-P2,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0034,person,PER-0114,"Brownfield, T. Sumter",c01-P69;c02-P59,"Lt. (T. Sumter) Brownfield, Palmetto Guard",
+MRG-0035,person,PER-0118,"Bruns, J. D.",c01-P60;c02-P26,"Capt. (J. D.) Bruns, mortar battery/Dunovant staff",
+MRG-0036,person,PER-0120,"Buchanan, James",c03-P31;c06-P38;c07-P25;c08-P114;c10-P99;c11-P24;c12-P3,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0037,person,PER-0121,"Buell, Don Carlos",c02-P139;c03-P17;c04-P45;c13-P124,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0038,person,PER-0123,"Buist, (first name unknown)",c01-P146;c02-P61,"Lt. Buist, Palmetto Guard",
+MRG-0039,person,PER-0127,"Burnet, B. S.",c01-P114;c02-P33,"Lt. (B. S.) Burnet, Infantry, Co. K",
+MRG-0040,person,PER-0132,"Butler, William",c01-P47;c02-P11,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0041,person,PER-0137,"Calhoun, W. Ransom",c01-P57;c02-P17,"W. R./W. Ransom Calhoun, Capt. SC artillery",
+MRG-0042,person,PER-0139,"Callaghan, Charles",c12-P45;c13-P38,"Charles/C. Callaghan, Texas agent",
+MRG-0043,person,PER-0140,"Cameron, Simon",c01-P23;c04-P54;c05-P29;c06-P4;c08-P43;c09-P14;c11-P27;c14-P10;c15-P15,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0044,person,PER-0141,"Campbell, (first name unknown)",c01-P166;c02-P63,"Campbell, magazine worker Cummings Point (enlisted)",
+MRG-0045,person,PER-0142,"Campbell, John",c08-P83;c09-P59,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0046,person,PER-0145,"Canby, Edward Richard Sprigg",c12-P72;c14-P13,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0047,person,PER-0148,"Carolan, John M.",c13-P82;c14-P96,"John/John M. Carolan, Major, Duff battalion",
+MRG-0048,person,PER-0153,"Cave, Eber Worthington",c12-P13;c14-P29,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0049,person,PER-0156,"Chandler, Daniel T.",c12-P27;c13-P19,"Daniel T./D. T. Chandler, Bvt Lt Col 3d Infantry",
+MRG-0050,person,PER-0159,"Chase, William Henry",c08-P17;c10-P18,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0051,person,PER-0160,"Chesnut, James, Jr.",c01-P25;c02-P93,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0052,person,PER-0162,"Childs, Frederick Lynn",c01-P92;c06-P87,"F. L./Frederick Lynn Childs, captain SC artillery",
+MRG-0053,person,PER-0165,"Chisolm, Alexander Robert",c01-P44;c02-P94;c05-P43,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0054,person,PER-0171,"Clarke, Henry Francis",c08-P85;c09-P65,auto: identical normalized surname+given names; side/unit/role context consistent; Henry F. Clarke,
+MRG-0055,person,PER-0172,"Clay, Clement Claiborne Jr.",c06-P30;c10-P23,"Clement Claiborne Clay (Jr.), Alabama senator",
+MRG-0056,person,PER-0178,"Clitz, Henry Boynton",c08-P91;c09-P42;c12-P37,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0057,person,PER-0189,"Cooper, Samuel",c01-P2;c02-P119;c03-P13;c04-P4;c05-P26;c06-P81;c07-P11;c08-P12;c10-P43;c11-P7;c13-P44;c14-P47;c15-P1,auto: identical normalized surname+given names; side/unit/role context consistent; Samuel Cooper (USA AG -> CSA AG),
+MRG-0058,person,PER-0191,"Cortina, Juan Nepomuceno",c13-P97;c14-P71,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0059,person,PER-0194,"Craig, Henry Knox",c02-P116;c03-P10;c07-P8;c08-P10;c11-P35;c12-P20;c15-P13,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0060,person,PER-0196,"Craven, Tunis Augustus Macdonough",c08-P39;c09-P30;c10-P73,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0061,person,PER-0197,"Crawford, Samuel Wylie",c02-P104;c03-P19;c04-P35;c05-P7,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0062,person,PER-0198,"Crawford, Martin Jenkins",c05-P54;c06-P32,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0063,person,PER-0203,"Cunningham, John",c01-P9;c06-P110,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0064,person,PER-0204,"Cuthbert, George B.",c01-P46;c02-P3,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0065,person,PER-0207,"Dalrymple, William C.",c12-P59;c14-P81,"William C./W. C. Dalrymple, Col. Texas state troops",
+MRG-0066,person,PER-0215,"Davis, Jefferson Columbus",c01-P39;c02-P99;c04-P8;c05-P8,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0067,person,PER-0216,"Davis, Jefferson",c04-P13;c06-P22;c08-P113;c10-P30;c11-P31;c13-P121;c14-P17;c15-P61,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0068,person,PER-0223,"De Russy, René Edward",c02-P129;c03-P1;c07-P4,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0069,person,PER-0225,"De Saussure, Wilmot Gibbes",c01-P66;c04-P25;c05-P36;c06-P106,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0070,person,PER-0231,"Deas, George",c08-P20;c10-P34,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0071,person,PER-0232,"Devine, Thomas Jefferson",c12-P10;c13-P90;c14-P25,"auto: identical normalized surname+given names; side/unit/role context consistent; Thomas J. Devine, judge, Texas commissioner",
+MRG-0072,person,PER-0234,"Dilworth, William Scott",c10-P66;c11-P2,"William S. Dilworth, Col. Florida volunteers",
+MRG-0073,person,PER-0235,"Dimick, Justin",c03-P37;c08-P30,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0074,person,PER-0238,"Doubleday, Abner",c01-P34;c02-P121;c05-P11,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0075,person,PER-0242,"Duane, James Chatham",c08-P88;c09-P41,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0076,person,PER-0243,"Duff, James",c12-P76;c13-P30;c14-P95,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0077,person,PER-0250,"Dunovant, Richard Gill Mills",c01-P53;c02-P106;c04-P46;c06-P49,"R. G. M. Dunovant, SC general, Sullivan Island; auto: identical normalized surname+given names; side/unit/role context consistent",
+MRG-0078,person,PER-0251,"Duryea, (first name unknown)",c01-P77;c05-P41,"Col. Duryea, SC governor staff",
+MRG-0079,person,PER-0254,"Dwyer, (Lieutenant)",c13-P76;c14-P137,"Lt. Dwyer, Texas cavalry detachment",
+MRG-0080,person,PER-0257,"Eaton, Amos Beebe",c03-P53;c05-P49,"Amos B. Eaton, Major Subsistence",
+MRG-0081,person,PER-0259,"Edgar, William M.",c12-P62;c13-P73;c14-P93,"William (M.) Edgar, Capt. Alamo City Guards/light battery; auto: identical normalized surname+given names; side/unit/role context consistent",
+MRG-0082,person,PER-0266,"Evans, Nathan George",c01-P54;c06-P27,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0083,person,PER-0268,"Farrand, Ebenezer",c08-P54;c10-P38,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0084,person,PER-0271,"Ferguson, Samuel Wragg",c01-P99;c02-P145;c05-P42;c06-P41,"auto: identical normalized surname+given names; side/unit/role context consistent; Samuel W. Ferguson, SC regulars captain/lieutenant",
+MRG-0085,person,PER-0275,"Fitzpatrick, Benjamin",c03-P64;c10-P24,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0086,person,PER-0276,"Flemming, (first name unknown)",c01-P112;c02-P27,"Lt. Flemming/Fleming, SC artillery mortar battery",
+MRG-0087,person,PER-0279,"Floyd, John Buchanan",c02-P118;c03-P3;c06-P135;c08-P26;c11-P17,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0088,person,PER-0282,"Ford, John Salmon",c12-P55;c13-P69;c14-P46,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0089,person,PER-0285,"Foster, John Gray",c01-P4;c02-P126;c03-P2;c04-P16;c05-P12;c06-P76;c11-P9,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0090,person,PER-0288,"Fox, Gustavus Vasa",c01-P20;c04-P56;c05-P16;c06-P103,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0091,person,PER-0289,"Frank, (Lieutenant)",c12-P40;c13-P58,"Lt. Frank, Eighth Infantry",
+MRG-0092,person,PER-0292,"French, William Henry",c08-P38;c09-P27;c10-P4;c12-P46;c13-P106,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0093,person,PER-0297,Fry,c13-P67;c14-P107,"Capt. Fry, McCulloch cavalry",
+MRG-0094,person,PER-0305,"Galt, John M.",c07-P16;c14-P65,"John M./J. M. Galt, Augusta Arsenal storekeeper later CS captain (medium)",
+MRG-0095,person,PER-0306,"Gardner, John Lane",c02-P115;c03-P4,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0096,person,PER-0313,"Gibbes, Robert Wilson",c01-P52;c02-P105,"Robert W. Gibbes, SC surgeon-general",
+MRG-0097,person,PER-0314,"Gibbes, Lewis Reeve",c01-P97;c06-P90,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0098,person,PER-0318,"Gillmore, Quincy Adams",c04-P19;c05-P31;c09-P19,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0099,person,PER-0319,"Gilman, Jeremiah H.",c08-P15;c09-P9,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0100,person,PER-0320,"Gist, States Rights",c01-P79;c06-P43,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0101,person,PER-0326,Good,c13-P77;c14-P108,"Capt. Good/Goode, Texas cavalry detachment",
+MRG-0102,person,PER-0351,"Gregg, Maxcy",c01-P42;c04-P52;c06-P59,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0103,person,PER-0358,"Gwynn, Walter",c01-P83;c06-P50,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0104,person,PER-0362,"Hall, Norman J.",c01-P37;c02-P125;c03-P20;c04-P5,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0105,person,PER-0364,"Hallonquist, James H.",c01-P58;c02-P25;c06-P128,"J. H. Hallonquist, captain SC artillery; auto: identical normalized surname+given names; side/unit/role context consistent",
+MRG-0106,person,PER-0367,"Hamilton, John Randolph",c01-P59;c02-P108;c04-P47;c06-P109;c10-P109,"auto: identical normalized surname+given names; side/unit/role context consistent; John Randolph Hamilton, SC navy/Dahlgren battery; Capt. Hamilton c04 (medium)",
+MRG-0107,person,PER-0384,"Hartstene, Henry Julius",c01-P45;c02-P110;c05-P23;c06-P104;c10-P74,"auto: identical normalized surname+given names; side/unit/role context consistent; Henry J. Hartstene, SC/CS navy",
+MRG-0108,person,PER-0385,"Hartsuff, George Lucas",c08-P86;c09-P6;c10-P5,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0109,person,PER-0392,"Hatch, Lewis M.",c01-P80;c03-P59;c04-P12;c05-P34;c06-P61,"L. M. Hatch, SC quartermaster/colonel; auto: identical normalized surname+given names; side/unit/role context consistent",
+MRG-0110,person,PER-0395,"Hayne, Isaac William",c01-P172;c03-P56;c04-P2;c06-P17,"Isaac W. Hayne, SC attorney-general/commissioner; auto: identical normalized surname+given names; side/unit/role context consistent",
+MRG-0111,person,PER-0398,"Hemphill, John",c10-P22;c14-P42,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0112,person,PER-0402,"Hesse, John C.",c12-P75;c13-P50,auto: identical normalized surname+given names; side/unit/role context consistent; John C. Hesse,
+MRG-0113,person,PER-0404,"Hill, Bennett H.",c12-P48;c13-P112,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0114,person,PER-0408,"Hoffman, William",c12-P23;c13-P20,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0115,person,PER-0410,"Holmes, C. R.",c01-P147;c02-P55,"Lt. (C. R.) Holmes, Palmetto Guard",
+MRG-0116,person,PER-0411,"Holmes, Theophilus Hunter",c03-P42;c04-P32;c11-P57,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0117,person,PER-0412,"Holt, Joseph",c01-P171;c03-P38;c04-P1;c06-P134;c07-P13;c08-P27;c11-P25;c12-P69;c13-P119,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0118,person,PER-0419,"Houston, Samuel",c13-P5;c14-P30,"Sam/Samuel Houston, governor of Texas",
+MRG-0119,person,PER-0421,"Howard, George Thomas",c13-P83;c14-P36,"Maj. G. Howard, Texas staff; ""G. J."" likely OCR of G. T. (medium)",
+MRG-0120,person,PER-0422,"Howard, H. P.",c13-P86;c14-P143,"auto: identical normalized surname+given names; side/unit/role context consistent; H. P. Howard, Texas volunteer staff",
+MRG-0121,person,PER-0423,"Howard, Richard A.",c13-P87;c14-P5,"R. A./Richard A. Howard, Texas agent",
+MRG-0122,person,PER-0425,"Howe, [unknown]",c08-P95;c09-P79,"Howe, new collector Key West",
+MRG-0123,person,PER-0427,"Hudson, Edward McKeever",c01-P22;c05-P56,"Lt. Hudson, US Army (Edward McK. Hudson) (medium)",
+MRG-0124,person,PER-0428,"Huger, A. M.",c01-P144;c02-P86,"auto: identical normalized surname+given names; side/unit/role context consistent; A. M. Huger, Lt Marion Artillery",
+MRG-0125,person,PER-0429,"Huger, Benjamin",c01-P8;c02-P133;c03-P6,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0126,person,PER-0430,"Huger, Thomas B.",c01-P88;c06-P115,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0127,person,PER-0433,"Humphreys, Frederick C.",c01-P6;c02-P117;c03-P5,"F. C. Humphreys, military storekeeper Charleston Arsenal; auto: identical normalized surname+given names; side/unit/role context consistent",
+MRG-0128,person,PER-0434,"Hunt, Edward Bissell",c08-P19;c09-P15,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0129,person,PER-0435,"Hunt, Henry Jackson",c08-P45;c09-P17;c10-P75,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0130,person,PER-0438,"Ingalls, Rufus",c08-P84;c09-P64,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0131,person,PER-0439,"Ingraham, Duncan Nathaniel",c06-P18;c06-P131;c10-P107,"auto: identical normalized surname+given names; side/unit/role context consistent; Duncan N. Ingraham, navy; Mr. Ingraham c06 same (medium)",
+MRG-0132,person,PER-0444,"James, George S.",c01-P48;c02-P101;c05-P59;c06-P107,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0133,person,PER-0446,"Jamison, David Flavel",c01-P78;c03-P25;c04-P6;c05-P40;c06-P8,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0134,person,PER-0450,"Johns, (Captain)",c08-P90;c12-P36,"Capt. Johns, Third Infantry",
+MRG-0135,person,PER-0452,"Johnson, Robert Ward",c10-P29;c15-P53,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0136,person,PER-0453,"Johnson, Richard W.",c12-P58;c13-P118;c14-P52,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0137,person,PER-0457,"Jones, David Rumph",c01-P31;c02-P2;c06-P46;c07-P2,"auto: identical normalized surname+given names; side/unit/role context consistent; David R. Jones, Beauregard AAG",
+MRG-0138,person,PER-0469,Kampman,c13-P79;c14-P100,"Capt. Kampman, San Antonio company",
+MRG-0139,person,PER-0476,"Keyes, Erasmus Darwin",c08-P47;c09-P7;c10-P92,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0140,person,PER-0480,"King, McMillan, Jr.",c01-P139;c02-P88,"McMillan King (Jr.), corporal Marion Artillery",
+MRG-0141,person,PER-0481,"King, J. Gadsden",c01-P71;c02-P57,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0142,person,PER-0483,"King, John Haskell",c12-P25;c13-P9,"John Haskell/J. H. King, Capt. First Infantry",
+MRG-0143,person,PER-0487,"Kirkwood, W. D. H.",c01-P137;c02-P84,"auto: identical normalized surname+given names; side/unit/role context consistent; W. D. H. Kirkwood, Lt Marion Artillery",
+MRG-0144,person,PER-0490,"Lamar, Thomas G.",c01-P73;c06-P53,"auto: identical normalized surname+given names; side/unit/role context consistent; Thomas G. Lamar, SC lt col/col",
+MRG-0145,person,PER-0492,"Lamon, Ward Hill",c05-P32;c06-P84,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0146,person,PER-0496,"Larned, Benjamin F.",c03-P48;c11-P44,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0147,person,PER-0499,"Lay, George William",c03-P28;c08-P14;c13-P99;c15-P27,"auto: identical normalized surname+given names; side/unit/role context consistent; George W. Lay, Lt Col HQ of Army",
+MRG-0148,person,PER-0503,"Lee, Stephen Dill",c01-P26;c02-P95;c06-P47,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0149,person,PER-0504,"Lee, Francis D.",c01-P85;c06-P44,"F. D./Francis D. Lee, SC engineers captain",
+MRG-0150,person,PER-0507,"Lee, Arthur T.",c12-P73;c13-P29,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0151,person,PER-0510,"Legare, Joseph J.",c01-P100;c04-P41;c06-P48,"Lt. (Joseph J.) Legare, SC engineers (c01 medium); auto: identical normalized surname+given names; side/unit/role context consistent",
+MRG-0152,person,PER-0512,"Lewis, R. F. R.",c08-P102;c09-P40,"Lt. (R. F. R.) Lewis, USN, Sabine",
+MRG-0153,person,PER-0513,"Lincoln, Abraham",c04-P49;c05-P46;c06-P37;c08-P41;c09-P50;c10-P8;c11-P62;c14-P155;c15-P40,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0154,person,PER-0518,"Loring, William Wing",c12-P70;c14-P1,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0155,person,PER-0521,"Lucas, (first name unknown)",c01-P75;c06-P23,"Col. Lucas, SC",
+MRG-0156,person,PER-0522,"Luckett, Philip Nolan",c12-P12;c13-P2;c14-P22,"auto: identical normalized surname+given names; side/unit/role context consistent; Philip N. Luckett, Texas commissioner/colonel",
+MRG-0157,person,PER-0524,"Lynde, Isaac",c13-P120;c14-P2,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0158,person,PER-0529,"Maclin, Sackfield",c12-P8;c13-P28;c14-P23,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0159,person,PER-0534,"Magrath, Andrew Gordon",c03-P55;c06-P96,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0160,person,PER-0535,"Major, James Patrick",c12-P35;c13-P94;c14-P73,"auto: identical normalized surname+given names; side/unit/role context consistent; James P. Major, Lt 2d Cavalry then CS lieutenant",
+MRG-0161,person,PER-0536,"Mallory, Stephen Russell",c03-P65;c08-P34;c09-P21;c10-P17,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0162,person,PER-0538,"Manigault, Edward",c01-P82;c06-P55,"Col. (Edward) Manigault, SC chief of ordnance",
+MRG-0163,person,PER-0540,"Manning, John Laurence",c01-P101;c02-P96,"auto: identical normalized surname+given names; side/unit/role context consistent; John L. Manning, Beauregard volunteer aide",
+MRG-0164,person,PER-0545,"Martin, Robert",c01-P72;c02-P5;c06-P127,"Robert Martin, captain, mortar battery Mount Pleasant/Sullivan Island",
+MRG-0165,person,PER-0547,"Marvin, William",c08-P93;c09-P22,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0166,person,PER-0550,"Maverick, Samuel Augustus",c12-P11;c13-P3;c14-P24,"auto: identical normalized surname+given names; side/unit/role context consistent; Samuel A. Maverick, Texas commissioner",
+MRG-0167,person,PER-0551,Maverick,c13-P78;c14-P99,"Capt. Maverick, San Antonio company (kept distinct from commissioner Samuel A. Maverick; relation unverified)",
+MRG-0168,person,PER-0552,"Maynadier, William",c01-P7;c02-P134;c03-P11;c07-P21;c08-P6,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0169,person,PER-0557,"McClure, Daniel",c12-P31;c13-P17,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0170,person,PER-0562,"McCulloch, Benjamin",c12-P19;c14-P18,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0171,person,PER-0563,"McCulloch, Henry Eustace",c12-P60;c13-P34;c14-P41,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0172,person,PER-0565,"McFarland, Walter",c08-P107;c09-P35;c11-P48,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0173,person,PER-0574,"McLaren, Adam N.",c08-P68;c13-P107,"Adam N./A. N. McLaren, surgeon",
+MRG-0174,person,PER-0580,"McSweeney, Daniel",c03-P58;c04-P10,"(Daniel) McSweeney, Charleston beef contractor",
+MRG-0175,person,PER-0581,"Meade, Richard Kidder, Jr.",c01-P5;c02-P138;c03-P15;c04-P9;c05-P6,"auto: identical normalized surname+given names; side/unit/role context consistent; Richard K. Meade (Jr.), Lt engineers",
+MRG-0176,person,PER-0583,"Mechling, W. T.",c13-P92;c14-P72,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0177,person,PER-0584,"Meigs, Montgomery Cunningham",c08-P22;c09-P2;c10-P7,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0178,person,PER-0586,"Mercer, Samuel",c05-P52;c09-P51,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0179,person,PER-0588,"Mervine, William",c09-P72;c10-P1,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0180,person,PER-0593,"Miles, William Porcher",c01-P28;c02-P97;c03-P33;c06-P42,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0181,person,PER-0596,"Milton, John",c10-P70;c11-P3,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0182,person,PER-0597,"Minter, J. F.",c13-P93;c14-P92,"auto: identical normalized surname+given names; side/unit/role context consistent; J. F. Minter, CS captain",
+MRG-0183,person,PER-0598,"Mitchell, (first name unknown)",c01-P116;c02-P20,"Lt. Mitchell, SC artillery",
+MRG-0184,person,PER-0602,"Moore, Andrew Barry",c06-P31;c07-P24;c10-P13,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0185,person,PER-0603,"Moore, Thomas Overton",c10-P53;c11-P33;c12-P2;c14-P21,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0186,person,PER-0610,"Morris, Gouverneur",c12-P56;c13-P33,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0187,person,PER-0612,"Morton, James St. Clair",c08-P46;c09-P29,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0188,person,PER-0619,"Murdock, J. S.",c01-P140;c02-P89,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0189,person,PER-0620,"Murdock, Robert",c01-P141;c02-P90,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0190,person,PER-0622,"Myers, Abraham Charles",c11-P42;c13-P114,"Abraham C. Myers, quartermaster",
+MRG-0191,person,PER-0625,"Nathan, M. H.",c01-P51;c02-P103,"M. H. Nathan, Charleston fire chief",
+MRG-0192,person,PER-0626,Navarro,c13-P80;c14-P98,"Capt. Navarro, San Antonio company",
+MRG-0193,person,PER-0629,Nelson,c13-P68;c14-P106,"Capt. Nelson, McCulloch cavalry",
+MRG-0194,person,PER-0631,"Nichols, Ebenezer B.",c12-P49;c13-P42,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0195,person,PER-0632,"Nichols, William Augustus",c12-P6;c13-P12;c14-P4,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0196,person,PER-0650,"Parker, Edward L.",c01-P138;c02-P87,"Edward L./E. L. Parker, Lt Marion Artillery",
+MRG-0197,person,PER-0652,"Parker, C. W.",c01-P65;c02-P24,"auto: identical normalized surname+given names; side/unit/role context consistent; C. W. Parker, 2d Lt SC artillery",
+MRG-0198,person,PER-0655,Patterson,c08-P94;c09-P54,"Col. Patterson, navy agent/naval officer of customs, Key West",
+MRG-0199,person,PER-0658,"Paul, (Lieutenant)",c13-P75;c14-P136,"Lt. Paul, Texas cavalry detachment",
+MRG-0200,person,PER-0667,"Perry, Madison Starke",c07-P30;c08-P7;c10-P15,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0201,person,PER-0670,"Pettigrew, James Johnston",c01-P105;c06-P56,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0202,person,PER-0672,"Pettus, John Jones",c10-P97;c11-P58,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0203,person,PER-0676,"Pickens, Francis Wilkinson",c01-P10;c02-P112;c03-P8;c04-P33;c05-P33;c06-P7,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0204,person,PER-0678,Pitts,c13-P63;c14-P102,"Capt. Pitts, McCulloch cavalry",
+MRG-0205,person,PER-0684,"Porter, Fitz John",c02-P127;c12-P34;c13-P37,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0206,person,PER-0685,"Porter, David Dixon",c09-P3;c10-P91,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0207,person,PER-0689,Prescott,c13-P81;c14-P101,"Capt. Prescott, San Antonio company",
+MRG-0208,person,PER-0690,"Presley, (unknown)",c02-P140;c03-P49,"Mr. Presley/Pressley, US assistant treasurer Charleston",
+MRG-0209,person,PER-0692,"Preston, (first name unknown)",c01-P117;c02-P21,"Lt. Preston, Co. A SC artillery battalion",
+MRG-0210,person,PER-0693,"Prime, Frederick Edward",c07-P26;c08-P1,"Frederick E. Prime, Lt engineers",
+MRG-0211,person,PER-0697,"Pryor, Roger Atkinson",c01-P29;c02-P98;c06-P34,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0212,person,PER-0700,"Pyron, Charles L.",c13-P72;c14-P135,"Capt. (Charles L.) Pyron, Ford regiment",
+MRG-0213,person,PER-0713,"Reese, Chauncey B.",c07-P27;c08-P4;c09-P34,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0214,person,PER-0714,"Reeve, Isaac Van Duzer",c12-P38;c13-P26;c15-P73,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0215,person,PER-0719,"Reynolds, George N.",c02-P10;c04-P24,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0216,person,PER-0721,"Reynolds, Alexander Welch",c12-P28;c13-P1,"A. W. Reynolds, Capt. QM Dept",
+MRG-0217,person,PER-0723,"Rhett, Alfred",c01-P62;c02-P18,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0218,person,PER-0731,"Ripley, Roswell Sabine",c01-P56;c02-P6;c05-P39;c06-P29,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0219,person,PER-0743,"Rogers, James H.",c12-P17;c14-P44,"James H./J. H. Rogers, Texas committee",
+MRG-0220,person,PER-0750,"Ruffin, Edmund",c01-P98;c02-P54,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0221,person,PER-0751,"Russell, John",c01-P142;c02-P91,"auto: identical normalized surname+given names; side/unit/role context consistent; John Russell, Capt. Sumter Guard",
+MRG-0222,person,PER-0754,"Rutledge, John",c01-P90;c06-P88,"Lt. (John) Rutledge, SC navy",
+MRG-0223,person,PER-0762,"Scanlan, Charles",c01-P133;c02-P36,"Charles Scanlan/Scanlon, storekeeper SC artillery (medium)",
+MRG-0224,person,PER-0765,"Schnierle, John",c01-P11;c02-P128;c03-P7,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0225,person,PER-0767,"Scott, Henry Lee",c01-P13;c03-P54;c04-P37;c05-P48;c11-P15;c13-P102,"auto: identical normalized surname+given names; side/unit/role context consistent; Col. Scott, HQ of Army = Henry Lee Scott (medium)",
+MRG-0226,person,PER-0769,"Scott, Winfield",c02-P131;c03-P29;c04-P38;c05-P2;c06-P83;c08-P28;c09-P38;c10-P93;c11-P23;c12-P77;c13-P11;c15-P31,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0227,person,PER-0772,"Seward, William Henry",c06-P36;c08-P44;c09-P84,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0228,person,PER-0774,"Seymour, Truman",c01-P164;c02-P111;c04-P11;c05-P10;c10-P88,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0229,person,PER-0775,"Shea, D. D.",c13-P91;c14-P140,"auto: identical normalized surname+given names; side/unit/role context consistent; D. D. Shea, captain, Texas staff",
+MRG-0230,person,PER-0776,"Shepherd, Oliver Lathrop",c12-P74;c13-P45;c14-P53,"auto: identical normalized surname+given names; side/unit/role context consistent; Oliver L. Shepherd, Third Infantry",
+MRG-0231,person,PER-0780,"Sibley, Caleb Chase",c12-P41;c13-P25;c14-P51,"auto: identical normalized surname+given names; side/unit/role context consistent; Caleb C. Sibley, Major Third Infantry",
+MRG-0232,person,PER-0782,"Simons, James",c01-P49;c02-P102;c06-P108,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0233,person,PER-0784,"Sitgreaves, (first name unknown)",c01-P118;c02-P22,"Lt. Sitgreaves, Co. A SC artillery",
+MRG-0234,person,PER-0786,"Slemmer, Adam Jacoby",c06-P39;c08-P11;c09-P8;c10-P95,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0235,person,PER-0787,"Slidell, John",c03-P66;c04-P34;c08-P35;c10-P19;c11-P46,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0236,person,PER-0793,"Smith, Albert J.",c09-P70;c11-P43,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0237,person,PER-0795,"Smith, Larkin",c12-P24;c13-P10;c14-P3,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0238,person,PER-0796,"Smith, Edmund Kirby",c12-P57;c13-P35;c14-P33,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0239,person,PER-0801,"Snyder, George Washington",c01-P33;c02-P113;c03-P14;c04-P18;c05-P5,"auto: identical normalized surname+given names; side/unit/role context consistent; George W. Snyder, Lt engineers",
+MRG-0240,person,PER-0806,"Sprague, John Titcomb",c12-P39;c13-P21,"John T. Sprague, Bvt Major 8th Infantry",
+MRG-0241,person,PER-0808,"Stanton, Benjamin",c02-P141;c03-P16,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0242,person,PER-0812,"Stevens, Peter Fayssoux",c01-P67;c02-P1;c04-P48;c06-P62,"auto: identical normalized surname+given names; side/unit/role context consistent; Peter F. Stevens, Citadel superintendent",
+MRG-0243,person,PER-0813,"Stevens, Walter Husted",c06-P89;c09-P56;c14-P28,"auto: identical normalized surname+given names; side/unit/role context consistent; Walter H. Stevens, engineer; c09 Capt. Stevens CS engineers (medium)",
+MRG-0244,person,PER-0815,"Stoneman, George",c12-P52;c13-P115;c14-P48,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0245,person,PER-0817,"Stringham, Silas Horton",c04-P55;c05-P15;c06-P95;c09-P53,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0246,person,PER-0818,"Strohecker, J. P.",c01-P143;c02-P85,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0247,person,PER-0824,"Talbot, Theodore",c02-P123;c03-P21;c04-P7;c05-P9;c06-P5,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0248,person,PER-0826,"Tate, Fred.",c13-P89;c14-P138,"Fred./F. Tate, judge Texas staff",
+MRG-0249,person,PER-0834,"Ten Broeck, P. G. S.",c01-P16;c03-P46,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0250,person,PER-0835,"Tessier, D. E.",c13-P88;c14-P142,"auto: identical normalized surname+given names; side/unit/role context consistent; D. E. Tessier, Texas volunteer staff",
+MRG-0251,person,PER-0837,"Thomas, Charles W.",c01-P15;c03-P45;c05-P58,"auto: identical normalized surname+given names; side/unit/role context consistent; C. W. Thomas, 2d Lt First Infantry",
+MRG-0252,person,PER-0838,"Thomas, Lorenzo",c01-P19;c02-P130;c03-P41;c04-P40;c05-P30;c06-P3;c07-P9;c08-P13;c09-P12;c10-P6;c11-P12;c12-P5;c13-P39;c15-P20,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0253,person,PER-0839,"Thomas, John P.",c01-P70;c02-P60,"Capt. John P. Thomas, Citadel Academy",
+MRG-0254,person,PER-0845,"Thornton, William A.",c04-P42;c05-P50,"Major (William A.) Thornton, ordnance",
+MRG-0255,person,PER-0849,Tobin,c13-P64;c14-P103,"Capt. Tobin, McCulloch cavalry",
+MRG-0256,person,PER-0850,"Todd, (Colonel)",c07-P23;c08-P52,"Col. Todd, Alabama militia",
+MRG-0257,person,PER-0852,"Tompkins, Daniel D.",c04-P43;c05-P47,"Col. (Daniel D.) Tompkins, QM",
+MRG-0258,person,PER-0853,"Toombs, Robert",c06-P80;c10-P26,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0259,person,PER-0854,"Totten, Joseph Gilbert",c03-P51;c04-P15;c05-P1;c06-P105;c07-P7;c08-P2;c09-P13;c11-P10,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0260,person,PER-0858,"Tower, Zealous Bates",c08-P29;c09-P10,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0261,person,PER-0859,"Townsend, Edward Davis",c05-P44;c09-P45;c10-P3;c13-P27;c14-P6;c15-P11,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0262,person,PER-0861,"Trapier, James Heyward",c01-P84;c06-P51,"Trapier, SC engineers",
+MRG-0263,person,PER-0865,"Tupper, S. Y.",c01-P111;c06-P52,"Capt. (S. Y.) Tupper, Vigilant Rifles/battery",
+MRG-0264,person,PER-0866,"Twiggs, David Emanuel",c06-P24;c08-P111;c09-P37;c12-P4;c13-P36;c14-P49,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0265,person,PER-0869,"Tyler, John, Jr.",c14-P58;c15-P69,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0266,person,PER-0878,"Valentine, Jacob",c01-P64;c02-P32,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0267,person,PER-0879,"Van Dorn, Earl",c10-P45;c12-P71;c13-P32;c14-P31,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0268,person,PER-0884,"Vinton, David Hammond",c12-P7;c13-P24,"David H. Vinton, QM",
+MRG-0269,person,PER-0885,"Vogdes, Israel",c08-P31;c09-P4;c10-P81,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0270,person,PER-0887,"Wagner, Thomas M.",c01-P61;c02-P19,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0271,person,PER-0890,"Waite, Carlos Adolphus",c12-P26;c13-P4;c14-P50,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0272,person,PER-0892,"Walker, Leroy Pope",c01-P41;c02-P100;c06-P25;c08-P24;c10-P32;c11-P1;c14-P16;c15-P26,"auto: identical normalized surname+given names; side/unit/role context consistent; Leroy Pope Walker, CS Secretary of War",
+MRG-0273,person,PER-0895,"Walker, James A.",c07-P29;c08-P109,"J. A. Walker, fort keeper Fort Clinch",
+MRG-0274,person,PER-0898,Walker,c13-P71;c14-P134,"Capt. Walker, Ford regiment",
+MRG-0275,person,PER-0900,"Waller, H. B.",c12-P54;c13-P41,"auto: identical normalized surname+given names; side/unit/role context consistent; H. B. Waller, agent for E. B. Nichols",
+MRG-0276,person,PER-0902,"Ward, James Harmon",c04-P39;c05-P13,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0277,person,PER-0912,"Washington, Thornton A.",c13-P105;c14-P34,"Lt. (Thornton A.) Washington, 2d Cavalry (medium)",
+MRG-0278,person,PER-0915,"Webb, W. A.",c01-P14;c03-P44,"auto: identical normalized surname+given names; side/unit/role context consistent; W. A. Webb, Lt Fifth Infantry",
+MRG-0279,person,PER-0919,"Welles, Gideon",c05-P53;c08-P49;c09-P52;c10-P9,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0280,person,PER-0927,"Whiteley, Robert Henry Kirkwood",c12-P9;c13-P111,"R. H. K. Whiteley, Capt. ordnance",
+MRG-0281,person,PER-0928,"Whiting, William Henry Chase",c01-P32;c06-P21;c07-P1;c08-P110;c11-P28,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0282,person,PER-0930,"Whittemore, [unknown]",c08-P77;c09-P82,"Lt. Whittemore, 2d Artillery, Fort Pickens",
+MRG-0283,person,PER-0931,"Wigfall, Louis Trezevant",c01-P27;c02-P83;c06-P9;c10-P25;c14-P80,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0284,person,PER-0934,"Wilcox, John Allen",c13-P31;c14-P97;c14-P156,"Capt. (John A.) Wilcox, Alamo Rifles/San Antonio company (medium)",
+MRG-0285,person,PER-0935,"Williams, L. C.",c01-P91;c06-P73,"Lt. (L. C.) Williams, CS ordnance (medium)",
+MRG-0286,person,PER-0939,"Willie, James",c13-P85;c14-P139,"auto: identical normalized surname+given names; side/unit/role context consistent; James Willie, Texas volunteer staff",
+MRG-0287,person,PER-0941,"Winder, (first name unknown)",c01-P94;c06-P112,"Capt. Winder, Simons brigade",
+MRG-0288,person,PER-0946,"Wood, Robert C. Jr.",c08-P80;c09-P55;c10-P42,"Robert C. Wood (Jr.), Bragg staff",
+MRG-0289,person,PER-0949,"Woods, Charles Robert",c01-P12;c03-P43;c05-P55,"auto: identical normalized surname+given names; side/unit/role context consistent; Charles R. Woods, Lt Ninth Infantry",
+MRG-0290,person,PER-0951,"Worden, John Lorimer",c08-P98;c10-P56,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0291,person,PER-0952,"Wright, Horatio Gouverneur",c02-P132;c03-P9;c04-P50;c05-P45;c08-P3,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0292,person,PER-0956,"Yates, Joseph A.",c01-P63;c02-P107,"Lt. (Joseph A.) Yates, SC artillery battalion (medium)",
+MRG-0293,person,PER-0959,"Young, Gourdin",c01-P50;c02-P82,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0294,person,PER-0960,"Young, William Cocke",c13-P96;c15-P91,"William C. Young, Texas colonel",
+MRG-0295,person,PER-0962,"Yulee, David Levy",c08-P25;c10-P10,auto: identical normalized surname+given names; side/unit/role context consistent,
+MRG-0296,unit,UNT-0004,1st U.S. Artillery,c01-U1;c02-U33;c03-U2;c04-U2;c05-U2;c08-U46;c09-U32;c13-U45,auto: identical regular-army designation,high
+MRG-0297,unit,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",c01-U2;c02-U37;c03-U1;c02-U48;c04-U1;c05-U1;c06-U1,Same garrison; moved Moultrie->Sumter 1860-12-26,high
+MRG-0298,unit,UNT-0006,"U.S. Engineer workforce (civilian), Charleston Harbor / Fort Sumter",c01-U3;c02-U39;c03-U4;c04-U3;c05-U4;c03-U24,manual: same unit by name/commander/location,high
+MRG-0299,unit,UNT-0007,"Corps of Engineers, U.S. Army (Engineer Department)",c01-U4;c02-U38;c02-U47;c03-U3;c04-U4;c05-U3;c07-U6;c08-U43;c09-U34,Engineer Department = Corps of Engineers bureau,high
+MRG-0300,unit,UNT-0008,"Ordnance detachment, Charleston Arsenal (U.S.)",c01-U5;c03-U6;c07-U3;c02-U42,Arsenal post and its ordnance detachment treated as one unit,high
+MRG-0301,unit,UNT-0009,"Ordnance Department, U.S. Army",c01-U6;c02-U41;c03-U5;c07-U7;c08-U44;c14-U32,manual: same unit by name/commander/location,high
+MRG-0302,unit,UNT-0010,"Recruit detachment, Governor's Island (Star of the West expedition)",c01-U7;c03-U7;c03-U23,c03-U23 = same reinforcement while proposed,high
+MRG-0303,unit,UNT-0011,9th U.S. Infantry,c01-U8;c05-U7,auto: identical regular-army designation,high
+MRG-0304,unit,UNT-0012,5th U.S. Infantry,c01-U9;c14-U4;c15-U21,auto: identical regular-army designation,high
+MRG-0305,unit,UNT-0013,1st U.S. Infantry,c01-U10;c05-U10;c12-U5;c13-U2;c15-U10,auto: identical regular-army designation,high
+MRG-0306,unit,UNT-0014,"17th Regiment, South Carolina Militia",c01-U11;c02-U7;c06-U44;c06-U14,medium for c06-U14 (Cunningham's regiment; Cunningham's detachment c01-U44 belongs to 17th),medium
+MRG-0307,unit,UNT-0015,"Provisional Army of the Confederate States, Charleston (Provisional Forces C.S.A.)",c01-U12;c02-U1;c04-U17;c05-U11;c06-U2;c11-U8,manual: same unit by name/commander/location,high
+MRG-0308,unit,UNT-0016,South Carolina Army (state regulars),c01-U13;c02-U32,manual: same unit by name/commander/location,high
+MRG-0309,unit,UNT-0017,1st South Carolina Volunteers (Gregg's),c01-U14;c06-U3,manual: same unit by name/commander/location,high
+MRG-0310,unit,UNT-0018,1st South Carolina Rifles (Pettigrew's Regiment of Rifles),c01-U15;c06-U10,manual: same unit by name/commander/location,high
+MRG-0311,unit,UNT-0019,Charleston Light Dragoons,c01-U16;c05-U13,medium for c05-U13 cavalry troop on Sullivan's Island,medium
+MRG-0312,unit,UNT-0021,"1st Regiment Infantry, South Carolina Army (regulars)",c01-U18;c04-U11,medium: regular regiment in formation Jan-Feb 1861,medium
+MRG-0313,unit,UNT-0025,"1st Artillery Battalion, South Carolina Army (Ripley's)",c01-U22;c02-U2;c06-U6,manual: same unit by name/commander/location,high
+MRG-0314,unit,UNT-0026,"2nd Artillery Battalion, S.C. (De Saussure's), Morris Island",c01-U23;c06-U13,medium,medium
+MRG-0315,unit,UNT-0027,"Company A, 1st Artillery Battalion, S.C. Army",c01-U24;c02-U3;c06-U8,manual: same unit by name/commander/location,high
+MRG-0316,unit,UNT-0028,"Company B, 1st Artillery Battalion, S.C. Army",c01-U25;c02-U4;c06-U9,manual: same unit by name/commander/location,high
+MRG-0317,unit,UNT-0029,"Company D, 1st Artillery Battalion, S.C. Army",c01-U26;c02-U5;c06-U7,manual: same unit by name/commander/location,high
+MRG-0318,unit,UNT-0031,Palmetto Guard (17th Regt S.C.M.),c01-U28;c02-U6;c06-U22,manual: same unit by name/commander/location,high
+MRG-0319,unit,UNT-0032,Marion Artillery (1st Artillery S.C.M.),c01-U29;c02-U9,manual: same unit by name/commander/location,high
+MRG-0320,unit,UNT-0033,Sumter Guard (S.C.M.),c01-U30;c02-U10,manual: same unit by name/commander/location,high
+MRG-0321,unit,UNT-0034,Citadel Academy cadets (S.C. Military Academy),c01-U31;c02-U8;c06-U21,manual: same unit by name/commander/location,high
+MRG-0322,unit,UNT-0035,Vigilant Rifles (S.C.),c01-U32;c06-U5,manual: same unit by name/commander/location,high
+MRG-0323,unit,UNT-0036,Columbia Artillery (S.C.),c01-U33;c04-U8,manual: same unit by name/commander/location,high
+MRG-0324,unit,UNT-0040,"Simons' Brigade (1st Brigade), Morris Island",c01-U37;c06-U18,manual: same unit by name/commander/location,high
+MRG-0325,unit,UNT-0041,Charleston Fire Department,c01-U38;c02-U30,manual: same unit by name/commander/location,high
+MRG-0326,unit,UNT-0042,South Carolina Engineer Corps / Bureau,c01-U39;c04-U12;c06-U40,manual: same unit by name/commander/location,high
+MRG-0327,unit,UNT-0045,U.S. naval relief squadron off Charleston bar (Fox expedition),c01-U42;c02-U45,manual: same unit by name/commander/location,high
+MRG-0328,unit,UNT-0046,Headquarters of the Army (U.S.),c01-U43;c02-U50;c03-U19;c04-U22;c08-U30;c09-U35;c13-U49,manual: same unit by name/commander/location,high
+MRG-0329,unit,UNT-0059,Cummings Point Mortar Battery,c02-U21;c03-U31,manual: same unit by name/commander/location,high
+MRG-0330,unit,UNT-0063,Floating Battery (Charleston Harbor),c02-U25;c06-U37,manual: same unit by name/commander/location,high
+MRG-0331,unit,UNT-0065,S.C./C.S. garrison of Fort Johnson,c02-U27;c03-U13;c05-U17,manual: same unit by name/commander/location,high
+MRG-0332,unit,UNT-0066,Morris Island command / Division (Bonham's),c02-U28;c06-U20;c06-U11;c04-U9;c03-U14;c05-U12,manual: same unit by name/commander/location,high
+MRG-0333,unit,UNT-0067,Sullivan's Island command (S.C./C.S.),c02-U29;c06-U39;c03-U11;c04-U10,manual: same unit by name/commander/location,high
+MRG-0334,unit,UNT-0071,"Band, 1st U.S. Artillery (Fort Sumter)",c02-U36;c04-U23,manual: same unit by name/commander/location,high
+MRG-0335,unit,UNT-0072,"U.S. Engineer working party, Castle Pinckney",c02-U40;c03-U26,manual: same unit by name/commander/location,high
+MRG-0336,unit,UNT-0073,Department of Texas (U.S.),c02-U43;c12-U1;c13-U1;c14-U9;c12-U45,Eighth Military Division = Department of Texas,high
+MRG-0337,unit,UNT-0074,S.C. militia force seizing/guarding Charleston Arsenal,c03-U12;c03-U28;c02-U44,manual: same unit by name/commander/location,high
+MRG-0338,unit,UNT-0075,"Adjutant-General's Office, U.S. Army",c02-U46;c04-U5;c05-U18,manual: same unit by name/commander/location,high
+MRG-0339,unit,UNT-0077,"General Recruiting Service, Fort Columbus (Eastern Dept.)",c03-U8;c05-U6,manual: same unit by name/commander/location,high
+MRG-0340,unit,UNT-0079,S.C./C.S. garrison of Castle Pinckney,c03-U10;c03-U22;c04-U21;c05-U16;c06-U38,manual: same unit by name/commander/location,high
+MRG-0341,unit,UNT-0083,"Brannan's company, 1st U.S. Artillery (Fort Taylor)",c08-U12;c03-U18,c03-U18 garrison company Fort Taylor = Brannan's,high
+MRG-0342,unit,UNT-0084,"Medical Department, U.S. Army",c03-U20;c04-U19,manual: same unit by name/commander/location,high
+MRG-0343,unit,UNT-0085,South Carolina War Department,c03-U21;c04-U18;c05-U22,manual: same unit by name/commander/location,high
+MRG-0344,unit,UNT-0087,S.C. garrison of Fort Moultrie,c03-U27;c04-U20,manual: same unit by name/commander/location,high
+MRG-0345,unit,UNT-0095,8th U.S. Infantry,c04-U6;c12-U2;c13-U3;c14-U17,auto: identical regular-army designation,high
+MRG-0346,unit,UNT-0097,South Carolina harbor guard-boat flotilla,c04-U13;c06-U45,manual: same unit by name/commander/location,high
+MRG-0347,unit,UNT-0100,"Army detachment/recruits, Governor's Island, for Fox/Ward relief expedition",c04-U16;c05-U5;c05-U20,medium: 200-man detachment proposed Feb-Apr 1861; treated as one planned force,medium
+MRG-0348,unit,UNT-0126,Three U.S. artillery companies and Sappers and Miners ordered Washington->New York (Pawnee),c06-U35;c06-U36,medium,medium
+MRG-0349,unit,UNT-0133,2nd U.S. Artillery,c07-U5;c08-U45;c09-U31;c11-U23;c13-U46;c15-U2,auto: identical regular-army designation,high
+MRG-0350,unit,UNT-0136,Alabama State troops at Fort Morgan,c07-U10;c08-U2,manual: same unit by name/commander/location,high
+MRG-0351,unit,UNT-0148,"Company G, 1st U.S. Artillery",c08-U6;c09-U2,auto: identical regular-army designation,high
+MRG-0352,unit,UNT-0149,Garrison of Fort Pickens (U.S.),c08-U7;c10-U19,manual: same unit by name/commander/location,high
+MRG-0353,unit,UNT-0150,"Florida State forces, Pensacola / West Florida",c08-U8;c10-U44,manual: same unit by name/commander/location,high
+MRG-0354,unit,UNT-0151,Confederate troops near Pensacola (Bragg's Army of Pensacola),c08-U9;c09-U13;c10-U22,manual: same unit by name/commander/location,high
+MRG-0355,unit,UNT-0152,Ordinary seamen from Pensacola Navy Yard (Fort Pickens),c08-U10;c09-U18,manual: same unit by name/commander/location,high
+MRG-0356,unit,UNT-0154,"Company C, 2nd U.S. Artillery (Arnold's)",c08-U13;c10-U14,medium: Arnold's company at Fort Jefferson identified with Co. C per c10 parent=Fort Jefferson,medium
+MRG-0357,unit,UNT-0155,"Company A, 1st U.S. Artillery (Vogdes')",c08-U14;c10-U12;c09-U19,manual: same unit by name/commander/location,high
+MRG-0358,unit,UNT-0164,"Company A, U.S. Engineers (Sappers and Miners; Duane's)",c08-U23;c09-U4,manual: same unit by name/commander/location,high
+MRG-0359,unit,UNT-0165,"Company M, 2nd U.S. Artillery (Hunt's light battery)",c08-U24;c09-U21;c10-U4;c13-U32;c12-U23,medium for c12-U23: light battery at Fort Duncan = Hunt's Co. M,medium
+MRG-0360,unit,UNT-0166,"Company A, 2nd U.S. Artillery",c08-U25;c09-U20;c10-U9,auto: identical regular-army designation,high
+MRG-0361,unit,UNT-0167,"Company C, 3rd U.S. Infantry",c08-U26;c10-U7,auto: identical regular-army designation,high
+MRG-0362,unit,UNT-0168,"Company E, 3rd U.S. Infantry",c08-U27;c10-U8;c13-U34,auto: identical regular-army designation,high
+MRG-0363,unit,UNT-0169,Department of Florida (U.S.),c08-U28;c09-U1;c10-U1,manual: same unit by name/commander/location,high
+MRG-0364,unit,UNT-0171,"Marine detachment, U.S. squadron off Pensacola",c08-U31;c09-U7,manual: same unit by name/commander/location,high
+MRG-0365,unit,UNT-0174,"U.S. garrison, Fort Taylor, Key West (Troops at Key West)",c08-U34;c09-U8;c10-U2,manual: same unit by name/commander/location,high
+MRG-0366,unit,UNT-0175,"U.S. garrison, Fort Jefferson, Tortugas",c08-U35;c09-U24,manual: same unit by name/commander/location,high
+MRG-0367,unit,UNT-0178,U.S. naval squadron off Pensacola,c08-U38;c09-U11,manual: same unit by name/commander/location,high
+MRG-0368,unit,UNT-0179,U.S. Home Squadron,c08-U39;c11-U20,manual: same unit by name/commander/location,high
+MRG-0369,unit,UNT-0183,Fort Pickens relief expedition (Bvt. Col. Harvey Brown),c08-U47;c09-U30;c10-U20,manual: same unit by name/commander/location,high
+MRG-0370,unit,UNT-0184,3rd U.S. Infantry,c08-U48;c09-U33;c12-U12;c13-U5;c15-U23,auto: identical regular-army designation,high
+MRG-0371,unit,UNT-0187,"Clitz's company, 3rd U.S. Infantry",c09-U3;c12-U14,manual: same unit by name/commander/location,high
+MRG-0372,unit,UNT-0190,"Company F, 1st U.S. Artillery",c09-U9;c10-U11;c13-U28,auto: identical regular-army designation,high
+MRG-0373,unit,UNT-0192,Gulf Blockading Squadron (USN),c09-U12;c10-U3,manual: same unit by name/commander/location,high
+MRG-0374,unit,UNT-0195,6th New York Volunteers (Wilson's Zouaves),c09-U16;c10-U6,identification inferred by c10,high
+MRG-0375,unit,UNT-0199,"Company K, 1st U.S. Artillery",c09-U25;c13-U29,auto: identical regular-army designation,high
+MRG-0376,unit,UNT-0230,Amelia Island / Fernandina artillery company,c10-U42;c11-U21,medium,medium
+MRG-0377,unit,UNT-0256,"Company I, 1st U.S. Infantry",c12-U3;c13-U47,auto: identical regular-army designation,high
+MRG-0378,unit,UNT-0257,"Company A, 8th U.S. Infantry",c12-U4;c13-U24;c14-U10,auto: identical regular-army designation,high
+MRG-0379,unit,UNT-0262,"Texas State Troops (McCulloch / Committee of Public Safety), San Antonio",c12-U10;c13-U39,manual: same unit by name/commander/location,high
+MRG-0380,unit,UNT-0263,2nd U.S. Cavalry,c12-U11;c13-U4;c14-U16,auto: identical regular-army designation,high
+MRG-0381,unit,UNT-0268,"Company M, 1st U.S. Artillery (Hill's)",c12-U18;c13-U31;c13-U48,Hill's company identified as Co. M via Brazos Santiago detachment,high
+MRG-0382,unit,UNT-0269,"Detachment, Co. M, 1st U.S. Artillery, Brazos Santiago guard",c12-U19;c13-U43,manual: same unit by name/commander/location,high
+MRG-0383,unit,UNT-0271,Texas Military Department of the Rio Grande (Ford),c12-U21;c12-U32,manual: same unit by name/commander/location,high
+MRG-0384,unit,UNT-0277,"Texas State Troops (Dalrymple), Camp Cooper / NW frontier",c12-U28;c14-U24,manual: same unit by name/commander/location,high
+MRG-0385,unit,UNT-0281,Department of New Mexico (U.S.),c12-U33;c13-U38;c14-U1,manual: same unit by name/commander/location,high
+MRG-0386,unit,UNT-0284,French's column (artillery companies from the Rio Grande),c12-U36;c13-U27,manual: same unit by name/commander/location,high
+MRG-0387,unit,UNT-0285,"Bowman's company, 3rd U.S. Infantry",c12-U37;c13-U11,manual: same unit by name/commander/location,high
+MRG-0388,unit,UNT-0289,"Lee's company, 8th U.S. Infantry",c12-U41;c13-U6,manual: same unit by name/commander/location,high
+MRG-0389,unit,UNT-0290,"Duff's Company of Citizen Volunteers, San Antonio",c12-U42;c13-U21,manual: same unit by name/commander/location,high
+MRG-0390,unit,UNT-0293,Department of the West (U.S.),c12-U51;c15-U4,manual: same unit by name/commander/location,high
+MRG-0391,unit,UNT-0295,"Alamo Rifles (Wilcox's Company), Duff's Battalion",c13-U7;c14-U54,manual: same unit by name/commander/location,high
+MRG-0392,unit,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",c13-U12;c14-U12,manual: same unit by name/commander/location,high
+MRG-0393,unit,UNT-0300,"Reeve's battalion, 8th U.S. Infantry (captured San Lucas Spring)",c13-U13;c15-U45,manual: same unit by name/commander/location,high
+MRG-0394,unit,UNT-0301,1st Texas Mounted Riflemen (H. E. McCulloch),c13-U14;c14-U19,manual: same unit by name/commander/location,high
+MRG-0395,unit,UNT-0302,2nd Texas Mounted Riflemen (Ford's State Regiment),c13-U15;c14-U20,manual: same unit by name/commander/location,high
+MRG-0396,unit,UNT-0304,"Edgar's Battery, Texas Light Artillery",c13-U17;c14-U22,manual: same unit by name/commander/location,high
+MRG-0397,unit,UNT-0305,"Teel's Company (section), Texas Artillery",c13-U18;c14-U60,manual: same unit by name/commander/location,high
+MRG-0398,unit,UNT-0307,Duff's Battalion (San Antonio infantry),c13-U20;c14-U23,manual: same unit by name/commander/location,high
+MRG-0399,unit,UNT-0309,Young's Texas State troops (Red River / Indian Territory),c13-U23;c15-U12,manual: same unit by name/commander/location,high
+MRG-0400,unit,UNT-0316,"Department of Texas (C.S.) / Headquarters, C.S. Troops in Texas",c13-U37;c14-U29,manual: same unit by name/commander/location,high
+MRG-0401,unit,UNT-0325,"Pitts's Company, 1st Texas Mounted Riflemen",c13-U54;c14-U48,manual: same unit by name/commander/location,high
+MRG-0402,unit,UNT-0326,"Tobin's Company, 1st Texas Mounted Riflemen",c13-U55;c14-U49,manual: same unit by name/commander/location,high
+MRG-0403,unit,UNT-0327,"Ashby's Company, 1st Texas Mounted Riflemen",c13-U56;c14-U50,manual: same unit by name/commander/location,high
+MRG-0404,unit,UNT-0328,"Bogges's Company, 1st Texas Mounted Riflemen",c13-U57;c14-U51,manual: same unit by name/commander/location,high
+MRG-0405,unit,UNT-0329,"Fry's Company, 1st Texas Mounted Riflemen",c13-U58;c14-U53,manual: same unit by name/commander/location,high
+MRG-0406,unit,UNT-0330,"Nelson's Company, 1st Texas Mounted Riflemen",c13-U59;c14-U52,manual: same unit by name/commander/location,high
+MRG-0407,unit,UNT-0331,"Walker's Company, Ford's Regiment",c13-U60;c14-U44,manual: same unit by name/commander/location,high
+MRG-0408,unit,UNT-0332,"Pyron's Company, Ford's Regiment",c13-U61;c14-U45,manual: same unit by name/commander/location,high
+MRG-0409,unit,UNT-0333,"Maverick's Company, Duff's Battalion",c13-U62;c14-U55,manual: same unit by name/commander/location,high
+MRG-0410,unit,UNT-0334,"Kampman's Company, Duff's Battalion",c13-U63;c14-U57,manual: same unit by name/commander/location,high
+MRG-0411,unit,UNT-0335,"Navarro's Company, Duff's Battalion",c13-U64;c14-U56,manual: same unit by name/commander/location,high
+MRG-0412,unit,UNT-0336,"Prescott's Company, Duff's Battalion",c13-U65;c14-U58,manual: same unit by name/commander/location,high
+MRG-0413,unit,UNT-0339,Regiment of Mounted Riflemen (U.S.),c14-U2;c15-U29,manual: same unit by name/commander/location,high
+MRG-0414,unit,UNT-0350,H. E. McCulloch's state frontier companies/cavalry command,c14-U21;c14-U25,manual: same unit by name/commander/location,high
+MRG-0415,location,LOC-0001,"Fort Sumter; Fort Sumter, SC",c01-L1;c02-L1;c03-L3;c04-L1;c05-L1;c06-L1;c09-L16;c10-L41;c11-L44;c14-L85,same canonical name/state after state-suffix strip + curated alias,
+MRG-0416,location,LOC-0002,"Fort Moultrie; Fort Moultrie, S.C.",c01-L2;c02-L2;c03-L1;c04-L2;c05-L2;c06-L4;c13-L72,same canonical name/state after state-suffix strip + curated alias,
+MRG-0417,location,LOC-0003,Castle Pinckney,c01-L3;c02-L9;c03-L2;c04-L15;c05-L25;c06-L12,same canonical name/state after state-suffix strip + curated alias,
+MRG-0418,location,LOC-0004,Fort Johnson,c01-L4;c02-L3;c03-L22;c04-L4;c05-L24;c06-L6,same canonical name/state after state-suffix strip + curated alias,
+MRG-0419,location,LOC-0005,"Charleston Arsenal; U.S. Arsenal, Charleston",c01-L5;c02-L10;c03-L4;c06-L65;c07-L11,same canonical name/state after state-suffix strip + curated alias,
+MRG-0420,location,LOC-0006,"Charleston; Charleston, S.C.; Charleston, SC; Charleston, South Carolina",c01-L6;c02-L8;c03-L5;c04-L3;c05-L32;c06-L2;c07-L10;c08-L36;c09-L19;c10-L40;c11-L21,same canonical name/state after state-suffix strip + curated alias,
+MRG-0421,location,LOC-0007,"New York Harbor; New York Harbor, N.Y.",c01-L7;c03-L44;c13-L70;c14-L11,same canonical name/state after state-suffix strip + curated alias,
+MRG-0422,location,LOC-0008,Governor's Island; Governors Island,c01-L8;c03-L12;c05-L44;c09-L31,same canonical name/state after state-suffix strip + curated alias,
+MRG-0423,location,LOC-0009,"Fort Columbus; Fort Columbus (Governor's Island); Fort Columbus, Governors Island, NY",c01-L9;c03-L26;c04-L17;c05-L43;c08-L39,same canonical name/state after state-suffix strip + curated alias,
+MRG-0424,location,LOC-0010,"Morris Island; Morris Island, SC",c01-L10;c02-L4;c03-L23;c04-L7;c05-L5;c06-L16;c11-L22,same canonical name/state after state-suffix strip + curated alias,
+MRG-0425,location,LOC-0011,Sullivan's Island,c01-L11;c02-L6;c03-L6;c04-L8;c05-L8;c06-L5,same canonical name/state after state-suffix strip + curated alias,
+MRG-0426,location,LOC-0012,James Island,c01-L12;c02-L33;c03-L29;c04-L5;c05-L20;c06-L31,same canonical name/state after state-suffix strip + curated alias,
+MRG-0427,location,LOC-0013,"Cummings Point; Cummings Point, Morris Island",c01-L13;c02-L5;c03-L34;c04-L6;c05-L6;c06-L3,same canonical name/state after state-suffix strip + curated alias,
+MRG-0428,location,LOC-0014,"Mount Pleasant; Mount Pleasant, S.C.; Mount Pleasant, SC",c01-L14;c02-L7;c05-L52;c06-L7,same canonical name/state after state-suffix strip + curated alias,
+MRG-0429,location,LOC-0016,"Washington; Washington, D.C.; Washington, DC",c01-L16;c02-L13;c03-L8;c04-L19;c05-L13;c06-L9;c07-L13;c08-L29;c09-L13;c10-L20;c11-L11;c12-L40;c13-L54;c14-L81;c15-L65,same canonical name/state after state-suffix strip + curated alias,
+MRG-0430,location,LOC-0017,"Montgomery; Montgomery, AL; Montgomery, Ala.; Montgomery, Alabama",c01-L17;c04-L26;c05-L41;c06-L8;c07-L22;c08-L23;c09-L38;c10-L23;c11-L19;c13-L41;c14-L35;c15-L55,same canonical name/state after state-suffix strip + curated alias,
+MRG-0431,location,LOC-0020,"Charleston Bar; Charleston Bar (main entrance); Charleston Bar (main ship channel); Main Ship Bar, Charleston",c01-L20;c02-L12;c03-L28;c04-L46;c05-L49;c06-L71,same canonical name/state after state-suffix strip + curated alias,
+MRG-0432,location,LOC-0023,Maffitt's Channel,c01-L23;c03-L33;c04-L9;c05-L7;c06-L17,same canonical name/state after state-suffix strip + curated alias,
+MRG-0433,location,LOC-0024,"Iron (Ironclad) Battery, Cummings Point; Iron (Stevens') Battery, Cummings Point; Iron Battery, Cummings Point; Iron-clad Battery (No. 2), Cummings Point; Iron-clad bomb-proof battery, Cummings Point; Stevens' Battery, Morris Island",c01-L24;c02-L19;c02-L28;c04-L36;c05-L27;c06-L22,same canonical name/state after state-suffix strip + curated alias,
+MRG-0434,location,LOC-0025,"Breaching Battery No. 1 / Point battery, Cummings Point; Morris Island Battery No. 1 (breaching battery); Point Battery, Cummings Point (mortars, 42-pdrs, Blakely)",c01-L25;c01-L51;c05-L26,same canonical name/state after state-suffix strip + curated alias,
+MRG-0435,location,LOC-0026,"Trapier Mortar Battery, Morris Island; Trapper Battery",c01-L26;c02-L21,same canonical name/state after state-suffix strip + curated alias,
+MRG-0436,location,LOC-0027,"Floating Battery (Sullivan's Island); Floating Battery (off Sullivan's Island); Floating Battery, west end Sullivan's Island",c01-L27;c02-L24;c06-L81,same canonical name/state after state-suffix strip + curated alias,
+MRG-0437,location,LOC-0028,"Dahlgren Gun Battery; Point (Dahlgren) Battery, west end Sullivan's Island",c01-L28;c02-L25,same canonical name/state after state-suffix strip + curated alias,
+MRG-0438,location,LOC-0029,"Enfilade (Dahlgren) battery, west end Sullivan's Island; Enfilade Battery; Enfilade Battery (Sullivan's Island)",c01-L29;c02-L23;c06-L70,same canonical name/state after state-suffix strip + curated alias,
+MRG-0439,location,LOC-0031,"Butler's Mortar Battery No. 2 / Maffitt channel battery, east of Fort Moultrie; Maffitt Channel Battery, Sullivan's Island; Mortar Battery No. 2",c01-L31;c02-L20;c04-L40,same canonical name/state after state-suffix strip + curated alias,
+MRG-0440,location,LOC-0032,"Mortar battery near Mount Pleasant; Mortar battery, Mount Pleasant; Mount Pleasant Mortar Battery",c01-L32;c02-L22;c05-L51;c06-L84,same canonical name/state after state-suffix strip + curated alias,
+MRG-0441,location,LOC-0033,"Masked battery, north end Morris Island (fired on Star of the West); Morris Island Battery (Star of the West battery); Star of the West Battery; Star of the West Battery (Morris Island); Star of the West Battery, Morris Island",c01-L33;c01-L52;c03-L35;c04-L34;c05-L30,same canonical name/state after state-suffix strip + curated alias,
+MRG-0442,location,LOC-0035,"Five-gun Battery, Sullivan's Island; Five-gun battery, east end Sullivan's Island",c01-L35;c06-L18,same canonical name/state after state-suffix strip + curated alias,
+MRG-0443,location,LOC-0036,"James Island mortar battery; Mortar battery south of Fort Johnson, James Island; Mortar battery, Fort Johnson; Second Fort Johnson (mortar) battery",c01-L36;c03-L49;c04-L35;c05-L21;c06-L83,same canonical name/state after state-suffix strip + curated alias,
+MRG-0444,location,LOC-0039,"The Citadel, Charleston",c01-L39;c06-L79,same canonical name/state after state-suffix strip + curated alias,
+MRG-0445,location,LOC-0040,"Savannah; Savannah, GA; Savannah, Ga.; Savannah, Georgia",c01-L40;c06-L35;c07-L2;c08-L35;c10-L38,same canonical name/state after state-suffix strip + curated alias,
+MRG-0446,location,LOC-0041,"Baltimore; Baltimore, Maryland; Baltimore, Md.",c01-L41;c02-L32;c04-L23;c06-L37;c09-L23,same canonical name/state after state-suffix strip + curated alias,
+MRG-0447,location,LOC-0043,"New York; New York City; New York, N.Y.; New York, NY; New York, New York",c01-L43;c02-L14;c03-L27;c04-L16;c05-L15;c06-L14;c07-L14;c08-L22;c09-L12;c10-L18;c11-L12;c12-L46;c13-L6;c15-L73,same canonical name/state after state-suffix strip + curated alias,
+MRG-0448,location,LOC-0045,"Dahlgren Battery, Morris Island; Dahlgren Channel Battery (Morris Island)",c01-L45;c06-L73,same canonical name/state after state-suffix strip + curated alias,
+MRG-0449,location,LOC-0048,Charleston Harbor,c01-L48;c02-L18;c03-L7;c04-L49;c05-L3;c06-L80,same canonical name/state after state-suffix strip + curated alias,
+MRG-0450,location,LOC-0052,"Old Point Comfort (Fort Monroe); Old Point Comfort, VA",c02-L15;c08-L51,same canonical name/state after state-suffix strip + curated alias,
+MRG-0451,location,LOC-0053,"San Antonio; San Antonio, Tex.; San Antonio, Texas",c02-L16;c12-L1;c13-L1;c14-L8,same canonical name/state after state-suffix strip + curated alias,
+MRG-0452,location,LOC-0054,Fort Pulaski,c02-L17;c03-L16;c07-L1;c10-L39,same canonical name/state after state-suffix strip + curated alias,
+MRG-0453,location,LOC-0058,Texas,c02-L30;c09-L35;c15-L80,same canonical name/state after state-suffix strip + curated alias,
+MRG-0454,location,LOC-0061,"Custom-House, Charleston; U.S. Custom House and Post Office, Charleston",c03-L9;c04-L45,same canonical name/state after state-suffix strip + curated alias,
+MRG-0455,location,LOC-0063,"Columbia; Columbia, South Carolina",c03-L11;c04-L53;c06-L55,same canonical name/state after state-suffix strip + curated alias,
+MRG-0456,location,LOC-0064,"Fort Jackson; Fort Jackson, LA",c03-L13;c11-L28;c12-L29,same canonical name/state after state-suffix strip + curated alias,
+MRG-0457,location,LOC-0065,"Fort St. Philip; Fort St. Philip, LA",c03-L14;c11-L29;c12-L44,same canonical name/state after state-suffix strip + curated alias,
+MRG-0458,location,LOC-0066,"Fort Morgan; Fort Morgan, Mobile Point, AL",c03-L15;c06-L39;c07-L18;c08-L2;c10-L35,same canonical name/state after state-suffix strip + curated alias,
+MRG-0459,location,LOC-0067,"Fort Pickens; Fort Pickens, FL; Fort Pickens, Santa Rosa Island, FL",c03-L17;c04-L48;c05-L10;c06-L69;c08-L4;c09-L1;c10-L1;c11-L45,same canonical name/state after state-suffix strip + curated alias,
+MRG-0460,location,LOC-0068,"Fort McRee; Fort McRee, Perdido Key, FL",c03-L18;c05-L38;c08-L13;c09-L5;c10-L5,same canonical name/state after state-suffix strip + curated alias,
+MRG-0461,location,LOC-0069,"Pensacola Navy Yard; Pensacola Navy Yard (Warrington); Pensacola Navy Yard, Warrington, FL",c03-L19;c05-L40;c08-L14;c09-L3;c10-L12,same canonical name/state after state-suffix strip + curated alias,
+MRG-0462,location,LOC-0070,"Fort Jefferson; Fort Jefferson, Dry Tortugas; Fort Jefferson, Garden Key, Dry Tortugas, FL",c03-L20;c05-L11;c08-L17;c09-L10;c10-L7;c13-L57,same canonical name/state after state-suffix strip + curated alias,
+MRG-0463,location,LOC-0071,"Fort Taylor; Fort Taylor (Fort Zachary Taylor), Key West, FL; Fort Taylor, Key West; Fort Zachary Taylor, Key West",c03-L21;c05-L12;c08-L15;c09-L9;c13-L58,same canonical name/state after state-suffix strip + curated alias,
+MRG-0464,location,LOC-0072,"Fort Monroe; Fort Monroe, Hampton, VA",c03-L24;c08-L19;c10-L17,same canonical name/state after state-suffix strip + curated alias,
+MRG-0465,location,LOC-0073,"Wilmington; Wilmington, NC",c03-L25;c08-L38;c11-L7,same canonical name/state after state-suffix strip + curated alias,
+MRG-0466,location,LOC-0074,Stono River; Stono River (mouth); Stono River and Inlet,c03-L30;c04-L31;c05-L23;c06-L24,same canonical name/state after state-suffix strip + curated alias,
+MRG-0467,location,LOC-0075,"Norfolk; Norfolk, VA; Norfolk, Virginia",c03-L31;c05-L45;c06-L46;c08-L50,same canonical name/state after state-suffix strip + curated alias,
+MRG-0468,location,LOC-0076,"Main Ship Channel, Charleston; Main Ship Channel, Charleston Harbor; Ship Channel, Charleston bar",c03-L32;c04-L13;c05-L58;c06-L15,same canonical name/state after state-suffix strip + curated alias,
+MRG-0469,location,LOC-0079,"East-end battery, Sullivan's Island",c03-L38;c04-L41,same canonical name/state after state-suffix strip + curated alias,
+MRG-0470,location,LOC-0081,"Cincinnati; Cincinnati, Ohio",c03-L40;c15-L67,same canonical name/state after state-suffix strip + curated alias,
+MRG-0471,location,LOC-0084,"Key West; Key West, FL; Key West, Florida",c03-L43;c06-L45;c08-L16;c09-L8;c10-L6;c11-L38;c13-L5,same canonical name/state after state-suffix strip + curated alias,
+MRG-0472,location,LOC-0086,"New Orleans; New Orleans, LA; New Orleans, La.; New Orleans, Louisiana",c03-L46;c06-L41;c10-L57;c11-L32;c12-L27;c13-L63;c14-L24,same canonical name/state after state-suffix strip + curated alias,
+MRG-0473,location,LOC-0090,Swash Channel,c04-L10;c05-L4;c06-L53,same canonical name/state after state-suffix strip + curated alias,
+MRG-0474,location,LOC-0091,Moultrie House,c04-L11;c05-L33,same canonical name/state after state-suffix strip + curated alias,
+MRG-0475,location,LOC-0093,Fort Morris (Morris Island); Fort Morris (battery on Morris Island),c04-L14;c06-L21,same canonical name/state after state-suffix strip + curated alias,
+MRG-0476,location,LOC-0096,"Philadelphia; Philadelphia, Pennsylvania",c04-L21;c05-L17;c06-L50,same canonical name/state after state-suffix strip + curated alias,
+MRG-0477,location,LOC-0100,"Richmond; Richmond, VA; Richmond, Va.; Richmond, Virginia",c04-L27;c06-L11;c08-L54;c10-L50;c11-L20;c15-L54,same canonical name/state after state-suffix strip + curated alias,
+MRG-0478,location,LOC-0102,Light-house Creek,c04-L29;c05-L35,same canonical name/state after state-suffix strip + curated alias,
+MRG-0479,location,LOC-0103,Light-house Inlet; Lighthouse Inlet,c04-L30;c06-L34,same canonical name/state after state-suffix strip + curated alias,
+MRG-0480,location,LOC-0104,Wappoo Creek; Wappoo Cut,c04-L32;c05-L34;c06-L62,same canonical name/state after state-suffix strip + curated alias,
+MRG-0481,location,LOC-0107,"Breaching Battery No. 3, Cummings Point; Morris Island Battery No. 3",c04-L38;c05-L28,same canonical name/state after state-suffix strip + curated alias,
+MRG-0482,location,LOC-0110,"Light-house battery, Morris Island; Morris Island Lighthouse Battery",c04-L43;c05-L60,same canonical name/state after state-suffix strip + curated alias,
+MRG-0483,location,LOC-0114,"Fort Johnson large/new battery; New battery near Fort Johnson, James Island",c04-L51;c05-L57,same canonical name/state after state-suffix strip + curated alias,
+MRG-0484,location,LOC-0121,Morris Island Light-house; Morris Island Lighthouse,c05-L22;c06-L82,same canonical name/state after state-suffix strip + curated alias,
+MRG-0485,location,LOC-0124,Brooklyn Navy Yard,c05-L36;c09-L15,same canonical name/state after state-suffix strip + curated alias,
+MRG-0486,location,LOC-0125,"Santa Rosa Island; Santa Rosa Island, FL",c05-L37;c08-L27;c09-L7;c10-L15,same canonical name/state after state-suffix strip + curated alias,
+MRG-0487,location,LOC-0126,"Fort Barrancas; Fort Barrancas, FL",c05-L39;c08-L12;c09-L6;c10-L24,same canonical name/state after state-suffix strip + curated alias,
+MRG-0488,location,LOC-0127,"Pensacola; Pensacola, FL; Pensacola, Florida",c05-L42;c06-L38;c08-L3;c09-L2;c10-L11;c14-L84,same canonical name/state after state-suffix strip + curated alias,
+MRG-0489,location,LOC-0128,"Boston; Boston, MA; Boston, Massachusetts",c05-L46;c06-L47;c08-L33;c09-L37,same canonical name/state after state-suffix strip + curated alias,
+MRG-0490,location,LOC-0129,Savannah (Tybee light); Tybee Island (lighthouse),c05-L47;c05-L59,same canonical name/state after state-suffix strip + curated alias,
+MRG-0491,location,LOC-0135,Gulf of Mexico,c05-L56;c08-L67;c09-L40,same canonical name/state after state-suffix strip + curated alias,
+MRG-0492,location,LOC-0138,"Jackson; Jackson, Mississippi",c06-L13;c14-L68,same canonical name/state after state-suffix strip + curated alias,
+MRG-0493,location,LOC-0151,"Forts Jackson and St. Philip; Forts Jackson and St. Philip, La.",c06-L40;c14-L26,same canonical name/state after state-suffix strip + curated alias,
+MRG-0494,location,LOC-0155,Mouth of the Mississippi River,c06-L48;c09-L29;c10-L58,same canonical name/state after state-suffix strip + curated alias,
+MRG-0495,location,LOC-0173,"Tallahassee; Tallahassee, FL",c06-L75;c08-L24;c10-L21,same canonical name/state after state-suffix strip + curated alias,
+MRG-0496,location,LOC-0174,"Baton Rouge; Baton Rouge, LA; Baton Rouge, La.",c06-L76;c10-L61;c11-L27;c12-L28;c14-L25,same canonical name/state after state-suffix strip + curated alias,
+MRG-0497,location,LOC-0175,"Austin; Austin, Tex.",c06-L77;c12-L26;c13-L4;c14-L30,same canonical name/state after state-suffix strip + curated alias,
+MRG-0498,location,LOC-0176,Mississippi; Mississippi (state),c06-L78;c07-L27,same canonical name/state after state-suffix strip + curated alias,
+MRG-0499,location,LOC-0178,"Fort Clinch; Fort Clinch, Fernandina, FL",c07-L3;c08-L37;c10-L52,same canonical name/state after state-suffix strip + curated alias,
+MRG-0500,location,LOC-0182,"Fernandina; Fernandina, FL",c07-L7;c08-L21;c10-L45;c11-L1,same canonical name/state after state-suffix strip + curated alias,
+MRG-0501,location,LOC-0183,"St. Augustine; St. Augustine, FL",c07-L8;c08-L10;c09-L33;c10-L42,same canonical name/state after state-suffix strip + curated alias,
+MRG-0502,location,LOC-0184,"Fort Marion (Castillo de San Marcos); Fort Marion (Castillo de San Marcos), St. Augustine, FL",c07-L9;c08-L9,same canonical name/state after state-suffix strip + curated alias,
+MRG-0503,location,LOC-0185,"Augusta; Augusta, Georgia",c07-L12;c10-L36;c13-L67,same canonical name/state after state-suffix strip + curated alias,
+MRG-0504,location,LOC-0186,Atlanta,c07-L15;c09-L34;c10-L59,same canonical name/state after state-suffix strip + curated alias,
+MRG-0505,location,LOC-0189,"Fort Gaines; Fort Gaines, Dauphin Island, AL",c07-L19;c08-L1,same canonical name/state after state-suffix strip + curated alias,
+MRG-0506,location,LOC-0191,"Mobile; Mobile, AL",c07-L21;c08-L5;c09-L18;c10-L29,same canonical name/state after state-suffix strip + curated alias,
+MRG-0507,location,LOC-0197,"Apalachicola Arsenal, Chattahoochee; Apalachicola Arsenal, Chattahoochee, FL",c08-L7;c10-L22,same canonical name/state after state-suffix strip + curated alias,
+MRG-0508,location,LOC-0200,"Dry Tortugas; Dry Tortugas, FL",c08-L18;c09-L11,same canonical name/state after state-suffix strip + curated alias,
+MRG-0509,location,LOC-0201,"Pensacola Bay; Pensacola Bay, FL; Pensacola Harbor and bar",c08-L20;c09-L47;c10-L67,same canonical name/state after state-suffix strip + curated alias,
+MRG-0510,location,LOC-0204,"Warrington; Warrington, FL (post office)",c08-L28;c09-L4;c10-L16,same canonical name/state after state-suffix strip + curated alias,
+MRG-0511,location,LOC-0206,"Havana; Havana, Cuba",c08-L31;c09-L41;c10-L9,same canonical name/state after state-suffix strip + curated alias,
+MRG-0512,location,LOC-0209,"Pensacola Light-house (new); Pensacola Lighthouse, FL",c08-L40;c09-L28,same canonical name/state after state-suffix strip + curated alias,
+MRG-0513,location,LOC-0218,"Fort Brown; Fort Brown (Brownsville); Fort Brown, Brownsville, TX",c08-L49;c12-L7;c13-L18;c14-L41,same canonical name/state after state-suffix strip + curated alias,
+MRG-0514,location,LOC-0228,"Old lighthouse, Pensacola, FL; Pensacola Old Light-house",c08-L62;c09-L52,same canonical name/state after state-suffix strip + curated alias,
+MRG-0515,location,LOC-0234,"Gosport Navy Yard (Norfolk); Gosport Navy Yard, Norfolk, VA",c09-L17;c11-L24,same canonical name/state after state-suffix strip + curated alias,
+MRG-0516,location,LOC-0235,Tampa,c09-L20;c10-L8,same canonical name/state after state-suffix strip + curated alias,
+MRG-0517,location,LOC-0236,"Fort Hamilton; Fort Hamilton, N.Y.; Fort Hamilton, New York Harbor",c09-L21;c11-L16;c13-L24,same canonical name/state after state-suffix strip + curated alias,
+MRG-0518,location,LOC-0237,"Indianola; Indianola, Tex.",c09-L22;c12-L9;c13-L2;c14-L27,same canonical name/state after state-suffix strip + curated alias,
+MRG-0519,location,LOC-0240,Battery Lincoln,c09-L26;c10-L3,same canonical name/state after state-suffix strip + curated alias,
+MRG-0520,location,LOC-0241,Battery Cameron,c09-L27;c10-L2,same canonical name/state after state-suffix strip + curated alias,
+MRG-0521,location,LOC-0244,Virginia,c09-L36;c10-L66,same canonical name/state after state-suffix strip + curated alias,
+MRG-0522,location,LOC-0255,Florida,c09-L53;c10-L70,same canonical name/state after state-suffix strip + curated alias,
+MRG-0523,location,LOC-0262,"Apalachicola; Apalachicola, FL",c10-L25;c11-L3,same canonical name/state after state-suffix strip + curated alias,
+MRG-0524,location,LOC-0266,"Baton Rouge Arsenal; Baton Rouge Arsenal and Barracks, LA",c10-L30;c11-L26,same canonical name/state after state-suffix strip + curated alias,
+MRG-0525,location,LOC-0280,"Marianna; Marianna, FL",c10-L54;c11-L2,same canonical name/state after state-suffix strip + curated alias,
+MRG-0526,location,LOC-0300,"Lynchburg, VA; Lynchburg, Va.",c11-L23;c15-L53,same canonical name/state after state-suffix strip + curated alias,
+MRG-0527,location,LOC-0303,"Fort Macomb, LA; Fort Wood (Fort Macomb), LA",c11-L31;c11-L39,same canonical name/state after state-suffix strip + curated alias,
+MRG-0528,location,LOC-0304,"Cairo, IL; Cairo, Ill.",c11-L33;c15-L47,same canonical name/state after state-suffix strip + curated alias,
+MRG-0529,location,LOC-0310,Mississippi River,c11-L41;c12-L39;c13-L65;c15-L79,same canonical name/state after state-suffix strip + curated alias,
+MRG-0530,location,LOC-0312,"Pittsburgh, PA; Pittsburgh, Pa.",c11-L43;c15-L68,same canonical name/state after state-suffix strip + curated alias,
+MRG-0531,location,LOC-0314,"St. Louis, MO; St. Louis, Mo.",c11-L47;c14-L48;c15-L11,same canonical name/state after state-suffix strip + curated alias,
+MRG-0532,location,LOC-0315,"Harpers Ferry; Harpers Ferry, VA",c11-L48;c14-L49,same canonical name/state after state-suffix strip + curated alias,
+MRG-0533,location,LOC-0317,"San Antonio Arsenal; San Antonio Arsenal, Tex.",c12-L2;c13-L74;c14-L59,same canonical name/state after state-suffix strip + curated alias,
+MRG-0534,location,LOC-0320,"Camp San Pedro; San Pedro Springs, San Antonio; camp at head of the San Pedro, San Antonio",c12-L5;c13-L38;c13-L64,same canonical name/state after state-suffix strip + curated alias,
+MRG-0535,location,LOC-0321,Brazos Santiago,c12-L6;c13-L51;c14-L29,same canonical name/state after state-suffix strip + curated alias,
+MRG-0536,location,LOC-0322,"Brownsville; Brownsville, Tex.",c12-L8;c13-L20;c14-L9,same canonical name/state after state-suffix strip + curated alias,
+MRG-0537,location,LOC-0323,"Galveston; Galveston, Tex.; Galveston, Texas",c12-L10;c13-L42;c14-L28,same canonical name/state after state-suffix strip + curated alias,
+MRG-0538,location,LOC-0324,Camp Cooper,c12-L11;c13-L16;c14-L31,same canonical name/state after state-suffix strip + curated alias,
+MRG-0539,location,LOC-0326,Fort Chadbourne,c12-L13;c13-L13,same canonical name/state after state-suffix strip + curated alias,
+MRG-0540,location,LOC-0327,"Camp Colorado; Camp Colorado, Tex.",c12-L14;c13-L14;c14-L57,same canonical name/state after state-suffix strip + curated alias,
+MRG-0541,location,LOC-0328,"Camp Verde; Camp Verde, Tex.",c12-L15;c13-L44;c14-L56,same canonical name/state after state-suffix strip + curated alias,
+MRG-0542,location,LOC-0329,"Fort McIntosh; Fort McIntosh (Laredo); Fort McIntosh, Tex.",c12-L16;c13-L17;c14-L40,same canonical name/state after state-suffix strip + curated alias,
+MRG-0543,location,LOC-0330,Ringgold Barracks,c12-L17;c13-L59;c14-L39,same canonical name/state after state-suffix strip + curated alias,
+MRG-0544,location,LOC-0331,"Fort Bliss; Fort Bliss, Tex.",c12-L18;c13-L7;c14-L50,same canonical name/state after state-suffix strip + curated alias,
+MRG-0545,location,LOC-0332,"Fort Davis; Fort Davis, Tex.",c12-L19;c13-L9;c14-L52,same canonical name/state after state-suffix strip + curated alias,
+MRG-0546,location,LOC-0333,"Fort Quitman; Fort Quitman, Tex.",c12-L20;c13-L8;c14-L51,same canonical name/state after state-suffix strip + curated alias,
+MRG-0547,location,LOC-0334,"Fort (Camp) Stockton; Fort Stockton; Fort Stockton, Tex.",c12-L21;c13-L10;c14-L53,same canonical name/state after state-suffix strip + curated alias,
+MRG-0548,location,LOC-0335,"El Paso; El Paso, Texas",c12-L22;c13-L52;c14-L37,same canonical name/state after state-suffix strip + curated alias,
+MRG-0549,location,LOC-0336,"Camp near Green Lake, Texas; Green Lake (camp); Green Lake camp, Calhoun Co., Tex.",c12-L23;c13-L3;c14-L7,same canonical name/state after state-suffix strip + curated alias,
+MRG-0550,location,LOC-0338,"Fort Duncan; Fort Duncan, Tex.",c12-L25;c13-L21;c14-L34,same canonical name/state after state-suffix strip + curated alias,
+MRG-0551,location,LOC-0339,Camp Wood,c12-L30;c13-L43,same canonical name/state after state-suffix strip + curated alias,
+MRG-0552,location,LOC-0340,"Camp Hudson; Fort Hudson, Tex.",c12-L31;c13-L31;c14-L54,same canonical name/state after state-suffix strip + curated alias,
+MRG-0553,location,LOC-0341,Fort Clark,c12-L32;c13-L32;c14-L38,same canonical name/state after state-suffix strip + curated alias,
+MRG-0554,location,LOC-0342,"Fort Inge; Fort Inge, Tex.",c12-L33;c13-L34;c14-L55,same canonical name/state after state-suffix strip + curated alias,
+MRG-0555,location,LOC-0343,"Fort Lancaster; Fort Lancaster, Tex.",c12-L34;c13-L12;c14-L36,same canonical name/state after state-suffix strip + curated alias,
+MRG-0556,location,LOC-0344,Fort Mason,c12-L35;c13-L15;c14-L10,same canonical name/state after state-suffix strip + curated alias,
+MRG-0557,location,LOC-0345,"Saluria; Saluria, Texas",c12-L36;c13-L22;c14-L32,same canonical name/state after state-suffix strip + curated alias,
+MRG-0558,location,LOC-0346,"San Lucas Spring; San Lucas Spring (Allen's Hill), Bexar Co., Texas",c12-L37;c13-L29,same canonical name/state after state-suffix strip + curated alias,
+MRG-0559,location,LOC-0347,Rio Grande,c12-L38;c14-L82,same canonical name/state after state-suffix strip + curated alias,
+MRG-0560,location,LOC-0353,"Bexar County; Bexar County, Tex.",c12-L53;c13-L75,same canonical name/state after state-suffix strip + curated alias,
+MRG-0561,location,LOC-0355,Red River,c12-L55;c13-L45;c14-L66,same canonical name/state after state-suffix strip + curated alias,
+MRG-0562,location,LOC-0358,"Victoria; Victoria, Texas",c13-L11;c14-L43,same canonical name/state after state-suffix strip + curated alias,
+MRG-0563,location,LOC-0360,Matagorda Bay,c13-L23;c14-L45,same canonical name/state after state-suffix strip + curated alias,
+MRG-0564,location,LOC-0361,"Port Lavaca, Tex.; Port Lavaca, Texas",c13-L25;c14-L44,same canonical name/state after state-suffix strip + curated alias,
+MRG-0565,location,LOC-0364,"Powderhorn (Indianola wharf), Texas; Powderhorn, Tex.",c13-L28;c14-L33,same canonical name/state after state-suffix strip + curated alias,
+MRG-0566,location,LOC-0365,"Castroville; Castroville, Texas",c13-L30;c14-L61,same canonical name/state after state-suffix strip + curated alias,
+MRG-0567,location,LOC-0369,Leon Creek; Leon Creek crossing of San Antonio-Castroville road,c13-L37;c14-L46,same canonical name/state after state-suffix strip + curated alias,
+MRG-0568,location,LOC-0375,"Fort Smith, Ark.",c13-L49;c15-L9,same canonical name/state after state-suffix strip + curated alias,
+MRG-0569,location,LOC-0377,"Fort Leavenworth; Fort Leavenworth, Kans.; Fort Leavenworth, Kansas",c13-L53;c14-L16;c15-L14,same canonical name/state after state-suffix strip + curated alias,
+MRG-0570,location,LOC-0380,"Fort Belknap; Fort Belknap, Tex.",c13-L60;c14-L58,same canonical name/state after state-suffix strip + curated alias,
+MRG-0571,location,LOC-0382,"Santa Fe; Santa Fe, New Mexico",c13-L62;c14-L12,same canonical name/state after state-suffix strip + curated alias,
+MRG-0572,location,LOC-0387,"Mesilla; Mesilla, N. Mex.",c13-L73;c14-L21,same canonical name/state after state-suffix strip + curated alias,
+MRG-0573,location,LOC-0396,"Fort Wise; Fort Wise, Colorado Territory",c14-L17;c15-L33,same canonical name/state after state-suffix strip + curated alias,
+MRG-0574,location,LOC-0408,Missouri River,c14-L67;c15-L46,same canonical name/state after state-suffix strip + curated alias,
+MRG-0575,location,LOC-0460,"Washington (Hempstead County); Washington, Hempstead County, Ark.",c15-L59;c15-L78,same canonical name/state after state-suffix strip + curated alias,
+MRG-0576,location,,,,Post-fix: Fort Johnson sub-batteries re-parented to Fort Johnson; West Point geocoded directly,
+MRG-0577,vessel,SHP-0001,Star of the West,c01-V1;c03-V2;c04-V6;c05-V4;c06-V2;c09-V21;c13-V1;c14-V2,vessel_merge,
+MRG-0578,vessel,SHP-0003,Baltic,c01-V3;c02-V3;c05-V7;c06-V17;c08-V17,vessel_merge,
+MRG-0579,vessel,SHP-0007,USRC Harriet Lane,c01-V7;c05-V3;c06-V11,vessel_merge,
+MRG-0580,vessel,SHP-0008,USS Pawnee,c01-V8;c05-V2;c06-V7,vessel_merge,
+MRG-0581,vessel,SHP-0009,USS Powhatan,c01-V9;c05-V6;c06-V15;c08-V16;c09-V1,vessel_merge,
+MRG-0582,vessel,SHP-0010,USS Pocahontas,c01-V10;c05-V5,vessel_merge,
+MRG-0583,vessel,SHP-0011,William Aiken (seized revenue cutter),c01-V11;c06-V3,vessel_merge,
+MRG-0584,vessel,SHP-0012,Rhoda H. Shannon,c01-V12;c05-V9,vessel_merge,
+MRG-0585,vessel,SHP-0013,Isabel,c01-V13;c06-V26;c08-V20,vessel_merge,
+MRG-0586,vessel,SHP-0014,Catawba,c01-V14;c02-V1;c06-V24,vessel_merge,
+MRG-0587,vessel,SHP-0017,South Carolina guard-boat flotilla (generic),c01-V17;c01-V19;c03-V8;c04-V4;c05-V16;c05-V17;c06-V29,vessel_merge,
+MRG-0588,vessel,SHP-0019,Charleston fire-hulks around Fort Sumter,c01-V20;c06-V31,vessel_merge,
+MRG-0589,vessel,SHP-0021,Floating Battery (Charleston),c01-V22;c02-V6;c04-V12;c05-V8;c06-V28;c10-V17,vessel_merge,
+MRG-0590,vessel,SHP-0025,James Adger,c02-V4;c06-V6,vessel_merge,
+MRG-0591,vessel,SHP-0030,USS Brooklyn,c03-V3;c05-V1;c06-V1;c08-V4;c09-V6,vessel_merge,
+MRG-0592,vessel,SHP-0031,USS Macedonian,c03-V4;c08-V5,vessel_merge,
+MRG-0593,vessel,SHP-0036,Columbia,c04-V1;c06-V5,vessel_merge,
+MRG-0594,vessel,SHP-0040,Daniel Webster,c04-V7;c12-V3,vessel_merge,
+MRG-0595,vessel,SHP-0055,USS Crusader,c06-V8;c08-V8;c09-V4;c14-V5,vessel_merge,
+MRG-0596,vessel,SHP-0058,USS Mohawk,c06-V12;c08-V3;c09-V10;c13-V7;c14-V4,vessel_merge,
+MRG-0597,vessel,SHP-0059,Empire City,c06-V13;c13-V4;c14-V1,vessel_merge,
+MRG-0598,vessel,SHP-0060,USS Minnesota,c06-V14;c09-V9,vessel_merge,
+MRG-0599,vessel,SHP-0062,Illinois,c06-V18;c08-V15;c09-V3;c10-V5,vessel_merge,
+MRG-0600,vessel,SHP-0063,Atlantic,c06-V19;c08-V14;c09-V2,vessel_merge,
+MRG-0601,vessel,SHP-0073,USS Wyandotte,c08-V1;c09-V7;c10-V9,vessel_merge,
+MRG-0602,vessel,SHP-0074,USS Supply,c08-V2;c09-V13,vessel_merge,
+MRG-0603,vessel,SHP-0077,USS Vincennes,c08-V9;c10-V12,vessel_merge,
+MRG-0604,vessel,SHP-0080,USS Sabine,c08-V12;c09-V5;c10-V8,vessel_merge,
+MRG-0605,vessel,SHP-0081,USS St. Louis,c08-V13;c09-V8,vessel_merge,
+MRG-0606,vessel,SHP-0085,Isabella (sloop),c08-V22;c10-V10,vessel_merge,
+MRG-0607,vessel,SHP-0094,Salvor,c09-V18;c10-V4,vessel_merge,
+MRG-0608,vessel,SHP-0095,South Carolina (steamer),c09-V19;c10-V2,vessel_merge,
+MRG-0609,vessel,SHP-0100,J. N. Genin (schooner),c09-V25;c09-V26,vessel_merge,
+MRG-0610,vessel,SHP-0127,General Rusk,c12-V1;c13-V8,vessel_merge,
+MRG-0611,vessel,SHP-0128,Arizona,c12-V2;c13-V9;c14-V6,vessel_merge,
+MRG-0612,vessel,SHP-0131,Fashion,c13-V5;c14-V3,vessel_merge,
+MRG-0613,naval_event,NEV-0004,,c01-N1;c03-NE2,naval_event_merge dates_reported=1860-12-27,
+MRG-0614,naval_event,NEV-0010,,c01-N2;c03-NE4;c04-NE9,naval_event_merge dates_reported=1861-01-09,
+MRG-0615,naval_event,NEV-0033,,c12-NE1;c13-NE5,naval_event_merge dates_reported=1861-02-21,
+MRG-0616,naval_event,NEV-0042,,c01-N11;c05-NE4;c06-N3;c06-N14,naval_event_merge dates_reported=1861-03-20|1861-04-09|1861-04-10|1861-04-11,
+MRG-0617,naval_event,NEV-0043,,c08-NE12;c10-NE3,naval_event_merge dates_reported=1861-03-20|1861-03-21,
+MRG-0618,naval_event,NEV-0049,,c01-N3;c05-NE1,naval_event_merge dates_reported=1861-04-03,
+MRG-0619,naval_event,NEV-0055,,c01-N10;c01-N13;c02-N1;c06-N15,naval_event_merge dates_reported=1861-04-11|1861-04-12,
+MRG-0620,naval_event,NEV-0058,,c01-N4;c06-N1;c06-N12,naval_event_merge dates_reported=1861-04-12,
+MRG-0621,naval_event,NEV-0062,,c08-NE6;c09-NE1;c10-NE1,naval_event_merge dates_reported=1861-04-12,
+MRG-0622,naval_event,NEV-0064,,c01-N7;c06-N4,naval_event_merge dates_reported=1861-04-13,
+MRG-0623,naval_event,NEV-0068,,c01-N8;c02-N4;c06-N8,naval_event_merge dates_reported=1861-04-14|1861-04-15,
+MRG-0624,naval_event,NEV-0073,,c09-NE2;c10-NE8,naval_event_merge dates_reported=1861-04-16,
+MRG-0625,naval_event,NEV-0076,,c09-NE10;c13-NE1;c14-NE1,naval_event_merge dates_reported=1861-04-17,
+MRG-0626,naval_event,NEV-0102,,c08-NE8;c10-NE6,naval_event_merge dates_reported=1861-08-05,
+MRG-0627,vessel_movement,,,,vessel_movement_merge key=SHP-0001|1861-01-05|1861-01-09,
+MRG-0628,vessel_movement,,,,vessel_movement_merge key=SHP-0012|1861-03-26|1861-04-03,
+MRG-0629,vessel_movement,,,,vessel_movement_merge key=SHP-0007|None|1861-04-11,
+MRG-0630,vessel_movement,,,,vessel_movement_merge key=SHP-0063|1861-04-07|1861-04-13,
+MRG-0631,vessel_movement,,,,vessel_movement_merge key=SHP-0063|1861-04-14|1861-04-14,
+MRG-0632,vessel_movement,,,,vessel_movement_merge key=SHP-0030|1861-05-25|None,
+MRG-0633,vessel_movement,,,,vessel_movement_merge key=SHP-0100|1861-04-17|None,
+MRG-0634,vessel_movement,,,,vessel_movement_merge key=SHP-0100|None|1861-05-18,
+MRG-0635,vessel_movement,,,,vessel_movement_merge key=SHP-0092|None|1861-05-30,
+MRG-0636,vessel_movement,,,,vessel_movement_merge key=SHP-0095|None|1861-06-12,
+MRG-0637,vessel_movement,,,,vessel_movement_merge key=SHP-0106|None|1861-06-12,
+MRG-0638,vessel_movement,,,,vessel_movement_merge key=SHP-0062|1861-06-24|None,
+MRG-0639,vessel_movement,,,,vessel_movement_merge key=SHP-0107|1861-07-04|None,
+MRG-0640,vessel_movement,,,,vessel_movement_merge key=SHP-0108|None|1861-07-10,
+MRG-0641,vessel_movement,,,,vessel_movement_merge key=SHP-0073|1861-04-12|1861-04-12,
+MRG-0642,event,EVT-0020,"Forty muskets controversy, Charleston Arsenal",c02-E10;c03-E1,event cluster review,high
+MRG-0643,event,EVT-0021,Secession of South Carolina,c01-E1;c02-E11;c03-E16,event cluster review,high
+MRG-0644,event,EVT-0023,Transfer of Anderson's garrison from Fort Moultrie to Fort Sumter,c03-E3;c04-E9;c05-E20;c06-E13;c01-E2,event cluster review,high
+MRG-0645,event,EVT-0024,Investment (quasi-siege) of Fort Sumter,c05-E19;c03-E15,event cluster review,medium
+MRG-0646,event,EVT-0026,Seizure of Castle Pinckney,c01-E3;c03-E4;c04-E11;c06-E3,event cluster review,high
+MRG-0647,event,EVT-0027,Seizure of Fort Moultrie,c01-E4;c03-E5;c04-E10;c06-E4,event cluster review,high
+MRG-0648,event,EVT-0029,Seizure of the Charleston Arsenal,c03-E7;c01-E5,event cluster review,high
+MRG-0649,event,EVT-0030,First expedition for the relief of Fort Sumter (Star of the West),c03-E10;c01-E8;c06-E9,event cluster review,high
+MRG-0650,event,EVT-0032,"Seizure of Fort Johnson, S.C.",c03-E8;c01-E6,event cluster review,high
+MRG-0651,event,EVT-0033,Construction of South Carolina/Confederate batteries around Charleston Harbor,c03-E14;c04-E1;c01-E24;c06-E18;c05-E2,event cluster review,high
+MRG-0652,event,EVT-0036,Seizure of fort on Ship Island,c08-E3;c07-E8,event cluster review,high
+MRG-0653,event,EVT-0042,Seizure of Fort Morgan,c07-E6;c08-E2,event cluster review,high
+MRG-0654,event,EVT-0047,"Seizure of Pensacola Navy Yard, Barrancas Barracks, Forts Barrancas and McRee",c10-E8;c08-E8,event cluster review,high
+MRG-0655,event,EVT-0048,Firing on the Star of the West,c01-E9;c03-E11;c04-E8;c05-E21,event cluster review,high
+MRG-0656,event,EVT-0058,Demand for surrender of Fort Sumter (Jamison–Magrath mission),c01-E10;c03-E12,event cluster review,high
+MRG-0657,event,EVT-0067,Seizure / formal occupation of Fort Gaines and works on Dauphin Island,c07-E9;c08-E1,event cluster review,high
+MRG-0658,event,EVT-0068,"Fort Pickens truce / 'quasi armistice' of January 29, 1861",c10-E14;c08-E24,event cluster review,high
+MRG-0659,event,EVT-0095,Concentration and embarkation of U.S. troops from Texas coast,c13-E16;c14-E5,event cluster review,high
+MRG-0660,event,EVT-0096,Seizure of San Antonio and surrender of the Department of Texas (Twiggs),c12-E2;c13-E1;c09-E22,event cluster review,high
+MRG-0661,event,EVT-0097,Surrender and abandonment of Camp Cooper,c12-E5;c14-E10,event cluster review,high
+MRG-0662,event,EVT-0108,Evacuation of Camp Colorado,c13-E5;c12-E8,event cluster review,high
+MRG-0663,event,EVT-0111,Surrender and abandonment of Fort Chadbourne,c13-E4;c12-E20,event cluster review,high
+MRG-0664,event,EVT-0112,Seizure of U.S. Pay Department funds at San Antonio,c14-E11;c12-E6,event cluster review,high
+MRG-0665,event,EVT-0113,Confederate assumption of military command at Charleston (Beauregard),c01-E11;c06-E12;c01-E12;c04-E15,event cluster review,high
+MRG-0666,event,EVT-0119,Accidental shot toward Fort Sumter from Cummings Point; Gregg apology,c04-E12;c06-E5,event cluster review,high
+MRG-0667,event,EVT-0123,Evacuation of Fort McIntosh,c12-E11;c13-E6,event cluster review,high
+MRG-0668,event,EVT-0135,Seizure of the sloop Isabella,c10-E3;c08-E21,event cluster review,high
+MRG-0669,event,EVT-0136,Evacuation of Fort Brown,c12-E17;c13-E7,event cluster review,high
+MRG-0670,event,EVT-0137,Evacuation of Fort Duncan,c12-E18;c13-E8,event cluster review,high
+MRG-0671,event,EVT-0138,Fox's reconnaissance visit to Fort Sumter,c05-E5;c06-E17,event cluster review,high
+MRG-0672,event,EVT-0141,Lamon mission to Fort Sumter,c05-E6;c06-E16,event cluster review,high
+MRG-0673,event,EVT-0148,Fort Pickens relief expedition (Brown-Meigs-Porter),c09-E2;c10-E2;c08-E16,event cluster review,high
+MRG-0674,event,EVT-0150,Isolation of Fort Sumter: supplies and mails cut off,c05-E11;c06-E6;c05-E9;c01-E14,event cluster review,high
+MRG-0675,event,EVT-0151,Firing on the schooner Rhoda H. Shannon,c01-E13;c05-E10;c06-E10,event cluster review,high
+MRG-0676,event,EVT-0157,Second expedition for the relief of Fort Sumter (Fox),c06-E8;c01-E15,event cluster review,high
+MRG-0677,event,EVT-0163,Demand for surrender (evacuation) of Fort Sumter,c01-E16;c02-E4;c06-E7,event cluster review,high
+MRG-0678,event,EVT-0165,Reinforcement of Fort Pickens (Vogdes' company and marines landed),c08-E14;c09-E1;c10-E1,event cluster review,high
+MRG-0679,event,EVT-0166,Bombardment of Fort Sumter,c01-E17;c02-E1;c06-E1;c09-E5;c10-E10,event cluster review,high
+MRG-0680,event,EVT-0170,Surrender and evacuation of Fort Sumter,c02-E2;c01-E18;c06-E2;c02-E3,event cluster review,high
+MRG-0681,event,EVT-0182,Seizure of the steamer Star of the West at Saluria/Indianola,c09-E7;c13-E9;c14-E16,event cluster review,medium
+MRG-0682,event,EVT-0185,Surrender of Sibley's command at Saluria / Indianola,c13-E10;c14-E12;c12-E28;c09-E23,event cluster review,high
+MRG-0683,event,EVT-0200,Arrest of U.S. officers at San Antonio,c12-E26;c13-E2,event cluster review,high
+MRG-0684,event,EVT-0201,"Capture of Captain Lee's company, 8th Infantry, at San Antonio",c12-E27;c13-E3,event cluster review,high
+MRG-0685,event,EVT-0212,Union suppression of secessionist activity at Key West (habeas corpus suspended),c09-E10;c09-E19,event cluster review,high
+MRG-0686,event,EVT-0214,Surrender of Reeve's command at San Lucas Spring,c14-E15;c12-E29;c15-E1;c13-E12,event cluster review,high
+MRG-0687,event,EVT-0237,Destruction of the prize bark Alvarado off Fernandina,c08-E17;c10-E7,event cluster review,high
+MRG-0688,document,DOC-0253,"Extract, report of operations at preservation of site of Fort Moultrie, December 1860",c04-D53;c04-D54,duplicate doc across chunk overlap,
+MRG-0689,document,DOC-0433,,c06-D51;c06-D52,duplicate doc across chunk overlap,
+MRG-0690,document,DOC-0447,,c06-D66;c06-D67,duplicate doc across chunk overlap,
+MRG-0691,document,DOC-0458,,c06-D78;c06-D79,duplicate doc across chunk overlap,
+MRG-0692,document,DOC-0464,,c06-D85;c06-D86,duplicate doc across chunk overlap,
+MRG-0693,document,DOC-0478,,c06-D100;c06-D102,duplicate doc across chunk overlap,
+MRG-0694,document,DOC-0491,,c06-D114;c06-D115,duplicate doc across chunk overlap,
+MRG-0695,document,DOC-0497,,c06-D121;c06-D123,duplicate doc across chunk overlap,
+MRG-0696,document,DOC-0498,,c06-D122;c06-D124;c06-D125,duplicate doc across chunk overlap,
+MRG-0697,document,DOC-0502,,c06-D129;c06-D187,duplicate doc across chunk overlap,
+MRG-0698,document,DOC-0503,,c06-D130;c06-D190,duplicate doc across chunk overlap,
+MRG-0699,document,DOC-0505,,c06-D132;c06-D135,duplicate doc across chunk overlap,
+MRG-0700,document,DOC-0508,,c06-D136;c06-D138,duplicate doc across chunk overlap,
+MRG-0701,document,DOC-0510,,c06-D139;c06-D140,duplicate doc across chunk overlap,
+MRG-0702,document,DOC-0519,,c06-D149;c06-D150,duplicate doc across chunk overlap,
+MRG-0703,document,DOC-0527,,c06-D158;c06-D159,duplicate doc across chunk overlap,
+MRG-0704,document,DOC-0529,,c06-D161;c06-D164,duplicate doc across chunk overlap,
+MRG-0705,document,DOC-0530,,c06-D162;c06-D163;c06-D165,duplicate doc across chunk overlap,
+MRG-0706,document,DOC-0536,,c06-D171;c06-D172,duplicate doc across chunk overlap,
+MRG-0707,document,DOC-0541,,c06-D177;c06-D179,duplicate doc across chunk overlap,
+MRG-0708,document,DOC-0893,,c11-D32;c11-D34,duplicate doc across chunk overlap,
+MRG-0709,document,DOC-0911,,c11-D51;c11-D52,duplicate doc across chunk overlap,
+MRG-QA-0415,location,LOC-0374,"Fort Washita, Indian Territory",LOC-0415,QA: duplicate name+coordinates,high
+MRG-QA-0416,location,LOC-0373,"Fort Arbuckle, Indian Territory",LOC-0416,QA: duplicate name+coordinates,high
+MRG-QA-0417,location,LOC-0372,"Fort Cobb, Indian Territory",LOC-0417,QA: duplicate name+coordinates,high

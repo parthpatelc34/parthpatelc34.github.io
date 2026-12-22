@@ -1,0 +1,588 @@
+phase_id,event_id,phase_no,date,time,description,src_pdf_pages,src_or_pages,src_doc_ids
+PHS-0001,EVT-0020,1,1860-10-31,,Craig recommends 40 muskets for Sumter engineer workmen; Floyd approves contingent on Gardner,77,67,DOC-0079
+PHS-0002,EVT-0020,2,1860-12-02,,Foster requests 100 muskets; action deferred,103,83,DOC-0105
+PHS-0003,EVT-0020,3,1860-12-17,,Foster draws 40 muskets,116,95,DOC-0121
+PHS-0004,EVT-0020,4,1860-12-17,,Foster obtains 40 muskets from arsenal,116,95,DOC-0121
+PHS-0005,EVT-0020,5,1860-12-17,,Foster draws 40 muskets from arsenal; 2 issued to ordnance sergeants at Sumter & Pinckney.,122,100,DOC-0131
+PHS-0006,EVT-0020,6,1860-12-18,,Schnierle threat; Humphreys pledges return,117,96,DOC-0123
+PHS-0007,EVT-0020,7,1860-12-18,,Schnierle threatens violent demonstration; Humphreys pledges return,117,96,DOC-0123
+PHS-0008,EVT-0020,8,1860-12-19,,Foster meets Schnierle; Floyd orders return,118;120,97;98,DOC-0125;DOC-0126
+PHS-0009,EVT-0020,9,1860-12-19,,Interview; Floyd telegram to return,120,98,DOC-0126
+PHS-0010,EVT-0020,10,1860-12-19,2 a.m. (received),Floyd telegram orders return.,121,100,DOC-0131
+PHS-0011,EVT-0020,11,1860-12-20,,Foster complies; Humphreys correspondence.,123,101,DOC-0134
+PHS-0012,EVT-0022,1,1860-12-20,night,"One steamer sounds near west flank of Sumter, anchors 600 yds off without lights; another reconnoiters Castle Pinckney ('You will know in a week').",128,106,DOC-0144
+PHS-0013,EVT-0022,2,1860-12-21,night,Two steamers keep watch around Sumter.,128,106,DOC-0144
+PHS-0014,EVT-0023,1,1860-12-26,evening,"Command crosses to Sumter; guard left with Foster at Moultrie spikes guns, cuts flagstaff, burns carriages.",131,108,DOC-0148
+PHS-0015,EVT-0023,2,1860-12-26,evening,"Garrison moved to Sumter except surgeon, 4 NCOs and 7 men; guns spiked",6,2,DOC-0002
+PHS-0016,EVT-0023,3,1860-12-26,evening-8 p.m.,"Removal of garrison completed except surgeon, 4 NCOs, 7 men",6,2,DOC-0002
+PHS-0017,EVT-0023,4,1860-12-27,,Foster brings family to Sumter; guard withdrawn.,131,109,DOC-0148
+PHS-0018,EVT-0023,5,1860-12-27,afternoon,Remainder withdrawn; fort left in charge of overseer of Engineer workmen,8,4,DOC-0005
+PHS-0019,EVT-0023,6,1860-12-27,afternoon,Remainder withdrawn; fort left with Engineer overseer,8,4,DOC-0005
+PHS-0020,EVT-0024,1,1860-12-28,,Pickens memorandum bars communication/supplies.,136,113,DOC-0155
+PHS-0021,EVT-0024,2,1861-01-14,,Mail via Fort Johnson restored.,164,138,DOC-0185
+PHS-0022,EVT-0024,3,1861-01-19,,SC offers fresh provisions; declined Jan 20.,170,144,DOC-0189
+PHS-0023,EVT-0024,4,1861-03-29,,Last barrel of flour issued,257,228,DOC-0350
+PHS-0024,EVT-0024,5,1861-04-05,,Anderson: must abandon early next week without supplies,270,241,DOC-0369
+PHS-0025,EVT-0029,1,1860-12-27,,Two companies ordered to surround arsenal.,131,109,DOC-0148
+PHS-0026,EVT-0029,2,1860-12-28,,Arsenal surrounded outside the inclosure; countersign required,10,5,DOC-0007
+PHS-0027,EVT-0029,3,1860-12-28,,"Arsenal surrounded by SC militia, countersign required",10,5,DOC-0007
+PHS-0028,EVT-0029,4,1860-12-29,,Pickens orders Cunningham to demand possession,11,7,DOC-0014
+PHS-0029,EVT-0029,5,1860-12-30,,Arsenal taken by force of arms.,142,118,DOC-0160
+PHS-0030,EVT-0029,6,1860-12-30,10:30,Demand by Col. Cunningham; surrender,11,7,DOC-0013
+PHS-0031,EVT-0029,7,1860-12-30,10:30 a.m.,Cunningham demands and marches in (Sunday); surrender under protest,11,7,DOC-0013
+PHS-0032,EVT-0030,1,1860-12-28,,Scott asks for 150 recruits and armed vessels.,134,112,DOC-0153
+PHS-0033,EVT-0030,2,1860-12-31,,Scott orders 4 companies from Fort Monroe onto Brooklyn (superseded).,142,119,DOC-0163
+PHS-0034,EVT-0030,3,1861-01-02,,Scott memorandum: charter via Schultz.,153,128,DOC-0168
+PHS-0035,EVT-0030,4,1861-01-02,,Scott's memorandum of arrangements,153,128,DOC-0168
+PHS-0036,EVT-0030,5,1861-01-04,,"Thomas charters Star of the West at $1,250/day.",155,130,DOC-0171
+PHS-0037,EVT-0030,6,1861-01-04,,Thomas charters Star of the West,155,130,DOC-0171
+PHS-0038,EVT-0030,7,1861-01-05,18:00,"Embarked at Governor's Island on tug, transferred to Star of the West",13,9,DOC-0020
+PHS-0039,EVT-0030,8,1861-01-05,6 p.m.,"Embarked Governor's Island on tug, transferred to Star of the West",13,9,DOC-0020
+PHS-0040,EVT-0030,9,1861-01-05,evening,200 men embark from Governor's Island via tugs,156,131,DOC-0172
+PHS-0041,EVT-0030,10,1861-01-05,nightfall,200 men embark from Fort Columbus by tugs.,156,131,DOC-0172
+PHS-0042,EVT-0030,11,1861-01-07,,Brooklyn sent with recall order.,159,134,DOC-0177
+PHS-0043,EVT-0030,12,1861-01-07,,Brooklyn sent with recall order,159,134,DOC-0177
+PHS-0044,EVT-0030,13,1861-01-08,afternoon/midnight,Arms issued; arrived off Charleston about midnight,14,9,DOC-0020
+PHS-0045,EVT-0030,14,1861-01-09,dawn,"Crossed bar, fired upon, turned back",14,10,DOC-0020
+PHS-0046,EVT-0030,15,1861-01-09,morning,Fired upon off Morris Island; turned back (see E11).,159,134,DOC-0179
+PHS-0047,EVT-0030,16,1861-01-09,morning,Two SC batteries fire on vessel attempting to enter harbor,159,134,DOC-0179
+PHS-0048,EVT-0030,17,1861-01-09,morning,Fired upon; turned back,14,10,DOC-0020
+PHS-0049,EVT-0030,18,1861-01-12,morning,Arrived New York Harbor,15,10,DOC-0020
+PHS-0050,EVT-0030,19,1861-01-13,8 a.m.,Disembarked,15,10,DOC-0020
+PHS-0051,EVT-0031,1,1860-12-28,,Engineer force broke up; guns mounted under Lt. Snyder,205,179,DOC-0252
+PHS-0052,EVT-0031,2,1861-01-27,,10-inch columbiad on parade to throw shells into Moultrie,183,157,DOC-0212
+PHS-0053,EVT-0031,3,1861-01-31,,Three 10-inch and four 8-inch columbiads arranged as mortars,188,162,DOC-0220
+PHS-0054,EVT-0031,4,1861-02-05,,10-inch columbiads in position; four 8-inch sea-coast howitzers bear on Morris I.; iron shutter experiments,190,164,DOC-0227
+PHS-0055,EVT-0031,5,1861-02-09,,Mining wharf; fougasses,196,170,DOC-0234
+PHS-0056,EVT-0031,6,1861-02-12,,Wharf mines completed; gun depressed to sweep wharf,199,173,DOC-0240
+PHS-0057,EVT-0031,7,1861-02-19,,24-pdr depressed 18.5 deg on gorge,202,176,DOC-0248
+PHS-0058,EVT-0031,8,1861-02-21,,Gate plated with half-inch iron; cheek irons,206;207,180;181,DOC-0255;DOC-0256
+PHS-0059,EVT-0031,9,1861-02-25,,Guns moved from right to left face,212,186,DOC-0265
+PHS-0060,EVT-0031,10,1861-03-01,,42-pounder mounted in barbette on casemate carriage,216,190,DOC-0273
+PHS-0061,EVT-0031,11,1861-03-08,,Second 10-inch columbiad fell while being raised; no injuries,220,194,DOC-0281
+PHS-0062,EVT-0031,12,1861-03-11,,Lt. Snyder raised 10-inch columbiad,222,196,DOC-0285
+PHS-0063,EVT-0031,13,1861-03-12,,Columbiad mounted at west gorge angle; loopholes closed with stone,223,197,DOC-0288
+PHS-0064,EVT-0033,1,1860-12-29,,1.5 companies sent to Fort Johnson; small party on Morris Island,137,114,DOC-0158
+PHS-0065,EVT-0033,2,1860-12-31,,80 soldiers land on Morris Island with tools.,143,120,DOC-0165
+PHS-0066,EVT-0033,3,1860-12-31,afternoon,"~80 soldiers with wheelbarrows, barrels, draught horses landed on Morris Island",143,120,DOC-0165
+PHS-0067,EVT-0033,4,1861-01-06,,Battery at Fort Johnson.,158,133,DOC-0176
+PHS-0068,EVT-0033,5,1861-01-06,,Batteries commanding harbor entrance; battery at Fort Johnson,158,133,DOC-0176
+PHS-0069,EVT-0033,6,1861-01-14,,Guns moved from Moultrie/Pinckney to Morris Island; Maffitt Channel battery.,165,139,DOC-0185
+PHS-0070,EVT-0033,7,1861-01-14,,Merlons at Moultrie; guns moved to Morris Island; Maffitt Channel battery; ~700 men on Sullivan's,165,139,DOC-0185
+PHS-0071,EVT-0033,8,1861-01-19,,New battery south of Fort Johnson begun; Cummings Point battery.,169,143,DOC-0188
+PHS-0072,EVT-0033,9,1861-01-19,,New battery begun south of Fort Johnson; Cummings Point batteries,169,143,DOC-0188
+PHS-0073,EVT-0033,10,1861-01-21,,Foster's full survey of SC batteries,172,146,DOC-0194
+PHS-0074,EVT-0033,11,1861-01-21,,Cummings Point battery extended,176,150,DOC-0202
+PHS-0075,EVT-0033,12,1861-01-21,,Battery at Cummings Point extended,176,150,DOC-0202
+PHS-0076,EVT-0033,13,1861-01-27,,Mortar battery SE of Fort Johnson completed; Cummings Point battery enlarged east; 'Fort Morris',182,156,DOC-0212
+PHS-0077,EVT-0033,14,1861-01-29,,Large force framing heavy timbers on Cummings Point,185,159,DOC-0214
+PHS-0078,EVT-0033,15,1861-01-31,,"Field work and redoubt on Cummings Point; Sullivan's I. batteries (3 guns above Moultrie House, 2 at east end, mortar battery)",187,161,DOC-0220
+PHS-0079,EVT-0033,16,1861-02-02,,Bomb-proof 12-15 ft high on Cummings Point,189,163,DOC-0224
+PHS-0080,EVT-0033,17,1861-02-05,,Iron-clad (railroad bar) bomb-proof battery; covered way to Star of the West battery,190;191,164;165,DOC-0227;DOC-0228
+PHS-0081,EVT-0033,18,1861-02-05,,Iron-clad bomb-proof battery with railroad iron described,190,164,DOC-0228
+PHS-0082,EVT-0033,19,1861-02-09,,3 guns in barbette battery 300 yds E of bomb-proof; Moultrie merlons raised; Fort Johnson mortar battery altered,196,170,DOC-0233;DOC-0234
+PHS-0083,EVT-0033,20,1861-02-13,,Iron battery holds three 8-inch columbiads; mortar landed at Fort Johnson; new SC flag on Moultrie,199,173,DOC-0240
+PHS-0084,EVT-0033,21,1861-02-13,,Iron bomb-proof armed with three 8-inch columbiads; new SC flag at Moultrie,198,172,DOC-0240
+PHS-0085,EVT-0033,22,1861-02-14,,Gun fired toward channel from Morris Island,200,174,DOC-0241
+PHS-0086,EVT-0033,23,1861-02-16,,Three shots from iron battery testing shutters,202,176,DOC-0246
+PHS-0087,EVT-0033,24,1861-02-16,,Three trial shots from iron battery,202,175,DOC-0246
+PHS-0088,EVT-0033,25,1861-02-20,,New battery on Morris Island near Star of the West battery; glacis at Fort Moultrie,203,177,DOC-0250
+PHS-0089,EVT-0033,26,1861-02-21,,SC flag raised on Cummings Point field work,206,180,DOC-0256
+PHS-0090,EVT-0033,27,1861-02-22,,Third breaching battery embrasures begun,208,182,DOC-0259
+PHS-0091,EVT-0033,28,1861-02-23,,Visit of official (prob. Pickens); salutes; bomb-proof sheds,211,185,DOC-0263
+PHS-0092,EVT-0033,29,1861-02-25,,Fort Moultrie ball practice for channel ranges,214,188,DOC-0268
+PHS-0093,EVT-0033,30,1861-02-27,,Four 24-pounders landed for battery No. 3,214,188,DOC-0271
+PHS-0094,EVT-0033,31,1861-02-27,,Floating battery launched in city; four 24-pdrs landed,214,187,DOC-0271
+PHS-0095,EVT-0033,32,1861-02-28,,"Practice firing from Cummings Point, Moultrie, channel battery",216,190,DOC-0273
+PHS-0096,EVT-0033,33,1861-03-02,,Breaching battery No. 3 and mortar battery on curtain complete,216,190,DOC-0274
+PHS-0097,EVT-0033,34,1861-03-02,,Breaching battery No.3 complete,216,189,DOC-0274
+PHS-0098,EVT-0033,35,1861-03-03,,Arrived; reported to Pickens; inspected floating battery,31,25,DOC-0035
+PHS-0099,EVT-0033,36,1861-03-04,,Inspected Morris Island & Fort Johnson,31,25,DOC-0035
+PHS-0100,EVT-0033,37,1861-03-05,,Battery No. 10 armed with four heavy pieces,218,192,DOC-0277
+PHS-0101,EVT-0033,38,1861-03-05,,Inspected Moultrie and Castle Pinckney,31,25,DOC-0035
+PHS-0102,EVT-0033,39,1861-03-06,,Hot-shot furnaces; all Morris I. batteries armed; mortar batteries armed,218,192,DOC-0278
+PHS-0103,EVT-0033,40,1861-03-06,,All Morris Island batteries armed; hot-shot furnaces,218,191,DOC-0278
+PHS-0104,EVT-0033,41,1861-03-06,,Whiting establishes battery positions on Morris Island,33,27,DOC-0036
+PHS-0105,EVT-0033,42,1861-03-09,,Nine 24-pdrs landed within a week; new works at bend of island,219,193,DOC-0280
+PHS-0106,EVT-0033,43,1861-03-12,,Redoubts on channel side of Morris I.; Stono defenses; Fort Johnson entrenchment,222,196,DOC-0286
+PHS-0107,EVT-0033,44,1861-03-12,,Redoubts on channel side extended to Star of the West battery,222,194,DOC-0286
+PHS-0108,EVT-0033,45,1861-03-14,,Work nearly ceased on news of evacuation orders,224,198,DOC-0289
+PHS-0109,EVT-0033,46,1861-03-15,,Works at standstill; floating battery gun fired,235,205,DOC-0303
+PHS-0110,EVT-0033,47,1861-03-16,,"Three steamers land men, 3 barbette carriages and 4 guns at Cummings Point",235,206,DOC-0304
+PHS-0111,EVT-0033,48,1861-03-16,,"Three steamers land men, 3-4 barbette guns at Cummings Point; Castle Pinckney armament removed",235,206,DOC-0304
+PHS-0112,EVT-0033,49,1861-03-18,,7 barbette-top carriages from Castle Pinckney on beach; Beauregard ordered 20 removed,237,208,DOC-0308
+PHS-0113,EVT-0033,50,1861-03-18,,Seven barbette-top carriages from Castle Pinckney on beach; Beauregard ordered 20 removed,237,208,DOC-0308
+PHS-0114,EVT-0033,51,1861-03-20,,Gun mounted battery No.1; new battery behind No.2; No.3 embrasures closed,238,209,DOC-0312
+PHS-0115,EVT-0033,52,1861-03-20,11 pm,railroad iron unloaded at Cummings Point,239,210,DOC-0315
+PHS-0116,EVT-0033,53,1861-03-20,afternoon,Fort Moultrie fires ~200 blank cartridges in practice,239,210,DOC-0314
+PHS-0117,EVT-0033,54,1861-03-21,,Railroad iron landed at Cummings Point,239,210,DOC-0315
+PHS-0118,EVT-0033,55,1861-03-23,,New battery near Moultrie House; mortars firing behind iron battery,241,212,DOC-0320
+PHS-0119,EVT-0033,56,1861-03-26,,Three heavy guns landed at Cummings Point,251,221,DOC-0332
+PHS-0120,EVT-0033,57,1861-03-27,,Three heavy guns / 24-pdrs on siege carriages landed at Cummings Point,251,221,DOC-0332
+PHS-0121,EVT-0033,58,1861-03-30,,Salute firing for Convention members reveals armament,257,228,DOC-0351
+PHS-0122,EVT-0033,59,1861-03-30,,Breaching battery No.1 embrasures closed with sand bags; James Island mortar battery enlarged,256,227,DOC-0349
+PHS-0123,EVT-0033,60,1861-03-31,,Armament observed during Convention firing: battery details,257,228,DOC-0351
+PHS-0124,EVT-0033,61,1861-04-10,,"Garrisons of Castle Pinckney, Fort Johnson, Morris Island strengthened; 4th gun in new Sullivan's Island battery",277,249,DOC-0382
+PHS-0125,EVT-0033,62,1861-04-10,,Parapets heightened; garrisons strengthened; fourth gun in new Sullivan's Island battery,277,249,DOC-0382
+PHS-0126,EVT-0036,1,1861-01-13,afternoon,"Second armed party lands, hoists flag, leaves men in vacant engineer building",359,329,DOC-0574
+PHS-0127,EVT-0036,2,1861-01-13,afternoon,"Second party lands, hoists flag, leaves men in engineer building",359,329,DOC-0574
+PHS-0128,EVT-0036,3,1861-01-13,forenoon,"First armed party visits, leaves without interfering",359,329,DOC-0574
+PHS-0129,EVT-0036,4,1861-01-13,forenoon,"First armed party visits, leaves",359,329,DOC-0574
+PHS-0130,EVT-0036,5,1861-01-20,morning,Third armed body takes forcible possession,359,329,DOC-0574
+PHS-0131,EVT-0038,1,1861-01-03,morning,State troops left Savannah for Fort Pulaski,349,318,DOC-0553
+PHS-0132,EVT-0038,2,1861-01-03,morning,State troops leave Savannah for Pulaski by order of Gov. Brown,349,318,DOC-0553
+PHS-0133,EVT-0038,3,1861-01-07,,"Whiting visits fort, finds it held by Lawton; gives property returns; discharges fort keeper",349,318,DOC-0554
+PHS-0134,EVT-0038,4,1861-01-07,morning,"Whiting visits fort, received by Col. Lawton, gives property returns",349,318,DOC-0554
+PHS-0135,EVT-0044,1,1861-01-05,,Governor Perry authorizes Dunn to raise company and seize arsenal,362,332,DOC-0581
+PHS-0136,EVT-0044,2,1861-01-05,,Governor Perry authorizes Col. Dunn to raise company and seize arsenal,362,332,DOC-0581
+PHS-0137,EVT-0044,3,1861-01-06,,Governor telegraphs to insist; keys given up,362,333,DOC-0582
+PHS-0138,EVT-0044,4,1861-01-06,7 a.m.,State troops take possession; Powell refuses keys,361,331,DOC-0579
+PHS-0139,EVT-0047,1,1861-01-08,,Perry orders forts occupied and asks Alabama aid,481,444,DOC-0771
+PHS-0140,EVT-0047,2,1861-01-12,,Yard reported besieged; flag lowered several hours after Slemmer's note,367,337,DOC-0586
+PHS-0141,EVT-0047,3,1861-01-12,,Supply towed out by Wyandotte; anchored 5 miles off,367,337,DOC-0586
+PHS-0142,EVT-0047,4,1861-01-12,,Yard besieged; U.S. flag lowered,367,337,DOC-0586
+PHS-0143,EVT-0050,1,1861-01-07,,Slemmer and Gilman consult Armstrong (morning and evening) and Jan 8 morning,364,334,DOC-0586
+PHS-0144,EVT-0050,2,1861-01-07,,Slemmer and Gilman consult Armstrong,364,334,DOC-0586
+PHS-0145,EVT-0050,3,1861-01-08,,Powder moved from Spanish battery to inner magazines; batteries readied,364,334,DOC-0586
+PHS-0146,EVT-0050,4,1861-01-08,,Powder moved from Spanish battery; guard posted,364,334,DOC-0586
+PHS-0147,EVT-0050,5,1861-01-09,,Lay's order received; decision to hold Pickens; greater part of company crosses at 10 a.m. then recalled,365,335,DOC-0586
+PHS-0148,EVT-0050,6,1861-01-09,10 a.m.,Orders of Jan 3 received; decision to hold Pickens; part of company to Pickens; delays,365,335,DOC-0586
+PHS-0149,EVT-0050,7,1861-01-10,8-10 a.m.,Command crosses by flatboat and small boats; 30 seamen added; guns spiked,365,335,DOC-0586
+PHS-0150,EVT-0050,8,1861-01-10,8-10 a.m.,Flatboat and small boats carry command to Pickens; 30 seamen turned over,365,335,DOC-0586
+PHS-0151,EVT-0050,9,1861-01-11,,Lt Erben of Supply destroys powder and materials at Barrancas,373,341,DOC-0586
+PHS-0152,EVT-0051,1,1861-01-09,4 a.m.,Citizens demand magazine keys; receipts signed; 15 left in charge,514,474,DOC-0865
+PHS-0153,EVT-0051,2,1861-01-09,4 a.m.,Citizens demand magazine keys; Reilly yields on receipts,514,474,DOC-0865
+PHS-0154,EVT-0051,3,1861-01-10,,Citizens return public property in good order,515,475,DOC-0866
+PHS-0155,EVT-0051,4,1861-01-10,by 11 a.m.,Property returned in good order to Reilly,515,475,DOC-0866
+PHS-0156,EVT-0052,1,1861-01-09,,Citizens proceed from Fort Johnston to take Fort Caswell (per Reilly),515,475,DOC-0865
+PHS-0157,EVT-0052,2,1861-01-09,,Party proceeds from Fort Johnston to take Fort Caswell (Reilly),514,475,DOC-0865
+PHS-0158,EVT-0052,3,1861-01-10,7 p.m.,Reoccupied by party from Wilmington and Smithville under Hedrick (per Dardingkiller),515,476,DOC-0867
+PHS-0159,EVT-0052,4,1861-01-10,7 p.m.,Reoccupied by citizens of Wilmington and Smithville under Mr. Hedrick,515,476,DOC-0867
+PHS-0160,EVT-0052,5,1861-01-14,,Party left; stores returned,516,476,DOC-0868
+PHS-0161,EVT-0052,6,1861-01-14,,Citizens leave; stores returned,516,476,DOC-0868
+PHS-0162,EVT-0055,1,1861-01-10,,Theard's detachment by steamboat Yankee takes forts,531,491,DOC-0908
+PHS-0163,EVT-0056,1,1861-01-10,5 p.m.,Summons delivered by Colonels Bragg and Taylor; surrender,530,490,DOC-0904
+PHS-0164,EVT-0056,2,1861-01-10,5 p.m.,Summons delivered by Cols. Bragg and Taylor; surrender,530,490,DOC-0904
+PHS-0165,EVT-0056,3,1861-01-11,,Articles signed,531,490,DOC-0906
+PHS-0166,EVT-0056,4,1861-01-13,,Federal troops departed,535,495,DOC-0914
+PHS-0167,EVT-0056,5,1861-01-13,,Federal troops depart (governor's message),535,495,DOC-0914
+PHS-0168,EVT-0057,1,1861-01-10,,Embarks at Fort Independence on Joseph Whitney,377,345,DOC-0611
+PHS-0169,EVT-0057,2,1861-01-10,afternoon,Embark at Fort Independence on Joseph Whitney,377,345,DOC-0611
+PHS-0170,EVT-0057,3,1861-01-18,,"Arrives, garrisons Fort Jefferson",378,346,DOC-0612
+PHS-0171,EVT-0057,4,1861-01-18,,"Arrive, garrison Fort Jefferson",378,346,DOC-0612
+PHS-0172,EVT-0057,5,1861-01-23,,Joseph Whitney returns from Key West with guns,378,346,DOC-0613
+PHS-0173,EVT-0057,6,1861-01-23,,Guns from Fort Taylor arrive,379,347,DOC-0614
+PHS-0174,EVT-0058,1,1861-01-11,,Commission summons fort,163,137,DOC-0183
+PHS-0175,EVT-0058,2,1861-01-12,2 p.m. train,Hall and Hayne depart for Washington,164,138,DOC-0184
+PHS-0176,EVT-0061,1,1861-01-12,after retreat,"Randolph, Marks, Rutledge, presented by Abert, demand surrender for governors of FL and AL; refused",367,337,DOC-0586
+PHS-0177,EVT-0061,2,1861-01-12,after retreat,"Randolph, Marks, Rutledge demand surrender for governors of FL and AL; refused",367,337,DOC-0586
+PHS-0178,EVT-0061,3,1861-01-15,,Chase (with Farrand) delivers written demand,368,337,DOC-0591
+PHS-0179,EVT-0061,4,1861-01-16,,Slemmer refuses,369,338,DOC-0592
+PHS-0180,EVT-0061,5,1861-01-16,,Refusal sent,369,338,DOC-0592
+PHS-0181,EVT-0061,6,1861-01-18,,Chase renews demand,369,339,DOC-0593
+PHS-0182,EVT-0061,7,1861-01-19,,Slemmer refers to prior refusal,370,339,DOC-0595
+PHS-0183,EVT-0061,8,1861-01-19,,Second refusal,370,339,DOC-0595
+PHS-0184,EVT-0062,1,1861-01-12,,Pickens commissions Hayne to demand surrender,192,166,DOC-0229
+PHS-0185,EVT-0062,2,1861-01-15,,Senators' letter to Hayne urging delay,175,149,DOC-0201
+PHS-0186,EVT-0062,3,1861-01-22,,Holt reply to senators,176,150,DOC-0201
+PHS-0187,EVT-0062,4,1861-01-30,,Hayne receives modified instructions (dated Jan 26) offering compensation,192,166,DOC-0229
+PHS-0188,EVT-0062,5,1861-01-31,,Hayne letter to President,192,166,DOC-0229
+PHS-0189,EVT-0062,6,1861-02-06,,Holt rejects offer,195,169,DOC-0229
+PHS-0190,EVT-0065,1,1860-12-11,,Brannan asks for instructions,374,342,DOC-0604
+PHS-0191,EVT-0065,2,1861-01-12,,Hunt asks Brannan to assume military command,375,343,DOC-0605
+PHS-0192,EVT-0065,3,1861-01-12,,Hunt asks Brannan to assume command,375,343,DOC-0605
+PHS-0193,EVT-0065,4,1861-01-14,,Command placed in Fort Taylor,374,342,DOC-0603
+PHS-0194,EVT-0065,5,1861-01-14,,Command moved into fort,374,342,DOC-0603
+PHS-0195,EVT-0068,1,1861-01-18,,Southern senators telegraph no assault on Pickens,482,445,DOC-0861
+PHS-0196,EVT-0068,2,1861-01-28,,Moore reports assurances from President and Sec. Navy,483,445,DOC-0778
+PHS-0197,EVT-0068,3,1861-01-28,,Mallory telegram offers no-attack guarantee,386,354,DOC-0631
+PHS-0198,EVT-0068,4,1861-01-29,,Holt/Toucey instructions,388,355,DOC-0633
+PHS-0199,EVT-0068,5,1861-03-13,,Bragg agrees to conform,395,362,DOC-0644
+PHS-0200,EVT-0068,6,1861-04-06,,Bragg claims violation by placing engineer in Pickens,495,456,DOC-0808
+PHS-0201,EVT-0068,7,1861-04-14,,Bragg protests violation,411,378,DOC-0667
+PHS-0202,EVT-0068,8,1861-07-29,,Welles declines to disclose terms to Senate,478,440,DOC-0764
+PHS-0203,EVT-0071,1,1861-01-21,,Governor accedes,177,151,DOC-0204
+PHS-0204,EVT-0071,2,1861-01-28,,Transport contract,185,159,DOC-0214
+PHS-0205,EVT-0071,3,1861-02-01,,Lighter loading,188,162,DOC-0222
+PHS-0206,EVT-0071,4,1861-02-01,,Lighter loading at Sumter,188,161,DOC-0222
+PHS-0207,EVT-0071,5,1861-02-02,,Aboard steamer; weather delays,189,163,DOC-0224
+PHS-0208,EVT-0071,6,1861-02-03,,Steamer sailed,190,164,DOC-0226
+PHS-0209,EVT-0072,1,1861-01-23,1 p.m.,Elzey telegram to Cooper reporting demand,351,320,DOC-0557
+PHS-0210,EVT-0072,2,1861-01-23,morning,Verbal demand by governor refused; written demand through aide H.R. Jackson; Elzey telegraphs War Dept,353,322,DOC-0560
+PHS-0211,EVT-0072,3,1861-01-23,morning,Verbal demand refused; written demand via aide H. R. Jackson; Elzey telegraphs War Dept 1 p.m.,351;353,320;322,DOC-0557;DOC-0560
+PHS-0212,EVT-0072,4,1861-01-23,~1 a.m. (night),Holt telegram: surrender on honorable terms if forced,353,322,DOC-0562
+PHS-0213,EVT-0072,5,1861-01-24,morning,"Lt. J.P. Jones requests interview; ~10 a.m. governor, staff and Brig. Gen. Harris ride up; terms agreed and executed",354,322,DOC-0560
+PHS-0214,EVT-0072,6,1861-01-24,morning,Lt. J. P. Jones requests interview; ~10 a.m. governor and Gen. Harris arrive; terms executed,354,322,DOC-0563;DOC-0560
+PHS-0215,EVT-0072,7,1861-01-24,~1 a.m.,Holt reply received: defense need not be desperate,353,322,DOC-0560
+PHS-0216,EVT-0073,1,1861-01-24,,Company A embarks on Brooklyn at Fort Monroe,384,352,DOC-0626
+PHS-0217,EVT-0073,2,1861-01-24,4-5 p.m.,Company A leaves Fort Monroe for Brooklyn,384,352,DOC-0626
+PHS-0218,EVT-0073,3,1861-01-31,,Arrives Key West,388,356,DOC-0634
+PHS-0219,EVT-0073,4,1861-02-06,,Arrives off Pensacola; landing barred,389,357,DOC-0635
+PHS-0220,EVT-0073,5,1861-02-06,,Arrives off Pensacola; Vogdes lands to inspect,389,357,DOC-0635
+PHS-0221,EVT-0075,1,1861-01-26,,Lawton orders Bassinger to take barracks; Burt refuses; Bassinger obtains city police,356,324,DOC-0567
+PHS-0222,EVT-0075,2,1861-01-28,,Lawton notifies Whiting of possession,356,324,DOC-0566
+PHS-0223,EVT-0080,1,1861-01-28,,Rector letter: arsenal may remain unless reinforced or munitions removed,691,639,DOC-1170
+PHS-0224,EVT-0080,2,1861-01-28,,Rector warns arsenal may remain in Federal possession unless reinforced or munitions removed,691,638,DOC-1170
+PHS-0225,EVT-0080,3,1861-02-05,3 pm,City council resolution,693,641,DOC-1176
+PHS-0226,EVT-0080,4,1861-02-05,3 pm,Little Rock council condemns unauthorized seizure,693,641,DOC-1176
+PHS-0227,EVT-0080,5,1861-02-06,,Armed citizens arrive; Rector demands surrender via Gen Merrick; Totten sends propositions,692,640,DOC-1174
+PHS-0228,EVT-0080,6,1861-02-06,,Armed citizens assemble (~400); Rector demands surrender via Gen Merrick; Totten poses three propositions,692,640,DOC-1174
+PHS-0229,EVT-0080,7,1861-02-07,11 am,Rector accepts propositions,697,645,DOC-1181
+PHS-0230,EVT-0080,8,1861-02-07,11 am,Rector accepts Totten's propositions,696,644,DOC-1181
+PHS-0231,EVT-0080,9,1861-02-08,12 m,Memorandum signed; Totten retires delivering arsenal; Orders No. 3 move to camp,697,645,DOC-1182
+PHS-0232,EVT-0080,10,1861-02-08,12 m,Totten withdraws and delivers arsenal; memorandum signed,697,644,DOC-1182
+PHS-0233,EVT-0080,11,1861-02-12,,Command embarks on steamboat Madora at Fletcher's Landing for St Louis,699,647,DOC-1186
+PHS-0234,EVT-0080,12,1861-02-12,,Command embarks on steamboat Madora for St Louis,699,646,DOC-1186
+PHS-0235,EVT-0080,13,1861-02-12,,Totten command departs Little Rock by steamer Madora for St Louis,699,646,
+PHS-0236,EVT-0086,1,1861-02-06,,Fox proposes sea steamer + 2 tugs convoyed by Pawnee and Harriet Lane,232,203,DOC-0300
+PHS-0237,EVT-0086,2,1861-02-06,,Fox proposal (sea steamer + tugs),232,203,DOC-0300
+PHS-0238,EVT-0086,3,1861-02-08,,Fox memo to Scott,232,203,DOC-0299
+PHS-0239,EVT-0086,4,1861-02-28,,Sumter officers' opinions of force needed,231,202,DOC-0298
+PHS-0240,EVT-0086,5,1861-03-29,,Lincoln orders expedition ready by Apr 6,256,226,DOC-0344
+PHS-0241,EVT-0086,6,1861-03-29,,Lincoln orders expedition,255,226,DOC-0344
+PHS-0242,EVT-0086,7,1861-04-01,,Powhatan to be fitted out under sealed orders,258,229,DOC-0352
+PHS-0243,EVT-0086,8,1861-04-01,,Powhatan ordered fitted out,258,229,DOC-0352
+PHS-0244,EVT-0086,9,1861-04-04,,Fox given command; vessels chartered; recruits organized,264,235,DOC-0361
+PHS-0245,EVT-0086,10,1861-04-04,,Fox placed in charge; Tompkins to charter vessels; recruits organized at Fort Columbus,265,236,DOC-0363
+PHS-0246,EVT-0086,11,1861-04-05,,Mercer ordered off Charleston Bar by morning Apr 11,269,240,DOC-0368
+PHS-0247,EVT-0086,12,1861-04-05,,Welles orders naval force under Mercer,269,240,DOC-0368
+PHS-0248,EVT-0086,13,1861-04-06,,Talbot sent to notify Pickens,273,245,DOC-0372
+PHS-0249,EVT-0086,14,1861-04-08,,Recruits embarked on Baltic under Hudson,276,248,DOC-0380
+PHS-0250,EVT-0086,15,1861-04-08,,200 recruits embarked on Baltic under Hudson,276,248,DOC-0380
+PHS-0251,EVT-0088,1,1861-02-09,4 p.m.,Commission meets; exchange letters,545,504,DOC-0935
+PHS-0252,EVT-0088,2,1861-02-11,9 a.m.,Texas demand with four stipulations,547,506,DOC-0939
+PHS-0253,EVT-0088,3,1861-02-12,,Commission reply,548,507,DOC-0940
+PHS-0254,EVT-0088,4,1861-02-14,4 p.m.,Texas reply rejects troop-movement answers,551,508,DOC-0941
+PHS-0255,EVT-0088,5,1861-02-15,,Commission refers to new commander Waite,552,509,DOC-0942
+PHS-0256,EVT-0088,6,1861-02-16,,Adjourned sine die,553,510,DOC-0935
+PHS-0257,EVT-0089,1,1861-02-27,,Launched in town,214,188,DOC-0271
+PHS-0258,EVT-0089,2,1861-03-06,,Being covered with strap-iron; two 8-in columbiads on wharf,219,193,DOC-0278
+PHS-0259,EVT-0092,1,1861-02-12,,General Clinch passed very near,198,172,DOC-0239
+PHS-0260,EVT-0092,2,1861-02-13,00:00; 03:30,Sentinel fired musket over approaching steamer,198;200,172;174,DOC-0239;DOC-0240
+PHS-0261,EVT-0092,3,1861-02-13,about midnight and 3.30 a.m.,Guard-boats approach; sentinel fires,198,171,DOC-0239
+PHS-0262,EVT-0092,4,1861-02-14,,Jamison renews instructions,201,175,DOC-0243
+PHS-0263,EVT-0093,1,1861-02-16,,3 officers 200 men join,708,655,DOC-1205
+PHS-0264,EVT-0093,2,1861-02-19,,1 officer 101 men join,708,655,DOC-1205
+PHS-0265,EVT-0095,1,1861-02-28,,SO 37: Green Lake camp ordered,646,596,DOC-1100
+PHS-0266,EVT-0095,2,1861-03-27,,19 companies en route to Green Lake,596,550,DOC-1022
+PHS-0267,EVT-0095,3,1861-03-30,,"~500 soldiers at Saluria; 2 men-of-war, 5 transports off bar",669,618,
+PHS-0268,EVT-0095,4,1861-04-01,,First transport (~600) sailed for New York,597,551,DOC-1023
+PHS-0269,EVT-0095,5,1861-04-09,1 p.m.,Wind delaying embarkation 4 days; Arizona at Brazos with 300,676,624,
+PHS-0270,EVT-0095,6,1861-04-11,,Empire City to sail Apr 12; 455 for Star of the West,652,602,
+PHS-0271,EVT-0095,7,1861-04-17,,Two transports sailed,599,552,DOC-1026
+PHS-0272,EVT-0096,1,1861-02-15,,Hoffman orders guards not to resist organized force,562,518,DOC-0961
+PHS-0273,EVT-0096,2,1861-02-16,,Verbal agreement; Twiggs 'gave up everything',557,513,DOC-0952
+PHS-0274,EVT-0096,3,1861-02-16,03:45,Large armed force enters city; Alamo/depot guard withdrawn,563;564,519;520,DOC-0962;DOC-0963
+PHS-0275,EVT-0096,4,1861-02-16,06:00,Commissioners' summons to deliver all posts and property,557,513,DOC-0951
+PHS-0276,EVT-0096,5,1861-02-16,07:00,McCulloch brings letter to Larkin Smith,563,519,DOC-0962
+PHS-0277,EVT-0096,6,1861-02-16,11:00,Order to go into camp,564,520,DOC-0962
+PHS-0278,EVT-0096,7,1861-02-16,15:00,Two companies march out to Camp San Pedro,564,520,DOC-0962
+PHS-0279,EVT-0096,8,1861-02-16,3 p.m.,Co. I 1st Inf and Co. A 8th Inf march to Camp San Pedro,564,520,DOC-0962
+PHS-0280,EVT-0096,9,1861-02-16,6 a.m.,Written summons,557,513,DOC-0951
+PHS-0281,EVT-0096,10,1861-02-16,morning,QM Dept and iron chest seized,596,550,
+PHS-0282,EVT-0096,11,1861-02-16,morning,State troops seize public property and QM chest,640,590,DOC-1085
+PHS-0283,EVT-0096,12,1861-02-16,~4 a.m.,"Texas troops occupy arsenal, storehouses; guard withdrawn",562;560,517;516,DOC-0961;DOC-0959
+PHS-0284,EVT-0096,13,1861-02-17,,Second demand; Twiggs' reply; Texas conditions,557,513;514,DOC-0952;DOC-0953
+PHS-0285,EVT-0096,14,1861-02-17,,Exchange of demands and conditions,557,513,DOC-0953
+PHS-0286,EVT-0096,15,1861-02-18,,Twiggs consents to coast route; Texas accepts; GO 5 and circular,558;559,515,DOC-0955;DOC-0957
+PHS-0287,EVT-0096,16,1861-02-18,,Twiggs consents to coast route; commissioners accept light batteries retained; GO No. 5 issued,558;559,514;515,DOC-0955;DOC-0956;DOC-0957
+PHS-0288,EVT-0096,17,1861-02-18,,Twiggs agreement with commissioners; GO 5,640,594,
+PHS-0289,EVT-0096,18,1861-02-18,,Twiggs surrenders posts/property on demand of Texas authorities,647,596,DOC-1101
+PHS-0290,EVT-0096,19,1861-02-18,,SO 27: staff officers ordered to Washington,640,591,DOC-1086
+PHS-0291,EVT-0097,1,1861-02-14,,Force concentrating reported,567,523,DOC-0966
+PHS-0292,EVT-0097,2,1861-02-14,,Carpenter reports force concentrating,567,523,DOC-0966
+PHS-0293,EVT-0097,3,1861-02-16,,Orders No. 12 exhorting defense,587,541,DOC-1000
+PHS-0294,EVT-0097,4,1861-02-18,,Dalrymple announces aim of reduction,588,542,DOC-1002
+PHS-0295,EVT-0097,5,1861-02-18,,Dalrymple announces object is reduction of camp,588,542,DOC-1002
+PHS-0296,EVT-0097,6,1861-02-19,,Carpenter agrees to surrender,588,543,DOC-1003
+PHS-0297,EVT-0097,7,1861-02-19,,Dalrymple demands surrender; Carpenter agrees,588,542,DOC-1003
+PHS-0298,EVT-0097,8,1861-02-21,,Camp abandoned (summary),543,502,DOC-0931
+PHS-0299,EVT-0097,9,1861-02-28,,Final terms with H. E. McCulloch,589,543,DOC-1004
+PHS-0300,EVT-0101,1,1861-02-20,,Scott orders squadron readied,203,177,DOC-0249
+PHS-0301,EVT-0101,2,1861-02-22,,Stores to North Carolina,207,181,DOC-0257
+PHS-0302,EVT-0102,1,1861-02-09,,Thompson takes charge at Brazos,582,537,DOC-0992
+PHS-0303,EVT-0102,2,1861-02-18,,20-man reinforcement arrives,583,537,DOC-0992
+PHS-0304,EVT-0102,3,1861-02-20,,Arizona arrives; cavalry sent back; rumor of General Rusk,583,537,DOC-0992
+PHS-0305,EVT-0102,4,1861-02-20,evening,Arizona arrives; cavalry sent back; express to Fort Brown,583,538,DOC-0992
+PHS-0306,EVT-0102,5,1861-02-21,,Rusk anchors outside bar; Nichols demands property; surrendered,583,537,DOC-0992
+PHS-0307,EVT-0102,6,1861-02-21,morning,General Rusk anchors; Nichols demands,583,538,DOC-0992
+PHS-0308,EVT-0108,1,1861-02-22,,McCulloch demand; refused,606,560,
+PHS-0309,EVT-0108,2,1861-02-22,,McCulloch demands arms/horses; refused,606,559,DOC-1032
+PHS-0310,EVT-0108,3,1861-02-23,,Circular with Twiggs order received,607,561,
+PHS-0311,EVT-0108,4,1861-02-23,,Circular of commissioners received,607,559,DOC-1032
+PHS-0312,EVT-0108,5,1861-02-25,,Stipulation signed,607,561,
+PHS-0313,EVT-0108,6,1861-02-25,,Agreement signed,607,560,DOC-1033
+PHS-0314,EVT-0108,7,1861-02-26,,Post evacuated,607,561,
+PHS-0315,EVT-0109,1,1861-02-25,,Guard placed in ordnance office (Whiteley),574,529,DOC-0975
+PHS-0316,EVT-0109,2,1861-02-26,10:00,McClure ejected by Luckett,573,528,DOC-0974
+PHS-0317,EVT-0109,3,1861-02-26,11:00,Williams' clerk ejected,574,529,DOC-0977
+PHS-0318,EVT-0112,1,1861-03-02,10 p.m.,Edgar's detail watches roads,593,547,DOC-1015
+PHS-0319,EVT-0112,2,1861-03-03,8:30 a.m.,Ambulances arrive at Maclin's; Luckett demands money,594,547,DOC-1015
+PHS-0320,EVT-0113,1,1861-03-04,,Inspection; reception on Morris Island of Pickens and Beauregard,217;219,191;193,DOC-0275;DOC-0279
+PHS-0321,EVT-0113,2,1861-03-06,,Confederate flag on custom-house,219,193,DOC-0279
+PHS-0322,EVT-0116,1,1861-03-04,,Three steamers landed troops/supplies,217,191,DOC-0276
+PHS-0323,EVT-0116,2,1861-03-05,,Very large reinforcement landed,218,192,DOC-0277;DOC-0278
+PHS-0324,EVT-0129,1,1861-03-17,11 pm,Buoy removed,237,208,DOC-0307
+PHS-0325,EVT-0129,2,1861-03-20,night,Buoy put down again on opposite side,240,211,DOC-0318
+PHS-0326,EVT-0148,1,1861-03-31,,Meigs begins preparation of expedition,428,393,DOC-0695
+PHS-0327,EVT-0148,2,1861-04-01,,"Powhatan, decommissioned at Brooklyn, ordered prepared for sea",428,393,DOC-0695
+PHS-0328,EVT-0148,3,1861-04-03,,Meigs leaves Washington,428,393,DOC-0695
+PHS-0329,EVT-0148,4,1861-04-06,,Powhatan (Porter) sails from New York; Atlantic hauled into stream,429;428,394;393,DOC-0695
+PHS-0330,EVT-0148,5,1861-04-06,,Cooper telegraphs that Washington troops are leaving to reinforce Pickens,495,456,DOC-0807
+PHS-0331,EVT-0148,6,1861-04-06,,Confederates learn Washington determined to reinforce Pickens,495,456,DOC-0807
+PHS-0332,EVT-0148,7,1861-04-06,,Embarked on Atlantic at New York,406,372,DOC-0659
+PHS-0333,EVT-0148,8,1861-04-06,,Embarked on Atlantic,406,372,DOC-0659
+PHS-0334,EVT-0148,9,1861-04-07,3:30 a.m.,Sailed,406,372,DOC-0659
+PHS-0335,EVT-0148,10,1861-04-07,morning,Atlantic sails from New York with five companies,429;428,394;393,DOC-0695
+PHS-0336,EVT-0148,11,1861-04-08,,Atlantic in NE gale off Hatteras 36+ hours; Illinois to sail evening,429;428,394;393,DOC-0695
+PHS-0337,EVT-0148,12,1861-04-13,,"At Key West: President's orders delivered to Marvin, French; artillery drawn from Fort Taylor; Crusader tows scow",430;428,394;393,DOC-0695
+PHS-0338,EVT-0148,13,1861-04-13,,At Key West,407,373,DOC-0660
+PHS-0339,EVT-0148,14,1861-04-13,afternoon,Key West,407,373,DOC-0660
+PHS-0340,EVT-0148,15,1861-04-14,,"At Tortugas: four mountain howitzers, 21 laborers, Lts Reese and McFarland join; depart after dark",430;428,394;393,DOC-0695
+PHS-0341,EVT-0148,16,1861-04-14,,At Fort Jefferson 1 p.m.; departs 8 p.m.,410,376,DOC-0665
+PHS-0342,EVT-0148,17,1861-04-14,1 p.m.,Fort Jefferson,410,376,DOC-0665
+PHS-0343,EVT-0148,18,1861-04-16,6 p.m.,Atlantic reaches Pensacola bar 6 p.m.; Brown lands and enters fort; 200 men landed overnight; Vogdes signal rockets,431;428,395;393,DOC-0695
+PHS-0344,EVT-0148,19,1861-04-16,night,Large steamer with troops joins fleet,502,463,DOC-0836
+PHS-0345,EVT-0148,20,1861-04-17,,Rest of command landed; Meigs and Barry reconnoiter island; Powhatan arrives and is stopped,431;428,396;393,DOC-0695
+PHS-0346,EVT-0148,21,1861-04-17,,Another naval steamer arrives; Brown and several hundred men land,502,463,DOC-0837
+PHS-0347,EVT-0148,22,1861-04-17,,Another naval steamer; Brown and several hundred men landed,502,463,DOC-0837
+PHS-0348,EVT-0148,23,1861-04-17,,Arrives off Pensacola; lands sappers and part of Clitz's company,412,378,DOC-0668
+PHS-0349,EVT-0148,24,1861-04-17,evening,Off Fort Pickens; landed 2 a.m.,412,378,DOC-0668
+PHS-0350,EVT-0148,25,1861-04-18,1 a.m.,Remainder of Hildt's company landed with Hunt's; horses landed 17th-18th,415;414,381;380,DOC-0674;DOC-0672
+PHS-0351,EVT-0148,26,1861-04-19,,"Illinois arrives night of 19th-20th with Brooks' and Allen's companies, 100 recruits, 16 stragglers (295 total)",432,397,DOC-0695
+PHS-0352,EVT-0148,27,1861-04-20,,"Illinois arrives night 19-20 with Brooks' and Allen's companies, 100 recruits (295 total)",428,393,DOC-0695
+PHS-0353,EVT-0148,28,1861-04-23,,Atlantic cargo landed; Meigs departs for Key West and Havana,433;428,397;393,DOC-0695
+PHS-0354,EVT-0150,1,1861-03-29,,last barrel of flour issued,257,228,DOC-0350
+PHS-0355,EVT-0150,2,1861-04-02,,Walker orders supplies from city to cease,315,285,DOC-0464
+PHS-0356,EVT-0150,3,1861-04-03,,During schooner firing cutter ran up Confederate flag,269,240,DOC-0367
+PHS-0357,EVT-0150,4,1861-04-03,,"no butter, quarter box soap",261,232,DOC-0358
+PHS-0358,EVT-0150,5,1861-04-04,,"Montgomery orders: no men leave, no supplies",271,242,DOC-0370
+PHS-0359,EVT-0150,6,1861-04-05,,Row-boat officer stops mail boat demanding white flag,275,247,DOC-0376
+PHS-0360,EVT-0150,7,1861-04-07,,Provisions from city stopped,320,289,DOC-0478
+PHS-0361,EVT-0150,8,1861-04-07,,Provisions stopped,320,289,DOC-0478
+PHS-0362,EVT-0150,9,1861-04-07,,Beauregard notice no further supply communication,276,248,DOC-0379
+PHS-0363,EVT-0150,10,1861-04-07,,Beauregard formally notifies end of supply communication,276,248,DOC-0379
+PHS-0364,EVT-0150,11,1861-04-08,,Beauregard notifies no mails,278,250,DOC-0384
+PHS-0365,EVT-0150,12,1861-04-08,,Mails stopped notice,278,250,DOC-0384
+PHS-0366,EVT-0150,13,1861-04-09,,Pickens seizes Sumter mails,323,292,DOC-0486
+PHS-0367,EVT-0150,14,1861-04-09,,Pickens seizes Sumter mail; official letters sent to Montgomery,323,292,DOC-0486
+PHS-0368,EVT-0151,1,1861-04-03,,Seymour and Snyder sent to Cummings Point and schooner,267,238,DOC-0365
+PHS-0369,EVT-0151,2,1861-04-03,afternoon,Seymour and Snyder board and visit De Saussure,267,238,DOC-0365
+PHS-0370,EVT-0151,3,1861-04-03,~2-3 pm,shots across bows then directly at schooner,266,237,DOC-0365
+PHS-0371,EVT-0151,4,1861-04-03,~3 pm,"Shots across bows, then at vessel; schooner anchors in Swash Channel",267,238,DOC-0365
+PHS-0372,EVT-0151,5,1861-04-04,,Snyder and Talbot meet Pickens and Beauregard under flag of truce,271,241,DOC-0370
+PHS-0373,EVT-0157,1,1861-04-09,,Tug Uncle Ben dispatched; Pawnee sailed,15,11,DOC-0021
+PHS-0374,EVT-0157,2,1861-04-10,morning,Baltic sailed from New York; Pocahontas sailed,15,11,DOC-0021
+PHS-0375,EVT-0157,3,1861-04-10,morning,Baltic sailed from NY,15,11,DOC-0021
+PHS-0376,EVT-0157,4,1861-04-11,,Harriet Lane sighted ~15 mi from bar,335,304,DOC-0515
+PHS-0377,EVT-0157,5,1861-04-12,,"Pawnee, Harriet Lane, Baltic(?) at North Channel; Illinois(?) at main bar",337,306,DOC-0522
+PHS-0378,EVT-0157,6,1861-04-12,03:00,Arrived off Charleston; Harriet Lane present; Pawnee 7 a.m.,15,11,DOC-0021
+PHS-0379,EVT-0157,7,1861-04-12,3 a.m.,Arrived off Charleston; found Harriet Lane; Pawnee 7 a.m.; war commenced,15,11,DOC-0021
+PHS-0380,EVT-0157,8,1861-04-13,,"Pawnee, Harriet Lane, Nashville, Atlantic, schooner off; fire-hulks around Sumter",344,313,DOC-0538
+PHS-0381,EVT-0157,9,1861-04-13,,Baltic struck Rattlesnake Shoal; ice schooner seized for attempt,15,11,DOC-0021
+PHS-0382,EVT-0157,10,1861-04-13,,Baltic struck Rattlesnake Shoal; Rowan seized ice schooner,16,11,DOC-0021
+PHS-0383,EVT-0157,11,1861-04-14,,Fleet still outside,346,315,DOC-0541
+PHS-0384,EVT-0162,1,1861-04-10,approx,Letters from 'B.' at Warrington to Ordnance Sgt Broady offering commission (dates approx),422,388;387,DOC-0683
+PHS-0385,EVT-0162,2,1861-04-11,morning,Broady sent aboard Sabine,423,389,DOC-0683
+PHS-0386,EVT-0162,3,1861-04-12,night,"Night: four men from boat approach Pvt McGarr on picket, offer money to spike flank guns, give $60",424;422,389;387,DOC-0683
+PHS-0387,EVT-0162,4,1861-04-13,morning,McGarr reports to Slemmer,423;422,389;387,DOC-0683
+PHS-0388,EVT-0163,1,1861-04-10,,Walker orders demand; Beauregard sets 12 o'clock,328,297,DOC-0497
+PHS-0389,EVT-0163,2,1861-04-11,,Anderson refuses,332,301,DOC-0505
+PHS-0390,EVT-0163,3,1861-04-11,,Anderson refuses; verbally 'I will await the first shot',332,301,DOC-0505
+PHS-0391,EVT-0163,4,1861-04-11,,Walker authorizes avoiding bombardment if Anderson states evacuation time,332,301,DOC-0506
+PHS-0392,EVT-0163,5,1861-04-11,14:00,Demand sent,333,302,DOC-0508
+PHS-0393,EVT-0163,6,1861-04-11,15:45,Demand delivered; Anderson: 'we shall be starved out in a few days',68,59,DOC-0068
+PHS-0394,EVT-0163,7,1861-04-11,15:45,"Aides received by Lt Davis, officer of the day; demand delivered",68,59,DOC-0068
+PHS-0395,EVT-0163,8,1861-04-11,2:20 p.m. dispatched / 4 p.m. delivered,"First demand by Chesnut, Chisolm, Lee; refused",23,18,DOC-0034
+PHS-0396,EVT-0163,9,1861-04-11,9:10 p.m.,Walker telegraph instructions received,37,30,DOC-0040
+PHS-0397,EVT-0163,10,1861-04-11,evening,Flag on Fort Sumter observed split in two (Stevens),58,49,DOC-0055
+PHS-0398,EVT-0163,11,1861-04-12,,Anderson would not consent to Walker's proposition,336,305,DOC-0519
+PHS-0399,EVT-0163,12,1861-04-12,,Anderson would not consent,336,305,DOC-0519
+PHS-0400,EVT-0163,13,1861-04-12,00:45-03:15,Second communication based on Walker telegram; conditional reply rejected; notice fire within one hour,69,60,DOC-0069
+PHS-0401,EVT-0163,14,1861-04-12,03:15,Anderson's reply; aides notify fire within one hour,69,60,DOC-0069
+PHS-0402,EVT-0163,15,1861-04-12,12:45-1 a.m.,Second letter delivered; Anderson offers evacuation noon Apr 15 with conditions,23,18,DOC-0034
+PHS-0403,EVT-0163,16,1861-04-12,3:20 a.m.,Written notice fire opens in one hour,19,14,DOC-0028
+PHS-0404,EVT-0165,1,1861-04-10,,Slemmer informs Adams of expected attack,423,388,DOC-0685
+PHS-0405,EVT-0165,2,1861-04-11,,Adams asks for details; orders positive not to land unless attacked,423,388,DOC-0685
+PHS-0406,EVT-0165,3,1861-04-11,,"Worden arrives Pensacola, gets pass from Bragg; goes to Wyandotte",501,462,DOC-0835
+PHS-0407,EVT-0165,4,1861-04-12,,"Slemmer requests immediate reinforcement; Adams, having Navy Dept instructions, lands troops at night",423,389;388,DOC-0683;DOC-0686
+PHS-0408,EVT-0165,5,1861-04-12,,Alarm/signal guns fire at Fort Pickens,498,459,DOC-0821
+PHS-0409,EVT-0165,6,1861-04-12,c.12 noon,Worden delivers verbal orders to Capt. Adams aboard Sabine,501,462,DOC-0835
+PHS-0410,EVT-0165,7,1861-04-12,evening,Alarm guns fired at Fort Pickens,498,459,DOC-0821
+PHS-0411,EVT-0165,8,1861-04-12,night,Reinforcements landed by small boats from outside; discovered by reconnoitering boat,499,460,DOC-0827
+PHS-0412,EVT-0165,9,1861-04-12,night,"Troops landed by small boats from outside, seen only by a reconnoitering boat",499,460,DOC-0827
+PHS-0413,EVT-0165,10,1861-04-12,~noon,Worden delivers verbal message to Capt Adams on Sabine,501,462,DOC-0835
+PHS-0414,EVT-0165,11,1861-04-13,,Adams writes Bragg that reinforcements placed per U.S. orders,499,460,DOC-0828
+PHS-0415,EVT-0166,1,1861-04-12,,Heavy firing all day; several guns dismounted in Sumter; four steamers off bar,337,306,DOC-0520
+PHS-0416,EVT-0166,2,1861-04-12,03:20,Notice that fire will open in one hour,19,14,DOC-0028
+PHS-0417,EVT-0166,3,1861-04-12,04:30,Signal shell from Fort Johnson (Capt James); general fire by ~5 a.m.,23,18,DOC-0034
+PHS-0418,EVT-0166,4,1861-04-12,04:30,"Fort Johnson (Capt. George S. James) fires signal shell; mortar batteries on Sullivan's Island, Marion Artillery, Cummings Point open in turn; other batteries about 4.45",69;63;66,60;54;57,DOC-0069;DOC-0063;DOC-0065
+PHS-0419,EVT-0166,5,1861-04-12,04:30,"Signal shell fired from Fort Johnson (Capt. George S. James); other batteries opened ~4.45; mortars Sullivan's Island, Marion Artillery, Cummings Point in turn",69,60,DOC-0069
+PHS-0420,EVT-0166,6,1861-04-12,04:30,Sumter battery at Fort Moultrie opened by Lts Rhett and Mitchell,60,51,DOC-0058
+PHS-0421,EVT-0166,7,1861-04-12,04:30,Confederate batteries open fire on Fort Sumter,336,305,DOC-0519
+PHS-0422,EVT-0166,8,1861-04-12,07:00,"Sumter replies (Doubleday) on Cummings Point iron battery, then Sullivan's Island, Moultrie 8.30",23,18,DOC-0034
+PHS-0423,EVT-0166,9,1861-04-12,07:00,"Anderson fires first shot at Iron battery; fires at it 7-11 a.m., striking it seven times",63;64,54;55,DOC-0063
+PHS-0424,EVT-0166,10,1861-04-12,07:00,"Major Anderson fired first shot, at the Iron battery; fired at it 7-11 a.m., striking 7 times",63,54,DOC-0063
+PHS-0425,EVT-0166,11,1861-04-12,09:00,"Miles and Manning tour Sullivan's Island batteries; floating battery under Lt Yates hit repeatedly by 32-pdrs; Moultrie quarters riddled, hot-shot furnace struck twice",72;73,63,DOC-0072
+PHS-0426,EVT-0166,12,1861-04-12,09:00-10:00,"Iron battery columbiad No.1 disabled by recoil, repaired in an hour; columbiad No.2 dismounts Sumter 10-inch columbiad on SW angle; columbiad No.2 shutter struck by 42-pdr shot, lever broken",63,54,DOC-0063
+PHS-0427,EVT-0166,13,1861-04-12,1 p.m.,Two then three U.S. men-of-war seen off bar,24,19,DOC-0034
+PHS-0428,EVT-0166,14,1861-04-12,10:00,Columbiad No. 2 of Iron battery dismounted 10-inch columbiad on SW angle parapet; window of No. 2 struck by 42-pdr; lever-bar broken,63,54,DOC-0063
+PHS-0429,EVT-0166,15,1861-04-12,10:30,Enfilade battery opens ricochet fire on west front of Sumter on supposition that re-enforcements were passing in,61,52,DOC-0059
+PHS-0430,EVT-0166,16,1861-04-12,10:30,Enfilade battery opened ricochet fire on western front of Sumter on supposition reinforcements passing in,61,52,DOC-0059
+PHS-0431,EVT-0166,17,1861-04-12,12:00,Mortar firing interval doubled to save ammunition (4 min day / 20 min night),339,308,DOC-0527
+PHS-0432,EVT-0166,18,1861-04-12,12:00,"Beauregard orders mortar interval doubled (4 min day, 20 min night) to economize ammunition",339,308,DOC-0527
+PHS-0433,EVT-0166,19,1861-04-12,14:00,Fire slackened to 4-minute intervals between mortars,66,57,DOC-0065
+PHS-0434,EVT-0166,20,1861-04-12,16:00,Sumter's guns facing Morris Island silenced,64,55,DOC-0063
+PHS-0435,EVT-0166,21,1861-04-12,16:00,Sumter guns facing Morris Island silenced,64,55,DOC-0063
+PHS-0436,EVT-0166,22,1861-04-12,18:00-19:00,Sumter battery ceases at 6 pm; night firing reduced (mortars one shell per 20 min / 2-3 hours); storm and heavy rain,60;59;66,51;50;57,DOC-0058;DOC-0057;DOC-0065
+PHS-0437,EVT-0166,23,1861-04-12,4:30 a.m.,Signal shell from Fort Johnson (Capt. James) / James Island mortar battery,23,18,DOC-0034
+PHS-0438,EVT-0166,24,1861-04-12,7 a.m.,Sumter replies (Doubleday's battery first) vs Cummings Point,23,18,DOC-0034
+PHS-0439,EVT-0166,25,1861-04-12,8:30 a.m.,Sumter opens on Fort Moultrie,48,40,DOC-0044
+PHS-0440,EVT-0166,26,1861-04-12,dawn,Iron battery opens; first shell from columbiad No.1 fired by Edmund Ruffin bursts on SW angle parapet,63,54,DOC-0063
+PHS-0441,EVT-0166,27,1861-04-12,dawn,Iron battery opened; first shell from columbiad No. 1 fired by Edmund Ruffin burst on SW angle parapet,63,54,DOC-0063
+PHS-0442,EVT-0166,28,1861-04-12,night,Mortars continue at intervals; rainy; alarm,27,21,DOC-0034
+PHS-0443,EVT-0166,29,1861-04-12,night,Mortar fire continues every 10-15 min; rainy,27,21,DOC-0034
+PHS-0444,EVT-0166,30,1861-04-12,night,Heavy rain/storm; mortar fire reduced to one shell per 20 min (or 2-3 hours at Battery No. 2),59,50,DOC-0057
+PHS-0445,EVT-0166,31,1861-04-12,~5 a.m.,Fire general from all batteries,38,31,DOC-0040
+PHS-0446,EVT-0166,32,1861-04-13,,Officers' quarters in Sumter burning; part of roof fell; Sumter firing at long intervals,339,308,DOC-0528
+PHS-0447,EVT-0166,33,1861-04-13,,"Wigfall receives surrender; Jones, Hartstene, Miles, Pryor sent with terms",340,309,DOC-0530
+PHS-0448,EVT-0166,34,1861-04-13,,"Fort Moultrie: quarters demolished, hot-shot furnace damaged",342,311,DOC-0535
+PHS-0449,EVT-0166,35,1861-04-13,,Officers' quarters in Sumter burning; roof partly fallen; Sumter fires at long intervals,339,308,DOC-0528
+PHS-0450,EVT-0166,36,1861-04-13,,"Two explosions produced by shells; Sumter ceases firing; US flag hauled down, white flag raised",340,308,DOC-0529
+PHS-0451,EVT-0166,37,1861-04-13,,"Fort Moultrie quarters demolished, hot-shot furnace damaged; Sumter barbette guns suppressed by Sumter, enfilade, Dahlgren, floating and mortar batteries",342,311,DOC-0535
+PHS-0452,EVT-0166,38,1861-04-13,04:30-07:00,Fire resumed at increased rate; Sumter battery resumes 7 am,66;60,57;51,DOC-0065;DOC-0058
+PHS-0453,EVT-0166,39,1861-04-13,07:30-09:00,Shell/hot shot sets officers' quarters afire,27,22,DOC-0034
+PHS-0454,EVT-0166,40,1861-04-13,12:45-13:10,Flagstaff struck 12.45; U.S. flag disappears 1.10; white flag; firing ceases,67;70,58;61,DOC-0066;DOC-0070
+PHS-0455,EVT-0166,41,1861-04-13,12:45-13:10,Flagstaff struck; US flag disappeared 1.10 p.m.; re-raised; white flag shown,67,58,DOC-0066
+PHS-0456,EVT-0166,42,1861-04-13,12:45-13:30,Flagstaff shot away; flag rehoisted by Hall/Snyder,28,23,DOC-0034
+PHS-0457,EVT-0166,43,1861-04-13,12:45-1:30 p.m.,"Flagstaff shot away; flag rehoisted by Snyder, Hall",28,23,DOC-0034
+PHS-0458,EVT-0166,44,1861-04-13,19:30-20:00,Terms incl. salute accepted,40,33,DOC-0040
+PHS-0459,EVT-0166,45,1861-04-13,7-9 a.m.,Hot shot / shells set officers' quarters afire,27,22,DOC-0034
+PHS-0460,EVT-0166,46,1861-04-13,afternoon,Wigfall reached fort; firing stopped; Anderson consented to evacuate,70,61,DOC-0070
+PHS-0461,EVT-0166,47,1861-04-13,morning,Shell from Cummings Point mortar (or Marion Artillery mortar No.3) sets Sumter roof/quarters on fire; hot shot from Moultrie; Iron battery fires to spread flames; Marion Artillery mortar No.2 fires eastern quarters,64;66;71,55;57;62,DOC-0063;DOC-0065;DOC-0071
+PHS-0462,EVT-0166,48,1861-04-13,morning,Shell from Cummings Point mortar / Trapper battery mortar No. 3 set fort on fire (both claimed); hot shot from Moultrie also credited; Marion Artillery mortar No. 2 fired eastern quarters,64,55,DOC-0063
+PHS-0463,EVT-0166,49,1861-04-13,~13:00-15:00,"US flag hauled down, white flag raised; two explosions; aides sent",340,308,DOC-0529
+PHS-0464,EVT-0166,50,1861-04-13,~13:30-14:15,Wigfall visits; white flag; firing ceases,28,23,DOC-0034
+PHS-0465,EVT-0166,51,1861-04-13,~1:15-2 p.m.,Wigfall arrives; white flag raised; firing ceases,28,23,DOC-0034
+PHS-0466,EVT-0166,52,1861-04-14,afternoon,Salute; accidental explosion kills one; garrison embarks; CSA occupies 4 p.m.,29,24,DOC-0034
+PHS-0467,EVT-0166,53,1861-04-15,,Isabel takes garrison to Baltic; fire in barracks put out p.m.,34,28,DOC-0037
+PHS-0468,EVT-0170,1,1861-04-13,,"Beauregard sends Maj Jones, Capt Hartstene, Cols Miles and Pryor to offer terms of Apr 11; Wigfall receives surrender",340,309,DOC-0530
+PHS-0469,EVT-0170,2,1861-04-13,,Fire engines sent to put out fire in Sumter,340,309,DOC-0529
+PHS-0470,EVT-0170,3,1861-04-13,,USN lieutenant under flag of truce communicates with Simons asking to take Anderson off,341,309,DOC-0531
+PHS-0471,EVT-0170,4,1861-04-13,13:10,"Wigfall, Pvt Young and two oarsmen row to Sumter in skiff under fire; Anderson consents to evacuate; white flag raised",70;66,61;57,DOC-0070;DOC-0064
+PHS-0472,EVT-0170,5,1861-04-13,13:10+,Wigfall with Pvt Young and two oarsmen in skiff under white flag entered via embrasure; proposed surrender,70,61,DOC-0070
+PHS-0473,EVT-0170,6,1861-04-13,14:00,CSA War Dept salute of 15 guns at Montgomery,345,314,DOC-0540
+PHS-0474,EVT-0170,7,1861-04-13,14:45,"Jones and Allston (with Miles, Pryor) offer terms except salute; Anderson refers salute question",74,64,DOC-0074
+PHS-0475,EVT-0170,8,1861-04-13,14:45,"Jones, Allston, Miles, Pryor met by Seymour; terms excepting salute",74,64,DOC-0074
+PHS-0476,EVT-0170,9,1861-04-13,19:00,"Jones, Miles, Pryor, Hartstene deliver final terms; departure set for 9 am Apr 14",75,65,DOC-0075
+PHS-0477,EVT-0170,10,1861-04-13,19:00,"Jones, Miles, Pryor, Hartstene present final conditions",75,65,DOC-0075
+PHS-0478,EVT-0170,11,1861-04-13,afternoon,"Lee, Pryor, Miles learn Wigfall acted without authority (two days away from Beauregard); Anderson agrees not to re-raise flag pending terms",73,63,DOC-0073
+PHS-0479,EVT-0170,12,1861-04-13,afternoon,"Chesnut, Manning, Chisolm, fire chief Nathan with engine on steamer Osiris; Gibbes offers medical aid; Anderson declines",71,62,DOC-0071
+PHS-0480,EVT-0170,13,1861-04-13,afternoon,"Lee, Pryor, Miles arrive; misunderstanding over Wigfall's authority; Anderson agrees not to re-raise flag",73,64,DOC-0073
+PHS-0481,EVT-0170,14,1861-04-13,evening,"Chestnut, Manning, Chisolm, Gibbes, fire engine via Osiris offered aid; declined",71,62,DOC-0071
+PHS-0482,EVT-0170,15,1861-04-13,evening,Jones/Allston bring terms; salute conceded ~7:30 p.m.,40,33,DOC-0040
+PHS-0483,EVT-0170,16,1861-04-13,~1:30-2:15 p.m.,Wigfall interview; Anderson accepts Apr 11 terms (Wigfall believed unconditional),29,23,DOC-0034
+PHS-0484,EVT-0170,17,1861-04-14,,"Command to Isabel, then Baltic",30,24,DOC-0034
+PHS-0485,EVT-0170,18,1861-04-14,,Beauregard takes possession; Anderson and garrison on Isabel,346,314,DOC-0541
+PHS-0486,EVT-0170,19,1861-04-14,,Confederates take possession; Anderson and garrison go on Isabel,346,314,DOC-0541
+PHS-0487,EVT-0170,20,1861-04-14,,Accidental explosion during salute kills/wounds men; Palmetto Guard members later mark grave of first victim,76;77;65,66;56,DOC-0076;DOC-0077;DOC-0063
+PHS-0488,EVT-0170,21,1861-04-14,afternoon,Salute and march out; formal transfer 4 p.m.,36,29,DOC-0038
+PHS-0489,EVT-0170,22,1861-04-14,during salute,Accidental explosion of loose cartridges,76,66,DOC-0076
+PHS-0490,EVT-0170,23,1861-04-14,morning,Hartstene takes Snyder to the fleet on Catawba to arrange transport,77,66,DOC-0077
+PHS-0491,EVT-0170,24,1861-04-14,morning,Snyder and Hartstene to fleet to arrange transport,77,67,DOC-0077
+PHS-0492,EVT-0170,25,1861-04-14,night,"Palmetto Guard occupies Fort Sumter, fights fires with Charleston fire companies until after midnight",65,56,DOC-0063
+PHS-0493,EVT-0170,26,1861-04-14,sundown,"Command embarked, too late to cross bar",77,66,DOC-0077
+PHS-0494,EVT-0170,27,1861-04-14,sundown,Garrison embarked,77,67,DOC-0077
+PHS-0495,EVT-0170,28,1861-04-15,early,Crossed bar; transferred to steamer Baltic,77,66,DOC-0077
+PHS-0496,EVT-0173,1,1861-04-11,morning,"Worden arrives Pensacola, gets pass from Bragg",501,462,DOC-0835
+PHS-0497,EVT-0173,2,1861-04-12,5 pm,"Returns to Pensacola, leaves by cars",498,459,DOC-0821
+PHS-0498,EVT-0173,3,1861-04-15,,Writes as prisoner of war in Montgomery,500,461,DOC-0831
+PHS-0499,EVT-0179,1,1861-04-16,,Wilmington Light Infantry under Cantwell occupies Fort Caswell; fort keeper and ordnance sergeant forced to leave,517,478,DOC-0871
+PHS-0500,EVT-0179,2,1861-04-16,,Wilmington Light Infantry takes Fort Caswell; fort keeper and ordnance sergeant forced out,516,477,DOC-0870
+PHS-0501,EVT-0179,3,1861-04/05,,"Force increased; 18+4+2 guns mounted, railway, earthen battery; Whiting directs",517,477,DOC-0870
+PHS-0502,EVT-0179,4,1861-05,,"Guns mounted, railway, earthen battery built; lights extinguished; lightship removed; schooner sunk in New Inlet",517,477,DOC-0870
+PHS-0503,EVT-0181,1,1861-04-16,,Leaves Washita,701,648,DOC-1191
+PHS-0504,EVT-0181,2,1861-04-30,,Sturgis joins at Washita,703,650,DOC-1196
+PHS-0505,EVT-0181,3,1861-05-03,,Arbuckle troops join,701,648,DOC-1191
+PHS-0506,EVT-0181,4,1861-05-09,,Cobb troops join,701,648,DOC-1191
+PHS-0507,EVT-0181,5,1861-05-19,,In Kansas north of Arkansas River,701,648,DOC-1191
+PHS-0508,EVT-0181,6,1861-05-31,,Arrive Fort Leavenworth; Sacket assumes command,702,649,DOC-1192
+PHS-0509,EVT-0184,1,1861-04-17,morning,"Meigs on Wyandotte intercepts Powhatan steering for channel, hands Brown's letter",432;428,397;393,DOC-0695
+PHS-0510,EVT-0184,2,1861-04-18,,Porter asks Brown for fuller statement,416,382,DOC-0676
+PHS-0511,EVT-0184,3,1861-04-19,,Brown reports reasons to Keyes; Meigs confirms Porter will await orders,419,385,DOC-0680
+PHS-0512,EVT-0185,1,1861-04-17,,Troops at Indianola wharf,611,565,
+PHS-0513,EVT-0185,2,1861-04-17,,Troops concentrate at Indianola wharf,611,563,DOC-1040
+PHS-0514,EVT-0185,3,1861-04-18,,Embarked; Star of the West gone; returned,611,565,
+PHS-0515,EVT-0185,4,1861-04-18,,Embark on lighters; Star of the West gone; return,611,563,DOC-1040
+PHS-0516,EVT-0185,5,1861-04-21,,Chartered schooners Horace and Urbana,611,565,
+PHS-0517,EVT-0185,6,1861-04-21,,Charter schooners Horace and Urbana,611,563,DOC-1040
+PHS-0518,EVT-0185,7,1861-04-23,,Down bay towed by Fashion,611,565,
+PHS-0519,EVT-0185,8,1861-04-23,,Proceed down bay towed by Fashion,611,563,DOC-1040
+PHS-0520,EVT-0185,9,1861-04-23,,Companies report at Victoria,685,633,
+PHS-0521,EVT-0185,10,1861-04-24,,Further companies report; movement to Lavaca/bays,685,633,DOC-1160
+PHS-0522,EVT-0185,11,1861-04-24,11 p.m.,Three steamers with 800-1000 men appear,611,565,
+PHS-0523,EVT-0185,12,1861-04-24,11 p.m.,Three steamers with ~800 troops appear,611,564,DOC-1040
+PHS-0524,EVT-0185,13,1861-04-25,daylight,Fourth steamer from New Orleans; surrender,611,565,
+PHS-0525,EVT-0185,14,1861-04-25,daylight,Fourth steamer from New Orleans blocks exit; capitulation,611,564,DOC-1040
+PHS-0526,EVT-0186,1,1861-04-19,,Burns leaves Fort Smith to meet stores,700,647,DOC-1189
+PHS-0527,EVT-0186,2,1861-04-21,,Burns finds Sky Lark stores taken and Silver Lake No. 2 tied up and guarded,700,647,DOC-1190
+PHS-0528,EVT-0188,1,1861-03-18,,GO 4 forbids supplying US vessels; harbor police,489,451,DOC-0788
+PHS-0529,EVT-0188,2,1861-04-20,,GO 24 prohibits intercourse; martial law,503,464,DOC-0843
+PHS-0530,EVT-0197,1,1861-04-22,,Rector telegraphs refusal,742,687,DOC-1276
+PHS-0531,EVT-0197,2,1861-04-27,,Burgevin confirms refusal re SO 106,728,674,DOC-1251
+PHS-0532,EVT-0198,1,1861-04-22,,Demand and surrender; terms agreed with Warren Winslow,518,479,DOC-0873
+PHS-0533,EVT-0198,2,1861-04-22,,Demand by governor; terms signed with Winslow,519,479,DOC-0873
+PHS-0534,EVT-0198,3,1861-04-23,,De Lagnel ordered to Wilmington for transport,518,478,DOC-0872
+PHS-0535,EVT-0198,4,1861-04-27,,Command leaves arsenal,520,480,DOC-0874
+PHS-0536,EVT-0200,1,1861-04-23,,Officers taken to Maclin's office; paroles offered,603,557,
+PHS-0537,EVT-0200,2,1861-04-23,,Interview with Maj Maclin; 24 hours granted,603,556,DOC-1029
+PHS-0538,EVT-0200,3,1861-04-23,12 m,"Wilcox arrests Chandler, Garrard, Smith at office then Waite and Sprague",605,559,
+PHS-0539,EVT-0200,4,1861-04-24,12 m,Officers accept paroles under protest,604,558,
+PHS-0540,EVT-0202,1,1861-04-22,,Sturgis orders evacuation,705,652,DOC-1198
+PHS-0541,EVT-0202,2,1861-04-23,9 pm,Sturgis marches out toward Fort Washita,703,650,DOC-1196
+PHS-0542,EVT-0202,3,1861-04-23,~11 pm,"Borland's force lands and takes possession; Montgomery, Gatlin paroled",704,651,DOC-1197
+PHS-0543,EVT-0208,1,1861-04-10,,Ordered to Leavenworth,718,664,DOC-1228
+PHS-0544,EVT-0208,2,1861-04-29,,Arrived Fort Leavenworth,730,676,DOC-1254
+PHS-0545,EVT-0209,1,1861-04-28,,Adams orders munitions stopped; Porter in Powhatan with schooner boarding vessels,440,403,DOC-0701
+PHS-0546,EVT-0209,2,1861-05-07,,Two steamers off the bar brought to by Powhatan and Brooklyn; returned to Mobile,443,407,DOC-0708
+PHS-0547,EVT-0209,3,1861-05-08,,Adams orders guard-vessels to allow no provisions,446,409,DOC-0711
+PHS-0548,EVT-0209,4,1861-05-13,,Adams gives Bragg official notice of blockade,450,413,DOC-0717
+PHS-0549,EVT-0209,5,1861-05-14,,Bragg accepts as act of war; closes harbor to U.S. vessels,451,413,DOC-0718
+PHS-0550,EVT-0209,6,1861-05-25,,McKean removes Powhatan and Brooklyn to blockade Mobile/Mississippi,454,417,DOC-0724
+PHS-0551,EVT-0210,1,1861-05-06,,Steamer under flag with officers and citizens with spyglasses; Brown protests; Hartsuff carries letter; Wood and Stevens meet Brown at wharf,445,408,DOC-0709
+PHS-0552,EVT-0212,1,1861-05-02,,"Hartsuff instructions: only national flag, State courts allegiance",440,404,DOC-0702
+PHS-0553,EVT-0212,2,1861-05-06,,French publishes Brown's proclamation suspending habeas corpus,448,411,DOC-0715
+PHS-0554,EVT-0212,3,1861-05-13,,No district court held; Hartsuff approves suspension,449,412,DOC-0716
+PHS-0555,EVT-0212,4,1861-05-15,,Order prohibiting State tax collection,461,424,DOC-0739
+PHS-0556,EVT-0212,5,1861-05-18,,Union citizens (106) march to fort; flag presented,462,425,DOC-0740
+PHS-0557,EVT-0212,6,1861-05-20,,"Crusoe, Douglas, Tift depart on Salvor",462,425,DOC-0740
+PHS-0558,EVT-0213,1,1861-05-03,,Arbuckle troops and two Cobb companies join Emory,701,648,DOC-1191
+PHS-0559,EVT-0213,2,1861-05-05,,Texas troops (Benning) occupy Fort Arbuckle; property turned over to Chickasaws (merged from A-only event),701;705;706,649;653;654,DOC-1191;DOC-1200;DOC-1201
+PHS-0560,EVT-0213,3,1861-05-05,morning,Texans take Fort Arbuckle from Sgt Campbell,705,652,DOC-1200
+PHS-0561,EVT-0213,4,1861-05-09,,Cobb command found 35 mi NE of post,701,648,DOC-1191
+PHS-0562,EVT-0213,5,1861-05-14,,Benning reports property turned to Chickasaws,706,653,DOC-1201
+PHS-0563,EVT-0214,1,1861-05-08,12 midnight,March from Medina to Lioncito and San Lucas Spring,618,569,DOC-1048
+PHS-0564,EVT-0214,2,1861-05-09,9 a.m.,Demand under white flag; Bliss inspects enemy line; surrender,618,570,DOC-1048
+PHS-0565,EVT-0214,3,1861-05-09,about 9,Flag of truce demands surrender; Lt Bliss examines enemy line; surrender,618,572,
+PHS-0566,EVT-0214,4,1861-05-10,,March to San Antonio,619,573,
+PHS-0567,EVT-0214,5,1861-05-11,,Arms and property surrendered,619,573,
+PHS-0568,EVT-0214,6,1861-05-11,,Arms and public property surrendered,619,570,DOC-1048
+PHS-0569,EVT-0215,1,1861-05-04,night,Bragg places serious obstructions in channel between Pickens and McRee,504,465,DOC-0846
+PHS-0570,EVT-0215,2,1861-06-22,,Deserter pilot reports dredge boat and brig sunk; dry-dock does not obstruct,470,432,DOC-0753
+PHS-0571,EVT-0221,1,1861-05-08,,Craven reported to have put harbor under blockade (by this date),448,411,DOC-0715
+PHS-0572,EVT-0221,2,1861-06-08,,Mervine declares effective blockade from flag-ship Mississippi,466,429,DOC-0746
+PHS-0573,EVT-0221,3,1861-06-11,,"Blockade relaxed for loyal-state, Cuba and West Indies trade",466,429,DOC-0747
+PHS-0574,EVT-0222,1,1861-05-12,,Sunday: Judge McIntosh arrives under CSA commission,461,424,DOC-0739
+PHS-0575,EVT-0222,2,1861-05-15,,"McIntosh meets Marvin, decides to return",461,424,DOC-0739
+PHS-0576,EVT-0228,1,1861-05-22,3 a.m.,About 3 a.m. (Wednesday) dry-dock drifts out and anchors broadside under guns,455;458;453;457,417;420;416;419,DOC-0724;DOC-0731;DOC-0729
+PHS-0577,EVT-0228,2,1861-05-23,morning,Dry-dock found sunk next morning,455;453,417;416,DOC-0724
+PHS-0578,EVT-0230,1,1861-05-25,,"McKean arrives in Niagara, orders Powhatan and Brooklyn away; Brown protests",455,418,DOC-0725
+PHS-0579,EVT-0230,2,1861-05-26,,Huntsville arrives; McKean proposes leaving,456,418,DOC-0726
+PHS-0580,EVT-0230,3,1861-05-27,,Brown consents conditionally,456,419,DOC-0727
+PHS-0581,EVT-0232,1,1861-05-29,,"Cameron orders expedition, ordnance and 30 IX-inch guns",458,422,DOC-0734
+PHS-0582,EVT-0232,2,1861-05-30,,Meigs directed to organize,460,423,DOC-0737
+PHS-0583,EVT-0232,3,1861-05-31,,NY regiment designated; Hunt's battery and Clitz to return,465,427,DOC-0744
+PHS-0584,EVT-0233,1,1861-06-12,,"Star of the South, South Carolina, Massachusetts land guns, stores, 20 mules; columbiads on 5 bastions, counterscarp, 2 at Battery Cameron; 2 mortars Battery Lincoln",467,429,DOC-0750
+PHS-0585,EVT-0233,2,1861-06-22,,"Received seven 42-pdr rifled, one smaller, two 6-pdr rifled field guns; two more 10-in mortars mounted",470,432,DOC-0753
+PHS-0586,EVT-0233,3,1861-07-03,,Battery Lincoln finished and armed; Battery Scott last columbiad mounting,472,435,DOC-0757
+PHS-0587,EVT-0233,4,1861-07-24,,8-inch columbiads from Tortugas landing; mortar batteries nearly complete; beach hospital,478,440,DOC-0762

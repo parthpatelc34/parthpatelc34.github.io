@@ -1,0 +1,8428 @@
+{
+ "chunk": "c11",
+ "documents": [
+  {
+   "doc_local_id": "D1",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-08-19",
+   "date_precision": "day",
+   "place_written_raw": "Richmond",
+   "author_raw": "L.P. WALKER, Secretary of War",
+   "author_local_id": "P1",
+   "recipient_raw": "Colonel W.S. DILWORTH, Fernandina, Fla.",
+   "recipient_local_id": "P2",
+   "author_side": "CSA",
+   "enclosure_of": null,
+   "pdf_page_start": 513,
+   "pdf_page_end": 513,
+   "or_page_start": 473,
+   "or_page_end": 473,
+   "subject_summary": "Artillery forwarded for Fernandina harbor defense; artillery and cavalry companies will be accepted and assigned to Dilworth.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D2",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-08-30",
+   "date_precision": "day",
+   "place_written_raw": "Richmond",
+   "author_raw": "L.P. WALKER, Secretary of War",
+   "author_local_id": "P1",
+   "recipient_raw": "Honorable JOHN MILTON, Marianna, Fla.",
+   "recipient_local_id": "P3",
+   "author_side": "CSA",
+   "enclosure_of": null,
+   "pdf_page_start": 513,
+   "pdf_page_end": 513,
+   "or_page_start": 473,
+   "or_page_end": 473,
+   "subject_summary": "Acknowledges Milton's letter of Aug 16 covering Lt. J.A. Alexander's letter on Apalachicola defenses; Brig. Gen. Grayson assigned to command of Florida.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D3",
+   "doc_type": "summary",
+   "report_number": null,
+   "title_or_heading": "CHAPTER V. THE SECESSION OF NORTH CAROLINA. SUMMARY OF THE PRINCIPAL EVENTS.",
+   "date_written": "1861-01-09",
+   "date_precision": "approx",
+   "place_written_raw": null,
+   "author_raw": null,
+   "author_local_id": null,
+   "recipient_raw": null,
+   "recipient_local_id": null,
+   "author_side": "OTHER:editors",
+   "enclosure_of": null,
+   "pdf_page_start": 513,
+   "pdf_page_end": 514,
+   "or_page_start": 474,
+   "or_page_end": 474,
+   "subject_summary": "Chapter V summary of principal events, Secession of North Carolina, Jan 9-May 20 1861.",
+   "related_event_local_ids": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+   ]
+  },
+  {
+   "doc_local_id": "D4",
+   "doc_type": "report",
+   "report_number": "No.1",
+   "title_or_heading": null,
+   "date_written": "1861-01-09",
+   "date_precision": "day",
+   "place_written_raw": "Fort Johnston, N.C.",
+   "author_raw": "JAMES REILLY, Ordnance Sergeant, U.S. Army",
+   "author_local_id": "P4",
+   "recipient_raw": "Colonel S. COOPER, Adjutant-General, U.S. Army",
+   "recipient_local_id": "P5",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 514,
+   "pdf_page_end": 515,
+   "or_page_start": 474,
+   "or_page_end": 475,
+   "subject_summary": "Fort Johnston seized 4 a.m. by citizens of Smithville; magazine taken, receipts signed; 15 men left in charge; remainder to Fort Caswell; 300 men expected from Wilmington.",
+   "related_event_local_ids": [
+    "E1"
+   ]
+  },
+  {
+   "doc_local_id": "D5",
+   "doc_type": "report",
+   "report_number": "No.1",
+   "title_or_heading": null,
+   "date_written": "1861-01-10",
+   "date_precision": "day",
+   "place_written_raw": "Fort Johnston, N.C.",
+   "author_raw": "JAMES REILLY, Ordnance Sergeant, U.S. Army",
+   "author_local_id": "P4",
+   "recipient_raw": "Colonel S. COOPER",
+   "recipient_local_id": "P5",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 515,
+   "pdf_page_end": 516,
+   "or_page_start": 475,
+   "or_page_end": 476,
+   "subject_summary": "Citizens who seized Forts Johnston and Caswell returned public property; Reilly prevented from going to Wilmington.",
+   "related_event_local_ids": [
+    "E1",
+    "E2"
+   ]
+  },
+  {
+   "doc_local_id": "D6",
+   "doc_type": "report",
+   "report_number": "No.2",
+   "title_or_heading": null,
+   "date_written": "1861-01-11",
+   "date_precision": "day",
+   "place_written_raw": "Fort Caswell, N.C.",
+   "author_raw": "FREDERICK DARDINGKILLER, Ordnance Sergeant, U.S. Army",
+   "author_local_id": "P6",
+   "recipient_raw": "Colonel S. COOPER",
+   "recipient_local_id": "P5",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 515,
+   "pdf_page_end": 516,
+   "or_page_start": 476,
+   "or_page_end": 476,
+   "subject_summary": "Fort Caswell reoccupied 7 p.m. Jan 10 by citizens of Wilmington and Smithville under Mr. Hedrick who signed receipts.",
+   "related_event_local_ids": [
+    "E2"
+   ]
+  },
+  {
+   "doc_local_id": "D7",
+   "doc_type": "report",
+   "report_number": "No.2",
+   "title_or_heading": null,
+   "date_written": "1861-01-14",
+   "date_precision": "day",
+   "place_written_raw": "Fort Caswell, N.C.",
+   "author_raw": "F. DARDINGKILLER, Ordnance Sergeant",
+   "author_local_id": "P6",
+   "recipient_raw": "Colonel S. COOPER",
+   "recipient_local_id": "P5",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 516,
+   "pdf_page_end": 516,
+   "or_page_start": 476,
+   "or_page_end": 476,
+   "subject_summary": "Citizens left Fort Caswell; Hedrick returned stores except those expended.",
+   "related_event_local_ids": [
+    "E2"
+   ]
+  },
+  {
+   "doc_local_id": "D8",
+   "doc_type": "report",
+   "report_number": "No.3",
+   "title_or_heading": null,
+   "date_written": "1861-10-01",
+   "date_precision": "day",
+   "place_written_raw": null,
+   "author_raw": "Captain John G. Foster, U.S. Engineers",
+   "author_local_id": "P8",
+   "recipient_raw": null,
+   "recipient_local_id": null,
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 516,
+   "pdf_page_end": 517,
+   "or_page_start": 476,
+   "or_page_end": 477,
+   "subject_summary": "Extract of annual report: Fort Macon taken by N.C. troops mid-April; condition in bad repair; four guns mounted on sea front.",
+   "related_event_local_ids": [
+    "E3"
+   ]
+  },
+  {
+   "doc_local_id": "D9",
+   "doc_type": "report",
+   "report_number": "No.4",
+   "title_or_heading": null,
+   "date_written": "1861-05-18",
+   "date_precision": "day",
+   "place_written_raw": "New York",
+   "author_raw": "J.G. FOSTER, Captain, Engineers",
+   "author_local_id": "P8",
+   "recipient_raw": "General JOSEPH G. TOTTEN, Chief Engineer, U.S. Army",
+   "recipient_local_id": "P9",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 516,
+   "pdf_page_end": 517,
+   "or_page_start": 477,
+   "or_page_end": 477,
+   "subject_summary": "Second seizure of Fort Caswell Apr 16 by Wilmington Light Infantry (Col. John Cantwell), as reported by fort keeper John Russell; guns mounted, battery erected, lights extinguished, lightship removed, schooner sunk in New Inlet; Fort Johnston also held; Whiting directing.",
+   "related_event_local_ids": [
+    "E4"
+   ]
+  },
+  {
+   "doc_local_id": "D10",
+   "doc_type": "report",
+   "report_number": "No.4",
+   "title_or_heading": null,
+   "date_written": "1861-10-01",
+   "date_precision": "day",
+   "place_written_raw": null,
+   "author_raw": "Captain John G. Foster",
+   "author_local_id": "P8",
+   "recipient_raw": null,
+   "recipient_local_id": null,
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 517,
+   "pdf_page_end": 517,
+   "or_page_start": 478,
+   "or_page_end": 478,
+   "subject_summary": "Annual report extract: Fort Caswell taken Apr 16 1861 by militia company from Wilmington under John Cantwell; fort keeper and ordnance sergeant forced out; property at Fort Johnston also taken.",
+   "related_event_local_ids": [
+    "E4"
+   ]
+  },
+  {
+   "doc_local_id": "D11",
+   "doc_type": "report",
+   "report_number": "No.5",
+   "title_or_heading": null,
+   "date_written": "1861-04-23",
+   "date_precision": "day",
+   "place_written_raw": "Fayetteville, N.C. (Headquarters Troops North Carolina Arsenal)",
+   "author_raw": "S.S. ANDERSON, Captain, Second Artillery, and Bvt. Major",
+   "author_local_id": "P11",
+   "recipient_raw": "Colonel L. THOMAS, Adjutant-General U.S. Army",
+   "recipient_local_id": "P12",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 517,
+   "pdf_page_end": 518,
+   "or_page_start": 478,
+   "or_page_end": 478,
+   "subject_summary": "Arsenal surrendered Apr 22 on governor's demand backed by 1,050 State troops; command 42 effective muskets; De Lagnel sent to Wilmington for transport.",
+   "related_event_local_ids": [
+    "E5"
+   ]
+  },
+  {
+   "doc_local_id": "D12",
+   "doc_type": "other",
+   "report_number": null,
+   "title_or_heading": "Duplicate of the terms agreed upon between Major S.S. Anderson and Warren Winslow",
+   "date_written": "1861-04-22",
+   "date_precision": "day",
+   "place_written_raw": "Fayetteville",
+   "author_raw": "S.S. ANDERSON / WARREN WINSLOW, Aide-de-Camp",
+   "author_local_id": "P11",
+   "recipient_raw": null,
+   "recipient_local_id": null,
+   "author_side": "USA",
+   "enclosure_of": "D11",
+   "pdf_page_start": 518,
+   "pdf_page_end": 519,
+   "or_page_start": 479,
+   "or_page_end": 479,
+   "subject_summary": "Terms (8 articles) for withdrawal of U.S. forces from N.C. Arsenal and transfer of property to State.",
+   "related_event_local_ids": [
+    "E5"
+   ]
+  },
+  {
+   "doc_local_id": "D13",
+   "doc_type": "report",
+   "report_number": "No.6",
+   "title_or_heading": null,
+   "date_written": "1861-05-07",
+   "date_precision": "day",
+   "place_written_raw": "Fort Hamilton, New York Harbor",
+   "author_raw": "J.A. DE LAGNEL, First Lieutenant, Second Artillery, Commanding Co. D",
+   "author_local_id": "P14",
+   "recipient_raw": "Colonel H.L. SCOTT, Aide-de-Camp, Headquarters Army, New York",
+   "recipient_local_id": "P15",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 519,
+   "pdf_page_end": 520,
+   "or_page_start": 479,
+   "or_page_end": 480,
+   "subject_summary": "Arrival of Company D, 2nd Artillery at Fort Hamilton; account of Fayetteville surrender Apr 22 (1000-1100 State troops with field artillery vs 42); left arsenal Apr 27, Wilmington Apr 28 on schooner Charles Dennis, arrived May 7.",
+   "related_event_local_ids": [
+    "E5"
+   ]
+  },
+  {
+   "doc_local_id": "D14",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1860-11-19",
+   "date_precision": "day",
+   "place_written_raw": "Raleigh",
+   "author_raw": "JOHN W. ELLIS",
+   "author_local_id": "P16",
+   "recipient_raw": "Honorable JOHN B. FLOYD, Secretary of War",
+   "recipient_local_id": "P17",
+   "author_side": "STATE-NC",
+   "enclosure_of": null,
+   "pdf_page_start": 520,
+   "pdf_page_end": 521,
+   "or_page_start": 481,
+   "or_page_end": 481,
+   "subject_summary": "Requests removal of U.S. troops sent to Fayetteville.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D15",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1860-11-16",
+   "date_precision": "day",
+   "place_written_raw": "Raleigh",
+   "author_raw": "JOHN W. ELLIS",
+   "author_local_id": "P16",
+   "recipient_raw": "Colonel E.H. BRITTON, Editor Bulletin",
+   "recipient_local_id": "P18",
+   "author_side": "STATE-NC",
+   "enclosure_of": "D14",
+   "pdf_page_start": 521,
+   "pdf_page_end": 521,
+   "or_page_start": 481,
+   "or_page_end": 481,
+   "subject_summary": "Denies having requested troops at Fayetteville.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D16",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1860-11-22",
+   "date_precision": "day",
+   "place_written_raw": "Washington",
+   "author_raw": "JOHN B. FLOYD, Secretary of War",
+   "author_local_id": "P17",
+   "recipient_raw": "JOHN W. ELLIS, Governor of North Carolina",
+   "recipient_local_id": "P16",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 521,
+   "pdf_page_end": 522,
+   "or_page_start": 481,
+   "or_page_end": 482,
+   "subject_summary": "Explains troops sent at request of mayor/citizens of Fayetteville; will remove at governor's request.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D17",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1860-10-20",
+   "date_precision": "day",
+   "place_written_raw": "Fayetteville",
+   "author_raw": "ARCHIBALD McLEAN, Mayor",
+   "author_local_id": "P19",
+   "recipient_raw": "J.A.J. BRADFORD, Captain, U.S. Army, Commanding U.S. Arsenal",
+   "recipient_local_id": "P20",
+   "author_side": "CIVILIAN",
+   "enclosure_of": "D16",
+   "pdf_page_start": 521,
+   "pdf_page_end": 522,
+   "or_page_start": 482,
+   "or_page_end": 482,
+   "subject_summary": "Forwards citizens' request for company of U.S. soldiers at arsenal.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D18",
+   "doc_type": "resolution",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1860-10-20",
+   "date_precision": "day",
+   "place_written_raw": "Fayetteville",
+   "author_raw": "S.J. HINSDALE et al.",
+   "author_local_id": "P21",
+   "recipient_raw": "ARCHIBALD McLEAN, Mayor",
+   "recipient_local_id": "P19",
+   "author_side": "CIVILIAN",
+   "enclosure_of": "D16",
+   "pdf_page_start": 522,
+   "pdf_page_end": 522,
+   "or_page_start": 482,
+   "or_page_end": 482,
+   "subject_summary": "Petition for company of U.S. soldiers at arsenal.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D19",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1860-10-23",
+   "date_precision": "day",
+   "place_written_raw": "Fayetteville",
+   "author_raw": "W.G. MATTHEWS et al.",
+   "author_local_id": "P22",
+   "recipient_raw": "A. McLEAN, Mayor",
+   "recipient_local_id": "P19",
+   "author_side": "CIVILIAN",
+   "enclosure_of": "D16",
+   "pdf_page_start": 522,
+   "pdf_page_end": 523,
+   "or_page_start": 482,
+   "or_page_end": 483,
+   "subject_summary": "Citizens' reasons (Harper's Ferry raid) for requesting guard at arsenal.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D20",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1860-10-22",
+   "date_precision": "day",
+   "place_written_raw": "North Carolina Arsenal, Fayetteville",
+   "author_raw": "JAS. A.J. BRADFORD, Captain, Commanding",
+   "author_local_id": "P20",
+   "recipient_raw": "ARCHIBALD McLEAN, Mayor",
+   "recipient_local_id": "P19",
+   "author_side": "USA",
+   "enclosure_of": "D16",
+   "pdf_page_start": 523,
+   "pdf_page_end": 523,
+   "or_page_start": 483,
+   "or_page_end": 483,
+   "subject_summary": "Sees no necessity for troops.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D21",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1860-10-25",
+   "date_precision": "day",
+   "place_written_raw": "Fayetteville",
+   "author_raw": "ARCHIBALD McLEAN, Mayor",
+   "author_local_id": "P19",
+   "recipient_raw": "Honorable J.B. FLOYD, Secretary of War",
+   "recipient_local_id": "P17",
+   "author_side": "CIVILIAN",
+   "enclosure_of": "D16",
+   "pdf_page_start": 523,
+   "pdf_page_end": 524,
+   "or_page_start": 483,
+   "or_page_end": 484,
+   "subject_summary": "Endorses petition for troops at arsenal.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D22",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1860-10-27",
+   "date_precision": "day",
+   "place_written_raw": "War Department",
+   "author_raw": "JOHN B. FLOYD, Secretary of War",
+   "author_local_id": "P17",
+   "recipient_raw": "ARCHIBALD McLEAN, Mayor",
+   "recipient_local_id": "P19",
+   "author_side": "USA",
+   "enclosure_of": "D16",
+   "pdf_page_start": 524,
+   "pdf_page_end": 524,
+   "or_page_start": 484,
+   "or_page_end": 484,
+   "subject_summary": "Guard will be furnished; letter delivered by Mr. Fuller.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D23",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1860-11-01",
+   "date_precision": "day",
+   "place_written_raw": "Adjutant-General's Office, Washington",
+   "author_raw": "S. COOPER, Adjutant-General",
+   "author_local_id": "P5",
+   "recipient_raw": "Lieutenant General WINFIELD SCOTT",
+   "recipient_local_id": "P24",
+   "author_side": "USA",
+   "enclosure_of": "D16",
+   "pdf_page_start": 524,
+   "pdf_page_end": 524,
+   "or_page_start": 484,
+   "or_page_end": 484,
+   "subject_summary": "Requests orders for company of 2nd Artillery at Fort Hamilton to proceed to Fayetteville arsenal.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D24",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-10",
+   "date_precision": "day",
+   "place_written_raw": "Raleigh",
+   "author_raw": "JOHN W. ELLIS",
+   "author_local_id": "P16",
+   "recipient_raw": "Honorable WARREN WINSLOW",
+   "recipient_local_id": "P13",
+   "author_side": "STATE-NC",
+   "enclosure_of": null,
+   "pdf_page_start": 524,
+   "pdf_page_end": 524,
+   "or_page_start": 484,
+   "or_page_end": 484,
+   "subject_summary": "Demand of Gen. Scott whether he intends to garrison N.C. forts.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D25",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-12",
+   "date_precision": "day",
+   "place_written_raw": "Raleigh",
+   "author_raw": "JOHN W. ELLIS",
+   "author_local_id": "P16",
+   "recipient_raw": "JAMES BUCHANAN, President",
+   "recipient_local_id": "P25",
+   "author_side": "STATE-NC",
+   "enclosure_of": null,
+   "pdf_page_start": 524,
+   "pdf_page_end": 525,
+   "or_page_start": 484,
+   "or_page_end": 485,
+   "subject_summary": "Reports Jan 9 seizure of Forts Johnston and Caswell; ordered restored; asks if forts will be garrisoned.",
+   "related_event_local_ids": [
+    "E1",
+    "E2"
+   ]
+  },
+  {
+   "doc_local_id": "D26",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-15",
+   "date_precision": "day",
+   "place_written_raw": "War Department",
+   "author_raw": "J. HOLT, Secretary of War ad interim",
+   "author_local_id": "P26",
+   "recipient_raw": "JOHN W. ELLIS",
+   "recipient_local_id": "P16",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 525,
+   "pdf_page_end": 526,
+   "or_page_start": 485,
+   "or_page_end": 486,
+   "subject_summary": "President gratified by expulsion; no present intent to garrison N.C. forts but will defend if assailed.",
+   "related_event_local_ids": [
+    "E1",
+    "E2"
+   ]
+  },
+  {
+   "doc_local_id": "D27",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-03-19",
+   "date_precision": "day",
+   "place_written_raw": "Washington",
+   "author_raw": "T.L. CLINGMAN",
+   "author_local_id": "P27",
+   "recipient_raw": "Governor JOHN W. ELLIS",
+   "recipient_local_id": "P16",
+   "author_side": "STATE-NC",
+   "enclosure_of": null,
+   "pdf_page_start": 526,
+   "pdf_page_end": 526,
+   "or_page_start": 486,
+   "or_page_end": 486,
+   "subject_summary": "Believes Lincoln will garrison N.C. forts.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D28",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-04-15",
+   "date_precision": "day",
+   "place_written_raw": "Raleigh",
+   "author_raw": "JOHN W. ELLIS, Governor",
+   "author_local_id": "P16",
+   "recipient_raw": "Honorable SIMON CAMERON, Secretary of War",
+   "recipient_local_id": "P28",
+   "author_side": "STATE-NC",
+   "enclosure_of": null,
+   "pdf_page_start": 526,
+   "pdf_page_end": 526,
+   "or_page_start": 486,
+   "or_page_end": 486,
+   "subject_summary": "Refuses militia quota: You can get no troops from North Carolina.",
+   "related_event_local_ids": [
+    "E7"
+   ]
+  },
+  {
+   "doc_local_id": "D29",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-04-22",
+   "date_precision": "day",
+   "place_written_raw": "Montgomery",
+   "author_raw": "L.P. WALKER, Secretary of War",
+   "author_local_id": "P1",
+   "recipient_raw": "Gov. J.W. ELLIS",
+   "recipient_local_id": "P16",
+   "author_side": "CSA",
+   "enclosure_of": null,
+   "pdf_page_start": 526,
+   "pdf_page_end": 526,
+   "or_page_start": 486,
+   "or_page_end": 486,
+   "subject_summary": "Requests one regiment of infantry (10 companies of >=64 men) to rendezvous at Richmond.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D30",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-04-22",
+   "date_precision": "day",
+   "place_written_raw": "Wilmington, N.C.",
+   "author_raw": "W.H.C. WHITING",
+   "author_local_id": "P29",
+   "recipient_raw": "Brigadier-General BEAUREGARD",
+   "recipient_local_id": "P30",
+   "author_side": "STATE-NC",
+   "enclosure_of": null,
+   "pdf_page_start": 526,
+   "pdf_page_end": 527,
+   "or_page_start": 486,
+   "or_page_end": 487,
+   "subject_summary": "Whiting in command of Cape Fear defenses by governor's commission; requests fuses for 8-inch shells, friction tubes, implements, drawings, 24-pounder grape; 'We have the arsenal to-day.'",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D31",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-04-24",
+   "date_precision": "day",
+   "place_written_raw": "Raleigh",
+   "author_raw": "JOHN W. ELLIS",
+   "author_local_id": "P16",
+   "recipient_raw": "L.P. WALKER",
+   "recipient_local_id": "P1",
+   "author_side": "STATE-NC",
+   "enclosure_of": null,
+   "pdf_page_start": 527,
+   "pdf_page_end": 527,
+   "or_page_start": 487,
+   "or_page_end": 487,
+   "subject_summary": "Offers 1,000-10,000 volunteers as State troops; regiment ready in four days.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D32",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-04-25",
+   "date_precision": "day",
+   "place_written_raw": "Montgomery",
+   "author_raw": "L.P. WALKER",
+   "author_local_id": "P1",
+   "recipient_raw": "Gov. J.W. ELLIS",
+   "recipient_local_id": "P16",
+   "author_side": "CSA",
+   "enclosure_of": null,
+   "pdf_page_start": 527,
+   "pdf_page_end": 527,
+   "or_page_start": 487,
+   "or_page_end": 487,
+   "subject_summary": "Asks for 2,000 percussion muskets for Tennessee/Arkansas regiments at Lynchburg.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D33",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-04-25",
+   "date_precision": "day",
+   "place_written_raw": "Raleigh",
+   "author_raw": "JOHN W. ELLIS",
+   "author_local_id": "P16",
+   "recipient_raw": "L.P. WALKER",
+   "recipient_local_id": "P1",
+   "author_side": "STATE-NC",
+   "enclosure_of": null,
+   "pdf_page_start": 527,
+   "pdf_page_end": 527,
+   "or_page_start": 487,
+   "or_page_end": 487,
+   "subject_summary": "2,000 percussion muskets at service from Fayetteville.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D34",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-04-25",
+   "date_precision": "day",
+   "place_written_raw": "Montgomery",
+   "author_raw": "L.P. WALKER",
+   "author_local_id": "P1",
+   "recipient_raw": "Gov. J.W. ELLIS",
+   "recipient_local_id": "P16",
+   "author_side": "CSA",
+   "enclosure_of": null,
+   "pdf_page_start": 527,
+   "pdf_page_end": 528,
+   "or_page_start": 487,
+   "or_page_end": 487,
+   "subject_summary": "Send muskets to Richmond; N.C. troops to rendezvous at Richmond.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D35",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-04-25",
+   "date_precision": "day",
+   "place_written_raw": "Montgomery",
+   "author_raw": "L.P. WALKER",
+   "author_local_id": "P1",
+   "recipient_raw": "Gov. J.W. ELLIS",
+   "recipient_local_id": "P16",
+   "author_side": "CSA",
+   "enclosure_of": null,
+   "pdf_page_start": 528,
+   "pdf_page_end": 528,
+   "or_page_start": 487,
+   "or_page_end": 487,
+   "subject_summary": "Whiting needs 1,000 muskets and accouterments and 100 rounds from Fayetteville Arsenal.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D36",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-04-26",
+   "date_precision": "day",
+   "place_written_raw": "Raleigh",
+   "author_raw": "JOHN W. ELLIS",
+   "author_local_id": "P16",
+   "recipient_raw": "L.P. WALKER",
+   "recipient_local_id": "P1",
+   "author_side": "STATE-NC",
+   "enclosure_of": null,
+   "pdf_page_start": 528,
+   "pdf_page_end": 528,
+   "or_page_start": 488,
+   "or_page_end": 488,
+   "subject_summary": "Sent Colonel Holmes to command coast defenses.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D37",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-04-29",
+   "date_precision": "day",
+   "place_written_raw": "Wilmington, N.C. (Headquarters Coast Defenses)",
+   "author_raw": "W.H.C. WHITING",
+   "author_local_id": "P29",
+   "recipient_raw": "Secretary WALKER",
+   "recipient_local_id": "P1",
+   "author_side": "STATE-NC",
+   "enclosure_of": null,
+   "pdf_page_start": 528,
+   "pdf_page_end": 528,
+   "or_page_start": 488,
+   "or_page_end": 488,
+   "subject_summary": "Requests 20 old pattern carronades from Norfolk navy-yard; light steamers reportedly prepared in New York for N.C. sounds.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D38",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-04-29",
+   "date_precision": "day",
+   "place_written_raw": "Richmond",
+   "author_raw": "S. BASSETT FRENCH, Aide-de-Camp to Governor of Virginia",
+   "author_local_id": "P31",
+   "recipient_raw": "L.P. WALKER",
+   "recipient_local_id": "P1",
+   "author_side": "STATE-VA",
+   "enclosure_of": null,
+   "pdf_page_start": 528,
+   "pdf_page_end": 528,
+   "or_page_start": 488,
+   "or_page_end": 488,
+   "subject_summary": "Ordnance furnished to Ellis's agent; asks whether to forward 20 carronades to Whiting.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D39",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-05-01",
+   "date_precision": "day",
+   "place_written_raw": "Raleigh",
+   "author_raw": "JOHN W. ELLIS",
+   "author_local_id": "P16",
+   "recipient_raw": "JEFFERSON DAVIS",
+   "recipient_local_id": "P32",
+   "author_side": "STATE-NC",
+   "enclosure_of": null,
+   "pdf_page_start": 528,
+   "pdf_page_end": 528,
+   "or_page_start": 488,
+   "or_page_end": 488,
+   "subject_summary": "Convention bill passed; troops to Virginia authorized; Charlotte mint will coin for CSA; ships of war hovering near Cape Fear; making percussion caps.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D40",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-05-17",
+   "date_precision": "day",
+   "place_written_raw": "Raleigh",
+   "author_raw": "JNO. W. ELLIS",
+   "author_local_id": "P16",
+   "recipient_raw": "L.P. WALKER",
+   "recipient_local_id": "P1",
+   "author_side": "STATE-NC",
+   "enclosure_of": null,
+   "pdf_page_start": 528,
+   "pdf_page_end": 529,
+   "or_page_start": 488,
+   "or_page_end": 488,
+   "subject_summary": "Sent 9,500 muskets to Richmond; asks acceptance of four 12-months regiments; two en route to Richmond.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D41",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-05-17",
+   "date_precision": "day",
+   "place_written_raw": "Montgomery, Ala.",
+   "author_raw": "L.P. WALKER",
+   "author_local_id": "P1",
+   "recipient_raw": "Gov. J.W. ELLIS",
+   "recipient_local_id": "P16",
+   "author_side": "CSA",
+   "enclosure_of": null,
+   "pdf_page_start": 529,
+   "pdf_page_end": 529,
+   "or_page_start": 488,
+   "or_page_end": 488,
+   "subject_summary": "Will take the four regiments; order them to Richmond.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D42",
+   "doc_type": "summary",
+   "report_number": null,
+   "title_or_heading": "CHAPTER VI. THE SECESSION OF LOUISIANA. SUMMARY OF THE PRINCIPAL EVENTS.",
+   "date_written": "1861-01-10",
+   "date_precision": "approx",
+   "place_written_raw": null,
+   "author_raw": null,
+   "author_local_id": null,
+   "recipient_raw": null,
+   "recipient_local_id": null,
+   "author_side": "OTHER:editors",
+   "enclosure_of": null,
+   "pdf_page_start": 529,
+   "pdf_page_end": 529,
+   "or_page_start": 489,
+   "or_page_end": 489,
+   "subject_summary": "Chapter VI summary, Secession of Louisiana, Jan 10-Feb 19 1861.",
+   "related_event_local_ids": [
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14"
+   ]
+  },
+  {
+   "doc_local_id": "D43",
+   "doc_type": "telegram",
+   "report_number": "No.1",
+   "title_or_heading": null,
+   "date_written": "1861-01-10",
+   "date_precision": "day",
+   "place_written_raw": "Baton Rouge",
+   "author_raw": "J.A. HASKIN, Brevet Major",
+   "author_local_id": "P33",
+   "recipient_raw": "Colonel S. COOPER",
+   "recipient_local_id": "P5",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 529,
+   "pdf_page_end": 530,
+   "or_page_start": 489,
+   "or_page_end": 489,
+   "subject_summary": "Barracks and arsenal surrendered 5 p.m. on governor's demand backed by superior force.",
+   "related_event_local_ids": [
+    "E8"
+   ]
+  },
+  {
+   "doc_local_id": "D44",
+   "doc_type": "report",
+   "report_number": "No.1",
+   "title_or_heading": null,
+   "date_written": "1861-01-11",
+   "date_precision": "day",
+   "place_written_raw": "Baton Rouge Barracks, La.",
+   "author_raw": "J.A. HASKIN, Brevet Major, and Captain, First Artillery",
+   "author_local_id": "P33",
+   "recipient_raw": "Colonel S. COOPER",
+   "recipient_local_id": "P5",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 530,
+   "pdf_page_end": 530,
+   "or_page_start": 490,
+   "or_page_end": 490,
+   "subject_summary": "Surrender of arsenal and barracks; summons delivered by Colonels Bragg and Taylor; will go to Cairo.",
+   "related_event_local_ids": [
+    "E8"
+   ]
+  },
+  {
+   "doc_local_id": "D45",
+   "doc_type": "other",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-10",
+   "date_precision": "day",
+   "place_written_raw": "Executive Office, Baton Rouge",
+   "author_raw": "THOMAS O. MOORE, Governor and Commander-in-Chief Militia of Louisiana",
+   "author_local_id": "P36",
+   "recipient_raw": "The Commanding Officer, Baton Rouge Barracks",
+   "recipient_local_id": "P33",
+   "author_side": "STATE-LA",
+   "enclosure_of": "D44",
+   "pdf_page_start": 530,
+   "pdf_page_end": 530,
+   "or_page_start": 490,
+   "or_page_end": 490,
+   "subject_summary": "Summons to surrender barracks, arsenal and public property.",
+   "related_event_local_ids": [
+    "E8"
+   ]
+  },
+  {
+   "doc_local_id": "D46",
+   "doc_type": "other",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-11",
+   "date_precision": "day",
+   "place_written_raw": "Baton Rouge",
+   "author_raw": "THOS. O. MOORE / J.A. HASKIN",
+   "author_local_id": "P36",
+   "recipient_raw": null,
+   "recipient_local_id": null,
+   "author_side": "STATE-LA",
+   "enclosure_of": "D44",
+   "pdf_page_start": 530,
+   "pdf_page_end": 531,
+   "or_page_start": 490,
+   "or_page_end": 490,
+   "subject_summary": "Articles of agreement: surrender to 600 men; U.S. troops leave by river with infantry arms, equipage, 20 days rations within 36 hours.",
+   "related_event_local_ids": [
+    "E8"
+   ]
+  },
+  {
+   "doc_local_id": "D47",
+   "doc_type": "telegram",
+   "report_number": "No.2",
+   "title_or_heading": null,
+   "date_written": "1861-01-10",
+   "date_precision": "day",
+   "place_written_raw": "Baton Rouge",
+   "author_raw": "J.W. TODD, Lieutenant, Ordnance Corps",
+   "author_local_id": "P37",
+   "recipient_raw": "Colonel H.K. CRAIG, Chief of Ordnance",
+   "recipient_local_id": "P38",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 531,
+   "pdf_page_end": 531,
+   "or_page_start": 491,
+   "or_page_end": 491,
+   "subject_summary": "Arsenal surrendered; asks where to proceed with detachment.",
+   "related_event_local_ids": [
+    "E8"
+   ]
+  },
+  {
+   "doc_local_id": "D48",
+   "doc_type": "report",
+   "report_number": "No.3",
+   "title_or_heading": null,
+   "date_written": "1861-01-11",
+   "date_precision": "day",
+   "place_written_raw": "Fort Jackson, La.",
+   "author_raw": "H. SMITH, Ordnance Sergeant, U.S. Army",
+   "author_local_id": "P39",
+   "recipient_raw": "Colonel SAMUEL COOPER",
+   "recipient_local_id": "P5",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 531,
+   "pdf_page_end": 531,
+   "or_page_start": 491,
+   "or_page_end": 491,
+   "subject_summary": "Forts Jackson and Saint Philip taken Jan 10 by Louisiana militia detachment under Maj. Paul E. Theard; receipts taken.",
+   "related_event_local_ids": [
+    "E9"
+   ]
+  },
+  {
+   "doc_local_id": "D49",
+   "doc_type": "special_order",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-10",
+   "date_precision": "day",
+   "place_written_raw": "Headquarters Louisiana Militia, Adjutant-General's Office, New Orleans",
+   "author_raw": "T.O. MOORE / M. GRIVOT, Adjutant-General",
+   "author_local_id": "P36",
+   "recipient_raw": "(Major Paul E. Theard)",
+   "recipient_local_id": "P40",
+   "author_side": "STATE-LA",
+   "enclosure_of": "D48",
+   "pdf_page_start": 531,
+   "pdf_page_end": 532,
+   "or_page_start": 491,
+   "or_page_end": 491,
+   "subject_summary": "Order to proceed on steamboat Yankee to Forts St. Philip and Jackson, demand surrender, hoist pelican flag; Capt. St. Paul's foot rifles to Fort St. Philip.",
+   "related_event_local_ids": [
+    "E9"
+   ]
+  },
+  {
+   "doc_local_id": "D50",
+   "doc_type": "report",
+   "report_number": "No.4",
+   "title_or_heading": null,
+   "date_written": "1861-01-31",
+   "date_precision": "day",
+   "place_written_raw": "Fort Macomb, La.",
+   "author_raw": "D. WILBER, Ordnance Sergeant",
+   "author_local_id": "P42",
+   "recipient_raw": "Colonel S. COOPER",
+   "recipient_local_id": "P5",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 532,
+   "pdf_page_end": 532,
+   "or_page_start": 492,
+   "or_page_end": 492,
+   "subject_summary": "Lt. R.C. Capers with detachment of 1st Louisiana Infantry took Fort Macomb Jan 28; requests leave to Portland, Me.",
+   "related_event_local_ids": [
+    "E11"
+   ]
+  },
+  {
+   "doc_local_id": "D51",
+   "doc_type": "telegram",
+   "report_number": "No.5",
+   "title_or_heading": null,
+   "date_written": "1861-01-28",
+   "date_precision": "day",
+   "place_written_raw": "New Orleans",
+   "author_raw": "A.C. MYERS",
+   "author_local_id": "P44",
+   "recipient_raw": "The Adjutant-General U.S. Army",
+   "recipient_local_id": "P5",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 532,
+   "pdf_page_end": 532,
+   "or_page_start": 492,
+   "or_page_end": 492,
+   "subject_summary": "State took possession of public property in custody of Army officers.",
+   "related_event_local_ids": [
+    "E12"
+   ]
+  },
+  {
+   "doc_local_id": "D52",
+   "doc_type": "letter",
+   "report_number": "No.5",
+   "title_or_heading": null,
+   "date_written": "1861-01-28",
+   "date_precision": "day",
+   "place_written_raw": "New Orleans",
+   "author_raw": "A.C. MYERS",
+   "author_local_id": "P44",
+   "recipient_raw": "Colonel S. COOPER",
+   "recipient_local_id": "P5",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 532,
+   "pdf_page_end": 533,
+   "or_page_start": 492,
+   "or_page_end": 493,
+   "subject_summary": "Encloses governor's demand; considers himself absolved from allegiance; resignation.",
+   "related_event_local_ids": [
+    "E12"
+   ]
+  },
+  {
+   "doc_local_id": "D53",
+   "doc_type": "other",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-28",
+   "date_precision": "day",
+   "place_written_raw": "Headquarters Louisiana Militia, New Orleans",
+   "author_raw": "M. GRIVOT, Adjutant and Inspector General (by order of Moore)",
+   "author_local_id": "P41",
+   "recipient_raw": "Lieutenant Colonel A.C. MYERS",
+   "recipient_local_id": "P44",
+   "author_side": "STATE-LA",
+   "enclosure_of": "D52",
+   "pdf_page_start": 533,
+   "pdf_page_end": 533,
+   "or_page_start": 493,
+   "or_page_end": 493,
+   "subject_summary": "Demand for quartermaster's and commissary stores.",
+   "related_event_local_ids": [
+    "E12"
+   ]
+  },
+  {
+   "doc_local_id": "D54",
+   "doc_type": "report",
+   "report_number": "No.6",
+   "title_or_heading": null,
+   "date_written": "1861-02-19",
+   "date_precision": "day",
+   "place_written_raw": "New Orleans",
+   "author_raw": "ALBERT J. SMITH, Paymaster",
+   "author_local_id": "P45",
+   "recipient_raw": "Colonel BENJAMIN F. LARNED, Paymaster-General",
+   "recipient_local_id": "P46",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 533,
+   "pdf_page_end": 533,
+   "or_page_start": 493,
+   "or_page_end": 493,
+   "subject_summary": "Paymaster's office taken by the State.",
+   "related_event_local_ids": [
+    "E14"
+   ]
+  },
+  {
+   "doc_local_id": "D55",
+   "doc_type": "other",
+   "report_number": "No.7",
+   "title_or_heading": null,
+   "date_written": "1861-01-22",
+   "date_precision": "day",
+   "place_written_raw": null,
+   "author_raw": "THOS. O. MOORE, Governor",
+   "author_local_id": "P36",
+   "recipient_raw": "Louisiana State legislature",
+   "recipient_local_id": null,
+   "author_side": "STATE-LA",
+   "enclosure_of": null,
+   "pdf_page_start": 533,
+   "pdf_page_end": 536,
+   "or_page_start": 493,
+   "or_page_end": 496,
+   "subject_summary": "Message: justifies seizures; Baton Rouge turned over Jan 11-12, troops departed Jan 13; Fort Pike, Jackson, St. Philip occupied; arms sent to Mississippi (Gov. Pettus).",
+   "related_event_local_ids": [
+    "E8",
+    "E9",
+    "E10"
+   ]
+  },
+  {
+   "doc_local_id": "D56",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-10",
+   "date_precision": "day",
+   "place_written_raw": null,
+   "author_raw": "J.P. BENJAMIN; JNO. SLIDELL",
+   "author_local_id": "P47",
+   "recipient_raw": "DANIEL W. ADAMS, Military Board, New Orleans",
+   "recipient_local_id": "P49",
+   "author_side": "STATE-LA",
+   "enclosure_of": null,
+   "pdf_page_start": 536,
+   "pdf_page_end": 536,
+   "or_page_start": 496,
+   "or_page_end": 496,
+   "subject_summary": "Warn of secret attempts to garrison Southern ports; fear surprise from Gulf squadron.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D57",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-10",
+   "date_precision": "day",
+   "place_written_raw": null,
+   "author_raw": "JOHN SLIDELL",
+   "author_local_id": "P48",
+   "recipient_raw": "Gov. T.O. MOORE",
+   "recipient_local_id": "P36",
+   "author_side": "STATE-LA",
+   "enclosure_of": null,
+   "pdf_page_start": 536,
+   "pdf_page_end": 537,
+   "or_page_start": 496,
+   "or_page_end": 497,
+   "subject_summary": "Danger not from Saint Louis but from sea.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D58",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-12",
+   "date_precision": "day",
+   "place_written_raw": "New Orleans",
+   "author_raw": "WALTER McFARLAND, Brevet Second Lieutenant, Engineers",
+   "author_local_id": "P50",
+   "recipient_raw": "General JOS. G. TOTTEN",
+   "recipient_local_id": "P9",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 537,
+   "pdf_page_end": 537,
+   "or_page_start": 496,
+   "or_page_end": 497,
+   "subject_summary": "Overseer telegraphs Forts St. Philip and Jackson taken by State troops; stopped operations; asks $300 for hands.",
+   "related_event_local_ids": [
+    "E9"
+   ]
+  },
+  {
+   "doc_local_id": "D59",
+   "doc_type": "other",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-28",
+   "date_precision": "day",
+   "place_written_raw": "Headquarters Louisiana Militia, New Orleans",
+   "author_raw": "M. GRIVOT (by order of Moore)",
+   "author_local_id": "P41",
+   "recipient_raw": "Dr. S.P. MOORE, Surgeon, U.S. Army",
+   "recipient_local_id": "P52",
+   "author_side": "STATE-LA",
+   "enclosure_of": null,
+   "pdf_page_start": 537,
+   "pdf_page_end": 537,
+   "or_page_start": 497,
+   "or_page_end": 497,
+   "subject_summary": "Demand for medical department property.",
+   "related_event_local_ids": [
+    "E12"
+   ]
+  },
+  {
+   "doc_local_id": "D60",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-28",
+   "date_precision": "day",
+   "place_written_raw": "New Orleans",
+   "author_raw": "S.P. MOORE, Surgeon",
+   "author_local_id": "P52",
+   "recipient_raw": "Adjutant-General GRIVOT",
+   "recipient_local_id": "P41",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 537,
+   "pdf_page_end": 538,
+   "or_page_start": 497,
+   "or_page_end": 497,
+   "subject_summary": "Yields under protest.",
+   "related_event_local_ids": [
+    "E12"
+   ]
+  },
+  {
+   "doc_local_id": "D61",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-28",
+   "date_precision": "day",
+   "place_written_raw": "New Orleans",
+   "author_raw": "C.L. KILBURN, Captain and C.S.",
+   "author_local_id": "P53",
+   "recipient_raw": "Colonel S. COOPER",
+   "recipient_local_id": "P5",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 538,
+   "pdf_page_end": 538,
+   "or_page_start": 497,
+   "or_page_end": 497,
+   "subject_summary": "Requisition on Myers refused; subsistence purchases risk seizure.",
+   "related_event_local_ids": [
+    "E12"
+   ]
+  },
+  {
+   "doc_local_id": "D62",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-01-28",
+   "date_precision": "day",
+   "place_written_raw": "New Orleans",
+   "author_raw": "A.C. MYERS, Lieutenant-Colonel, A.Q.M.",
+   "author_local_id": "P44",
+   "recipient_raw": "Captain C.L. KILBURN",
+   "recipient_local_id": "P53",
+   "author_side": "USA",
+   "enclosure_of": "D61",
+   "pdf_page_start": 538,
+   "pdf_page_end": 538,
+   "or_page_start": 498,
+   "or_page_end": 498,
+   "subject_summary": "Cannot comply; duties ceased by State seizure.",
+   "related_event_local_ids": [
+    "E12"
+   ]
+  },
+  {
+   "doc_local_id": "D63",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-02-02",
+   "date_precision": "day",
+   "place_written_raw": "New Orleans",
+   "author_raw": "WALTER McFARLAND",
+   "author_local_id": "P50",
+   "recipient_raw": "General JOS. G. TOTTEN",
+   "recipient_local_id": "P9",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 538,
+   "pdf_page_end": 539,
+   "or_page_start": 498,
+   "or_page_end": 498,
+   "subject_summary": "State employing overseer at forts; demand served on him; mint and custom-house seized Feb 1; used $543.57 to pay hands.",
+   "related_event_local_ids": [
+    "E15",
+    "E16"
+   ]
+  },
+  {
+   "doc_local_id": "D64",
+   "doc_type": "other",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-02-02",
+   "date_precision": "day",
+   "place_written_raw": "Headquarters Louisiana Militia, New Orleans",
+   "author_raw": "M. GRIVOT (by order of T.O. Moore)",
+   "author_local_id": "P41",
+   "recipient_raw": "Bvt. Second Lieutenant WALTER McFARLAND",
+   "recipient_local_id": "P50",
+   "author_side": "STATE-LA",
+   "enclosure_of": "D63",
+   "pdf_page_start": 539,
+   "pdf_page_end": 539,
+   "or_page_start": 499,
+   "or_page_end": 499,
+   "subject_summary": "Demand for Engineer Department offices and property.",
+   "related_event_local_ids": [
+    "E16"
+   ]
+  },
+  {
+   "doc_local_id": "D65",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-02-05",
+   "date_precision": "day",
+   "place_written_raw": "Adjutant-General's Office, Washington",
+   "author_raw": "S. COOPER, Adjutant-General",
+   "author_local_id": "P5",
+   "recipient_raw": "Colonel A.C. MYERS, Late A.Q.M.",
+   "recipient_local_id": "P44",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 539,
+   "pdf_page_end": 540,
+   "or_page_start": 499,
+   "or_page_end": 500,
+   "subject_summary": "Secretary calls surrender an act of spoliation; resignation previously accepted.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D66",
+   "doc_type": "endorsement",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-02-18",
+   "date_precision": "day",
+   "place_written_raw": "New Orleans",
+   "author_raw": "A.C. MYERS",
+   "author_local_id": "P44",
+   "recipient_raw": "Secretary of War",
+   "recipient_local_id": null,
+   "author_side": "STATE-LA",
+   "enclosure_of": "D65",
+   "pdf_page_start": 540,
+   "pdf_page_end": 540,
+   "or_page_start": 500,
+   "or_page_end": 500,
+   "subject_summary": "Returns letter as splenetic and offensive.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D67",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-02-07",
+   "date_precision": "day",
+   "place_written_raw": "War Department",
+   "author_raw": "J. HOLT, Secretary of War",
+   "author_local_id": "P26",
+   "recipient_raw": "THOMAS O. MOORE, Governor of Louisiana",
+   "recipient_local_id": "P36",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 540,
+   "pdf_page_end": 541,
+   "or_page_start": 499,
+   "or_page_end": 500,
+   "subject_summary": "Protests seizure of QM/commissary stores as spoliation; requests restoration.",
+   "related_event_local_ids": [
+    "E12"
+   ]
+  },
+  {
+   "doc_local_id": "D68",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-02-09",
+   "date_precision": "day",
+   "place_written_raw": "New Orleans",
+   "author_raw": "WALTER McFARLAND",
+   "author_local_id": "P50",
+   "recipient_raw": "General JOS. G. TOTTEN",
+   "recipient_local_id": "P9",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 541,
+   "pdf_page_end": 541,
+   "or_page_start": 500,
+   "or_page_end": 500,
+   "subject_summary": "Relieved and ordered to Key West; nothing to transfer to Major Beauregard.",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D69",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": null,
+   "date_written": "1861-02-13",
+   "date_precision": "day",
+   "place_written_raw": "New Orleans, La.",
+   "author_raw": "(author not in chunk; letter continues beyond chunk \u2014 likely P.G.T. Beauregard)",
+   "author_local_id": null,
+   "recipient_raw": "MILITARY BOARD OF THE STATE OF LOUISIANA",
+   "recipient_local_id": null,
+   "author_side": "STATE-LA",
+   "enclosure_of": null,
+   "pdf_page_start": 541,
+   "pdf_page_end": 541,
+   "or_page_start": 500,
+   "or_page_end": 501,
+   "subject_summary": "Suggestions on defense of Mississippi: raft or wire-rope between Forts Jackson and St. Philip; remount guns on river fronts; send guns from Baton Rouge, Forts Pike, Wood, Battery Bienvenue.",
+   "related_event_local_ids": []
+  }
+ ],
+ "persons": [
+  {
+   "local_id": "P1",
+   "name_raw": [
+    "L.P. WALKER"
+   ],
+   "name_normalized": "Walker, Leroy Pope",
+   "side": "CSA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Secretary of War, C.S.A.",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D1"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P2",
+   "name_raw": [
+    "W.S. DILWORTH"
+   ],
+   "name_normalized": "Dilworth, William Scott",
+   "side": "CSA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": "1861-08-19",
+     "unit_raw": "Fernandina, Fla.",
+     "role": "commanding",
+     "src": [
+      {
+       "pdf_page": 513,
+       "or_page": 473,
+       "doc_local_id": "D1"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D1"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P3",
+   "name_raw": [
+    "JOHN MILTON"
+   ],
+   "name_normalized": "Milton, John",
+   "side": "STATE-FL",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Governor of Florida (implied; addressed at Marianna)",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D2"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P3a",
+   "name_raw": [
+    "J.A. Alexander"
+   ],
+   "name_normalized": "Alexander, J. A.",
+   "side": "CSA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Lieutenant",
+     "brevet": false,
+     "date": "1861-08-16",
+     "unit_raw": null,
+     "role": "Apalachicola defenses",
+     "src": [
+      {
+       "pdf_page": 513,
+       "or_page": 473,
+       "doc_local_id": "D2"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D2"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P3b",
+   "name_raw": [
+    "Grayson"
+   ],
+   "name_normalized": "Grayson, John Breckinridge",
+   "side": "CSA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Brigadier-General",
+     "brevet": false,
+     "date": "1861-08-30",
+     "unit_raw": "Confederate Army",
+     "role": "commanding Florida",
+     "src": [
+      {
+       "pdf_page": 513,
+       "or_page": 473,
+       "doc_local_id": "D2"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "first name inferred",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D2"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P4",
+   "name_raw": [
+    "JAMES REILLY"
+   ],
+   "name_normalized": "Reilly, James",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Ordnance Sergeant",
+     "brevet": false,
+     "date": "1861-01-09",
+     "unit_raw": "U.S. Army",
+     "role": "in charge Fort Johnston",
+     "src": [
+      {
+       "pdf_page": 514,
+       "or_page": 474,
+       "doc_local_id": "D4"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 514,
+     "or_page": 474,
+     "doc_local_id": "D4"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P5",
+   "name_raw": [
+    "S. COOPER",
+    "SAMUEL COOPER"
+   ],
+   "name_normalized": "Cooper, Samuel",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": "1861-01-09",
+     "unit_raw": "U.S. Army",
+     "role": "Adjutant-General",
+     "src": [
+      {
+       "pdf_page": 515,
+       "or_page": 475,
+       "doc_local_id": "D4"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "Adjutant-General U.S. Army through early 1861",
+   "src": [
+    {
+     "pdf_page": 515,
+     "or_page": 475,
+     "doc_local_id": "D4"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P6",
+   "name_raw": [
+    "F. DARDINGKILLER",
+    "FREDERICK DARDINGKILLER",
+    "Dardinkiller"
+   ],
+   "name_normalized": "Dardingkiller, Frederick",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Ordnance Sergeant",
+     "brevet": false,
+     "date": "1861-01-11",
+     "unit_raw": "U.S. Army",
+     "role": "in charge Fort Caswell",
+     "src": [
+      {
+       "pdf_page": 515,
+       "or_page": 476,
+       "doc_local_id": "D6"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 515,
+     "or_page": 476,
+     "doc_local_id": "D6"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P7",
+   "name_raw": [
+    "Mr. Hedrick"
+   ],
+   "name_normalized": "Hedrick, (Mr.)",
+   "side": "STATE-NC",
+   "branch": "militia",
+   "ranks_seen": [],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "Of Wilmington; represented as commanding officer of citizens occupying Fort Caswell Jan 1861",
+   "src": [
+    {
+     "pdf_page": 515,
+     "or_page": 476,
+     "doc_local_id": "D6"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P8",
+   "name_raw": [
+    "John G. Foster",
+    "J.G. FOSTER"
+   ],
+   "name_normalized": "Foster, John Gray",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Captain",
+     "brevet": false,
+     "date": "1861-05-18",
+     "unit_raw": "U.S. Engineers",
+     "role": "engineer",
+     "src": [
+      {
+       "pdf_page": 516,
+       "or_page": 477,
+       "doc_local_id": "D9"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 516,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P9",
+   "name_raw": [
+    "JOSEPH G. TOTTEN",
+    "JOS. G. TOTTEN"
+   ],
+   "name_normalized": "Totten, Joseph Gilbert",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "General",
+     "brevet": false,
+     "date": "1861-05-18",
+     "unit_raw": "U.S. Army",
+     "role": "Chief Engineer",
+     "src": [
+      {
+       "pdf_page": 517,
+       "or_page": 477,
+       "doc_local_id": "D9"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P10",
+   "name_raw": [
+    "John Russell"
+   ],
+   "name_normalized": "Russell, John",
+   "side": "USA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Fort keeper, Fort Caswell",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 516,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P10a",
+   "name_raw": [
+    "John Cantwell"
+   ],
+   "name_normalized": "Cantwell, John",
+   "side": "STATE-NC",
+   "branch": "militia",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": "1861-04-16",
+     "unit_raw": "Wilmington Light Infantry",
+     "role": "commanding",
+     "src": [
+      {
+       "pdf_page": 516,
+       "or_page": 477,
+       "doc_local_id": "D9"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "Called 'Mr. John Cantwell' in annual report",
+   "src": [
+    {
+     "pdf_page": 516,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P10b",
+   "name_raw": [
+    "W.H.C. WHITING",
+    "Major Whiting"
+   ],
+   "name_normalized": "Whiting, William Henry Chase",
+   "side": "CSA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Major of Engineers",
+     "brevet": false,
+     "date": "1861-05-18",
+     "unit_raw": "Southern Confederacy engineers",
+     "role": "engineer",
+     "src": [
+      {
+       "pdf_page": 517,
+       "or_page": 477,
+       "doc_local_id": "D9"
+      }
+     ]
+    },
+    {
+     "rank": "commanding defenses of Cape Fear",
+     "brevet": false,
+     "date": "1861-04-22",
+     "unit_raw": "by commission from governor of N.C.",
+     "role": "commanding",
+     "src": [
+      {
+       "pdf_page": 517,
+       "or_page": 477,
+       "doc_local_id": "D9"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": "mentioned",
+   "joined_side_service": "CSA engineers",
+   "notes": "formerly of U.S. Corps of Engineers",
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P11",
+   "name_raw": [
+    "S.S. ANDERSON"
+   ],
+   "name_normalized": "Anderson, S. S.",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Captain",
+     "brevet": false,
+     "date": "1861-04-23",
+     "unit_raw": "Second Artillery",
+     "role": "commanding troops",
+     "src": [
+      {
+       "pdf_page": 518,
+       "or_page": 478,
+       "doc_local_id": "D11"
+      }
+     ]
+    },
+    {
+     "rank": "Major",
+     "brevet": true,
+     "date": "1861-04-23",
+     "unit_raw": "U.S.A.",
+     "role": "commanding troops",
+     "src": [
+      {
+       "pdf_page": 518,
+       "or_page": 478,
+       "doc_local_id": "D11"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 518,
+     "or_page": 478,
+     "doc_local_id": "D11"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P12",
+   "name_raw": [
+    "T. THOMAS"
+   ],
+   "name_normalized": "Thomas, Lorenzo",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": "1861-04-23",
+     "unit_raw": "U.S. Army",
+     "role": "Adjutant-General",
+     "src": [
+      {
+       "pdf_page": 518,
+       "or_page": 478,
+       "doc_local_id": "D11"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "text 'T. THOMAS' likely OCR for L. Thomas",
+   "src": [
+    {
+     "pdf_page": 518,
+     "or_page": 478,
+     "doc_local_id": "D11"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P13",
+   "name_raw": [
+    "Warren Winslow",
+    "WARREN WINSLOW"
+   ],
+   "name_normalized": "Winslow, Warren",
+   "side": "STATE-NC",
+   "branch": "civil",
+   "ranks_seen": [
+    {
+     "rank": "Aide-de-Camp",
+     "brevet": false,
+     "date": "1861-04-22",
+     "unit_raw": "Governor of N.C.",
+     "role": "aide",
+     "src": [
+      {
+       "pdf_page": 519,
+       "or_page": 479,
+       "doc_local_id": "D12"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 519,
+     "or_page": 479,
+     "doc_local_id": "D12"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P14",
+   "name_raw": [
+    "J.A. DE LAGNEL",
+    "Lieutenant De Lagnel"
+   ],
+   "name_normalized": "De Lagnel, Julius Adolph",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "First Lieutenant",
+     "brevet": false,
+     "date": "1861-05-07",
+     "unit_raw": "Company D, Second Artillery",
+     "role": "commanding company",
+     "src": [
+      {
+       "pdf_page": 519,
+       "or_page": 479,
+       "doc_local_id": "D13"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 519,
+     "or_page": 479,
+     "doc_local_id": "D13"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P15",
+   "name_raw": [
+    "H.L. SCOTT"
+   ],
+   "name_normalized": "Scott, Henry Lee",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": "1861-05-07",
+     "unit_raw": "Headquarters Army",
+     "role": "Aide-de-Camp",
+     "src": [
+      {
+       "pdf_page": 520,
+       "or_page": 480,
+       "doc_local_id": "D13"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 520,
+     "or_page": 480,
+     "doc_local_id": "D13"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P16",
+   "name_raw": [
+    "JOHN W. ELLIS",
+    "J.W. ELLIS",
+    "JNO. W. ELLIS",
+    "Governor Ellits"
+   ],
+   "name_normalized": "Ellis, John Willis",
+   "side": "STATE-NC",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Governor of North Carolina",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 521,
+     "or_page": 481,
+     "doc_local_id": "D14"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P17",
+   "name_raw": [
+    "JOHN B. FLOYD",
+    "J.B. FLOYD"
+   ],
+   "name_normalized": "Floyd, John Buchanan",
+   "side": "USA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Secretary of War, U.S.",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 521,
+     "or_page": 481,
+     "doc_local_id": "D16"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P18",
+   "name_raw": [
+    "E.H. BRITTON"
+   ],
+   "name_normalized": "Britton, E. H.",
+   "side": "CIVILIAN",
+   "branch": "other",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": "1860-11-16",
+     "unit_raw": null,
+     "role": "editor",
+     "src": [
+      {
+       "pdf_page": 521,
+       "or_page": 481,
+       "doc_local_id": "D15"
+      }
+     ]
+    }
+   ],
+   "civil_office": "Editor, Charlotte Bulletin",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 521,
+     "or_page": 481,
+     "doc_local_id": "D15"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P19",
+   "name_raw": [
+    "ARCHIBALD McLEAN",
+    "A. McLEAN"
+   ],
+   "name_normalized": "McLean, Archibald",
+   "side": "CIVILIAN",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Mayor of Fayetteville",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 522,
+     "or_page": 482,
+     "doc_local_id": "D17"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P20",
+   "name_raw": [
+    "J.A.J. BRADFORD",
+    "JAS. A.J. BRADFORD",
+    "Captain Bradford"
+   ],
+   "name_normalized": "Bradford, James A. J.",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Captain",
+     "brevet": false,
+     "date": "1860-10-20",
+     "unit_raw": "U.S. Army (Ordnance)",
+     "role": "commanding U.S. Arsenal Fayetteville",
+     "src": [
+      {
+       "pdf_page": 522,
+       "or_page": 482,
+       "doc_local_id": "D17"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 522,
+     "or_page": 482,
+     "doc_local_id": "D17"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P21",
+   "name_raw": [
+    "S.J. HINSDALE"
+   ],
+   "name_normalized": "Hinsdale, S. J.",
+   "side": "CIVILIAN",
+   "branch": "other",
+   "ranks_seen": [],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 522,
+     "or_page": 482,
+     "doc_local_id": "D18"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P22",
+   "name_raw": [
+    "W.G. MATTHEWS"
+   ],
+   "name_normalized": "Matthews, W. G.",
+   "side": "CIVILIAN",
+   "branch": "other",
+   "ranks_seen": [],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 523,
+     "or_page": 483,
+     "doc_local_id": "D19"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P23",
+   "name_raw": [
+    "Mr. Fuller"
+   ],
+   "name_normalized": "Fuller, (Mr.)",
+   "side": "CIVILIAN",
+   "branch": "other",
+   "ranks_seen": [],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "delivered McLean's letter",
+   "src": [
+    {
+     "pdf_page": 524,
+     "or_page": 484,
+     "doc_local_id": "D22"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P24",
+   "name_raw": [
+    "WINFIELD SCOTT",
+    "General Scott"
+   ],
+   "name_normalized": "Scott, Winfield",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Lieutenant General",
+     "brevet": false,
+     "date": "1860-11-01",
+     "unit_raw": "U.S. Army",
+     "role": "General-in-Chief",
+     "src": [
+      {
+       "pdf_page": 524,
+       "or_page": 484,
+       "doc_local_id": "D23"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 524,
+     "or_page": 484,
+     "doc_local_id": "D23"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P25",
+   "name_raw": [
+    "JAMES BUCHANAN"
+   ],
+   "name_normalized": "Buchanan, James",
+   "side": "USA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "President of the United States",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 524,
+     "or_page": 484,
+     "doc_local_id": "D25"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P26",
+   "name_raw": [
+    "J. HOLT"
+   ],
+   "name_normalized": "Holt, Joseph",
+   "side": "USA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Secretary of War ad interim / Secretary of War",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D26"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P27",
+   "name_raw": [
+    "T.L. CLINGMAN"
+   ],
+   "name_normalized": "Clingman, Thomas Lanier",
+   "side": "STATE-NC",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "U.S. Senator from N.C. (not stated in text)",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D27"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P28",
+   "name_raw": [
+    "SIMON CAMERON"
+   ],
+   "name_normalized": "Cameron, Simon",
+   "side": "USA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Secretary of War, U.S.",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D28"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P29a",
+   "name_raw": [
+    "Lincoln"
+   ],
+   "name_normalized": "Lincoln, Abraham",
+   "side": "USA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "President",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D27"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P30",
+   "name_raw": [
+    "BEAUREGARD",
+    "Major Beauregard"
+   ],
+   "name_normalized": "Beauregard, Pierre Gustave Toutant",
+   "side": "CSA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Brigadier-General",
+     "brevet": false,
+     "date": "1861-04-22",
+     "unit_raw": "Provisional Army, Charleston",
+     "role": "commanding",
+     "src": [
+      {
+       "pdf_page": 526,
+       "or_page": 486,
+       "doc_local_id": "D30"
+      }
+     ]
+    },
+    {
+     "rank": "Major",
+     "brevet": false,
+     "date": "1861-02-09",
+     "unit_raw": "U.S. Engineers",
+     "role": "to receive New Orleans engineer property",
+     "src": [
+      {
+       "pdf_page": 526,
+       "or_page": 486,
+       "doc_local_id": "D30"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D30"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P30a",
+   "name_raw": [
+    "Gomez"
+   ],
+   "name_normalized": "Gomez, (unknown)",
+   "side": "CSA",
+   "branch": "other",
+   "ranks_seen": [],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "Asked to send drawings of columbiad platforms",
+   "src": [
+    {
+     "pdf_page": 527,
+     "or_page": 486,
+     "doc_local_id": "D30"
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "local_id": "P30b",
+   "name_raw": [
+    "Allston (Ben.)"
+   ],
+   "name_normalized": "Allston, Benjamin",
+   "side": "CSA",
+   "branch": "other",
+   "ranks_seen": [],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 527,
+     "or_page": 487,
+     "doc_local_id": "D30"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P30c",
+   "name_raw": [
+    "Colonel Holmes"
+   ],
+   "name_normalized": "Holmes, Theophilus Hunter",
+   "side": "STATE-NC",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": "1861-04-26",
+     "unit_raw": "N.C. coast defenses",
+     "role": "commanding",
+     "src": [
+      {
+       "pdf_page": 528,
+       "or_page": 488,
+       "doc_local_id": "D36"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "first name inferred",
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D36"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P31",
+   "name_raw": [
+    "S. BASSETT FRENCH"
+   ],
+   "name_normalized": "French, S. Bassett",
+   "side": "STATE-VA",
+   "branch": "civil",
+   "ranks_seen": [
+    {
+     "rank": "Aide-de-Camp",
+     "brevet": false,
+     "date": "1861-04-29",
+     "unit_raw": "Governor of Virginia",
+     "role": "aide",
+     "src": [
+      {
+       "pdf_page": 528,
+       "or_page": 488,
+       "doc_local_id": "D38"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D38"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P32",
+   "name_raw": [
+    "JEFFERSON DAVIS"
+   ],
+   "name_normalized": "Davis, Jefferson",
+   "side": "CSA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "President C.S.A.",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D39"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P33",
+   "name_raw": [
+    "Joseph A. Haskin",
+    "J.A. HASKIN"
+   ],
+   "name_normalized": "Haskin, Joseph Abel",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Captain",
+     "brevet": false,
+     "date": "1861-01-11",
+     "unit_raw": "First Artillery",
+     "role": "commanding Baton Rouge Barracks",
+     "src": [
+      {
+       "pdf_page": 530,
+       "or_page": 490,
+       "doc_local_id": "D44"
+      }
+     ]
+    },
+    {
+     "rank": "Major",
+     "brevet": true,
+     "date": "1861-01-11",
+     "unit_raw": "U.S. Army",
+     "role": "commanding",
+     "src": [
+      {
+       "pdf_page": 530,
+       "or_page": 490,
+       "doc_local_id": "D44"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D44"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P34",
+   "name_raw": [
+    "Colonels Bragg"
+   ],
+   "name_normalized": "Bragg, Braxton",
+   "side": "STATE-LA",
+   "branch": "militia",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": "1861-01-10",
+     "unit_raw": "Governor's staff",
+     "role": "aide-de-camp",
+     "src": [
+      {
+       "pdf_page": 530,
+       "or_page": 490,
+       "doc_local_id": "D44"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "first name inferred",
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D44"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P35",
+   "name_raw": [
+    "Colonels ... Taylor"
+   ],
+   "name_normalized": "Taylor, Richard",
+   "side": "STATE-LA",
+   "branch": "militia",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": "1861-01-10",
+     "unit_raw": "Governor's staff",
+     "role": "aide-de-camp",
+     "src": [
+      {
+       "pdf_page": 530,
+       "or_page": 490,
+       "doc_local_id": "D44"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "first name inferred",
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D44"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P36",
+   "name_raw": [
+    "THOMAS O. MOORE",
+    "THOS. O. MOORE",
+    "T.O. MOORE"
+   ],
+   "name_normalized": "Moore, Thomas Overton",
+   "side": "STATE-LA",
+   "branch": "civil",
+   "ranks_seen": [
+    {
+     "rank": "Commander-in-Chief Militia",
+     "brevet": false,
+     "date": "1861-01-10",
+     "unit_raw": "Louisiana militia",
+     "role": "governor",
+     "src": [
+      {
+       "pdf_page": 530,
+       "or_page": 490,
+       "doc_local_id": "D45"
+      }
+     ]
+    }
+   ],
+   "civil_office": "Governor of Louisiana",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D45"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P37",
+   "name_raw": [
+    "John W. Todd",
+    "J.W. TODD"
+   ],
+   "name_normalized": "Todd, John W.",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Lieutenant",
+     "brevet": false,
+     "date": "1861-01-10",
+     "unit_raw": "Ordnance Corps",
+     "role": "commanding ordnance detachment",
+     "src": [
+      {
+       "pdf_page": 531,
+       "or_page": 491,
+       "doc_local_id": "D47"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D47"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P38",
+   "name_raw": [
+    "H.K. CRAIG"
+   ],
+   "name_normalized": "Craig, Henry Knox",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": "1861-01-10",
+     "unit_raw": "Ordnance Department",
+     "role": "Chief of Ordnance",
+     "src": [
+      {
+       "pdf_page": 531,
+       "or_page": 491,
+       "doc_local_id": "D47"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D47"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P39",
+   "name_raw": [
+    "H. SMITH"
+   ],
+   "name_normalized": "Smith, H.",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Ordnance Sergeant",
+     "brevet": false,
+     "date": "1861-01-11",
+     "unit_raw": "U.S. Army",
+     "role": "in charge Fort Jackson",
+     "src": [
+      {
+       "pdf_page": 531,
+       "or_page": 491,
+       "doc_local_id": "D48"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D48"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P40",
+   "name_raw": [
+    "Paul E. Theard"
+   ],
+   "name_normalized": "Theard, Paul E.",
+   "side": "STATE-LA",
+   "branch": "militia",
+   "ranks_seen": [
+    {
+     "rank": "Major",
+     "brevet": false,
+     "date": "1861-01-10",
+     "unit_raw": "Louisiana militia",
+     "role": "commanding detachment",
+     "src": [
+      {
+       "pdf_page": 531,
+       "or_page": 491,
+       "doc_local_id": "D48"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D48"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P40a",
+   "name_raw": [
+    "Captain St. Paul"
+   ],
+   "name_normalized": "St. Paul, (Captain)",
+   "side": "STATE-LA",
+   "branch": "militia",
+   "ranks_seen": [
+    {
+     "rank": "Captain",
+     "brevet": false,
+     "date": "1861-01-10",
+     "unit_raw": "company of foot rifles",
+     "role": "commanding",
+     "src": [
+      {
+       "pdf_page": 531,
+       "or_page": 491,
+       "doc_local_id": "D49"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D49"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P41",
+   "name_raw": [
+    "M. GRIVOT"
+   ],
+   "name_normalized": "Grivot, Maurice",
+   "side": "STATE-LA",
+   "branch": "militia",
+   "ranks_seen": [
+    {
+     "rank": "Adjutant and Inspector General",
+     "brevet": false,
+     "date": "1861-01-28",
+     "unit_raw": "Louisiana",
+     "role": "adjutant",
+     "src": [
+      {
+       "pdf_page": 532,
+       "or_page": 491,
+       "doc_local_id": "D49"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "first name inferred",
+   "src": [
+    {
+     "pdf_page": 532,
+     "or_page": 491,
+     "doc_local_id": "D49"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P42",
+   "name_raw": [
+    "D. WILBER"
+   ],
+   "name_normalized": "Wilber, D.",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Ordnance Sergeant",
+     "brevet": false,
+     "date": "1861-01-31",
+     "unit_raw": "U.S. Army",
+     "role": "in charge Fort Macomb",
+     "src": [
+      {
+       "pdf_page": 532,
+       "or_page": 492,
+       "doc_local_id": "D50"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 532,
+     "or_page": 492,
+     "doc_local_id": "D50"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P43",
+   "name_raw": [
+    "R.C. Capers"
+   ],
+   "name_normalized": "Capers, R. C.",
+   "side": "STATE-LA",
+   "branch": "volunteers",
+   "ranks_seen": [
+    {
+     "rank": "Lieutenant",
+     "brevet": false,
+     "date": "1861-01-28",
+     "unit_raw": "First Regiment Louisiana Infantry",
+     "role": "commanding detachment",
+     "src": [
+      {
+       "pdf_page": 532,
+       "or_page": 492,
+       "doc_local_id": "D50"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 532,
+     "or_page": 492,
+     "doc_local_id": "D50"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P44",
+   "name_raw": [
+    "Abraham C. Myers",
+    "A.C. MYERS"
+   ],
+   "name_normalized": "Myers, Abraham Charles",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Lieutenant Colonel",
+     "brevet": true,
+     "date": "1861-01-28",
+     "unit_raw": "Quartermaster's Dept",
+     "role": "assistant quartermaster",
+     "src": [
+      {
+       "pdf_page": 532,
+       "or_page": 492,
+       "doc_local_id": "D52"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": "1861-01-28",
+   "joined_side_service": "Louisiana / South Carolina (stated allegiance)",
+   "notes": "Born SC; resignation accepted by President before Jan 28 letter received",
+   "src": [
+    {
+     "pdf_page": 532,
+     "or_page": 492,
+     "doc_local_id": "D52"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P45",
+   "name_raw": [
+    "Albert J. Smith",
+    "ALBERT J. SMITH"
+   ],
+   "name_normalized": "Smith, Albert J.",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Major",
+     "brevet": false,
+     "date": "1861-02-19",
+     "unit_raw": "Pay Department",
+     "role": "paymaster",
+     "src": [
+      {
+       "pdf_page": 533,
+       "or_page": 493,
+       "doc_local_id": "D54"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 533,
+     "or_page": 493,
+     "doc_local_id": "D54"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P46",
+   "name_raw": [
+    "BENJAMIN F. LARNED"
+   ],
+   "name_normalized": "Larned, Benjamin F.",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": "1861-02-19",
+     "unit_raw": "Pay Department",
+     "role": "Paymaster-General",
+     "src": [
+      {
+       "pdf_page": 533,
+       "or_page": 493,
+       "doc_local_id": "D54"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 533,
+     "or_page": 493,
+     "doc_local_id": "D54"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P46a",
+   "name_raw": [
+    "Governor Pettus"
+   ],
+   "name_normalized": "Pettus, John Jones",
+   "side": "STATE-MS",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Governor of Mississippi",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P47",
+   "name_raw": [
+    "J.P. BENJAMIN"
+   ],
+   "name_normalized": "Benjamin, Judah Philip",
+   "side": "STATE-LA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "U.S. Senator (not stated)",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 496,
+     "doc_local_id": "D56"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P48",
+   "name_raw": [
+    "JNO. SLIDELL",
+    "JOHN SLIDELL"
+   ],
+   "name_normalized": "Slidell, John",
+   "side": "STATE-LA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "U.S. Senator (not stated)",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 496,
+     "doc_local_id": "D56"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P49",
+   "name_raw": [
+    "DANIEL W. ADAMS"
+   ],
+   "name_normalized": "Adams, Daniel Weisiger",
+   "side": "STATE-LA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Military Board, New Orleans",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 496,
+     "doc_local_id": "D56"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P50",
+   "name_raw": [
+    "WALTER McFARLAND"
+   ],
+   "name_normalized": "McFarland, Walter",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Second Lieutenant",
+     "brevet": true,
+     "date": "1861-01-12",
+     "unit_raw": "Engineers",
+     "role": "engineer, forts below New Orleans",
+     "src": [
+      {
+       "pdf_page": 537,
+       "or_page": 497,
+       "doc_local_id": "D58"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 537,
+     "or_page": 497,
+     "doc_local_id": "D58"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P51",
+   "name_raw": [
+    "Mr. Dart"
+   ],
+   "name_normalized": "Dart, (Mr.)",
+   "side": "CIVILIAN",
+   "branch": "other",
+   "ranks_seen": [],
+   "civil_office": "Overseer at Fort Saint Philip",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 537,
+     "or_page": 496,
+     "doc_local_id": "D58"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P52",
+   "name_raw": [
+    "S.P. MOORE"
+   ],
+   "name_normalized": "Moore, Samuel Preston",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Surgeon",
+     "brevet": false,
+     "date": "1861-01-28",
+     "unit_raw": "Medical Department",
+     "role": "surgeon",
+     "src": [
+      {
+       "pdf_page": 537,
+       "or_page": 497,
+       "doc_local_id": "D59"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "first names inferred",
+   "src": [
+    {
+     "pdf_page": 537,
+     "or_page": 497,
+     "doc_local_id": "D59"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P53",
+   "name_raw": [
+    "C.L. KILBURN"
+   ],
+   "name_normalized": "Kilburn, Charles L.",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Captain",
+     "brevet": false,
+     "date": "1861-01-28",
+     "unit_raw": "Subsistence Dept (C.S.)",
+     "role": "commissary of subsistence",
+     "src": [
+      {
+       "pdf_page": 538,
+       "or_page": 497,
+       "doc_local_id": "D61"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 538,
+     "or_page": 497,
+     "doc_local_id": "D61"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "units": [
+  {
+   "local_id": "U1",
+   "designation_raw": "artillery company (to be organized)",
+   "designation_normalized": "Artillery company (Fernandina)",
+   "side": "CSA",
+   "branch": "artillery",
+   "echelon": "company",
+   "parent_raw": "Dilworth's command",
+   "parent_local_id": null,
+   "state": "FL",
+   "regular_or_militia": "volunteer",
+   "commanders": [],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D1"
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "local_id": "U1b",
+   "designation_raw": "cavalry company",
+   "designation_normalized": "Cavalry company (Fernandina)",
+   "side": "CSA",
+   "branch": "cavalry",
+   "echelon": "company",
+   "parent_raw": "Dilworth's command",
+   "parent_local_id": null,
+   "state": "FL",
+   "regular_or_militia": "volunteer",
+   "commanders": [],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D1"
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "local_id": "U2",
+   "designation_raw": "party of citizens of Smithville",
+   "designation_normalized": "Smithville/Wilmington citizens' party",
+   "side": "STATE-NC",
+   "branch": "militia",
+   "echelon": "detachment",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "NC",
+   "regular_or_militia": "provisional",
+   "commanders": [
+    {
+     "person_local_id": "P7",
+     "from": "1861-01-10",
+     "to": "1861-01-14",
+     "src": [
+      {
+       "pdf_page": 515,
+       "or_page": 476,
+       "doc_local_id": "D6"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [
+    {
+     "date": "1861-01-09",
+     "present": 20,
+     "aggregate": null,
+     "officers": null,
+     "enlisted": null,
+     "loc_raw": "around magazine, Fort Johnston",
+     "src": [
+      {
+       "pdf_page": 515,
+       "or_page": 475,
+       "doc_local_id": "D4"
+      }
+     ]
+    }
+   ],
+   "src": [
+    {
+     "pdf_page": 514,
+     "or_page": 474,
+     "doc_local_id": "D4"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U3",
+   "designation_raw": "Wilmington Light Infantry",
+   "designation_normalized": "Wilmington Light Infantry (N.C. militia)",
+   "side": "STATE-NC",
+   "branch": "militia",
+   "echelon": "company",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "NC",
+   "regular_or_militia": "militia",
+   "commanders": [
+    {
+     "person_local_id": "P10a",
+     "from": "1861-04-16",
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 516,
+       "or_page": 477,
+       "doc_local_id": "D9"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 516,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U4",
+   "designation_raw": "Militia of North Carolina / troops of the State of North Carolina",
+   "designation_normalized": "North Carolina State troops",
+   "side": "STATE-NC",
+   "branch": "militia",
+   "echelon": "other",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "NC",
+   "regular_or_militia": "militia",
+   "commanders": [],
+   "strength_mentions": [
+    {
+     "date": "1861-04-22",
+     "present": 1050,
+     "aggregate": null,
+     "officers": null,
+     "enlisted": null,
+     "loc_raw": "Fayetteville (rank and file); De Lagnel says 1,000-1,100 with field artillery",
+     "src": [
+      {
+       "pdf_page": 518,
+       "or_page": 478,
+       "doc_local_id": "D11"
+      }
+     ]
+    }
+   ],
+   "src": [
+    {
+     "pdf_page": 516,
+     "or_page": 476,
+     "doc_local_id": "D8"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U5",
+   "designation_raw": "Company D, Second Artillery",
+   "designation_normalized": "Company D, 2nd U.S. Artillery",
+   "side": "USA",
+   "branch": "artillery",
+   "echelon": "company",
+   "parent_raw": "2nd U.S. Artillery",
+   "parent_local_id": "U5p",
+   "state": null,
+   "regular_or_militia": "regular",
+   "commanders": [
+    {
+     "person_local_id": "P14",
+     "from": null,
+     "to": "1861-05-07",
+     "src": [
+      {
+       "pdf_page": 519,
+       "or_page": 479,
+       "doc_local_id": "D13"
+      }
+     ]
+    },
+    {
+     "person_local_id": "P11",
+     "from": null,
+     "to": "1861-04-27",
+     "src": [
+      {
+       "pdf_page": 518,
+       "or_page": 478,
+       "doc_local_id": "D11"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [
+    {
+     "date": "1861-04-22",
+     "present": 42,
+     "aggregate": null,
+     "officers": null,
+     "enlisted": null,
+     "loc_raw": "Fayetteville Arsenal (effective muskets)",
+     "src": [
+      {
+       "pdf_page": 518,
+       "or_page": 478,
+       "doc_local_id": "D11"
+      }
+     ]
+    }
+   ],
+   "src": [
+    {
+     "pdf_page": 519,
+     "or_page": 479,
+     "doc_local_id": "D13"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U5p",
+   "designation_raw": "Second Artillery",
+   "designation_normalized": "2nd U.S. Artillery",
+   "side": "USA",
+   "branch": "artillery",
+   "echelon": "regiment",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": null,
+   "regular_or_militia": "regular",
+   "commanders": [],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 518,
+     "or_page": 478,
+     "doc_local_id": "D11"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U6",
+   "designation_raw": "North Carolina Arsenal ordnance detachment",
+   "designation_normalized": "Fayetteville Arsenal ordnance command",
+   "side": "USA",
+   "branch": "ordnance",
+   "echelon": "post",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "NC",
+   "regular_or_militia": "regular",
+   "commanders": [
+    {
+     "person_local_id": "P20",
+     "from": "1860-10-20",
+     "to": "1861-04-22",
+     "src": [
+      {
+       "pdf_page": 518,
+       "or_page": 478,
+       "doc_local_id": "D11"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 518,
+     "or_page": 478,
+     "doc_local_id": "D11"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U7",
+   "designation_raw": "First Artillery (Haskin's command, Baton Rouge)",
+   "designation_normalized": "U.S. troops at Baton Rouge Barracks (1st U.S. Artillery)",
+   "side": "USA",
+   "branch": "artillery",
+   "echelon": "company",
+   "parent_raw": "1st U.S. Artillery",
+   "parent_local_id": null,
+   "state": "LA",
+   "regular_or_militia": "regular",
+   "commanders": [
+    {
+     "person_local_id": "P33",
+     "from": null,
+     "to": "1861-01-11",
+     "src": [
+      {
+       "pdf_page": 530,
+       "or_page": 490,
+       "doc_local_id": "D44"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D44"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "U8",
+   "designation_raw": "detachment under my command (ordnance)",
+   "designation_normalized": "Ordnance detachment, Baton Rouge Arsenal",
+   "side": "USA",
+   "branch": "ordnance",
+   "echelon": "detachment",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "LA",
+   "regular_or_militia": "regular",
+   "commanders": [
+    {
+     "person_local_id": "P37",
+     "from": null,
+     "to": "1861-01-10",
+     "src": [
+      {
+       "pdf_page": 531,
+       "or_page": 491,
+       "doc_local_id": "D47"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D47"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U9",
+   "designation_raw": "Louisiana State force (600 men)",
+   "designation_normalized": "Louisiana militia at Baton Rouge",
+   "side": "STATE-LA",
+   "branch": "militia",
+   "echelon": "other",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "LA",
+   "regular_or_militia": "militia",
+   "commanders": [
+    {
+     "person_local_id": "P36",
+     "from": "1861-01-10",
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 530,
+       "or_page": 490,
+       "doc_local_id": "D46"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [
+    {
+     "date": "1861-01-11",
+     "present": 600,
+     "aggregate": null,
+     "officers": null,
+     "enlisted": null,
+     "loc_raw": "Baton Rouge",
+     "src": [
+      {
+       "pdf_page": 530,
+       "or_page": 490,
+       "doc_local_id": "D46"
+      }
+     ]
+    }
+   ],
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D46"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U10",
+   "designation_raw": "detachment of Louisiana militia",
+   "designation_normalized": "Theard's detachment, Louisiana militia",
+   "side": "STATE-LA",
+   "branch": "militia",
+   "echelon": "detachment",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "LA",
+   "regular_or_militia": "militia",
+   "commanders": [
+    {
+     "person_local_id": "P40",
+     "from": "1861-01-10",
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 531,
+       "or_page": 491,
+       "doc_local_id": "D48"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D48"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U11",
+   "designation_raw": "Captain St. Paul, with his company of foot rifles",
+   "designation_normalized": "St. Paul's Company of Foot Rifles (La. militia)",
+   "side": "STATE-LA",
+   "branch": "militia",
+   "echelon": "company",
+   "parent_raw": null,
+   "parent_local_id": "U10",
+   "state": "LA",
+   "regular_or_militia": "militia",
+   "commanders": [
+    {
+     "person_local_id": "P40a",
+     "from": "1861-01-10",
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 531,
+       "or_page": 491,
+       "doc_local_id": "D49"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D49"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U12",
+   "designation_raw": "detachment of the First Regiment Louisiana Infantry",
+   "designation_normalized": "Detachment, 1st Louisiana Infantry",
+   "side": "STATE-LA",
+   "branch": "infantry",
+   "echelon": "detachment",
+   "parent_raw": "First Regiment Louisiana Infantry",
+   "parent_local_id": null,
+   "state": "LA",
+   "regular_or_militia": "volunteer",
+   "commanders": [
+    {
+     "person_local_id": "P43",
+     "from": "1861-01-28",
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 532,
+       "or_page": 492,
+       "doc_local_id": "D50"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 532,
+     "or_page": 492,
+     "doc_local_id": "D50"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U13",
+   "designation_raw": "Provisional Army (Charleston)",
+   "designation_normalized": "Provisional Army, Charleston, S.C.",
+   "side": "CSA",
+   "branch": "department",
+   "echelon": "other",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "SC",
+   "regular_or_militia": "provisional",
+   "commanders": [
+    {
+     "person_local_id": "P30",
+     "from": null,
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 526,
+       "or_page": 486,
+       "doc_local_id": "D30"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D30"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U14",
+   "designation_raw": "coast defenses (N.C.) / defenses of Cape Fear",
+   "designation_normalized": "N.C. Coast Defenses",
+   "side": "STATE-NC",
+   "branch": "department",
+   "echelon": "district",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "NC",
+   "regular_or_militia": "provisional",
+   "commanders": [
+    {
+     "person_local_id": "P10b",
+     "from": "1861-04-22",
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 526,
+       "or_page": 486,
+       "doc_local_id": "D30"
+      }
+     ]
+    },
+    {
+     "person_local_id": "P30c",
+     "from": "1861-04-26",
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 528,
+       "or_page": 488,
+       "doc_local_id": "D36"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D30"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U15",
+   "designation_raw": "one regiment of infantry (N.C.)",
+   "designation_normalized": "N.C. infantry regiment requested for Richmond",
+   "side": "STATE-NC",
+   "branch": "infantry",
+   "echelon": "regiment",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "NC",
+   "regular_or_militia": "volunteer",
+   "commanders": [],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D29"
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "local_id": "U16",
+   "designation_raw": "four regiments of twelve-months' men",
+   "designation_normalized": "Four N.C. 12-months regiments",
+   "side": "STATE-NC",
+   "branch": "infantry",
+   "echelon": "other",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "NC",
+   "regular_or_militia": "volunteer",
+   "commanders": [],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 488,
+     "doc_local_id": "D40"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "U17",
+   "designation_raw": "Military Board, New Orleans",
+   "designation_normalized": "Louisiana Military Board",
+   "side": "STATE-LA",
+   "branch": "staff",
+   "echelon": "other",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "LA",
+   "regular_or_militia": "militia",
+   "commanders": [],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 496,
+     "doc_local_id": "D56"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U18",
+   "designation_raw": "Florida military command (Grayson)",
+   "designation_normalized": "CSA Department/command of Florida",
+   "side": "CSA",
+   "branch": "department",
+   "echelon": "department",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "FL",
+   "regular_or_militia": "regular",
+   "commanders": [
+    {
+     "person_local_id": "P3b",
+     "from": "1861-08-30",
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 513,
+       "or_page": 473,
+       "doc_local_id": "D2"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D2"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "U19",
+   "designation_raw": "three regiments from Tennessee and one from Arkansas",
+   "designation_normalized": "TN/AR regiments rendezvousing at Lynchburg",
+   "side": "CSA",
+   "branch": "infantry",
+   "echelon": "other",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": null,
+   "regular_or_militia": "volunteer",
+   "commanders": [],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 527,
+     "or_page": 487,
+     "doc_local_id": "D32"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "locations": [
+  {
+   "local_id": "L1",
+   "name_raw": "Fernandina",
+   "name_normalized": "Fernandina, FL",
+   "loc_type": "town",
+   "parent_raw": null,
+   "state": "FL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D1"
+    }
+   ]
+  },
+  {
+   "local_id": "L2",
+   "name_raw": "Marianna",
+   "name_normalized": "Marianna, FL",
+   "loc_type": "town",
+   "parent_raw": null,
+   "state": "FL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "local_id": "L3",
+   "name_raw": "Apalachicola",
+   "name_normalized": "Apalachicola, FL",
+   "loc_type": "town",
+   "parent_raw": null,
+   "state": "FL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "local_id": "L4",
+   "name_raw": "Richmond",
+   "name_normalized": "Richmond, VA",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "VA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D1"
+    }
+   ]
+  },
+  {
+   "local_id": "L5",
+   "name_raw": "Fort Johnston",
+   "name_normalized": "Fort Johnston, Smithville, NC",
+   "loc_type": "fort",
+   "parent_raw": "Smithville",
+   "state": "NC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 514,
+     "or_page": 474,
+     "doc_local_id": "D4"
+    }
+   ]
+  },
+  {
+   "local_id": "L6",
+   "name_raw": "Smithville",
+   "name_normalized": "Smithville (Southport), NC",
+   "loc_type": "town",
+   "parent_raw": null,
+   "state": "NC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 474,
+     "doc_local_id": "D3"
+    }
+   ]
+  },
+  {
+   "local_id": "L7",
+   "name_raw": "Fort Caswell",
+   "name_normalized": "Fort Caswell, NC",
+   "loc_type": "fort",
+   "parent_raw": "mouth of Cape Fear River",
+   "state": "NC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 474,
+     "doc_local_id": "D3"
+    }
+   ]
+  },
+  {
+   "local_id": "L8",
+   "name_raw": "Wilmington",
+   "name_normalized": "Wilmington, NC",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "NC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 474,
+     "doc_local_id": "D3"
+    }
+   ]
+  },
+  {
+   "local_id": "L9",
+   "name_raw": "Fort Macon",
+   "name_normalized": "Fort Macon, NC",
+   "loc_type": "fort",
+   "parent_raw": null,
+   "state": "NC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 474,
+     "doc_local_id": "D3"
+    }
+   ]
+  },
+  {
+   "local_id": "L10",
+   "name_raw": "United States Arsenal at Fayetteville / North Carolina Arsenal",
+   "name_normalized": "Fayetteville Arsenal, NC",
+   "loc_type": "arsenal",
+   "parent_raw": "Fayetteville",
+   "state": "NC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 474,
+     "doc_local_id": "D3"
+    }
+   ]
+  },
+  {
+   "local_id": "L11",
+   "name_raw": "Fayetteville",
+   "name_normalized": "Fayetteville, NC",
+   "loc_type": "town",
+   "parent_raw": null,
+   "state": "NC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 520,
+     "or_page": 481,
+     "doc_local_id": "D14"
+    }
+   ]
+  },
+  {
+   "local_id": "L12",
+   "name_raw": "Frying-Pan Shoal light-ship",
+   "name_normalized": "Frying Pan Shoals Lightship, NC",
+   "loc_type": "lighthouse",
+   "parent_raw": null,
+   "state": "NC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ]
+  },
+  {
+   "local_id": "L13",
+   "name_raw": "new inlet",
+   "name_normalized": "New Inlet, Cape Fear River, NC",
+   "loc_type": "harbor",
+   "parent_raw": null,
+   "state": "NC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ]
+  },
+  {
+   "local_id": "L14",
+   "name_raw": "Cape Fear",
+   "name_normalized": "Cape Fear (River), NC",
+   "loc_type": "river",
+   "parent_raw": null,
+   "state": "NC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 478,
+     "doc_local_id": "D10"
+    }
+   ]
+  },
+  {
+   "local_id": "L15",
+   "name_raw": "Fort Hamilton, New York Harbor",
+   "name_normalized": "Fort Hamilton, NY",
+   "loc_type": "fort",
+   "parent_raw": "New York Harbor",
+   "state": "NY",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 519,
+     "or_page": 479,
+     "doc_local_id": "D13"
+    }
+   ]
+  },
+  {
+   "local_id": "L16",
+   "name_raw": "New York",
+   "name_normalized": "New York, NY",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "NY",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 516,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ]
+  },
+  {
+   "local_id": "L17",
+   "name_raw": "Raleigh",
+   "name_normalized": "Raleigh, NC",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "NC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 520,
+     "or_page": 481,
+     "doc_local_id": "D14"
+    }
+   ]
+  },
+  {
+   "local_id": "L18",
+   "name_raw": "Charlotte",
+   "name_normalized": "Charlotte, NC",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "NC",
+   "notes": "Bulletin newspaper; branch mint",
+   "src": [
+    {
+     "pdf_page": 520,
+     "or_page": 481,
+     "doc_local_id": "D14"
+    }
+   ]
+  },
+  {
+   "local_id": "L19",
+   "name_raw": "Washington",
+   "name_normalized": "Washington, DC",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "DC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 521,
+     "or_page": 481,
+     "doc_local_id": "D16"
+    }
+   ]
+  },
+  {
+   "local_id": "L20",
+   "name_raw": "Montgomery",
+   "name_normalized": "Montgomery, AL",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "AL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D29"
+    }
+   ]
+  },
+  {
+   "local_id": "L21",
+   "name_raw": "Charleston",
+   "name_normalized": "Charleston, SC",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "SC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D30"
+    }
+   ]
+  },
+  {
+   "local_id": "L22",
+   "name_raw": "Morris Island",
+   "name_normalized": "Morris Island, SC",
+   "loc_type": "island",
+   "parent_raw": "Charleston Harbor",
+   "state": "SC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D30"
+    }
+   ]
+  },
+  {
+   "local_id": "L23",
+   "name_raw": "Lynchburg",
+   "name_normalized": "Lynchburg, VA",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "VA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 527,
+     "or_page": 487,
+     "doc_local_id": "D32"
+    }
+   ]
+  },
+  {
+   "local_id": "L24",
+   "name_raw": "Norfolk navy-yard",
+   "name_normalized": "Gosport Navy Yard, Norfolk, VA",
+   "loc_type": "navy_yard",
+   "parent_raw": "Norfolk",
+   "state": "VA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D37"
+    }
+   ]
+  },
+  {
+   "local_id": "L25",
+   "name_raw": "Baton Rouge Barracks and Arsenal",
+   "name_normalized": "Baton Rouge Arsenal and Barracks, LA",
+   "loc_type": "arsenal",
+   "parent_raw": "Baton Rouge",
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    }
+   ]
+  },
+  {
+   "local_id": "L26",
+   "name_raw": "Fort Jackson",
+   "name_normalized": "Fort Jackson, LA",
+   "loc_type": "fort",
+   "parent_raw": "Mississippi River",
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    }
+   ]
+  },
+  {
+   "local_id": "L27",
+   "name_raw": "Fort Saint Philip",
+   "name_normalized": "Fort St. Philip, LA",
+   "loc_type": "fort",
+   "parent_raw": "Mississippi River",
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    }
+   ]
+  },
+  {
+   "local_id": "L28",
+   "name_raw": "Fort Pike",
+   "name_normalized": "Fort Pike, LA",
+   "loc_type": "fort",
+   "parent_raw": "the Rigolets",
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    }
+   ]
+  },
+  {
+   "local_id": "L29",
+   "name_raw": "Fort Macomb",
+   "name_normalized": "Fort Macomb, LA",
+   "loc_type": "fort",
+   "parent_raw": null,
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    }
+   ]
+  },
+  {
+   "local_id": "L30",
+   "name_raw": "New Orleans",
+   "name_normalized": "New Orleans, LA",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    }
+   ]
+  },
+  {
+   "local_id": "L31",
+   "name_raw": "Cairo",
+   "name_normalized": "Cairo, IL",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "IL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D44"
+    }
+   ]
+  },
+  {
+   "local_id": "L32",
+   "name_raw": "Portland, Me.",
+   "name_normalized": "Portland, ME",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "ME",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 532,
+     "or_page": 492,
+     "doc_local_id": "D50"
+    }
+   ]
+  },
+  {
+   "local_id": "L33",
+   "name_raw": "mint (New Orleans)",
+   "name_normalized": "U.S. Mint, New Orleans, LA",
+   "loc_type": "mint",
+   "parent_raw": "New Orleans",
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 539,
+     "or_page": 498,
+     "doc_local_id": "D63"
+    }
+   ]
+  },
+  {
+   "local_id": "L34",
+   "name_raw": "custom-house (New Orleans)",
+   "name_normalized": "U.S. Custom House, New Orleans, LA",
+   "loc_type": "customs_house",
+   "parent_raw": "New Orleans",
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 539,
+     "or_page": 498,
+     "doc_local_id": "D63"
+    }
+   ]
+  },
+  {
+   "local_id": "L35",
+   "name_raw": "Lake Pontchartrain",
+   "name_normalized": "Lake Pontchartrain, LA",
+   "loc_type": "bay",
+   "parent_raw": null,
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 539,
+     "or_page": 498,
+     "doc_local_id": "D63"
+    }
+   ]
+  },
+  {
+   "local_id": "L36",
+   "name_raw": "Key West",
+   "name_normalized": "Key West, FL",
+   "loc_type": "town",
+   "parent_raw": null,
+   "state": "FL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 541,
+     "or_page": 500,
+     "doc_local_id": "D68"
+    }
+   ]
+  },
+  {
+   "local_id": "L37",
+   "name_raw": "Fort Wood",
+   "name_normalized": "Fort Wood, LA",
+   "loc_type": "fort",
+   "parent_raw": null,
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 541,
+     "or_page": 501,
+     "doc_local_id": "D69"
+    }
+   ]
+  },
+  {
+   "local_id": "L38",
+   "name_raw": "Battery Bienvenue",
+   "name_normalized": "Battery Bienvenue, LA",
+   "loc_type": "battery",
+   "parent_raw": null,
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 541,
+     "or_page": 501,
+     "doc_local_id": "D69"
+    }
+   ]
+  },
+  {
+   "local_id": "L39",
+   "name_raw": "Mississippi River",
+   "name_normalized": "Mississippi River",
+   "loc_type": "river",
+   "parent_raw": null,
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 541,
+     "or_page": 500,
+     "doc_local_id": "D69"
+    }
+   ]
+  },
+  {
+   "local_id": "L40",
+   "name_raw": "Saint Louis",
+   "name_normalized": "St. Louis, MO",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "MO",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 537,
+     "or_page": 496,
+     "doc_local_id": "D57"
+    }
+   ]
+  },
+  {
+   "local_id": "L41",
+   "name_raw": "Fort Sumter",
+   "name_normalized": "Fort Sumter, SC",
+   "loc_type": "fort",
+   "parent_raw": "Charleston Harbor",
+   "state": "SC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 534,
+     "or_page": 494,
+     "doc_local_id": "D55"
+    }
+   ]
+  },
+  {
+   "local_id": "L42",
+   "name_raw": "Fort Pickens",
+   "name_normalized": "Fort Pickens, FL",
+   "loc_type": "fort",
+   "parent_raw": "Pensacola harbor",
+   "state": "FL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 534,
+     "or_page": 494,
+     "doc_local_id": "D55"
+    }
+   ]
+  },
+  {
+   "local_id": "L43",
+   "name_raw": "Pittsburgh",
+   "name_normalized": "Pittsburgh, PA",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "PA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 535,
+     "or_page": 494,
+     "doc_local_id": "D55"
+    }
+   ]
+  },
+  {
+   "local_id": "L44",
+   "name_raw": "the Rigolets",
+   "name_normalized": "The Rigolets, LA",
+   "loc_type": "river",
+   "parent_raw": null,
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 535,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    }
+   ]
+  },
+  {
+   "local_id": "L45",
+   "name_raw": "Harper's Ferry",
+   "name_normalized": "Harpers Ferry, VA",
+   "loc_type": "town",
+   "parent_raw": null,
+   "state": "VA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 522,
+     "or_page": 483,
+     "doc_local_id": "D19"
+    }
+   ]
+  },
+  {
+   "local_id": "L46",
+   "name_raw": "paymaster's office New Orleans",
+   "name_normalized": "U.S. Paymaster's Office, New Orleans",
+   "loc_type": "other",
+   "parent_raw": "New Orleans",
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    }
+   ]
+  },
+  {
+   "local_id": "L47",
+   "name_raw": "Baton Rouge",
+   "name_normalized": "Baton Rouge, LA",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "LA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D43"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "local_id": "E1",
+   "name_normalized": "First seizure of Fort Johnston, N.C.",
+   "name_variants": [
+    "Fort Johnston seized by citizens of Smithville"
+   ],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-09",
+   "date_end": "1861-01-10",
+   "date_precision": "day",
+   "time_notes": "4 a.m. Jan 9",
+   "location_local_ids": [
+    "L5",
+    "L6"
+   ],
+   "state": "NC",
+   "usa_commanders": [
+    "P4"
+   ],
+   "opp_commanders": [],
+   "usa_units": [],
+   "opp_units": [
+    "U2"
+   ],
+   "usa_strength": 1,
+   "usa_strength_basis": "one ordnance sergeant",
+   "opp_strength": "20+ (15 left in charge)",
+   "opp_strength_basis": "D4",
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Seized; property returned Jan 10; governor ordered restoration",
+   "outcome_side": "USA",
+   "terms_of_surrender": "Receipts signed for ordnance stores",
+   "phases": [
+    {
+     "date": "1861-01-09",
+     "time": "4 a.m.",
+     "description": "Citizens demand magazine keys; Reilly yields on receipts",
+     "src": [
+      {
+       "pdf_page": 514,
+       "or_page": 474,
+       "doc_local_id": "D4"
+      }
+     ]
+    },
+    {
+     "date": "1861-01-10",
+     "time": null,
+     "description": "Citizens return public property in good order",
+     "src": [
+      {
+       "pdf_page": 515,
+       "or_page": 475,
+       "doc_local_id": "D5"
+      }
+     ]
+    }
+   ],
+   "summary": "Party of Smithville citizens seized Fort Johnston, removed musket cartridges, mounted block-house guns; returned property next day; Gov. Ellis ordered restoration Jan 12.",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 474,
+     "doc_local_id": "D3"
+    },
+    {
+     "pdf_page": 514,
+     "or_page": 474,
+     "doc_local_id": "D4"
+    },
+    {
+     "pdf_page": 515,
+     "or_page": 475,
+     "doc_local_id": "D5"
+    },
+    {
+     "pdf_page": 524,
+     "or_page": 484,
+     "doc_local_id": "D25"
+    },
+    {
+     "pdf_page": 525,
+     "or_page": 485,
+     "doc_local_id": "D26"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E2",
+   "name_normalized": "First seizure of Fort Caswell, N.C.",
+   "name_variants": [
+    "Fort Caswell seized by citizens of Smithville and Wilmington"
+   ],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-09",
+   "date_end": "1861-01-14",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L7"
+   ],
+   "state": "NC",
+   "usa_commanders": [
+    "P6"
+   ],
+   "opp_commanders": [
+    "P7"
+   ],
+   "usa_units": [],
+   "opp_units": [
+    "U2"
+   ],
+   "usa_strength": 1,
+   "usa_strength_basis": "one ordnance sergeant",
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Citizens occupied then left Jan 14; stores returned except expended",
+   "outcome_side": "USA",
+   "terms_of_surrender": "Receipts signed by Hedrick",
+   "phases": [
+    {
+     "date": "1861-01-09",
+     "time": null,
+     "description": "Party proceeds from Fort Johnston to take Fort Caswell (Reilly)",
+     "src": [
+      {
+       "pdf_page": 514,
+       "or_page": 475,
+       "doc_local_id": "D4"
+      }
+     ]
+    },
+    {
+     "date": "1861-01-10",
+     "time": "7 p.m.",
+     "description": "Reoccupied by citizens of Wilmington and Smithville under Mr. Hedrick",
+     "src": [
+      {
+       "pdf_page": 515,
+       "or_page": 476,
+       "doc_local_id": "D6"
+      }
+     ]
+    },
+    {
+     "date": "1861-01-14",
+     "time": null,
+     "description": "Citizens leave; stores returned",
+     "src": [
+      {
+       "pdf_page": 516,
+       "or_page": 476,
+       "doc_local_id": "D7"
+      }
+     ]
+    }
+   ],
+   "summary": "Summary dates seizure Jan 10; Reilly says Jan 9; Dardingkiller says reoccupied 7 p.m. Jan 10 after brief return; party left Jan 14.",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 474,
+     "doc_local_id": "D3"
+    },
+    {
+     "pdf_page": 514,
+     "or_page": 475,
+     "doc_local_id": "D4"
+    },
+    {
+     "pdf_page": 515,
+     "or_page": 476,
+     "doc_local_id": "D6"
+    },
+    {
+     "pdf_page": 516,
+     "or_page": 476,
+     "doc_local_id": "D7"
+    },
+    {
+     "pdf_page": 524,
+     "or_page": 484,
+     "doc_local_id": "D25"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "E3",
+   "name_normalized": "Seizure of Fort Macon, N.C.",
+   "name_variants": [],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-04-15",
+   "date_end": "1861-04-15",
+   "date_precision": "approx",
+   "time_notes": null,
+   "location_local_ids": [
+    "L9"
+   ],
+   "state": "NC",
+   "usa_commanders": [],
+   "opp_commanders": [],
+   "usa_units": [],
+   "opp_units": [
+    "U4"
+   ],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Seized by State troops",
+   "outcome_side": "STATE-NC",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Fort Macon taken by N.C. troops about mid-April; in bad repair; ~4 guns mounted on sea front.",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 474,
+     "doc_local_id": "D3"
+    },
+    {
+     "pdf_page": 516,
+     "or_page": 476,
+     "doc_local_id": "D8"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E4",
+   "name_normalized": "Second seizure of Forts Caswell and Johnston, N.C.",
+   "name_variants": [
+    "Forts Caswell and Johnston seized by State troops"
+   ],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-04-16",
+   "date_end": "1861-04-16",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L7",
+    "L5"
+   ],
+   "state": "NC",
+   "usa_commanders": [
+    "P10"
+   ],
+   "opp_commanders": [
+    "P10a",
+    "P10b"
+   ],
+   "usa_units": [],
+   "opp_units": [
+    "U3"
+   ],
+   "usa_strength": null,
+   "usa_strength_basis": "fort keeper and ordnance sergeant",
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Seized by N.C. militia; fortified",
+   "outcome_side": "STATE-NC",
+   "terms_of_surrender": null,
+   "phases": [
+    {
+     "date": "1861-04-16",
+     "time": null,
+     "description": "Wilmington Light Infantry takes Fort Caswell; fort keeper and ordnance sergeant forced out",
+     "src": [
+      {
+       "pdf_page": 516,
+       "or_page": 477,
+       "doc_local_id": "D9"
+      }
+     ]
+    },
+    {
+     "date": "1861-05",
+     "time": null,
+     "description": "Guns mounted, railway, earthen battery built; lights extinguished; lightship removed; schooner sunk in New Inlet",
+     "src": [
+      {
+       "pdf_page": 517,
+       "or_page": 477,
+       "doc_local_id": "D9"
+      }
+     ]
+    }
+   ],
+   "summary": "Wilmington Light Infantry under John Cantwell took Fort Caswell; property at Fort Johnston also taken; Whiting directed defenses.",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 474,
+     "doc_local_id": "D3"
+    },
+    {
+     "pdf_page": 516,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    },
+    {
+     "pdf_page": 517,
+     "or_page": 478,
+     "doc_local_id": "D10"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E5",
+   "name_normalized": "Surrender of the U.S. Arsenal at Fayetteville, N.C.",
+   "name_variants": [
+    "Seizure of Fayetteville Arsenal"
+   ],
+   "event_type": "surrender",
+   "category": "capitulation",
+   "date_start": "1861-04-22",
+   "date_end": "1861-04-27",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L10",
+    "L11"
+   ],
+   "state": "NC",
+   "usa_commanders": [
+    "P11",
+    "P20",
+    "P14"
+   ],
+   "opp_commanders": [
+    "P16",
+    "P13"
+   ],
+   "usa_units": [
+    "U5",
+    "U6"
+   ],
+   "opp_units": [
+    "U4"
+   ],
+   "usa_strength": 42,
+   "usa_strength_basis": "effective muskets (Anderson & De Lagnel)",
+   "opp_strength": 1050,
+   "opp_strength_basis": "rank and file (Anderson); 1,000-1,100 with field artillery (De Lagnel)",
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Surrendered; garrison withdrew with arms",
+   "outcome_side": "STATE-NC",
+   "terms_of_surrender": "Eight articles: march out with arms and property; subsistence; 21-gun salute to flag; retain quarters; safe-conduct to coast; facilities to leave; act as guard; no flag hoisted except NC/Confederate on transfer.",
+   "phases": [
+    {
+     "date": "1861-04-22",
+     "time": null,
+     "description": "Demand by governor; terms signed with Winslow",
+     "src": [
+      {
+       "pdf_page": 519,
+       "or_page": 479,
+       "doc_local_id": "D12"
+      }
+     ]
+    },
+    {
+     "date": "1861-04-27",
+     "time": null,
+     "description": "Command leaves arsenal",
+     "src": [
+      {
+       "pdf_page": 519,
+       "or_page": 480,
+       "doc_local_id": "D13"
+      }
+     ]
+    }
+   ],
+   "summary": "Arsenal surrendered on demand of Gov. Ellis to overwhelming State force; Co. D 2nd Artillery withdrew to Fort Hamilton.",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 474,
+     "doc_local_id": "D3"
+    },
+    {
+     "pdf_page": 517,
+     "or_page": 478,
+     "doc_local_id": "D11"
+    },
+    {
+     "pdf_page": 518,
+     "or_page": 479,
+     "doc_local_id": "D12"
+    },
+    {
+     "pdf_page": 519,
+     "or_page": 479,
+     "doc_local_id": "D13"
+    },
+    {
+     "pdf_page": 527,
+     "or_page": 487,
+     "doc_local_id": "D30"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E6",
+   "name_normalized": "Adoption of N.C. ordinance of secession",
+   "name_variants": [],
+   "event_type": "other",
+   "category": "political",
+   "date_start": "1861-05-20",
+   "date_end": "1861-05-20",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L17"
+   ],
+   "state": "NC",
+   "usa_commanders": [],
+   "opp_commanders": [],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Ordinance adopted",
+   "outcome_side": "STATE-NC",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "N.C. secession ordinance adopted May 20 1861.",
+   "src": [
+    {
+     "pdf_page": 514,
+     "or_page": 474,
+     "doc_local_id": "D3"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E7",
+   "name_normalized": "Gov. Ellis refuses militia quota",
+   "name_variants": [],
+   "event_type": "other",
+   "category": "political",
+   "date_start": "1861-04-15",
+   "date_end": "1861-04-15",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L17"
+   ],
+   "state": "NC",
+   "usa_commanders": [],
+   "opp_commanders": [
+    "P16"
+   ],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Refusal",
+   "outcome_side": "STATE-NC",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Ellis refuses to furnish militia to U.S.",
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 474,
+     "doc_local_id": "D3"
+    },
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D28"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E8",
+   "name_normalized": "Seizure of U.S. Arsenal and Barracks at Baton Rouge",
+   "name_variants": [],
+   "event_type": "surrender",
+   "category": "capitulation",
+   "date_start": "1861-01-10",
+   "date_end": "1861-01-13",
+   "date_precision": "day",
+   "time_notes": "5 p.m. Jan 10",
+   "location_local_ids": [
+    "L25",
+    "L47"
+   ],
+   "state": "LA",
+   "usa_commanders": [
+    "P33",
+    "P37"
+   ],
+   "opp_commanders": [
+    "P36",
+    "P34",
+    "P35"
+   ],
+   "usa_units": [
+    "U7",
+    "U8"
+   ],
+   "opp_units": [
+    "U9"
+   ],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": 600,
+   "opp_strength_basis": "articles of agreement",
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Surrendered; U.S. troops departed Jan 13",
+   "outcome_side": "STATE-LA",
+   "terms_of_surrender": "Surrender to State; receipts given; troops leave by river with personal effects, infantry armament, camp/garrison equipage, 20 days' rations within 36 hours; officers may remain on parole; ordnance men vacate arsenal.",
+   "phases": [
+    {
+     "date": "1861-01-10",
+     "time": "5 p.m.",
+     "description": "Summons delivered by Cols. Bragg and Taylor; surrender",
+     "src": [
+      {
+       "pdf_page": 530,
+       "or_page": 490,
+       "doc_local_id": "D44"
+      }
+     ]
+    },
+    {
+     "date": "1861-01-11",
+     "time": null,
+     "description": "Articles signed",
+     "src": [
+      {
+       "pdf_page": 531,
+       "or_page": 490,
+       "doc_local_id": "D46"
+      }
+     ]
+    },
+    {
+     "date": "1861-01-13",
+     "time": null,
+     "description": "Federal troops depart (governor's message)",
+     "src": [
+      {
+       "pdf_page": 535,
+       "or_page": 495,
+       "doc_local_id": "D55"
+      }
+     ]
+    }
+   ],
+   "summary": "Governor Moore with superior force (600) compelled surrender; turned over Jan 11-12.",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    },
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D43"
+    },
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D44"
+    },
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D45"
+    },
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D46"
+    },
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D47"
+    },
+    {
+     "pdf_page": 535,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E9",
+   "name_normalized": "Seizure of Forts Jackson and Saint Philip",
+   "name_variants": [],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-10",
+   "date_end": "1861-01-11",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L26",
+    "L27"
+   ],
+   "state": "LA",
+   "usa_commanders": [
+    "P39"
+   ],
+   "opp_commanders": [
+    "P40",
+    "P40a"
+   ],
+   "usa_units": [],
+   "opp_units": [
+    "U10",
+    "U11"
+   ],
+   "usa_strength": 1,
+   "usa_strength_basis": "ordnance sergeant",
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Seized",
+   "outcome_side": "STATE-LA",
+   "terms_of_surrender": "Receipts given",
+   "phases": [],
+   "summary": "Louisiana militia under Maj. Theard via steamboat Yankee took both forts Jan 10 (summary says Jan 11).",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    },
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D48"
+    },
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D49"
+    },
+    {
+     "pdf_page": 535,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    },
+    {
+     "pdf_page": 537,
+     "or_page": 497,
+     "doc_local_id": "D58"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "E10",
+   "name_normalized": "Seizure of Fort Pike",
+   "name_variants": [],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-14",
+   "date_end": "1861-01-14",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L28",
+    "L44"
+   ],
+   "state": "LA",
+   "usa_commanders": [],
+   "opp_commanders": [],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Occupied by State troops",
+   "outcome_side": "STATE-LA",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "State troops occupied Fort Pike on the Rigolets.",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    },
+    {
+     "pdf_page": 535,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E11",
+   "name_normalized": "Seizure of Fort Macomb",
+   "name_variants": [],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-28",
+   "date_end": "1861-01-28",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L29"
+   ],
+   "state": "LA",
+   "usa_commanders": [
+    "P42"
+   ],
+   "opp_commanders": [
+    "P43"
+   ],
+   "usa_units": [],
+   "opp_units": [
+    "U12"
+   ],
+   "usa_strength": 1,
+   "usa_strength_basis": "ordnance sergeant",
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Turned over under protest",
+   "outcome_side": "STATE-LA",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Lt. R.C. Capers with detachment of 1st La. Infantry took charge.",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    },
+    {
+     "pdf_page": 532,
+     "or_page": 492,
+     "doc_local_id": "D50"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E12",
+   "name_normalized": "Seizure of U.S. Army property at New Orleans",
+   "name_variants": [
+    "United States property in the hands of Army officer seized at New Orleans"
+   ],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-28",
+   "date_end": "1861-01-28",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L30"
+   ],
+   "state": "LA",
+   "usa_commanders": [
+    "P44",
+    "P52",
+    "P53"
+   ],
+   "opp_commanders": [
+    "P36",
+    "P41"
+   ],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "QM, commissary, medical property seized under protest",
+   "outcome_side": "STATE-LA",
+   "terms_of_surrender": "Receipts offered",
+   "phases": [],
+   "summary": "Grivot demanded QM/commissary stores (Myers) and medical property (S.P. Moore); Kilburn's requisitions refused; Holt protested Feb 7.",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    },
+    {
+     "pdf_page": 532,
+     "or_page": 492,
+     "doc_local_id": "D51"
+    },
+    {
+     "pdf_page": 532,
+     "or_page": 492,
+     "doc_local_id": "D52"
+    },
+    {
+     "pdf_page": 533,
+     "or_page": 493,
+     "doc_local_id": "D53"
+    },
+    {
+     "pdf_page": 537,
+     "or_page": 497,
+     "doc_local_id": "D59"
+    },
+    {
+     "pdf_page": 537,
+     "or_page": 497,
+     "doc_local_id": "D60"
+    },
+    {
+     "pdf_page": 538,
+     "or_page": 497,
+     "doc_local_id": "D61"
+    },
+    {
+     "pdf_page": 540,
+     "or_page": 499,
+     "doc_local_id": "D67"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E13",
+   "name_normalized": "Adoption of Louisiana ordinance of secession",
+   "name_variants": [],
+   "event_type": "other",
+   "category": "political",
+   "date_start": "1861-01-26",
+   "date_end": "1861-01-26",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L47"
+   ],
+   "state": "LA",
+   "usa_commanders": [],
+   "opp_commanders": [],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Adopted",
+   "outcome_side": "STATE-LA",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Louisiana secession ordinance.",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E14",
+   "name_normalized": "Seizure of U.S. paymaster's office at New Orleans",
+   "name_variants": [],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-02-19",
+   "date_end": "1861-02-19",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L46"
+   ],
+   "state": "LA",
+   "usa_commanders": [
+    "P45"
+   ],
+   "opp_commanders": [],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Office taken",
+   "outcome_side": "STATE-LA",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Office, furniture, blanks taken; clerk went with State.",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 489,
+     "doc_local_id": "D42"
+    },
+    {
+     "pdf_page": 533,
+     "or_page": 493,
+     "doc_local_id": "D54"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E15",
+   "name_normalized": "Seizure of U.S. Mint and Custom-House at New Orleans",
+   "name_variants": [],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-02-01",
+   "date_end": "1861-02-01",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L33",
+    "L34"
+   ],
+   "state": "LA",
+   "usa_commanders": [],
+   "opp_commanders": [],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "Seized by State",
+   "outcome_side": "STATE-LA",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "McFarland reports mint and custom-house seized 'yesterday' (Feb 1).",
+   "src": [
+    {
+     "pdf_page": 539,
+     "or_page": 498,
+     "doc_local_id": "D63"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E16",
+   "name_normalized": "Seizure of U.S. Engineer Department property at New Orleans",
+   "name_variants": [],
+   "event_type": "demand_for_surrender",
+   "category": "bloodless_seizure",
+   "date_start": "1861-02-02",
+   "date_end": "1861-02-02",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L30"
+   ],
+   "state": "LA",
+   "usa_commanders": [
+    "P50"
+   ],
+   "opp_commanders": [
+    "P41"
+   ],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": 0,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": 0,
+    "notes": "bloodless"
+   },
+   "result": "McFarland refused receipts; property later seized",
+   "outcome_side": "STATE-LA",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Grivot demanded engineer offices, maps, plans; by Feb 9 all property seized.",
+   "src": [
+    {
+     "pdf_page": 539,
+     "or_page": 498,
+     "doc_local_id": "D63"
+    },
+    {
+     "pdf_page": 539,
+     "or_page": 499,
+     "doc_local_id": "D64"
+    },
+    {
+     "pdf_page": 541,
+     "or_page": 500,
+     "doc_local_id": "D68"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "materiel": [
+  {
+   "event_local_id": "E1",
+   "location_local_id": "L5",
+   "side_losing": "USA",
+   "side_gaining": "STATE-NC",
+   "item_type": "ammunition",
+   "description_raw": "nearly all the musket cartridges",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 515,
+     "or_page": 475,
+     "doc_local_id": "D4"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E1",
+   "location_local_id": "L5",
+   "side_losing": "USA",
+   "side_gaining": "STATE-NC",
+   "item_type": "cannon",
+   "description_raw": "guns out of the block-house and mounting them",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 515,
+     "or_page": 475,
+     "doc_local_id": "D4"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E2",
+   "location_local_id": "L7",
+   "side_losing": "USA",
+   "side_gaining": "STATE-NC",
+   "item_type": "stores",
+   "description_raw": "all the ordnance stores at the post (receipts)",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 515,
+     "or_page": 476,
+     "doc_local_id": "D6"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E3",
+   "location_local_id": "L9",
+   "side_losing": "USA",
+   "side_gaining": "STATE-NC",
+   "item_type": "cannon",
+   "description_raw": "A few guns (four, I believe) mounted on sea front",
+   "model_caliber": null,
+   "quantity": 4,
+   "unit_of_measure": "guns",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 516,
+     "or_page": 477,
+     "doc_local_id": "D8"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E4",
+   "location_local_id": "L7",
+   "side_losing": "USA",
+   "side_gaining": "STATE-NC",
+   "item_type": "cannon",
+   "description_raw": "eighteen guns inside the fort were mounted",
+   "model_caliber": null,
+   "quantity": 18,
+   "unit_of_measure": "guns",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E4",
+   "location_local_id": "L7",
+   "side_losing": null,
+   "side_gaining": "STATE-NC",
+   "item_type": "cannon",
+   "description_raw": "four others of the same size brought there ... beside two guns at the main gates",
+   "model_caliber": null,
+   "quantity": 6,
+   "unit_of_measure": "guns",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E4",
+   "location_local_id": "L7",
+   "side_losing": null,
+   "side_gaining": "STATE-NC",
+   "item_type": "small_arms",
+   "description_raw": "many boxes of rifles",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E5",
+   "location_local_id": "L10",
+   "side_losing": "USA",
+   "side_gaining": "STATE-NC",
+   "item_type": "other",
+   "description_raw": "United States property at arsenal",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 519,
+     "or_page": 479,
+     "doc_local_id": "D12"
+    }
+   ]
+  },
+  {
+   "event_local_id": null,
+   "location_local_id": "L10",
+   "side_losing": "STATE-NC",
+   "side_gaining": "CSA",
+   "item_type": "small_arms",
+   "description_raw": "Two thousand percussion muskets",
+   "model_caliber": "percussion musket",
+   "quantity": 2000,
+   "unit_of_measure": "muskets",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 527,
+     "or_page": 487,
+     "doc_local_id": "D33"
+    }
+   ]
+  },
+  {
+   "event_local_id": null,
+   "location_local_id": "L10",
+   "side_losing": null,
+   "side_gaining": "CSA",
+   "item_type": "small_arms",
+   "description_raw": "one thousand muskets and accouterments, and one hundred rounds ammunition (requested for Whiting)",
+   "model_caliber": null,
+   "quantity": 1000,
+   "unit_of_measure": "muskets",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 487,
+     "doc_local_id": "D35"
+    }
+   ]
+  },
+  {
+   "event_local_id": null,
+   "location_local_id": "L24",
+   "side_losing": "STATE-VA",
+   "side_gaining": "STATE-NC",
+   "item_type": "cannon",
+   "description_raw": "twenty old pattern carronades (requested)",
+   "model_caliber": "carronade",
+   "quantity": 20,
+   "unit_of_measure": "carronades",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D37"
+    }
+   ]
+  },
+  {
+   "event_local_id": null,
+   "location_local_id": "L4",
+   "side_losing": "STATE-NC",
+   "side_gaining": "CSA",
+   "item_type": "small_arms",
+   "description_raw": "nine thousand five hundred muskets sent to Richmond",
+   "model_caliber": null,
+   "quantity": 9500,
+   "unit_of_measure": "muskets",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D40"
+    }
+   ]
+  },
+  {
+   "event_local_id": null,
+   "location_local_id": "L21",
+   "side_losing": "CSA",
+   "side_gaining": "STATE-NC",
+   "item_type": "ammunition",
+   "description_raw": "few hundred fuses for the 8-inch shells; friction tubes; 100 lbs 24-grape (requested)",
+   "model_caliber": "8-inch",
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 527,
+     "or_page": 486,
+     "doc_local_id": "D30"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E8",
+   "location_local_id": "L25",
+   "side_losing": "STATE-LA",
+   "side_gaining": "STATE-MS",
+   "item_type": "small_arms",
+   "description_raw": "5,000 flint lock muskets",
+   "model_caliber": "flintlock musket",
+   "quantity": 5000,
+   "unit_of_measure": "muskets",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E8",
+   "location_local_id": "L25",
+   "side_losing": "STATE-LA",
+   "side_gaining": "STATE-MS",
+   "item_type": "small_arms",
+   "description_raw": "3,000 percussion muskets",
+   "model_caliber": "percussion musket",
+   "quantity": 3000,
+   "unit_of_measure": "muskets",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E8",
+   "location_local_id": "L25",
+   "side_losing": "STATE-LA",
+   "side_gaining": "STATE-MS",
+   "item_type": "small_arms",
+   "description_raw": "1,000 Hall's rifles, flint locks",
+   "model_caliber": "Hall's rifle",
+   "quantity": 1000,
+   "unit_of_measure": "rifles",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E8",
+   "location_local_id": "L25",
+   "side_losing": "STATE-LA",
+   "side_gaining": "STATE-MS",
+   "item_type": "ammunition",
+   "description_raw": "200,000 cartridges, buck and ball",
+   "model_caliber": "buck and ball",
+   "quantity": 200000,
+   "unit_of_measure": "cartridges",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E8",
+   "location_local_id": "L25",
+   "side_losing": "STATE-LA",
+   "side_gaining": "STATE-MS",
+   "item_type": "powder",
+   "description_raw": "1,000 pounds of rifle powder",
+   "model_caliber": null,
+   "quantity": 1000,
+   "unit_of_measure": "pounds",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E8",
+   "location_local_id": "L25",
+   "side_losing": "STATE-LA",
+   "side_gaining": "STATE-MS",
+   "item_type": "cannon",
+   "description_raw": "6 24-pounder guns and carriages",
+   "model_caliber": "24-pounder",
+   "quantity": 6,
+   "unit_of_measure": "guns",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E8",
+   "location_local_id": "L25",
+   "side_losing": "STATE-LA",
+   "side_gaining": "STATE-MS",
+   "item_type": "ammunition",
+   "description_raw": "500 24-pounder shot",
+   "model_caliber": "24-pounder",
+   "quantity": 500,
+   "unit_of_measure": "shot",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E8",
+   "location_local_id": "L25",
+   "side_losing": "STATE-LA",
+   "side_gaining": "STATE-MS",
+   "item_type": "powder",
+   "description_raw": "1,000 pounds cannon powder",
+   "model_caliber": null,
+   "quantity": 1000,
+   "unit_of_measure": "pounds",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E8",
+   "location_local_id": "L25",
+   "side_losing": "USA",
+   "side_gaining": "STATE-LA",
+   "item_type": "other",
+   "description_raw": "barracks, arsenal, and all public property therein",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D46"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E12",
+   "location_local_id": "L30",
+   "side_losing": "USA",
+   "side_gaining": "STATE-LA",
+   "item_type": "stores",
+   "description_raw": "all the quartermaster's and commissary stores",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 533,
+     "or_page": 493,
+     "doc_local_id": "D53"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E12",
+   "location_local_id": "L30",
+   "side_losing": "USA",
+   "side_gaining": "STATE-LA",
+   "item_type": "equipment",
+   "description_raw": "medical department property",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 537,
+     "or_page": 497,
+     "doc_local_id": "D59"
+    }
+   ]
+  },
+  {
+   "event_local_id": null,
+   "location_local_id": "L33",
+   "side_losing": "USA",
+   "side_gaining": "USA",
+   "item_type": "specie",
+   "description_raw": "unexpended balance of $543.57 removed from mint by McFarland",
+   "model_caliber": null,
+   "quantity": 543.57,
+   "unit_of_measure": "USD",
+   "value_usd": 543.57,
+   "src": [
+    {
+     "pdf_page": 539,
+     "or_page": 498,
+     "doc_local_id": "D63"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E14",
+   "location_local_id": "L46",
+   "side_losing": "USA",
+   "side_gaining": "STATE-LA",
+   "item_type": "equipment",
+   "description_raw": "office, furniture, blanks",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 533,
+     "or_page": 493,
+     "doc_local_id": "D54"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E16",
+   "location_local_id": "L30",
+   "side_losing": "USA",
+   "side_gaining": "STATE-LA",
+   "item_type": "equipment",
+   "description_raw": "offices, bureaus, property, maps, plans of Engineer Dept",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 539,
+     "or_page": 499,
+     "doc_local_id": "D64"
+    }
+   ]
+  }
+ ],
+ "named_casualties": [],
+ "movements": [
+  {
+   "local_id": "M1",
+   "mover_type": "detachment",
+   "unit_local_id": "U2",
+   "person_local_id": null,
+   "vessel_local_id": null,
+   "date_depart": "1861-01-09",
+   "date_arrive": null,
+   "date_precision": "day",
+   "from_local_id": "L5",
+   "to_local_id": "L7",
+   "waypoints_local_ids": [],
+   "mode": "march",
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "take Fort Caswell",
+   "ordered_by_local_id": null,
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 515,
+     "or_page": 475,
+     "doc_local_id": "D4"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "M2",
+   "mover_type": "unit",
+   "unit_local_id": "U5",
+   "person_local_id": null,
+   "vessel_local_id": null,
+   "date_depart": "1860-11",
+   "date_arrive": null,
+   "date_precision": "month",
+   "from_local_id": "L15",
+   "to_local_id": "L10",
+   "waypoints_local_ids": [],
+   "mode": null,
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "take post at N.C. Arsenal",
+   "ordered_by_local_id": null,
+   "order_doc_local_id": "D23",
+   "src": [
+    {
+     "pdf_page": 524,
+     "or_page": 484,
+     "doc_local_id": "D23"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "M3",
+   "mover_type": "unit",
+   "unit_local_id": "U5",
+   "person_local_id": "P14",
+   "vessel_local_id": null,
+   "date_depart": "1861-04-27",
+   "date_arrive": "1861-04-28",
+   "date_precision": "day",
+   "from_local_id": "L10",
+   "to_local_id": "L8",
+   "waypoints_local_ids": [],
+   "mode": null,
+   "carried_by_vessel_local_id": null,
+   "strength_moving": 42,
+   "purpose": "withdrawal after surrender",
+   "ordered_by_local_id": null,
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 519,
+     "or_page": 480,
+     "doc_local_id": "D13"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "M4",
+   "mover_type": "unit",
+   "unit_local_id": "U5",
+   "person_local_id": "P14",
+   "vessel_local_id": "V1",
+   "date_depart": "1861-04-28",
+   "date_arrive": "1861-05-07",
+   "date_precision": "day",
+   "from_local_id": "L8",
+   "to_local_id": "L15",
+   "waypoints_local_ids": [],
+   "mode": "sailing",
+   "carried_by_vessel_local_id": "V1",
+   "strength_moving": null,
+   "purpose": "withdrawal to northern post",
+   "ordered_by_local_id": "P11",
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 519,
+     "or_page": 480,
+     "doc_local_id": "D13"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "M5",
+   "mover_type": "person",
+   "unit_local_id": null,
+   "person_local_id": "P14",
+   "vessel_local_id": null,
+   "date_depart": "1861-04-23",
+   "date_arrive": null,
+   "date_precision": "day",
+   "from_local_id": "L10",
+   "to_local_id": "L8",
+   "waypoints_local_ids": [],
+   "mode": null,
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "procure transportation",
+   "ordered_by_local_id": "P11",
+   "order_doc_local_id": "D11",
+   "src": [
+    {
+     "pdf_page": 518,
+     "or_page": 478,
+     "doc_local_id": "D11"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "M6",
+   "mover_type": "person",
+   "unit_local_id": null,
+   "person_local_id": "P10",
+   "vessel_local_id": null,
+   "date_depart": null,
+   "date_arrive": "1861-05-18",
+   "date_precision": "approx",
+   "from_local_id": "L7",
+   "to_local_id": "L16",
+   "waypoints_local_ids": [],
+   "mode": null,
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "fort keeper forced out, arrived New York",
+   "ordered_by_local_id": null,
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 516,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "M7",
+   "mover_type": "person",
+   "unit_local_id": null,
+   "person_local_id": "P30c",
+   "vessel_local_id": null,
+   "date_depart": "1861-04-26",
+   "date_arrive": null,
+   "date_precision": "day",
+   "from_local_id": "L17",
+   "to_local_id": "L8",
+   "waypoints_local_ids": [],
+   "mode": null,
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "take command of coast defenses",
+   "ordered_by_local_id": "P16",
+   "order_doc_local_id": "D36",
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D36"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "M8",
+   "mover_type": "unit",
+   "unit_local_id": "U16",
+   "person_local_id": null,
+   "vessel_local_id": null,
+   "date_depart": "1861-05-17",
+   "date_arrive": null,
+   "date_precision": "day",
+   "from_local_id": null,
+   "to_local_id": "L4",
+   "waypoints_local_ids": [],
+   "mode": "rail",
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "two regiments en route to Richmond",
+   "ordered_by_local_id": "P16",
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 488,
+     "doc_local_id": "D40"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "M9",
+   "mover_type": "unit",
+   "unit_local_id": "U7",
+   "person_local_id": "P33",
+   "vessel_local_id": null,
+   "date_depart": "1861-01-13",
+   "date_arrive": null,
+   "date_precision": "day",
+   "from_local_id": "L47",
+   "to_local_id": "L31",
+   "waypoints_local_ids": [],
+   "mode": "steamer",
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "withdrawal by river transport",
+   "ordered_by_local_id": "P36",
+   "order_doc_local_id": "D46",
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D44"
+    },
+    {
+     "pdf_page": 535,
+     "or_page": 495,
+     "doc_local_id": "D55"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "M10",
+   "mover_type": "detachment",
+   "unit_local_id": "U10",
+   "person_local_id": "P40",
+   "vessel_local_id": "V2",
+   "date_depart": "1861-01-10",
+   "date_arrive": "1861-01-10",
+   "date_precision": "day",
+   "from_local_id": "L30",
+   "to_local_id": "L26",
+   "waypoints_local_ids": [],
+   "mode": "steamer",
+   "carried_by_vessel_local_id": "V2",
+   "strength_moving": null,
+   "purpose": "seize Forts Jackson and St. Philip",
+   "ordered_by_local_id": "P36",
+   "order_doc_local_id": "D49",
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D49"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "M11",
+   "mover_type": "person",
+   "unit_local_id": null,
+   "person_local_id": "P50",
+   "vessel_local_id": null,
+   "date_depart": "1861-02-09",
+   "date_arrive": null,
+   "date_precision": "day",
+   "from_local_id": "L30",
+   "to_local_id": "L36",
+   "waypoints_local_ids": [],
+   "mode": null,
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "ordered to Key West",
+   "ordered_by_local_id": "P9",
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 541,
+     "or_page": 500,
+     "doc_local_id": "D68"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "M12",
+   "mover_type": "person",
+   "unit_local_id": null,
+   "person_local_id": "P42",
+   "vessel_local_id": null,
+   "date_depart": "1861-01-31",
+   "date_arrive": null,
+   "date_precision": "day",
+   "from_local_id": "L29",
+   "to_local_id": "L32",
+   "waypoints_local_ids": [],
+   "mode": null,
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "requested leave",
+   "ordered_by_local_id": null,
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 532,
+     "or_page": 492,
+     "doc_local_id": "D50"
+    }
+   ],
+   "confidence": "low"
+  }
+ ],
+ "strength_returns": [
+  {
+   "unit_local_id": "U5",
+   "date": "1861-04-22",
+   "loc_local_id": "L10",
+   "officers_present": null,
+   "enlisted_present": null,
+   "present_for_duty": 42,
+   "aggregate_present": null,
+   "aggregate_present_absent": null,
+   "guns": null,
+   "notes": "effective muskets",
+   "src": [
+    {
+     "pdf_page": 518,
+     "or_page": 478,
+     "doc_local_id": "D11"
+    },
+    {
+     "pdf_page": 519,
+     "or_page": 480,
+     "doc_local_id": "D13"
+    }
+   ]
+  },
+  {
+   "unit_local_id": "U4",
+   "date": "1861-04-22",
+   "loc_local_id": "L10",
+   "officers_present": null,
+   "enlisted_present": 1050,
+   "present_for_duty": null,
+   "aggregate_present": null,
+   "aggregate_present_absent": null,
+   "guns": null,
+   "notes": "rank and file; 'several pieces of field artillery' per De Lagnel",
+   "src": [
+    {
+     "pdf_page": 518,
+     "or_page": 478,
+     "doc_local_id": "D11"
+    }
+   ]
+  },
+  {
+   "unit_local_id": "U9",
+   "date": "1861-01-11",
+   "loc_local_id": "L25",
+   "officers_present": null,
+   "enlisted_present": null,
+   "present_for_duty": null,
+   "aggregate_present": 600,
+   "aggregate_present_absent": null,
+   "guns": null,
+   "notes": "men supporting governor's demand",
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D46"
+    }
+   ]
+  }
+ ],
+ "vessels": [
+  {
+   "local_id": "V1",
+   "name_raw": "schooner Charles Dennis",
+   "name_normalized": "Charles Dennis",
+   "vessel_type": "schooner",
+   "service": "US_Army_chartered",
+   "guns": null,
+   "tonnage": null,
+   "commanders": [],
+   "fate": null,
+   "src": [
+    {
+     "pdf_page": 519,
+     "or_page": 480,
+     "doc_local_id": "D13"
+    }
+   ]
+  },
+  {
+   "local_id": "V2",
+   "name_raw": "steamboat Yankee",
+   "name_normalized": "Yankee",
+   "vessel_type": "steamer",
+   "service": "other",
+   "guns": null,
+   "tonnage": null,
+   "commanders": [],
+   "fate": null,
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D49"
+    }
+   ]
+  },
+  {
+   "local_id": "V3",
+   "name_raw": "the revenue cutter",
+   "name_normalized": "(unnamed revenue cutter, rumored)",
+   "vessel_type": "revenue_cutter",
+   "service": "US_Revenue",
+   "guns": null,
+   "tonnage": null,
+   "commanders": [],
+   "fate": null,
+   "src": [
+    {
+     "pdf_page": 515,
+     "or_page": 475,
+     "doc_local_id": "D5"
+    }
+   ]
+  },
+  {
+   "local_id": "V4",
+   "name_raw": "the schooner that runs between here and Wilmington",
+   "name_normalized": "(unnamed Smithville-Wilmington packet schooner)",
+   "vessel_type": "schooner",
+   "service": "merchant",
+   "guns": null,
+   "tonnage": null,
+   "commanders": [],
+   "fate": "chartered by passengers to prevent Reilly's passage",
+   "src": [
+    {
+     "pdf_page": 515,
+     "or_page": 475,
+     "doc_local_id": "D5"
+    }
+   ]
+  },
+  {
+   "local_id": "V5",
+   "name_raw": "A schooner was sunk in the new inlet",
+   "name_normalized": "(unnamed schooner sunk in New Inlet)",
+   "vessel_type": "schooner",
+   "service": "other",
+   "guns": null,
+   "tonnage": null,
+   "commanders": [],
+   "fate": "scuttled as obstruction",
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ]
+  },
+  {
+   "local_id": "V6",
+   "name_raw": "Ships of war ... near the Cape Fear",
+   "name_normalized": "(unidentified U.S. warships off Cape Fear)",
+   "vessel_type": "other",
+   "service": "USN",
+   "guns": null,
+   "tonnage": null,
+   "commanders": [],
+   "fate": null,
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D39"
+    }
+   ]
+  },
+  {
+   "local_id": "V7",
+   "name_raw": "light steamers for North Carolina sounds",
+   "name_normalized": "(light steamers reportedly prepared in New York)",
+   "vessel_type": "steamer",
+   "service": "USN",
+   "guns": null,
+   "tonnage": null,
+   "commanders": [],
+   "fate": null,
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D37"
+    }
+   ]
+  }
+ ],
+ "naval_events": [
+  {
+   "local_id": "N1",
+   "name_normalized": "Obstruction of New Inlet, Cape Fear",
+   "action_type": "scuttled",
+   "date_start": "1861-05",
+   "date_end": null,
+   "vessel_local_ids": [
+    "V5"
+   ],
+   "location_local_ids": [
+    "L13"
+   ],
+   "side_acting": "STATE-NC",
+   "shots": null,
+   "damage": "channel not completely obstructed",
+   "casualties": null,
+   "linked_event_local_id": "E4",
+   "summary": "Schooner sunk to obstruct channel; vessels still pass.",
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "N2",
+   "name_normalized": "U.S. warships hovering off Cape Fear",
+   "action_type": "reconnaissance",
+   "date_start": "1861-05-01",
+   "date_end": null,
+   "vessel_local_ids": [
+    "V6"
+   ],
+   "location_local_ids": [
+    "L14"
+   ],
+   "side_acting": "USA",
+   "shots": null,
+   "damage": null,
+   "casualties": null,
+   "linked_event_local_id": null,
+   "summary": "Ellis reports ships of war hovering on coast near Cape Fear, design unknown.",
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D39"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "N3",
+   "name_normalized": "Rumored Gulf squadron surprise",
+   "action_type": "other",
+   "date_start": "1861-01-10",
+   "date_end": null,
+   "vessel_local_ids": [],
+   "location_local_ids": [
+    "L30"
+   ],
+   "side_acting": "USA",
+   "shots": null,
+   "damage": null,
+   "casualties": null,
+   "linked_event_local_id": null,
+   "summary": "Benjamin and Slidell fear surprise from Gulf squadron.",
+   "src": [
+    {
+     "pdf_page": 536,
+     "or_page": 496,
+     "doc_local_id": "D56"
+    }
+   ],
+   "confidence": "low"
+  }
+ ],
+ "vessel_movements": [
+  {
+   "vessel_local_id": "V1",
+   "date_depart": "1861-04-28",
+   "date_arrive": "1861-05-07",
+   "from_local_id": "L8",
+   "to_local_id": "L15",
+   "cargo_or_troops": "Company D, 2nd U.S. Artillery",
+   "unit_local_ids": [
+    "U5"
+   ],
+   "orders_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 519,
+     "or_page": 480,
+     "doc_local_id": "D13"
+    }
+   ]
+  },
+  {
+   "vessel_local_id": "V2",
+   "date_depart": "1861-01-10",
+   "date_arrive": "1861-01-10",
+   "from_local_id": "L30",
+   "to_local_id": "L26",
+   "cargo_or_troops": "Theard's Louisiana militia detachment",
+   "unit_local_ids": [
+    "U10",
+    "U11"
+   ],
+   "orders_doc_local_id": "D49",
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D49"
+    }
+   ]
+  }
+ ],
+ "naval_facilities": [
+  {
+   "location_local_id": "L12",
+   "facility_type": "lightship",
+   "action": "removed",
+   "date": "1861-05",
+   "side": "STATE-NC",
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ]
+  },
+  {
+   "location_local_id": "L14",
+   "facility_type": "lighthouse",
+   "action": "extinguished",
+   "date": "1861-05",
+   "side": "STATE-NC",
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ]
+  },
+  {
+   "location_local_id": "L13",
+   "facility_type": "obstruction",
+   "action": "sunk",
+   "date": "1861-05",
+   "side": "STATE-NC",
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ]
+  },
+  {
+   "location_local_id": "L7",
+   "facility_type": "wharf",
+   "action": "built",
+   "date": "1861-05",
+   "side": "STATE-NC",
+   "src": [
+    {
+     "pdf_page": 516,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ]
+  },
+  {
+   "location_local_id": "L24",
+   "facility_type": "navy_yard",
+   "action": "other",
+   "date": "1861-04-29",
+   "side": "STATE-VA",
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D37"
+    }
+   ]
+  },
+  {
+   "location_local_id": "L39",
+   "facility_type": "obstruction",
+   "action": "other",
+   "date": "1861-02-13",
+   "side": "STATE-LA",
+   "src": [
+    {
+     "pdf_page": 541,
+     "or_page": 501,
+     "doc_local_id": "D69"
+    }
+   ]
+  }
+ ],
+ "negotiations": [
+  {
+   "local_id": "G1",
+   "title": "Fayetteville Arsenal surrender terms",
+   "date_start": "1861-04-22",
+   "date_end": "1861-04-22",
+   "parties_local_ids": [
+    "P11",
+    "P13",
+    "P16",
+    "P20"
+   ],
+   "sides": [
+    "USA",
+    "STATE-NC"
+   ],
+   "type": "terms",
+   "terms": "8 articles (see E5)",
+   "outcome": "Accepted; withdrawal Apr 27",
+   "src": [
+    {
+     "pdf_page": 518,
+     "or_page": 479,
+     "doc_local_id": "D12"
+    }
+   ]
+  },
+  {
+   "local_id": "G2",
+   "title": "Baton Rouge summons and articles of agreement",
+   "date_start": "1861-01-10",
+   "date_end": "1861-01-11",
+   "parties_local_ids": [
+    "P36",
+    "P33",
+    "P34",
+    "P35"
+   ],
+   "sides": [
+    "USA",
+    "STATE-LA"
+   ],
+   "type": "demand",
+   "terms": "see E8",
+   "outcome": "Surrender",
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D45"
+    },
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D46"
+    }
+   ]
+  },
+  {
+   "local_id": "G3",
+   "title": "Ellis-Buchanan correspondence on garrisoning N.C. forts",
+   "date_start": "1861-01-10",
+   "date_end": "1861-01-15",
+   "parties_local_ids": [
+    "P16",
+    "P13",
+    "P24",
+    "P25",
+    "P26"
+   ],
+   "sides": [
+    "STATE-NC",
+    "USA"
+   ],
+   "type": "correspondence",
+   "terms": "Asks assurance no troops before Mar 4",
+   "outcome": "No present intent to garrison; would defend if assailed",
+   "src": [
+    {
+     "pdf_page": 524,
+     "or_page": 484,
+     "doc_local_id": "D24"
+    },
+    {
+     "pdf_page": 524,
+     "or_page": 484,
+     "doc_local_id": "D25"
+    },
+    {
+     "pdf_page": 525,
+     "or_page": 485,
+     "doc_local_id": "D26"
+    }
+   ]
+  },
+  {
+   "local_id": "G4",
+   "title": "Fayetteville troops dispute",
+   "date_start": "1860-10-20",
+   "date_end": "1860-11-22",
+   "parties_local_ids": [
+    "P19",
+    "P20",
+    "P17",
+    "P16",
+    "P5",
+    "P24"
+   ],
+   "sides": [
+    "CIVILIAN",
+    "USA",
+    "STATE-NC"
+   ],
+   "type": "correspondence",
+   "terms": "Request for guard / removal",
+   "outcome": "Troops sent; Floyd offers removal",
+   "src": [
+    {
+     "pdf_page": 521,
+     "or_page": 481,
+     "doc_local_id": "D14"
+    },
+    {
+     "pdf_page": 521,
+     "or_page": 481,
+     "doc_local_id": "D16"
+    }
+   ]
+  },
+  {
+   "local_id": "G5",
+   "title": "New Orleans property demands",
+   "date_start": "1861-01-28",
+   "date_end": "1861-02-18",
+   "parties_local_ids": [
+    "P41",
+    "P44",
+    "P52",
+    "P50",
+    "P26",
+    "P36"
+   ],
+   "sides": [
+    "STATE-LA",
+    "USA"
+   ],
+   "type": "demand",
+   "terms": "Surrender property for receipts",
+   "outcome": "Yielded under protest; Holt protest",
+   "src": [
+    {
+     "pdf_page": 533,
+     "or_page": 493,
+     "doc_local_id": "D53"
+    },
+    {
+     "pdf_page": 540,
+     "or_page": 499,
+     "doc_local_id": "D67"
+    }
+   ]
+  }
+ ],
+ "orders": [
+  {
+   "doc_local_id": "D23",
+   "issued_by_local_id": "P5",
+   "issued_to_local_id": "P24",
+   "date_issued": "1860-11-01",
+   "date_received": null,
+   "directive_summary": "Company of 2nd Artillery at Fort Hamilton to Fayetteville arsenal",
+   "executed": "yes",
+   "src": [
+    {
+     "pdf_page": 524,
+     "or_page": 484,
+     "doc_local_id": "D23"
+    }
+   ]
+  },
+  {
+   "doc_local_id": "D49",
+   "issued_by_local_id": "P36",
+   "issued_to_local_id": "P40",
+   "date_issued": "1861-01-10",
+   "date_received": null,
+   "directive_summary": "Seize Forts St. Philip and Jackson via steamboat Yankee",
+   "executed": "yes",
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D49"
+    }
+   ]
+  },
+  {
+   "doc_local_id": "D11",
+   "issued_by_local_id": "P11",
+   "issued_to_local_id": "P14",
+   "date_issued": "1861-04-23",
+   "date_received": null,
+   "directive_summary": "De Lagnel to Wilmington to procure transportation",
+   "executed": "yes",
+   "src": [
+    {
+     "pdf_page": 518,
+     "or_page": 478,
+     "doc_local_id": "D11"
+    }
+   ]
+  },
+  {
+   "doc_local_id": "D25",
+   "issued_by_local_id": "P16",
+   "issued_to_local_id": null,
+   "date_issued": "1861-01-12",
+   "date_received": null,
+   "directive_summary": "Military order requiring Forts Johnston and Caswell restored to U.S.",
+   "executed": "yes",
+   "src": [
+    {
+     "pdf_page": 524,
+     "or_page": 484,
+     "doc_local_id": "D25"
+    }
+   ]
+  },
+  {
+   "doc_local_id": "D36",
+   "issued_by_local_id": "P16",
+   "issued_to_local_id": "P30c",
+   "date_issued": "1861-04-26",
+   "date_received": null,
+   "directive_summary": "Holmes to take command of coast defenses",
+   "executed": "yes",
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D36"
+    }
+   ]
+  },
+  {
+   "doc_local_id": "D41",
+   "issued_by_local_id": "P1",
+   "issued_to_local_id": "P16",
+   "date_issued": "1861-05-17",
+   "date_received": null,
+   "directive_summary": "Order four N.C. regiments to Richmond",
+   "executed": "unknown",
+   "src": [
+    {
+     "pdf_page": 529,
+     "or_page": 488,
+     "doc_local_id": "D41"
+    }
+   ]
+  },
+  {
+   "doc_local_id": "D29",
+   "issued_by_local_id": "P1",
+   "issued_to_local_id": "P16",
+   "date_issued": "1861-04-22",
+   "date_received": null,
+   "directive_summary": "Furnish one infantry regiment to rendezvous at Richmond",
+   "executed": "unknown",
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D29"
+    }
+   ]
+  },
+  {
+   "doc_local_id": "D68",
+   "issued_by_local_id": "P9",
+   "issued_to_local_id": "P50",
+   "date_issued": "1861-01-28",
+   "date_received": "1861-02-09",
+   "directive_summary": "McFarland relieved, ordered to Key West; transfer to Beauregard",
+   "executed": "yes",
+   "src": [
+    {
+     "pdf_page": 541,
+     "or_page": 500,
+     "doc_local_id": "D68"
+    }
+   ]
+  },
+  {
+   "doc_local_id": "D61",
+   "issued_by_local_id": null,
+   "issued_to_local_id": "P53",
+   "date_issued": "1861-01-09",
+   "date_received": null,
+   "directive_summary": "War Dept order for Kilburn to resume duties in New Orleans",
+   "executed": "partial",
+   "src": [
+    {
+     "pdf_page": 538,
+     "or_page": 498,
+     "doc_local_id": "D62"
+    }
+   ]
+  }
+ ],
+ "assignments": [
+  {
+   "person_local_id": "P2",
+   "rank": "Colonel",
+   "unit_local_id": null,
+   "role": "commanding",
+   "date_from": "1861-08-19",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D1"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P3b",
+   "rank": "Brigadier-General",
+   "unit_local_id": "U18",
+   "role": "commanding",
+   "date_from": "1861-08-30",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P20",
+   "rank": "Captain",
+   "unit_local_id": "U6",
+   "role": "commanding",
+   "date_from": "1860-10-20",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 522,
+     "or_page": 482,
+     "doc_local_id": "D17"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P11",
+   "rank": "Bvt. Major",
+   "unit_local_id": "U5",
+   "role": "commanding",
+   "date_from": "1861-04-22",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 518,
+     "or_page": 478,
+     "doc_local_id": "D11"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P14",
+   "rank": "First Lieutenant",
+   "unit_local_id": "U5",
+   "role": "commanding",
+   "date_from": "1861-05-07",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 520,
+     "or_page": 480,
+     "doc_local_id": "D13"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P10b",
+   "rank": "Major",
+   "unit_local_id": "U14",
+   "role": "commanding",
+   "date_from": "1861-04-22",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D30"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P30c",
+   "rank": "Colonel",
+   "unit_local_id": "U14",
+   "role": "commanding",
+   "date_from": "1861-04-26",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D36"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P30",
+   "rank": "Brigadier-General",
+   "unit_local_id": "U13",
+   "role": "commanding",
+   "date_from": "1861-04-22",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D30"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P33",
+   "rank": "Bvt. Major",
+   "unit_local_id": "U7",
+   "role": "commanding",
+   "date_from": "1861-01-10",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D44"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P37",
+   "rank": "Lieutenant",
+   "unit_local_id": "U8",
+   "role": "commanding",
+   "date_from": "1861-01-10",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D47"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P40",
+   "rank": "Major",
+   "unit_local_id": "U10",
+   "role": "commanding",
+   "date_from": "1861-01-10",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D48"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P40a",
+   "rank": "Captain",
+   "unit_local_id": "U11",
+   "role": "commanding",
+   "date_from": "1861-01-10",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D49"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P43",
+   "rank": "Lieutenant",
+   "unit_local_id": "U12",
+   "role": "commanding",
+   "date_from": "1861-01-28",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 532,
+     "or_page": 492,
+     "doc_local_id": "D50"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P41",
+   "rank": "Adjutant and Inspector General",
+   "unit_local_id": null,
+   "role": "adjutant",
+   "date_from": "1861-01-10",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 532,
+     "or_page": 491,
+     "doc_local_id": "D49"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P34",
+   "rank": "Colonel",
+   "unit_local_id": null,
+   "role": "aide",
+   "date_from": "1861-01-10",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D44"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P35",
+   "rank": "Colonel",
+   "unit_local_id": null,
+   "role": "aide",
+   "date_from": "1861-01-10",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D44"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P13",
+   "rank": "Aide-de-Camp",
+   "unit_local_id": null,
+   "role": "aide",
+   "date_from": "1861-04-22",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 519,
+     "or_page": 479,
+     "doc_local_id": "D12"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P31",
+   "rank": "Aide-de-Camp",
+   "unit_local_id": null,
+   "role": "aide",
+   "date_from": "1861-04-29",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 528,
+     "or_page": 488,
+     "doc_local_id": "D38"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P15",
+   "rank": "Colonel",
+   "unit_local_id": null,
+   "role": "aide",
+   "date_from": "1861-05-07",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 520,
+     "or_page": 480,
+     "doc_local_id": "D13"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P5",
+   "rank": "Colonel",
+   "unit_local_id": null,
+   "role": "adjutant",
+   "date_from": "1861-01-09",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 515,
+     "or_page": 475,
+     "doc_local_id": "D4"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P12",
+   "rank": "Colonel",
+   "unit_local_id": null,
+   "role": "adjutant",
+   "date_from": "1861-04-23",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 518,
+     "or_page": 478,
+     "doc_local_id": "D11"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P9",
+   "rank": "General",
+   "unit_local_id": null,
+   "role": "engineer",
+   "date_from": "1861-01-12",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 537,
+     "or_page": 496,
+     "doc_local_id": "D58"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P38",
+   "rank": "Colonel",
+   "unit_local_id": null,
+   "role": "ordnance",
+   "date_from": "1861-01-10",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D47"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P44",
+   "rank": "Bvt. Lt. Col.",
+   "unit_local_id": null,
+   "role": "quartermaster",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 532,
+     "or_page": 492,
+     "doc_local_id": "D52"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P53",
+   "rank": "Captain",
+   "unit_local_id": null,
+   "role": "commissary",
+   "date_from": "1861-01-28",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 538,
+     "or_page": 497,
+     "doc_local_id": "D61"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P52",
+   "rank": "Surgeon",
+   "unit_local_id": null,
+   "role": "surgeon",
+   "date_from": "1861-01-28",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 537,
+     "or_page": 497,
+     "doc_local_id": "D59"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P45",
+   "rank": "Major",
+   "unit_local_id": null,
+   "role": "other",
+   "date_from": "1861-02-19",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 533,
+     "or_page": 493,
+     "doc_local_id": "D54"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P46",
+   "rank": "Colonel",
+   "unit_local_id": null,
+   "role": "other",
+   "date_from": "1861-02-19",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 533,
+     "or_page": 493,
+     "doc_local_id": "D54"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P50",
+   "rank": "Bvt. 2nd Lt.",
+   "unit_local_id": null,
+   "role": "engineer",
+   "date_from": "1861-01-12",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 537,
+     "or_page": 497,
+     "doc_local_id": "D58"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P16",
+   "rank": null,
+   "unit_local_id": null,
+   "role": "governor",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 521,
+     "or_page": 481,
+     "doc_local_id": "D14"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P36",
+   "rank": null,
+   "unit_local_id": null,
+   "role": "governor",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 530,
+     "or_page": 490,
+     "doc_local_id": "D45"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P1",
+   "rank": null,
+   "unit_local_id": null,
+   "role": "secretary",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 513,
+     "or_page": 473,
+     "doc_local_id": "D1"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P17",
+   "rank": null,
+   "unit_local_id": null,
+   "role": "secretary",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 521,
+     "or_page": 481,
+     "doc_local_id": "D16"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P26",
+   "rank": null,
+   "unit_local_id": null,
+   "role": "secretary",
+   "date_from": "1861-01-15",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D26"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P28",
+   "rank": null,
+   "unit_local_id": null,
+   "role": "secretary",
+   "date_from": "1861-04-15",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D28"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P4",
+   "rank": "Ordnance Sergeant",
+   "unit_local_id": null,
+   "role": "ordnance",
+   "date_from": "1861-01-09",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 514,
+     "or_page": 474,
+     "doc_local_id": "D4"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P6",
+   "rank": "Ordnance Sergeant",
+   "unit_local_id": null,
+   "role": "ordnance",
+   "date_from": "1861-01-11",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 515,
+     "or_page": 476,
+     "doc_local_id": "D6"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P39",
+   "rank": "Ordnance Sergeant",
+   "unit_local_id": null,
+   "role": "ordnance",
+   "date_from": "1861-01-11",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 531,
+     "or_page": 491,
+     "doc_local_id": "D48"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P42",
+   "rank": "Ordnance Sergeant",
+   "unit_local_id": null,
+   "role": "ordnance",
+   "date_from": "1861-01-31",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 532,
+     "or_page": 492,
+     "doc_local_id": "D50"
+    }
+   ]
+  }
+ ],
+ "defections": [
+  {
+   "person_local_id": "P44",
+   "from_side": "USA",
+   "to_side": "STATE-LA",
+   "resignation_date": "1861-01-28",
+   "new_position": null,
+   "src": [
+    {
+     "pdf_page": 532,
+     "or_page": 492,
+     "doc_local_id": "D52"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P10b",
+   "from_side": "USA",
+   "to_side": "CSA",
+   "resignation_date": null,
+   "new_position": "Major of Engineers, CSA; commanding Cape Fear defenses",
+   "src": [
+    {
+     "pdf_page": 517,
+     "or_page": 477,
+     "doc_local_id": "D9"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P30",
+   "from_side": "USA",
+   "to_side": "CSA",
+   "resignation_date": null,
+   "new_position": "Brigadier-General, Provisional Army",
+   "src": [
+    {
+     "pdf_page": 526,
+     "or_page": 486,
+     "doc_local_id": "D30"
+    }
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "description": "Fort Caswell first seizure date: summary says Jan 10, Reilly says taken Jan 9, Dardingkiller says reoccupied 7 p.m. Jan 10",
+   "pdf_page": 515,
+   "kind": "conflict_in_text"
+  },
+  {
+   "description": "Forts Jackson/St. Philip: summary Jan 11, H. Smith report says 10th instant",
+   "pdf_page": 531,
+   "kind": "conflict_in_text"
+  },
+  {
+   "description": "'Colonel T. THOMAS' likely OCR for L. Thomas (Lorenzo Thomas, AG)",
+   "pdf_page": 518,
+   "kind": "ocr_error"
+  },
+  {
+   "description": "'Governor Ellits' = Governor Ellis",
+   "pdf_page": 518,
+   "kind": "ocr_error"
+  },
+  {
+   "description": "Baton Rouge: Moore message says turned over Jan 11-12, Haskin says surrendered Jan 10 5 p.m.",
+   "pdf_page": 535,
+   "kind": "conflict_in_text"
+  },
+  {
+   "description": "Feb 13 1861 letter to Louisiana Military Board continues beyond chunk; author unknown here",
+   "pdf_page": 541,
+   "kind": "other"
+  },
+  {
+   "description": "Myers endorsement dated Feb 18 printed before Feb 7 Holt letter; date line placement ambiguous",
+   "pdf_page": 540,
+   "kind": "ambiguous"
+  },
+  {
+   "description": "Fort Macon seizure date given as Apr 15 (summary) vs 'about the middle of April' (Foster)",
+   "pdf_page": 516,
+   "kind": "ambiguous"
+  }
+ ]
+}

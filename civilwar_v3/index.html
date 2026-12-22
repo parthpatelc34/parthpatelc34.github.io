@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The war before the war: Official Records, Volume I (1860–1861)</title>
+<meta name="description" content="Every event, officer, unit, movement and ship in Volume I of the Official Records of the War of the Rebellion — Fort Sumter, the seizures of Southern forts, Pensacola, Texas, New Mexico and Arkansas — on a day-by-day map, cited to the printed page.">
+<meta property="og:title" content="The war before the war: Official Records, Volume I">
+<meta property="og:description" content="Fort Sumter and the seizures of 1860–61, extracted from the Official Records into a map and open data.">
+<meta property="og:url" content="https://parthpatelc34.github.io/civilwar_v3/">
+<link rel="canonical" href="https://parthpatelc34.github.io/civilwar_v3/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1320);--ink:light-dark(#141821,#e8ebf1);--mute:light-dark(#5b6372,#9aa3b5);
+--blue:light-dark(#1d3557,#111c30);--blue2:light-dark(#dbe4ef,#1a2740);--land:light-dark(#eef2f7,#1a253b);
+--line:light-dark(#c9d2df,#2e3c58);--lnk:light-dark(#1f4e8c,#9cc0f0);--hl:light-dark(#e09f00,#ffc23d);
+--u:light-dark(#1f5fd1,#6fa1ff);--c:light-dark(#9a6a1c,#d8a957);--red:light-dark(#c1121f,#ff5a5f);
+--cat1:light-dark(#0f766e,#2dd4bf);--cat2:light-dark(#b5179e,#f472d0);--cat3:light-dark(#6d28d9,#a78bfa);
+--cat4:light-dark(#4d7c0f,#a3e635);--cat5:light-dark(#9a3412,#fb923c);--cat6:light-dark(#0e7490,#67e8f9);--neu:light-dark(#4b5568,#a3adbf);
+--card:light-dark(#f7f9fc,#121b2d)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Serif 4",Georgia,serif}
+h1,h2,h3,.ui,button,select,input,th,.tabs,.stat b{font-family:"Libre Franklin",system-ui,sans-serif}
+a{color:var(--lnk);text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
+header{background:var(--blue);color:#fff;padding:28px 24px 18px}
+header .kick{font:700 12px "Libre Franklin";letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+header h1{margin:4px 0 6px;font-size:clamp(26px,4vw,42px);font-weight:800;line-height:1.1}
+header p{margin:0;max-width:820px;opacity:.9}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:16px}
+.stat b{display:block;font-size:24px;font-weight:800}.stat span{font:500 12px "Libre Franklin";opacity:.75;text-transform:uppercase;letter-spacing:.06em}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:2px;background:var(--bg);border-bottom:1px solid var(--line);padding:0 16px;overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--mute);padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--hl)}
+main{padding:16px 20px 40px;max-width:1500px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+#mapwrap{display:grid;grid-template-columns:1fr 380px;gap:16px}
+@media(max-width:1000px){#mapwrap{grid-template-columns:1fr}}
+#map{width:100%;height:auto;display:block;background:var(--bg)}
+.state{fill:var(--land);stroke:var(--line);stroke-width:.6}
+.state.sec{fill:light-dark(#f3ebdc,#2a2416)}
+.ev{stroke:var(--bg);stroke-width:1;cursor:pointer}
+.ev.old{opacity:.35}.ev.sel{stroke:var(--hl);stroke-width:3}
+.mv{fill:none;stroke-width:1.6;opacity:.75;stroke-linecap:round}
+.mv.u{stroke:var(--u)}.mv.c{stroke:var(--c)}.mv.o{stroke:var(--neu)}
+.lbl{font:600 11px "Libre Franklin";fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3;pointer-events:none}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}
+.ctrl input[type=range]{flex:1;min-width:220px;accent-color:var(--hl)}
+.date{font:800 22px "Libre Franklin";min-width:200px}
+button.btn,select,input[type=search]{font-size:14px;padding:6px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+input[type=search]{cursor:text;min-width:240px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 12px "Libre Franklin";color:var(--mute)}
+.legend label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.sw{width:11px;height:11px;border-radius:50%;display:inline-block}
+.ln{width:18px;height:3px;display:inline-block;border-radius:2px}
+#panel{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:16px;max-height:80vh;overflow:auto;position:sticky;top:56px}
+#panel h2{margin:0 0 4px;font-size:21px;line-height:1.2}
+.meta{font:500 13px "Libre Franklin";color:var(--mute)}
+.pill{display:inline-block;font:700 11px "Libre Franklin";text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:10px;background:var(--blue2);color:var(--ink);margin:0 4px 4px 0}
+.pill.u{background:light-dark(#dbe7fb,#18305a)}.pill.c{background:light-dark(#f3e6cf,#3a2d14)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:10px 0}.kv dt{font:700 12px "Libre Franklin";color:var(--mute);text-transform:uppercase;padding-top:2px}.kv dd{margin:0}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.sides>div{padding:8px;border-radius:8px;font-size:14px}
+.sides .u{background:light-dark(#eef3fc,#14223d)}.sides .c{background:light-dark(#faf3e6,#2a2213)}
+.sides h4{margin:0 0 4px;font:800 12px "Libre Franklin";text-transform:uppercase;letter-spacing:.06em}
+ol.phases{padding-left:18px;font-size:14px}ol.phases li{margin-bottom:6px}
+.cite{font:500 12px "Libre Franklin";color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{position:sticky;top:46px;background:var(--bg);text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px 6px;border-bottom:2px solid var(--line);cursor:pointer;white-space:nowrap}
+td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:var(--card)}
+.tblbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.count{font:500 13px "Libre Franklin";color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:1000px){.two{grid-template-columns:1fr}}
+.oob div{padding:3px 0;font-size:14px;border-bottom:1px dotted var(--line)}
+.oob .ech{font:700 10px "Libre Franklin";text-transform:uppercase;color:var(--mute);margin-left:6px}
+.note{font-size:14px;color:var(--mute);max-width:900px}
+.dl a{display:inline-block;margin:4px 10px 4px 0}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(460px,100%);background:var(--bg);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .2s;z-index:20;overflow:auto;padding:18px}
+#drawer.on{transform:none}#drawer .x{float:right}
+footer{padding:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+#tip{position:fixed;pointer-events:none;background:var(--blue);color:#fff;font:500 12px "Libre Franklin";padding:5px 8px;border-radius:5px;display:none;z-index:30;max-width:280px}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">Official Records of the Union and Confederate Armies · Series I · Volume I</div>
+  <h1>The war before the war</h1>
+  <p>From South Carolina's secession to the fall of Fort Sumter and the surrenders in Texas: every event, officer, regiment, march and ship in the first volume of the <i>Official Records</i>, extracted from the text and cited to the printed page, for the Union and the Confederate side.</p>
+  <div class="stats" id="stats"></div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-v="map" class="on">Map</button><button data-v="events">Events</button><button data-v="officers">Officers</button>
+  <button data-v="units">Order of battle</button><button data-v="moves">Movements</button><button data-v="navy">Navy</button>
+  <button data-v="docs">Documents</button><button data-v="data">Data &amp; method</button>
+</nav>
+<main>
+<section class="view on" id="v-map">
+  <div class="ctrl">
+    <button class="btn" id="play">▶ Play</button>
+    <span class="date" id="date"></span>
+    <input type="range" id="slider" min="0" max="1" value="0">
+    <select id="chap"><option value="">All chapters</option></select>
+    <label class="ui" style="font-size:13px"><input type="checkbox" id="showmv" checked> Movements</label>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div id="mapwrap">
+    <svg id="map" viewBox="0 0 975 610" role="img" aria-label="Map of events"></svg>
+    <aside id="panel"><div class="meta">Click a dot on the map, or press Play to watch the crisis unfold. Scroll or pinch to zoom (Charleston Harbor and Pensacola are crowded). Faded dots happened earlier; lines are troop, officer and ship movements under way in the last two weeks.</div><div id="recent"></div></aside>
+  </div>
+</section>
+<section class="view" id="v-events"><div class="tblbar"><input type="search" placeholder="Search events…" data-t="events"><select id="evcat"><option value="">All categories</option></select><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-officers"><div class="tblbar"><input type="search" placeholder="Search people…" data-t="officers"><select id="pside"><option value="">Both sides</option><option value="U">Union</option><option value="C">Confederate / state</option><option value="O">Civilian / other</option></select><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-units"><p class="note">Hierarchy as reconstructed from the reports: departments and districts, posts, regiments, companies and batteries. Commanders are those named in this volume. Click a unit for its record.</p><div class="two"><div><h2>Union</h2><div class="oob" id="oobU"></div></div><div><h2>Confederate &amp; state forces</h2><div class="oob" id="oobC"></div></div></div></section>
+<section class="view" id="v-moves"><div class="tblbar"><input type="search" placeholder="Search movements…" data-t="moves"><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-navy"><div class="two"><div><h2>Ships</h2><div class="tblbar"><input type="search" placeholder="Search ships…" data-t="vessels"><span class="count"></span></div><div class="tw" id="tw-vessels"></div></div><div><h2>Naval events</h2><div class="tblbar"><input type="search" placeholder="Search naval events…" data-t="naval"><span class="count"></span></div><div class="tw" id="tw-naval"></div></div></div></section>
+<section class="view" id="v-docs"><div class="tblbar"><input type="search" placeholder="Search reports, letters, orders…" data-t="docs"><select id="dside"><option value="">All authors</option><option value="U">Union authors</option><option value="C">Confederate / state authors</option></select><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-data">
+  <h2>The data</h2>
+  <p class="note">Everything on this page comes from one source: <i>The War of the Rebellion: A Compilation of the Official Records of the Union and Confederate Armies</i>, Series I, Volume I (Washington, 1880), 691 printed pages in eight chapters. Download the tables and use them freely.</p>
+  <div class="dl" id="dl"></div>
+  <h3>How it was made</h3>
+  <ul class="note">
+    <li>The text of the volume was split into 15 chunks along chapter lines. Two AI agents read each chunk independently and extracted every person, unit, place, event, movement, ship, order and document; a third compared the two against the text, resolved every disagreement (logged in <code>conflicts.csv</code>) and made a further pass for anything both missed.</li>
+    <li>People, units, places and ships were then merged across the whole volume. An event described in several reports — Union and Confederate — is a single row; multi-day events carry their day-by-day phases.</li>
+    <li>Places were geocoded with OpenStreetMap Nominatim, checked against known historic sites, and otherwise placed from historical knowledge or at their parent place; <code>geocode_method</code> and <code>geocode_precision</code> say which.</li>
+    <li>A final QA pass re-checked every 20th row of 13 tables against the page text (98.8% correct after fixes) and checked coverage, dates and geography. Every row cites its printed (<code>src_or_pages</code>) and PDF pages. Read <a href="data/OR_S1V1/reports/qa_report.md">the QA report</a> and <a href="data/OR_S1V1/reports/data_dictionary.md">the data dictionary</a>.</li>
+    <li>Known limits: the brevet flag is under-filled, so some ranks appear to fall; 92 events are non-combat records (ordinances, command changes); 41 cross-references could not be resolved. Machine extraction can err — check the cited page before relying on a fact.</li>
+  </ul>
+</section>
+</main>
+<div id="drawer"><button class="btn x" onclick="closeDrawer()">✕</button><div id="dbody"></div></div>
+<div id="tip"></div>
+<footer>Source: Official Records, Series I, Vol. I (1880). Extraction, map and data by Parth Patel. Earlier versions: <a href="../civilwar_v2/">v2</a> · <a href="../civilwar/">v1</a>.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+const CAT={combat:['Combat','var(--red)'],bloodless_seizure:['Seizure','var(--cat5)'],capitulation:['Surrender','var(--cat2)'],negotiation:['Negotiation','var(--cat3)'],logistical:['Logistics','var(--cat6)'],political:['Political','var(--cat4)'],operation:['Operation','var(--neu)']};
+const SECEDED=['South Carolina','Mississippi','Florida','Alabama','Georgia','Louisiana','Texas','Virginia','Arkansas','North Carolina','Tennessee'];
+let D,proj,days=[],dayIdx=0,timer=null,catOn=new Set(Object.keys(CAT)),sel=null;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sideOf=s=>!s?'O':/^USA$|^USA[^-]|^US_/.test(s)&&!/CSA|STATE/.test(s)?'U':/CSA|STATE/.test(s)?'C':s.startsWith('USA')?'U':'O';
+const sideName={U:'Union',C:'Confederate / state',O:'Other'};
+const fmt=d=>{if(!d)return'';const t=new Date(d+(d.length===7?'-01':'')+'T12:00');return isNaN(t)?d:t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const range=(a,b)=>a&&b&&a!==b?fmt(a)+' – '+fmt(b):fmt(a||b);
+const pages=p=>p?`<span class="cite">OR p. ${esc(String(p).split(';').slice(0,8).join(', '))}</span>`:'';
+const P=id=>D.persons[id],U=id=>D.units[id],L=id=>D.locs[id];
+const lk=(kind,id,label)=>id?`<a onclick="openRec('${kind}','${id}')">${esc(label)}</a>`:esc(label);
+const pl=id=>P(id)?lk('person',id,(P(id).highest_rank_in_volume?P(id).highest_rank_in_volume+' ':'')+P(id).name_normalized):esc(id);
+const ul=id=>U(id)?lk('unit',id,U(id).designation_normalized):esc(id);
+const ll=id=>L(id)?lk('loc',id,L(id).name_normalized):esc(id);
+const evl=id=>{const e=D.byEv[id];return e?lk('event',id,e.name_normalized):esc(id)};
+
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()});
+
+function init(){
+  D.byEv=Object.fromEntries(D.events.map(e=>[e.event_id,e]));
+  D.byDoc=Object.fromEntries(D.docs.map(x=>[x.doc_id,x]));
+  const ps=Object.values(D.persons);
+  $('#stats').innerHTML=[[D.events.length,'events'],[ps.length,'people'],[Object.keys(D.units).length,'units'],[D.moves.length,'movements'],[Object.keys(D.vessels).length,'ships'],[D.docs.length,'documents']].map(([n,l])=>`<div class="stat"><b>${n.toLocaleString()}</b><span>${l}</span></div>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+  buildMap();buildTables();buildOOB();buildDL();
+  window.addEventListener('hashchange',route);route();
+}
+function show(v){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const h=new URLSearchParams(location.hash.slice(1));h.set('tab',v);history.replaceState(null,'','#'+h)}
+function route(){const h=new URLSearchParams(location.hash.slice(1));if(h.get('tab'))show(h.get('tab'));for(const k of['event','person','unit','loc','vessel','naval','doc'])if(h.get(k)){openRec(k,h.get(k),true)}}
+
+/* ---------- map ---------- */
+function buildMap(){
+  const svg=d3.select('#map'),topo=null;
+  fetch('states.json').then(r=>r.json()).then(t=>{
+    const st=topojson.feature(t,t.objects.states);
+    proj=d3.geoAlbersUsa().scale(1250).translate([487,305]);
+    const path=d3.geoPath(proj);
+    svg.insert('g',':first-child').selectAll('path').data(st.features).join('path').attr('class',d=>'state'+(SECEDED.includes(d.properties.name)?' sec':'')).attr('d',path);
+    const z=svg.append('g').attr('id','gz');z.node().appendChild(svg.select('g').node());z.append('g').attr('id','gmv');z.append('g').attr('id','gev');z.append('g').attr('id','glbl');svg.call(d3.zoom().scaleExtent([1,40]).on('zoom',ev=>{z.attr('transform',ev.transform);const k=ev.transform.k;z.selectAll('circle').attr('r',function(){return (+this.dataset.r)/Math.sqrt(k)}).attr('stroke-width',1/k);z.selectAll('.mv').attr('stroke-width',1.6/Math.sqrt(k));z.selectAll('.lbl').attr('font-size',11/Math.sqrt(k)).attr('stroke-width',3/k)}));
+    const lab=[['Charleston',32.78,-79.93],['Pensacola',30.42,-87.21],['San Antonio',29.42,-98.49],['Santa Fe',35.69,-105.94],['Washington',38.9,-77.03],['New Orleans',29.95,-90.07],['Fort Smith',35.39,-94.4]];
+    d3.select('#glbl').selectAll('text').data(lab).join('text').attr('class','lbl').attr('x',d=>(proj([d[2],d[1]])||[0])[0]+6).attr('y',d=>(proj([d[2],d[1]])||[0,0])[1]-6).text(d=>d[0]);
+    drawMap();
+  });
+  // timeline
+  const all=D.events.flatMap(e=>[e.date_start,e.date_end]).concat(D.moves.flatMap(m=>[m.date_depart,m.date_arrive])).filter(x=>x&&x.length===10&&x>='1860-11-01'&&x<='1861-09-30').sort();
+  for(let t=new Date(all[0]+'T12:00');t<=new Date(all.at(-1)+'T12:00');t.setDate(t.getDate()+1))days.push(t.toISOString().slice(0,10));
+  const sl=$('#slider');sl.max=days.length-1;dayIdx=days.indexOf('1861-04-12');if(dayIdx<0)dayIdx=days.length-1;sl.value=dayIdx;
+  sl.oninput=()=>{dayIdx=+sl.value;drawMap()};
+  $('#play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('#play').textContent='▶ Play';return}if(dayIdx>=days.length-1)dayIdx=0;$('#play').textContent='❚❚ Pause';timer=setInterval(()=>{dayIdx++;if(dayIdx>=days.length){clearInterval(timer);timer=null;$('#play').textContent='▶ Play';dayIdx=days.length-1}sl.value=dayIdx;drawMap()},120)};
+  const ch=[...new Set(D.events.map(e=>e.chapter+'|'+(e.chapter_title||'')))].filter(c=>!c.startsWith('undefined')).sort((a,b)=>roman(a)-roman(b));
+  $('#chap').innerHTML+=ch.map(c=>{const[k,t]=c.split('|');return`<option value="${k}">Ch. ${k}: ${esc(t.replace(/\s*\(.*$/,''))}</option>`}).join('');
+  $('#chap').onchange=drawMap;$('#showmv').onchange=drawMap;
+  $('#legend').innerHTML=Object.entries(CAT).map(([k,[n,c]])=>`<label><input type="checkbox" checked data-c="${k}"><span class="sw" style="background:${c}"></span>${n}</label>`).join('')+`<span><span class="ln" style="background:var(--u)"></span> Union move</span><span><span class="ln" style="background:var(--c)"></span> Confederate/state move</span>`;
+  document.querySelectorAll('#legend input').forEach(i=>i.onchange=()=>{i.checked?catOn.add(i.dataset.c):catOn.delete(i.dataset.c);drawMap()});
+}
+function roman(s){return{I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8}[s.split('|')[0]]||9}
+function xy(locId){const l=L(locId);if(!l||l.lat==null||!proj)return null;return proj([l.lon,l.lat])}
+function drawMap(){
+  if(!proj)return;const day=days[dayIdx];$('#date').textContent=fmt(day);
+  const chap=$('#chap').value;
+  const evs=D.events.filter(e=>e.category!=='operation'&&catOn.has(e.category)&&(!chap||e.chapter===chap)&&e.date_start&&e.date_start.slice(0,10)<=day).map(e=>({e,p:xy(e.primary_loc_id||e.locs[0])})).filter(o=>o.p);
+  const recentStart=new Date(day+'T12:00');recentStart.setDate(recentStart.getDate()-14);const rs=recentStart.toISOString().slice(0,10);
+  d3.select('#gev').selectAll('circle').data(evs,o=>o.e.event_id).join('circle').attr('class',o=>'ev'+((o.e.date_end||o.e.date_start)<rs?' old':'')+(sel===o.e.event_id?' sel':''))
+    .attr('cx',o=>o.p[0]+jit(o.e.event_id)).attr('cy',o=>o.p[1]+jit(o.e.event_id+'y')).attr('data-r',o=>o.e.category==='combat'?8:5.5).attr('r',function(o){const k=d3.zoomTransform(document.getElementById('map')).k;return(o.e.category==='combat'?8:5.5)/Math.sqrt(k)}).attr('fill',o=>CAT[o.e.category]?.[1]||'var(--neu)')
+    .on('click',(ev,o)=>{sel=o.e.event_id;showEvent(o.e,$('#panel'));drawMap()}).on('mousemove',(ev,o)=>tip(ev,`<b>${esc(o.e.name_normalized)}</b><br>${range(o.e.date_start,o.e.date_end)}`)).on('mouseleave',()=>tip());
+  const mv=$('#showmv').checked?D.moves.filter(m=>{const a=m.date_depart||m.date_arrive,b=m.date_arrive||m.date_depart;return a&&a.length===10&&a<=day&&(b.length===10?b:a)>=rs}).map(m=>({m,a:xy(m.from_loc_id),b:xy(m.to_loc_id)})).filter(o=>o.a&&o.b&&(o.a[0]!==o.b[0]||o.a[1]!==o.b[1])):[];
+  d3.select('#gmv').selectAll('path').data(mv,o=>o.m.movement_id).join('path').attr('class',o=>'mv '+({U:'u',C:'c'}[sideOf(o.m.side)]||'o'))
+    .attr('d',o=>{const[x1,y1]=o.a,[x2,y2]=o.b,dx=x2-x1,dy=y2-y1,r=Math.hypot(dx,dy)*.8;return`M${x1},${y1}A${r},${r} 0 0,1 ${x2},${y2}`})
+    .on('mousemove',(ev,o)=>tip(ev,moveLabel(o.m))).on('mouseleave',()=>tip()).on('click',(ev,o)=>openRec('move',o.m.movement_id)).style('cursor','pointer');
+  if(!sel){const rec=evs.filter(o=>(o.e.date_end||o.e.date_start)>=rs).sort((a,b)=>b.e.date_start.localeCompare(a.e.date_start)).slice(0,12);
+    $('#recent').innerHTML=rec.length?`<h3 class="ui" style="font-size:14px;margin:14px 0 6px">In the last two weeks</h3>`+rec.map(o=>`<div style="margin-bottom:8px;font-size:14px"><span class="sw" style="background:${CAT[o.e.category][1]}"></span> ${evl(o.e.event_id)}<br><span class="meta">${range(o.e.date_start,o.e.date_end)}</span></div>`).join(''):''}
+}
+function jit(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return((h%7)-3)*1.2}
+function moveLabel(m){const who=m.unit_id?U(m.unit_id)?.designation_normalized:m.person_id?P(m.person_id)?.name_normalized:m.vessel_id?D.vessels[m.vessel_id]?.name_normalized:m.mover_type;return`<b>${esc(who||'')}</b><br>${esc(L(m.from_loc_id)?.name_normalized||'')} → ${esc(L(m.to_loc_id)?.name_normalized||'')}<br>${range(m.date_depart,m.date_arrive)}`}
+function tip(ev,h){const t=$('#tip');if(!ev){t.style.display='none';return}t.innerHTML=h;t.style.display='block';t.style.left=Math.min(ev.clientX+12,innerWidth-290)+'px';t.style.top=(ev.clientY+12)+'px'}
+
+/* ---------- records ---------- */
+function openRec(kind,id,fromRoute){
+  const box=$('#dbody');
+  if(kind==='event'){const e=D.byEv[id];if(!e)return;if($('#v-map').classList.contains('on')){sel=id;showEvent(e,$('#panel'));const i=days.indexOf((e.date_start||'').slice(0,10));if(i>=0&&days[dayIdx]<e.date_start){dayIdx=i;$('#slider').value=i}drawMap();setHash(kind,id);return}showEvent(e,box)}
+  else if(kind==='person')showPerson(id,box);else if(kind==='unit')showUnit(id,box);else if(kind==='loc')showLoc(id,box);
+  else if(kind==='vessel')showVessel(id,box);else if(kind==='naval')showNaval(id,box);else if(kind==='doc')showDoc(id,box);else if(kind==='move')showMove(id,box);
+  $('#drawer').classList.add('on');$('#drawer').scrollTop=0;setHash(kind,id);
+}
+function setHash(k,id){const h=new URLSearchParams(location.hash.slice(1));['event','person','unit','loc','vessel','naval','doc','move'].forEach(x=>h.delete(x));h.set(k,id);history.replaceState(null,'','#'+h)}
+function closeDrawer(){$('#drawer').classList.remove('on');const h=new URLSearchParams(location.hash.slice(1));['person','unit','loc','vessel','naval','doc','move'].forEach(x=>h.delete(x));history.replaceState(null,'','#'+h)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+const kv=rows=>'<dl class="kv">'+rows.filter(r=>r[1]!=null&&r[1]!=='').map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')+'</dl>';
+function cas(e,p){const k=[e[p+'_killed'],e[p+'_wounded'],e[p+'_missing_captured']];return k.some(x=>x)?`Killed ${k[0]||0} · wounded ${k[1]||0} · missing/captured ${k[2]||0}`:''}
+function showEvent(e,box){
+  const parts=D.parts[e.event_id]||[],ph=(D.phases[e.event_id]||[]).sort((a,b)=>(+a.phase_no)-(+b.phase_no));
+  const side=s=>parts.filter(p=>sideOf(p.side)===s).map(p=>(p.unit_id?ul(p.unit_id):pl(p.person_id))+(p.strength?` (${esc(p.strength)})`:'')).join('; ');
+  const kids=D.events.filter(x=>x.parent_event_id===e.event_id);
+  const docs=(e.docs||[]).map(d=>D.byDoc[d]).filter(Boolean);
+  const nc=D.casualties.filter(c=>c.event_id===e.event_id);
+  box.innerHTML=`<span class="pill">${esc(CAT[e.category]?.[0]||e.category)}</span><span class="pill">${esc((e.event_type||'').replace(/_/g,' '))}</span>
+  <h2>${esc(e.name_normalized)}</h2><div class="meta">${range(e.date_start,e.date_end)}${e.duration_days>1?` · ${e.duration_days} days`:''} · ${(e.locs||[]).slice(0,4).map(ll).join(', ')}${(e.locs||[]).length>4?` <span>+${e.locs.length-4} more</span>`:''}</div>
+  ${accounts(e.summary)}
+  ${kv([['Result',esc((e.result||'').split('||')[0])],['Terms',esc(e.terms_of_surrender)],['Times',esc(e.time_notes)],['Campaign',esc(e.campaign)],['Part of',e.parent_event_id?evl(e.parent_event_id):'']])}
+  <div class="sides"><div class="u"><h4>Union</h4>${(e.uc||[]).map(pl).join(', ')||'<span class="meta">No commander recorded</span>'}${e.usa_strength?`<div><b>Strength:</b> ${esc(e.usa_strength)}</div>`:''}${cas(e,'usa')?`<div>${cas(e,'usa')}</div>`:''}${side('U')?`<div class="meta" style="margin-top:4px">${side('U')}</div>`:''}</div>
+  <div class="c"><h4>${esc(e.opp_side&&!/CSA/.test(e.opp_side)?e.opp_side.replace('STATE-','State: '):'Confederate / state')}</h4>${(e.oc||[]).map(pl).join(', ')||'<span class="meta">No commander recorded</span>'}${e.opp_strength?`<div><b>Strength:</b> ${esc(e.opp_strength)}</div>`:''}${cas(e,'opp')?`<div>${cas(e,'opp')}</div>`:''}${side('C')?`<div class="meta" style="margin-top:4px">${side('C')}</div>`:''}</div></div>
+  ${e.casualty_notes?`<p class="meta">${esc(e.casualty_notes)}</p>`:''}
+  ${nc.length?`<h3 class="ui" style="font-size:14px">Named casualties</h3><ul style="font-size:14px">${nc.map(c=>`<li>${c.person_id?pl(c.person_id):esc(c.name_raw)} — ${esc(c.type)}${c.circumstances?': '+esc(c.circumstances):''}</li>`).join('')}</ul>`:''}
+  ${ph.length?`<h3 class="ui" style="font-size:14px">Day by day</h3><ol class="phases">${ph.map(p=>`<li><b>${fmt(p.date)}${p.time?' '+esc(p.time):''}</b> ${esc(p.description)} ${pages(p.src_or_pages)}</li>`).join('')}</ol>`:''}
+  ${kids.length?`<h3 class="ui" style="font-size:14px">Events within</h3><ul style="font-size:14px">${kids.sort((a,b)=>(a.date_start||'').localeCompare(b.date_start||'')).map(k=>`<li>${evl(k.event_id)} <span class="meta">${range(k.date_start,k.date_end)}</span></li>`).join('')}</ul>`:''}
+  ${docs.length?`<h3 class="ui" style="font-size:14px">Reports and letters (${docs.length})</h3><ul style="font-size:14px">${docs.slice(0,25).map(x=>`<li>${lk('doc',x.doc_id,(x.title_or_heading||x.doc_type))} <span class="meta">${fmt(x.date_written)}</span></li>`).join('')}</ul>`:''}
+  <p>${pages(e.src_or_pages)} · ${e.source_count||0} sources · confidence ${esc(e.confidence||'')}</p>`;
+}
+function accounts(s){const a=String(s||'').split('||').map(x=>x.trim()).filter(Boolean);if(!a.length)return'';return`<p>${esc(a[0])}</p>`+(a.length>1?`<details><summary class="meta" style="cursor:pointer">${a.length-1} more account${a.length>2?'s':''} from other reports</summary>${a.slice(1).map(x=>`<p style="font-size:14px">${esc(x)}</p>`).join('')}</details>`:'')}
+function showPerson(id,box){
+  const p=P(id);if(!p)return;const s=(D.service[id]||[]).sort((a,b)=>(a.date_from||'9').localeCompare(b.date_from||'9'));
+  const evs=D.events.filter(e=>(e.uc||[]).includes(id)||(e.oc||[]).includes(id)||(D.parts[e.event_id]||[]).some(x=>x.person_id===id));
+  const docs=D.docs.filter(d=>d.author_person_id===id||d.recipient_person_id===id);
+  const mv=D.moves.filter(m=>m.person_id===id);
+  box.innerHTML=`<span class="pill ${sideOf(p.side).toLowerCase()}">${esc(p.sides_over_time||p.side)}</span><span class="pill">${esc(p.branch||'')}</span><h2>${esc(p.name_normalized)}</h2>
+  <div class="meta">${esc(p.highest_rank_in_volume||'')}${p.civil_office?' · '+esc(p.civil_office):''}</div>
+  ${kv([['Background',esc(p.west_point_or_background)],['Notes',esc(p.notes)]])}
+  ${s.length?`<h3 class="ui" style="font-size:14px">Ranks and posts in this volume</h3><table><tr><th>Date</th><th>Rank</th><th>Post</th></tr>${s.map(r=>`<tr><td>${fmt(r.date_from)}</td><td>${esc(r.rank)}${r.brevet==='True'||r.brevet==='1'?' (bvt.)':''}</td><td>${r.unit_id?ul(r.unit_id):esc(r.unit_text||'')}${r.role?' · '+esc(r.role):''}</td></tr>`).join('')}</table>`:''}
+  ${evs.length?`<h3 class="ui" style="font-size:14px">Events</h3><ul style="font-size:14px">${evs.map(e=>`<li>${evl(e.event_id)} <span class="meta">${range(e.date_start,e.date_end)}</span></li>`).join('')}</ul>`:''}
+  ${mv.length?`<h3 class="ui" style="font-size:14px">Journeys</h3><ul style="font-size:14px">${mv.map(m=>`<li>${ll(m.from_loc_id)} → ${ll(m.to_loc_id)} <span class="meta">${range(m.date_depart,m.date_arrive)}</span></li>`).join('')}</ul>`:''}
+  ${docs.length?`<h3 class="ui" style="font-size:14px">Wrote or received (${docs.length})</h3><ul style="font-size:14px">${docs.slice(0,40).map(x=>`<li>${lk('doc',x.doc_id,x.title_or_heading||x.doc_type)} <span class="meta">${fmt(x.date_written)}</span></li>`).join('')}</ul>`:''}
+  <p>${pages(p.src_or_pages)}</p>`;
+}
+function showUnit(id,box){
+  const u=U(id);if(!u)return;const kids=Object.entries(D.units).filter(([k,v])=>v.parent_unit_id===id);
+  const mv=D.moves.filter(m=>m.unit_id===id);const evs=D.events.filter(e=>(D.parts[e.event_id]||[]).some(x=>x.unit_id===id));
+  const cmd=Object.entries(D.service).flatMap(([pid,rs])=>rs.filter(r=>r.unit_id===id&&/command/i.test(r.role||'')).map(r=>({pid,...r})));
+  box.innerHTML=`<span class="pill ${sideOf(u.side).toLowerCase()}">${esc(u.side)}</span><span class="pill">${esc(u.echelon||'')}</span><span class="pill">${esc(u.branch||'')}</span><h2>${esc(u.designation_normalized)}</h2>
+  ${kv([['Part of',u.parent_unit_id?ul(u.parent_unit_id):''],['State',esc(u.state)],['Type',esc(u.regular_or_militia)],['Seen',range(u.date_first_seen,u.date_last_seen)],['Fate',esc(u.fate)]])}
+  ${cmd.length?`<h3 class="ui" style="font-size:14px">Commanders</h3><ul style="font-size:14px">${cmd.map(c=>`<li>${pl(c.pid)} <span class="meta">${range(c.date_from,c.date_to)}</span></li>`).join('')}</ul>`:''}
+  ${kids.length?`<h3 class="ui" style="font-size:14px">Subordinate units</h3><ul style="font-size:14px">${kids.map(([k])=>`<li>${ul(k)}</li>`).join('')}</ul>`:''}
+  ${evs.length?`<h3 class="ui" style="font-size:14px">Events</h3><ul style="font-size:14px">${evs.map(e=>`<li>${evl(e.event_id)} <span class="meta">${range(e.date_start,e.date_end)}</span></li>`).join('')}</ul>`:''}
+  ${mv.length?`<h3 class="ui" style="font-size:14px">Movements</h3><ul style="font-size:14px">${mv.sort((a,b)=>(a.date_depart||'').localeCompare(b.date_depart||'')).map(m=>`<li>${ll(m.from_loc_id)} → ${ll(m.to_loc_id)} <span class="meta">${range(m.date_depart,m.date_arrive)}${m.mode?' · '+esc(m.mode):''}</span></li>`).join('')}</ul>`:''}
+  <p>${pages(u.src_or_pages)}</p>`;
+}
+function showLoc(id,box){
+  const l=L(id);if(!l)return;const evs=D.events.filter(e=>(e.locs||[]).includes(id));const sub=Object.entries(D.locs).filter(([k,v])=>v.parent_loc_id===id);
+  box.innerHTML=`<span class="pill">${esc(l.loc_type||'')}</span><h2>${esc(l.name_normalized)}</h2>
+  ${kv([['State (1861)',esc(l.state_1861)],['State today',esc(l.state_modern)],['Within',l.parent_loc_id?ll(l.parent_loc_id):''],['Coordinates',l.lat!=null?`${l.lat}, ${l.lon} <span class="meta">(${esc(l.geocode_method)}, ${esc(l.geocode_precision)})</span>`:'']])}
+  ${sub.length?`<h3 class="ui" style="font-size:14px">Places within</h3><p style="font-size:14px">${sub.map(([k])=>ll(k)).join(', ')}</p>`:''}
+  ${evs.length?`<h3 class="ui" style="font-size:14px">Events here</h3><ul style="font-size:14px">${evs.map(e=>`<li>${evl(e.event_id)} <span class="meta">${range(e.date_start,e.date_end)}</span></li>`).join('')}</ul>`:''}`;
+}
+function showVessel(id,box){
+  const v=D.vessels[id];if(!v)return;const ne=D.naval.filter(n=>n.vessels.includes(id));const mv=D.moves.filter(m=>m.vessel_id===id);
+  box.innerHTML=`<span class="pill ${sideOf(v.side).toLowerCase()}">${esc(v.side||'')}</span><span class="pill">${esc((v.vessel_type||'').replace(/_/g,' '))}</span><h2>${esc(v.name_normalized)}</h2>
+  ${kv([['Service',esc(v.service)],['Guns',esc(v.guns)],['Tonnage',esc(v.tonnage)],['Fate',esc(v.fate_in_volume)],['Notes',esc(v.notes)]])}
+  ${ne.length?`<h3 class="ui" style="font-size:14px">Naval events</h3><ul style="font-size:14px">${ne.map(n=>`<li>${lk('naval',n.naval_event_id,n.name_normalized)} <span class="meta">${range(n.date_start,n.date_end)}</span></li>`).join('')}</ul>`:''}
+  ${mv.length?`<h3 class="ui" style="font-size:14px">Voyages</h3><ul style="font-size:14px">${mv.map(m=>`<li>${ll(m.from_loc_id)} → ${ll(m.to_loc_id)} <span class="meta">${range(m.date_depart,m.date_arrive)}</span></li>`).join('')}</ul>`:''}
+  <p>${pages(v.src_or_pages)}</p>`;
+}
+function showNaval(id,box){
+  const n=D.naval.find(x=>x.naval_event_id===id);if(!n)return;
+  box.innerHTML=`<span class="pill">${esc((n.action_type||'').replace(/_/g,' '))}</span><h2>${esc(n.name_normalized)}</h2><div class="meta">${range(n.date_start,n.date_end)} · ${n.locs.map(ll).join(', ')}</div>${accounts(n.summary)}
+  ${kv([['Ships',n.vessels.map(v=>D.vessels[v]?lk('vessel',v,D.vessels[v].name_normalized):esc(v)).join(', ')],['Acting side',esc(n.side_acting)],['Shots',esc(n.shots)],['Damage',esc(n.damage)],['Casualties',esc(n.casualties)],['Related',n.links.map(evl).join(', ')]])}<p>${pages(n.src_or_pages)}</p>`;
+}
+function showDoc(id,box){
+  const x=D.byDoc[id];if(!x)return;
+  box.innerHTML=`<span class="pill ${sideOf(x.author_side).toLowerCase()}">${esc(x.author_side||'')}</span><span class="pill">${esc((x.doc_type||'').replace(/_/g,' '))}</span>${x.report_number?`<span class="pill">${esc(x.report_number)}</span>`:''}<h2>${esc(x.title_or_heading||x.doc_type)}</h2>
+  <div class="meta">${fmt(x.date_written)}${x.place_written_raw?' · '+esc(x.place_written_raw):''} · Chapter ${esc(x.chapter||'')}</div>
+  ${kv([['From',x.author_person_id?pl(x.author_person_id):esc(x.author_raw)],['To',x.recipient_person_id?pl(x.recipient_person_id):esc(x.recipient_raw)],['Pages',`OR ${esc(x.or_page_start||'')}${x.or_page_end&&x.or_page_end!==x.or_page_start?'–'+esc(x.or_page_end):''}`]])}
+  <p>${esc(x.subject_summary||'')}</p>`;
+}
+function showMove(id,box){
+  const m=D.moves.find(x=>x.movement_id===id);if(!m)return;
+  box.innerHTML=`<span class="pill ${sideOf(m.side).toLowerCase()}">${esc(m.side||'')}</span><span class="pill">${esc(m.mode||'')}</span><h2>${m.unit_id?ul(m.unit_id):m.person_id?pl(m.person_id):m.vessel_id&&D.vessels[m.vessel_id]?lk('vessel',m.vessel_id,D.vessels[m.vessel_id].name_normalized):esc(m.mover_type)}</h2>
+  ${kv([['From',ll(m.from_loc_id)],['To',ll(m.to_loc_id)],['Dates',range(m.date_depart,m.date_arrive)],['Strength',esc(m.strength_moving)],['Purpose',esc(m.purpose)],['Distance',m.distance_km?Math.round(m.distance_km)+' km':'']])}<p>${pages(m.src_or_pages)}</p>`;
+}
+
+/* ---------- tables ---------- */
+const T={};
+function table(key,sel,cols,rows,filter){
+  T[key]={sel,cols,rows,filter,sort:null,dir:1,q:''};render(key);
+  document.querySelectorAll(`input[data-t="${key}"]`).forEach(i=>i.oninput=()=>{T[key].q=i.value.toLowerCase();render(key)});
+}
+function render(key){
+  const t=T[key];let rows=t.rows.filter(r=>(!t.q||r._s.includes(t.q))&&(!t.filter||t.filter(r)));
+  if(t.sort!=null){const c=t.cols[t.sort];rows=rows.slice().sort((a,b)=>{const x=c.v(a),y=c.v(b);return(typeof x==='number'&&typeof y==='number'?x-y:String(x??'').localeCompare(String(y??'')))*t.dir})}
+  const wrap=document.querySelector(t.sel);wrap.closest('section, div.two>div').querySelector('.count').textContent=`${rows.length.toLocaleString()} of ${t.rows.length.toLocaleString()}`;
+  wrap.innerHTML=`<table><thead><tr>${t.cols.map((c,i)=>`<th data-i="${i}">${c.h}${t.sort===i?(t.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,600).map(r=>`<tr>${t.cols.map(c=>`<td>${c.f?c.f(r):esc(c.v(r))}</td>`).join('')}</tr>`).join('')}</tbody></table>${rows.length>600?'<p class="meta">Showing the first 600 rows — search to narrow, or download the full table.</p>':''}`;
+  wrap.querySelectorAll('th').forEach(th=>th.onclick=()=>{const i=+th.dataset.i;t.dir=t.sort===i?-t.dir:1;t.sort=i;render(key)});
+}
+const S=o=>Object.values(o).filter(v=>typeof v==='string').join(' ').toLowerCase();
+function buildTables(){
+  const ev=D.events.map(e=>({...e,_s:S(e)}));
+  $('#evcat').innerHTML+=Object.entries(CAT).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('');
+  table('events','#v-events .tw',[
+    {h:'Dates',v:r=>r.date_start,f:r=>`<span class="meta">${range(r.date_start,r.date_end)}</span>`},
+    {h:'Event',v:r=>r.name_normalized,f:r=>evl(r.event_id)},
+    {h:'Type',v:r=>CAT[r.category]?.[0]||r.category},
+    {h:'Ch.',v:r=>roman(r.chapter||'')},
+    {h:'Place',v:r=>L(r.primary_loc_id)?.name_normalized,f:r=>r.primary_loc_id?ll(r.primary_loc_id):''},
+    {h:'Union cmdr',v:r=>(r.uc||[]).map(i=>P(i)?.name_normalized).join(', '),f:r=>(r.uc||[]).slice(0,2).map(pl).join(', ')},
+    {h:'Opposing cmdr',v:r=>(r.oc||[]).map(i=>P(i)?.name_normalized).join(', '),f:r=>(r.oc||[]).slice(0,2).map(pl).join(', ')},
+    {h:'Result',v:r=>r.result,f:r=>`<span style="font-size:13px">${esc((r.result||'').split('||')[0].slice(0,140))}</span>`},
+    {h:'Sources',v:r=>+r.source_count||0}],ev,r=>!$('#evcat').value||r.category===$('#evcat').value);
+  T.events.sort=0;render('events');$('#evcat').onchange=()=>render('events');
+  const ps=Object.entries(D.persons).map(([id,p])=>({id,...p,_s:S(p)}));
+  table('officers','#v-officers .tw',[
+    {h:'Name',v:r=>r.name_normalized,f:r=>lk('person',r.id,r.name_normalized)},
+    {h:'Highest rank',v:r=>r.highest_rank_in_volume},
+    {h:'Grade',v:r=>+r.highest_rank_grade||-9,f:r=>esc(r.highest_rank_grade??'')},
+    {h:'Side',v:r=>r.sides_over_time||r.side,f:r=>`<span class="pill ${sideOf(r.side).toLowerCase()}">${esc(r.sides_over_time||r.side)}</span>`},
+    {h:'Branch',v:r=>r.branch},{h:'Office',v:r=>r.civil_office},{h:'Pages',v:r=>r.src_or_pages,f:r=>pages(r.src_or_pages)}],ps,r=>!$('#pside').value||sideOf(r.side)===$('#pside').value);
+  T.officers.sort=2;T.officers.dir=-1;render('officers');$('#pside').onchange=()=>render('officers');
+  const mv=D.moves.map(m=>({...m,_s:(S(m)+' '+moveLabel(m)).toLowerCase()}));
+  table('moves','#v-moves .tw',[
+    {h:'Depart',v:r=>r.date_depart||r.date_arrive,f:r=>`<span class="meta">${range(r.date_depart,r.date_arrive)}</span>`},
+    {h:'Who',v:r=>r.unit_id||r.person_id||r.vessel_id,f:r=>`<a onclick="openRec('move','${r.movement_id}')">${esc(r.unit_id?U(r.unit_id)?.designation_normalized:r.person_id?P(r.person_id)?.name_normalized:r.vessel_id?D.vessels[r.vessel_id]?.name_normalized:r.mover_type)}</a>`},
+    {h:'Side',v:r=>r.side},{h:'From',v:r=>L(r.from_loc_id)?.name_normalized,f:r=>ll(r.from_loc_id)},{h:'To',v:r=>L(r.to_loc_id)?.name_normalized,f:r=>ll(r.to_loc_id)},
+    {h:'Mode',v:r=>r.mode},{h:'km',v:r=>+r.distance_km||0,f:r=>r.distance_km?Math.round(r.distance_km):''},{h:'Purpose',v:r=>r.purpose}],mv);
+  T.moves.sort=0;render('moves');
+  const vs=Object.entries(D.vessels).map(([id,v])=>({id,...v,_s:S(v)}));
+  table('vessels','#tw-vessels',[{h:'Ship',v:r=>r.name_normalized,f:r=>lk('vessel',r.id,r.name_normalized)},{h:'Type',v:r=>(r.vessel_type||'').replace(/_/g,' ')},{h:'Service',v:r=>r.service},{h:'Guns',v:r=>+r.guns||0,f:r=>esc(r.guns||'')}],vs);
+  const ne=D.naval.map(n=>({...n,_s:S(n)}));
+  table('naval','#tw-naval',[{h:'Date',v:r=>r.date_start,f:r=>`<span class="meta">${range(r.date_start,r.date_end)}</span>`},{h:'Event',v:r=>r.name_normalized,f:r=>lk('naval',r.naval_event_id,r.name_normalized)},{h:'Action',v:r=>(r.action_type||'').replace(/_/g,' ')}],ne);
+  T.naval.sort=0;render('naval');
+  const ds=D.docs.map(x=>({...x,_s:S(x)}));
+  table('docs','#v-docs .tw',[{h:'Date',v:r=>r.date_written,f:r=>`<span class="meta">${fmt(r.date_written)}</span>`},{h:'Type',v:r=>(r.doc_type||'').replace(/_/g,' ')},
+    {h:'Document',v:r=>r.title_or_heading,f:r=>lk('doc',r.doc_id,r.title_or_heading||r.doc_type)},{h:'From',v:r=>r.author_raw,f:r=>r.author_person_id?pl(r.author_person_id):esc(r.author_raw)},
+    {h:'To',v:r=>r.recipient_raw,f:r=>r.recipient_person_id?pl(r.recipient_person_id):esc(r.recipient_raw)},{h:'OR page',v:r=>+r.or_page_start||0,f:r=>esc(r.or_page_start||'')}],ds,r=>!$('#dside').value||sideOf(r.author_side)===$('#dside').value);
+  T.docs.sort=5;render('docs');$('#dside').onchange=()=>render('docs');
+}
+function buildOOB(){
+  const f=(arr,el)=>{$(el).innerHTML=arr.map(r=>`<div style="padding-left:${(+r.depth||0)*16}px">${U(r.unit_id)?ul(r.unit_id):esc(r.designation)}<span class="ech">${esc(r.echelon||'')}</span>${r.commanders?`<span class="meta"> — ${esc([...new Map(r.commanders.split(';').map(s=>s.trim()).filter(Boolean).sort((a,b)=>b.length-a.length).map(s=>[s.split('(')[0].trim(),s])).values()].slice(0,3).join('; '))}</span>`:''}</div>`).join('')};
+  f(D.oob.USA,'#oobU');f(D.oob.CSA,'#oobC');
+}
+function buildDL(){
+  const base='data/OR_S1V1/',csvs=['events','event_phases','event_participants','persons','person_service','officers_by_hierarchy','units','union_order_of_battle','confederate_order_of_battle','unit_commanders','strength_returns','movements','unit_station_timeline','locations','vessels','naval_events','vessel_movements','naval_facilities','documents','orders','negotiations','materiel','named_casualties','defections','assignments','event_timeline','conflicts','merge_log'];
+  $('#dl').innerHTML=`<p><a class="btn" href="${base}OR_S1V1.xlsx">Excel workbook</a> <a class="btn" href="${base}OR_S1V1.sqlite">SQLite database</a> <a class="btn" href="https://github.com/parthpatelc34/parthpatelc34.github.io/tree/main/civilwar_v3/data/OR_S1V1">Browse on GitHub</a></p><p class="note">CSV tables: `+csvs.map(c=>`<a href="${base}csv/${c}.csv">${c}</a>`).join(' · ')+`</p>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4601 @@
+{
+ "chunk": "c07",
+ "documents": [
+  {
+   "doc_local_id": "D0",
+   "doc_type": "summary",
+   "report_number": null,
+   "title_or_heading": "Chapter II. The Secession of Georgia. Summary of the principal events, Jan 3-26 1861",
+   "date_written": null,
+   "date_precision": "day",
+   "place_written_raw": null,
+   "author_raw": null,
+   "author_local_id": null,
+   "recipient_raw": null,
+   "recipient_local_id": null,
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 349,
+   "pdf_page_end": 349,
+   "or_page_start": 318,
+   "or_page_end": 318,
+   "subject_summary": "Summary: Fort Pulaski seized Jan 3; GA ordinance of secession Jan 19; Augusta Arsenal seized Jan 24; Oglethorpe Barracks and Fort Jackson seized Jan 26.",
+   "related_event_local_ids": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E12"
+   ]
+  },
+  {
+   "doc_local_id": "D1",
+   "doc_type": "telegram",
+   "report_number": "Numbers 1",
+   "title_or_heading": "Report of seizure of Fort Pulaski (by clerk Hirsch for Capt. Whiting)",
+   "date_written": "1861-01-03",
+   "date_precision": "day",
+   "place_written_raw": "Savannah",
+   "author_raw": "HERMANN HIRSCH, Clerk",
+   "author_local_id": "P3",
+   "recipient_raw": "Colonel R. E. DE RUSSY, Commanding Corps of Engineers",
+   "recipient_local_id": "P4",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 349,
+   "pdf_page_end": 349,
+   "or_page_start": 318,
+   "or_page_end": 318,
+   "subject_summary": "State troops left for Fort Pulaski by order of Governor Brown.",
+   "related_event_local_ids": [
+    "E1"
+   ]
+  },
+  {
+   "doc_local_id": "D2",
+   "doc_type": "report",
+   "report_number": "Numbers 1",
+   "title_or_heading": "Whiting to Totten on seizure of Fort Pulaski",
+   "date_written": "1861-01-07",
+   "date_precision": "day",
+   "place_written_raw": "U. S. Engineer Office, Savannah",
+   "author_raw": "WM. H. C. WHITING, Captain of Engineers",
+   "author_local_id": "P1",
+   "recipient_raw": "General J. G. TOTTEN, Chief Engineer, Washington",
+   "recipient_local_id": "P7",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 349,
+   "pdf_page_end": 351,
+   "or_page_start": 318,
+   "or_page_end": 319,
+   "subject_summary": "Pulaski occupied by GA troops under Col. Lawton; property returns; Ord. Sgt Walker sent to Oglethorpe Barracks; FL governor took mail-boat to seize Fort Marion guns; Fort Clinch work (60 men), funds; telegraph controlled by state; Savannah River improvement employees discharged; Fort Jackson unchanged.",
+   "related_event_local_ids": [
+    "E1",
+    "E10"
+   ]
+  },
+  {
+   "doc_local_id": "D3",
+   "doc_type": "letter",
+   "report_number": "Numbers 2",
+   "title_or_heading": "Craig re transfer of ordnance detachment from Charleston to Augusta Arsenal",
+   "date_written": "1861-01-10",
+   "date_precision": "day",
+   "place_written_raw": "Ordnance Office, Washington D.C.",
+   "author_raw": "H. K. CRAIG, Colonel of Ordnance",
+   "author_local_id": "P8",
+   "recipient_raw": "Lieutenant Colonel L. THOMAS, Assistant Adjutant-General, Headquarters",
+   "recipient_local_id": "P9",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 351,
+   "pdf_page_end": 351,
+   "or_page_start": 320,
+   "or_page_end": 320,
+   "subject_summary": "Defends ordering detachment ejected from Charleston Arsenal to Augusta Arsenal; criticizes Elzey.",
+   "related_event_local_ids": [
+    "E11"
+   ]
+  },
+  {
+   "doc_local_id": "D4",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": "Elzey to Cooper forwarding field return of ordnance detachment",
+   "date_written": "1861-01-11",
+   "date_precision": "day",
+   "place_written_raw": "Augusta Arsenal, Ga.",
+   "author_raw": "ARNOLD ELZEY, Captain, Second Artillery, Commanding Post",
+   "author_local_id": "P10",
+   "recipient_raw": "Colonel S. COOPER, Adjutant-General U. S. Army",
+   "recipient_local_id": "P11",
+   "author_side": "USA",
+   "enclosure_of": "D3",
+   "pdf_page_start": 351,
+   "pdf_page_end": 351,
+   "or_page_start": 320,
+   "or_page_end": 320,
+   "subject_summary": "Ordnance detachment arrived from Charleston night of Jan 10 under Craig's telegraphic order; caused excitement in Augusta.",
+   "related_event_local_ids": [
+    "E11"
+   ]
+  },
+  {
+   "doc_local_id": "D5",
+   "doc_type": "telegram",
+   "report_number": "Numbers 3",
+   "title_or_heading": "Elzey reports governor's demand for Augusta Arsenal",
+   "date_written": "1861-01-23",
+   "date_precision": "day",
+   "place_written_raw": "Headquarters Augusta Arsenal, Ga.",
+   "author_raw": "ARNOLD ELZEY, Captain, Second Artillery, Commanding",
+   "author_local_id": "P10",
+   "recipient_raw": "Colonel S. COOPER",
+   "recipient_local_id": "P11",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 351,
+   "pdf_page_end": 352,
+   "or_page_start": 320,
+   "or_page_end": 321,
+   "subject_summary": "Governor of Georgia with superior force demands withdrawal; answer required 9 a.m. next day.",
+   "related_event_local_ids": [
+    "E2"
+   ]
+  },
+  {
+   "doc_local_id": "D6",
+   "doc_type": "report",
+   "report_number": "Numbers 3",
+   "title_or_heading": "Elzey reports surrender of Augusta Arsenal",
+   "date_written": "1861-01-24",
+   "date_precision": "day",
+   "place_written_raw": "Augusta Arsenal, Ga.",
+   "author_raw": "ARNOLD ELZEY",
+   "author_local_id": "P10",
+   "recipient_raw": "Colonel S. COOPER",
+   "recipient_local_id": "P11",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 352,
+   "pdf_page_end": 352,
+   "or_page_start": 321,
+   "or_page_end": 321,
+   "subject_summary": "Arsenal surrendered this morning on honorable terms.",
+   "related_event_local_ids": [
+    "E2"
+   ]
+  },
+  {
+   "doc_local_id": "D7",
+   "doc_type": "other",
+   "report_number": null,
+   "title_or_heading": "Terms of surrender of Augusta Arsenal",
+   "date_written": "1861-01-24",
+   "date_precision": "day",
+   "place_written_raw": "Augusta Arsenal, Ga.",
+   "author_raw": "JOSEPH E. BROWN; ARNOLD ELZEY",
+   "author_local_id": "P6",
+   "recipient_raw": null,
+   "recipient_local_id": null,
+   "author_side": "STATE-GA",
+   "enclosure_of": "D6",
+   "pdf_page_start": 352,
+   "pdf_page_end": 352,
+   "or_page_start": 321,
+   "or_page_end": 321,
+   "subject_summary": "Five articles: salute/lower flag; march out with honors retaining arms; quarters until removal; public property receipted; passage by water to New York via Savannah.",
+   "related_event_local_ids": [
+    "E2"
+   ]
+  },
+  {
+   "doc_local_id": "D8",
+   "doc_type": "report",
+   "report_number": "Numbers 3",
+   "title_or_heading": "Elzey complete report of surrender of Augusta Arsenal",
+   "date_written": "1861-02-15",
+   "date_precision": "day",
+   "place_written_raw": "Washington, D.C.",
+   "author_raw": "ARNOLD ELZEY, Captain, Second Artillery",
+   "author_local_id": "P10",
+   "recipient_raw": "Colonel S. COOPER",
+   "recipient_local_id": "P11",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 353,
+   "pdf_page_end": 354,
+   "or_page_start": 322,
+   "or_page_end": 323,
+   "subject_summary": "Verbal demand refused Jan 23; written demand via Jackson; Holt reply; 600-700 state troops; adjutant Jones requested interview; terms agreed ~10 a.m. Jan 24 with governor and Brig. Gen. Harris.",
+   "related_event_local_ids": [
+    "E2"
+   ]
+  },
+  {
+   "doc_local_id": "D9",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": "Written demand for Augusta Arsenal",
+   "date_written": "1861-01-23",
+   "date_precision": "day",
+   "place_written_raw": "Augusta",
+   "author_raw": "HENRY R. JACKSON, Aide-de-Camp",
+   "author_local_id": "P12",
+   "recipient_raw": "Captain Elzey",
+   "recipient_local_id": "P10",
+   "author_side": "STATE-GA",
+   "enclosure_of": "D8",
+   "pdf_page_start": 353,
+   "pdf_page_end": 353,
+   "or_page_start": 322,
+   "or_page_end": 322,
+   "subject_summary": "Demands withdrawal of US troops from Georgia; offers receipts for property.",
+   "related_event_local_ids": [
+    "E2"
+   ]
+  },
+  {
+   "doc_local_id": "D10",
+   "doc_type": "telegram",
+   "report_number": null,
+   "title_or_heading": "Holt to Elzey reply",
+   "date_written": "1861-01-23",
+   "date_precision": "day",
+   "place_written_raw": "Washington",
+   "author_raw": "J. HOLT, Secretary of War",
+   "author_local_id": "P13",
+   "recipient_raw": "Captain ARNOLD ELZEY",
+   "recipient_local_id": "P10",
+   "author_side": "USA",
+   "enclosure_of": "D8",
+   "pdf_page_start": 353,
+   "pdf_page_end": 353,
+   "or_page_start": 322,
+   "or_page_end": 322,
+   "subject_summary": "Defense need not be desperate; if forced, stipulate honorable terms and free passage by water to New York.",
+   "related_event_local_ids": [
+    "E2"
+   ]
+  },
+  {
+   "doc_local_id": "D11",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": "Post adjutant Jones to H. R. Jackson requesting interview",
+   "date_written": "1861-01-24",
+   "date_precision": "day",
+   "place_written_raw": "Headquarters Augusta Arsenal, Ga.",
+   "author_raw": "J. P. JONES, Lieutenant, Second Artillery, Post Adjutant",
+   "author_local_id": "P14",
+   "recipient_raw": "Colonel H. R. JACKSON, A.D.C.",
+   "recipient_local_id": "P12",
+   "author_side": "USA",
+   "enclosure_of": "D8",
+   "pdf_page_start": 354,
+   "pdf_page_end": 354,
+   "or_page_start": 322,
+   "or_page_end": 322,
+   "subject_summary": "Requests interview with governor to negotiate honorable terms of surrender.",
+   "related_event_local_ids": [
+    "E2"
+   ]
+  },
+  {
+   "doc_local_id": "D12",
+   "doc_type": "report",
+   "report_number": "Numbers 4",
+   "title_or_heading": "Galt report of seizure of Augusta Arsenal",
+   "date_written": "1861-01-25",
+   "date_precision": "day",
+   "place_written_raw": "Augusta Arsenal, Ga.",
+   "author_raw": "JOHN M. GALT, Military Storekeeper of Ordnance",
+   "author_local_id": "P16",
+   "recipient_raw": "Colonel H. K. CRAIG, Ordnance Office",
+   "recipient_local_id": "P8",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 354,
+   "pdf_page_end": 354,
+   "or_page_start": 323,
+   "or_page_end": 323,
+   "subject_summary": "Post surrendered; company under orders for New York; recommends discharge of ordnance detachment; requests leave.",
+   "related_event_local_ids": [
+    "E2"
+   ]
+  },
+  {
+   "doc_local_id": "D13",
+   "doc_type": "report",
+   "report_number": "Numbers 5",
+   "title_or_heading": "Whiting report of seizure of Oglethorpe Barracks and Fort Jackson",
+   "date_written": "1861-01-28",
+   "date_precision": "day",
+   "place_written_raw": "U. S. Engineer Office, Savannah",
+   "author_raw": "WM. H. C. WHITING, Captain of Engineers",
+   "author_local_id": "P1",
+   "recipient_raw": "General J. G. TOTTEN, Chief of Engineers",
+   "recipient_local_id": "P7",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 354,
+   "pdf_page_end": 355,
+   "or_page_start": 323,
+   "or_page_end": 324,
+   "subject_summary": "Left Fort Clinch with fort keeper J.A. Walker; state took Oglethorpe Barracks; Burt refused, storeroom seized; Walker and Burt at barracks.",
+   "related_event_local_ids": [
+    "E3",
+    "E4"
+   ]
+  },
+  {
+   "doc_local_id": "D14",
+   "doc_type": "letter",
+   "report_number": null,
+   "title_or_heading": "Lawton to Whiting on possession of Oglethorpe Barracks",
+   "date_written": "1861-01-28",
+   "date_precision": "day",
+   "place_written_raw": "Savannah",
+   "author_raw": "A. R. LAWTON, Colonel, Commanding",
+   "author_local_id": "P5",
+   "recipient_raw": "Captain WHITING, U. S. Engineers",
+   "recipient_local_id": "P1",
+   "author_side": "STATE-GA",
+   "enclosure_of": "D13",
+   "pdf_page_start": 355,
+   "pdf_page_end": 355,
+   "or_page_start": 324,
+   "or_page_end": 324,
+   "subject_summary": "Oglethorpe Barracks and steamer Ida taken; Forts Pulaski and Jackson occupied by GA troops; light-house property excluded.",
+   "related_event_local_ids": [
+    "E3",
+    "E4",
+    "E1"
+   ]
+  },
+  {
+   "doc_local_id": "D15",
+   "doc_type": "report",
+   "report_number": "Numbers 6",
+   "title_or_heading": "Burt report of seizure of Oglethorpe Barracks",
+   "date_written": "1861-01-27",
+   "date_precision": "day",
+   "place_written_raw": "Savannah, Ga.",
+   "author_raw": "E. BURT, Ordnance Sergeant, U. S. Army",
+   "author_local_id": "P17",
+   "recipient_raw": "Colonel S. COOPER",
+   "recipient_local_id": "P11",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 355,
+   "pdf_page_end": 356,
+   "or_page_start": 324,
+   "or_page_end": 324,
+   "subject_summary": "Refused Lt. Bassinger; Bassinger used city police; barracks under police charge.",
+   "related_event_local_ids": [
+    "E3"
+   ]
+  },
+  {
+   "doc_local_id": "D16",
+   "doc_type": "special_order",
+   "report_number": null,
+   "title_or_heading": "Lawton order to Lt. Bassinger to take Oglethorpe Barracks",
+   "date_written": "1861-01-26",
+   "date_precision": "day",
+   "place_written_raw": "Savannah",
+   "author_raw": "A. R. LAWTON, Colonel, Commanding",
+   "author_local_id": "P5",
+   "recipient_raw": "Lieutenant W. S. BASSINGER",
+   "recipient_local_id": "P18",
+   "author_side": "STATE-GA",
+   "enclosure_of": "D15",
+   "pdf_page_start": 356,
+   "pdf_page_end": 356,
+   "or_page_start": 325,
+   "or_page_end": 325,
+   "subject_summary": "Take possession of Oglethorpe Barracks in name of State of Georgia.",
+   "related_event_local_ids": [
+    "E3"
+   ]
+  },
+  {
+   "doc_local_id": "D17",
+   "doc_type": "summary",
+   "report_number": null,
+   "title_or_heading": "Chapter III. Secession of Alabama and Mississippi. Summary, Jan 4-20 1861",
+   "date_written": null,
+   "date_precision": "day",
+   "place_written_raw": null,
+   "author_raw": null,
+   "author_local_id": null,
+   "recipient_raw": null,
+   "recipient_local_id": null,
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 356,
+   "pdf_page_end": 357,
+   "or_page_start": 326,
+   "or_page_end": 326,
+   "subject_summary": "Mount Vernon Arsenal seized Jan 4; Forts Morgan and Gaines Jan 5; MS secession Jan 9; AL secession Jan 11; Ship Island fort seized Jan 20.",
+   "related_event_local_ids": [
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E13",
+    "E14"
+   ]
+  },
+  {
+   "doc_local_id": "D18",
+   "doc_type": "letter",
+   "report_number": "Numbers 1",
+   "title_or_heading": "Holt to Clopton declining plans of Mount Vernon Arsenal",
+   "date_written": "1861-01-03",
+   "date_precision": "day",
+   "place_written_raw": "War Department, Washington",
+   "author_raw": "J. HOLT, Secretary of War ad interim",
+   "author_local_id": "P13",
+   "recipient_raw": "Honorable DAVID CLOPTON, House of Representatives",
+   "recipient_local_id": "P19",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 357,
+   "pdf_page_end": 357,
+   "or_page_start": 326,
+   "or_page_end": 326,
+   "subject_summary": "Declines to furnish plat/plan of magazines at Mount Vernon Arsenal (request of Dec 25).",
+   "related_event_local_ids": []
+  },
+  {
+   "doc_local_id": "D19",
+   "doc_type": "report",
+   "report_number": "Numbers 2",
+   "title_or_heading": "Reno report of seizure of Mount Vernon Arsenal",
+   "date_written": "1861-01-04",
+   "date_precision": "day",
+   "place_written_raw": "Mount Vernon Arsenal",
+   "author_raw": "J. L. RENO, Captain, Ordnance",
+   "author_local_id": "P20",
+   "recipient_raw": "Captain WM. MAYNADIER, Ordnance Office",
+   "recipient_local_id": "P21",
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 357,
+   "pdf_page_end": 358,
+   "or_page_start": 327,
+   "or_page_end": 327,
+   "subject_summary": "Four companies of Mobile volunteers scaled walls at daylight; 17 men, no resistance; plans to leave by 11th.",
+   "related_event_local_ids": [
+    "E5"
+   ]
+  },
+  {
+   "doc_local_id": "D20",
+   "doc_type": "report",
+   "report_number": "Numbers 3",
+   "title_or_heading": "Patterson report of seizure of Fort Morgan",
+   "date_written": "1861-01-05",
+   "date_precision": "day",
+   "place_written_raw": "Mobile",
+   "author_raw": "S. PATTERSON, Ordnance Sergeant, U. S. Army",
+   "author_local_id": "P22",
+   "recipient_raw": "The Adjutant-General",
+   "recipient_local_id": null,
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 358,
+   "pdf_page_end": 358,
+   "or_page_start": 327,
+   "or_page_end": 327,
+   "subject_summary": "Superseded by Col. Todd, Alabama militia, who receipted for property.",
+   "related_event_local_ids": [
+    "E6"
+   ]
+  },
+  {
+   "doc_local_id": "D21",
+   "doc_type": "letter",
+   "report_number": "Numbers 4",
+   "title_or_heading": "Gov. Moore to President Buchanan",
+   "date_written": "1861-01-04",
+   "date_precision": "approx",
+   "place_written_raw": "Executive Department, Montgomery, Ala.",
+   "author_raw": "A. B. MOORE",
+   "author_local_id": "P24",
+   "recipient_raw": "His Excellency JAMES BUCHANAN",
+   "recipient_local_id": "P25",
+   "author_side": "STATE-AL",
+   "enclosure_of": null,
+   "pdf_page_start": 358,
+   "pdf_page_end": 359,
+   "or_page_start": 327,
+   "or_page_end": 328,
+   "subject_summary": "Forts Morgan, Gaines, Mount Vernon Arsenal occupied 'yesterday' by his order as precaution; convention meets Jan 7; inventory ordered.",
+   "related_event_local_ids": [
+    "E5",
+    "E6",
+    "E7"
+   ]
+  },
+  {
+   "doc_local_id": "D22",
+   "doc_type": "report",
+   "report_number": "Numbers 5",
+   "title_or_heading": "Prime report of seizure of fort on Ship Island (partial; continues next chunk)",
+   "date_written": "1861-01-30",
+   "date_precision": "day",
+   "place_written_raw": "Biloxi, Miss.",
+   "author_raw": "FREDERICK E. PRIME, Lieutenant, Engineers",
+   "author_local_id": "P26",
+   "recipient_raw": null,
+   "recipient_local_id": null,
+   "author_side": "USA",
+   "enclosure_of": null,
+   "pdf_page_start": 359,
+   "pdf_page_end": 359,
+   "or_page_start": 329,
+   "or_page_end": 329,
+   "subject_summary": "Armed parties visited Jan 13; flag hoisted, men left; Jan 20 forcible seizure; mentions Dauphin Island seizure Jan 18 reported by Reese.",
+   "related_event_local_ids": [
+    "E8",
+    "E9"
+   ]
+  }
+ ],
+ "persons": [
+  {
+   "local_id": "P1",
+   "name_raw": [
+    "Wm. H. C. Whiting",
+    "W. H. C. Whiting",
+    "WM. H. C. WHITING",
+    "Captain Whiting"
+   ],
+   "name_normalized": "Whiting, William Henry Chase",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Captain",
+     "brevet": false,
+     "date": "1861-01-07",
+     "unit_raw": "U. S. Corps of Engineers",
+     "role": "engineer in charge, Savannah/Fort Clinch",
+     "src": [
+      {
+       "pdf_page": 351,
+       "or_page": 319,
+       "doc_local_id": "D2"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "Later CSA general (outside chunk).",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D1"
+    },
+    {
+     "pdf_page": 351,
+     "or_page": 319,
+     "doc_local_id": "D2"
+    },
+    {
+     "pdf_page": 355,
+     "or_page": 324,
+     "doc_local_id": "D13"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P2",
+   "name_raw": [
+    "D. R. JONES"
+   ],
+   "name_normalized": "Jones, David Rumph",
+   "side": "CSA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Assistant Adjutant-General",
+     "brevet": false,
+     "date": null,
+     "unit_raw": null,
+     "role": "signature closing previous chapter document",
+     "src": [
+      {
+       "pdf_page": 349,
+       "or_page": null,
+       "doc_local_id": null
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "Signature line only at start of chunk (end of a Chapter I document); identity/side inferred (Confederate AAG at Charleston).",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": null,
+     "doc_local_id": null
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P3",
+   "name_raw": [
+    "HERMANN HIRSCH",
+    "Mr. Hirsh",
+    "Mr. Hirsch"
+   ],
+   "name_normalized": "Hirsch, Hermann",
+   "side": "USA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Clerk, U.S. Engineer Office Savannah",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D1"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P4",
+   "name_raw": [
+    "R. E. DE RUSSY",
+    "Colonel De Russy"
+   ],
+   "name_normalized": "De Russy, Rene Edward",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "Corps of Engineers",
+     "role": "commanding Corps of Engineers (acting)",
+     "src": [
+      {
+       "pdf_page": 349,
+       "or_page": 318,
+       "doc_local_id": "D1"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D1"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P5",
+   "name_raw": [
+    "Colonel Lawton",
+    "A. R. Laawton",
+    "A. R. LAWTON"
+   ],
+   "name_normalized": "Lawton, Alexander Robert",
+   "side": "STATE-GA",
+   "branch": "militia",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": "1861-01-28",
+     "unit_raw": "Georgia troops",
+     "role": "commanding",
+     "src": [
+      {
+       "pdf_page": 355,
+       "or_page": 324,
+       "doc_local_id": "D14"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    },
+    {
+     "pdf_page": 355,
+     "or_page": 324,
+     "doc_local_id": "D14"
+    },
+    {
+     "pdf_page": 356,
+     "or_page": 325,
+     "doc_local_id": "D16"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P6",
+   "name_raw": [
+    "Governor Brown",
+    "JOSEPH E. BROWN",
+    "governor of Georgia"
+   ],
+   "name_normalized": "Brown, Joseph Emerson",
+   "side": "STATE-GA",
+   "branch": "civil",
+   "ranks_seen": [
+    {
+     "rank": "Commander-in-Chief",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "Army of the State of Georgia",
+     "role": "governor",
+     "src": [
+      {
+       "pdf_page": 352,
+       "or_page": 321,
+       "doc_local_id": "D7"
+      }
+     ]
+    }
+   ],
+   "civil_office": "Governor of Georgia",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D1"
+    },
+    {
+     "pdf_page": 352,
+     "or_page": 321,
+     "doc_local_id": "D7"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P7",
+   "name_raw": [
+    "J. G. TOTTEN"
+   ],
+   "name_normalized": "Totten, Joseph Gilbert",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "General",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "Corps of Engineers",
+     "role": "Chief Engineer",
+     "src": [
+      {
+       "pdf_page": 351,
+       "or_page": 319,
+       "doc_local_id": "D2"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 319,
+     "doc_local_id": "D2"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P8",
+   "name_raw": [
+    "H. K. CRAIG",
+    "Colonel Craig"
+   ],
+   "name_normalized": "Craig, Henry Knox",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "Ordnance",
+     "role": "Chief of Ordnance",
+     "src": [
+      {
+       "pdf_page": 351,
+       "or_page": 320,
+       "doc_local_id": "D3"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D3"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P9",
+   "name_raw": [
+    "L. THOMAS"
+   ],
+   "name_normalized": "Thomas, Lorenzo",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Lieutenant Colonel",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "Headquarters of the Army",
+     "role": "Assistant Adjutant-General",
+     "src": [
+      {
+       "pdf_page": 351,
+       "or_page": 320,
+       "doc_local_id": "D3"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D3"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P10",
+   "name_raw": [
+    "ARNOLD ELZEY",
+    "Captain Elzey"
+   ],
+   "name_normalized": "Elzey, Arnold",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Captain",
+     "brevet": false,
+     "date": "1861-01-11",
+     "unit_raw": "Second Artillery",
+     "role": "commanding Augusta Arsenal",
+     "src": [
+      {
+       "pdf_page": 351,
+       "or_page": 320,
+       "doc_local_id": "D4"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "Later CSA general (outside chunk).",
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D4"
+    },
+    {
+     "pdf_page": 353,
+     "or_page": 322,
+     "doc_local_id": "D8"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P11",
+   "name_raw": [
+    "S. COOPER"
+   ],
+   "name_normalized": "Cooper, Samuel",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "U.S. Army",
+     "role": "Adjutant-General",
+     "src": [
+      {
+       "pdf_page": 351,
+       "or_page": 320,
+       "doc_local_id": "D4"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D4"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P12",
+   "name_raw": [
+    "HENRY R. JACKSON",
+    "H. R. JACKSON"
+   ],
+   "name_normalized": "Jackson, Henry Rootes",
+   "side": "STATE-GA",
+   "branch": "militia",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "Governor's staff",
+     "role": "Aide-de-Camp",
+     "src": [
+      {
+       "pdf_page": 354,
+       "or_page": 322,
+       "doc_local_id": "D11"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 353,
+     "or_page": 322,
+     "doc_local_id": "D9"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P13",
+   "name_raw": [
+    "J. HOLT"
+   ],
+   "name_normalized": "Holt, Joseph",
+   "side": "USA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Secretary of War (ad interim on Jan 3)",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 353,
+     "or_page": 322,
+     "doc_local_id": "D10"
+    },
+    {
+     "pdf_page": 357,
+     "or_page": 326,
+     "doc_local_id": "D18"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P14",
+   "name_raw": [
+    "J. P. JONES"
+   ],
+   "name_normalized": "Jones, J. P.",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Lieutenant",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "Second Artillery",
+     "role": "Post Adjutant, Augusta Arsenal",
+     "src": [
+      {
+       "pdf_page": 354,
+       "or_page": 322,
+       "doc_local_id": "D11"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 354,
+     "or_page": 322,
+     "doc_local_id": "D11"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P15",
+   "name_raw": [
+    "Brigadier-General Harris"
+   ],
+   "name_normalized": "Harris, (Brigadier-General)",
+   "side": "STATE-GA",
+   "branch": "militia",
+   "ranks_seen": [
+    {
+     "rank": "Brigadier-General",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "Georgia State troops",
+     "role": "commanding the troops at Augusta",
+     "src": [
+      {
+       "pdf_page": 354,
+       "or_page": 322,
+       "doc_local_id": "D8"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 354,
+     "or_page": 322,
+     "doc_local_id": "D8"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P16",
+   "name_raw": [
+    "JOHN M. GALT"
+   ],
+   "name_normalized": "Galt, John M.",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Military Storekeeper of Ordnance",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "Augusta Arsenal",
+     "role": "ordnance storekeeper",
+     "src": [
+      {
+       "pdf_page": 354,
+       "or_page": 323,
+       "doc_local_id": "D12"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 354,
+     "or_page": 323,
+     "doc_local_id": "D12"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P17",
+   "name_raw": [
+    "E. BURT",
+    "Ordnance Sergeant Burt"
+   ],
+   "name_normalized": "Burt, E.",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Ordnance Sergeant",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "U.S. Army",
+     "role": "in charge Oglethorpe Barracks stores",
+     "src": [
+      {
+       "pdf_page": 356,
+       "or_page": 324,
+       "doc_local_id": "D15"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 355,
+     "or_page": 323,
+     "doc_local_id": "D13"
+    },
+    {
+     "pdf_page": 356,
+     "or_page": 324,
+     "doc_local_id": "D15"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P18",
+   "name_raw": [
+    "W. S. BASSINGER",
+    "Lieutenant Bassinger"
+   ],
+   "name_normalized": "Bassinger, W. S.",
+   "side": "STATE-GA",
+   "branch": "militia",
+   "ranks_seen": [
+    {
+     "rank": "Lieutenant",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "Georgia State troops",
+     "role": "officer seizing Oglethorpe Barracks",
+     "src": [
+      {
+       "pdf_page": 356,
+       "or_page": 325,
+       "doc_local_id": "D16"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 324,
+     "doc_local_id": "D15"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P19",
+   "name_raw": [
+    "DAVID CLOPTON",
+    "D. Clopton"
+   ],
+   "name_normalized": "Clopton, David",
+   "side": "STATE-AL",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "U.S. Representative (Alabama)",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "Side: Alabama congressman seeking arsenal magazine plans; side assignment inferred.",
+   "src": [
+    {
+     "pdf_page": 357,
+     "or_page": 326,
+     "doc_local_id": "D18"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "P20",
+   "name_raw": [
+    "Jesse L. Reno",
+    "J. L. RENO"
+   ],
+   "name_normalized": "Reno, Jesse Lee",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Captain",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "Ordnance Department",
+     "role": "commanding Mount Vernon Arsenal",
+     "src": [
+      {
+       "pdf_page": 357,
+       "or_page": 327,
+       "doc_local_id": "D19"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 357,
+     "or_page": 327,
+     "doc_local_id": "D19"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P21",
+   "name_raw": [
+    "WM. MAYNADIER"
+   ],
+   "name_normalized": "Maynadier, William",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Captain",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "Ordnance Office",
+     "role": "",
+     "src": [
+      {
+       "pdf_page": 357,
+       "or_page": 327,
+       "doc_local_id": "D19"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 357,
+     "or_page": 327,
+     "doc_local_id": "D19"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P22",
+   "name_raw": [
+    "S. PATTERSON"
+   ],
+   "name_normalized": "Patterson, S.",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Ordnance Sergeant",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "U.S. Army",
+     "role": "in charge Fort Morgan",
+     "src": [
+      {
+       "pdf_page": 358,
+       "or_page": 327,
+       "doc_local_id": "D20"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D20"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P23",
+   "name_raw": [
+    "Colonel Todd"
+   ],
+   "name_normalized": "Todd, (Colonel)",
+   "side": "STATE-AL",
+   "branch": "militia",
+   "ranks_seen": [
+    {
+     "rank": "Colonel",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "Militia of Alabama",
+     "role": "took over Fort Morgan",
+     "src": [
+      {
+       "pdf_page": 358,
+       "or_page": 327,
+       "doc_local_id": "D20"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D20"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P24",
+   "name_raw": [
+    "A. B. MOORE",
+    "Governor of Alabama"
+   ],
+   "name_normalized": "Moore, Andrew Barry",
+   "side": "STATE-AL",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Governor of Alabama",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D21"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P25",
+   "name_raw": [
+    "JAMES BUCHANAN"
+   ],
+   "name_normalized": "Buchanan, James",
+   "side": "USA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "President of the United States",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D21"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P26",
+   "name_raw": [
+    "F. E. Prime",
+    "Frederick E. Prime"
+   ],
+   "name_normalized": "Prime, Frederick Edward",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Lieutenant",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "U.S. Corps of Engineers",
+     "role": "engineer, Ship Island works",
+     "src": [
+      {
+       "pdf_page": 359,
+       "or_page": 329,
+       "doc_local_id": "D22"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 359,
+     "or_page": 329,
+     "doc_local_id": "D22"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P27",
+   "name_raw": [
+    "C. B. Reese",
+    "Lieutenant Reese"
+   ],
+   "name_normalized": "Reese, Chauncey B.",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Lieutenant",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "U.S. Corps of Engineers",
+     "role": "engineer, Fort Gaines/Dauphin Island",
+     "src": [
+      {
+       "pdf_page": 359,
+       "or_page": 329,
+       "doc_local_id": "D22"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 357,
+     "or_page": 326,
+     "doc_local_id": "D17"
+    },
+    {
+     "pdf_page": 359,
+     "or_page": 329,
+     "doc_local_id": "D22"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P28",
+   "name_raw": [
+    "Ordnance Sergeant Walker"
+   ],
+   "name_normalized": "Walker, (Ordnance Sergeant)",
+   "side": "USA",
+   "branch": "army",
+   "ranks_seen": [
+    {
+     "rank": "Ordnance Sergeant",
+     "brevet": false,
+     "date": null,
+     "unit_raw": "U.S. Army",
+     "role": "late at Fort Pulaski",
+     "src": [
+      {
+       "pdf_page": 355,
+       "or_page": 324,
+       "doc_local_id": "D13"
+      }
+     ]
+    }
+   ],
+   "civil_office": null,
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "Possibly distinct from fort keeper James A. Walker (P29).",
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    },
+    {
+     "pdf_page": 355,
+     "or_page": 324,
+     "doc_local_id": "D13"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P29",
+   "name_raw": [
+    "Mr. James A. Walker"
+   ],
+   "name_normalized": "Walker, James A.",
+   "side": "USA",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Fort keeper, Fort Clinch",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 355,
+     "or_page": 323,
+     "doc_local_id": "D13"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "P30",
+   "name_raw": [
+    "governor of Florida"
+   ],
+   "name_normalized": "Perry, Madison Starke",
+   "side": "STATE-FL",
+   "branch": "civil",
+   "ranks_seen": [],
+   "civil_office": "Governor of Florida",
+   "resigned_us_service": null,
+   "joined_side_service": null,
+   "notes": "Unnamed in text; identity inferred.",
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ],
+   "confidence": "low"
+  }
+ ],
+ "units": [
+  {
+   "local_id": "U1",
+   "designation_raw": "troops of the State of Georgia / Georgia troops",
+   "designation_normalized": "Georgia State Troops (Savannah, under Col. Lawton)",
+   "side": "STATE-GA",
+   "branch": "militia",
+   "echelon": "other",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "GA",
+   "regular_or_militia": "militia",
+   "commanders": [
+    {
+     "person_local_id": "P5",
+     "from": "1861-01-03",
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 355,
+       "or_page": 324,
+       "doc_local_id": "D14"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U2",
+   "designation_raw": "company of Second U. S. Artillery stationed here",
+   "designation_normalized": "Company, 2nd U.S. Artillery (Augusta Arsenal garrison)",
+   "side": "USA",
+   "branch": "artillery",
+   "echelon": "company",
+   "parent_raw": "Second Artillery",
+   "parent_local_id": "U5",
+   "state": "GA",
+   "regular_or_militia": "regular",
+   "commanders": [
+    {
+     "person_local_id": "P10",
+     "from": null,
+     "to": "1861-01-24",
+     "src": [
+      {
+       "pdf_page": 351,
+       "or_page": 320,
+       "doc_local_id": "D4"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 354,
+     "or_page": 323,
+     "doc_local_id": "D12"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "U3",
+   "designation_raw": "detachment of Ordnance (from Charleston Arsenal)",
+   "designation_normalized": "Ordnance Detachment, Charleston Arsenal",
+   "side": "USA",
+   "branch": "ordnance",
+   "echelon": "detachment",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "SC",
+   "regular_or_militia": "regular",
+   "commanders": [],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D3"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U4",
+   "designation_raw": "superior force of State troops (Augusta)",
+   "designation_normalized": "Georgia State Troops at Augusta",
+   "side": "STATE-GA",
+   "branch": "militia",
+   "echelon": "other",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "GA",
+   "regular_or_militia": "militia",
+   "commanders": [
+    {
+     "person_local_id": "P15",
+     "from": "1861-01-23",
+     "to": "1861-01-24",
+     "src": [
+      {
+       "pdf_page": 354,
+       "or_page": 322,
+       "doc_local_id": "D8"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [
+    {
+     "date": "1861-01-23",
+     "present": "600-700",
+     "aggregate": null,
+     "officers": null,
+     "enlisted": null,
+     "loc_raw": "Augusta",
+     "src": [
+      {
+       "pdf_page": 353,
+       "or_page": 322,
+       "doc_local_id": "D8"
+      }
+     ]
+    }
+   ],
+   "src": [
+    {
+     "pdf_page": 353,
+     "or_page": 322,
+     "doc_local_id": "D8"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U5",
+   "designation_raw": "Second Artillery",
+   "designation_normalized": "2nd U.S. Artillery",
+   "side": "USA",
+   "branch": "artillery",
+   "echelon": "regiment",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": null,
+   "regular_or_militia": "regular",
+   "commanders": [],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D4"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U6",
+   "designation_raw": "U. S. Corps of Engineers",
+   "designation_normalized": "U.S. Corps of Engineers",
+   "side": "USA",
+   "branch": "engineers",
+   "echelon": "department",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": null,
+   "regular_or_militia": "regular",
+   "commanders": [
+    {
+     "person_local_id": "P7",
+     "from": null,
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 351,
+       "or_page": 319,
+       "doc_local_id": "D2"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D1"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U7",
+   "designation_raw": "Ordnance Department",
+   "designation_normalized": "U.S. Ordnance Department",
+   "side": "USA",
+   "branch": "ordnance",
+   "echelon": "department",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": null,
+   "regular_or_militia": "regular",
+   "commanders": [
+    {
+     "person_local_id": "P8",
+     "from": null,
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 351,
+       "or_page": 320,
+       "doc_local_id": "D3"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D3"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U8",
+   "designation_raw": "four companies of volunteers for Mobile",
+   "designation_normalized": "Mobile Volunteers (four companies)",
+   "side": "STATE-AL",
+   "branch": "volunteers",
+   "echelon": "battalion",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "AL",
+   "regular_or_militia": "volunteer",
+   "commanders": [],
+   "strength_mentions": [
+    {
+     "date": "1861-01-04",
+     "present": "four companies",
+     "aggregate": null,
+     "officers": null,
+     "enlisted": null,
+     "loc_raw": "Mount Vernon Arsenal",
+     "src": [
+      {
+       "pdf_page": 357,
+       "or_page": 327,
+       "doc_local_id": "D19"
+      }
+     ]
+    }
+   ],
+   "src": [
+    {
+     "pdf_page": 357,
+     "or_page": 327,
+     "doc_local_id": "D19"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U9",
+   "designation_raw": "enlisted men at Mount Vernon Arsenal",
+   "designation_normalized": "Ordnance detachment, Mount Vernon Arsenal",
+   "side": "USA",
+   "branch": "ordnance",
+   "echelon": "detachment",
+   "parent_raw": null,
+   "parent_local_id": "U7",
+   "state": "AL",
+   "regular_or_militia": "regular",
+   "commanders": [
+    {
+     "person_local_id": "P20",
+     "from": null,
+     "to": "1861-01-04",
+     "src": [
+      {
+       "pdf_page": 357,
+       "or_page": 327,
+       "doc_local_id": "D19"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [
+    {
+     "date": "1861-01-04",
+     "present": 17,
+     "aggregate": null,
+     "officers": null,
+     "enlisted": 17,
+     "loc_raw": "Mount Vernon Arsenal",
+     "src": [
+      {
+       "pdf_page": 357,
+       "or_page": 327,
+       "doc_local_id": "D19"
+      }
+     ]
+    }
+   ],
+   "src": [
+    {
+     "pdf_page": 357,
+     "or_page": 327,
+     "doc_local_id": "D19"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U10",
+   "designation_raw": "Militia of Alabama",
+   "designation_normalized": "Alabama Militia (Fort Morgan)",
+   "side": "STATE-AL",
+   "branch": "militia",
+   "echelon": "other",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "AL",
+   "regular_or_militia": "militia",
+   "commanders": [
+    {
+     "person_local_id": "P23",
+     "from": "1861-01-05",
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 358,
+       "or_page": 327,
+       "doc_local_id": "D20"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D20"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U11",
+   "designation_raw": "detachment of Ordnance (Augusta Arsenal)",
+   "designation_normalized": "Ordnance Detachment, Augusta Arsenal",
+   "side": "USA",
+   "branch": "ordnance",
+   "echelon": "detachment",
+   "parent_raw": null,
+   "parent_local_id": "U7",
+   "state": "GA",
+   "regular_or_militia": "regular",
+   "commanders": [],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 354,
+     "or_page": 323,
+     "doc_local_id": "D12"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "U12",
+   "designation_raw": "armed body of men (Ship Island)",
+   "designation_normalized": "Mississippi armed parties (Ship Island)",
+   "side": "STATE-MS",
+   "branch": "militia",
+   "echelon": "other",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "MS",
+   "regular_or_militia": "unknown",
+   "commanders": [],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 359,
+     "or_page": 329,
+     "doc_local_id": "D22"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "U13",
+   "designation_raw": "city police (Savannah)",
+   "designation_normalized": "Savannah City Police",
+   "side": "STATE-GA",
+   "branch": "other",
+   "echelon": "other",
+   "parent_raw": null,
+   "parent_local_id": null,
+   "state": "GA",
+   "regular_or_militia": "unknown",
+   "commanders": [],
+   "strength_mentions": [],
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 324,
+     "doc_local_id": "D15"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "U14",
+   "designation_raw": "work force Fort Clinch",
+   "designation_normalized": "Fort Clinch engineer workforce (civilian)",
+   "side": "CIVILIAN",
+   "branch": "engineers",
+   "echelon": "other",
+   "parent_raw": null,
+   "parent_local_id": "U6",
+   "state": "FL",
+   "regular_or_militia": "unknown",
+   "commanders": [
+    {
+     "person_local_id": "P1",
+     "from": null,
+     "to": null,
+     "src": [
+      {
+       "pdf_page": 350,
+       "or_page": 318,
+       "doc_local_id": "D2"
+      }
+     ]
+    }
+   ],
+   "strength_mentions": [
+    {
+     "date": "1861-01-07",
+     "present": 60,
+     "aggregate": null,
+     "officers": null,
+     "enlisted": null,
+     "loc_raw": "Fort Clinch",
+     "src": [
+      {
+       "pdf_page": 350,
+       "or_page": 318,
+       "doc_local_id": "D2"
+      }
+     ]
+    }
+   ],
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "locations": [
+  {
+   "local_id": "L1",
+   "name_raw": "Fort Pulaski",
+   "name_normalized": "Fort Pulaski",
+   "loc_type": "fort",
+   "parent_raw": "Cockspur Island, Savannah River",
+   "state": "GA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D1"
+    }
+   ]
+  },
+  {
+   "local_id": "L2",
+   "name_raw": "Savannah",
+   "name_normalized": "Savannah",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "GA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D1"
+    }
+   ]
+  },
+  {
+   "local_id": "L3",
+   "name_raw": "Fort Clinch / Fort Conch",
+   "name_normalized": "Fort Clinch",
+   "loc_type": "fort",
+   "parent_raw": "Amelia Island, Fernandina",
+   "state": "FL",
+   "notes": "OCR 'Fort Conch'",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "local_id": "L4",
+   "name_raw": "Augusta Arsenal / august Arsenal",
+   "name_normalized": "U.S. Arsenal, Augusta",
+   "loc_type": "arsenal",
+   "parent_raw": "Augusta",
+   "state": "GA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D0"
+    }
+   ]
+  },
+  {
+   "local_id": "L5",
+   "name_raw": "Oglethorpe Barracks / Oglethortpe",
+   "name_normalized": "Oglethorpe Barracks",
+   "loc_type": "barracks",
+   "parent_raw": "Savannah",
+   "state": "GA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D0"
+    }
+   ]
+  },
+  {
+   "local_id": "L6",
+   "name_raw": "Fort Jackson",
+   "name_normalized": "Fort Jackson (Savannah)",
+   "loc_type": "fort",
+   "parent_raw": "Savannah River",
+   "state": "GA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D0"
+    }
+   ]
+  },
+  {
+   "local_id": "L7",
+   "name_raw": "Fernandina",
+   "name_normalized": "Fernandina",
+   "loc_type": "town",
+   "parent_raw": null,
+   "state": "FL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "local_id": "L8",
+   "name_raw": "Saint Augustine",
+   "name_normalized": "St. Augustine",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "FL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "local_id": "L9",
+   "name_raw": "Fort Marion",
+   "name_normalized": "Fort Marion (Castillo de San Marcos)",
+   "loc_type": "fort",
+   "parent_raw": "St. Augustine",
+   "state": "FL",
+   "notes": "water battery ordnance",
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "local_id": "L10",
+   "name_raw": "Charleston",
+   "name_normalized": "Charleston",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "SC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "local_id": "L11",
+   "name_raw": "Charleston Arsenal",
+   "name_normalized": "U.S. Arsenal, Charleston",
+   "loc_type": "arsenal",
+   "parent_raw": "Charleston",
+   "state": "SC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D3"
+    }
+   ]
+  },
+  {
+   "local_id": "L12",
+   "name_raw": "Augusta",
+   "name_normalized": "Augusta",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "GA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D4"
+    }
+   ]
+  },
+  {
+   "local_id": "L13",
+   "name_raw": "Washington",
+   "name_normalized": "Washington, D.C.",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "DC",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D3"
+    }
+   ]
+  },
+  {
+   "local_id": "L14",
+   "name_raw": "New York",
+   "name_normalized": "New York",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "NY",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 352,
+     "or_page": 321,
+     "doc_local_id": "D7"
+    }
+   ]
+  },
+  {
+   "local_id": "L15",
+   "name_raw": "Atlanta",
+   "name_normalized": "Atlanta",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "GA",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 353,
+     "or_page": 322,
+     "doc_local_id": "D8"
+    }
+   ]
+  },
+  {
+   "local_id": "L16",
+   "name_raw": "Savannah River",
+   "name_normalized": "Savannah River",
+   "loc_type": "river",
+   "parent_raw": null,
+   "state": "GA",
+   "notes": "Savannah River improvement project",
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "local_id": "L17",
+   "name_raw": "Mount Vernon Arsenal",
+   "name_normalized": "U.S. Arsenal, Mount Vernon",
+   "loc_type": "arsenal",
+   "parent_raw": "Mount Vernon",
+   "state": "AL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 326,
+     "doc_local_id": "D17"
+    }
+   ]
+  },
+  {
+   "local_id": "L18",
+   "name_raw": "Fort Morgan",
+   "name_normalized": "Fort Morgan",
+   "loc_type": "fort",
+   "parent_raw": "Mobile Point, Mobile Bay",
+   "state": "AL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 326,
+     "doc_local_id": "D17"
+    }
+   ]
+  },
+  {
+   "local_id": "L19",
+   "name_raw": "Fort Gaines",
+   "name_normalized": "Fort Gaines",
+   "loc_type": "fort",
+   "parent_raw": "Dauphin Island, Mobile Bay",
+   "state": "AL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 326,
+     "doc_local_id": "D17"
+    }
+   ]
+  },
+  {
+   "local_id": "L20",
+   "name_raw": "Ship Island / fort on Ship Island",
+   "name_normalized": "Fort on Ship Island",
+   "loc_type": "fort",
+   "parent_raw": "Ship Island",
+   "state": "MS",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 326,
+     "doc_local_id": "D17"
+    }
+   ]
+  },
+  {
+   "local_id": "L21",
+   "name_raw": "Mobile",
+   "name_normalized": "Mobile",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "AL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 357,
+     "or_page": 327,
+     "doc_local_id": "D19"
+    }
+   ]
+  },
+  {
+   "local_id": "L22",
+   "name_raw": "Montgomery",
+   "name_normalized": "Montgomery",
+   "loc_type": "city",
+   "parent_raw": null,
+   "state": "AL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D21"
+    }
+   ]
+  },
+  {
+   "local_id": "L23",
+   "name_raw": "Biloxi",
+   "name_normalized": "Biloxi",
+   "loc_type": "town",
+   "parent_raw": null,
+   "state": "MS",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 359,
+     "or_page": 329,
+     "doc_local_id": "D22"
+    }
+   ]
+  },
+  {
+   "local_id": "L24",
+   "name_raw": "Dauphin Island (east end)",
+   "name_normalized": "Dauphin Island",
+   "loc_type": "island",
+   "parent_raw": "Mobile Bay",
+   "state": "AL",
+   "notes": "",
+   "src": [
+    {
+     "pdf_page": 359,
+     "or_page": 329,
+     "doc_local_id": "D22"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "local_id": "E1",
+   "name_normalized": "Seizure of Fort Pulaski",
+   "name_variants": [
+    "Fort Pulaski seized by State troops"
+   ],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-03",
+   "date_end": "1861-01-03",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L1"
+   ],
+   "state": "GA",
+   "usa_commanders": [
+    "P1"
+   ],
+   "opp_commanders": [
+    "P5",
+    "P6"
+   ],
+   "usa_units": [],
+   "opp_units": [
+    "U1"
+   ],
+   "usa_strength": "fort keeper + Ord. Sgt Walker",
+   "usa_strength_basis": "D2",
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "No casualties reported"
+   },
+   "result": "Fort occupied by GA troops under Col. Lawton by order of Gov. Brown",
+   "outcome_side": "STATE-GA",
+   "terms_of_surrender": null,
+   "phases": [
+    {
+     "date": "1861-01-03",
+     "time": "morning",
+     "description": "State troops left Savannah for Fort Pulaski",
+     "src": [
+      {
+       "pdf_page": 349,
+       "or_page": 318,
+       "doc_local_id": "D1"
+      }
+     ]
+    },
+    {
+     "date": "1861-01-07",
+     "time": null,
+     "description": "Whiting visits fort, finds it held by Lawton; gives property returns; discharges fort keeper",
+     "src": [
+      {
+       "pdf_page": 349,
+       "or_page": 318,
+       "doc_local_id": "D2"
+      }
+     ]
+    }
+   ],
+   "summary": "Georgia troops occupied Fort Pulaski on governor's order; Whiting received civilly.",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D0"
+    },
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D1"
+    },
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    },
+    {
+     "pdf_page": 355,
+     "or_page": 324,
+     "doc_local_id": "D14"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E2",
+   "name_normalized": "Surrender of Augusta Arsenal",
+   "name_variants": [
+    "Seizure of Augusta Arsenal",
+    "United States Arsenal at Augusta seized"
+   ],
+   "event_type": "surrender",
+   "category": "capitulation",
+   "date_start": "1861-01-23",
+   "date_end": "1861-01-24",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L4"
+   ],
+   "state": "GA",
+   "usa_commanders": [
+    "P10"
+   ],
+   "opp_commanders": [
+    "P6",
+    "P15",
+    "P12"
+   ],
+   "usa_units": [
+    "U2",
+    "U11"
+   ],
+   "opp_units": [
+    "U4"
+   ],
+   "usa_strength": "one company 2nd Artillery + ordnance detachment",
+   "usa_strength_basis": "D8, D12",
+   "opp_strength": "600-700",
+   "opp_strength_basis": "D8 (Elzey estimate)",
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "No casualties reported"
+   },
+   "result": "Arsenal surrendered on honorable terms",
+   "outcome_side": "STATE-GA",
+   "terms_of_surrender": "Flag saluted and lowered; company marched out with honors retaining arms and company property; quarters until removal and use of post transportation; public property receipted for and accounted on adjustment; unobstructed passage by water to New York via Savannah.",
+   "phases": [
+    {
+     "date": "1861-01-23",
+     "time": "morning",
+     "description": "Verbal demand by governor refused; written demand through aide H.R. Jackson; Elzey telegraphs War Dept",
+     "src": [
+      {
+       "pdf_page": 353,
+       "or_page": 322,
+       "doc_local_id": "D8"
+      }
+     ]
+    },
+    {
+     "date": "1861-01-23",
+     "time": "1 p.m.",
+     "description": "Elzey telegram to Cooper reporting demand",
+     "src": [
+      {
+       "pdf_page": 351,
+       "or_page": 320,
+       "doc_local_id": "D5"
+      }
+     ]
+    },
+    {
+     "date": "1861-01-24",
+     "time": "~1 a.m.",
+     "description": "Holt reply received: defense need not be desperate",
+     "src": [
+      {
+       "pdf_page": 353,
+       "or_page": 322,
+       "doc_local_id": "D8"
+      }
+     ]
+    },
+    {
+     "date": "1861-01-24",
+     "time": "morning",
+     "description": "Lt. J.P. Jones requests interview; ~10 a.m. governor, staff and Brig. Gen. Harris ride up; terms agreed and executed",
+     "src": [
+      {
+       "pdf_page": 354,
+       "or_page": 322,
+       "doc_local_id": "D8"
+      }
+     ]
+    }
+   ],
+   "summary": "Gov. Brown with 600-700 state troops demanded the arsenal; Elzey surrendered on terms on Jan 24.",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D0"
+    },
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D5"
+    },
+    {
+     "pdf_page": 352,
+     "or_page": 321,
+     "doc_local_id": "D6"
+    },
+    {
+     "pdf_page": 352,
+     "or_page": 321,
+     "doc_local_id": "D7"
+    },
+    {
+     "pdf_page": 353,
+     "or_page": 322,
+     "doc_local_id": "D8"
+    },
+    {
+     "pdf_page": 354,
+     "or_page": 323,
+     "doc_local_id": "D12"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E3",
+   "name_normalized": "Seizure of Oglethorpe Barracks",
+   "name_variants": [
+    "Oglethorpe Barracks seized by State troops"
+   ],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-26",
+   "date_end": "1861-01-26",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L5"
+   ],
+   "state": "GA",
+   "usa_commanders": [
+    "P17"
+   ],
+   "opp_commanders": [
+    "P5",
+    "P18"
+   ],
+   "usa_units": [],
+   "opp_units": [
+    "U1",
+    "U13"
+   ],
+   "usa_strength": "1 ordnance sergeant",
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "No casualties reported"
+   },
+   "result": "Barracks taken; storeroom seized; placed under city police",
+   "outcome_side": "STATE-GA",
+   "terms_of_surrender": null,
+   "phases": [
+    {
+     "date": "1861-01-26",
+     "time": null,
+     "description": "Lawton orders Bassinger to take barracks; Burt refuses; Bassinger obtains city police",
+     "src": [
+      {
+       "pdf_page": 356,
+       "or_page": 324,
+       "doc_local_id": "D15"
+      }
+     ]
+    }
+   ],
+   "summary": "State officer Lt. Bassinger, with Savannah police, took Oglethorpe Barracks despite Ord. Sgt Burt's refusal.",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D0"
+    },
+    {
+     "pdf_page": 355,
+     "or_page": 323,
+     "doc_local_id": "D13"
+    },
+    {
+     "pdf_page": 355,
+     "or_page": 324,
+     "doc_local_id": "D14"
+    },
+    {
+     "pdf_page": 356,
+     "or_page": 324,
+     "doc_local_id": "D15"
+    },
+    {
+     "pdf_page": 356,
+     "or_page": 325,
+     "doc_local_id": "D16"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E4",
+   "name_normalized": "Seizure of Fort Jackson (Savannah)",
+   "name_variants": [
+    "Fort Jackson seized by State troops"
+   ],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-26",
+   "date_end": "1861-01-26",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L6"
+   ],
+   "state": "GA",
+   "usa_commanders": [],
+   "opp_commanders": [
+    "P5"
+   ],
+   "usa_units": [],
+   "opp_units": [
+    "U1"
+   ],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "No casualties reported"
+   },
+   "result": "Occupied by Georgia troops",
+   "outcome_side": "STATE-GA",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Per summary, seized Jan 26; Lawton letter of Jan 28 confirms occupation. Whiting reported Jan 7 Fort Jackson 'remains as heretofore'.",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D0"
+    },
+    {
+     "pdf_page": 355,
+     "or_page": 324,
+     "doc_local_id": "D14"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "E5",
+   "name_normalized": "Seizure of Mount Vernon Arsenal",
+   "name_variants": [
+    "United States Arsenal at Mount Vernon seized"
+   ],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-04",
+   "date_end": "1861-01-04",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L17"
+   ],
+   "state": "AL",
+   "usa_commanders": [
+    "P20"
+   ],
+   "opp_commanders": [
+    "P24"
+   ],
+   "usa_units": [
+    "U9"
+   ],
+   "opp_units": [
+    "U8"
+   ],
+   "usa_strength": "17 men",
+   "usa_strength_basis": "D19",
+   "opp_strength": "four companies",
+   "opp_strength_basis": "D19",
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "No casualties reported"
+   },
+   "result": "Arsenal taken at daylight; walls scaled; no resistance",
+   "outcome_side": "STATE-AL",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Four companies of Mobile volunteers scaled walls at daylight; Reno with 17 men could not resist. Moore's letter dated Jan 4[?] says 'yesterday' (conflict).",
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 326,
+     "doc_local_id": "D17"
+    },
+    {
+     "pdf_page": 357,
+     "or_page": 327,
+     "doc_local_id": "D19"
+    },
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D21"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E6",
+   "name_normalized": "Seizure of Fort Morgan",
+   "name_variants": [
+    "Forts Morgan and Gaines seized"
+   ],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-05",
+   "date_end": "1861-01-05",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L18"
+   ],
+   "state": "AL",
+   "usa_commanders": [
+    "P22"
+   ],
+   "opp_commanders": [
+    "P23",
+    "P24"
+   ],
+   "usa_units": [],
+   "opp_units": [
+    "U10"
+   ],
+   "usa_strength": "1 ordnance sergeant",
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "No casualties reported"
+   },
+   "result": "Col. Todd, Alabama militia, superseded sergeant and receipted property",
+   "outcome_side": "STATE-AL",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Fort Morgan taken over by Alabama militia under Col. Todd.",
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 326,
+     "doc_local_id": "D17"
+    },
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D20"
+    },
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D21"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E7",
+   "name_normalized": "Seizure of Fort Gaines",
+   "name_variants": [
+    "Forts Morgan and Gaines seized",
+    "formal occupation of Fort Gaines"
+   ],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-05",
+   "date_end": "1861-01-05",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L19"
+   ],
+   "state": "AL",
+   "usa_commanders": [
+    "P27"
+   ],
+   "opp_commanders": [
+    "P24"
+   ],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "No casualties reported"
+   },
+   "result": "Occupied by Alabama troops",
+   "outcome_side": "STATE-AL",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Seized Jan 5 per summary; Reese report (Numbers 6) of formal occupation lies outside this chunk.",
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 326,
+     "doc_local_id": "D17"
+    },
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D21"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "E8",
+   "name_normalized": "Seizure of fort on Ship Island",
+   "name_variants": [
+    "Fort on Ship Island seized by State troops"
+   ],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-13",
+   "date_end": "1861-01-20",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L20"
+   ],
+   "state": "MS",
+   "usa_commanders": [
+    "P26"
+   ],
+   "opp_commanders": [],
+   "usa_units": [],
+   "opp_units": [
+    "U12"
+   ],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": "three armed parties",
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "No casualties reported"
+   },
+   "result": "Works and engineer property forcibly taken Jan 20",
+   "outcome_side": "STATE-MS",
+   "terms_of_surrender": null,
+   "phases": [
+    {
+     "date": "1861-01-13",
+     "time": "forenoon",
+     "description": "First armed party visits, leaves without interfering",
+     "src": [
+      {
+       "pdf_page": 359,
+       "or_page": 329,
+       "doc_local_id": "D22"
+      }
+     ]
+    },
+    {
+     "date": "1861-01-13",
+     "time": "afternoon",
+     "description": "Second armed party lands, hoists flag, leaves men in vacant engineer building",
+     "src": [
+      {
+       "pdf_page": 359,
+       "or_page": 329,
+       "doc_local_id": "D22"
+      }
+     ]
+    },
+    {
+     "date": "1861-01-20",
+     "time": "morning",
+     "description": "Third armed body takes forcible possession",
+     "src": [
+      {
+       "pdf_page": 359,
+       "or_page": 329,
+       "doc_local_id": "D22"
+      }
+     ]
+    }
+   ],
+   "summary": "Successive armed parties culminating in forcible seizure Jan 20.",
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 326,
+     "doc_local_id": "D17"
+    },
+    {
+     "pdf_page": 359,
+     "or_page": 329,
+     "doc_local_id": "D22"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E9",
+   "name_normalized": "Seizure of works on Dauphin Island",
+   "name_variants": [
+    "forcible seizure of works and engineer property on east end of Dauphin Island"
+   ],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-18",
+   "date_end": "1861-01-18",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [
+    "L24",
+    "L19"
+   ],
+   "state": "AL",
+   "usa_commanders": [
+    "P27"
+   ],
+   "opp_commanders": [],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "No casualties reported"
+   },
+   "result": "Works and engineer property seized",
+   "outcome_side": "STATE-AL",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Mentioned by Prime; reported by Lt. Reese. Possibly identical to 'formal occupation of Fort Gaines' (Numbers 6).",
+   "src": [
+    {
+     "pdf_page": 359,
+     "or_page": 329,
+     "doc_local_id": "D22"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "E10",
+   "name_normalized": "Florida seizure of Fort Marion water-battery ordnance (mentioned)",
+   "name_variants": [],
+   "event_type": "seizure",
+   "category": "bloodless_seizure",
+   "date_start": "1861-01-03",
+   "date_end": "1861-01-03",
+   "date_precision": "approx",
+   "time_notes": null,
+   "location_local_ids": [
+    "L9",
+    "L8"
+   ],
+   "state": "FL",
+   "usa_commanders": [],
+   "opp_commanders": [
+    "P30"
+   ],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "Not reported"
+   },
+   "result": "Mail-boat taken by FL governor to carry force to seize ordnance for arming Fort Clinch",
+   "outcome_side": "STATE-FL",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Whiting heard the Fernandina mail-boat was ordered to St. Augustine with a force to seize guns of Fort Marion's water battery; reported as hearsay.",
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "local_id": "E11",
+   "name_normalized": "Ejection of Ordnance detachment from Charleston Arsenal and transfer to Augusta",
+   "name_variants": [],
+   "event_type": "other",
+   "category": "logistical",
+   "date_start": "1861-01-10",
+   "date_end": "1861-01-10",
+   "date_precision": "approx",
+   "time_notes": null,
+   "location_local_ids": [
+    "L11",
+    "L4"
+   ],
+   "state": "SC",
+   "usa_commanders": [
+    "P8"
+   ],
+   "opp_commanders": [],
+   "usa_units": [
+    "U3"
+   ],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "No casualties reported"
+   },
+   "result": "Detachment arrived Augusta night of Jan 10",
+   "outcome_side": "USA",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Detachment ejected from Charleston Arsenal by SC authorities sent to Augusta by Craig's telegraphic order.",
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D3"
+    },
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D4"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "E12",
+   "name_normalized": "Georgia ordinance of secession",
+   "name_variants": [],
+   "event_type": "other",
+   "category": "political",
+   "date_start": "1861-01-19",
+   "date_end": "1861-01-19",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [],
+   "state": "GA",
+   "usa_commanders": [],
+   "opp_commanders": [],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "No casualties reported"
+   },
+   "result": "Adopted",
+   "outcome_side": "STATE-GA",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Ordinance of secession adopted.",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D0"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E13",
+   "name_normalized": "Mississippi ordinance of secession",
+   "name_variants": [],
+   "event_type": "other",
+   "category": "political",
+   "date_start": "1861-01-09",
+   "date_end": "1861-01-09",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [],
+   "state": "MS",
+   "usa_commanders": [],
+   "opp_commanders": [],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "No casualties reported"
+   },
+   "result": "Adopted",
+   "outcome_side": "STATE-MS",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Ordinance adopted.",
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 326,
+     "doc_local_id": "D17"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "E14",
+   "name_normalized": "Alabama ordinance of secession",
+   "name_variants": [],
+   "event_type": "other",
+   "category": "political",
+   "date_start": "1861-01-11",
+   "date_end": "1861-01-11",
+   "date_precision": "day",
+   "time_notes": null,
+   "location_local_ids": [],
+   "state": "AL",
+   "usa_commanders": [],
+   "opp_commanders": [],
+   "usa_units": [],
+   "opp_units": [],
+   "usa_strength": null,
+   "usa_strength_basis": null,
+   "opp_strength": null,
+   "opp_strength_basis": null,
+   "casualties": {
+    "usa_killed": 0,
+    "usa_wounded": 0,
+    "usa_missing_captured": null,
+    "opp_killed": 0,
+    "opp_wounded": 0,
+    "opp_missing_captured": null,
+    "notes": "No casualties reported"
+   },
+   "result": "Adopted",
+   "outcome_side": "STATE-AL",
+   "terms_of_surrender": null,
+   "phases": [],
+   "summary": "Ordinance adopted; convention assembled Jan 7.",
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 326,
+     "doc_local_id": "D17"
+    },
+    {
+     "pdf_page": 358,
+     "or_page": 328,
+     "doc_local_id": "D21"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "materiel": [
+  {
+   "event_local_id": "E1",
+   "location_local_id": "L1",
+   "side_losing": "USA",
+   "side_gaining": "STATE-GA",
+   "item_type": "other",
+   "description_raw": "all the Government property... both Ordnance and Engineer",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E2",
+   "location_local_id": "L4",
+   "side_losing": "USA",
+   "side_gaining": "STATE-GA",
+   "item_type": "other",
+   "description_raw": "public property (to be receipted for by State authorities)",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 352,
+     "or_page": 321,
+     "doc_local_id": "D7"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E3",
+   "location_local_id": "L5",
+   "side_losing": "USA",
+   "side_gaining": "STATE-GA",
+   "item_type": "stores",
+   "description_raw": "storeroom / public property",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 355,
+     "or_page": 323,
+     "doc_local_id": "D13"
+    }
+   ]
+  },
+  {
+   "event_local_id": null,
+   "location_local_id": "L2",
+   "side_losing": "USA",
+   "side_gaining": "STATE-GA",
+   "item_type": "vessel",
+   "description_raw": "The steamer Ida and appurtenance",
+   "model_caliber": null,
+   "quantity": 1,
+   "unit_of_measure": "vessel",
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 355,
+     "or_page": 324,
+     "doc_local_id": "D14"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E5",
+   "location_local_id": "L17",
+   "side_losing": "USA",
+   "side_gaining": "STATE-AL",
+   "item_type": "other",
+   "description_raw": "all the public property",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 357,
+     "or_page": 327,
+     "doc_local_id": "D19"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E6",
+   "location_local_id": "L18",
+   "side_losing": "USA",
+   "side_gaining": "STATE-AL",
+   "item_type": "other",
+   "description_raw": "all the property belonging to the Ordnance Department and fort",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D20"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E8",
+   "location_local_id": "L20",
+   "side_losing": "USA",
+   "side_gaining": "STATE-MS",
+   "item_type": "equipment",
+   "description_raw": "works and engineer property",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 359,
+     "or_page": 329,
+     "doc_local_id": "D22"
+    }
+   ]
+  },
+  {
+   "event_local_id": "E10",
+   "location_local_id": "L9",
+   "side_losing": "USA",
+   "side_gaining": "STATE-FL",
+   "item_type": "cannon",
+   "description_raw": "ordnance mounted in the water battery of Fort Marion",
+   "model_caliber": null,
+   "quantity": null,
+   "unit_of_measure": null,
+   "value_usd": null,
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ]
+  }
+ ],
+ "named_casualties": [],
+ "movements": [
+  {
+   "local_id": "M1",
+   "mover_type": "unit",
+   "unit_local_id": "U1",
+   "person_local_id": "P5",
+   "vessel_local_id": null,
+   "date_depart": "1861-01-03",
+   "date_arrive": "1861-01-03",
+   "date_precision": "day",
+   "from_local_id": "L2",
+   "to_local_id": "L1",
+   "waypoints_local_ids": [],
+   "mode": "other",
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "occupy Fort Pulaski",
+   "ordered_by_local_id": "P6",
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D1"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "M2",
+   "mover_type": "person",
+   "unit_local_id": null,
+   "person_local_id": "P1",
+   "vessel_local_id": null,
+   "date_depart": "1861-01-06",
+   "date_arrive": "1861-01-06",
+   "date_precision": "day",
+   "from_local_id": "L3",
+   "to_local_id": "L2",
+   "waypoints_local_ids": [],
+   "mode": "other",
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "inspect Fort Pulaski / report",
+   "ordered_by_local_id": null,
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 319,
+     "doc_local_id": "D2"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "M3",
+   "mover_type": "person",
+   "unit_local_id": null,
+   "person_local_id": "P1",
+   "vessel_local_id": null,
+   "date_depart": "1861-01-09",
+   "date_arrive": null,
+   "date_precision": "day",
+   "from_local_id": "L2",
+   "to_local_id": "L3",
+   "waypoints_local_ids": [],
+   "mode": "other",
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "return to protect Fort Clinch property (planned)",
+   "ordered_by_local_id": null,
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "M4",
+   "mover_type": "person",
+   "unit_local_id": null,
+   "person_local_id": "P28",
+   "vessel_local_id": null,
+   "date_depart": "1861-01-07",
+   "date_arrive": null,
+   "date_precision": "approx",
+   "from_local_id": "L1",
+   "to_local_id": "L5",
+   "waypoints_local_ids": [],
+   "mode": "other",
+   "carried_by_vessel_local_id": null,
+   "strength_moving": 1,
+   "purpose": "ordered to report at Oglethorpe Barracks",
+   "ordered_by_local_id": "P1",
+   "order_doc_local_id": "D2",
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "M5",
+   "mover_type": "detachment",
+   "unit_local_id": "U3",
+   "person_local_id": null,
+   "vessel_local_id": null,
+   "date_depart": null,
+   "date_arrive": "1861-01-10",
+   "date_precision": "day",
+   "from_local_id": "L11",
+   "to_local_id": "L4",
+   "waypoints_local_ids": [],
+   "mode": "other",
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "shelter after ejection from Charleston Arsenal",
+   "ordered_by_local_id": "P8",
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D3"
+    },
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D4"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "M6",
+   "mover_type": "unit",
+   "unit_local_id": "U2",
+   "person_local_id": "P10",
+   "vessel_local_id": null,
+   "date_depart": null,
+   "date_arrive": null,
+   "date_precision": "approx",
+   "from_local_id": "L4",
+   "to_local_id": "L14",
+   "waypoints_local_ids": [
+    "L2"
+   ],
+   "mode": "steamer",
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "withdrawal under surrender terms (ordered; departure date not in chunk)",
+   "ordered_by_local_id": "P13",
+   "order_doc_local_id": "D10",
+   "src": [
+    {
+     "pdf_page": 352,
+     "or_page": 321,
+     "doc_local_id": "D7"
+    },
+    {
+     "pdf_page": 354,
+     "or_page": 323,
+     "doc_local_id": "D12"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "M7",
+   "mover_type": "person",
+   "unit_local_id": null,
+   "person_local_id": "P1",
+   "vessel_local_id": null,
+   "date_depart": null,
+   "date_arrive": "1861-01-28",
+   "date_precision": "day",
+   "from_local_id": "L3",
+   "to_local_id": "L2",
+   "waypoints_local_ids": [
+    "L7"
+   ],
+   "mode": "other",
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "arrived Savannah from Fort Clinch",
+   "ordered_by_local_id": null,
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 355,
+     "or_page": 323,
+     "doc_local_id": "D13"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "local_id": "M8",
+   "mover_type": "unit",
+   "unit_local_id": "U8",
+   "person_local_id": null,
+   "vessel_local_id": null,
+   "date_depart": null,
+   "date_arrive": "1861-01-04",
+   "date_precision": "day",
+   "from_local_id": "L21",
+   "to_local_id": "L17",
+   "waypoints_local_ids": [],
+   "mode": "other",
+   "carried_by_vessel_local_id": null,
+   "strength_moving": "four companies",
+   "purpose": "seize arsenal",
+   "ordered_by_local_id": "P24",
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 357,
+     "or_page": 327,
+     "doc_local_id": "D19"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "M9",
+   "mover_type": "detachment",
+   "unit_local_id": "U9",
+   "person_local_id": "P20",
+   "vessel_local_id": null,
+   "date_depart": "1861-01-11",
+   "date_arrive": null,
+   "date_precision": "approx",
+   "from_local_id": "L17",
+   "to_local_id": "L13",
+   "waypoints_local_ids": [],
+   "mode": "other",
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "planned departure after seizure",
+   "ordered_by_local_id": null,
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 357,
+     "or_page": 327,
+     "doc_local_id": "D19"
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "local_id": "M10",
+   "mover_type": "detachment",
+   "unit_local_id": "U12",
+   "person_local_id": null,
+   "vessel_local_id": null,
+   "date_depart": null,
+   "date_arrive": "1861-01-13",
+   "date_precision": "day",
+   "from_local_id": null,
+   "to_local_id": "L20",
+   "waypoints_local_ids": [],
+   "mode": "boat",
+   "carried_by_vessel_local_id": null,
+   "strength_moving": null,
+   "purpose": "armed parties land on Ship Island",
+   "ordered_by_local_id": null,
+   "order_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 359,
+     "or_page": 329,
+     "doc_local_id": "D22"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "strength_returns": [
+  {
+   "unit_local_id": "U9",
+   "date": "1861-01-04",
+   "loc_local_id": "L17",
+   "officers_present": 1,
+   "enlisted_present": 17,
+   "present_for_duty": null,
+   "aggregate_present": null,
+   "aggregate_present_absent": null,
+   "guns": null,
+   "notes": "'my seventeen men'; officer count inferred (Reno)",
+   "src": [
+    {
+     "pdf_page": 357,
+     "or_page": 327,
+     "doc_local_id": "D19"
+    }
+   ]
+  }
+ ],
+ "vessels": [
+  {
+   "local_id": "V1",
+   "name_raw": "regular mail-boat from Fernandina",
+   "name_normalized": "Fernandina\u2013Savannah mail-boat (unnamed)",
+   "vessel_type": "steamer",
+   "service": "merchant",
+   "guns": null,
+   "tonnage": null,
+   "commanders": [],
+   "fate": "Taken off line by Governor of Florida Jan 3, sent to St. Augustine with force",
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "local_id": "V2",
+   "name_raw": "steamer Ida",
+   "name_normalized": "Ida",
+   "vessel_type": "steamer",
+   "service": "other",
+   "guns": null,
+   "tonnage": null,
+   "commanders": [],
+   "fate": "Seized by Georgia authorities (by Jan 28); was U.S. Engineer property",
+   "src": [
+    {
+     "pdf_page": 355,
+     "or_page": 324,
+     "doc_local_id": "D14"
+    }
+   ]
+  }
+ ],
+ "naval_events": [
+  {
+   "local_id": "N1",
+   "name_normalized": "Florida takes Fernandina mail-boat",
+   "action_type": "seized",
+   "date_start": "1861-01-03",
+   "date_end": "1861-01-03",
+   "vessel_local_ids": [
+    "V1"
+   ],
+   "location_local_ids": [
+    "L7",
+    "L8"
+   ],
+   "side_acting": "STATE-FL",
+   "shots": null,
+   "damage": null,
+   "casualties": null,
+   "linked_event_local_id": "E10",
+   "summary": "Mail-boat taken off its line and ordered to St. Augustine with force.",
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "local_id": "N2",
+   "name_normalized": "Georgia seizes U.S. Engineer steamer Ida",
+   "action_type": "seized",
+   "date_start": "1861-01-28",
+   "date_end": "1861-01-28",
+   "vessel_local_ids": [
+    "V2"
+   ],
+   "location_local_ids": [
+    "L2"
+   ],
+   "side_acting": "STATE-GA",
+   "shots": null,
+   "damage": null,
+   "casualties": null,
+   "linked_event_local_id": "E3",
+   "summary": "Steamer Ida and appurtenance taken by Lawton's authority; date of seizure on or before Jan 28.",
+   "src": [
+    {
+     "pdf_page": 355,
+     "or_page": 324,
+     "doc_local_id": "D14"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "vessel_movements": [
+  {
+   "vessel_local_id": "V1",
+   "date_depart": "1861-01-03",
+   "date_arrive": null,
+   "from_local_id": "L7",
+   "to_local_id": "L8",
+   "cargo_or_troops": "force to seize Fort Marion ordnance",
+   "unit_local_ids": [],
+   "orders_doc_local_id": null,
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ]
+  }
+ ],
+ "naval_facilities": [],
+ "negotiations": [
+  {
+   "local_id": "G1",
+   "title": "Demand and surrender of Augusta Arsenal",
+   "date_start": "1861-01-23",
+   "date_end": "1861-01-24",
+   "parties_local_ids": [
+    "P6",
+    "P12",
+    "P15",
+    "P10",
+    "P14",
+    "P13"
+   ],
+   "sides": [
+    "STATE-GA",
+    "USA"
+   ],
+   "type": "terms",
+   "terms": "See E2 terms (5 articles)",
+   "outcome": "Surrender on honorable terms",
+   "src": [
+    {
+     "pdf_page": 353,
+     "or_page": 322,
+     "doc_local_id": "D8"
+    },
+    {
+     "pdf_page": 352,
+     "or_page": 321,
+     "doc_local_id": "D7"
+    }
+   ]
+  },
+  {
+   "local_id": "G2",
+   "title": "Moore notification to Buchanan of Alabama seizures",
+   "date_start": "1861-01-04",
+   "date_end": "1861-01-04",
+   "parties_local_ids": [
+    "P24",
+    "P25"
+   ],
+   "sides": [
+    "STATE-AL",
+    "USA"
+   ],
+   "type": "correspondence",
+   "terms": "Forts and arsenal held as precaution subject to convention; inventory ordered",
+   "outcome": null,
+   "src": [
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D21"
+    }
+   ]
+  },
+  {
+   "local_id": "G3",
+   "title": "Lawton notification to Whiting of seizures in Savannah",
+   "date_start": "1861-01-28",
+   "date_end": "1861-01-28",
+   "parties_local_ids": [
+    "P5",
+    "P1"
+   ],
+   "sides": [
+    "STATE-GA",
+    "USA"
+   ],
+   "type": "correspondence",
+   "terms": "Occupants undisturbed; Whiting may occupy apartments while closing business",
+   "outcome": null,
+   "src": [
+    {
+     "pdf_page": 355,
+     "or_page": 324,
+     "doc_local_id": "D14"
+    }
+   ]
+  }
+ ],
+ "orders": [
+  {
+   "doc_local_id": "D10",
+   "issued_by_local_id": "P13",
+   "issued_to_local_id": "P10",
+   "date_issued": "1861-01-23",
+   "date_received": "1861-01-24",
+   "directive_summary": "If forced, stipulate honorable terms and passage by water to New York",
+   "executed": "yes",
+   "src": [
+    {
+     "pdf_page": 353,
+     "or_page": 322,
+     "doc_local_id": "D10"
+    }
+   ]
+  },
+  {
+   "doc_local_id": "D16",
+   "issued_by_local_id": "P5",
+   "issued_to_local_id": "P18",
+   "date_issued": "1861-01-26",
+   "date_received": "1861-01-26",
+   "directive_summary": "Take possession of Oglethorpe Barracks",
+   "executed": "yes",
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 325,
+     "doc_local_id": "D16"
+    }
+   ]
+  },
+  {
+   "doc_local_id": "D2",
+   "issued_by_local_id": "P1",
+   "issued_to_local_id": "P28",
+   "date_issued": "1861-01-07",
+   "date_received": null,
+   "directive_summary": "Ord. Sgt Walker to report at Oglethorpe Barracks",
+   "executed": "yes",
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "doc_local_id": "D13",
+   "issued_by_local_id": "P1",
+   "issued_to_local_id": "P17",
+   "date_issued": "1861-01-28",
+   "date_received": null,
+   "directive_summary": "Make no further resistance",
+   "executed": "yes",
+   "src": [
+    {
+     "pdf_page": 355,
+     "or_page": 323,
+     "doc_local_id": "D13"
+    }
+   ]
+  },
+  {
+   "doc_local_id": null,
+   "issued_by_local_id": "P8",
+   "issued_to_local_id": null,
+   "date_issued": null,
+   "date_received": null,
+   "directive_summary": "Telegraphic order moving ordnance detachment Charleston to Augusta",
+   "executed": "yes",
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D4"
+    }
+   ]
+  },
+  {
+   "doc_local_id": null,
+   "issued_by_local_id": "P6",
+   "issued_to_local_id": "P5",
+   "date_issued": "1861-01-03",
+   "date_received": null,
+   "directive_summary": "Occupy Fort Pulaski",
+   "executed": "yes",
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D1"
+    }
+   ]
+  }
+ ],
+ "assignments": [
+  {
+   "person_local_id": "P1",
+   "rank": "Captain",
+   "unit_local_id": "U6",
+   "role": "commanding",
+   "date_from": "1861-01-03",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P3",
+   "rank": null,
+   "unit_local_id": "U6",
+   "role": "other",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D1"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P4",
+   "rank": "Colonel",
+   "unit_local_id": "U6",
+   "role": "commanding",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 349,
+     "or_page": 318,
+     "doc_local_id": "D1"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P7",
+   "rank": "General",
+   "unit_local_id": "U6",
+   "role": "commanding",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 319,
+     "doc_local_id": "D2"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P8",
+   "rank": "Colonel",
+   "unit_local_id": "U7",
+   "role": "commanding",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D3"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P9",
+   "rank": "Lieutenant Colonel",
+   "unit_local_id": null,
+   "role": "adjutant",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D3"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P11",
+   "rank": "Colonel",
+   "unit_local_id": null,
+   "role": "adjutant",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D4"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P10",
+   "rank": "Captain",
+   "unit_local_id": "U2",
+   "role": "commanding",
+   "date_from": null,
+   "date_to": "1861-01-24",
+   "src": [
+    {
+     "pdf_page": 351,
+     "or_page": 320,
+     "doc_local_id": "D4"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P14",
+   "rank": "Lieutenant",
+   "unit_local_id": "U2",
+   "role": "adjutant",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 354,
+     "or_page": 322,
+     "doc_local_id": "D11"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P16",
+   "rank": "Military Storekeeper",
+   "unit_local_id": "U11",
+   "role": "ordnance",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 354,
+     "or_page": 323,
+     "doc_local_id": "D12"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P12",
+   "rank": "Colonel",
+   "unit_local_id": null,
+   "role": "aide",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 353,
+     "or_page": 322,
+     "doc_local_id": "D9"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P15",
+   "rank": "Brigadier-General",
+   "unit_local_id": "U4",
+   "role": "commanding",
+   "date_from": "1861-01-24",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 354,
+     "or_page": 322,
+     "doc_local_id": "D8"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P5",
+   "rank": "Colonel",
+   "unit_local_id": "U1",
+   "role": "commanding",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 355,
+     "or_page": 324,
+     "doc_local_id": "D14"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P6",
+   "rank": null,
+   "unit_local_id": null,
+   "role": "governor",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 352,
+     "or_page": 321,
+     "doc_local_id": "D7"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P18",
+   "rank": "Lieutenant",
+   "unit_local_id": "U1",
+   "role": "other",
+   "date_from": "1861-01-26",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 325,
+     "doc_local_id": "D16"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P17",
+   "rank": "Ordnance Sergeant",
+   "unit_local_id": null,
+   "role": "ordnance",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 356,
+     "or_page": 324,
+     "doc_local_id": "D15"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P20",
+   "rank": "Captain",
+   "unit_local_id": "U9",
+   "role": "commanding",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 357,
+     "or_page": 327,
+     "doc_local_id": "D19"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P22",
+   "rank": "Ordnance Sergeant",
+   "unit_local_id": null,
+   "role": "ordnance",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D20"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P23",
+   "rank": "Colonel",
+   "unit_local_id": "U10",
+   "role": "commanding",
+   "date_from": "1861-01-05",
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D20"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P24",
+   "rank": null,
+   "unit_local_id": null,
+   "role": "governor",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 358,
+     "or_page": 327,
+     "doc_local_id": "D21"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P13",
+   "rank": null,
+   "unit_local_id": null,
+   "role": "secretary",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 357,
+     "or_page": 326,
+     "doc_local_id": "D18"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P26",
+   "rank": "Lieutenant",
+   "unit_local_id": "U6",
+   "role": "engineer",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 359,
+     "or_page": 329,
+     "doc_local_id": "D22"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P27",
+   "rank": "Lieutenant",
+   "unit_local_id": "U6",
+   "role": "engineer",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 359,
+     "or_page": 329,
+     "doc_local_id": "D22"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P29",
+   "rank": null,
+   "unit_local_id": null,
+   "role": "other",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 355,
+     "or_page": 323,
+     "doc_local_id": "D13"
+    }
+   ]
+  },
+  {
+   "person_local_id": "P28",
+   "rank": "Ordnance Sergeant",
+   "unit_local_id": null,
+   "role": "ordnance",
+   "date_from": null,
+   "date_to": null,
+   "src": [
+    {
+     "pdf_page": 350,
+     "or_page": 318,
+     "doc_local_id": "D2"
+    }
+   ]
+  }
+ ],
+ "defections": [],
+ "issues": [
+  {
+   "description": "Moore letter dated 'January 4 [?]' says forts occupied 'yesterday', conflicting with summary dates (Jan 4 arsenal, Jan 5 forts) and Patterson's Jan 5 report.",
+   "pdf_page": 358,
+   "kind": "conflict_in_text"
+  },
+  {
+   "description": "Whiting Jan 7 says Fort Jackson 'remains as heretofore'; summary says seized Jan 26; Lawton Jan 28 confirms occupation.",
+   "pdf_page": 350,
+   "kind": "other"
+  },
+  {
+   "description": "Prime says Dauphin Island seizure on 18th; Reese report Numbers 6 (formal occupation of Fort Gaines) not in chunk; summary gives Fort Gaines Jan 5.",
+   "pdf_page": 359,
+   "kind": "conflict_in_text"
+  },
+  {
+   "description": "Chunk ends mid-sentence in Prime report Numbers 5; Numbers 6 (Reese) not included.",
+   "pdf_page": 359,
+   "kind": "other"
+  },
+  {
+   "description": "Numerous OCR errors: 'Fort Conch' (Clinch), 'Laawton', 'Pulaksi', 'Oglethortpe', '11861', 'Union States' for United States, 'august Arsenal'.",
+   "pdf_page": 350,
+   "kind": "ocr_error"
+  },
+  {
+   "description": "Two Walkers: Ordnance Sergeant Walker (late at Fort Pulaski) and fort keeper James A. Walker (Fort Clinch); kept separate.",
+   "pdf_page": 355,
+   "kind": "ambiguous"
+  },
+  {
+   "description": "Holt telegram date bracketed '[23, 1861]' by editors.",
+   "pdf_page": 353,
+   "kind": "ambiguous"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+table,row_id,column,old,new,reason
+documents,DOC-0569,chapter,II,III,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0570,chapter,II,III,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0571,chapter,II,III,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0572,chapter,II,III,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0573,chapter,II,III,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0574,chapter,II,III,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0575,chapter,IV,III,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0576,chapter,IV,III,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0577,chapter,IV,III,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0862,chapter,V,IV,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0863,chapter,V,IV,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0902,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0903,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0904,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0905,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0906,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0907,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0908,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0909,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0910,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0911,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0912,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0913,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0914,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0915,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0916,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0917,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0918,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0919,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0920,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0921,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0922,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0923,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0924,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0925,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0926,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0927,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0928,chapter,V,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0929,chapter,VII,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-0930,chapter,VII,VI,chapter re-derived from OR page vs CONTENTS page ranges
+documents,DOC-1167,chapter,VIII,VII,chapter re-derived from OR page vs CONTENTS page ranges
+events,EVT-0166,usa_wounded,1,4,Foster engineer journal (pdf 27): a sergeant and three men wounded Apr 13 (civilian employee Swearer listed separately in named_casualties)
+events,EVT-0170,usa_wounded,5,0,salute-explosion casualties (Apr 14) belong to EVT-0175; were double counted here
+events,EVT-0231,state,OK,IT,normalize 1861 Indian Territory code (OK->IT)
+named_casualties,CAS-0006,event_id,EVT-0166,EVT-0175,"victim of Apr 14 salute explosion (pdf 29/65), not of the bombardment/surrender"
+named_casualties,CAS-0007,event_id,EVT-0166,EVT-0175,"victim of Apr 14 salute explosion (pdf 29/65), not of the bombardment/surrender"
+named_casualties,CAS-0008,event_id,EVT-0166,EVT-0175,"victim of Apr 14 salute explosion (pdf 29/65), not of the bombardment/surrender"
+named_casualties,CAS-0010,event_id,EVT-0170,EVT-0175,"victim of Apr 14 salute explosion (pdf 29/65), not of the bombardment/surrender"
+locations,LOC-0391,state_modern,New Mexico,Arizona,site lies in present-day Arizona (1861: New Mexico Territory)
+locations,LOC-0400,state_modern,New Mexico,Arizona,site lies in present-day Arizona (1861: New Mexico Territory)
+locations,LOC-0405,state_modern,New Mexico,Arizona,site lies in present-day Arizona (1861: New Mexico Territory)
+locations,LOC-0410,state_modern,New Mexico,Arizona,site lies in present-day Arizona (1861: New Mexico Territory)
+locations,LOC-0415,*,LOC-0415,LOC-0374,duplicate location merged (same name and coordinates)
+locations,LOC-0416,*,LOC-0416,LOC-0373,duplicate location merged (same name and coordinates)
+locations,LOC-0417,*,LOC-0417,LOC-0372,duplicate location merged (same name and coordinates)
+vessels,SHP-0127,side,neutral/merchant; other,CSA/state,steamer carried Texas troops from Galveston to Brazos Santiago (pdf 581/583/642)
+vessels,SHP-0127,service,other; merchant,STATE-TX_chartered,Texas-employed transport
+movements,MOV-0009,qa_flags,arrive_before_depart,arrive_before_depart;QA: arrival precision month only (1860-11) - not a date inversion,QA flag
+movements,MOV-0123,qa_flags,,QA: round trip San Antonio-New Orleans-San Antonio; New Orleans not in waypoints,QA flag
+movements,MOV-0249,date_depart,1861-04-03,,text (pdf 678) gives only arrival at San Antonio on Apr 3
+movements,MOV-0302,qa_flags,departure_from_unexpected_location,departure_from_unexpected_location;QA: redirected within Jefferson Barracks reservation; from==to by design,QA flag
+movements,MOV-0320,qa_flags,unit_two_places_same_date,"unit_two_places_same_date;QA: Fort Mason garrison was already at Green Lake camp on Apr 11 (pdf 652); from_loc is garrison origin, not departure point",QA flag
+movements,MOV-0358,date_depart,1861-04-13,,text (pdf 610) gives only arrival at Indianola Apr 13
+event_participants,EPT-0026,src_pdf_pages,104;103,111,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0045,src_pdf_pages,243;257,166,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0050,src_pdf_pages,243;257,136;164,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0054,src_pdf_pages,131;141,154;280,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0059,src_pdf_pages,205;178,310,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0068,src_pdf_pages,131;142,154;12;13,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0070,src_pdf_pages,134;137,142;157,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0073,src_pdf_pages,134;137,153;156;157,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0074,src_pdf_pages,134;137,156;157;5;13,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0076,src_pdf_pages,134;137,142,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0088,src_pdf_pages,137;143,169;176;182;187;190;199;208;216;218;222;196;202;214;215;31;297;300;235;236;277;239;257,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0092,src_pdf_pages,137;143,169;187;190;218;222;214;33;236;258;257,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0093,src_pdf_pages,137;143,176;182;190;199;208;216;218;222;214;215;31;235;236,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0100,src_pdf_pages,176;182,158;198;31;277;268,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0101,src_pdf_pages,176;182,218;31;33;5;297;307;316;277,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0102,src_pdf_pages,176;182,300,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0107,src_pdf_pages,235;236,268,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0153,src_pdf_pages,159,14;162,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0154,src_pdf_pages,159,14;161;165;167;173;190,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0155,src_pdf_pages,159,5,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0222,src_pdf_pages,478,495;386;389;394;396,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0224,src_pdf_pages,478,499,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0225,src_pdf_pages,478,388;389;394;396,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0226,src_pdf_pages,478,482;483;386;388;394;396,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0227,src_pdf_pages,478,494;495;499;394;396,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0248,src_pdf_pages,349;351,354,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0252,src_pdf_pages,361;383,388,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0267,src_pdf_pages,529;532,538,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0270,src_pdf_pages,689;690,698;699,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0272,src_pdf_pages,689;690,692;697;694,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0273,src_pdf_pages,689;690,693,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0276,src_pdf_pages,689;690,693,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0285,src_pdf_pages,228;229,256,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0286,src_pdf_pages,228;229,256,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0292,src_pdf_pages,228;229,269,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0293,src_pdf_pages,228;229,276,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0320,src_pdf_pages,596,599;652;666,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0329,src_pdf_pages,542;545,561,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0334,src_pdf_pages,542;545,560;557;558;559;596,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0344,src_pdf_pages,596;640,560;544,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0347,src_pdf_pages,542;587,589,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0356,src_pdf_pages,664,586;567;589,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0421,src_pdf_pages,590;591,593;594,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0424,src_pdf_pages,590;591,593;594,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0460,src_pdf_pages,216;224,227,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0461,src_pdf_pages,216;224,227,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0497,src_pdf_pages,252,255,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0502,src_pdf_pages,254,256,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0508,src_pdf_pages,257;258,268;272,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0516,src_pdf_pages,413;415,420;425;432;361,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0517,src_pdf_pages,413;415,425;432,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0518,src_pdf_pages,413;415,425,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0533,src_pdf_pages,479,413;425;414;495;361;398;405;406;412,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0544,src_pdf_pages,261;269,273;276;272;275;315;320;322;323;278;271,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0595,src_pdf_pages,68;69,18;19;23,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0612,src_pdf_pages,58;59,5;16;67,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0622,src_pdf_pages,58;59,51;63;66;67,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0635,src_pdf_pages,58;59,21;35;56;34;63;66;339,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0637,src_pdf_pages,58;59,66,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0638,src_pdf_pages,58;59,47;51;72;342,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0639,src_pdf_pages,58;59,47;34;72;342,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0645,src_pdf_pages,58;59,5;42;45;47;56;70;336;337;339;341;344,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0646,src_pdf_pages,58;59,42;51;72;344,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0654,src_pdf_pages,58;59,5;45;47;51;56;69;72;336;344,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0655,src_pdf_pages,336;337,16;42;45;47;51;56;57;34;58;59;60;61;62;63;66;67;69;72;339;341;426;431;434;468,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0659,src_pdf_pages,336;337,5;21;47;51;56;59;69;344,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0660,src_pdf_pages,336;337,5;9;21,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0661,src_pdf_pages,336;337,42;45;51;56;57;58;66;67;339;340,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0664,src_pdf_pages,336;337,47;51;72;342,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0670,src_pdf_pages,66;67,70;71;73;74;75;76;20;39;340;77,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0671,src_pdf_pages,66;67,74;75;20;46,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0675,src_pdf_pages,66;67,74;75;76;340,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0756,src_pdf_pages,543;544,608;610;600;609,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0763,src_pdf_pages,503;502,489,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0778,src_pdf_pages,513;517,519,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0785,src_pdf_pages,513;517,527,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0849,src_pdf_pages,448,463;462,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0854,src_pdf_pages,448;461,463,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0858,src_pdf_pages,689;701,706,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0860,src_pdf_pages,689;701,706,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0865,src_pdf_pages,689;701,706,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0866,src_pdf_pages,679;681,687;543;544;615;616;600,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0868,src_pdf_pages,679;681,684;688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0869,src_pdf_pages,679;681,688;543;544;689;615;616;620;600;619,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0870,src_pdf_pages,679;681,688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0871,src_pdf_pages,679;681,688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0872,src_pdf_pages,679;681,688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0873,src_pdf_pages,679;681,688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0874,src_pdf_pages,679;681,688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0877,src_pdf_pages,679;681,688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0878,src_pdf_pages,679;681,688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0879,src_pdf_pages,679;681,684;688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0880,src_pdf_pages,679;681,684;688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0881,src_pdf_pages,679;681,684;688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0882,src_pdf_pages,679;681,688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0885,src_pdf_pages,679;681,688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0886,src_pdf_pages,679;681,684;688;544;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0890,src_pdf_pages,615;616,681;684;688;687;544;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0892,src_pdf_pages,615;616,620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0893,src_pdf_pages,615;616,620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0895,src_pdf_pages,615;616,688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0896,src_pdf_pages,615;616,688;620,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0950,src_pdf_pages,453,455;456,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0957,src_pdf_pages,458;459,464;465,participant not named on cited page(s); re-cited to event source page(s) where named
+event_participants,EPT-0960,src_pdf_pages,458;459,464,participant not named on cited page(s); re-cited to event source page(s) where named

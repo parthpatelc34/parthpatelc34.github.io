@@ -1,0 +1,2 @@
+table,row_id,field,local_id,ref_kind,reason
+documents,DOC-1128,recipient_person_id,P26;P27;P28,persons,canonical id not found in target table

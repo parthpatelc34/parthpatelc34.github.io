@@ -1,0 +1,433 @@
+station_id,unit_id,designation,side,seq,loc_id,loc_name,lat,lon,date_from,date_to,basis,movement_refs,src_pdf_pages,src_or_pages,src_doc_ids
+UNT-0041-S01,UNT-0041,Charleston Fire Department,CIVILIAN,1,LOC-0051,"Southern Wharf, Charleston",32.7765,-79.9311,,1861-04-13,movement,MOV-0350,71,62,DOC-0071
+UNT-0041-S02,UNT-0041,Charleston Fire Department,CIVILIAN,2,LOC-0001,Fort Sumter,32.7521,-79.87509,1861-04-13,,movement,MOV-0350,71,62,DOC-0071
+UNT-0202-S01,UNT-0202,Civilian carpenters of the expedition,CIVILIAN,1,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-23,,return,,434;428,399;393,DOC-0695
+UNT-0196-S01,UNT-0196,Hired Black laborers from Fort Jefferson (21),CIVILIAN,1,LOC-0200,Dry Tortugas,24.66515,-82.8554,,1861-04-14,movement,MOV-0368,430;428,395;393,DOC-0695
+UNT-0196-S02,UNT-0196,Hired Black laborers from Fort Jefferson (21),CIVILIAN,2,LOC-0070,Fort Jefferson,24.6286,-82.8732,,1861-04-14,movement,MOV-0378,428,393,DOC-0695
+UNT-0196-S03,UNT-0196,Hired Black laborers from Fort Jefferson (21),CIVILIAN,3,LOC-0201,Pensacola Bay,30.38806,-87.18768,1861-04-16,1861-04-17,movement,MOV-0368,430;428,395;393,DOC-0695
+UNT-0196-S04,UNT-0196,Hired Black laborers from Fort Jefferson (21),CIVILIAN,4,LOC-0125,Santa Rosa Island,30.35,-87.05,1861-04-17,,movement,MOV-0378,428,393,DOC-0695
+UNT-0212-S01,UNT-0212,1st Alabama Infantry,CSA,1,LOC-0126,Fort Barrancas,30.34776,-87.29726,1861-08-08,1861-08-08,return,,509,469,DOC-0854
+UNT-0212-S02,UNT-0212,1st Alabama Infantry,CSA,2,LOC-0127,Pensacola,30.42131,-87.21691,1861-08-08,,return,,509,469,DOC-0854
+UNT-0018-S01,UNT-0018,1st South Carolina Rifles (Pettigrew's Regiment of Rifles),CSA,1,LOC-0011,Sullivan's Island,32.76161,-79.83652,,1861-03-06,movement,MOV-0187,298,268,DOC-0424
+UNT-0018-S02,UNT-0018,1st South Carolina Rifles (Pettigrew's Regiment of Rifles),CSA,2,LOC-0143,"Secessionville, James Island",32.70573,-79.93926,1861-03-07,1861-04-09,movement,MOV-0187,298,268,DOC-0424
+UNT-0018-S03,UNT-0018,1st South Carolina Rifles (Pettigrew's Regiment of Rifles),CSA,3,LOC-0011,Sullivan's Island,32.76161,-79.83652,,1861-04-09,movement,MOV-0291,43,36,DOC-0042
+UNT-0018-S04,UNT-0018,1st South Carolina Rifles (Pettigrew's Regiment of Rifles),CSA,4,LOC-0021,Long Island (Isle of Palms),32.7868,-79.7948,1861-04-09,1861-04-12,movement,MOV-0291,43,36,DOC-0042
+UNT-0018-S05,UNT-0018,1st South Carolina Rifles (Pettigrew's Regiment of Rifles),CSA,5,LOC-0011,Sullivan's Island,32.76161,-79.83652,,1861-04-12,movement,MOV-0329,43,36,DOC-0042
+UNT-0018-S06,UNT-0018,1st South Carolina Rifles (Pettigrew's Regiment of Rifles),CSA,6,LOC-0027,"Floating Battery, west end Sullivan's Island",32.76161,-79.83652,1861-04-12,,movement,MOV-0329,43,36,DOC-0042
+UNT-0017-S01,UNT-0017,1st South Carolina Volunteers (Gregg's),CSA,1,LOC-0006,Charleston,32.7765,-79.9311,,1861-03-06,movement,MOV-0186,32,26,DOC-0035
+UNT-0017-S02,UNT-0017,1st South Carolina Volunteers (Gregg's),CSA,2,LOC-0010,Morris Island,32.7146,-79.88787,1861-03-06,,movement,MOV-0186,32,26,DOC-0035
+UNT-0301-S01,UNT-0301,1st Texas Mounted Riflemen (H. E. McCulloch),CSA,1,LOC-0053,San Antonio,29.4246,-98.49514,,1861-05-29,movement,MOV-0490,621;624,575;573,DOC-1051;DOC-1053
+UNT-0301-S02,UNT-0301,1st Texas Mounted Riflemen (H. E. McCulloch),CSA,2,LOC-0355,Red River,33.85,-96.6,1861-05-29,,movement,MOV-0490,621;624,575;573,DOC-1051;DOC-1053
+UNT-0295-S01,UNT-0295,"Alamo Rifles (Wilcox's Company), Duff's Battalion",CSA,1,LOC-0053,San Antonio,29.4246,-98.49514,1861-04-23,,return,,602,556,
+UNT-0121-S01,UNT-0121,"Baltimore Recruits, C.S. Regular Army (Castle Pinckney)",CSA,1,LOC-0041,Baltimore,39.29088,-76.61076,,1861-03-23,movement,MOV-0221,311,281,DOC-0455
+UNT-0121-S02,UNT-0121,"Baltimore Recruits, C.S. Regular Army (Castle Pinckney)",CSA,2,LOC-0003,Castle Pinckney,32.77367,-79.91094,1861-03-23,,movement|return,MOV-0221,311;314,281;284,DOC-0455;DOC-0461
+UNT-0173-S01,UNT-0173,Confederate company at Fort Clinch,CSA,1,LOC-0178,Fort Clinch,30.70472,-81.45374,,1861-08-05,movement,MOV-0519,379,347,DOC-0615
+UNT-0173-S02,UNT-0173,Confederate company at Fort Clinch,CSA,2,LOC-0227,Fernandina bar / Amelia Island beach,30.6697,-81.4626,1861-08-05,,movement,MOV-0519,379,347,DOC-0615
+UNT-0151-S01,UNT-0151,Confederate troops near Pensacola (Bragg's Army of Pensacola),CSA,1,LOC-0127,Pensacola,30.42131,-87.21691,1861-03-25,1861-05-28,return,MOV-0489,492;397;493;499,454;365;455;461,DOC-0798;DOC-0648;DOC-0800;DOC-0829
+UNT-0151-S02,UNT-0151,Confederate troops near Pensacola (Bragg's Army of Pensacola),CSA,2,LOC-0100,Richmond,37.53851,-77.43428,1861-05-28,,movement,MOV-0489,508,468,DOC-0850;DOC-0849
+UNT-0304-S01,UNT-0304,"Edgar's Battery, Texas Light Artillery",CSA,1,LOC-0053,San Antonio,29.4246,-98.49514,,1861-05-03,movement,MOV-0458,684,632,DOC-1159
+UNT-0304-S02,UNT-0304,"Edgar's Battery, Texas Light Artillery",CSA,2,LOC-0369,Leon Creek,29.43,-98.64,1861-05-03,1861-05-14,movement,MOV-0458,684,632,DOC-1159
+UNT-0304-S03,UNT-0304,"Edgar's Battery, Texas Light Artillery",CSA,3,LOC-0053,San Antonio,29.4246,-98.49514,,1861-05-14,movement,MOV-0471,688,636,DOC-1165
+UNT-0304-S04,UNT-0304,"Edgar's Battery, Texas Light Artillery",CSA,4,LOC-0403,Dallas,32.77627,-96.79686,1861-05-14,,movement,MOV-0471,688,636,DOC-1165
+UNT-0223-S01,UNT-0223,Fort Morgan garrison,CSA,1,LOC-0268,Bon Secour Bay,30.32386,-87.85959,,1861-03-23,movement,MOV-0222,492,454,DOC-0797
+UNT-0223-S02,UNT-0223,Fort Morgan garrison,CSA,2,LOC-0127,Pensacola,30.42131,-87.21691,1861-03-23,,movement,MOV-0222,492,454,DOC-0797
+UNT-0227-S01,UNT-0227,Georgia artillery company,CSA,1,LOC-0127,Pensacola,30.42131,-87.21691,1861-04-12,,movement,MOV-0334,498,460,DOC-0823
+UNT-0228-S01,UNT-0228,Georgia picked infantry regiment for Pensacola,CSA,1,LOC-0127,Pensacola,30.42131,-87.21691,1861-04-29,,movement,MOV-0445,503,464,DOC-0844
+UNT-0216-S01,UNT-0216,Lee's Georgia volunteer company (artisans),CSA,1,LOC-0186,Atlanta,33.75447,-84.38982,,1861-03-19,movement,MOV-0212,489,451,DOC-0789
+UNT-0216-S02,UNT-0216,Lee's Georgia volunteer company (artisans),CSA,2,LOC-0127,Pensacola,30.42131,-87.21691,1861-03-19,,movement,MOV-0212,489,451,DOC-0789
+UNT-0215-S01,UNT-0215,Louisiana Zouave Battalion,CSA,1,LOC-0086,New Orleans,29.95747,-90.06295,,1861-03-19,movement,MOV-0211,489,451,DOC-0789
+UNT-0215-S02,UNT-0215,Louisiana Zouave Battalion,CSA,2,LOC-0127,Pensacola,30.42131,-87.21691,1861-03-19,,movement,MOV-0211,489,451,DOC-0789
+UNT-0032-S01,UNT-0032,Marion Artillery (1st Artillery S.C.M.),CSA,1,LOC-0026,"Trapier Mortar Battery, Morris Island",32.7146,-79.88787,1861-04-12,,return,,53,45,DOC-0046
+UNT-0226-S01,UNT-0226,Mississippi artillery companies (3),CSA,1,LOC-0127,Pensacola,30.42131,-87.21691,1861-04-12,,movement,MOV-0333,498,460,DOC-0823
+UNT-0103-S01,UNT-0103,Mounted detachment (~60) landed at Cummings Point,CSA,1,LOC-0013,Cummings Point,32.73833,-79.87211,1861-04-10,,movement,MOV-0301,277,249,DOC-0382
+UNT-0015-S01,UNT-0015,"Provisional Army of the Confederate States, Charleston (Provisional Forces C.S.A.)",CSA,1,LOC-0006,Charleston,32.7765,-79.9311,,1861-03-04,movement,MOV-0183,217;218,191;192;190,DOC-0276;DOC-0277;DOC-0278
+UNT-0015-S02,UNT-0015,"Provisional Army of the Confederate States, Charleston (Provisional Forces C.S.A.)",CSA,2,LOC-0013,Cummings Point,32.73833,-79.87211,1861-03-05,1861-04-09,movement,MOV-0183,217;218,191;192;190,DOC-0276;DOC-0277;DOC-0278
+UNT-0015-S03,UNT-0015,"Provisional Army of the Confederate States, Charleston (Provisional Forces C.S.A.)",CSA,3,LOC-0006,Charleston,32.7765,-79.9311,1861-04-09,1861-04-14,return,,323,292,DOC-0486
+UNT-0015-S04,UNT-0015,"Provisional Army of the Confederate States, Charleston (Provisional Forces C.S.A.)",CSA,4,LOC-0001,Fort Sumter,32.7521,-79.87509,1861-04-14,,movement,MOV-0372,36;40,29;33,DOC-0038;DOC-0040
+UNT-0232-S01,UNT-0232,"Provisional Forces, Pensacola Harbor (5,000 infantry requisition)",CSA,1,LOC-0127,Pensacola,30.42131,-87.21691,1861-04-07,,movement,MOV-0276;MOV-0295,496;497,457;458,DOC-0809;DOC-0814
+UNT-0211-S01,UNT-0211,"Second Brigade, C.S. Troops near Pensacola",CSA,1,LOC-0126,Fort Barrancas,30.34776,-87.29726,1861-08-08,,return,,509,469,DOC-0854
+UNT-0033-S01,UNT-0033,Sumter Guard (S.C.M.),CSA,1,LOC-0026,"Trapier Mortar Battery, Morris Island",32.7146,-79.88787,1861-04-13,,movement,MOV-0351,67,58,DOC-0065
+UNT-0337-S01,UNT-0337,Van Dorn's Expedition to Matagorda Bay,CSA,1,LOC-0363,Pass Cavallo,28.38,-96.4,1861-04-24,1861-04-25,movement,MOV-0433,609,561,DOC-1037
+UNT-0337-S02,UNT-0337,Van Dorn's Expedition to Matagorda Bay,CSA,2,LOC-0086,New Orleans,29.95747,-90.06295,,1861-04-25,movement,MOV-0435,611,564,DOC-1040
+UNT-0337-S03,UNT-0337,Van Dorn's Expedition to Matagorda Bay,CSA,3,LOC-0360,Matagorda Bay,28.5146,-96.34497,1861-04-25,,movement,MOV-0435,611,564,DOC-1040
+UNT-0338-S01,UNT-0338,"Van Dorn's Force, San Lucas Spring",CSA,1,LOC-0346,San Lucas Spring,29.45,-98.72,1861-05-09,,return,,616;618,568;570,DOC-1047;DOC-1048
+UNT-0144-S01,UNT-0144,Alabama State militia detachment at Fort Gaines,STATE-AL,1,LOC-0191,Mobile,30.69135,-88.04375,,1861-01-18,movement,MOV-0081,360,329,DOC-0577
+UNT-0144-S02,UNT-0144,Alabama State militia detachment at Fort Gaines,STATE-AL,2,LOC-0189,Fort Gaines,30.24847,-88.07565,1861-01-18,,movement,MOV-0081,360,329,DOC-0577
+UNT-0218-S01,UNT-0218,Alabama state troops at Pensacola,STATE-AL,1,LOC-0127,Pensacola,30.42131,-87.21691,1861-03-20,,movement,MOV-0215,490,452,DOC-0790
+UNT-0134-S01,UNT-0134,Mobile Volunteers (four companies),STATE-AL,1,LOC-0191,Mobile,30.69135,-88.04375,,1861-01-04,movement,MOV-0036,357,327,DOC-0571
+UNT-0134-S02,UNT-0134,Mobile Volunteers (four companies),STATE-AL,2,LOC-0188,"U.S. Arsenal, Mount Vernon",31.088,-88.013,1861-01-04,,movement,MOV-0036,357,327,DOC-0571
+UNT-0393-S01,UNT-0393,Borland's Arkansas State expedition to Fort Smith,STATE-AR,1,LOC-0412,Little Rock,34.74651,-92.28963,,1861-04-23,movement,MOV-0431,704;703,652;651;650,DOC-1197;DOC-1196
+UNT-0393-S02,UNT-0393,Borland's Arkansas State expedition to Fort Smith,STATE-AR,2,LOC-0375,Fort Smith,35.38803,-94.4265,1861-04-23,,movement|return,MOV-0406;MOV-0431,704;703,652;651,DOC-1197;DOC-1196
+UNT-0142-S01,UNT-0142,Florida State force sent to Fort Marion,STATE-FL,1,LOC-0182,Fernandina,30.6697,-81.4626,,1861-01-03,movement,MOV-0034,350,318;319,DOC-0554
+UNT-0142-S02,UNT-0142,Florida State force sent to Fort Marion,STATE-FL,2,LOC-0183,St. Augustine,29.8947,-81.31454,1861-01-03,1861-01-05,movement,MOV-0034,350,318;319,DOC-0554
+UNT-0142-S03,UNT-0142,Florida State force sent to Fort Marion,STATE-FL,3,LOC-0182,Fernandina,30.6697,-81.4626,,1861-01-05,movement,MOV-0042,350,319,DOC-0554
+UNT-0142-S04,UNT-0142,Florida State force sent to Fort Marion,STATE-FL,4,LOC-0183,St. Augustine,29.8947,-81.31454,1861-01-05,,movement,MOV-0042,350,319,DOC-0554
+UNT-0150-S01,UNT-0150,"Florida State forces, Pensacola / West Florida",STATE-FL,1,LOC-0127,Pensacola,30.42131,-87.21691,1861-01-15,,return,,369,338,DOC-0586
+UNT-0145-S01,UNT-0145,Florida State troops under Colonel Dunn (Apalachicola Arsenal seizure),STATE-FL,1,LOC-0173,Tallahassee,30.43808,-84.28093,,1861-01-05,movement,MOV-0043,362,332,DOC-0581
+UNT-0145-S02,UNT-0145,Florida State troops under Colonel Dunn (Apalachicola Arsenal seizure),STATE-FL,2,LOC-0197,Apalachicola Arsenal,30.702,-84.86,1861-01-06,,movement,MOV-0043,362,332,DOC-0581
+UNT-0147-S01,UNT-0147,Florida volunteer company at Saint Augustine,STATE-FL,1,LOC-0183,St. Augustine,29.8947,-81.31454,,1861-01-07,movement,MOV-0052,363,333,DOC-0583
+UNT-0147-S02,UNT-0147,Florida volunteer company at Saint Augustine,STATE-FL,2,LOC-0184,Fort Marion (Castillo de San Marcos),29.8977,-81.3115,1861-01-07,,movement,MOV-0052,363,333,DOC-0583
+UNT-0130-S01,UNT-0130,"Georgia State Troops (Savannah, under Col. Lawton)",STATE-GA,1,LOC-0040,Savannah,32.07901,-81.09213,,1861-01-03,movement,MOV-0035,349,318,DOC-0553
+UNT-0130-S02,UNT-0130,"Georgia State Troops (Savannah, under Col. Lawton)",STATE-GA,2,LOC-0054,Fort Pulaski,32.02706,-80.89086,1861-01-03,,movement,MOV-0035,349,318,DOC-0553
+UNT-0132-S01,UNT-0132,Georgia State Troops at Augusta,STATE-GA,1,LOC-0185,Augusta,33.47097,-81.97484,,1861-01-24,movement,MOV-0094,354,322,DOC-0560
+UNT-0132-S02,UNT-0132,Georgia State Troops at Augusta,STATE-GA,2,LOC-0179,"U.S. Arsenal, Augusta",33.48,-82.04,1861-01-24,,movement,MOV-0094,354,322,DOC-0560
+UNT-0249-S01,UNT-0249,"Det., 1st Louisiana Infantry (Capers)",STATE-LA,1,LOC-0303,Fort Macomb,30.0648,-89.80463,1861-01-28,,movement,MOV-0101,532,492,DOC-0910
+UNT-0245-S01,UNT-0245,Louisiana State forces at Baton Rouge,STATE-LA,1,LOC-0174,Baton Rouge,30.44942,-91.18697,1861-01-10,1861-01-11,return,,530,490,DOC-0906
+UNT-0245-S02,UNT-0245,Louisiana State forces at Baton Rouge,STATE-LA,2,LOC-0266,Baton Rouge Arsenal,30.457,-91.187,1861-01-11,1861-01-14,return,,530,490,DOC-0906
+UNT-0245-S03,UNT-0245,Louisiana State forces at Baton Rouge,STATE-LA,3,LOC-0302,Fort Pike,30.1661,-89.7375,1861-01-14,,movement,MOV-0076,535,495,DOC-0914
+UNT-0246-S01,UNT-0246,Louisiana militia detachment (Theard),STATE-LA,1,LOC-0086,New Orleans,29.95747,-90.06295,,1861-01-10,movement,MOV-0059;MOV-0064,531,491,DOC-0909
+UNT-0246-S02,UNT-0246,Louisiana militia detachment (Theard),STATE-LA,2,LOC-0064,Fort Jackson,29.35706,-89.45472,1861-01-10,,movement,MOV-0059;MOV-0064,531,491,DOC-0909
+UNT-0247-S01,UNT-0247,St. Paul's Foot Rifles (La. militia),STATE-LA,1,LOC-0086,New Orleans,29.95747,-90.06295,,1861-01-10,movement,MOV-0059;MOV-0065,531,491,DOC-0909
+UNT-0247-S02,UNT-0247,St. Paul's Foot Rifles (La. militia),STATE-LA,2,LOC-0064,Fort Jackson,29.35706,-89.45472,1861-01-10,1861-01-10,movement,MOV-0059,531,491,DOC-0909
+UNT-0247-S03,UNT-0247,St. Paul's Foot Rifles (La. militia),STATE-LA,3,LOC-0065,Fort St. Philip,29.36261,-89.46535,1861-01-10,,movement,MOV-0065,531,491,DOC-0909
+UNT-0138-S01,UNT-0138,Mississippi armed parties (Ship Island),STATE-MS,1,LOC-0190,Fort on Ship Island,30.213,-88.971,1861-01-13,,movement,MOV-0072,359,329,DOC-0574
+UNT-0242-S01,UNT-0242,Four NC 12-month regiments,STATE-NC,1,LOC-0298,Raleigh,35.7804,-78.6391,,1861-05-17,movement,MOV-0472,529,488,DOC-0900
+UNT-0242-S02,UNT-0242,Four NC 12-month regiments,STATE-NC,2,LOC-0100,Richmond,37.53851,-77.43428,1861-05-17,,movement,MOV-0472,529,488,DOC-0900
+UNT-0237-S01,UNT-0237,North Carolina State Troops,STATE-NC,1,LOC-0294,Fayetteville,35.05258,-78.87829,1861-04-22,,return,,518;519,478;480,DOC-0872;DOC-0874
+UNT-0235-S01,UNT-0235,Smithville/Wilmington citizens' party,STATE-NC,1,LOC-0289,Fort Johnston (NC),33.91798,-78.01747,,1861-01-09,movement,MOV-0057,515,475,DOC-0865
+UNT-0235-S02,UNT-0235,Smithville/Wilmington citizens' party,STATE-NC,2,LOC-0291,Fort Caswell,33.8924,-78.02055,1861-01-09,,movement,MOV-0057,515,475,DOC-0865
+UNT-0014-S01,UNT-0014,"17th Regiment, South Carolina Militia",STATE-SC,1,LOC-0006,Charleston,32.7765,-79.9311,,1860-12-30,movement,MOV-0028,13,8,DOC-0018
+UNT-0014-S02,UNT-0014,"17th Regiment, South Carolina Militia",STATE-SC,2,LOC-0005,Charleston Arsenal,32.7765,-79.9311,1860-12-30,1861-04-11,movement,MOV-0028,13,8,DOC-0018
+UNT-0014-S03,UNT-0014,"17th Regiment, South Carolina Militia",STATE-SC,3,LOC-0010,Morris Island,32.7146,-79.88787,1861-04-11,,movement,MOV-0317,327;333,296;302,DOC-0494;DOC-0510
+UNT-0025-S01,UNT-0025,"1st Artillery Battalion, South Carolina Army (Ripley's)",STATE-SC,1,LOC-0002,Fort Moultrie,32.75979,-79.85777,1861-03-05,1861-04-14,return,,291;294;47,262;264;39,DOC-0412;DOC-0415;DOC-0044
+UNT-0025-S02,UNT-0025,"1st Artillery Battalion, South Carolina Army (Ripley's)",STATE-SC,2,LOC-0011,Sullivan's Island,32.76161,-79.83652,,1861-04-14,movement,MOV-0373,340;343,309;312,DOC-0530;DOC-0536
+UNT-0025-S03,UNT-0025,"1st Artillery Battalion, South Carolina Army (Ripley's)",STATE-SC,3,LOC-0001,Fort Sumter,32.7521,-79.87509,1861-04-14,,movement,MOV-0373,340;343,309;312,DOC-0530;DOC-0536
+UNT-0118-S01,UNT-0118,All Saints' Riflemen (Litchfield's Company),STATE-SC,1,LOC-0164,Little River,33.8727,-78.62326,1861-04-13,,movement,MOV-0356,342;341,311;310,DOC-0534
+UNT-0117-S01,UNT-0117,Carolina Greys (Gillespie's Company),STATE-SC,1,LOC-0164,Little River,33.8727,-78.62326,1861-04-13,,movement,MOV-0355,342;341,310,DOC-0534
+UNT-0047-S01,UNT-0047,Cunningham's armed detachment (SC militia),STATE-SC,1,LOC-0006,Charleston,32.7765,-79.9311,,1860-12-30,movement,MOV-0029,11;13,7;8,DOC-0013;DOC-0018
+UNT-0047-S02,UNT-0047,Cunningham's armed detachment (SC militia),STATE-SC,2,LOC-0005,Charleston Arsenal,32.7765,-79.9311,1860-12-30,,movement,MOV-0029,11;13,7;8,DOC-0013;DOC-0018
+UNT-0111-S01,UNT-0111,"Hagood's Regiment (1st SC Volunteers, Hagood)",STATE-SC,1,LOC-0010,Morris Island,32.7146,-79.88787,1861-04-12,,movement,MOV-0330,338,307,DOC-0524
+UNT-0123-S01,UNT-0123,"James' Company, Fort Johnson (SC Artillery)",STATE-SC,1,LOC-0004,Fort Johnson,32.74889,-79.90144,,1861-04-09,movement,MOV-0294,326,295,DOC-0492
+UNT-0123-S02,UNT-0123,"James' Company, Fort Johnson (SC Artillery)",STATE-SC,2,LOC-0157,"Legare's Landing, Schooner Creek",32.74,-79.91,1861-04-09,,movement,MOV-0294,326,295,DOC-0492
+UNT-0119-S01,UNT-0119,Johnson's Company (SC Militia),STATE-SC,1,LOC-0165,Mouth of the Santee River,33.12,-79.25,1861-04-13,,movement,MOV-0357,342;341,311;310,DOC-0534
+UNT-0110-S01,UNT-0110,"Kershaw's Regiment, SC Volunteers (2nd SC)",STATE-SC,1,LOC-0010,Morris Island,32.7146,-79.88787,1861-04-11,,movement,MOV-0318,333,302,DOC-0510
+UNT-0066-S01,UNT-0066,Morris Island command / Division (Bonham's),STATE-SC,1,LOC-0010,Morris Island,32.7146,-79.88787,1860-12-31,1861-02-12,movement|return,MOV-0030,143;174,120;148,DOC-0165;DOC-0194
+UNT-0066-S02,UNT-0066,Morris Island command / Division (Bonham's),STATE-SC,2,LOC-0006,Charleston,32.7765,-79.9311,,1861-02-12,movement,MOV-0129,197;199;198,171;173;172,DOC-0237;DOC-0240
+UNT-0066-S03,UNT-0066,Morris Island command / Division (Bonham's),STATE-SC,3,LOC-0010,Morris Island,32.7146,-79.88787,1861-02-12,1861-04-09,movement,MOV-0129,197;199;198,171;173;172,DOC-0237;DOC-0240
+UNT-0066-S04,UNT-0066,Morris Island command / Division (Bonham's),STATE-SC,4,LOC-0006,Charleston,32.7765,-79.9311,,1861-04-09,movement,MOV-0292,322,292,DOC-0485
+UNT-0066-S05,UNT-0066,Morris Island command / Division (Bonham's),STATE-SC,5,LOC-0010,Morris Island,32.7146,-79.88787,1861-04-09,,return|movement,MOV-0292,324;323;322;333,293;292;302,DOC-0486;DOC-0485;DOC-0510
+UNT-0031-S01,UNT-0031,Palmetto Guard (17th Regt S.C.M.),STATE-SC,1,LOC-0024,"Iron (Stevens') Battery, Cummings Point",32.73833,-79.87211,1861-04-12,1861-04-14,return,,53,45,DOC-0046
+UNT-0031-S02,UNT-0031,Palmetto Guard (17th Regt S.C.M.),STATE-SC,2,LOC-0010,Morris Island,32.7146,-79.88787,,1861-04-14,movement,MOV-0374,65,56,DOC-0063
+UNT-0031-S03,UNT-0031,Palmetto Guard (17th Regt S.C.M.),STATE-SC,3,LOC-0001,Fort Sumter,32.7521,-79.87509,1861-04-14,,movement,MOV-0374,65,56,DOC-0063
+UNT-0087-S01,UNT-0087,S.C. garrison of Fort Moultrie,STATE-SC,1,LOC-0006,Charleston,32.7765,-79.9311,,1860-12-27,movement,MOV-0024,205,179,DOC-0253
+UNT-0087-S02,UNT-0087,S.C. garrison of Fort Moultrie,STATE-SC,2,LOC-0002,Fort Moultrie,32.75979,-79.85777,1860-12-27,,movement,MOV-0024,205,179,DOC-0253
+UNT-0074-S01,UNT-0074,S.C. militia force seizing/guarding Charleston Arsenal,STATE-SC,1,LOC-0006,Charleston,32.7765,-79.9311,,1860-11-12,movement,MOV-0008,82;83,72,DOC-0086
+UNT-0074-S02,UNT-0074,S.C. militia force seizing/guarding Charleston Arsenal,STATE-SC,2,LOC-0005,Charleston Arsenal,32.7765,-79.9311,1860-11-12,,movement,MOV-0008,82;83,72,DOC-0086
+UNT-0079-S01,UNT-0079,S.C./C.S. garrison of Castle Pinckney,STATE-SC,1,LOC-0006,Charleston,32.7765,-79.9311,,1860-12-27,movement,MOV-0023,131,109,DOC-0148
+UNT-0079-S02,UNT-0079,S.C./C.S. garrison of Castle Pinckney,STATE-SC,2,LOC-0003,Castle Pinckney,32.77367,-79.91094,1860-12-27,1861-04-09,movement,MOV-0023;MOV-0293,131,109,DOC-0148
+UNT-0079-S03,UNT-0079,S.C./C.S. garrison of Castle Pinckney,STATE-SC,3,LOC-0048,Charleston Harbor,32.76379,-79.89731,1861-04-09,,movement,MOV-0293,327,296,DOC-0493
+UNT-0065-S01,UNT-0065,S.C./C.S. garrison of Fort Johnson,STATE-SC,1,LOC-0006,Charleston,32.7765,-79.9311,,1860-12-29,movement,MOV-0027,137,114,DOC-0158
+UNT-0065-S02,UNT-0065,S.C./C.S. garrison of Fort Johnson,STATE-SC,2,LOC-0004,Fort Johnson,32.74889,-79.90144,1860-12-29,,movement|return,MOV-0027,137;174,114;148,DOC-0158;DOC-0194
+UNT-0125-S01,UNT-0125,SC volunteer regiment (12 companies) concentrating at Columbia,STATE-SC,1,LOC-0063,Columbia,34.00075,-81.03523,1861-04-11,,movement,MOV-0319,336;335,305;304,DOC-0516
+UNT-0108-S01,UNT-0108,"Smith's Battalion, 1st South Carolina Volunteers",STATE-SC,1,LOC-0002,Fort Moultrie,32.75979,-79.85777,,1861-03-05,movement,MOV-0184,291,262,DOC-0412
+UNT-0108-S02,UNT-0108,"Smith's Battalion, 1st South Carolina Volunteers",STATE-SC,2,LOC-0010,Morris Island,32.7146,-79.88787,1861-03-05,,movement,MOV-0184,291,262,DOC-0412
+UNT-0080-S01,UNT-0080,"South Carolina forces, Charleston Harbor (aggregate)",STATE-SC,1,LOC-0048,Charleston Harbor,32.76379,-79.89731,1861-01-21,,return,,170,144,DOC-0188
+UNT-0067-S01,UNT-0067,Sullivan's Island command (S.C./C.S.),STATE-SC,1,LOC-0006,Charleston,32.7765,-79.9311,,1860-12-27,movement,MOV-0022,131,109,DOC-0148
+UNT-0067-S02,UNT-0067,Sullivan's Island command (S.C./C.S.),STATE-SC,2,LOC-0002,Fort Moultrie,32.75979,-79.85777,1860-12-27,1861-01-21,movement,MOV-0022,131,109,DOC-0148
+UNT-0067-S03,UNT-0067,Sullivan's Island command (S.C./C.S.),STATE-SC,3,LOC-0011,Sullivan's Island,32.76161,-79.83652,1861-01-21,1861-03-01,return,,174;188,148;162,DOC-0194;DOC-0220
+UNT-0067-S04,UNT-0067,Sullivan's Island command (S.C./C.S.),STATE-SC,4,LOC-0006,Charleston,32.7765,-79.9311,,1861-03-01,movement,MOV-0172,215,189;188,DOC-0272
+UNT-0067-S05,UNT-0067,Sullivan's Island command (S.C./C.S.),STATE-SC,5,LOC-0011,Sullivan's Island,32.76161,-79.83652,1861-03-01,,movement,MOV-0172,215,189;188,DOC-0272
+UNT-0115-S01,UNT-0115,Waccamaw Light Artillery (Daggett's Company),STATE-SC,1,LOC-0162,North Island (Georgetown),33.29017,-79.18866,1861-04-13,,movement,MOV-0353,342;341,310,DOC-0534
+UNT-0116-S01,UNT-0116,Watchesaw Riflemen (Ward's Company),STATE-SC,1,LOC-0163,Murrells Inlet,33.54992,-79.04303,1861-04-13,,movement,MOV-0354,342;341,310,DOC-0534
+UNT-0302-S01,UNT-0302,2nd Texas Mounted Riflemen (Ford's State Regiment),STATE-TX,1,LOC-0053,San Antonio,29.4246,-98.49514,,1861-06-03,movement,MOV-0498,622,576;573,DOC-1051
+UNT-0302-S02,UNT-0302,2nd Texas Mounted Riflemen (Ford's State Regiment),STATE-TX,2,LOC-0331,Fort Bliss,31.765,-106.46,1861-06-03,1861-06-04,movement,MOV-0498,622,576;573,DOC-1051
+UNT-0302-S03,UNT-0302,2nd Texas Mounted Riflemen (Ford's State Regiment),STATE-TX,3,LOC-0053,San Antonio,29.4246,-98.49514,,1861-06-04,movement,MOV-0500,622,573,DOC-1051
+UNT-0302-S04,UNT-0302,2nd Texas Mounted Riflemen (Ford's State Regiment),STATE-TX,4,LOC-0341,Fort Clark,29.293,-100.424,1861-06-04,,movement,MOV-0500,622,573,DOC-1051
+UNT-0366-S01,UNT-0366,"A. C. Horton's Company, Texas Volunteers (Matagorda)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0413,685,633,DOC-1160
+UNT-0381-S01,UNT-0381,"Barkley's Company, Texas Volunteers (Fayette)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0428,685,633,DOC-1160
+UNT-0380-S01,UNT-0380,"C. S. Olden's Company, Texas Volunteers (Texana)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0427,685,633,DOC-1160
+UNT-0354-S01,UNT-0354,Davis Guards (De Witt Co.),STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0409,685,633,DOC-1160
+UNT-0355-S01,UNT-0355,De Witt Rifles,STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0410,685,633,DOC-1160
+UNT-0378-S01,UNT-0378,"Finlay's Company, Texas Volunteers (Lavaca Town)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0425,685,633,DOC-1160
+UNT-0373-S01,UNT-0373,"Fulkrod's Company, Texas Volunteers (Goliad)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0420,685,633,DOC-1160
+UNT-0352-S01,UNT-0352,Galveston post command,STATE-TX,1,LOC-0323,Galveston,29.3013,-94.7977,1861-05-07,,return,,687,635,DOC-1163
+UNT-0382-S01,UNT-0382,"Gordon's Company, Texas Volunteers (Matagorda County)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0429,685,633,DOC-1160
+UNT-0350-S01,UNT-0350,H. E. McCulloch's state frontier companies/cavalry command,STATE-TX,1,LOC-0053,San Antonio,29.4246,-98.49514,,1861-04,movement,MOV-0240,685,633,DOC-1160
+UNT-0350-S02,UNT-0350,H. E. McCulloch's state frontier companies/cavalry command,STATE-TX,2,LOC-0358,Victoria,28.8053,-97.0036,1861-04,1861-05-03,movement,MOV-0240,685,633,DOC-1160
+UNT-0350-S03,UNT-0350,H. E. McCulloch's state frontier companies/cavalry command,STATE-TX,3,LOC-0053,San Antonio,29.4246,-98.49514,,1861-05-03,movement,MOV-0459,684,632,DOC-1159
+UNT-0350-S04,UNT-0350,H. E. McCulloch's state frontier companies/cavalry command,STATE-TX,4,LOC-0369,Leon Creek,29.43,-98.64,1861-05-03,,movement,MOV-0459,684,632,DOC-1159
+UNT-0367-S01,UNT-0367,"Hampton's Company, Texas Volunteers (Victoria)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0414,685,633,DOC-1160
+UNT-0371-S01,UNT-0371,"Harris's Company, Texas Volunteers (Colonel De Witt's command, Gonzales)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0418,685,633,DOC-1160
+UNT-0364-S01,UNT-0364,"Hebert's company's Company, Texas Volunteers (Colorado)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0411,685,633,DOC-1160
+UNT-0369-S01,UNT-0369,"Holt's Company, Texas Volunteers (Fort Bend)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0416,685,633,DOC-1160
+UNT-0370-S01,UNT-0370,"Jones's Company, Texas Volunteers (Colonel De Witt's command, Gonzales)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0417,685,633,DOC-1160
+UNT-0374-S01,UNT-0374,"Kyle's Company, Texas Volunteers (Hays County)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0421,685,633,DOC-1160
+UNT-0365-S01,UNT-0365,"McDowell's Company, Texas Volunteers (Lockhart)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0412,685,633,DOC-1160
+UNT-0379-S01,UNT-0379,"Pearson's Company, Texas Volunteers (Matagorda)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0426,685,633,DOC-1160
+UNT-0377-S01,UNT-0377,"Phillips's Company, Texas Volunteers (Lavaca Town)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0424,685,633,DOC-1160
+UNT-0376-S01,UNT-0376,"Searcy's Company, Texas Volunteers (Colorado)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0423,685,633,DOC-1160
+UNT-0375-S01,UNT-0375,"Stapp's Company, Texas Volunteers (Indianola)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0422,685,633,DOC-1160
+UNT-0271-S01,UNT-0271,Texas Military Department of the Rio Grande (Ford),STATE-TX,1,LOC-0323,Galveston,29.3013,-94.7977,,1861-02-20,movement,MOV-0146;MOV-0148,581;583,536;538;537,DOC-0990;DOC-0992
+UNT-0271-S02,UNT-0271,Texas Military Department of the Rio Grande (Ford),STATE-TX,2,LOC-0321,Brazos Santiago,26.06972,-97.1586,1861-02-21,,movement,MOV-0146;MOV-0148,581;583,536;538;537,DOC-0990;DOC-0992
+UNT-0262-S01,UNT-0262,"Texas State Troops (McCulloch / Committee of Public Safety), San Antonio",STATE-TX,1,LOC-0053,San Antonio,29.4246,-98.49514,1861-02-16,,movement,MOV-0143,545;562,504;518,DOC-0933;DOC-0962
+UNT-0351-S01,UNT-0351,Texas volunteer companies at Victoria,STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-24,,movement,MOV-0408,685,633,
+UNT-0368-S01,UNT-0368,"Upton's Company, Texas Volunteers (Colorado)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0415,685,633,DOC-1160
+UNT-0372-S01,UNT-0372,"Williams's Company, Texas Volunteers (Lavaca County)",STATE-TX,1,LOC-0358,Victoria,28.8053,-97.0036,1861-04-23,,movement,MOV-0419,685,633,DOC-1160
+UNT-0309-S01,UNT-0309,Young's Texas State troops (Red River / Indian Territory),STATE-TX,1,LOC-0374,"Fort Washita, Indian Territory",34.098,-96.548,1861-04-17,1861-05-05,movement,MOV-0393,701,648,DOC-1191
+UNT-0309-S02,UNT-0309,Young's Texas State troops (Red River / Indian Territory),STATE-TX,2,LOC-0373,"Fort Arbuckle, Indian Territory",34.53,-97.16,1861-05-05,,movement,MOV-0462,701;705,648;652,DOC-1191;DOC-1200
+UNT-0341-S01,UNT-0341,10th U.S. Infantry (battalion of 4 cos),USA,1,LOC-0377,Fort Leavenworth,39.36039,-94.92531,1861-05-17,,movement,MOV-0474,654,604,DOC-1116
+UNT-0013-S01,UNT-0013,1st U.S. Infantry,USA,1,LOC-0336,"Green Lake camp, Calhoun Co., Tex.",28.55,-96.85,1861-03,1861-04,movement,MOV-0168,596,550,DOC-1022
+UNT-0013-S02,UNT-0013,1st U.S. Infantry,USA,2,LOC-0237,Indianola,28.51194,-96.48748,,1861-04,movement,MOV-0237,597,551,DOC-1023
+UNT-0013-S03,UNT-0013,1st U.S. Infantry,USA,3,LOC-0007,New York Harbor,40.67,-74.04,1861-04,,movement,MOV-0237,597,551,DOC-1023
+UNT-0263-S01,UNT-0263,2nd U.S. Cavalry,USA,1,LOC-0324,Camp Cooper,32.88,-99.26,,1861-02,movement,MOV-0111,664,613,DOC-1130
+UNT-0263-S02,UNT-0263,2nd U.S. Cavalry,USA,2,LOC-0053,San Antonio,29.4246,-98.49514,1861-02,,movement,MOV-0111,664,613,DOC-1130
+UNT-0184-S01,UNT-0184,3rd U.S. Infantry,USA,1,LOC-0329,Fort McIntosh,27.50703,-99.52168,,1861-03-12,movement,MOV-0197,580;579;608,535;534;562,DOC-0986;DOC-0985;DOC-1034
+UNT-0184-S02,UNT-0184,3rd U.S. Infantry,USA,2,LOC-0218,Fort Brown,25.897,-97.493,1861-03-24,,movement,MOV-0197,580;579;608,535;534;562,DOC-0986;DOC-0985;DOC-1034
+UNT-0195-S01,UNT-0195,6th New York Volunteers (Wilson's Zouaves),USA,1,LOC-0043,New York City,40.71273,-74.00602,,1861-05-31,movement,MOV-0495,464;465,427,DOC-0743;DOC-0744
+UNT-0195-S02,UNT-0195,6th New York Volunteers (Wilson's Zouaves),USA,2,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-05-31,1861-06-26,movement,MOV-0495,464;465,427,DOC-0743;DOC-0744
+UNT-0195-S03,UNT-0195,6th New York Volunteers (Wilson's Zouaves),USA,3,LOC-0043,New York City,40.71273,-74.00602,,1861-06-26,movement,MOV-0509,471;475,434;437,DOC-0755;DOC-0759
+UNT-0195-S04,UNT-0195,6th New York Volunteers (Wilson's Zouaves),USA,4,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-06-26,,movement,MOV-0509,471;475,434;437,DOC-0755;DOC-0759
+UNT-0340-S01,UNT-0340,7th U.S. Infantry,USA,1,LOC-0377,Fort Leavenworth,39.36039,-94.92531,1861-05-17,,movement,MOV-0473,654,604,DOC-1116
+UNT-0095-S01,UNT-0095,8th U.S. Infantry,USA,1,LOC-0335,El Paso,31.7601,-106.48705,1861-03-13,1861-03-25,return,MOV-0227,578,533,DOC-0984
+UNT-0095-S02,UNT-0095,8th U.S. Infantry,USA,2,LOC-0237,Indianola,28.51194,-96.48748,1861-03-25,,movement,MOV-0227,578,533,DOC-0984
+UNT-0100-S01,UNT-0100,"Army detachment/recruits, Governor's Island, for Fox/Ward relief expedition",USA,1,LOC-0009,Fort Columbus,40.6905,-74.016,1861-04-06,1861-04-08,return,,274,245,DOC-0374
+UNT-0100-S02,UNT-0100,"Army detachment/recruits, Governor's Island, for Fox/Ward relief expedition",USA,2,LOC-0043,New York City,40.71273,-74.00602,,1861-04-08,movement,MOV-0278,276,248,DOC-0380
+UNT-0100-S03,UNT-0100,"Army detachment/recruits, Governor's Island, for Fox/Ward relief expedition",USA,3,LOC-0009,Fort Columbus,40.6905,-74.016,,1861-04-08,movement,MOV-0280,276;274,248;245,DOC-0380;DOC-0374
+UNT-0100-S04,UNT-0100,"Army detachment/recruits, Governor's Island, for Fox/Ward relief expedition",USA,4,LOC-0001,Fort Sumter,32.7521,-79.87509,1861-04-08,,movement,MOV-0278;MOV-0280,276;274,248;245,DOC-0380;DOC-0374
+UNT-0407-S01,UNT-0407,Artillery companies from Forts Ridgely and Randall,USA,1,LOC-0434,"Fort Randall, Dakota Territory",43.04,-98.56,,1861-04,movement,MOV-0243,718;714,666;665;661,DOC-1229;DOC-1218
+UNT-0407-S02,UNT-0407,Artillery companies from Forts Ridgely and Randall,USA,2,LOC-0433,St. Joseph,39.76861,-94.84663,1861-04,1861-04-11,movement,MOV-0243;MOV-0316,718;714,666;665;661,DOC-1229;DOC-1218
+UNT-0407-S03,UNT-0407,Artillery companies from Forts Ridgely and Randall,USA,3,LOC-0434,"Fort Randall, Dakota Territory",43.04,-98.56,1861-04-11,,movement,MOV-0316,718,666;665,DOC-1229
+UNT-0285-S01,UNT-0285,"Bowman's company, 3rd U.S. Infantry",USA,1,LOC-0218,Fort Brown,25.897,-97.493,,1861-03-07,movement,MOV-0189,580,535,DOC-0986
+UNT-0083-S01,UNT-0083,"Brannan's company, 1st U.S. Artillery (Fort Taylor)",USA,1,LOC-0221,"Key West Barracks, Key West",24.56,-81.8,,1861-01-14,movement,MOV-0075,374,342,DOC-0603
+UNT-0083-S02,UNT-0083,"Brannan's company, 1st U.S. Artillery (Fort Taylor)",USA,2,LOC-0071,Fort Taylor,24.54711,-81.81023,1861-01-14,1861-04-13,movement|return,MOV-0075;MOV-0352,374,342,DOC-0603
+UNT-0188-S01,UNT-0188,"Bvt. Lt. Col. Brooks' company, 2nd U.S. Artillery",USA,1,LOC-0043,New York City,40.71273,-74.00602,,1861-04-08,movement,MOV-0279;MOV-0281,429;432;425;428,394;397;390;393,DOC-0695;DOC-0689
+UNT-0188-S02,UNT-0188,"Bvt. Lt. Col. Brooks' company, 2nd U.S. Artillery",USA,2,LOC-0201,Pensacola Bay,30.38806,-87.18768,1861-04-20,1861-04-20,movement,MOV-0279,429;432;425;428,394;397;390;393,DOC-0695;DOC-0689
+UNT-0188-S03,UNT-0188,"Bvt. Lt. Col. Brooks' company, 2nd U.S. Artillery",USA,3,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-20,,movement|return,MOV-0281,432;425;428;434,397;390;393;399,DOC-0695;DOC-0689
+UNT-0189-S01,UNT-0189,"Captain Allen's company, 2nd U.S. Artillery",USA,1,LOC-0043,New York City,40.71273,-74.00602,,1861-04-08,movement,MOV-0279;MOV-0282,429;432;425;428,394;397;390;393,DOC-0695;DOC-0689
+UNT-0189-S02,UNT-0189,"Captain Allen's company, 2nd U.S. Artillery",USA,2,LOC-0201,Pensacola Bay,30.38806,-87.18768,1861-04-20,1861-04-20,movement,MOV-0279,429;432;425;428,394;397;390;393,DOC-0695;DOC-0689
+UNT-0189-S03,UNT-0189,"Captain Allen's company, 2nd U.S. Artillery",USA,3,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-20,,movement|return,MOV-0282,432;425;428;434,397;390;393;399,DOC-0695;DOC-0689
+UNT-0287-S01,UNT-0287,"Cavalry Reinforcement Detachment, Brazos Santiago",USA,1,LOC-0321,Brazos Santiago,26.06972,-97.1586,1861-02-18,1861-02-20,movement,MOV-0144;MOV-0149,583,537,DOC-0992
+UNT-0187-S01,UNT-0187,"Clitz's company, 3rd U.S. Infantry",USA,1,LOC-0043,New York City,40.71273,-74.00602,,1861-04-07,movement,MOV-0267;MOV-0274,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0187-S02,UNT-0187,"Clitz's company, 3rd U.S. Infantry",USA,2,LOC-0084,Key West,24.55483,-81.80207,1861-04-13,1861-04-17,movement,MOV-0267,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0187-S03,UNT-0187,"Clitz's company, 3rd U.S. Infantry",USA,3,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-17,1861-05-27,movement|return,MOV-0274;MOV-0487,428;431;434,393;396;399,DOC-0695
+UNT-0187-S04,UNT-0187,"Clitz's company, 3rd U.S. Infantry",USA,4,LOC-0251,Infantry camp east of Fort Pickens,30.35,-87.05,1861-05-27,,movement,MOV-0487,453,416,DOC-0724
+UNT-0313-S01,UNT-0313,"Companies C and E, 3rd U.S. Infantry",USA,1,LOC-0218,Fort Brown,25.897,-97.493,1861-02-14,,movement,MOV-0139,638,592;589,DOC-1083
+UNT-0346-S01,UNT-0346,"Companies of 1st U.S. Infantry (Granger, Wallace)",USA,1,LOC-0336,"Green Lake camp, Calhoun Co., Tex.",28.55,-96.85,1861-04-11,,return,,652,602,DOC-1113
+UNT-0155-S01,UNT-0155,"Company A, 1st U.S. Artillery (Vogdes')",USA,1,LOC-0072,Fort Monroe,37.00429,-76.3069,,1861-01-24,movement,MOV-0093;MOV-0095,388,356,DOC-0634
+UNT-0155-S02,UNT-0155,"Company A, 1st U.S. Artillery (Vogdes')",USA,2,LOC-0084,Key West,24.55483,-81.80207,1861-01-31,1861-02-01,movement,MOV-0093;MOV-0115,388,356,DOC-0634
+UNT-0155-S03,UNT-0155,"Company A, 1st U.S. Artillery (Vogdes')",USA,3,LOC-0201,Pensacola Bay,30.38806,-87.18768,1861-02-06,1861-04-12,movement,MOV-0095;MOV-0115;MOV-0331,384;388;389,352;356;357,DOC-0626;DOC-0634;DOC-0635
+UNT-0155-S04,UNT-0155,"Company A, 1st U.S. Artillery (Vogdes')",USA,4,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-12,,movement|return,MOV-0331,409;423;431;422;428;434,376;389;395;387;393;399,DOC-0664;DOC-0683;DOC-0695
+UNT-0311-S01,UNT-0311,"Company A, 1st U.S. Infantry",USA,1,LOC-0053,San Antonio,29.4246,-98.49514,,1861-02-04,movement,MOV-0121,636,590;586,DOC-1077
+UNT-0311-S02,UNT-0311,"Company A, 1st U.S. Infantry",USA,2,LOC-0328,Camp Verde,29.89386,-99.10464,1861-02-04,,movement,MOV-0121,636,590;586,DOC-1077
+UNT-0166-S01,UNT-0166,"Company A, 2nd U.S. Artillery",USA,1,LOC-0043,New York City,40.71273,-74.00602,,1861-04-07,movement,MOV-0267;MOV-0270,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0166-S02,UNT-0166,"Company A, 2nd U.S. Artillery",USA,2,LOC-0084,Key West,24.55483,-81.80207,1861-04-13,1861-04-17,movement,MOV-0267,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0166-S03,UNT-0166,"Company A, 2nd U.S. Artillery",USA,3,LOC-0201,Pensacola Bay,30.38806,-87.18768,,1861-04-17,movement,MOV-0391,431,396,DOC-0695
+UNT-0166-S04,UNT-0166,"Company A, 2nd U.S. Artillery",USA,4,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-17,1861-04-17,movement,MOV-0270,406;412;428;431,372;378;393;396,DOC-0659;DOC-0668;DOC-0695
+UNT-0166-S05,UNT-0166,"Company A, 2nd U.S. Artillery",USA,5,LOC-0253,"Proposed Union field works Nos. 1-2, Santa Rosa Island",30.35,-87.05,1861-04-17,1861-04-23,movement,MOV-0391,431,396,DOC-0695
+UNT-0166-S06,UNT-0166,"Company A, 2nd U.S. Artillery",USA,6,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-23,1861-07-04,return,MOV-0513;MOV-0514,434;428,399;393,DOC-0695
+UNT-0166-S07,UNT-0166,"Company A, 2nd U.S. Artillery",USA,7,LOC-0043,New York City,40.71273,-74.00602,1861-07-04,,movement,MOV-0513;MOV-0514,471;475,433;434;437,DOC-0754;DOC-0755;DOC-0759
+UNT-0257-S01,UNT-0257,"Company A, 8th U.S. Infantry",USA,1,LOC-0318,San Antonio Barracks,29.4246,-98.49514,,1861-02-16,movement,MOV-0142,564,520,DOC-0962
+UNT-0257-S02,UNT-0257,"Company A, 8th U.S. Infantry",USA,2,LOC-0320,"San Pedro Springs, San Antonio",29.443,-98.5,1861-02-16,1861-03-02,movement,MOV-0142;MOV-0175,564,520,DOC-0962
+UNT-0257-S03,UNT-0257,"Company A, 8th U.S. Infantry",USA,3,LOC-0336,"Green Lake camp, Calhoun Co., Tex.",28.55,-96.85,1861-03-02,,movement|return,MOV-0175,646;652,596;602,DOC-1100;DOC-1113
+UNT-0164-S01,UNT-0164,"Company A, U.S. Engineers (Sappers and Miners; Duane's)",USA,1,LOC-0043,New York City,40.71273,-74.00602,,1861-04-07,movement,MOV-0267;MOV-0268,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0164-S02,UNT-0164,"Company A, U.S. Engineers (Sappers and Miners; Duane's)",USA,2,LOC-0084,Key West,24.55483,-81.80207,1861-04-13,1861-04-17,movement,MOV-0267,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0164-S03,UNT-0164,"Company A, U.S. Engineers (Sappers and Miners; Duane's)",USA,3,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-17,,movement|return,MOV-0268,406;412;428;431;434,372;378;393;396;399,DOC-0659;DOC-0668;DOC-0695
+UNT-0298-S01,UNT-0298,"Company B, 2nd U.S. Cavalry",USA,1,LOC-0327,Camp Colorado,31.733,-99.278,,1861-02-26,movement,MOV-0165,606,560;559,DOC-1032
+UNT-0298-S02,UNT-0298,"Company B, 2nd U.S. Cavalry",USA,2,LOC-0344,Fort Mason,30.738,-99.23,1861-03-01,,movement,MOV-0165,606,560;559,DOC-1032
+UNT-0314-S01,UNT-0314,"Company B, 3rd U.S. Infantry",USA,1,LOC-0338,Fort Duncan,28.705,-100.505,1861-02-14,,movement,MOV-0140,639,593;589,DOC-1083
+UNT-0154-S01,UNT-0154,"Company C, 2nd U.S. Artillery (Arnold's)",USA,1,LOC-0207,"Fort Independence, Castle Island, Boston",42.338,-71.012,,1861-01-10,movement|return,MOV-0058;MOV-0063,377,345,DOC-0611
+UNT-0154-S02,UNT-0154,"Company C, 2nd U.S. Artillery (Arnold's)",USA,2,LOC-0070,Fort Jefferson,24.6286,-82.8732,1861-01-18,,movement|return,MOV-0058;MOV-0063,377;378,345;346,DOC-0611;DOC-0612
+UNT-0167-S01,UNT-0167,"Company C, 3rd U.S. Infantry",USA,1,LOC-0043,New York City,40.71273,-74.00602,,1861-04-07,movement,MOV-0267;MOV-0271,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0167-S02,UNT-0167,"Company C, 3rd U.S. Infantry",USA,2,LOC-0084,Key West,24.55483,-81.80207,1861-04-13,1861-04-17,movement,MOV-0267,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0167-S03,UNT-0167,"Company C, 3rd U.S. Infantry",USA,3,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-17,,movement,MOV-0271,406;412,372;378,DOC-0659;DOC-0668
+UNT-0238-S01,UNT-0238,"Company D, 2nd U.S. Artillery",USA,1,LOC-0236,Fort Hamilton,40.6088,-74.02957,,1860-11,movement,MOV-0002,524,484,DOC-0884
+UNT-0238-S02,UNT-0238,"Company D, 2nd U.S. Artillery",USA,2,LOC-0293,Fayetteville Arsenal,35.056,-78.89,1860-11,1861-04-27,movement|return,MOV-0002;MOV-0437,524;518;519,484;478;480,DOC-0884;DOC-0872;DOC-0874
+UNT-0238-S03,UNT-0238,"Company D, 2nd U.S. Artillery",USA,3,LOC-0073,Wilmington,34.23529,-77.94873,,1861-04-28,movement,MOV-0439;MOV-0442;MOV-0437,520;519,480,DOC-0874
+UNT-0238-S04,UNT-0238,"Company D, 2nd U.S. Artillery",USA,4,LOC-0236,Fort Hamilton,40.6088,-74.02957,1861-05-07,,movement,MOV-0439;MOV-0442,520;519,480,DOC-0874
+UNT-0345-S01,UNT-0345,"Company D, 8th U.S. Infantry",USA,1,LOC-0336,"Green Lake camp, Calhoun Co., Tex.",28.55,-96.85,1861-04-11,1861-04-12,return,MOV-0335,652,602,DOC-1113
+UNT-0345-S02,UNT-0345,"Company D, 8th U.S. Infantry",USA,2,LOC-0007,New York Harbor,40.67,-74.04,1861-04-12,,movement,MOV-0335,652,602,DOC-1113
+UNT-0392-S01,UNT-0392,"Company E, 1st U.S. Infantry",USA,1,LOC-0373,"Fort Arbuckle, Indian Territory",34.53,-97.16,,1861-03-19,movement,MOV-0213,710;713,658;661,DOC-1210;DOC-1216
+UNT-0392-S02,UNT-0392,"Company E, 1st U.S. Infantry",USA,2,LOC-0374,"Fort Washita, Indian Territory",34.098,-96.548,1861-03-19,,movement,MOV-0213,710;713,658;661,DOC-1210;DOC-1216
+UNT-0168-S01,UNT-0168,"Company E, 3rd U.S. Infantry",USA,1,LOC-0043,New York City,40.71273,-74.00602,,1861-04-07,movement,MOV-0267;MOV-0272,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0168-S02,UNT-0168,"Company E, 3rd U.S. Infantry",USA,2,LOC-0084,Key West,24.55483,-81.80207,1861-04-13,1861-04-17,movement,MOV-0267,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0168-S03,UNT-0168,"Company E, 3rd U.S. Infantry",USA,3,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-17,,movement,MOV-0272,406;412,372;378,DOC-0659;DOC-0668
+UNT-0266-S01,UNT-0266,"Company E, 8th U.S. Infantry",USA,1,LOC-0331,Fort Bliss,31.765,-106.46,,1861-02-25,movement,MOV-0163,578,533,DOC-0983
+UNT-0266-S02,UNT-0266,"Company E, 8th U.S. Infantry",USA,2,LOC-0332,Fort Davis,30.58916,-103.89496,1861-02-25,,movement,MOV-0163,578,533,DOC-0983
+UNT-0190-S01,UNT-0190,"Company F, 1st U.S. Artillery",USA,1,LOC-0338,Fort Duncan,28.705,-100.505,,1861-02-14,movement,MOV-0134,638,589,DOC-1083
+UNT-0190-S02,UNT-0190,"Company F, 1st U.S. Artillery",USA,2,LOC-0321,Brazos Santiago,26.06972,-97.1586,1861-02-14,1861-05-30,movement,MOV-0134,638,589,DOC-1083
+UNT-0190-S03,UNT-0190,"Company F, 1st U.S. Artillery",USA,3,LOC-0084,Key West,24.55483,-81.80207,,1861-05-30,movement,MOV-0491;MOV-0492,461,424,DOC-0738
+UNT-0190-S04,UNT-0190,"Company F, 1st U.S. Artillery",USA,4,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-05-30,,movement,MOV-0491;MOV-0492,461,424,DOC-0738
+UNT-0386-S01,UNT-0386,"Company F, 2nd U.S. Artillery",USA,1,LOC-0411,"Little Rock Arsenal, Little Rock",34.74,-92.262,,1861-02-08,movement,MOV-0122,698;699,646;645,DOC-1184;DOC-1186
+UNT-0386-S02,UNT-0386,"Company F, 2nd U.S. Artillery",USA,2,LOC-0422,"Fletcher's Landing, near Little Rock",34.75,-92.2,1861-02-08,1861-02-12,movement,MOV-0122;MOV-0128;MOV-0130,698;699,646;645,DOC-1184;DOC-1186
+UNT-0386-S03,UNT-0386,"Company F, 2nd U.S. Artillery",USA,3,LOC-0314,St. Louis,38.62541,-90.19001,1861-02-12,1861-04,movement,MOV-0128;MOV-0130,699,647;646,DOC-1186
+UNT-0386-S04,UNT-0386,"Company F, 2nd U.S. Artillery",USA,4,LOC-0420,"St. Louis Arsenal, St. Louis",38.59,-90.205,,1861-04,movement,MOV-0241,730,675,DOC-1253
+UNT-0386-S05,UNT-0386,"Company F, 2nd U.S. Artillery",USA,5,LOC-0463,"U.S. Marine Hospital, St. Louis",38.62541,-90.19001,1861-04,1861-04-10,movement,MOV-0241,730,675,DOC-1253
+UNT-0386-S06,UNT-0386,"Company F, 2nd U.S. Artillery",USA,6,LOC-0421,Jefferson Barracks,38.50451,-90.28632,,1861-04-10,movement,MOV-0302,716;717,664;665;663,DOC-1224;DOC-1226
+UNT-0386-S07,UNT-0386,"Company F, 2nd U.S. Artillery",USA,7,LOC-0420,"St. Louis Arsenal, St. Louis",38.59,-90.205,,1861-04-30,movement,MOV-0450,730,678,DOC-1253
+UNT-0148-S01,UNT-0148,"Company G, 1st U.S. Artillery",USA,1,LOC-0199,"Barrancas Barracks, Warrington",30.38806,-87.18768,1861-01-09,1861-01-10,return,MOV-0061,365,335,DOC-0586
+UNT-0148-S02,UNT-0148,"Company G, 1st U.S. Artillery",USA,2,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-01-10,1861-05-13,movement|return,MOV-0061;MOV-0469,363;365;373;390;391;396;434;428,334;335;341;357;358;363;399;393,DOC-0585;DOC-0586;DOC-0635;DOC-0636;DOC-0646;DOC-0695
+UNT-0148-S03,UNT-0148,"Company G, 1st U.S. Artillery",USA,3,LOC-0236,Fort Hamilton,40.6088,-74.02957,1861-05-13,,movement,MOV-0469,444;443;447,408;407;410,DOC-0708;DOC-0713
+UNT-0274-S01,UNT-0274,"Company H, 1st U.S. Infantry",USA,1,LOC-0326,Fort Chadbourne,32.039,-100.245,,1861-02-28,movement,MOV-0166,589,543,DOC-1004
+UNT-0274-S02,UNT-0274,"Company H, 1st U.S. Infantry",USA,2,LOC-0053,San Antonio,29.4246,-98.49514,1861-02-28,,movement,MOV-0166,589,543,DOC-1004
+UNT-0256-S01,UNT-0256,"Company I, 1st U.S. Infantry",USA,1,LOC-0318,San Antonio Barracks,29.4246,-98.49514,,1861-02-16,movement,MOV-0141,564;562,520;518,DOC-0962;DOC-0961
+UNT-0256-S02,UNT-0256,"Company I, 1st U.S. Infantry",USA,2,LOC-0320,"San Pedro Springs, San Antonio",29.443,-98.5,1861-02-16,1861-03-02,movement,MOV-0141;MOV-0174,564;562,520;518,DOC-0962;DOC-0961
+UNT-0256-S03,UNT-0256,"Company I, 1st U.S. Infantry",USA,3,LOC-0336,"Green Lake camp, Calhoun Co., Tex.",28.55,-96.85,1861-03-02,,movement,MOV-0174,646,596,DOC-1100
+UNT-0310-S01,UNT-0310,"Company I, 2nd U.S. Cavalry",USA,1,LOC-0378,Camp Ives,29.89,-99.13,,1861-01-28,movement,MOV-0102,633,587;584,DOC-1071
+UNT-0310-S02,UNT-0310,"Company I, 2nd U.S. Cavalry",USA,2,LOC-0328,Camp Verde,29.89386,-99.10464,1861-01-28,1861-03-08,movement,MOV-0102,633,587;584,DOC-1071
+UNT-0310-S03,UNT-0310,"Company I, 2nd U.S. Cavalry",USA,3,LOC-0378,Camp Ives,29.89,-99.13,,1861-03-08,movement,MOV-0192,647,597,DOC-1103
+UNT-0310-S04,UNT-0310,"Company I, 2nd U.S. Cavalry",USA,4,LOC-0336,"Green Lake camp, Calhoun Co., Tex.",28.55,-96.85,1861-03-08,,movement,MOV-0192,647,597,DOC-1103
+UNT-0199-S01,UNT-0199,"Company K, 1st U.S. Artillery",USA,1,LOC-0338,Fort Duncan,28.705,-100.505,,1861-02-14,movement,MOV-0135,638,589,DOC-1083
+UNT-0199-S02,UNT-0199,"Company K, 1st U.S. Artillery",USA,2,LOC-0321,Brazos Santiago,26.06972,-97.1586,1861-02-14,,movement,MOV-0135,638,589,DOC-1083
+UNT-0312-S01,UNT-0312,"Company L, 1st U.S. Artillery",USA,1,LOC-0338,Fort Duncan,28.705,-100.505,,1861-02-14,movement,MOV-0138,638,589,DOC-1083
+UNT-0312-S02,UNT-0312,"Company L, 1st U.S. Artillery",USA,2,LOC-0321,Brazos Santiago,26.06972,-97.1586,1861-02-14,,movement,MOV-0138,638,589,DOC-1083
+UNT-0268-S01,UNT-0268,"Company M, 1st U.S. Artillery (Hill's)",USA,1,LOC-0218,Fort Brown,25.897,-97.493,,1861-02-14,movement,MOV-0136,638,589,DOC-1083
+UNT-0268-S02,UNT-0268,"Company M, 1st U.S. Artillery (Hill's)",USA,2,LOC-0321,Brazos Santiago,26.06972,-97.1586,1861-02-14,,movement,MOV-0136,638,589,DOC-1083
+UNT-0165-S01,UNT-0165,"Company M, 2nd U.S. Artillery (Hunt's light battery)",USA,1,LOC-0218,Fort Brown,25.897,-97.493,,1861-02-14,movement,MOV-0133,638,589,DOC-1083
+UNT-0165-S02,UNT-0165,"Company M, 2nd U.S. Artillery (Hunt's light battery)",USA,2,LOC-0321,Brazos Santiago,26.06972,-97.1586,1861-02-14,1861-04-07,movement,MOV-0133,638,589,DOC-1083
+UNT-0165-S03,UNT-0165,"Company M, 2nd U.S. Artillery (Hunt's light battery)",USA,3,LOC-0043,New York City,40.71273,-74.00602,,1861-04-07,movement,MOV-0267;MOV-0269,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0165-S04,UNT-0165,"Company M, 2nd U.S. Artillery (Hunt's light battery)",USA,4,LOC-0084,Key West,24.55483,-81.80207,1861-04-13,1861-04-17,movement,MOV-0267,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0165-S05,UNT-0165,"Company M, 2nd U.S. Artillery (Hunt's light battery)",USA,5,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-17,1861-05-31,movement|return,MOV-0269;MOV-0494,406;412;428;431;434,372;378;393;396;399,DOC-0659;DOC-0668;DOC-0695
+UNT-0165-S06,UNT-0165,"Company M, 2nd U.S. Artillery (Hunt's light battery)",USA,6,LOC-0043,New York City,40.71273,-74.00602,1861-05-31,1861-06-24,movement,MOV-0494,465,427,DOC-0744
+UNT-0165-S07,UNT-0165,"Company M, 2nd U.S. Artillery (Hunt's light battery)",USA,7,LOC-0067,Fort Pickens,30.32399,-87.27976,,1861-06-24,movement,MOV-0507;MOV-0508,471,433,DOC-0754
+UNT-0165-S08,UNT-0165,"Company M, 2nd U.S. Artillery (Hunt's light battery)",USA,8,LOC-0070,Fort Jefferson,24.6286,-82.8732,1861-06-24,,movement,MOV-0507;MOV-0508,471,433;434,DOC-0754;DOC-0755
+UNT-0209-S01,UNT-0209,"Dawson's company (artillery, from Tortugas)",USA,1,LOC-0070,Fort Jefferson,24.6286,-82.8732,,1861-07-03,movement,MOV-0511,472;475,435;437,DOC-0757;DOC-0759
+UNT-0209-S02,UNT-0209,"Dawson's company (artillery, from Tortugas)",USA,2,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-07-10,,movement,MOV-0511,472;475,435;437,DOC-0757;DOC-0759
+UNT-0169-S01,UNT-0169,Department of Florida (U.S.),USA,1,LOC-0201,Pensacola Bay,30.38806,-87.18768,1861-04-16,1861-04-20,movement,MOV-0383;MOV-0390,502,463,DOC-0836;DOC-0837
+UNT-0169-S02,UNT-0169,Department of Florida (U.S.),USA,2,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-20,,return,,420;425;428;436;455;465,386;385;390;393;400;418;428,DOC-0681;DOC-0689;DOC-0695;DOC-0697;DOC-0725;DOC-0745
+UNT-0073-S01,UNT-0073,Department of Texas (U.S.),USA,1,LOC-0053,San Antonio,29.4246,-98.49514,1861-02-26,1861-03,return,MOV-0169,568,524;523,DOC-0968
+UNT-0073-S02,UNT-0073,Department of Texas (U.S.),USA,2,LOC-0335,El Paso,31.7601,-106.48705,1861-03-13,1861-03-27,return,,578,533,DOC-0984
+UNT-0073-S03,UNT-0073,Department of Texas (U.S.),USA,3,LOC-0336,"Green Lake camp, Calhoun Co., Tex.",28.55,-96.85,1861-03-27,1861-03-27,movement,MOV-0169,596,550,DOC-1022
+UNT-0073-S04,UNT-0073,Department of Texas (U.S.),USA,4,LOC-0053,San Antonio,29.4246,-98.49514,1861-03-27,1861-04-10,return,,596,550,DOC-1022
+UNT-0073-S05,UNT-0073,Department of Texas (U.S.),USA,5,LOC-0336,"Green Lake camp, Calhoun Co., Tex.",28.55,-96.85,1861-04-10,,movement,MOV-0300,578,534;533,DOC-0984
+UNT-0320-S01,UNT-0320,Detachment (Bowman/Greene) from Sibley's battalion,USA,1,LOC-0363,Pass Cavallo,28.38,-96.4,,1861-04-24,movement,MOV-0434,613,567;565,DOC-1043
+UNT-0320-S02,UNT-0320,Detachment (Bowman/Greene) from Sibley's battalion,USA,2,LOC-0364,Powderhorn,28.51032,-96.48771,1861-04-24,1861-04-28,movement|return,MOV-0434,613;611,567;565,DOC-1043
+UNT-0320-S03,UNT-0320,Detachment (Bowman/Greene) from Sibley's battalion,USA,3,LOC-0361,Port Lavaca,28.615,-96.62609,,1861-04-28,movement,MOV-0440,612,566,
+UNT-0320-S04,UNT-0320,Detachment (Bowman/Greene) from Sibley's battalion,USA,4,LOC-0345,Saluria,28.4,-96.4,1861-04-28,,movement,MOV-0440,612,566,
+UNT-0176-S01,UNT-0176,Detachment of Engineer carpenters (Brown expedition),USA,1,LOC-0043,New York City,40.71273,-74.00602,,1861-04-07,movement,MOV-0267;MOV-0273,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0176-S02,UNT-0176,Detachment of Engineer carpenters (Brown expedition),USA,2,LOC-0084,Key West,24.55483,-81.80207,1861-04-13,1861-04-17,movement,MOV-0267,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0176-S03,UNT-0176,Detachment of Engineer carpenters (Brown expedition),USA,3,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-17,,movement,MOV-0273,406;412,372;378,DOC-0659;DOC-0668
+UNT-0198-S01,UNT-0198,Detachment of recruits (Illinois),USA,1,LOC-0043,New York City,40.71273,-74.00602,,1861-04-08,movement,MOV-0279;MOV-0283,429;432;425;428,394;397;390;393,DOC-0695;DOC-0689
+UNT-0198-S02,UNT-0198,Detachment of recruits (Illinois),USA,2,LOC-0201,Pensacola Bay,30.38806,-87.18768,1861-04-20,1861-04-20,movement,MOV-0279,429;432;425;428,394;397;390;393,DOC-0695;DOC-0689
+UNT-0198-S03,UNT-0198,Detachment of recruits (Illinois),USA,3,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-20,,movement|return,MOV-0283,432;425;428;434,397;390;393;399,DOC-0695;DOC-0689
+UNT-0269-S01,UNT-0269,"Detachment, Co. M, 1st U.S. Artillery, Brazos Santiago guard",USA,1,LOC-0321,Brazos Santiago,26.06972,-97.1586,1861-02-08,1861-02-09,return,,581,536,DOC-0989
+UNT-0269-S02,UNT-0269,"Detachment, Co. M, 1st U.S. Artillery, Brazos Santiago guard",USA,2,LOC-0218,Fort Brown,25.897,-97.493,,1861-02-09,movement,MOV-0125,582;581;642,537;536;596,DOC-0992;DOC-0989;DOC-1089
+UNT-0269-S03,UNT-0269,"Detachment, Co. M, 1st U.S. Artillery, Brazos Santiago guard",USA,3,LOC-0321,Brazos Santiago,26.06972,-97.1586,1861-02-09,1861-02-21,movement|return,MOV-0125;MOV-0158,582;581;642,537;536;596,DOC-0992;DOC-0989;DOC-1089
+UNT-0269-S04,UNT-0269,"Detachment, Co. M, 1st U.S. Artillery, Brazos Santiago guard",USA,4,LOC-0218,Fort Brown,25.897,-97.493,1861-02-22,,movement,MOV-0158,583,538;537,DOC-0992
+UNT-0297-S01,UNT-0297,"Detachment, Company I, 1st U.S. Infantry",USA,1,LOC-0320,"San Pedro Springs, San Antonio",29.443,-98.5,,1861-03-02,movement,MOV-0176,646,600,DOC-1100
+UNT-0297-S02,UNT-0297,"Detachment, Company I, 1st U.S. Infantry",USA,2,LOC-0336,"Green Lake camp, Calhoun Co., Tex.",28.55,-96.85,1861-03-02,,movement,MOV-0176,646,600,DOC-1100
+UNT-0390-S01,UNT-0390,"Emory's Column, Troops in the Indian Country",USA,1,LOC-0374,"Fort Washita, Indian Territory",34.098,-96.548,,1861-04-16,movement,MOV-0384,701;702;720,648;649;667,DOC-1191;DOC-1192;DOC-1232
+UNT-0390-S02,UNT-0390,"Emory's Column, Troops in the Indian Country",USA,2,LOC-0424,Washita River,34.87887,-98.21626,,1861-05-09,movement,MOV-0465,701;702,649;650,DOC-1191;DOC-1192
+UNT-0390-S03,UNT-0390,"Emory's Column, Troops in the Indian Country",USA,3,LOC-0473,"Kansas, north bank of Arkansas River",38.5,-98.4,1861-05-19,1861-05-31,return,,701,649;648,DOC-1191
+UNT-0390-S04,UNT-0390,"Emory's Column, Troops in the Indian Country",USA,4,LOC-0377,Fort Leavenworth,39.36039,-94.92531,1861-05-31,,movement,MOV-0384;MOV-0465,701;702;720,648;649;667,DOC-1191;DOC-1192;DOC-1232
+UNT-0421-S01,UNT-0421,Fort Arbuckle Post,USA,1,LOC-0373,"Fort Arbuckle, Indian Territory",34.53,-97.16,,1861-05-03,movement,MOV-0460,701,649;648,DOC-1191
+UNT-0421-S02,UNT-0421,Fort Arbuckle Post,USA,2,LOC-0424,Washita River,34.87887,-98.21626,1861-05-03,,movement,MOV-0460,701,649;648,DOC-1191
+UNT-0420-S01,UNT-0420,Fort Cobb Post,USA,1,LOC-0372,"Fort Cobb, Indian Territory",35.1,-98.44,,1861-05-09,movement,MOV-0466,701,649;648,DOC-1191
+UNT-0420-S02,UNT-0420,Fort Cobb Post,USA,2,LOC-0476,Junction point NE of Fort Cobb,35.2,-98.3,1861-05-09,,movement,MOV-0466,701,649;648,DOC-1191
+UNT-0348-S01,UNT-0348,Fort Mason garrison (2nd U.S. Cavalry detachment),USA,1,LOC-0344,Fort Mason,30.738,-99.23,,1861-04-11,movement,MOV-0320,652,602,DOC-1113
+UNT-0348-S02,UNT-0348,Fort Mason garrison (2nd U.S. Cavalry detachment),USA,2,LOC-0345,Saluria,28.4,-96.4,,1861-04-12,movement,MOV-0327,652,602,DOC-1113
+UNT-0348-S03,UNT-0348,Fort Mason garrison (2nd U.S. Cavalry detachment),USA,3,LOC-0336,"Green Lake camp, Calhoun Co., Tex.",28.55,-96.85,1861-04-12,1861-04-12,movement,MOV-0320,652,602,DOC-1113
+UNT-0348-S04,UNT-0348,Fort Mason garrison (2nd U.S. Cavalry detachment),USA,4,LOC-0007,New York Harbor,40.67,-74.04,1861-04-12,,movement,MOV-0327,652,602,DOC-1113
+UNT-0183-S01,UNT-0183,Fort Pickens relief expedition (Bvt. Col. Harvey Brown),USA,1,LOC-0283,Pensacola Harbor entrance channel,30.42131,-87.21691,1861-04-17,1861-04-23,movement,MOV-0389,502,463,DOC-0837
+UNT-0183-S02,UNT-0183,Fort Pickens relief expedition (Bvt. Col. Harvey Brown),USA,2,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-23,,return,,434;435,399,DOC-0695
+UNT-0422-S01,UNT-0422,Fort Washita Post,USA,1,LOC-0374,"Fort Washita, Indian Territory",34.098,-96.548,,1861-04-16,movement,MOV-0385,701,649,DOC-1191
+UNT-0267-S01,UNT-0267,"Four companies, 8th U.S. Infantry (from Dept of New Mexico)",USA,1,LOC-0331,Fort Bliss,31.765,-106.46,1861-02-21,,movement,MOV-0157,578,533,DOC-0983
+UNT-0284-S01,UNT-0284,French's column (artillery companies from the Rio Grande),USA,1,LOC-0338,Fort Duncan,28.705,-100.505,,1861-02-14,movement,MOV-0137,638,592,DOC-1083
+UNT-0284-S02,UNT-0284,French's column (artillery companies from the Rio Grande),USA,2,LOC-0321,Brazos Santiago,26.06972,-97.1586,1861-02-14,1861-03-05,movement,MOV-0137,638,592,DOC-1083
+UNT-0284-S03,UNT-0284,French's column (artillery companies from the Rio Grande),USA,3,LOC-0337,"Edinburgh (Edinburg), Hidalgo County",26.1,-98.26,1861-03-05,,movement,MOV-0185,580,535,DOC-0986
+UNT-0149-S01,UNT-0149,Garrison of Fort Pickens (U.S.),USA,1,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-01-12,,return,,367;391;373;390;396;412;472;473;475,337;358;341;357;363;378;434;435;437,DOC-0586;DOC-0636;DOC-0602;DOC-0635;DOC-0646;DOC-0668;DOC-0756;DOC-0758;DOC-0759
+UNT-0399-S01,UNT-0399,General-service recruits (Jefferson Barracks),USA,1,LOC-0421,Jefferson Barracks,38.50451,-90.28632,,1861-02,movement,MOV-0113,707;708,655;656;654,DOC-1204;DOC-1205
+UNT-0399-S02,UNT-0399,General-service recruits (Jefferson Barracks),USA,2,LOC-0420,"St. Louis Arsenal, St. Louis",38.59,-90.205,1861-02-19,,movement,MOV-0113,707;708,655;656;654,DOC-1204;DOC-1205
+UNT-0286-S01,UNT-0286,"Graham's Detachment, 2nd U.S. Cavalry",USA,1,LOC-0218,Fort Brown,25.897,-97.493,,1861-02-21,movement,MOV-0159,582;583,537;538,DOC-0990;DOC-0992
+UNT-0286-S02,UNT-0286,"Graham's Detachment, 2nd U.S. Cavalry",USA,2,LOC-0321,Brazos Santiago,26.06972,-97.1586,1861-02-21,,movement,MOV-0159,582;583,537;538,DOC-0990;DOC-0992
+UNT-0398-S01,UNT-0398,"HQ, Band, Companies E & F, 2d U.S. Infantry",USA,1,LOC-0442,"Omaha, Nebraska Territory",41.2565,-95.9345,,1861-04,movement,MOV-0238,730,676,DOC-1254
+UNT-0398-S02,UNT-0398,"HQ, Band, Companies E & F, 2d U.S. Infantry",USA,2,LOC-0435,"Fort Kearny, Nebraska Territory",40.642,-99.001,,1861-04,movement,MOV-0242,718;731;730,666;679;664;676,DOC-1228;DOC-1254
+UNT-0398-S03,UNT-0398,"HQ, Band, Companies E & F, 2d U.S. Infantry",USA,3,LOC-0433,St. Joseph,39.76861,-94.84663,1861-04,1861-04-29,movement,MOV-0238,730,676,DOC-1254
+UNT-0398-S04,UNT-0398,"HQ, Band, Companies E & F, 2d U.S. Infantry",USA,4,LOC-0442,"Omaha, Nebraska Territory",41.2565,-95.9345,,1861-04-29,movement,MOV-0444,731,679,DOC-1254
+UNT-0398-S05,UNT-0398,"HQ, Band, Companies E & F, 2d U.S. Infantry",USA,5,LOC-0377,Fort Leavenworth,39.36039,-94.92531,1861-04-29,,movement|return,MOV-0242;MOV-0444,718;731;730,666;679;664;676,DOC-1228;DOC-1254
+UNT-0200-S01,UNT-0200,Jones' company of artillery (at Key West),USA,1,LOC-0084,Key West,24.55483,-81.80207,,1861-05-20,movement,MOV-0479,452;451,414,DOC-0719
+UNT-0200-S02,UNT-0200,Jones' company of artillery (at Key West),USA,2,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-05-20,,movement,MOV-0479,452;451,414,DOC-0719
+UNT-0181-S01,UNT-0181,Laborers taken from Fort Jefferson for Engineer Department,USA,1,LOC-0070,Fort Jefferson,24.6286,-82.8732,,1861-04-14,movement,MOV-0377,411,377,DOC-0665
+UNT-0181-S02,UNT-0181,Laborers taken from Fort Jefferson for Engineer Department,USA,2,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-14,,movement,MOV-0377,411,377,DOC-0665
+UNT-0406-S01,UNT-0406,Leavenworth City volunteer companies,USA,1,LOC-0377,Fort Leavenworth,39.36039,-94.92531,1861-04-30,,return,,730,676,DOC-1254
+UNT-0197-S01,UNT-0197,"Lieutenant Hildt's company (infantry, likely 3rd U.S. Infantry)",USA,1,LOC-0043,New York City,40.71273,-74.00602,,1861-04-07,movement,MOV-0267;MOV-0275,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0197-S02,UNT-0197,"Lieutenant Hildt's company (infantry, likely 3rd U.S. Infantry)",USA,2,LOC-0084,Key West,24.55483,-81.80207,1861-04-13,1861-04-17,movement,MOV-0267,406;429;428,372;394;393,DOC-0659;DOC-0695
+UNT-0197-S03,UNT-0197,"Lieutenant Hildt's company (infantry, likely 3rd U.S. Infantry)",USA,3,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-17,,movement|return,MOV-0275,428;431;434,393;396;399,DOC-0695
+UNT-0396-S01,UNT-0396,"Lyon's Company, 2d U.S. Infantry",USA,1,LOC-0435,"Fort Kearny, Nebraska Territory",40.642,-99.001,,1861-02,movement,MOV-0112,707,655,DOC-1204
+UNT-0396-S02,UNT-0396,"Lyon's Company, 2d U.S. Infantry",USA,2,LOC-0420,"St. Louis Arsenal, St. Louis",38.59,-90.205,1861-02,,movement,MOV-0112,707,655,DOC-1204
+UNT-0171-S01,UNT-0171,"Marine detachment, U.S. squadron off Pensacola",USA,1,LOC-0201,Pensacola Bay,30.38806,-87.18768,,1861-04-12,movement,MOV-0332,409;431;428,376;395;393,DOC-0664;DOC-0695
+UNT-0171-S02,UNT-0171,"Marine detachment, U.S. squadron off Pensacola",USA,2,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-12,,movement|return,MOV-0332,409;431;428;434,376;395;393;399,DOC-0664;DOC-0695
+UNT-0153-S01,UNT-0153,"Marine guard, U.S. Navy Yard Pensacola",USA,1,LOC-0069,Pensacola Navy Yard,30.34714,-87.26874,,1861-01-12,movement,MOV-0070,386,354,DOC-0628
+UNT-0153-S02,UNT-0153,"Marine guard, U.S. Navy Yard Pensacola",USA,2,LOC-0043,New York City,40.71273,-74.00602,1861-01-12,1861-01-16,movement,MOV-0070,386,354,DOC-0628
+UNT-0153-S03,UNT-0153,"Marine guard, U.S. Navy Yard Pensacola",USA,3,LOC-0069,Pensacola Navy Yard,30.34714,-87.26874,,1861-01-16,movement,MOV-0079;MOV-0080,386,354,DOC-0628
+UNT-0153-S04,UNT-0153,"Marine guard, U.S. Navy Yard Pensacola",USA,4,LOC-0043,New York City,40.71273,-74.00602,1861-01-16,,movement,MOV-0079;MOV-0080,386,354,DOC-0628
+UNT-0408-S01,UNT-0408,Missouri U.S. Volunteers (St Louis),USA,1,LOC-0420,"St. Louis Arsenal, St. Louis",38.59,-90.205,,1861-04-30,movement,MOV-0451,730,678,DOC-1253
+UNT-0408-S02,UNT-0408,Missouri U.S. Volunteers (St Louis),USA,2,LOC-0463,"U.S. Marine Hospital, St. Louis",38.62541,-90.19001,1861-04-30,1861-04-30,movement,MOV-0451,730,678,DOC-1253
+UNT-0408-S03,UNT-0408,Missouri U.S. Volunteers (St Louis),USA,3,LOC-0420,"St. Louis Arsenal, St. Louis",38.59,-90.205,1861-04-30,,return,,730,678;675,DOC-1253
+UNT-0347-S01,UNT-0347,"NCS and band, 1st U.S. Infantry",USA,1,LOC-0336,"Green Lake camp, Calhoun Co., Tex.",28.55,-96.85,1861-04-11,,return,,652,602,DOC-1113
+UNT-0152-S01,UNT-0152,Ordinary seamen from Pensacola Navy Yard (Fort Pickens),USA,1,LOC-0069,Pensacola Navy Yard,30.34714,-87.26874,,1861-01-10,movement,MOV-0062,365,335,DOC-0586
+UNT-0152-S02,UNT-0152,Ordinary seamen from Pensacola Navy Yard (Fort Pickens),USA,2,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-01-10,,movement|return,MOV-0062,365;434;428,335;399;393,DOC-0586;DOC-0695
+UNT-0387-S01,UNT-0387,"Ordnance Detachment, Little Rock Arsenal",USA,1,LOC-0422,"Fletcher's Landing, near Little Rock",34.75,-92.2,,1861-02-12,movement,MOV-0128;MOV-0131,699,647;646,DOC-1186
+UNT-0387-S02,UNT-0387,"Ordnance Detachment, Little Rock Arsenal",USA,2,LOC-0314,St. Louis,38.62541,-90.19001,1861-02-12,,movement,MOV-0128;MOV-0131,699,647;646,DOC-1186
+UNT-0008-S01,UNT-0008,"Ordnance detachment, Charleston Arsenal (U.S.)",USA,1,LOC-0005,Charleston Arsenal,32.7765,-79.9311,1860-12-30,1861-01-10,return,MOV-0060,10;154,6;129,DOC-0010;DOC-0169
+UNT-0008-S02,UNT-0008,"Ordnance detachment, Charleston Arsenal (U.S.)",USA,2,LOC-0179,"U.S. Arsenal, Augusta",33.48,-82.04,1861-01-10,,movement,MOV-0060,351,320,DOC-0555;DOC-0556
+UNT-0135-S01,UNT-0135,"Ordnance detachment, Mount Vernon Arsenal",USA,1,LOC-0188,"U.S. Arsenal, Mount Vernon",31.088,-88.013,1861-01-04,1861-01-11,return,MOV-0067,357,327,DOC-0571
+UNT-0135-S02,UNT-0135,"Ordnance detachment, Mount Vernon Arsenal",USA,2,LOC-0016,Washington,38.8951,-77.03638,1861-01-11,,movement,MOV-0067,357,327,DOC-0571
+UNT-0010-S01,UNT-0010,"Recruit detachment, Governor's Island (Star of the West expedition)",USA,1,LOC-0007,New York Harbor,40.67,-74.04,,1861-01-05,movement,MOV-0037,13;156;160,9;131;135,DOC-0020;DOC-0172;DOC-0180
+UNT-0010-S02,UNT-0010,"Recruit detachment, Governor's Island (Star of the West expedition)",USA,2,LOC-0008,Governor's Island,40.69144,-74.01246,,1861-01-05,movement,MOV-0038;MOV-0039;MOV-0040,13,9,DOC-0020
+UNT-0010-S03,UNT-0010,"Recruit detachment, Governor's Island (Star of the West expedition)",USA,3,LOC-0009,Fort Columbus,40.6905,-74.016,,1861-01-05,movement,MOV-0041,156;157,131;132,DOC-0172;DOC-0174
+UNT-0010-S04,UNT-0010,"Recruit detachment, Governor's Island (Star of the West expedition)",USA,4,LOC-0007,New York Harbor,40.67,-74.04,1861-01-05,1861-01-05,movement,MOV-0038,13,9,DOC-0020
+UNT-0010-S05,UNT-0010,"Recruit detachment, Governor's Island (Star of the West expedition)",USA,5,LOC-0043,New York City,40.71273,-74.00602,1861-01-05,1861-01-05,movement,MOV-0039,156,131,DOC-0171
+UNT-0010-S06,UNT-0010,"Recruit detachment, Governor's Island (Star of the West expedition)",USA,6,LOC-0008,Governor's Island,40.69144,-74.01246,1861-01-05,1861-01-09,return,,14,9,DOC-0020
+UNT-0010-S07,UNT-0010,"Recruit detachment, Governor's Island (Star of the West expedition)",USA,7,LOC-0020,Charleston Bar,32.73,-79.8,,1861-01-09,movement,MOV-0055;MOV-0056;MOV-0037;MOV-0040,14;15;13;156;160,10;9;131;135,DOC-0020;DOC-0172;DOC-0180
+UNT-0010-S08,UNT-0010,"Recruit detachment, Governor's Island (Star of the West expedition)",USA,8,LOC-0001,Fort Sumter,32.7521,-79.87509,1861-01-09,1861-01-12,movement,MOV-0041,156;157,131;132,DOC-0172;DOC-0174
+UNT-0010-S09,UNT-0010,"Recruit detachment, Governor's Island (Star of the West expedition)",USA,9,LOC-0007,New York Harbor,40.67,-74.04,1861-01-12,,movement,MOV-0055;MOV-0056,14;15,10,DOC-0020
+UNT-0300-S01,UNT-0300,"Reeve's battalion, 8th U.S. Infantry (captured San Lucas Spring)",USA,1,LOC-0331,Fort Bliss,31.765,-106.46,,1861-04,movement,MOV-0239,616;617,570;569,DOC-1048
+UNT-0300-S02,UNT-0300,"Reeve's battalion, 8th U.S. Infantry (captured San Lucas Spring)",USA,2,LOC-0058,Texas,31.26389,-98.54561,1861-05,1861-05-09,return,,689,636,DOC-1167
+UNT-0300-S03,UNT-0300,"Reeve's battalion, 8th U.S. Infantry (captured San Lucas Spring)",USA,3,LOC-0346,San Lucas Spring,29.45,-98.72,1861-05-09,1861-05-09,movement|return,MOV-0239,616;617;615,570;569;567;568,DOC-1048;DOC-1047
+UNT-0300-S04,UNT-0300,"Reeve's battalion, 8th U.S. Infantry (captured San Lucas Spring)",USA,4,LOC-0383,"El Paso road, 13 mi W of San Antonio",29.45,-98.7,1861-05-09,1861-05-10,return,,620,574,
+UNT-0300-S05,UNT-0300,"Reeve's battalion, 8th U.S. Infantry (captured San Lucas Spring)",USA,5,LOC-0346,San Lucas Spring,29.45,-98.72,,1861-05-10,movement,MOV-0467,619,573;570,DOC-1048
+UNT-0300-S06,UNT-0300,"Reeve's battalion, 8th U.S. Infantry (captured San Lucas Spring)",USA,6,LOC-0053,San Antonio,29.4246,-98.49514,1861-05-10,,movement,MOV-0467,619,573;570,DOC-1048
+UNT-0299-S01,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,1,LOC-0336,"Green Lake camp, Calhoun Co., Tex.",28.55,-96.85,1861-04-11,1861-04-13,return,,652,602,DOC-1113
+UNT-0299-S02,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,2,LOC-0218,Fort Brown,25.897,-97.493,,1861-04-13,movement,MOV-0358,610,564;563,DOC-1040
+UNT-0299-S03,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,3,LOC-0237,Indianola,28.51194,-96.48748,1861-04-13,1861-04-17,movement,MOV-0358,610,564;563,DOC-1040
+UNT-0299-S04,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,4,LOC-0336,"Green Lake camp, Calhoun Co., Tex.",28.55,-96.85,,1861-04-17,movement,MOV-0392,611,565;563,DOC-1040
+UNT-0299-S05,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,5,LOC-0237,Indianola,28.51194,-96.48748,1861-04-17,1861-04-18,movement,MOV-0392;MOV-0394,611,565;563,DOC-1040
+UNT-0299-S06,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,6,LOC-0360,Matagorda Bay,28.5146,-96.34497,1861-04-18,1861-04-23,movement,MOV-0394,611,565;563,DOC-1040
+UNT-0299-S07,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,7,LOC-0237,Indianola,28.51194,-96.48748,,1861-04-23,movement,MOV-0405;MOV-0407,611;613,565,DOC-1043
+UNT-0299-S08,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,8,LOC-0363,Pass Cavallo,28.38,-96.4,1861-04-24,1861-04-25,movement,MOV-0405;MOV-0407,611;613,565,DOC-1043;DOC-1040
+UNT-0299-S09,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,9,LOC-0345,Saluria,28.4,-96.4,1861-04-25,1861-04-28,return,,609,563,
+UNT-0299-S10,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,10,LOC-0237,Indianola,28.51194,-96.48748,,1861-04-28,movement,MOV-0441,612,564,DOC-1040
+UNT-0299-S11,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,11,LOC-0345,Saluria,28.4,-96.4,1861-04-28,1861-05-03,movement,MOV-0441;MOV-0446;MOV-0447;MOV-0448;MOV-0449;MOV-0455;MOV-0456;MOV-0457,612,564,DOC-1040
+UNT-0299-S12,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,12,LOC-0043,New York City,40.71273,-74.00602,1861-05-31,1861-05-31,movement,MOV-0446;MOV-0447;MOV-0448,612,566;564,DOC-1040
+UNT-0299-S13,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,13,LOC-0007,New York Harbor,40.67,-74.04,1861-05-31,1861-06-01,movement,MOV-0449,612,564,DOC-1040
+UNT-0299-S14,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,14,LOC-0043,New York City,40.71273,-74.00602,1861-06-01,1861-06-01,movement,MOV-0455;MOV-0456,612,566;564,DOC-1040
+UNT-0299-S15,UNT-0299,"Sibley's battalion (cos. of 1st, 3rd, 8th U.S. Infantry)",USA,15,LOC-0007,New York Harbor,40.67,-74.04,1861-06-01,,movement,MOV-0457,612,564,DOC-1040
+UNT-0395-S01,UNT-0395,St. Louis Arsenal Garrison,USA,1,LOC-0420,"St. Louis Arsenal, St. Louis",38.59,-90.205,1861-02-19,,return,,707;708;720;726,655;654;656;668;672,DOC-1204;DOC-1205;DOC-1231;DOC-1248
+UNT-0391-S01,UNT-0391,"Sturgis' two companies, 1st U.S. Cavalry",USA,1,LOC-0375,Fort Smith,35.38803,-94.4265,,1861-04-23,movement,MOV-0430,703;704,651;650,DOC-1196;DOC-1197
+UNT-0391-S02,UNT-0391,"Sturgis' two companies, 1st U.S. Cavalry",USA,2,LOC-0374,"Fort Washita, Indian Territory",34.098,-96.548,1861-04-30,,movement,MOV-0430,703;704,651;650,DOC-1196;DOC-1197
+UNT-0126-S01,UNT-0126,Three U.S. artillery companies and Sappers and Miners ordered Washington->New York (Pawnee),USA,1,LOC-0016,Washington,38.8951,-77.03638,,1861-04-03,movement,MOV-0245;MOV-0252,315;314,284,DOC-0462
+UNT-0126-S02,UNT-0126,Three U.S. artillery companies and Sappers and Miners ordered Washington->New York (Pawnee),USA,2,LOC-0043,New York City,40.71273,-74.00602,1861-04-03,,movement,MOV-0252,316,286,DOC-0465;DOC-0466
+UNT-0210-S01,UNT-0210,Two N.Y. volunteer companies (detached to Tortugas),USA,1,LOC-0067,Fort Pickens,30.32399,-87.27976,,1861-07-03,movement,MOV-0512,472,435,DOC-0757
+UNT-0210-S02,UNT-0210,Two N.Y. volunteer companies (detached to Tortugas),USA,2,LOC-0070,Fort Jefferson,24.6286,-82.8732,1861-07-03,,movement,MOV-0512,472,435,DOC-0757
+UNT-0006-S01,UNT-0006,"U.S. Engineer workforce (civilian), Charleston Harbor / Fort Sumter",USA,1,LOC-0001,Fort Sumter,32.7521,-79.87509,1860-11-05,1860-12-13,return,,78;82,68;72,DOC-0081;DOC-0085
+UNT-0006-S02,UNT-0006,"U.S. Engineer workforce (civilian), Charleston Harbor / Fort Sumter",USA,2,LOC-0002,Fort Moultrie,32.75979,-79.85777,1860-12-13,1860-12-26,return,,112,92,DOC-0115
+UNT-0006-S03,UNT-0006,"U.S. Engineer workforce (civilian), Charleston Harbor / Fort Sumter",USA,3,LOC-0001,Fort Sumter,32.7521,-79.87509,1860-12-26,1861-04-02,return,MOV-0246,9;243;184;182,4;5;214;158;155,DOC-0006;DOC-0323;DOC-0212
+UNT-0006-S04,UNT-0006,"U.S. Engineer workforce (civilian), Charleston Harbor / Fort Sumter",USA,4,LOC-0004,Fort Johnson,32.74889,-79.90144,1861-04-02,1861-04-12,movement,MOV-0246,260;269,231;239,DOC-0356;DOC-0367
+UNT-0006-S05,UNT-0006,"U.S. Engineer workforce (civilian), Charleston Harbor / Fort Sumter",USA,5,LOC-0001,Fort Sumter,32.7521,-79.87509,1861-04-12,,return,,23,18,DOC-0034
+UNT-0072-S01,UNT-0072,"U.S. Engineer working party, Castle Pinckney",USA,1,LOC-0002,Fort Moultrie,32.75979,-79.85777,,1860-12-03,movement,MOV-0012,104;100,84;80,DOC-0106;DOC-0101
+UNT-0072-S02,UNT-0072,"U.S. Engineer working party, Castle Pinckney",USA,2,LOC-0003,Castle Pinckney,32.77367,-79.91094,1860-12-03,,movement|return,MOV-0012,104;100,84;80,DOC-0106;DOC-0101
+UNT-0005-S01,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,1,LOC-0002,Fort Moultrie,32.75979,-79.85777,,1860-11-08,movement,MOV-0004;MOV-0005,79,69,DOC-0083
+UNT-0005-S02,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,2,LOC-0005,Charleston Arsenal,32.7765,-79.9311,1860-11-08,1860-11-11,movement,MOV-0004;MOV-0005,79,69,DOC-0083
+UNT-0005-S03,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,3,LOC-0002,Fort Moultrie,32.75979,-79.85777,1860-11-11,1860-12-26,return,MOV-0017,80;85;99;112;155,70;74;79;92;130,DOC-0085;DOC-0093;DOC-0099;DOC-0115;DOC-0170
+UNT-0005-S04,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,4,LOC-0001,Fort Sumter,32.7521,-79.87509,1860-12-26,1860-12-27,movement|return,MOV-0017,6;9;131;154;205;204;243,2;5;108;129;179;178;214,DOC-0002;DOC-0006;DOC-0148;DOC-0169;DOC-0252;DOC-0323
+UNT-0005-S05,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,5,LOC-0002,Fort Moultrie,32.75979,-79.85777,,1860-12-27,movement,MOV-0021,8,4,DOC-0005
+UNT-0005-S06,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,6,LOC-0001,Fort Sumter,32.7521,-79.87509,1860-12-27,1861-01-19,movement|return,MOV-0021;MOV-0085,8;161;164,4;136;139,DOC-0005;DOC-0181;DOC-0185
+UNT-0005-S07,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,7,LOC-0006,Charleston,32.7765,-79.9311,1861-01-19,1861-01-21,movement,MOV-0085,183;180;182,157;154;155,DOC-0212;DOC-0209
+UNT-0005-S08,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,8,LOC-0001,Fort Sumter,32.7521,-79.87509,1861-01-21,1861-02-01,return,MOV-0116;MOV-0117,169,143,DOC-0188
+UNT-0005-S09,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,9,LOC-0006,Charleston,32.7765,-79.9311,1861-02-01,1861-02-03,movement,MOV-0116;MOV-0118,188,162,DOC-0222
+UNT-0005-S10,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,10,LOC-0043,New York City,40.71273,-74.00602,1861-02-03,1861-03-13,movement,MOV-0117;MOV-0118,188;190;189;243,162;164;163;161;214,DOC-0222;DOC-0226;DOC-0223;DOC-0323
+UNT-0005-S11,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,11,LOC-0001,Fort Sumter,32.7521,-79.87509,1861-03-13,1861-04-14,return,,223;184;243;244;24,197;158;195;214;215;19,DOC-0287;DOC-0212;DOC-0323;DOC-0034
+UNT-0005-S12,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,12,LOC-0020,Charleston Bar,32.73,-79.8,,1861-04-14,movement,MOV-0362,30;16,24;12,DOC-0034;DOC-0022
+UNT-0005-S13,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,13,LOC-0001,Fort Sumter,32.7521,-79.87509,,1861-04-14,movement,MOV-0363;MOV-0365;MOV-0369;MOV-0370;MOV-0371,30;346,24;314,DOC-0034;DOC-0541
+UNT-0005-S14,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,14,LOC-0020,Charleston Bar,32.73,-79.8,1861-04-14,1861-04-15,movement,MOV-0363;MOV-0370,30;346,24;314,DOC-0034;DOC-0541
+UNT-0005-S15,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,15,LOC-0001,Fort Sumter,32.7521,-79.87509,,1861-04-15,movement,MOV-0380,346,314,DOC-0541
+UNT-0005-S16,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,16,LOC-0020,Charleston Bar,32.73,-79.8,1861-04-15,1861-04-17,movement,MOV-0365;MOV-0371;MOV-0380,77;346,66;67;314,DOC-0077;DOC-0541
+UNT-0005-S17,UNT-0005,"U.S. Garrison of Fort Moultrie / Fort Sumter (Cos. E & H, 1st U.S. Artillery)",USA,17,LOC-0043,New York City,40.71273,-74.00602,1861-04-17,,movement,MOV-0362;MOV-0369,30;16,24;12,DOC-0034;DOC-0022
+UNT-0243-S01,UNT-0243,"U.S. garrison, Baton Rouge Barracks (1st U.S. Artillery)",USA,1,LOC-0174,Baton Rouge,30.44942,-91.18697,,1861-01-13,movement,MOV-0073,535;530,495;490,DOC-0914;DOC-0904
+UNT-0243-S02,UNT-0243,"U.S. garrison, Baton Rouge Barracks (1st U.S. Artillery)",USA,2,LOC-0304,Cairo,37.0058,-89.17724,1861-01-13,,movement,MOV-0073,535;530,495;490,DOC-0914;DOC-0904
+UNT-0175-S01,UNT-0175,"U.S. garrison, Fort Jefferson, Tortugas",USA,1,LOC-0070,Fort Jefferson,24.6286,-82.8732,,1861-04-14,movement,MOV-0376,411,377,DOC-0665
+UNT-0175-S02,UNT-0175,"U.S. garrison, Fort Jefferson, Tortugas",USA,2,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-14,,movement,MOV-0376,411,377,DOC-0665
+UNT-0174-S01,UNT-0174,"U.S. garrison, Fort Taylor, Key West (Troops at Key West)",USA,1,LOC-0071,Fort Taylor,24.54711,-81.81023,,1861-04-14,movement,MOV-0375,410,376,DOC-0665
+UNT-0174-S02,UNT-0174,"U.S. garrison, Fort Taylor, Key West (Troops at Key West)",USA,2,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-04-14,,movement,MOV-0375,410,376,DOC-0665
+UNT-0178-S01,UNT-0178,U.S. naval squadron off Pensacola,USA,1,LOC-0201,Pensacola Bay,30.38806,-87.18768,1861-04-23,,return,,428,393,DOC-0695
+UNT-0182-S01,UNT-0182,Working party from USS Wyandotte,USA,1,LOC-0067,Fort Pickens,30.32399,-87.27976,1861-01-21,,movement,MOV-0087,370,339,DOC-0586

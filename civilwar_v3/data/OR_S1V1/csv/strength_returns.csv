@@ -1,0 +1,515 @@
+strength_return_id,date,officers_present,enlisted_present,present_for_duty,aggregate_present,aggregate_present_absent,guns,notes,src_pdf_pages,src_or_pages,src_doc_ids,verification,unit_id,basis,loc_id,confidence,merge_note,single_pass,present,aggregate,officers,enlisted,loc_raw
+STR-0001,1860-12-30,1,14,,15,,,Muster-roll abstract: Humphreys + 14 enlisted; Bvt Col Huger absent,10,6,DOC-0010,both,UNT-0008,strength_returns,LOC-0005,,,,,,,,
+STR-0002,1861-01-05,4,200,,,,,"200 recruits (50 permanent party); officers Woods, Webb, Thomas, Ten Broeck",14,9,DOC-0020,both,UNT-0010,strength_returns,LOC-0008,,,,,,,,
+STR-0003,1860-12-26,,55,55,,,,Engineer employees remaining; reduced to 35 by end,9,4;5,DOC-0006,both,UNT-0006,strength_returns,LOC-0001,,,,,,,,
+STR-0004,1861-04-12,,,,,,48,48 guns available in both tiers; casemate guns only used; 700 cartridges at start,24,19,DOC-0034,both,UNT-0005,strength_returns,LOC-0001,,,,,,,,
+STR-0005,1861-04-11,,,,,,30,Batteries: five-gun; Maffitt 2 guns + 2 mortars; Moultrie 30 guns; mortar No.1 2 mortars; enfilade 4 guns; Point 1 Dahlgren; floating 4 guns; Mt Pleasant 2 mortars,47,39,DOC-0044,both,UNT-0025,strength_returns,LOC-0002,,,,,,,,
+STR-0006,1861-04-12,,,,,,9,"Iron battery 3 x 8-in columbiads; Point battery 3 mortars, 2 x 42-pdrs, 1 x 12-pdr rifled (Blakely)",53,45,DOC-0046,both,UNT-0031,strength_returns,LOC-0024,,,,,,,,
+STR-0007,1861-04-12,,,,,,3,Trapier battery three mortars,53,45,DOC-0046,both,UNT-0032,strength_returns,LOC-0026,,,,,,,,
+STR-0008,1861-04-12,,,43,,,,43 workmen; nearly all volunteered as cannoneers,23,18,DOC-0034,single-pass (B),UNT-0006,strength_returns,LOC-0001,,,,,,,,
+STR-0009,1860-11-11,,64,36,,64,,"Cos E & H: duty 36, extra/daily duty 12, sick 4, arrest 11, absent in confinement 2, total 64; present at inspection 30; band 9 musicians, 1 hospital steward, 1 ordnance sergeant absent",80,70,DOC-0085,,UNT-0005,strength_returns,LOC-0002,,,,,,,,
+STR-0010,1860-11-28,,,,,,,Field report enclosure - chart not included in source,99,79,DOC-0099,,UNT-0005,strength_returns,LOC-0002,,,,,,,,
+STR-0011,1860-11-23,,,,60,,,"'We are about sixty'; 1,500 ft rampart",85,74,DOC-0093,,UNT-0005,strength_returns,LOC-0002,,,,,,,,
+STR-0012,1860-12-13,,,,60,,,garrison a mere handful of sixty men (Foster),112,92,DOC-0115,,UNT-0005,strength_returns,LOC-0002,,,,,,,,
+STR-0013,1860-11-05,,,,109,,,"109 men at Fort Sumter, mostly foreign laborers; ~50 laborers at Moultrie",78,68,DOC-0081,,UNT-0006,strength_returns,LOC-0001,,,,,,,,
+STR-0014,1860-11-11,,,,110,,78,some hundred and ten men (Porter); 78 guns on hand,82,72,DOC-0085,,UNT-0006,strength_returns,LOC-0001,,,,,,,,
+STR-0015,1860-12-04,,,,270,,,"Moultrie ~125, Sumter ~115, Castle Pinckney 30; Foster totals 260 (arithmetic gives 270)",106,86,DOC-0107,,UNT-0006,strength_returns,,,,,,,,,
+STR-0016,1860-12-13,,,,120,,,Moultrie 120 men employed,112,92,DOC-0115,,UNT-0006,strength_returns,LOC-0002,,,,,,,,
+STR-0017,1860-12-19,,,,287,,,"Sumter 150 (tomorrow), Moultrie 137",119,97,DOC-0125,,UNT-0006,strength_returns,,,,,,,,,
+STR-0018,1860-12-04,,,,34,,,20 + 14 laborers,104,84,DOC-0106,,UNT-0072,strength_returns,LOC-0003,,,,,,,,
+STR-0019,1861-01-09,,,,70,,40,"'present small garrison of seventy men'; 29 guns first tier + 11 barbette mounted | B: 29 first tier, 11 barbette",161,136,DOC-0181,,UNT-0005,strength_returns,LOC-0001,high,,,,,,,
+STR-0020,1861-01-14,,,,,,48,"First tier: 3 8-in howitzers, 5 42-pdr, 21 32-pdr; barbette: 6 8-in columbiads, 5 8-in SC howitzers, 2 42-pdr, 6 24-pdr | B: 29 first tier (3 8-in howitzers, 5 42-pdrs, 21 32-pdrs); 19 barbette (6 8-in columbiads, 5 8-in sea-coast howitzers, 2 42-pdrs, 6 24-pdrs)",164,139,DOC-0185,,UNT-0005,strength_returns,LOC-0001,high,,,,,,,
+STR-0021,1861-01-21,,,,,,51,"Barbette 24 (4 42s, 3 32s, 6 24s, 6 8-in columbiads, 5 8-in SC how.); casemate 24 (22 32s, 2 42s); gateway 3 8-in SC how.; 3 10-in columbiads on parade pending | B: barbette 24 (4 42s, 3 32s, 6 24s, 6 8-in columbiads, 5 8-in SC howitzers); casemate 24 (22 32s, 2 42s); gateway 3 8-in SC howitzers; 3 10-in columbiads to be on parade",169,143,DOC-0188,,UNT-0005,strength_returns,LOC-0001,high,,,,,,,
+STR-0022,1860-12-30,1,9,,,,,nine enlisted soldiers of ordnance and six hired men | B: plus six hired men,154,129,DOC-0169,,UNT-0008,strength_returns,LOC-0005,high,,,,,,,
+STR-0023,1861-01-21,,,,2000,,,Rumored SC strength,170,144,DOC-0188,,UNT-0080,strength_returns,LOC-0048,high,,,,,,,
+STR-0024,1860-12-21,,,,,,55,ordnance at Fort Moultrie per last returns,155,130,DOC-0170,,UNT-0005,strength_returns,LOC-0002,high,,,,,,,
+STR-0025,1861-01-21,,,,800,,,estimate by Foster,174,148,DOC-0194,,UNT-0067,strength_returns,LOC-0011,high,,,,,,,
+STR-0026,1861-01-21,,,,500,,,estimate,174,148,DOC-0194,,UNT-0066,strength_returns,LOC-0010,high,,,,,,,
+STR-0027,1861-01-21,,,,100,,3,estimate,174,148,DOC-0194,,UNT-0065,strength_returns,LOC-0004,high,,,,,,,
+STR-0028,1861-01-27,,43,43,43,,,Engineer workmen,184;182,158;155,DOC-0212,,UNT-0006,strength_returns,LOC-0001,,,,,,,,
+STR-0029,1861-01-31,,,,1450,,,Hearsay; many raw recruits [single-pass: A only],188,162,DOC-0220,,UNT-0067,strength_returns,LOC-0011,,,,,,,,
+STR-0030,1861-03-13,,,,,,,"Five sick; earlier: two officers sick, one absent (Jan 27)",223;184,197;158;195,DOC-0287;DOC-0212,,UNT-0005,strength_returns,LOC-0001,,,,,,,,
+STR-0031,1860-12-26,7,76,,83,,66,"plus 45 women and children; at Sumter already 3 officers,1 enlisted,205 laborers,1 woman || [B] Plus 45 women/children; 66 guns on parade (not all mounted)",243,214,DOC-0323,,UNT-0005,strength_returns,LOC-0001,,,,,,,,
+STR-0032,1861-03-24,10,75,,85,,54,plus 55 laborers; guns = 27 barbette + 27 first tier || [B] 27 barbette + 27 first tier; plus 55 laborers,243;244,214;215,DOC-0323,,UNT-0005,strength_returns,LOC-0001,,,,,,,,
+STR-0033,1861-04-06,3,200,,,,,two companies of recruits [single-pass A],274,245,DOC-0374,,UNT-0100,strength_returns,LOC-0009,,,,,,,,
+STR-0034,1860-12-26,3,1,,,,,205 laborers and 1 woman; 150 discharged within days [single-pass B],243,214,DOC-0323,,UNT-0006,strength_returns,LOC-0001,,,,,,,,
+STR-0035,1861-03-06,,,,8835,,,104 companies; 10 regiments of 10 companies; 4 brigades; 1 division (rank and file),295,265,DOC-0417,,UNT-0066,strength_returns,,,,,,,,,
+STR-0036,1861-03-05,,,,305,,30,"305 total incl. 63 Vigilant Rifles; 242 artillery of which Co D 74; 171 left; manning needs: 15 channel guns 75, 11 Sumter battery guns 55, 4 oblique 20, mortar 40 = 190 | incl 63 Vigilant Rifles; Co D 74; 171 left for 15 channel guns, 11 Sumter battery guns, 4 oblique battery guns, mortar battery (need 190)",291,262,DOC-0412,,UNT-0025,strength_returns,LOC-0002,,,,,,,,
+STR-0037,1861-03-06,,290,,661,,,"~290 artillerymen (74 special service), 53 volunteers at five-gun battery, 318 infantry recruits = all of command | 290 artillerymen (74 special service) + 53 volunteers at five-gun battery + 318 infantry recruits; aggregate computed",294,264,DOC-0415,,UNT-0025,strength_returns,LOC-0002,,,,,,,,
+STR-0038,1861-04-11,,,2000,2000,,,"Gregg 1,100; Cunningham 418; Kershaw 300-500; excl. artillery | Gregg 1,100; Cunningham 418; Kershaw 300-500; exclusive of artillery",333,302,DOC-0510,,UNT-0066,strength_returns,LOC-0010,,,,,,,,
+STR-0039,1861-04-09,,,,1950,,,"Pickens to Walker; to President says 2,100",324;323,293;292,DOC-0486;DOC-0485,single-pass (A),UNT-0066,strength_returns,LOC-0010,,,,,,,,
+STR-0040,1861-04-09,,,,3700,,,"at posts and batteries; 3,000 more called; ~6,000 hoped",323,292,DOC-0486,single-pass (A),UNT-0015,strength_returns,LOC-0006,,,,,,,,
+STR-0041,1861-04-13,12,146,,158,,,ordered out as coast guard | plus Johnson's detachment 30 men 2 officers (requested),342;341,310,DOC-0534,,UNT-0114,strength_returns,,,,,,,,,
+STR-0042,1861-03-23,,64,,64,,,62 examined per Cooper Apr 1,311;314,281;284,DOC-0455;DOC-0461,,UNT-0121,strength_returns,LOC-0003,,,,,,,,
+STR-0043,1861-01-04,1,17,,,,,'my seventeen men'; officer count inferred (Reno),357,327,DOC-0571,,UNT-0135,strength_returns,LOC-0188,high,,,,,,,
+STR-0044,1861-01-09,,,,46,,,"'my command, only 46 strong'",365,335,DOC-0586,,UNT-0148,strength_returns,LOC-0199,,single-pass (A),,,,,,
+STR-0045,1861-01-12,,,,81,,,eighty-one men including officers,367,337,DOC-0586,,UNT-0149,strength_returns,LOC-0067,,single-pass (A),,,,,,
+STR-0046,1861-02-05,,,77,82,,54,"48 Co. G, 31 ordinary seamen, 2 ordnance sergeants, 1 hospital steward; 77 for duty; 54 guns mounted",373,341,DOC-0602,,UNT-0149,strength_returns,LOC-0067,,single-pass (A),,,,,,
+STR-0047,1861-02-07,,46,,,,54,"46 enlisted for duty + 30 ordinary seamen; 40 guns at transfer, 54 now",390,357,DOC-0635,,UNT-0149,strength_returns,LOC-0067,,single-pass (A),,,,,,
+STR-0048,1861-02,,,,,,78,seventy-eight guns mounted,391,358,DOC-0636,,UNT-0149,strength_returns,LOC-0067,,single-pass (A),,,,,,
+STR-0049,1861-03-21,,,,,,40,"about forty guns mounted, ~one man per gun (Vogdes)",396,363,DOC-0646,,UNT-0149,strength_returns,LOC-0067,,single-pass (A),,,,,,
+STR-0050,1861-04-18,,,,,,41,two companies of artillery + 100 marines and sailors before Brown's landing; guns listed,412,378,DOC-0668,,UNT-0149,strength_returns,LOC-0067,,single-pass (A),,,,,,
+STR-0051,1861-01-14,,,,44,,,forty-four men,374,342,DOC-0603,,UNT-0083,strength_returns,LOC-0071,high,,,,,,,
+STR-0052,1861-01-10,4,62,,66,,2,"4 officers, 62 enlisted; two field pieces brought",377,345,DOC-0611,,UNT-0154,strength_returns,LOC-0207,,single-pass (A),,,,,,
+STR-0053,1861-01-18,4,62,,66,,,,378,346,DOC-0612,,UNT-0154,strength_returns,LOC-0070,high,,,,,,,
+STR-0054,1861-01-15,,,,850,,,Chase: 800-900,369,338,DOC-0586,,UNT-0150,strength_returns,LOC-0127,,single-pass (A),,,,,,
+STR-0055,1861-03-30,,1000,,,,,"not nearly 1,000 enlisted; 5,000 expected",397,365,DOC-0648,,UNT-0151,strength_returns,LOC-0127,,single-pass (A),,,,,,
+STR-0056,,,48,77,82,,,"82 all told: 48 Co. G, 31 seamen, 2 ord sgts, 1 hospital steward",373,341,DOC-0602,,UNT-0148,strength_returns,LOC-0067,high,single-pass (B),,,,,,
+STR-0057,1861-02-05,,,,,,54,armament total 54,373,341,DOC-0586,,UNT-0148,strength_returns,LOC-0067,high,single-pass (B),,,,,,
+STR-0058,1861-02-07,,46,46,,,54,plus 30 seamen,390,357,DOC-0635,,UNT-0148,strength_returns,LOC-0067,high,single-pass (B),,,,,,
+STR-0059,1861-02-15,,,,,,78,78 guns mounted ('February --'),391,358,DOC-0636,,UNT-0148,strength_returns,LOC-0067,high,single-pass (B),,,,,,
+STR-0060,1861-03-21,,,,,,40,about forty guns per Vogdes (conflicts),396,363,DOC-0646,,UNT-0148,strength_returns,LOC-0067,high,single-pass (B),,,,,,
+STR-0061,1861-04-23,,,,60,,,Meigs approximate estimate of U.S. forces on Santa Rosa Island; total garrison 992 (incl. 16 stragglers),434;428,399;393,DOC-0695,,UNT-0164,strength_returns,LOC-0067,,,,,,,,
+STR-0062,1861-04-23,,,,90,,,Meigs approximate estimate of U.S. forces on Santa Rosa Island; total garrison 992 (incl. 16 stragglers),434;428,399;393,DOC-0695,,UNT-0166,strength_returns,LOC-0067,,,,,,,,
+STR-0063,1861-04-23,,,,90,,,Meigs approximate estimate of U.S. forces on Santa Rosa Island; total garrison 992 (incl. 16 stragglers),434;428,399;393,DOC-0695,,UNT-0165,strength_returns,LOC-0067,,,,,,,,
+STR-0064,1861-04-23,,,,90,,,Meigs approximate estimate of U.S. forces on Santa Rosa Island; total garrison 992 (incl. 16 stragglers),434;428,399;393,DOC-0695,,UNT-0187,strength_returns,LOC-0067,,,,,,,,
+STR-0065,1861-04-23,,,,87,,,Meigs approximate estimate of U.S. forces on Santa Rosa Island; total garrison 992 (incl. 16 stragglers),434;428,399;393,DOC-0695,,UNT-0197,strength_returns,LOC-0067,,,,,,,,
+STR-0066,1861-04-23,,,,90,,,Meigs approximate estimate of U.S. forces on Santa Rosa Island; total garrison 992 (incl. 16 stragglers),434;428,399;393,DOC-0695,,UNT-0188,strength_returns,LOC-0067,,,,,,,,
+STR-0067,1861-04-23,,,,88,,,Meigs approximate estimate of U.S. forces on Santa Rosa Island; total garrison 992 (incl. 16 stragglers),434;428,399;393,DOC-0695,,UNT-0189,strength_returns,LOC-0067,,,,,,,,
+STR-0068,1861-04-23,,,,100,,,Meigs approximate estimate of U.S. forces on Santa Rosa Island; total garrison 992 (incl. 16 stragglers),434;428,399;393,DOC-0695,,UNT-0198,strength_returns,LOC-0067,,,,,,,,
+STR-0069,1861-04-23,,,,80,,,Meigs approximate estimate of U.S. forces on Santa Rosa Island; total garrison 992 (incl. 16 stragglers),434;428,399;393,DOC-0695,,UNT-0155,strength_returns,LOC-0067,,,,,,,,
+STR-0070,1861-04-23,,,,40,,,Meigs approximate estimate of U.S. forces on Santa Rosa Island; total garrison 992 (incl. 16 stragglers),434;428,399;393,DOC-0695,,UNT-0148,strength_returns,LOC-0067,,,,,,,,
+STR-0071,1861-04-23,,,,40,,,Meigs approximate estimate of U.S. forces on Santa Rosa Island; total garrison 992 (incl. 16 stragglers),434;428,399;393,DOC-0695,,UNT-0152,strength_returns,LOC-0067,,,,,,,,
+STR-0072,1861-04-23,,,,100,,,Meigs approximate estimate of U.S. forces on Santa Rosa Island; total garrison 992 (incl. 16 stragglers),434;428,399;393,DOC-0695,,UNT-0171,strength_returns,LOC-0067,,,,,,,,
+STR-0073,1861-04-23,,,,21,,,Meigs approximate estimate of U.S. forces on Santa Rosa Island; total garrison 992 (incl. 16 stragglers),434;428,399;393,DOC-0695,,UNT-0202,strength_returns,LOC-0067,,,,,,,,
+STR-0074,1861-04-25,,,,992,,,"Garrison total; naval crews 1,125 less 100 marines =1,025; total 2,017; with Minnesota 600 = 2,617 [single-pass A]",435,399,DOC-0695,,UNT-0183,strength_returns,LOC-0067,,,,,,,,
+STR-0075,1861-04-20,,,,690,,,"Meigs estimate inside fort; 858 with Illinois; 1,012 incl. Key West companies; total force incl. crews 3,087",420,386;385,DOC-0681,,UNT-0169,strength_returns,LOC-0067,,,,,,,,
+STR-0076,1861-04-23,,,,992,,,"Garrison total; with ship crews 2,017; with Minnesota 2,617 [single-pass B]",428,393,DOC-0695,,UNT-0169,strength_returns,LOC-0067,,,,,,,,
+STR-0077,1861-04-22,,,,860,,,"nine full companies, aggregate about 860 [single-pass B]",425,390,DOC-0689,,UNT-0169,strength_returns,LOC-0067,,,,,,,,
+STR-0078,1861-05-02,,,,,,,"1,000 to 1,200 men at work daily, 800 on the works [single-pass B]",436,400,DOC-0697,,UNT-0169,strength_returns,LOC-0067,,,,,,,,
+STR-0079,1861-05-25,,,700,,,,a little less than 700 for duty excl. marines and sailors [single-pass B],455,418,DOC-0725,,UNT-0169,strength_returns,LOC-0067,,,,,,,,
+STR-0080,1861-06-05,,,,,,,'With 800 or 900 men I keep nearly as many thousands from operating elsewhere' [single-pass B],465,428,DOC-0745,,UNT-0169,strength_returns,LOC-0067,,,,,,,,
+STR-0081,1861-04-23,,,,1125,,,"Sabine 450, Brooklyn 300, Powhatan 300, Wyandotte 75 [single-pass B]",428,393,DOC-0695,,UNT-0178,strength_returns,LOC-0201,,,,,,,,
+STR-0082,1861-05-25,,,,,,,"Confederate force 8,000 to 10,000 (Union estimate) [single-pass B]",455,418,DOC-0725,,UNT-0151,strength_returns,,,,,,,,,
+STR-0083,1861-04-23,,,,16,,,"Stragglers from the companies (Meigs table, p.434). [third-pass addition]",434,399,,,UNT-0183,strength_returns,LOC-0067,high,,,,,,,
+STR-0084,1861-06-26,,,,,,,Table A (not reproduced): short 31 officers and 290 enlisted men of requirement [single-pass: A],472,434,DOC-0756,,UNT-0149,strength_returns,LOC-0067,high,,,,,,,
+STR-0085,1861-07-10,13,,,600,,,'some six hundred'; 13 of 26 company officers present [single-pass: A],473,435,DOC-0758,,UNT-0149,strength_returns,LOC-0067,high,,,,,,,
+STR-0086,1861-07-11,,,,,,,"Officers: 1 each at Batteries Lincoln and Cameron, 2 at Battery Scott, 4 at Fort Pickens excluding staff; minimum should be 28 [single-pass: A]",475,437,DOC-0759,,UNT-0149,strength_returns,LOC-0067,high,,,,,,,
+STR-0087,1861-03-31,,,,,,,Field return (chart not included),493,455,DOC-0800,,UNT-0151,strength_returns,LOC-0127,high,,,,,,,
+STR-0088,1861-04-14,,,,5000,,,"Five thousand men here, 2,000 more coming",499,461,DOC-0829,,UNT-0151,strength_returns,LOC-0127,high,,,,,,,
+STR-0089,1861-08-08,,,,2300,,,"1st AL, 7th AL, GA battalion, 2 independent cos",509,469,DOC-0854,,UNT-0211,strength_returns,LOC-0126,high,,,,,,,
+STR-0090,1861-08-08,,,,917,,,324 sick [single-pass: A],509,469,DOC-0854,,UNT-0212,strength_returns,LOC-0126,high,,,,,,,
+STR-0091,1861-03-25,,,,5000,,,"Called: GA 1,000, AL 1,000, LA 1,000, MS 1,500, FL 500 infantry [single-pass: A]",492,454,DOC-0798,,UNT-0151,strength_returns,LOC-0127,high,,,,,,,
+STR-0092,1861-06-26,,,,,,,Table A (chart not included): deficit of 31 officers and 290 enlisted men [single-pass: B],472,434,DOC-0756,,UNT-0149,strength_returns,LOC-0067,,,,,,,,
+STR-0093,1861-07-10,13,,,600,,,'some six hundred'; 13 of 26 company officers present [single-pass: B],473,435,DOC-0758,,UNT-0149,strength_returns,LOC-0067,,,,,,,,
+STR-0094,1861-08-08,,,593,917,,,324 sick of 917 (present_for_duty derived) [single-pass: B],509,469,DOC-0854,,UNT-0212,strength_returns,LOC-0127,,,,,,,,
+STR-0095,1861-04-22,,,42,,,,forty-two effective muskets || [B] effective muskets,518;519,478;480,DOC-0872;DOC-0874,,UNT-0238,strength_returns,LOC-0293,,,,,,,,
+STR-0096,1861-04-22,,1050,,,,,"1,050 rank and file; De Lagnel 1,000-1,100 with field artillery || [B] rank and file; 'several pieces of field artillery' per De Lagnel",518;519,478;480,DOC-0872;DOC-0874,,UNT-0237,strength_returns,LOC-0294,,,,,,,,
+STR-0097,1861-01-10,,,,600,,,six hundred men supporting demand [single-pass: A only; verified in text],530,490,DOC-0906,,UNT-0245,strength_returns,LOC-0174,,,A,,,,,
+STR-0098,1861-01-11,,,,600,,,men supporting governor's demand [single-pass: B only; verified in text],530,490,DOC-0906,,UNT-0245,strength_returns,LOC-0266,,,B,,,,,
+STR-0099,1861-02-26,,,,,,,"Statement of troops to be removed; chart not included in source text. Plus 1 doctor & 1 paymaster at Fort Brown, 1 paymaster at Fort Bliss, ordnance sergeant at Brazos, hospital steward at Fort Brown.",568,524;523,DOC-0968,,UNT-0073,strength_returns,LOC-0053,high,,,,,,,
+STR-0100,1861-03-13,14,426,,,,,"Seven companies at El Paso, Fort Quitman, Fort Davis, Fort Stockton; 'about 426 enlisted men, laundresses, &c.' Regiment attribution inferred (8th Inf companies). [single-pass only_a, verified]",578,533,DOC-0984,,UNT-0095,strength_returns,LOC-0335,high,,,,,,,
+STR-0101,1861-02-08,1,13,,14,,,"Sergeant and twelve privates plus Lt. Thompson. [single-pass only_a, verified]",581,536,DOC-0989,,UNT-0269,strength_returns,LOC-0321,high,,,,,,,
+STR-0102,1861-03-13,14,426,,,,,"Three companies at El Paso and four at Forts Quitman, Davis, Stockton: 14 officers, ~426 enlisted men, laundresses, &c. [single-pass only_b, verified]",578,533,DOC-0984,,UNT-0073,strength_returns,LOC-0335,,,,,,,,
+STR-0103,1861-04-25,9,,,,,,"2 cos 1st Inf + adj/NCS/band, 3 cos 3rd, 2 cos 8th; 9 officers; >200 persons on schooners incl ~35 women/children",609,563,,,UNT-0299,strength_returns,LOC-0345,,,,,,,,
+STR-0104,1861-05-09,10,,270,320,320,0,"320 aggregate leaving Fort Davis incl 10 officers, 2 hospital stewards, 12 musicians; 270 bayonets on surrender day [both passes] | 320 aggregate leaving Fort Davis incl. 10 officers, 2 hospital stewards, 12 musicians",616;615,570;567;568,DOC-1047,,UNT-0300,strength_returns,LOC-0346,,,,,,,,
+STR-0105,1861-05-09,10,337,,347,,,"Van Dorn: 10 officers, 337 men incl 30 captured earlier by Duff [single-pass A; verified against text]",620,574,,,UNT-0300,strength_returns,LOC-0383,,,,,,,,
+STR-0106,1861-04-24,,34,,,,,Sibley: 34 men; Greene: 2 NCOs and 23 privates [single-pass A; verified against text],611,565,,,UNT-0320,strength_returns,LOC-0364,,,,,,,,
+STR-0107,1861-02-21,1,12,,,,,[single-pass A; verified against text],642,596,,,UNT-0269,strength_returns,LOC-0321,,,,,,,,
+STR-0108,1861-04-23,,36,,,,,thirty-six footmen armed with rifles and saber bayonets [single-pass A; verified against text],602,556,,,UNT-0295,strength_returns,LOC-0053,,,,,,,,
+STR-0109,1861-05-09,,,,1370,,6,"848 cavalry, 361 infantry, 95 artillery (sums to 1304; text says 1370); Bliss est 1200-1500, 'since ascertained 1,400' [single-pass B; verified against text]",616;618,568;570,DOC-1047;DOC-1048,,UNT-0338,strength_returns,LOC-0346,,,,,,,,
+STR-0110,1861-03-27,30,1275,,1350,,,"19 companies (3 cos 1st Inf, 2 cos 8th Inf, 6 cos 2nd Cav + 4 more) incl. laundresses/servants [single-pass B; verified against text]",596,550,DOC-1022,,UNT-0073,strength_returns,LOC-0053,,,,,,,,
+STR-0111,1861-04-17,,370,,,,,seven companies 8th Inf remaining in interior [single-pass B; verified against text],599,552,DOC-1026,,UNT-0095,strength_returns,,,,,,,,,
+STR-0112,1861-05-07,,,,2500,,,1500 without arms,687,635,DOC-1163,,UNT-0352,strength_returns,LOC-0323,,,,,,,,
+STR-0113,1861-04-11,,,,200,,,persons for Star of the West,652,602,DOC-1113,,UNT-0299,strength_returns,LOC-0336,,single-pass (B),,,,,,
+STR-0114,1861-04-11,,,,141,,,persons for Star of the West,652,602,DOC-1113,,UNT-0346,strength_returns,LOC-0336,,single-pass (B),,,,,,
+STR-0115,1861-04-11,,,,17,,,persons for Star of the West,652,602,DOC-1113,,UNT-0347,strength_returns,LOC-0336,,single-pass (B),,,,,,
+STR-0116,1861-04-11,,,,45,,,persons for Star of the West,652,602,DOC-1113,,UNT-0345,strength_returns,LOC-0336,,single-pass (B),,,,,,
+STR-0117,1861-04-11,,,,52,,,persons for Star of the West,652,602,DOC-1113,,UNT-0257,strength_returns,LOC-0336,,single-pass (B),,,,,,
+STR-0118,1861-04-11,,,,455,,,Total for Star of the West; may increase by 10,652,602,DOC-1113,,,strength_returns,LOC-0336,,single-pass (B),,,,,,
+STR-0119,1861-03-30,,,,500,,,some five hundred US soldiers assembled at Saluria,669,618,DOC-1136,,,strength_returns,LOC-0345,,single-pass (B),,,,,,
+STR-0120,1861-02-19,9,484,,493,,,Harney | B: 'nine officers and four hundred and eighty-four men',707,655;654,DOC-1204,,UNT-0395,strength_returns,LOC-0420,,,,,,,,
+STR-0121,1861-02-21,,,,488,,,Hagner aggregate | B: aggregate this morning 488 (conflicts slightly with Harney's 493),708,656;655,DOC-1205,,UNT-0395,strength_returns,LOC-0420,,,,,,,,
+STR-0122,1861-04-16,9,430,,439,,,about 430 | B: about 430 enlisted,720,668;666,DOC-1231,,UNT-0395,strength_returns,LOC-0420,,,,,,,,
+STR-0123,1861-05-19,,,750,,,,"11 companies; plus 150 noncombatants | B: eleven companies, 750 fighting men, 150 non-combatants",701,649;648,DOC-1191,,UNT-0390,strength_returns,LOC-0473,,,,,,,,
+STR-0124,1861-04-29,6,161,,167,,,"1 col, 1 adj, 1 RQM, 1 capt, 2 1st lts, 161 rank and file",731;730,679;676,DOC-1254,,UNT-0398,strength_returns,LOC-0377,,,,,,,,
+STR-0125,1861-04-30,,,3082,3300,,,"3,300 offered, 3,082 armed",730,678;675,DOC-1253,,UNT-0408,strength_returns,LOC-0420,,,,,,,,
+STR-0126,1861-04-23,,235,,,,,"battery of artillery | B: 235 rank and file with battery (Sturgis: 300 men, 10 guns)",704;703,652;651;650,DOC-1197;DOC-1196,,UNT-0393,strength_returns,LOC-0375,,,,,,,,
+STR-0127,1861-04-22,,,300,360,,,"~360 men, ~30 sick, ~30 prisoners (Gibson) [single-pass: B only, verified against text]",726,672,DOC-1248,,UNT-0395,strength_returns,LOC-0420,,,,,,,,
+STR-0128,1861-05,10,337,,347,,,"captured [single-pass: B only, verified against text]",689,636,DOC-1167,,UNT-0300,strength_returns,LOC-0058,,,,,,,,
+STR-0129,1861-04-30,,120,,,,,"[single-pass: B only, verified against text]",730,676,DOC-1254,,UNT-0406,strength_returns,LOC-0377,,,,,,,,
+STR-0130,1860-12-27,,,,,,,,6,2,DOC-0002,,UNT-0005,unit.strength_mentions,,,,,,,,,"Fort Moultrie left behind: surgeon, 4 NCOs, 7 men"
+STR-0131,1861-04-12,,,,,,,,23,18,DOC-0034,,UNT-0005,unit.strength_mentions,,,,,,,,,Fort Sumter; plus 43 engineer workmen
+STR-0132,1860-12-26,,,,,,,,9,4,DOC-0006,,UNT-0006,unit.strength_mentions,,,,,55,,,,Fort Sumter (employees remaining)
+STR-0133,1861-04-12,,,,,,,,23,18,DOC-0034,,UNT-0006,unit.strength_mentions,,,,,43,,,,Fort Sumter workmen
+STR-0134,1860-12-26,,,,,,,,9,5,DOC-0006,,UNT-0006,unit.strength_mentions,,,,,55,,,,"Fort Sumter engineer employes, later 35"
+STR-0135,1861-04-12,,,,,,,,23,18,DOC-0034,,UNT-0006,unit.strength_mentions,,,,,43,,,,workmen in Fort Sumter
+STR-0136,1860-12-30,,,,,,,,11,6,DOC-0010,,UNT-0008,unit.strength_mentions,,,,,,15,1,14,Charleston Arsenal
+STR-0137,1860-12-30,,,,,,,,11,6,DOC-0010,,UNT-0008,unit.strength_mentions,,,,,15,,1,14,Charleston Arsenal
+STR-0138,1861-01-05,,,,,,,,14,9,DOC-0020,,UNT-0010,unit.strength_mentions,,,,,200,200,4,200,Governor's Island (50 of permanent party)
+STR-0139,1861-01-05,,,,,,,,14,9,DOC-0020,,UNT-0010,unit.strength_mentions,,,,,200,200,4,200,aboard Star of the West; 50 of permanent party
+STR-0140,1861-01-03,,,,,,,,13,9,DOC-0018,,UNT-0014,unit.strength_mentions,,,,,200,,,,Charleston Arsenal (men constantly there)
+STR-0141,1861-04-12,,,,,,,,43,36,DOC-0042,,UNT-0018,unit.strength_mentions,,,,,24,,,,members went to floating battery under fire
+STR-0142,1861-04-12,,,,,,,,47,39,DOC-0044,,UNT-0025,unit.strength_mentions,,,,,,,,,Fort Moultrie 30 guns; Sullivan's Island batteries
+STR-0143,1861-01-03,,,,,,,,13,9,DOC-0018,,UNT-0048,unit.strength_mentions,,,,,200,,,,some 200 men constantly at arsenal
+STR-0144,1861-04-12,,,,,,,,67,58,DOC-0065,,UNT-0032,unit.strength_mentions,,,,,,,5,,"Trapper battery, Morris Island"
+STR-0145,1861-04-13,,,,,,,,67,58,DOC-0065,,UNT-0033,unit.strength_mentions,,,,,15,,,15,detachment at Trapper battery
+STR-0146,1861-04-13,,,,,,,,67,58,DOC-0065,,UNT-0033,unit.strength_mentions,,,,,15,,,15,"Trapper battery, Morris Island"
+STR-0147,1860-11-11,,,,,,,,80,70,DOC-0085,,UNT-0071,unit.strength_mentions,,,,,9,,0,9,Fort Moultrie (9 musicians)
+STR-0148,1860-11-11,,,,,,,,80,70,DOC-0085,,UNT-0071,unit.strength_mentions,,,,,11,,0,11,"Fort Moultrie (9 musicians, 1 hospital steward; ordnance sergeant absent)"
+STR-0149,1860-11-11,,,,,,,,80,70,DOC-0085,,UNT-0005,unit.strength_mentions,,,,,64,64,,64,Fort Moultrie (Cos E & H total)
+STR-0150,1860-11-23,,,,,,,,85,74,DOC-0093,,UNT-0005,unit.strength_mentions,,,,,60,,,,Fort Moultrie 'about sixty'
+STR-0151,1860-12-13,,,,,,,,112,92,DOC-0115,,UNT-0005,unit.strength_mentions,,,,,60,,,,Fort Moultrie 'mere handful of sixty men'
+STR-0152,1860-11-05,,,,,,,,78,68,DOC-0081,,UNT-0006,unit.strength_mentions,,,,,109,,,,Fort Sumter laborers
+STR-0153,1860-11-05,,,,,,,,79,69,DOC-0081,,UNT-0006,unit.strength_mentions,,,,,50,,,,Fort Moultrie laborers (about fifty)
+STR-0154,1860-11-11,,,,,,,,82,72,DOC-0085,,UNT-0006,unit.strength_mentions,,,,,110,,,,Fort Sumter
+STR-0155,1860-12-04,,,,,,,,106,86,DOC-0107,,UNT-0006,unit.strength_mentions,,,,,260,,,,"125 Moultrie, 115 Sumter, 30 Castle Pinckney"
+STR-0156,1860-12-13,,,,,,,,112,92,DOC-0115,,UNT-0006,unit.strength_mentions,,,,,120,,,,Fort Moultrie
+STR-0157,1860-12-20,,,,,,,,119,98,DOC-0125,,UNT-0006,unit.strength_mentions,,,,,150,,,,Fort Sumter (planned 'to-morrow')
+STR-0158,1860-12-19,,,,,,,,119,98,DOC-0125,,UNT-0006,unit.strength_mentions,,,,,137,,,,Fort Moultrie
+STR-0159,1860-12-03,,,,,,,,104,84,DOC-0106,,UNT-0072,unit.strength_mentions,,,,,20,,1,,Castle Pinckney (+14 next day)
+STR-0160,1860-11-12,,,,,,,,82,72,DOC-0086,,UNT-0074,unit.strength_mentions,,,,,21,,1,20,Charleston Arsenal
+STR-0161,1860-11-12,,,,,,,,83,72,DOC-0086,,UNT-0074,unit.strength_mentions,,,,,21,,1,20,Charleston Arsenal
+STR-0162,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0005,unit.strength_mentions,,,,,70,,,,Fort Sumter (garrison of seventy men)
+STR-0163,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0005,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0164,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0004,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0165,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0007,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0166,1860-12-20,,,,,,,,121,99,DOC-0130,,UNT-0006,unit.strength_mentions,,,,,,,1,120,Fort Moultrie workmen
+STR-0167,1860-12-20,,,,,,,,121,99,DOC-0130,,UNT-0006,unit.strength_mentions,,,,,,,1,30,Castle Pinckney workmen
+STR-0168,1860-12-20,,,,,,,,121,100,DOC-0130,,UNT-0006,unit.strength_mentions,,,,,,,1,115,Fort Sumter workmen
+STR-0169,1861-01-12,,,,,,,,163,137,DOC-0183,,UNT-0006,unit.strength_mentions,,,,,12,,,,Fort Sumter (may not have more than a dozen men for work)
+STR-0170,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0009,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0171,1860-12-30,,,,,,,,154,129,DOC-0169,,UNT-0008,unit.strength_mentions,,,,,15,,0,9,Charleston Arsenal (9 enlisted + 6 hired men)
+STR-0172,1860-12-30,,,,,,,,154,129,DOC-0169,,UNT-0008,unit.strength_mentions,,,,,15,,,9,Charleston Arsenal (9 enlisted + 6 hired men)
+STR-0173,1861-01-05,,,,,,,,156,131,DOC-0172,,UNT-0010,unit.strength_mentions,,,,,200,,4,200,Fort Columbus
+STR-0174,1861-01-05,,,,,,,,156,131,DOC-0172,,UNT-0010,unit.strength_mentions,,,,,200,,4,200,Fort Columbus
+STR-0175,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0077,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0176,1860-12-31,,,,,,,,142,119,DOC-0163,,UNT-0078,unit.strength_mentions,,,,,200,,,,Fort Monroe (ordered)
+STR-0177,1860-12-31,,,,,,,,142,119,DOC-0163,,UNT-0078,unit.strength_mentions,,,,,200,,,,Fort Monroe (ordered)
+STR-0178,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0079,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0179,1860-12-27,,,,,,,,136,113,DOC-0154,,UNT-0067,unit.strength_mentions,,,,,,,,,two regiments to guard the island
+STR-0180,1861-01-14,,,,,,,,165,139,DOC-0185,,UNT-0067,unit.strength_mentions,,,,,700,,,,Sullivan's Island (about 700 drilling)
+STR-0181,1861-01-21,,,,,,,,174,148,DOC-0194,,UNT-0067,unit.strength_mentions,,,,,800,,,,Fort Moultrie and other Sullivan's Island batteries (about 800)
+STR-0182,1860-12-27,,,,,,,,136,113,DOC-0154,,UNT-0067,unit.strength_mentions,,,,,,,,,Sullivan's Island (two regiments)
+STR-0183,1861-01-14,,,,,,,,165,139,DOC-0185,,UNT-0067,unit.strength_mentions,,,,,700,,,,Sullivan's Island
+STR-0184,1861-01-21,,,,,,,,174,148,DOC-0194,,UNT-0067,unit.strength_mentions,,,,,800,,,,Fort Moultrie and Sullivan's Island batteries
+STR-0185,1860-12-27,,,,,,,,131,109,DOC-0148,,UNT-0074,unit.strength_mentions,,,,,,,,,two companies surrounding arsenal
+STR-0186,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0074,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0187,1860-12-29,,,,,,,,137,114,DOC-0158,,UNT-0065,unit.strength_mentions,,,,,,,,,one company and a half
+STR-0188,1861-01-21,,,,,,,,174,148,DOC-0194,,UNT-0065,unit.strength_mentions,,,,,100,,,,"Fort Johnson (about 100, to rise to 200)"
+STR-0189,1860-12-29,,,,,,,,137,114,DOC-0158,,UNT-0065,unit.strength_mentions,,,,,,,,,Fort Johnson; 1.5 companies
+STR-0190,1861-01-21,,,,,,,,174,148,DOC-0194,,UNT-0065,unit.strength_mentions,,,,,100,,,,Fort Johnson (to increase to 200)
+STR-0191,1860-12-31,,,,,,,,143,120,DOC-0165,,UNT-0066,unit.strength_mentions,,,,,80,,,,about 80 soldiers landed
+STR-0192,1861-01-21,,,,,,,,174,148,DOC-0194,,UNT-0066,unit.strength_mentions,,,,,500,,,,Morris Island (about 500)
+STR-0193,1860-12-31,,,,,,,,143,120,DOC-0165,,UNT-0066,unit.strength_mentions,,,,,80,,,,Morris Island
+STR-0194,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0066,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0195,1861-01-21,,,,,,,,174,148,DOC-0194,,UNT-0066,unit.strength_mentions,,,,,500,,,,Morris Island
+STR-0196,1861-01-21,,,,,,,,170,144,DOC-0188,,UNT-0080,unit.strength_mentions,,,,,2000,,,,"Sullivan's Island, Fort Johnson, Castle Pinckney, Morris Island"
+STR-0197,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0081,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0198,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0082,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0199,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0083,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0200,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0085,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0201,1860-12-28,,,,,,,,134,112,DOC-0153,,UNT-0010,unit.strength_mentions,,,,,150,,,,Governor's Island (proposed 150)
+STR-0202,1860-12-30,,,,,,,,137,114,DOC-0157,,UNT-0010,unit.strength_mentions,,,,,250,,,,New York Harbor (proposed 250)
+STR-0203,1860-12,,,,,,,,121,100,DOC-0130,,UNT-0006,unit.strength_mentions,,,,,115,,1,,Fort Sumter
+STR-0204,1860-12,,,,,,,,121,99,DOC-0130,,UNT-0086,unit.strength_mentions,,,,,120,,1,,Fort Moultrie
+STR-0205,1860-12,,,,,,,,121,99,DOC-0130,,UNT-0072,unit.strength_mentions,,,,,30,,1,,Castle Pinckney
+STR-0206,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0087,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0207,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0074,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0208,1861-01-09,,,,,,,,161,136,DOC-0181,,UNT-0088,unit.strength_mentions,,,,,70,,,,Fort Sumter
+STR-0209,1861-01-21,,,,,,,,173,147,DOC-0194,,UNT-0089,unit.strength_mentions,,,,,,,,,guns: 4
+STR-0210,1861-01-21,,,,,,,,173,147,DOC-0194,,UNT-0059,unit.strength_mentions,,,,,,,,,guns: 3
+STR-0211,1861-01-21,,,,,,,,173,147,DOC-0194,,UNT-0090,unit.strength_mentions,,,,,,,,,guns: 3
+STR-0212,1861-01-21,,,,,,,,173,147,DOC-0194,,UNT-0093,unit.strength_mentions,,,,,,,,,guns: 5
+STR-0213,1861-01-27,,,,,,,,184,158,DOC-0212,,UNT-0006,unit.strength_mentions,,,,,43,,,,Fort Sumter
+STR-0214,1861-01-27,,,,,,,,182,155,DOC-0212,,UNT-0006,unit.strength_mentions,,,,,43,,,,Fort Sumter
+STR-0215,1861-02-12,,,,,,,,197,171,DOC-0237,,UNT-0066,unit.strength_mentions,,,,,175,,,,Morris Island (troops leaving)
+STR-0216,1861-02-12,,,,,,,,199,173,DOC-0240,,UNT-0066,unit.strength_mentions,,,,,150,,,,Morris Island (relief landed)
+STR-0217,1861-02-12,,,,,,,,198,172,DOC-0240,,UNT-0066,unit.strength_mentions,,,,,150,,,,Morris Island (troops landed)
+STR-0218,1861-01-31,,,,,,,,188,162,DOC-0220,,UNT-0067,unit.strength_mentions,,,,,1450,,,,Sullivan's Island
+STR-0219,1861-01-31,,,,,,,,187,160,DOC-0220,,UNT-0067,unit.strength_mentions,,,,,1450,,,,Sullivan's Island
+STR-0220,1861-02-21,,,,,,,,206,180,DOC-0254,,UNT-0100,unit.strength_mentions,,,,,,,,50-200 (planned),New York
+STR-0221,1861-02-21,,,,,,,,206,179,DOC-0254,,UNT-0100,unit.strength_mentions,,,,,,50-200,,,New York
+STR-0222,1860-12-26,,,,,,,,243,214,DOC-0323,,UNT-0005,unit.strength_mentions,,,,,,,7,76,transferred from Fort Moultrie (plus 45 women and children)
+STR-0223,1861-03-24,,,,,,,,243,214,DOC-0323,,UNT-0005,unit.strength_mentions,,,,,,,10,75,Fort Sumter (plus 55 laborers)
+STR-0224,1860-12-26,,,,,,,,243,214,DOC-0323,,UNT-0005,unit.strength_mentions,,,,,,,7,76,transferred from Fort Moultrie (+45 women and children)
+STR-0225,1861-03-24,,,,,,,,243,214,DOC-0323,,UNT-0005,unit.strength_mentions,,,,,,,10,75,Fort Sumter (+55 laborers)
+STR-0226,1860-12-26,,,,,,,,243,214,DOC-0323,,UNT-0006,unit.strength_mentions,,,,,205,,3,1,"Fort Sumter (3 officers, 1 enlisted, 205 laborers, 1 woman)"
+STR-0227,1861-03-24,,,,,,,,243,214,DOC-0323,,UNT-0006,unit.strength_mentions,,,,,55,,,,Fort Sumter laborers
+STR-0228,1861-04-04,,,,,,,,269,239,DOC-0367,,UNT-0006,unit.strength_mentions,,,,,30,,,,thirty discharged employes awaiting permit
+STR-0229,1860-12-26,,,,,,,,243,214,DOC-0323,,UNT-0006,unit.strength_mentions,,,,,205,,3,1,"Fort Sumter (205 laborers, 1 woman)"
+STR-0230,1861-04-06,,,,,,,,274,245,DOC-0374,,UNT-0100,unit.strength_mentions,,,,,200,,3,,"Fort Columbus, N.Y."
+STR-0231,1861-04-06,,,,,,,,274,245,DOC-0374,,UNT-0100,unit.strength_mentions,,,,,200,,,200,"Fort Columbus, Governor's Island"
+STR-0232,1861-04-10,,,,,,,,277,249,DOC-0382,,UNT-0103,unit.strength_mentions,,,,,60,,,,Cummings Point
+STR-0233,1861-03-28,,,,,,,,256,227,DOC-0345,,UNT-0105,unit.strength_mentions,,,,,300,,,,New York
+STR-0234,1861-03-28,,,,,,,,256,227,DOC-0345,,UNT-0105,unit.strength_mentions,,,,,300,,,,receiving ships at New York
+STR-0235,1861-03-28,,,,,,,,256,227,DOC-0346,,UNT-0100,unit.strength_mentions,,,,,200,,,,Governor's Island
+STR-0236,1861-03-04,,,,,,,,291,261,DOC-0411,,UNT-0015,unit.strength_mentions,,,,,3000,,,,"Charleston (probable number, estimate)"
+STR-0237,1861-04-09,,,,,,,,323,292,DOC-0486,,UNT-0015,unit.strength_mentions,,,,,3700,,,,posts and batteries
+STR-0238,1861-03-04,,,,,,,,290,261,DOC-0411,,UNT-0015,unit.strength_mentions,,,,,,3000,,,Charleston (probable number)
+STR-0239,1861-04-11,,,,,,,,333,302,DOC-0510,,UNT-0017,unit.strength_mentions,,,,,1100,,,,Morris Island
+STR-0240,1861-03-05,,,,,,,,291,262,DOC-0412,,UNT-0035,unit.strength_mentions,,,,,63,,,,"five-gun battery, Sullivan's Island"
+STR-0241,1861-03-06,,,,,,,,294,264,DOC-0415,,UNT-0035,unit.strength_mentions,,,,,53,,,,five-gun battery (53 volunteers)
+STR-0242,1861-03-05,,,,,,,,291,262,DOC-0412,,UNT-0025,unit.strength_mentions,,,,,305,,,,Fort Moultrie (total incl. 63 Vigilant Rifles)
+STR-0243,1861-03-06,,,,,,,,294,264,DOC-0415,,UNT-0025,unit.strength_mentions,,,,,290,,,,Fort Moultrie (indifferent artillerymen)
+STR-0244,1861-03-05,,,,,,,,291,262,DOC-0412,,UNT-0025,unit.strength_mentions,,,,,305,,,,"Fort Moultrie (after departure of Smith's bn, incl. Vigilant Rifles)"
+STR-0245,1861-03-06,,,,,,,,294,264,DOC-0415,,UNT-0025,unit.strength_mentions,,,,,290,,,,"Fort Moultrie (artillerymen), plus 53 volunteers at five-gun battery and 318 infantry recruits"
+STR-0246,1861-03-05,,,,,,,,291,262,DOC-0412,,UNT-0029,unit.strength_mentions,,,,,74,,,,floating battery duty
+STR-0247,1861-03-05,,,,,,,,291,262,DOC-0412,,UNT-0029,unit.strength_mentions,,,,,74,,,,floating battery
+STR-0248,1861-03-06,,,,,,,,295,265,DOC-0417,,UNT-0066,unit.strength_mentions,,,,,,8835,,,"South Carolina (104 companies, 10 regts, 4 brigades)"
+STR-0249,1861-03-06,,,,,,,,295,265,DOC-0417,,UNT-0066,unit.strength_mentions,,,,,,8835,,,"SC; 104 companies, 10 regiments, 4 brigades"
+STR-0250,1861-04-11,,,,,,,,333,302,DOC-0510,,UNT-0014,unit.strength_mentions,,,,,418,,,,Morris Island
+STR-0251,1861-04-11,,,,,,,,333,302,DOC-0510,,UNT-0110,unit.strength_mentions,,,,,,,,,Morris Island (between 300 and 500)
+STR-0252,1861-04-11,,,,,,,,333,302,DOC-0510,,UNT-0110,unit.strength_mentions,,,,,,,,,Morris Island; between 300 and 500
+STR-0253,1861-04-09,,,,,,,,323,292,DOC-0485,,UNT-0066,unit.strength_mentions,,,,,2100,,,,Morris Island
+STR-0254,1861-04-09,,,,,,,,324,293,DOC-0486,,UNT-0066,unit.strength_mentions,,,,,1950,,,,Morris Island
+STR-0255,1861-04-11,,,,,,,,333,302,DOC-0510,,UNT-0066,unit.strength_mentions,,,,,2000,,,,Morris Island exclusive of artillery
+STR-0256,1861-04-09,,,,,,,,322,292,DOC-0485,,UNT-0066,unit.strength_mentions,,,,,2100,,,,Morris Island
+STR-0257,1861-04-09,,,,,,,,323,292,DOC-0486,,UNT-0066,unit.strength_mentions,,,,,1950,,,,Morris Island
+STR-0258,1861-04-11,,,,,,,,333,302,DOC-0510,,UNT-0066,unit.strength_mentions,,,,,2000,,,,"Morris Island, exclusive of artillery"
+STR-0259,1861-04-13,,,,,,,,342,310,DOC-0534,,UNT-0114,unit.strength_mentions,,,,,158,,12,146,Georgetown district coast (ordered out)
+STR-0260,1861-04-13,,,,,,,,341,310,DOC-0534,,UNT-0114,unit.strength_mentions,,,,,158,,12,146,"coast guard, Georgetown District to NC line"
+STR-0261,1861-04-13,,,,,,,,342,310,DOC-0534,,UNT-0115,unit.strength_mentions,,,,,28,,2,26,coast guard North Island to Murray's Inlet
+STR-0262,1861-04-13,,,,,,,,341,310,DOC-0534,,UNT-0115,unit.strength_mentions,,,,,28,,2,26,North Island to Murray's Inlet
+STR-0263,1861-04-13,,,,,,,,342,310,DOC-0534,,UNT-0116,unit.strength_mentions,,,,,22,,2,20,redoubt at Murray's Inlet
+STR-0264,1861-04-13,,,,,,,,341,310,DOC-0534,,UNT-0116,unit.strength_mentions,,,,,22,,2,20,redoubt at Murray's Inlet
+STR-0265,1861-04-13,,,,,,,,342,310,DOC-0534,,UNT-0117,unit.strength_mentions,,,,,43,,3,40,coast guard Murray's Inlet to Little River
+STR-0266,1861-04-13,,,,,,,,341,310,DOC-0534,,UNT-0117,unit.strength_mentions,,,,,43,,3,40,Murray's Inlet to Little River
+STR-0267,1861-04-13,,,,,,,,342,311,DOC-0534,,UNT-0118,unit.strength_mentions,,,,,33,,3,30,redoubt at Little River
+STR-0268,1861-04-13,,,,,,,,341,310,DOC-0534,,UNT-0118,unit.strength_mentions,,,,,33,,3,30,redoubt at Little River
+STR-0269,1861-04-13,,,,,,,,342,311,DOC-0534,,UNT-0119,unit.strength_mentions,,,,,32,,2,30,redoubt at entrance of Santee River (detachment)
+STR-0270,1861-04-13,,,,,,,,341,310,DOC-0534,,UNT-0119,unit.strength_mentions,,,,,32,,2,30,redoubt at entrance of Santee River
+STR-0271,1861-03-23,,,,,,,,311,281,DOC-0455,,UNT-0121,unit.strength_mentions,,,,,64,,,,Castle Pinckney
+STR-0272,1861-03-07,,,,,,,,298,268,DOC-0424,,UNT-0127,unit.strength_mentions,,,,,47,,,,Secessionville
+STR-0273,1861-03-16,,,,,,,,306,276,DOC-0440,,UNT-0128,unit.strength_mentions,,,,,100,,,,Baltimore (expected recruits)
+STR-0274,1861-01-23,,,,,,,,353,322,DOC-0560,,UNT-0132,unit.strength_mentions,,,,,600-700,,,,Augusta
+STR-0275,1861-01-23,,,,,,,,353,322,DOC-0560,,UNT-0132,unit.strength_mentions,,,,,600-700,,,,Augusta
+STR-0276,1861-01-04,,,,,,,,357,327,DOC-0571,,UNT-0134,unit.strength_mentions,,,,,four companies,,,,Mount Vernon Arsenal
+STR-0277,1861-01-04,,,,,,,,357,327,DOC-0571,,UNT-0134,unit.strength_mentions,,,,,4 companies,,,,Mount Vernon Arsenal
+STR-0278,1861-01-04,,,,,,,,357,327,DOC-0571,,UNT-0135,unit.strength_mentions,,,,,17,,,17,Mount Vernon Arsenal
+STR-0279,1861-01-07,,,,,,,,350,318,DOC-0554,,UNT-0140,unit.strength_mentions,,,,,60,,,,Fort Clinch
+STR-0280,1861-01-07,,,,,,,,350,319,DOC-0554,,UNT-0140,unit.strength_mentions,,,,,60,,,,Fort Clinch
+STR-0281,1861-01-18,,,,,,,,360,330,DOC-0577,,UNT-0144,unit.strength_mentions,,,,,30,,,,Fort Gaines (about 30 men to be left)
+STR-0282,1861-01-18,,,,,,,,360,330,DOC-0577,,UNT-0144,unit.strength_mentions,,,,,30,,,,Fort Gaines
+STR-0283,1861-01-19,,,,,,,,360,330,DOC-0577,,UNT-0136,unit.strength_mentions,,,,,,400,,,"Fort Morgan (at least 400, perhaps 500)"
+STR-0284,1861-01-19,,,,,,,,360,330,DOC-0577,,UNT-0136,unit.strength_mentions,,,,,,400-500,,,Fort Morgan
+STR-0285,1861-01-09,,,,,,,,365,335,DOC-0586,,UNT-0148,unit.strength_mentions,,,,,46,,,,Barrancas Barracks ('only 46 strong')
+STR-0286,1861-02-05,,,,,,,,373,341,DOC-0602,,UNT-0148,unit.strength_mentions,,,,,,48,,48,Fort Pickens (48 of Company G)
+STR-0287,1861-02-07,,,,,,,,390,357,DOC-0635,,UNT-0148,unit.strength_mentions,,,,,46,,,46,Fort Pickens (46 enlisted for duty)
+STR-0288,1861-01-09,,,,,,,,365,335,DOC-0586,,UNT-0148,unit.strength_mentions,,,,,46,,,,Barrancas Barracks
+STR-0289,1861-01-12,,,,,,,,367,337,DOC-0586,,UNT-0148,unit.strength_mentions,,,,,,81,,,Fort Pickens (incl. seamen and officers)
+STR-0290,,,,,,,,,373,341,DOC-0602,,UNT-0148,unit.strength_mentions,,,,,,48,,,Fort Pickens
+STR-0291,1861-02-07,,,,,,,,390,357,DOC-0635,,UNT-0148,unit.strength_mentions,,,,,46,,,46,"Fort Pickens, for duty"
+STR-0292,1861-01-12,,,,,,,,367,337,DOC-0586,,UNT-0149,unit.strength_mentions,,,,,81,,,,Fort Pickens (eighty-one men incl. officers)
+STR-0293,1861-02-05,,,,,,,,373,341,DOC-0602,,UNT-0149,unit.strength_mentions,,,,,77,82,,,"Fort Pickens (82 all told, 77 for duty)"
+STR-0294,1861-01-15,,,,,,,,369,338,DOC-0586,,UNT-0150,unit.strength_mentions,,,,,,850,,,Pensacola (Chase: 'between eight and nine hundred' tonight)
+STR-0295,1861-01-26,,,,,,,,372,341,DOC-0586,,UNT-0150,unit.strength_mentions,,,,,,2000,,,"opposite Fort Pickens ('over 2,000 men' at one time)"
+STR-0296,1861-01-28,,,,,,,,387,354,DOC-0631,,UNT-0150,unit.strength_mentions,,,,,,1700,,,"Pensacola (Mallory: whole force 1,700)"
+STR-0297,1861-01-25,,,,,,,,389,357,DOC-0634,,UNT-0150,unit.strength_mentions,,,,,,3000,,,"Pensacola forts (schooner report ~3,000)"
+STR-0298,1861-02-07,,,,,,,,390,358,DOC-0635,,UNT-0150,unit.strength_mentions,,,,,,1700,,,"in and about Pensacola (estimated 1,700)"
+STR-0299,1861-02,,,,,,,,391,359,DOC-0636,,UNT-0150,unit.strength_mentions,,,,,,400,,,fort and barracks opposite (not more than 400 State troops)
+STR-0300,1861-01-15,,,,,,,,369,338,DOC-0586,,UNT-0150,unit.strength_mentions,,,,,,800-900,,,Pensacola
+STR-0301,1861-01-26,,,,,,,,372,341,DOC-0586,,UNT-0150,unit.strength_mentions,,,,,,"over 2,000",,,opposite Fort Pickens
+STR-0302,1861-01-28,,,,,,,,387,354,DOC-0631,,UNT-0150,unit.strength_mentions,,,,,,1700,,,Pensacola
+STR-0303,1861-01-30,,,,,,,,389,356,DOC-0634,,UNT-0150,unit.strength_mentions,,,,,,3000,,,Pensacola forts (schooner report)
+STR-0304,1861-02-07,,,,,,,,390,358,DOC-0635,,UNT-0150,unit.strength_mentions,,,,,,1700,,,in and about Pensacola
+STR-0305,1861-02-15,,,,,,,,391,359,DOC-0636,,UNT-0150,unit.strength_mentions,,,,,,400,,,fort and barracks opposite
+STR-0306,1861-03-30,,,,,,,,397,365,DOC-0648,,UNT-0151,unit.strength_mentions,,,,,,1000,,,"vicinity of Pensacola (not nearly 1,000 enlisted; 5,000 expected)"
+STR-0307,1861-04-18,,,,,,,,412,379,DOC-0668,,UNT-0151,unit.strength_mentions,,,,,,7000,,,"Pensacola (nearly 7,000 reported)"
+STR-0308,1861-03-30,,,,,,,,397,365,DOC-0648,,UNT-0151,unit.strength_mentions,,,,,,"under 1,000 enlisted (5,000 expected)",,,posts and batteries near Pensacola
+STR-0309,1861-04-18,,,,,,,,412,379,DOC-0668,,UNT-0151,unit.strength_mentions,,,,,,"nearly 7,000",,,Pensacola
+STR-0310,1861-01-10,,,,,,,,365,335,DOC-0586,,UNT-0152,unit.strength_mentions,,,,,30,,,30,Fort Pickens (thirty ordinary seamen)
+STR-0311,1861-02-05,,,,,,,,373,341,DOC-0602,,UNT-0152,unit.strength_mentions,,,,,31,,,31,Fort Pickens
+STR-0312,1861-01-10,,,,,,,,365,335,DOC-0586,,UNT-0152,unit.strength_mentions,,,,,30,,,,Fort Pickens
+STR-0313,,,,,,,,,373,341,DOC-0602,,UNT-0152,unit.strength_mentions,,,,,31,,,,Fort Pickens
+STR-0314,1861-01-14,,,,,,,,374,342,DOC-0603,,UNT-0083,unit.strength_mentions,,,,,44,,,,Fort Taylor (forty-four men)
+STR-0315,1861-01-14,,,,,,,,374,342,DOC-0603,,UNT-0083,unit.strength_mentions,,,,,44,,,,Fort Taylor
+STR-0316,1861-01-10,,,,,,,,377,345,DOC-0611,,UNT-0154,unit.strength_mentions,,,,,,66,4,62,Fort Independence
+STR-0317,1861-01-18,,,,,,,,378,346,DOC-0612,,UNT-0154,unit.strength_mentions,,,,,,66,4,62,Fort Jefferson
+STR-0318,1861-01-10,,,,,,,,377,345,DOC-0611,,UNT-0154,unit.strength_mentions,,,,,,66,4,62,Fort Independence
+STR-0319,1861-01-18,,,,,,,,378,346,DOC-0612,,UNT-0154,unit.strength_mentions,,,,,,66,4,62,Fort Jefferson
+STR-0320,1861-01-22,,,,,,,,385,353,DOC-0627,,UNT-0156,unit.strength_mentions,,,,,5,,,5,Fort Monroe (detail to Vogdes)
+STR-0321,1861-01-22,,,,,,,,385,353,DOC-0627,,UNT-0157,unit.strength_mentions,,,,,6,,,6,detail
+STR-0322,1861-01-22,,,,,,,,385,353,DOC-0627,,UNT-0158,unit.strength_mentions,,,,,6,,,6,detail
+STR-0323,1861-01-22,,,,,,,,385,353,DOC-0627,,UNT-0159,unit.strength_mentions,,,,,6,,,6,detail
+STR-0324,1861-01-22,,,,,,,,385,353,DOC-0627,,UNT-0160,unit.strength_mentions,,,,,5,,,5,detail
+STR-0325,1861-01-22,,,,,,,,385,353,DOC-0627,,UNT-0161,unit.strength_mentions,,,,,6,,,6,detail
+STR-0326,1861-01-22,,,,,,,,385,353,DOC-0627,,UNT-0162,unit.strength_mentions,,,,,6,,,6,detail
+STR-0327,1861-04-17,,,,,,,,412,378,DOC-0668,,UNT-0171,unit.strength_mentions,,,,,,100,,,Fort Pickens (detachment of 100 marines and sailors)
+STR-0328,1861-04-18,,,,,,,,412,378,DOC-0668,,UNT-0171,unit.strength_mentions,,,,,,100,,,Fort Pickens (marines and sailors)
+STR-0329,1861-04-06,,,,,,,,406,372,DOC-0659,,UNT-0176,unit.strength_mentions,,,,,20,,,,embarked on Atlantic
+STR-0330,1861-04-06,,,,,,,,406,372,DOC-0659,,UNT-0176,unit.strength_mentions,,,,,20,,,,Atlantic
+STR-0331,1861-01-31,,,,,,,,376,344,DOC-0608,,UNT-0177,unit.strength_mentions,,,,,60,,,,Fort Taylor (about sixty men)
+STR-0332,1861-01-31,,,,,,,,376,344,DOC-0608,,UNT-0177,unit.strength_mentions,,,,,60,,,,Fort Taylor
+STR-0333,1861-04-14,,,,,,,,410,377,DOC-0665,,UNT-0181,unit.strength_mentions,,,,,20,,,,from Fort Jefferson
+STR-0334,1861-04-06,,,,,,,,401,368,DOC-0653,,UNT-0183,unit.strength_mentions,,,,,,500,,,Atlantic
+STR-0335,1861-04-22,,,,,,,,425,390,DOC-0689,,UNT-0169,unit.strength_mentions,,,,,,860,,,Fort Pickens (nine companies)
+STR-0336,1861-05-25,,,,,,,,455,418,DOC-0725,,UNT-0169,unit.strength_mentions,,,,,700,,,,"Fort Pickens, for duty excl. marines and sailors ('a little less than 700')"
+STR-0337,1861-04-22,,,,,,,,425,390,DOC-0689,,UNT-0169,unit.strength_mentions,,,,,,860,,,Fort Pickens
+STR-0338,1861-05-25,,,,,,,,455,418,DOC-0725,,UNT-0169,unit.strength_mentions,,,,,700,,,,"Fort Pickens (for duty, excl. marines/sailors, 'a little less than')"
+STR-0339,1861-04-25,,,,,,,,435,399,DOC-0695,,UNT-0148,unit.strength_mentions,,,,,40,,,,Fort Pickens (Lieutenant Slemmer's company)
+STR-0340,1861-04-23,,,,,,,,428,393,DOC-0695,,UNT-0148,unit.strength_mentions,,,,,40,,,,Fort Pickens
+STR-0341,1861-04-25,,,,,,,,434,399,DOC-0695,,UNT-0187,unit.strength_mentions,,,,,90,,,,Fort Pickens
+STR-0342,1861-04-23,,,,,,,,428,393,DOC-0695,,UNT-0187,unit.strength_mentions,,,,,90,,,,Fort Pickens
+STR-0343,1861-04-25,,,,,,,,434,399,DOC-0695,,UNT-0164,unit.strength_mentions,,,,,60,,,,Fort Pickens
+STR-0344,1861-04-23,,,,,,,,428,393,DOC-0695,,UNT-0164,unit.strength_mentions,,,,,60,,,,Fort Pickens
+STR-0345,1861-04-25,,,,,,,,434,399,DOC-0695,,UNT-0188,unit.strength_mentions,,,,,90,,,,Fort Pickens
+STR-0346,1861-04-23,,,,,,,,428,393,DOC-0695,,UNT-0188,unit.strength_mentions,,,,,90,,,,Fort Pickens
+STR-0347,1861-04-25,,,,,,,,434,399,DOC-0695,,UNT-0189,unit.strength_mentions,,,,,88,,,,Fort Pickens
+STR-0348,1861-04-23,,,,,,,,428,393,DOC-0695,,UNT-0189,unit.strength_mentions,,,,,88,,,,Fort Pickens
+STR-0349,1861-04-12,,,,,,,,431,395,DOC-0695,,UNT-0171,unit.strength_mentions,,,,,110,,,,landed Fort Pickens
+STR-0350,1861-04-25,,,,,,,,435,399,DOC-0695,,UNT-0171,unit.strength_mentions,,,,,100,,,,Fort Pickens
+STR-0351,1861-04-12,,,,,,,,428,393,DOC-0695,,UNT-0171,unit.strength_mentions,,,,,110,,,,landed Fort Pickens
+STR-0352,1861-04-23,,,,,,,,428,393,DOC-0695,,UNT-0171,unit.strength_mentions,,,,,100,,,,Fort Pickens
+STR-0353,1861-04-20,,,,,,,,420,386,DOC-0681,,UNT-0191,unit.strength_mentions,,,,,154,,,,Key West (estimate)
+STR-0354,1861-04-20,,,,,,,,420,385,DOC-0681,,UNT-0191,unit.strength_mentions,,,,,154,,,,Key West
+STR-0355,1861-04-25,,,,,,,,435,399,DOC-0695,,UNT-0178,unit.strength_mentions,,,,,1125,,,,"crews Sabine 450, Brooklyn 300, Powhatan 300, Wyandotte 75"
+STR-0356,1861-04-20,,,,,,,,420,385,DOC-0681,,UNT-0178,unit.strength_mentions,,,,,1125,,,,"off Pensacola (Sabine, Powhatan, Brooklyn, Wyandotte crews)"
+STR-0357,1861-04-25,,,,,,,,434,399,DOC-0695,,UNT-0151,unit.strength_mentions,,,,,,"5,000-7,000 (reported)",,,mainland
+STR-0358,1861-05-27,,,,,,,,454,417,DOC-0724,,UNT-0151,unit.strength_mentions,,,,,,"8,000-10,000 (reported)",,,opposite side of harbor
+STR-0359,1861-04-25,,,,,,,,428,393,DOC-0695,,UNT-0151,unit.strength_mentions,,,,,,"5,000 to 7,000",,,mainland opposite Santa Rosa
+STR-0360,1861-05-25,,,,,,,,455,418,DOC-0725,,UNT-0151,unit.strength_mentions,,,,,,"8,000 to 10,000",,,opposite side of harbor
+STR-0361,1861-05-18,,,,,,,,463,426,DOC-0740,,UNT-0194,unit.strength_mentions,,,,,106,,,,Key West (roll of 106)
+STR-0362,1861-05-16,,,,,,,,462,425,DOC-0739,,UNT-0194,unit.strength_mentions,,,,,75,,,,proposed 75 citizens
+STR-0363,1861-05-16,,,,,,,,461,424,DOC-0739,,UNT-0194,unit.strength_mentions,,,,,75,,,,Key West
+STR-0364,1861-05-20,,,,,,,,462,425,DOC-0740,,UNT-0194,unit.strength_mentions,,,,,106,,,,Key West (roll)
+STR-0365,1861-04-14,,,,,,,,430,394,DOC-0695,,UNT-0196,unit.strength_mentions,,,,,21,,,,embarked Atlantic
+STR-0366,1861-04-14,,,,,,,,428,393,DOC-0695,,UNT-0196,unit.strength_mentions,,,,,21,,,,Atlantic
+STR-0367,1861-04-25,,,,,,,,435,399,DOC-0695,,UNT-0152,unit.strength_mentions,,,,,40,,,,Fort Pickens
+STR-0368,1861-04-23,,,,,,,,428,393,DOC-0695,,UNT-0152,unit.strength_mentions,,,,,40,,,,Fort Pickens
+STR-0369,1861-04-25,,,,,,,,435,399,DOC-0695,,UNT-0155,unit.strength_mentions,,,,,80,,,,Fort Pickens
+STR-0370,1861-04-23,,,,,,,,428,393,DOC-0695,,UNT-0155,unit.strength_mentions,,,,,80,,,,Fort Pickens
+STR-0371,1861-04-25,,,,,,,,434,399,DOC-0695,,UNT-0166,unit.strength_mentions,,,,,90,,,,Santa Rosa Island
+STR-0372,1861-04-23,,,,,,,,428,393,DOC-0695,,UNT-0166,unit.strength_mentions,,,,,90,,,,Santa Rosa Island
+STR-0373,1861-04-25,,,,,,,,434,399,DOC-0695,,UNT-0165,unit.strength_mentions,,,,,90,,,,Fort Pickens
+STR-0374,1861-04-23,,,,,,,,428,393,DOC-0695,,UNT-0165,unit.strength_mentions,,,,,90,,,,Fort Pickens
+STR-0375,1861-04-25,,,,,,,,434,399,DOC-0695,,UNT-0197,unit.strength_mentions,,,,,87,,,,Fort Pickens
+STR-0376,1861-04-23,,,,,,,,428,393,DOC-0695,,UNT-0197,unit.strength_mentions,,,,,87,,,,Fort Pickens
+STR-0377,1861-04-25,,,,,,,,434,399,DOC-0695,,UNT-0198,unit.strength_mentions,,,,,100,,,,Fort Pickens
+STR-0378,1861-04-23,,,,,,,,428,393,DOC-0695,,UNT-0198,unit.strength_mentions,,,,,100,,,,Fort Pickens
+STR-0379,1861-05-18,,,,,,,,463,426,DOC-0740,,UNT-0201,unit.strength_mentions,,,,,75,,,,Key West
+STR-0380,1861-05-16,,,,,,,,462,425,DOC-0739,,UNT-0201,unit.strength_mentions,,,,,70,,,,white laborers volunteered
+STR-0381,1861-05-16,,,,,,,,461,424,DOC-0739,,UNT-0201,unit.strength_mentions,,,,,70,,,,Fort Taylor
+STR-0382,1861-05-20,,,,,,,,462,425,DOC-0740,,UNT-0201,unit.strength_mentions,,,,,75,,,,Fort Taylor
+STR-0383,1861-04-25,,,,,,,,435,399,DOC-0695,,UNT-0202,unit.strength_mentions,,,,,21,,,,Fort Pickens
+STR-0384,1861-04-23,,,,,,,,428,393,DOC-0695,,UNT-0202,unit.strength_mentions,,,,,21,,,,Fort Pickens
+STR-0385,1861-04-25,,,,,,,,435,399,DOC-0695,,UNT-0183,unit.strength_mentions,,,,,992,,,,Fort Pickens garrison total
+STR-0386,1861-07-10,,,,,,,,473,435,DOC-0758,,UNT-0169,unit.strength_mentions,,,,,600,,,,Fort Pickens
+STR-0387,1861-07-10,,,,,,,,473,435,DOC-0758,,UNT-0169,unit.strength_mentions,,,,,1800,,,,"Fort Pickens (Brown's comparison 8,000 vs 1,800)"
+STR-0388,1861-07-10,,,,,,,,473,435,DOC-0758,,UNT-0169,unit.strength_mentions,,,,,600,,13,,Fort Pickens
+STR-0389,1861-08-16,,,,,,,,478,441,DOC-0765,,UNT-0195,unit.strength_mentions,,,,,,,,,about 70 sick
+STR-0390,1861-08-16,,,,,,,,478,441,DOC-0765,,UNT-0195,unit.strength_mentions,,,,,,,,,Fort Pickens (about 70 sick)
+STR-0391,1861-01,,,,,,,,473,435,DOC-0758,,UNT-0149,unit.strength_mentions,,,,,75,,,,Fort Pickens (earlier held by seventy-five men)
+STR-0392,1861-07-10,,,,,,,,473,435,DOC-0758,,UNT-0149,unit.strength_mentions,,,,,600,,13,,Fort Pickens; 13 company officers present
+STR-0393,1861-06-22,,,,,,,,470,432,DOC-0753,,UNT-0149,unit.strength_mentions,,,,,,,,,sick list upwards of 90
+STR-0394,1861-08-16,,,,,,,,478,441,DOC-0765,,UNT-0149,unit.strength_mentions,,,,,,,,,100 on sick report
+STR-0395,1861-07-10,,,,,,,,473,435,DOC-0758,,UNT-0149,unit.strength_mentions,,,,,600,,13,,Fort Pickens
+STR-0396,1861-04-14,,,,,,,,499,461,DOC-0829,,UNT-0151,unit.strength_mentions,,,,,5000,,,,Pensacola
+STR-0397,1861-07-10,,,,,,,,473,435,DOC-0758,,UNT-0151,unit.strength_mentions,,,,,8000,,,,Brown's estimate of enemy
+STR-0398,1861-07-10,,,,,,,,473,435,DOC-0758,,UNT-0151,unit.strength_mentions,,,,,8000,,,,est. by Brown
+STR-0399,1861-08-08,,,,,,,,509,469,DOC-0854,,UNT-0211,unit.strength_mentions,,,,,2300,,,,"near Pensacola, incl. Fort Barrancas and 3/4 of batteries"
+STR-0400,1861-08-08,,,,,,,,509,469,DOC-0854,,UNT-0211,unit.strength_mentions,,,,,,2300,,,Fort Barrancas and batteries
+STR-0401,1861-08-08,,,,,,,,509,469,DOC-0854,,UNT-0212,unit.strength_mentions,,,,,917,,,,324 of 917 sick
+STR-0402,1861-08-08,,,,,,,,509,469,DOC-0854,,UNT-0212,unit.strength_mentions,,,,,,917,,,324 sick
+STR-0403,1861-08-08,,,,,,,,509,469,DOC-0854,,UNT-0213,unit.strength_mentions,,,,,,,,,"eight infantry companies, 200 on sick list"
+STR-0404,1861-08-08,,,,,,,,509,469,DOC-0854,,UNT-0213,unit.strength_mentions,,,,,,,,,"8 companies, 200 sick"
+STR-0405,1861-03-19,,,,,,,,489,451,DOC-0789,,UNT-0215,unit.strength_mentions,,,,,,500,,,not less than 400 nor more than 500; 150 sent immediately
+STR-0406,1861-03-19,,,,,,,,489,451,DOC-0789,,UNT-0215,unit.strength_mentions,,,,,,500,,,400-500 authorized; 150 sent immediately
+STR-0407,1861-03-19,,,,,,,,489,451,DOC-0789,,UNT-0216,unit.strength_mentions,,,,,100,,,,
+STR-0408,1861-03-19,,,,,,,,489,451,DOC-0789,,UNT-0216,unit.strength_mentions,,,,,100,,,,en route Pensacola
+STR-0409,1861-03-20,,,,,,,,490,452,DOC-0790,,UNT-0218,unit.strength_mentions,,,,,,,,,nine companies
+STR-0410,1861-03-20,,,,,,,,490,452,DOC-0790,,UNT-0218,unit.strength_mentions,,,,,,,,,nine companies expected at Pensacola
+STR-0411,1861-03-14,,,,,,,,488,450,DOC-0786,,UNT-0220,unit.strength_mentions,,,,,,,,,"four companies; 200 muskets, 60 rifles"
+STR-0412,1861-03-09,,,,,,,,486,448,DOC-0783,,UNT-0220,unit.strength_mentions,,,,,,,,,two companies without balls or powder
+STR-0413,1861-08-12,,,,,,,,510,470,DOC-0855,,UNT-0221,unit.strength_mentions,,,,,,,,,"6 cos Amelia Is., 2 mouth St. Johns, 2 St. Augustine; cos 80-100 men"
+STR-0414,1861-08-12,,,,,,,,510,470,DOC-0855,,UNT-0221,unit.strength_mentions,,,,,,,,,"10 companies: 6 Amelia Island, 2 St Johns, 2 St Augustine"
+STR-0415,1861-05-10,,,,,,,,505,466,DOC-0847,,UNT-0229,unit.strength_mentions,,,,,2000,,,,"embodied, equipped by State"
+STR-0416,1861-06-01,,,,,,,,508,469,DOC-0851,,UNT-0229,unit.strength_mentions,,,,,2000,,,,
+STR-0417,1861-06-01,,,,,,,,508,469,DOC-0851,,UNT-0229,unit.strength_mentions,,,,,,2000,,,Florida
+STR-0418,1861-05-10,,,,,,,,505,466,DOC-0847,,UNT-0231,unit.strength_mentions,,,,,700,,,,upward of seven hundred
+STR-0419,1861-05-10,,,,,,,,505,466,DOC-0847,,UNT-0231,unit.strength_mentions,,,,,700,,,,Pensacola
+STR-0420,1861-03-25,,,,,,,,492,454,DOC-0798,,UNT-0232,unit.strength_mentions,,,,,,5000,,,"GA 1000, AL 1000, LA 1000, MS 1500, FL 500"
+STR-0421,1861-01-09,,,,,,,,515,475,DOC-0865,,UNT-0235,unit.strength_mentions,,,,,20,,,,"around magazine, Fort Johnston"
+STR-0422,1861-01-09,,,,,,,,515,475,DOC-0865,,UNT-0235,unit.strength_mentions,,,,,15,,,,left in charge of Fort Johnston
+STR-0423,1861-04-22,,,,,,,,518,478,DOC-0872,,UNT-0237,unit.strength_mentions,,,,,1050,,,,Fayetteville (rank and file)
+STR-0424,1861-04-22,,,,,,,,518,478,DOC-0872,,UNT-0237,unit.strength_mentions,,,,,1050,,,,"Fayetteville (rank and file); De Lagnel says 1,000-1,100 with field artillery"
+STR-0425,1861-04-22,,,,,,,,518,478,DOC-0872,,UNT-0238,unit.strength_mentions,,,,,42,,,,Fayetteville Arsenal (effective muskets)
+STR-0426,1861-01-10,,,,,,,,530,490,DOC-0906,,UNT-0245,unit.strength_mentions,,,,,600,,,,Baton Rouge
+STR-0427,1861-01-11,,,,,,,,530,490,DOC-0906,,UNT-0245,unit.strength_mentions,,,,,600,,,,Baton Rouge
+STR-0428,1861-03-13,,,,,,,,578,534,DOC-0984,,UNT-0073,unit.strength_mentions,,,,,,,45,1300,to assemble at Green Lake by Apr 10
+STR-0429,1861-03-13,,,,,,,,578,533,DOC-0984,,UNT-0073,unit.strength_mentions,,,,,,,45,1300,to assemble at Green Lake/Indianola by Apr 10
+STR-0430,1861-02-26,,,,,,,,567,523,DOC-0967,,UNT-0095,unit.strength_mentions,,,,,,nine companies,,,Texas
+STR-0431,1861-02-26,,,,,,,,567,523,DOC-0967,,UNT-0095,unit.strength_mentions,,,,,,,,,nine companies to embark at Indianola
+STR-0432,1861-02-12,,,,,,,,566,522,DOC-0965,,UNT-0013,unit.strength_mentions,,,,,,five companies,,,Department of Texas
+STR-0433,1861-02-12,,,,,,,,566,522,DOC-0965,,UNT-0013,unit.strength_mentions,,,,,,,,,five companies in Department of Texas
+STR-0434,1861-02-16,,,,,,,,545;560;562,504;517;518,DOC-0933;DOC-0960;DOC-0961,,UNT-0262,unit.strength_mentions,,,,,,"over 1,000 (Twiggs); 1,200-1,500 (Abadie); 1,000-1,200 (Hoffman)",,,San Antonio
+STR-0435,1861-02-16,,,,,,,,545,504,DOC-0933,,UNT-0262,unit.strength_mentions,,,,,>1000,,,,San Antonio (Twiggs)
+STR-0436,1861-02-16,,,,,,,,560,516,DOC-0960,,UNT-0262,unit.strength_mentions,,,,,1200-1500,,,,San Antonio (Abadie)
+STR-0437,1861-02-16,,,,,,,,562,518,DOC-0961,,UNT-0262,unit.strength_mentions,,,,,1000-1200,,,,San Antonio (Hoffman)
+STR-0438,1861-02-26,,,,,,,,567,523,DOC-0967,,UNT-0263,unit.strength_mentions,,,,,,"ten companies (2 at Brazos, 8 at Indianola)",,,Texas
+STR-0439,1861-02-26,,,,,,,,567,523,DOC-0967,,UNT-0263,unit.strength_mentions,,,,,,,,,"ten companies (2 at Brazos, 8 at Indianola planned)"
+STR-0440,1861-02-08,,,,,,,,581,536,DOC-0989,,UNT-0268,unit.strength_mentions,,,,,13,,1,13,detachment (sergeant + 12 privates) to Brazos
+STR-0441,1861-02-08,,,,,,,,581,536,DOC-0989,,UNT-0269,unit.strength_mentions,,,,,13,,1,13,Brazos Santiago
+STR-0442,1861-02-21,,,,,,,,583,537,DOC-0992,,UNT-0269,unit.strength_mentions,,,,,13,,1,12,Brazos Santiago
+STR-0443,1861-02-21,,,,,,,,583,537,DOC-0992,,UNT-0271,unit.strength_mentions,,,,,,500-600,,,Brazos Santiago
+STR-0444,1861-02-21,,,,,,,,583,537,DOC-0992,,UNT-0271,unit.strength_mentions,,,,,500-600,,,,Brazos Santiago
+STR-0445,1861-03-03,,,,,,,,594,547,DOC-1015,,UNT-0279,unit.strength_mentions,,,,,25,,,,detail at Maclin residence
+STR-0446,1861-03-03,,,,,,,,594,547,DOC-1015,,UNT-0279,unit.strength_mentions,,,,,25,,,25,detail to Maclin's residence
+STR-0447,1861-02-21,,,,,,,,582,537,DOC-0990,,UNT-0286,unit.strength_mentions,,,,,40,,,40,Fort Brown to Brazos
+STR-0448,1861-02-21,,,,,,,,582,537,DOC-0990,,UNT-0286,unit.strength_mentions,,,,,40,,,40,en route to Brazos
+STR-0449,1861-02-18,,,,,,,,583,537,DOC-0992,,UNT-0287,unit.strength_mentions,,,,,20,,,20,Brazos Santiago
+STR-0450,1861-03-27,,,,,,,,596,550,DOC-1022,,UNT-0073,unit.strength_mentions,,,,,,1350,30,1275,en route to Green Lake (19 companies)
+STR-0451,1861-04-17,,,,,,,,599,552,DOC-1026,,UNT-0095,unit.strength_mentions,,,,,370,,,,seven companies in interior
+STR-0452,1861-04-23,,,,,,,,620,572,DOC-1050,,UNT-0289,unit.strength_mentions,,,,,30,,,,San Antonio (Van Dorn: 30 men)
+STR-0453,1861-04-23,,,,,,,,602,556,,,UNT-0295,unit.strength_mentions,,,,,,,,36,"San Antonio, Texas"
+STR-0454,1861-04-23,,,,,,,,602,554,DOC-1029,,UNT-0295,unit.strength_mentions,,,,,36,,,,San Antonio
+STR-0455,1861-04-25,,,,,,,,609,563,,,UNT-0299,unit.strength_mentions,,,,,,,9,,"Saluria, Texas"
+STR-0456,1861-04-25,,,,,,,,609,561,DOC-1037,,UNT-0299,unit.strength_mentions,,,,,,,9,,Saluria; 7 companies + 1st Inf band/staff
+STR-0457,1861-05-09,,,,,,,,616,570,,,UNT-0300,unit.strength_mentions,,,,,270,320,10,,"San Lucas Spring (Allen's Hill), Bexar Co., Texas"
+STR-0458,1861-05-09,,,,,,,,620,574,,,UNT-0300,unit.strength_mentions,,,,,,347,10,337,"El Paso road, 13 mi W of San Antonio"
+STR-0459,1861-05-09,,,,,,,,616,568,DOC-1047,,UNT-0300,unit.strength_mentions,,,,,270,320,10,,San Lucas Spring; 320 aggregate leaving Fort Davis
+STR-0460,1861-05-09,,,,,,,,620,572,DOC-1050,,UNT-0301,unit.strength_mentions,,,,,,,,,six companies at San Lucas Spring
+STR-0461,1861-02-16,,,,,,,,640,590,DOC-1085,,UNT-0262,unit.strength_mentions,,,,,1000,,,,San Antonio ('some thousand')
+STR-0462,1861-02-21,,,,,,,,642,596,,,UNT-0269,unit.strength_mentions,,,,,,,1,12,Brazos Santiago
+STR-0463,1861-04-24,,,,,,,,611,565,,,UNT-0320,unit.strength_mentions,,,,,,,,34,"Powderhorn (Indianola wharf), Texas"
+STR-0464,1861-04-25,,,,,,,,609,561,DOC-1037,,UNT-0337,unit.strength_mentions,,,,,1200,,,,~800 on three steamers + ~400 on fourth (Sibley est.)
+STR-0465,1861-05-09,,,,,,,,616;620,568;572,DOC-1047;DOC-1050,,UNT-0338,unit.strength_mentions,,,,,1370,1370,,,"848 cav, 361 inf, 95 art, 6 guns (Reeve); ~1300 (Van Dorn)"
+STR-0466,1861-04-11,,,,,,,,652,602,,,UNT-0257,unit.strength_mentions,,,,,52,,,,Green Lake
+STR-0467,1861-04-11,,,,,,,,652,602,DOC-1113,,UNT-0257,unit.strength_mentions,,,,,52,,,,Green Lake
+STR-0468,1861-04-11,,,,,,,,652,602,,,UNT-0345,unit.strength_mentions,,,,,45,,,,Green Lake
+STR-0469,1861-04-11,,,,,,,,652,602,DOC-1113,,UNT-0345,unit.strength_mentions,,,,,45,,,,Green Lake
+STR-0470,1861-04-11,,,,,,,,652,602,,,UNT-0299,unit.strength_mentions,,,,,200,,,,en route to Green Lake
+STR-0471,1861-04-11,,,,,,,,652,602,DOC-1113,,UNT-0299,unit.strength_mentions,,,,,200,,,,en route to Green Lake
+STR-0472,1861-04-11,,,,,,,,652,602,,,UNT-0346,unit.strength_mentions,,,,,141,,,,Green Lake
+STR-0473,1861-04-11,,,,,,,,652,602,DOC-1113,,UNT-0346,unit.strength_mentions,,,,,141,,,,Green Lake
+STR-0474,1861-04-11,,,,,,,,652,602,,,UNT-0347,unit.strength_mentions,,,,,17,,,,Green Lake
+STR-0475,1861-04-11,,,,,,,,652,602,DOC-1113,,UNT-0347,unit.strength_mentions,,,,,17,,,,Green Lake
+STR-0476,1861-03,,,,,,,,664,613,,,UNT-0263,unit.strength_mentions,,,,,250,,,,"Camp Cooper (cavalry, 'some two hundred and fifty')"
+STR-0477,1861-03-30,,,,,,,,669,618,DOC-1137,,UNT-0301,unit.strength_mentions,,,,,,,,,NW frontier: 5 companies
+STR-0478,1861-03-30,,,,,,,,669,618,DOC-1137,,UNT-0350,unit.strength_mentions,,,,,,,,,"5 companies, NW frontier"
+STR-0479,1861-05-07,,,,,,,,687,635,,,UNT-0352,unit.strength_mentions,,,,,2500,,,,"Galveston, 1500 without arms"
+STR-0480,1861-05-07,,,,,,,,687,635,DOC-1163,,UNT-0352,unit.strength_mentions,,,,,,2500,,,"Galveston; 1,500 without arms"
+STR-0481,1861-05-19,,,,,,,,701,649,DOC-1191,,UNT-0390,unit.strength_mentions,,,,,750,,,,"Kansas, north side of the Arkansas River"
+STR-0482,1861-05-19,,,,,,,,701,648,DOC-1191,,UNT-0390,unit.strength_mentions,,,,,750,,,,"Kansas, north of Arkansas River"
+STR-0483,1861-04-23,,,,,,,,704,652,DOC-1197,,UNT-0393,unit.strength_mentions,,,,,235,,,,Fort Smith (with battery of artillery); Sturgis says 300 men and 10 guns
+STR-0484,1861-04-23,,,,,,,,704,651,DOC-1197,,UNT-0393,unit.strength_mentions,,,,,235,,,,Fort Smith
+STR-0485,1861-05-05,,,,,,,,705,653,DOC-1200,,UNT-0309,unit.strength_mentions,,,,,2000,,,,rear of Emory's column (report says)
+STR-0486,1861-05-05,,,,,,,,705,652,DOC-1200,,UNT-0309,unit.strength_mentions,,,,,2000,,,,rear of Emory's column (report)
+STR-0487,1861-02-19,,,,,,,,708,656,DOC-1204,,UNT-0395,unit.strength_mentions,,,,,,493,9,484,St Louis Arsenal
+STR-0488,1861-02-21,,,,,,,,708,656,DOC-1205,,UNT-0395,unit.strength_mentions,,,,,,488,,,St Louis Arsenal
+STR-0489,1861-04-16,,,,,,,,720,668,DOC-1231,,UNT-0395,unit.strength_mentions,,,,,,439,9,430,St Louis Arsenal
+STR-0490,1861-04-22,,,,,,,,726,674,DOC-1248,,UNT-0395,unit.strength_mentions,,,,,360,,,,"30 sick, 30 prisoners"
+STR-0491,1861-02-19,,,,,,,,707,654,DOC-1204,,UNT-0395,unit.strength_mentions,,,,,,493,9,484,Saint Louis Arsenal
+STR-0492,1861-02-21,,,,,,,,708,655,DOC-1205,,UNT-0395,unit.strength_mentions,,,,,,488,,,Saint Louis Arsenal
+STR-0493,1861-04-16,,,,,,,,720,666,DOC-1231,,UNT-0395,unit.strength_mentions,,,,,,,9,430,Saint Louis Arsenal
+STR-0494,1861-04-22,,,,,,,,726,672,DOC-1248,,UNT-0395,unit.strength_mentions,,,,,360,,,,Saint Louis Arsenal
+STR-0495,1861-04-29,,,,,,,,731,679,DOC-1254,,UNT-0398,unit.strength_mentions,,,,,,,6,161,"1 col, 1 adj, 1 RQM, 1 capt, 2 1st Lts, 161 rank and file"
+STR-0496,1861-04-29,,,,,,,,730,676,DOC-1254,,UNT-0398,unit.strength_mentions,,,,,161,,6,161,Fort Leavenworth
+STR-0497,1861-02-19,,,,,,,,707,655,DOC-1204,,UNT-0399,unit.strength_mentions,,,,,300,,,,sent to St Louis Arsenal
+STR-0498,1861-02-19,,,,,,,,707,654,DOC-1204,,UNT-0399,unit.strength_mentions,,,,,300,,,,from Jefferson Barracks
+STR-0499,1861-04-30,,,,,,,,731,679,DOC-1254,,UNT-0406,unit.strength_mentions,,,,,120,,,,Fort Leavenworth
+STR-0500,1861-04-30,,,,,,,,730,676,DOC-1254,,UNT-0406,unit.strength_mentions,,,,,120,,,,Fort Leavenworth
+STR-0501,1861-04-30,,,,,,,,730,678,DOC-1253,,UNT-0408,unit.strength_mentions,,,,,3082,3300,,,"3,300 offered, 3,082 armed"
+STR-0502,1861-04-30,,,,,,,,730,675,DOC-1253,,UNT-0408,unit.strength_mentions,,,,,3082,3300,,,Saint Louis Arsenal
+STR-0503,1861-05-06,,,,,,,,746,694,DOC-1289,,UNT-0410,unit.strength_mentions,,,,,,,,,"eight companies in camp of instruction, Camp C. F. Jackson"
+STR-0504,1861-05-01,,,,,,,,745,693,DOC-1286,,UNT-0411,unit.strength_mentions,,,,,,,,,eight regiments
+STR-0505,1861-02-06,,,,,,,,694,642,DOC-1177,,UNT-0414,unit.strength_mentions,,,,,400,,,,"Little Rock; expected 1,000-5,000"
+STR-0506,1861-02-06,,,,,,,,694,641,DOC-1177,,UNT-0414,unit.strength_mentions,,,,,400,,,,Little Rock
+STR-0507,1861-05-04,,,,,,,,705,653,DOC-1199,,UNT-0416,unit.strength_mentions,,,,,50,,,,Kansas City
+STR-0508,1861-05-03,,,,,,,,705,652,DOC-1199,,UNT-0416,unit.strength_mentions,,,,,50,,,,Kansas City
+STR-0509,1861-05-02,,,,,,,,734,682,DOC-1256,,UNT-0417,unit.strength_mentions,,,,,374,,,,St Joseph
+STR-0510,1861-05-02,,,,,,,,733,678,DOC-1256,,UNT-0417,unit.strength_mentions,,,,,374,,,,Saint Joseph
+STR-0511,1861-04-28,,,,,,,,731,679,DOC-1254,,UNT-0418,unit.strength_mentions,,,,,200,,,,four cannon
+STR-0512,1861-04,,,,,,,,730,676,DOC-1254,,UNT-0418,unit.strength_mentions,,,,,200,,,,Saint Joseph
+STR-0513,1861-05-10,,,,,,,,689,637,DOC-1167,,UNT-0300,unit.strength_mentions,,,,,,347,10,337,Texas (captured)
+STR-0514,1861-05,,,,,,,,689,636,DOC-1167,,UNT-0300,unit.strength_mentions,,,,,,347,10,337,Texas

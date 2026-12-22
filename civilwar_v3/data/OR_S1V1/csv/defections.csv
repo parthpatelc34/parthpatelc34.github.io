@@ -1,0 +1,48 @@
+defection_id,person_id,name,from_side,to_side,resignation_date,new_position,notes,confidence,basis,local_ids,src_pdf_pages,src_or_pages,src_doc_ids,defection_type
+DEF-0001,PER-0189,"Cooper, Samuel",USA,CSA,mentioned,"Adjutant-General, C.S.A. (Brigadier General)","Prior U.S. service from general knowledge, not stated in chunk",,stated_in_chunk,c01-P2;c06-P81;c10-P43;c13-P44;c14-P47;c15-P1,6;42;307;489;621;676;689;690,2;35;277;451;575;624;637;638,DOC-0002;DOC-0040;DOC-0444;DOC-0789;DOC-1167;DOC-1169,to_secessionist_side
+DEF-0002,PER-0384,"Hartstene, Henry Julius",USA,CSA,,"Commander, C. S. Navy; aide to Beauregard",,,stated_in_chunk,c02-P110,76,66,DOC-0075,to_secessionist_side
+DEF-0003,PER-0731,"Ripley, Roswell Sabine",USA,STATE-SC,,"Lieutenant Colonel, Chief of Artillery, S.C.",,,stated_in_chunk,c02-P6;c06-P29,60;291,51;262,DOC-0058;DOC-0412,to_secessionist_side
+DEF-0004,PER-0279,"Floyd, John Buchanan",USA,UNKNOWN,1860-12-29,,Resignation date approximate; text says no record of letter; joining CSA not in chunk,high,stated_in_chunk,c03-P3,143;146,119;122,DOC-0164;DOC-0166,resigned_destination_unstated
+DEF-0005,PER-0446,"Jamison, David Flavel",USA,STATE-SC,,SC Secretary of War,,high,stated_in_chunk,c03-P25,163,137,DOC-0183,to_secessionist_side
+DEF-0006,PER-0152,"Cass, Lewis",USA,USA,1860-12,,Cabinet resignation (not defection) - Cass resigned as Secretary of State over non-reinforcement,high,stated_in_chunk,c03-P61,152,127,DOC-0167,resignation_only_same_side
+DEF-0007,PER-0053,"Beauregard, Pierre Gustave Toutant",USA,CSA,mentioned,Brigadier-General commanding at Charleston,low confidence; inferred,,stated_in_chunk,c04-P51;c05-P28;c06-P2;c10-P60;c11-P29,218;255;275;288;289;503;526,192;226;247;259;260;464;486,DOC-0277;DOC-0343;DOC-0376;DOC-0406;DOC-0841;DOC-0891,to_secessionist_side
+DEF-0008,PER-0510,"Legare, Joseph J.",CIVILIAN,STATE-SC,,"Lieutenant, SC Engineer Corps (former clerk of U.S. engineer office)",,,stated_in_chunk,c04-P41,203;204,177;178,DOC-0251,to_secessionist_side
+DEF-0009,PER-0384,"Hartstene, Henry Julius",USA,STATE-SC,,"Captain, S.C. Navy, in charge of coast defenses","Prior U.S. service from general knowledge, not stated in chunk [single-pass: A]",,stated_in_chunk,c05-P23;c06-P104;c10-P74,234;241;330;468,205;211;299;430,DOC-0302;DOC-0318;DOC-0501;DOC-0751,to_secessionist_side
+DEF-0010,PER-0271,"Ferguson, Samuel Wragg",USA,CSA,,"Lieutenant, messenger for Beauregard ('formerly of the Army')",,,stated_in_chunk,c05-P42,253,223,DOC-0337,to_secessionist_side
+DEF-0011,PER-0511,"Legare, (unknown)",USA,STATE-SC,1860-12-20,left Foster's office when state seceded,[single-pass A],,stated_in_chunk,c05-P38,246,217,DOC-0325,to_secessionist_side
+DEF-0012,PER-0439,"Ingraham, Duncan Nathaniel",USA,STATE-SC,1861-02-02,,,,stated_in_chunk,c06-P18,282,253,DOC-0394,to_secessionist_side
+DEF-0013,PER-0931,"Wigfall, Louis Trezevant",USA,CSA,,CSA agent; volunteer aide,,,stated_in_chunk,c06-P9,306,276,DOC-0440,to_secessionist_side
+DEF-0014,PER-0928,"Whiting, William Henry Chase",USA,CSA,,"Major, Corps of Engineers CSA",,,stated_in_chunk,c06-P21;c11-P28,287;517,258;477,DOC-0403;DOC-0870,to_secessionist_side
+DEF-0015,PER-0268,"Farrand, Ebenezer",USA,STATE-FL,mentioned,"accompanying Colonel Chase ('late of the U. S. Navy') Jan 15, 1861",,high,stated_in_chunk,c08-P54,368,337,DOC-0586,to_secessionist_side
+DEF-0016,PER-0440,"Ingraham, (Lieutenant)",USA,CSA,mentioned,"'formerly of the Marine corps', witness for Colonel Wood Apr 14",,high,stated_in_chunk,c08-P106,412,378,DOC-0667,to_secessionist_side
+DEF-0017,PER-0866,"Twiggs, David Emanuel",USA,CSA,mentioned,'the traitor Twiggs' surrendered to Texans,[single-pass B],high,stated_in_chunk,c08-P111;c09-P37;c12-P4,402;428;543,369;393;502,DOC-0654;DOC-0695;DOC-0931,to_secessionist_side
+DEF-0018,PER-0703,"Randolph, Victor M.",USA,STATE-FL,mentioned,commandant of navy yard for State of Florida (inferred former USN officer),inferred,,stated_in_chunk,c08-P59,386,354,DOC-0628,to_secessionist_side
+DEF-0019,PER-0159,"Chase, William Henry",USA,STATE-FL,,Colonel commanding forces of Florida,,high,stated_in_chunk,c08-P17;c10-P18,396;482;483,363;444;445,DOC-0646;DOC-0774;DOC-0778,to_secessionist_side
+DEF-0020,PER-0793,"Smith, Albert J.",USA,UNKNOWN,1861-05-22,Deserted from Key West,,,stated_in_chunk,c09-P70,461,424,DOC-0738,resigned_destination_unstated
+DEF-0021,PER-0307,"Gardner, [unknown]",USA,CSA,,commission under Bragg (per bribery letter),,,stated_in_chunk,c09-P26,422,388,DOC-0684,to_secessionist_side
+DEF-0022,PER-0536,"Mallory, Stephen Russell",USA,CSA,,Confederate Secretary of the Navy,[single-pass B],,stated_in_chunk,c09-P21,417,383,DOC-0679,to_secessionist_side
+DEF-0023,PER-0439,"Ingraham, Duncan Nathaniel",USA,CSA,,Confederate service (navy),,medium,stated_in_chunk,c10-P107,501,462,DOC-0835,to_secessionist_side
+DEF-0024,PER-0150,"Carrington, W. F.",USA,CSA,,Confederate service (surgeon),,medium,stated_in_chunk,c10-P108,501,462,DOC-0835,to_secessionist_side
+DEF-0025,PER-0095,"Bragg, Braxton",USA,CSA,,"Brigadier General, Provisional Army CSA","Prior U.S. service from general knowledge, not stated in chunk",medium,stated_in_chunk,c10-P33,486,448,DOC-0781,to_secessionist_side
+DEF-0026,PER-0373,"Hardee, William Joseph",USA,CSA,,"Colonel, CS Army","Prior U.S. service from general knowledge, not stated in chunk",medium,stated_in_chunk,c10-P47,491,453,DOC-0793,to_secessionist_side
+DEF-0027,PER-0268,"Farrand, Ebenezer",USA,CSA,,Commanding Pensacola Navy Yard,[single-pass: B],,stated_in_chunk,c10-P38,487,449,DOC-0785,to_secessionist_side
+DEF-0028,PER-0879,"Van Dorn, Earl",USA,CSA,mentioned,Colonel of infantry,[single-pass: B],,stated_in_chunk,c10-P45;c12-P71,487;543,449;502,DOC-0785;DOC-0931,to_secessionist_side
+DEF-0029,PER-0501,"Leadbetter, Danville",USA,CSA,,Major of Engineers,[single-pass: B],,stated_in_chunk,c10-P55,497,458,DOC-0815,to_secessionist_side
+DEF-0030,PER-0897,"Walker, William Henry Talbot",USA,CSA,,General,[single-pass: B],,stated_in_chunk,c10-P62,508,469,DOC-0852,to_secessionist_side
+DEF-0031,PER-0164,"Chilton, Robert Hall",USA,CSA,,AAG,[single-pass: B],,stated_in_chunk,c10-P72,512,472,DOC-0858,to_secessionist_side
+DEF-0032,PER-0283,"Forney, John Horace",USA,CSA,,Colonel,[single-pass: B],,stated_in_chunk,c10-P37,487,449,DOC-0785,to_secessionist_side
+DEF-0033,PER-0622,"Myers, Abraham Charles",USA,STATE-LA,1861-01-28,Louisiana/South Carolina service,,,stated_in_chunk,c11-P42,532,492,DOC-0911,to_secessionist_side
+DEF-0034,PER-0529,"Maclin, Sackfield",USA,STATE-TX,1861-03,"Chief of Ordnance, State of Texas (entered duty 1861-03-04); took oath of allegiance to Texas",[both passes],high,stated_in_chunk,c12-P8;c13-P28;c14-P23,590;592;603;648;668,544;546;556;602;598;617,DOC-1005;DOC-1010;DOC-1029;DOC-1105;DOC-1134,to_secessionist_side
+DEF-0035,PER-0463,"Jones, Thomas M.",USA,UNKNOWN,mentioned,Called 'late lieutenant'/'late of the U.S. Army' by Mar 22-23,,low,stated_in_chunk,c12-P61,590;595,544;548,DOC-1005;DOC-1017,resigned_destination_unstated
+DEF-0036,PER-0866,"Twiggs, David Emanuel",USA,STATE-TX,1861-03-01,dismissed; 'late of the U.S. Army',[both passes],,stated_in_chunk,c13-P36;c14-P49,630;647;659;661,581;601;596;609;610,DOC-1062;DOC-1101;DOC-1127,to_secessionist_side
+DEF-0037,PER-0796,"Smith, Edmund Kirby",USA,CSA,1861-03,"Major, Artillery CSA",,,stated_in_chunk,c14-P33,666,615,DOC-1132,to_secessionist_side
+DEF-0038,PER-0912,"Washington, Thornton A.",USA,CSA,1861-03,sought QM/AG appt,,,stated_in_chunk,c14-P34,667,616,DOC-1133,to_secessionist_side
+DEF-0039,PER-0813,"Stevens, Walter Husted",USA,STATE-TX,1861-03,Galveston battery,,,stated_in_chunk,c14-P28,662,611,DOC-1129,to_secessionist_side
+DEF-0040,PER-0343,"Gray, George Fairfax",USA,STATE-TX,,State engineer,,,stated_in_chunk,c14-P37,667;668,616;617,DOC-1133,to_secessionist_side
+DEF-0041,PER-0518,"Loring, William Wing",USA,CSA,1861-06,tendered resignation,,,stated_in_chunk,c14-P1,656,606,,to_secessionist_side
+DEF-0042,PER-0264,"Emory, William Hemsley",USA,USA,1861-05,Signed 'Late Lieutenant-Colonel' May 31; offered resignation Apr 13 (did not join CSA per text),"[single-pass: A only, verified against text]",,stated_in_chunk,c15-P10,702;720,650;668,DOC-1192;DOC-1230,resignation_only_same_side
+DEF-0043,PER-0188,"Cooke, (Lieutenant)",USA,CSA,,Reported intent to resign and serve South,,,stated_in_chunk,c15-P118,733;734,678;682,DOC-1256,to_secessionist_side
+DEF-0044,PER-0231,"Deas, George",USA,CSA,,,Inferred at resolution: same person appears in USA service and later on secessionist side across chunks,medium,inferred_from_cross_chunk_sides,c08-P20;c10-P34,375;486,343;448,DOC-0606;DOC-0781;DOC-0782,to_secessionist_side
+DEF-0045,PER-0305,"Galt, John M.",USA,CSA,,,Inferred at resolution: same person appears in USA service and later on secessionist side across chunks,medium,inferred_from_cross_chunk_sides,c07-P16;c14-P65,354;679,323;627,DOC-0564;DOC-1150,to_secessionist_side
+DEF-0046,PER-0411,"Holmes, Theophilus Hunter",USA,STATE-NC,,,Inferred at resolution: same person appears in USA service and later on secessionist side across chunks,medium,inferred_from_cross_chunk_sides,c03-P42;c04-P32;c11-P57,156;188;189,131;162;163,DOC-0172;DOC-0223,to_secessionist_side
+DEF-0047,PER-0535,"Major, James Patrick",USA,CSA,,,Inferred at resolution: same person appears in USA service and later on secessionist side across chunks,medium,inferred_from_cross_chunk_sides,c12-P35;c13-P94;c14-P73,577;621,532;575;572,DOC-0982;DOC-1050,to_secessionist_side
