@@ -49,7 +49,7 @@ tr:hover td{background:var(--land)}
 button{font-size:14px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--land);color:var(--ink);cursor:pointer}
 .muted{color:var(--mute)}
 .svc li{margin:3px 0}
-.gt{margin:6px 0 14px}.gt-row{display:grid;grid-template-columns:minmax(180px,32%) 1fr minmax(120px,18%);gap:10px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)}.gt-n{font-size:15px}.gt-d{font-size:12px;color:var(--muted,#667)}.gt-bar{position:relative;height:12px;background:var(--land)}.gt-bar b{position:absolute;top:0;height:12px;background:var(--u,#2b4c7e);border-radius:2px}.gt-bar b.ap{background:repeating-linear-gradient(45deg,var(--u,#2b4c7e) 0 3px,transparent 3px 6px)}.gt-ax{border:0}.gt-ax .gt-bar{background:none;height:16px}.gt-ax i{position:absolute;font-style:normal;font-size:12px;color:var(--muted,#667);transform:translateX(-50%)}
+.gt{margin:6px 0 14px}.gt-row{display:grid;grid-template-columns:minmax(180px,32%) 1fr minmax(120px,18%);gap:10px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)}.gt-n{font-size:15px}.gt-d{font-size:12px;color:var(--muted,#667)}.gt-bar{position:relative;height:12px;background:var(--land)}.gt-bar b{position:absolute;top:0;height:12px;background:var(--u,#2b4c7e);border-radius:2px}.gt-bar b.ap{background:repeating-linear-gradient(45deg,var(--u,#2b4c7e) 0 3px,transparent 3px 6px)}.cf .gt-bar b{background:var(--c)}.cf .gt-bar b.ap{background:repeating-linear-gradient(45deg,var(--c) 0 3px,transparent 3px 6px)}.gt-ax{border:0}.gt-ax .gt-bar{background:none;height:16px}.gt-ax i{position:absolute;font-style:normal;font-size:12px;color:var(--muted,#667);transform:translateX(-50%)}
 @media(max-width:700px){.gt-row{grid-template-columns:1fr}.gt-d{display:none}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:860px){.two{grid-template-columns:1fr}}
 svg text{font:12px "Libre Franklin",sans-serif;fill:var(--mute)}
@@ -444,20 +444,20 @@ function servedIn(h,src){if(!h||!h.length)return'';h=h.filter(x=>x[2]);if(!h.len
  const R=LVORD.map(lv=>[lv,h.filter(x=>x[1]===lv)]).filter(x=>x[1].length);
  AFTER.push(async()=>{const el=$('#srvin');if(!el)return;const nm=new Map((await names([...new Set(h.map(x=>x[0]))],'units.json')).map(r=>[r[0],r[1]]));
   el.innerHTML=R.map(([lv,r])=>`<h4>${esc(lv==='Army, department or district'?'Army or department':lv)}</h4>`+gantt(r.map(x=>[x[0],nm.get(x[0])||x[0],x[2],x[3],x[4]]),{lim:40})).join('')});
- return `<section class="pan"><h3>Served in</h3><p class="muted">${src||'From the assignments printed in Dyer Part 3 (listed as printed further down). Hatched bars: a start or end date Dyer does not print, estimated.'}</p><div id="srvin">Loading…</div></section>`}
+ return `<section class="pan${src?' cf':''}"><h3>Served in</h3><p class="muted">${src||'From the assignments printed in Dyer Part 3 (listed as printed further down). Hatched bars: a start or end date Dyer does not print, estimated.'}</p><div id="srvin">Loading…</div></section>`}
 async function vFormation(d){const f=d.f;
  const subsBy=LVORD.map(lv=>[lv,d.subs.filter(s=>s[2]===lv)]).filter(x=>x[1].length);
  const C=f.side==='Confederate',sc=C?'C':'U',nod=d.units.filter(u=>!u[2]),dated=d.units.filter(u=>u[2]);const direct=dated.filter(u=>u[5]).map(u=>u.slice(0,5)),via=dated.filter(u=>!u[5]).map(u=>u.slice(0,5));
  const merged=await Promise.all((d.merged||[]).map(async m=>m[2]&&m[2].t==='agent_unit'?det(`${esc(m[1])} — as named in the CMH and Dyer Pt. 1`,await vAgentUnit(m[2])):''));
- return `<p class="muted"><a href="#/units">Units</a> · ${esc(f.level)}</p><h2 class="${sc}">${esc(f.name)}</h2>
+ return `<div class="${C?'cf':''}"><p class="muted"><a href="#/units">Units</a> · ${esc(f.level)}</p><h2 class="${sc}">${esc(f.name)}</h2>
  ${card([['Level',esc(f.level)],['Side',`<span class="${sc}">${C?'Confederate':'Union'}</span>`],['In service',f.from?esc(ymTxt(f.from)+' – '+ymTxt(f.to)):''],['Units under it',fmt(new Set(d.units.map(u=>u[0])).size)]])}
  ${d.parents.length?gantt(d.parents.map(p=>[p[0],p[1],p[3],p[4],0,p[2]]),{title:'Part of'}):''}
- ${subsBy.map(([lv,s])=>gantt(s.map(x=>[x[0],x[1],x[3],x[4],0]),{title:(lv==='Army, department or district'?'Districts':lv+'s')+' under it'})).join('')}
+ ${subsBy.map(([lv,s])=>gantt(s.map(x=>[x[0],x[1],x[3],x[4],0]),{title:(lv==='Army, department or district'?'Districts':(lv==='Corps'?lv:lv+'s')')+' under it'})).join('')}
  ${gantt(direct,{title:subsBy.length?'Units directly under it':'Units under it'})}
  ${nod.length?sec(`Named as part of it, no date given (${nod.length})`,`<ul class="cols">${nod.map(u=>`<li>${link(u[0],u[1])}</li>`).join('')}</ul>`):''}
  ${d.stm?.length?det(`As stated in the CMH (${d.stm.length})`,mlist(d.stm,m=>`<div class="ment"><b>${link(m[1],m[2])}</b>${m[3]?' — '+esc(m[3]):''} ${cite(m[0])}</div>`,50)):''}
  ${via.length?det(`All units that served in it through a lower formation (${fmt(new Set(via.map(u=>u[0])).size)})`,gantt(via,{lim:200})):''}
- <p class="muted">${esc(d.note)}${C?'':' Hatched bars: a start or end date Dyer does not print, estimated.'}</p>${merged.join('')}`}
+ <p class="muted">${esc(d.note)}${C?'':' Hatched bars: a start or end date Dyer does not print, estimated.'}</p>${merged.join('')}</div>`}
 async function vAgentUnit(d){const u=d.u,s=d.sum||{};const n=Object.values(d.roles).reduce((k,v)=>k+v.length,0);
  return `<p class="muted"><a href="#/units">Units</a></p><h2 class="${sideCls(u.side)}">${esc(u.name)}</h2>${servedIn(d.hier,'From statements in the Confederate Military History that name this unit as part of a brigade, division, corps or army (quoted on each formation\'s page). A bar runs from the first to the last month the CMH places it there; hatched: only one dated statement.')}
  ${card([['Side',`<span class="${sideCls(u.side)}">${esc(u.side)}</span>`],['State',esc(u.state)],['Arm',esc(arm(u.arm))],['Dyer Part 3',u.dyer3?link(u.dyer3,'Dyer\'s history of this regiment'):''],
