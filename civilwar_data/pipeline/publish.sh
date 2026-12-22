@@ -1,0 +1,12 @@
+#!/bin/bash
+# Assemble the GitHub Pages repo from the local work dir. Usage: publish.sh <work_dir> <repo_dir>
+set -e
+W=$1; R=$2; D=$R/civilwar_data; M=$D/dyer_compendium
+mkdir -p $D/pipeline $M/merged
+cp $W/pipeline/{SPEC.md,chunk.py,extract_workflow.js,resolve.py,geocode.py,build_master.py,prep_site.py,spot_sample.py,spot_workflow.js,sources.json,data_dictionary.md,publish.sh} $D/pipeline/
+cp $W/geocache.json $D/pipeline/geocache.json
+cp $W/pipeline/PIPELINE.md $D/PIPELINE.md; cp $W/pipeline/PIPELINE.md $M/PIPELINE.md
+python3 -I $W/pipeline/build_master.py $W $M $W/pipeline/sources.json > /dev/null
+gzip -9 -c $M/dyer.sqlite > $M/dyer.sqlite.gz && rm $M/dyer.sqlite
+for f in $W/merged/*.json; do b=$(basename $f); [ $M/merged/$b.gz -nt $f ] || gzip -9 -c $f > $M/merged/$b.gz; done
+python3 -I $W/pipeline/prep_site.py $M/csv $R/civilwar_v3
