@@ -1068,3 +1068,6 @@ a37872d6bd26,location_ids,L2d7e2fda6b,"spot 181: ""Occupation of Middle Tennesse
 b3029d82e735,event_id,,"spot 225: 1st NY Cav ""Lexington June 13"" (DYER3 p1050) is not the June 11 Lexington action, which does not list the regiment"
 d0b360680858,date_start,1861-12-17,"spot 239: the Dec. 17-20, 1861 operations (Part II lists PENNSYLVANIA--29th Infantry); the printed date is lost in an OCR gap"
 d0b360680858,date_end,1861-12-20,spot 239: see date_start
+718d0da5b02c,event_id,E4079937f95,"Aug 16-Sept 22 Passage of Cumberland Mountains and Chickamauga Campaign (text OCR-garbled with McMinnville duty); DYER3 p430"
+d1664f3b9589,event_id,E4079937f95,"Chickamauga (Ga.) Campaign Aug 16-Sept 22 is the campaign, not the Sept 19-20 battle; DYER3 p1946"
+bbae3ee6c6cc,drop,1,"undated duplicate of f136cb4015cc (same text, Occupation of Chattanooga Sept 9); DYER3 p397"
