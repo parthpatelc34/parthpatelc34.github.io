@@ -1911,7 +1911,7 @@ U4546918338,2nd Brigade,4th Division,XVII Corps,,,,,"2 Brig., 4 Div., 17 Corps",
 U4546918338,2nd Brigade,1st Division,XVII Corps,,,,,"2 Brig., 1 Div., 17 Corps",1864-04,1864-08,month,regimental_history;regimental_index,,DYER1:p303;DYER3:p241,DYER1_007;DYER3_007,DYER1;DYER3
 U4546918338,1st Brigade,2nd Division,XIX Corps,,,,Gulf,"1 Brig., 2 Div., 19 Corps, Gulf",1864-08,1864-12,month,regimental_index,,DYER1:p303,DYER1_007,DYER1
 U4546918338,2nd Brigade,Mil. Div. West Miss,Reserve Corps,,,,,"2 Brig., Reserve Corps, Mil. Div. West Miss",1864-12,1865-02,month,regimental_index,,DYER1:p303,DYER1_007,DYER1
-U4546918338,2nd Brigade,2nd Division,Reserve Corps,,Military Division West Mississippi,,M. D. W.M,"2 Brig., 2 Div., Reserve Corps, M. D. W.M",1865-02,1865-02,month,regimental_history;regimental_index,,DYER1:p303;DYER3:p241,DYER1_007;DYER3_007,DYER1;DYER3
+U4546918338,2nd Brigade,2nd Division,Reserve Corps,,Department of the Gulf,,M. D. W.M,"2 Brig., 2 Div., Reserve Corps, M. D. W.M",1865-02,1865-02,month,regimental_index;troop_table,,DYER1:p1655;DYER1:p303,DYER1_007;DYER1_043,DYER1
 U4546918338,2nd Brigade,2nd Division,XIII Corps,,M.D. W.M,,,"2 Brig., 2 Div., 13 Corps, M.D. W.M",1865-02,1865-07-22,month,regimental_index,,DYER1:p303,DYER1_007,DYER1
 U5e0884f505,,3rd Division,,Army of Kentucky,Dept. Ohio,,,"3 Div., Army Ky., Dept. Ohio",1862-10,1862-10,month,regimental_index,,DYER1:p303;DYER1:p304,DYER1_007,DYER1
 U5e0884f505,2nd Brigade,1st Division,,Army of Kentucky,Dept. Ohio,,,"2 Brig., 1 Div., Army Ky., Dept. Ohio",1862-10,1862-11,month,regimental_index,,DYER1:p303;DYER1:p304,DYER1_007,DYER1
@@ -2949,8 +2949,8 @@ U76e798f963,1st Brigade,3rd Division,XIII Corps,Army of the Tennessee,,,,"1 Brig
 U76e798f963,1st Brigade,3rd Division,XIII Corps,Gulf,,,,"1 Brig., 3 Div., 13 Corps, Gulf",1863-08,1864-06,month,regimental_index,,DYER1:p326,DYER1_008,DYER1
 U76e798f963,Bailey's Engr. Brig.,,,Gulf,,,Gulf,"Bailey's Engr. Brig., Gulf",1864-06,1864-08,month,regimental_index,,DYER1:p326,DYER1_008,DYER1
 U76e798f963,2nd Brigade,3rd Division,XIX Corps,Gulf,,,,"2 Brig., 3 Div., 19 Corps, Gulf",1864-08,1864-12,month,regimental_index,,DYER1:p326,DYER1_008,DYER1
-U76e798f963,3rd Brigade,,Reserve Corps,,Military Division. West Mississippi,,Mil. Div. West. Miss,"3 Brig., Res. Corps, Mil. Div. West. Miss",1864-12,1865-02,month,regimental_history;regimental_index,,DYER1:p326;DYER3:p378,DYER1_008;DYER3_012,DYER1;DYER3
-U76e798f963,2nd Brigade,2nd Division,Reserve Corps,,Military Division West Mississippi,,M. D. W. M,"2 Brig., 2 Div., Res. Corps, M. D. W. M",1865-02,1865-02,month,regimental_history;regimental_index,,DYER1:p326;DYER3:p378,DYER1_008;DYER3_012,DYER1;DYER3
+U76e798f963,3rd Brigade,,Reserve Corps,,Department of the Gulf,,Mil. Div. West. Miss,"3 Brig., Res. Corps, Mil. Div. West. Miss",1864-12,1865-02,month,regimental_index;troop_table,,DYER1:p1652;DYER1:p326,DYER1_008;DYER1_043,DYER1
+U76e798f963,2nd Brigade,2nd Division,Reserve Corps,,Department of the Gulf,,M. D. W. M,"2 Brig., 2 Div., Res. Corps, M. D. W. M",1865-02,1865-02,month,regimental_index;troop_table,,DYER1:p1655;DYER1:p326,DYER1_008;DYER1_043,DYER1
 U76e798f963,2nd Brigade,2nd Division,XIII Corps,,,,M. D. W. M,"2 Brig., 2 Div., 13 Corps, M. D. W. M",1865-02,1865-07,month,regimental_index,,DYER1:p326,DYER1_008,DYER1
 U76e798f963,,,,,Dept. Texas,,,Dept. Texas,1865-07,1865-11-15,month,regimental_index,,DYER1:p326,DYER1_008,DYER1
 U6ffcbaf1d3,,,,Army of the West,Dept. Mo,,,"Army West, Dept. Mo",1861-09,1861-12,month,regimental_index,,DYER1:p326,DYER1_008,DYER1
@@ -4732,7 +4732,7 @@ U5c440f775b,1st Brigade,Cavalry Division,,,Dept. Gulf,,Gulf,"1 Brig., Cav. Div.,
 U5c440f775b,3rd Brigade,Cavalry Division,,,Dept. Gulf,,Gulf,"3 Brig., Cav. Div., Gulf",1864-01,1864-07,month,regimental_history;regimental_index,,DYER1:p367;DYER3:p616,DYER1_009;DYER3_019,DYER1;DYER3
 U5c440f775b,,,,,,,"Morganza, La","Morganza, La",1864-07,1864-08,month,regimental_index,,DYER1:p367,DYER1_009,DYER1
 U5c440f775b,Cavalry Brigade,,XIX Corps,,Dept. Gulf,,Gulf,"Cav. Brig., 19 Corps, Gulf",1864-08,1864-12,month,regimental_index,,DYER1:p367,DYER1_009,DYER1
-U5c440f775b,Separate Cavalry Brigade,,Reserve Corps,,Military Division West Mississippi,,Mil. Div. West. Miss,"Separate Cav. Brig., Res. Corps, Mil. Div. West. Miss",1864-12,1865-02,month,regimental_history;regimental_index,,DYER1:p367;DYER3:p616,DYER1_009;DYER3_019,DYER1;DYER3
+U5c440f775b,Separate Cavalry Brigade,,Reserve Corps,,Department of the Gulf,,Mil. Div. West. Miss,"Separate Cav. Brig., Res. Corps, Mil. Div. West. Miss",1864-12,1865-02,month,regimental_index;troop_table,,DYER1:p1653;DYER1:p367,DYER1_009;DYER1_043,DYER1
 U5c440f775b,Separate Cavalry Brigade,,,,Military Division of West Mississippi,Dist. West. Fla,"Steele's Command, District of West Florida","Separate Cav. Brig., Dist. West. Fla",1865-02,1865-03,month,regimental_index;troop_table,,DYER1:p1666;DYER1:p367,DYER1_009;DYER1_043,DYER1
 U5c440f775b,1st Brigade,Lucas ' Cav. Div.,,,,,"Steele's Command, M.D. W. M","1 Brig., Lucas ' Cav. Div., Steele's Command, M.D. W. M",1865-03,1865-04,month,regimental_index,,DYER1:p367,DYER1_009,DYER1
 U5c440f775b,3rd Brigade,1st Division,Cavalry Corps,,Dept. Gulf,,Gulf,"3 Brig., 1 Div., Cav. Corps, Gulf",1865-04,1865-07,month,regimental_index,,DYER1:p367,DYER1_009,DYER1
@@ -9377,7 +9377,7 @@ U69bac3c933,Bailey's Engr. Brig.,,,,Gulf,,,"Bailey's Engr. Brig., Gulf",1864-06,
 U69bac3c933,3rd Brigade,2nd Division,XIX Corps,,Gulf,,,"3 Brig., 2 Div., 19 Corps, Gulf",1864-08,1864-12,month,regimental_index,,DYER1:p491,DYER1_013,DYER1
 U69bac3c933,Guppy's Brigade,,,,,,U. S. Forces; Mobile Bay,"Guppy's Brig., U. S. Forces, Mobile Bay",1864-08,1864-12,month,regimental_index,,DYER1:p491,DYER1_013,DYER1
 U69bac3c933,,,Reserve Corps,,,,Mil. Div. West Miss; U.S. Forces; Mouth of White River,"U.S. Forces, Res. Corps, Mouth of White River, Mil. Div. West Miss",1864-12,1865-02,month,regimental_index,,DYER1:p491,DYER1_013,DYER1
-U69bac3c933,3rd Brigade,1st Division,Reserve Corps,,Department of the Gulf,,M.D. W. M,"3 Brig., 1 Div., Res. Corps, M.D. W. M",1865-02,1865-02,month,regimental_index;troop_table,,DYER1:p1655;DYER1:p491,DYER1_013;DYER1_043,DYER1
+U69bac3c933,3rd Brigade,1st Division,Reserve Corps,,,,M.D. W. M,"3 Brig., 1 Div., Res. Corps, M.D. W. M",1865-02,1865-02,month,regimental_index,,DYER1:p491,DYER1_013,DYER1
 U69bac3c933,3rd Brigade,1st Division,XIII Corps,,,,M.D. W.M,"3 Brig., 1 Div., 13 Corps, M.D. W.M",1865-02,1865-05,month,regimental_index,,DYER1:p491,DYER1_013,DYER1
 U69bac3c933,,,,,Dept. Fla,Dist. W. Fla.,,"Dist. W. Fla., Dept. Fla",1865-05,1865-07,month,regimental_index,,DYER1:p491,DYER1_013,DYER1
 U69bac3c933,,,,,Dept. Fla,Sub Dist.,Key West Dist.; Middle Fla.,"Sub Dist., Key West Dist., Middle Fla., Dept. Fla",1865-07,1865-11-12,month,regimental_index,,DYER1:p491,DYER1_013,DYER1
@@ -16368,7 +16368,7 @@ U00d22c9cc8,,3rd Division,I Corps,Army of the Potomac,,,Artillery,"Artillery, 3d
 Ud3ed648a48,,3rd Division,I Corps,Army of the Potomac,,,Artillery,"Artillery, 3d Division, First Army Corps, Army of the Potomac (March-April 1862)",1862-03,1862-04,month,troop_table,,DYER1:p721,DYER1_020,DYER1
 U3a16358920,,3rd Division,I Corps,Army of the Potomac,,,Cavalry,"Cavalry, 3d Division, First Army Corps, Army of the Potomac (March-April 1862)",1862-03,1862-04,month,troop_table,,DYER1:p721,DYER1_020,DYER1
 U6f2b1e9ae9,1st Brigade,1st Division,I Corps,Army of the Potomac,,,,"1st Brigade, 1st Division, First Army Corps, Army of the Potomac",1862-09,1863-06,month,regimental_history;troop_table,,DYER1:p722;DYER3:p1175,DYER1_020;DYER3_035,DYER1;DYER3
-U083d09781a,1st Brigade,1st Division,I Corps,Army of the Potomac,,,,"1st Brigade, 1st Division, First Army Corps, Army of the Potomac",1862-09,1863-05,month,regimental_history;troop_table,,DYER1:p723;DYER3:p1177,DYER1_020;DYER3_035,DYER1;DYER3
+U083d09781a,1st Brigade,1st Division,I Corps,Army of the Potomac,,,,"1st Brigade, 1st Division, First Army Corps, Army of the Potomac",1862-09,1863-05,month,troop_table,,DYER1:p723,DYER1_020,DYER1
 U6d3189d4f1,1st Brigade,1st Division,I Corps,Army of the Potomac,,,,"1st Brigade, 1st Division, First Army Corps, Army of the Potomac",1862-09,1863-06,month,regimental_history;troop_table,,DYER1:p723;DYER3:p1182,DYER1_020;DYER3_035,DYER1;DYER3
 Ue9432a23e0,1st Brigade,1st Division,I Corps,Army of the Potomac,,,,"1st Brigade, 1st Division, First Army Corps, Army of the Potomac",1862-09,1862-11,month,troop_table,,DYER1:p723,DYER1_020,DYER1
 U2a157b269d,1st Brigade,1st Division,I Corps,Army of the Potomac,,,,"1st Brigade, 1st Division, First Army Corps, Army of the Potomac",1862-09,1863-11,month,troop_table,,DYER1:p723,DYER1_020,DYER1
@@ -28066,7 +28066,6 @@ Uf36f8c0c1a,2nd Brigade,,Reserve Corps,,Department of the Gulf,,,"2d Brigade, Re
 U482aec7a2a,2nd Brigade,,Reserve Corps,,Department of the Gulf,,,"2d Brigade, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1865-02,month,troop_table,,DYER1:p1652,DYER1_043,DYER1
 U4546918338,2nd Brigade,,Reserve Corps,,Department of the Gulf,,,"2d Brigade, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1865-02,month,troop_table,,DYER1:p1652,DYER1_043,DYER1
 U39415a2f08,2nd Brigade,,Reserve Corps,,Department of the Gulf,,,"2d Brigade, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1865-02,month,troop_table,,DYER1:p1652,DYER1_043,DYER1
-U76e798f963,3rd Brigade,,Reserve Corps,,Department of the Gulf,,,"3d Brigade, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1865-02,month,troop_table,,DYER1:p1652,DYER1_043,DYER1
 U46fd34216b,3rd Brigade,,Reserve Corps,,Department of the Gulf,,,"3d Brigade, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1864-12,month,troop_table,,DYER1:p1652,DYER1_043,DYER1
 U8d29ab9141,3rd Brigade,,Reserve Corps,,Department of the Gulf,,,"3d Brigade, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1865-02,month,troop_table,,DYER1:p1652,DYER1_043,DYER1
 U931eda1a1b,3rd Brigade,,Reserve Corps,,Department of the Gulf,,,"3d Brigade, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1864-12,month,troop_table,,DYER1:p1652,DYER1_043,DYER1
@@ -28077,7 +28076,6 @@ Ua8cc1b1b04,4th Brigade,,Reserve Corps,,Department of the Gulf,,,"4th Brigade, R
 U69bac3c933,,,Reserve Corps,,Department of the Gulf,,U.S. Forces Mouth of White River,"U.S. Forces Mouth of White River, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1865-02,month,troop_table,,DYER1:p1653,DYER1_043,DYER1
 Uf24413edc0,,,Reserve Corps,,Department of the Gulf,,U.S. Forces Mouth of White River,"U.S. Forces Mouth of White River, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1865-02,month,troop_table,,DYER1:p1653,DYER1_043,DYER1
 U903ddb09ce,Separate Cavalry Brigade,,Reserve Corps,,Department of the Gulf,,,"Separate Cavalry Brigade, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1865-02,month,troop_table,,DYER1:p1653,DYER1_043,DYER1
-U5c440f775b,Separate Cavalry Brigade,,Reserve Corps,,Department of the Gulf,,,"Separate Cavalry Brigade, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1865-02,month,troop_table,,DYER1:p1653,DYER1_043,DYER1
 U278b4e9c39,Separate Cavalry Brigade,,Reserve Corps,,Department of the Gulf,,,"Separate Cavalry Brigade, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1865-02,month,troop_table,,DYER1:p1653,DYER1_043,DYER1
 U2398fa2b11,Separate Cavalry Brigade,,Reserve Corps,,Department of the Gulf,,,"Separate Cavalry Brigade, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1865-02,month,troop_table,,DYER1:p1653,DYER1_043,DYER1
 Ue7ac617682,,,Reserve Corps,,Department of the Gulf,,Artillery,"Artillery, Reserve Corps (organized Dec. 5, 1864), Department of the Gulf",1864-12,1865-02,month,troop_table,,DYER1:p1653,DYER1_043,DYER1
@@ -28093,6 +28091,7 @@ Ua435d8011f,2nd Brigade,1st Division,Reserve Corps,,Department of the Gulf,,,"2d
 Uf36f8c0c1a,2nd Brigade,1st Division,Reserve Corps,,Department of the Gulf,,,"2d Brigade, 1st Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1654,DYER1_043,DYER1
 U482aec7a2a,2nd Brigade,1st Division,Reserve Corps,,Department of the Gulf,,,"2d Brigade, 1st Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1654,DYER1_043,DYER1
 U0012294665,3rd Brigade,1st Division,Reserve Corps,,Department of the Gulf,,,"3d Brigade, 1st Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1654,DYER1_043,DYER1
+U69bac3c933,3rd Brigade,1st Division,Reserve Corps,,Department of the Gulf,,,"3d Brigade, 1st Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1655,DYER1_043,DYER1
 U39415a2f08,3rd Brigade,1st Division,Reserve Corps,,Department of the Gulf,,,"3d Brigade, 1st Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1655,DYER1_043,DYER1
 U775645a441,3rd Brigade,1st Division,Reserve Corps,,Department of the Gulf,,,"3d Brigade, 1st Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1655,DYER1_043,DYER1
 U81078ad877,,1st Division,Reserve Corps,,Department of the Gulf,,Artillery,"Artillery, 1st Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1655,DYER1_043,DYER1
@@ -28100,9 +28099,7 @@ U6fa6caaef4,,1st Division,Reserve Corps,,Department of the Gulf,,Artillery,"Arti
 U9ea92a58fa,1st Brigade,2nd Division,Reserve Corps,,Department of the Gulf,,,"1st Brigade, 2d Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1655,DYER1_043,DYER1
 Uba30577735,1st Brigade,2nd Division,Reserve Corps,,Department of the Gulf,,,"1st Brigade, 2d Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1655,DYER1_043,DYER1
 Uaf67dce6ce,1st Brigade,2nd Division,Reserve Corps,,Department of the Gulf,,,"1st Brigade, 2d Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1655,DYER1_043,DYER1
-U4546918338,2nd Brigade,2nd Division,Reserve Corps,,Department of the Gulf,,,"2d Brigade, 2d Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1655,DYER1_043,DYER1
 U8d29ab9141,2nd Brigade,2nd Division,Reserve Corps,,Department of the Gulf,,,"2d Brigade, 2d Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1655,DYER1_043,DYER1
-U76e798f963,2nd Brigade,2nd Division,Reserve Corps,,Department of the Gulf,,,"2d Brigade, 2d Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1655,DYER1_043,DYER1
 Ua43aba253f,3rd Brigade,2nd Division,Reserve Corps,,Department of the Gulf,,,"3d Brigade, 2d Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1655,DYER1_043,DYER1
 U146d58f25b,3rd Brigade,2nd Division,Reserve Corps,,Department of the Gulf,,,"3d Brigade, 2d Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1656,DYER1_043,DYER1
 Ue7ac617682,,2nd Division,Reserve Corps,,Department of the Gulf,,Artillery,"Artillery, 2d Division, Reserve Corps (as organized Feb. 3, 1865), Department of the Gulf",1865-02,1865-02,month,troop_table,,DYER1:p1656,DYER1_043,DYER1
@@ -29883,6 +29880,7 @@ U4546918338,,,,,,District of Columbus,Ky.,"District of Columbus, Ky.",1862-08-22
 U4546918338,2nd Brigade,4th Division,,,,District of Jackson,,"2nd Brigade, 4th Division, District of Jackson",1862-10,1862-11,month,regimental_history,,DYER3:p241,DYER3_007,DYER3
 U4546918338,2nd Brigade,4th Division,Right Wing 13th Army Corps,,Department of the Tennessee,,,"2nd Brigade, 4th Division, Right Wing 13th Army Corps, Department of the Tennessee",1862-11,1862-12,month,regimental_history,,DYER3:p241,DYER3_007,DYER3
 U4546918338,1st Brigade,2nd Division,19th Army Corps [text missing]. [Br]igade,,Military Division West Mississippi,,Reserve Division,"1st Brigade, 2nd Division, 19th Army Corps [text missing]. [Br]igade, Reserve Division, Military Division West Mississippi",1864-08,1865-02,month,regimental_history,,DYER3:p241,DYER3_007,DYER3
+U4546918338,2nd Brigade,2nd Division,Reserve Corps,,Military Division West Mississippi,,,"2nd Brigade, 2nd Division, Reserve Corps, Military Division West Mississippi",1865-02,1865-02,month,regimental_history,,DYER3:p241,DYER3_007,DYER3
 U4546918338,2nd Brigade,2nd Division,XIII Corps (New),,Military Division West Mississippi,,,"2nd Brigade, 2nd Division, 13th Army Corps (New), Military Division West Mississippi",1865-02,1865-07,month,regimental_history,,DYER3:p241,DYER3_007,DYER3
 U5e0884f505,,3rd Division,,Army of Kentucky,Dept. of the Ohio,,,"3rd Division, Army of Kentucky, Dept. of the Ohio",1862-10,1862-10,month,regimental_history,,DYER3:p242,DYER3_007,DYER3
 U5e0884f505,2nd Brigade,1st Division. Army of Kentucky,,,,,,"2nd Brigade, 1st Division. Army of Kentucky",1862-10,1862-11,month,regimental_history,,DYER3:p242,DYER3_007,DYER3
@@ -30594,6 +30592,8 @@ U76e798f963,1st Brigade,12th Division,XIII Corps,,,,,"1st Brigade, 12th Division
 U76e798f963,1st Brigade,3rd Division,XIII Corps,,Dept. of the Tennessee,,,"1st Brigade, 3rd Division, 13th Army Corps, Dept. of the Tennessee",1863-07,1863-08,month,regimental_history,,DYER3:p378,DYER3_012,DYER3
 U76e798f963,1st Brigade,3rd Division,XIII Corps,,Dept. of the Gulf,,,Dept. of the Gulf,1863-08,1864-06,month,regimental_history,,DYER3:p378,DYER3_012,DYER3
 U76e798f963,2nd Brigade,3rd Division,XIX Corps,,Dept. of the Gulf,,,"2nd Brigade, 3rd Division, 19th Army Corps, Dept. of the Gulf",1864-06,1864-12,month,regimental_history,,DYER3:p378,DYER3_012,DYER3
+U76e798f963,3rd Brigade,,Reserve Corps,,Military Division. West Mississippi,,,"3rd Brigade, Reserve Corps, Military Division. West Mississippi",1864-12,1865-02,month,regimental_history,,DYER3:p378,DYER3_012,DYER3
+U76e798f963,2nd Brigade,2nd Division,Reserve Corps,,Military Division West Mississippi,,,"2nd Brigade, 2nd Division, Reserve Corps, Military Division West Mississippi",1865-02,1865-02,month,regimental_history,,DYER3:p378,DYER3_012,DYER3
 U76e798f963,2nd Brigade,2nd Division,XIII Corps (New),,Military Division West Mississippi,,,"2nd Brigade, 2nd Division, 13th Army Corps (New), Military Division West Mississippi",1865-02,1865-07,month,regimental_history,,DYER3:p378,DYER3_012,DYER3
 U76e798f963,,,,,Dept. of Texas,,,Dept. of Texas,1865-07,1865-11,month,regimental_history,,DYER3:p378,DYER3_012,DYER3
 U6ffcbaf1d3,,,,Army of the West and Dept. of Missouri,Dept. of Missouri,,,Army of the West and Dept. of Missouri,1861-08-19,1861-12,month,regimental_history,,DYER3:p379,DYER3_012,DYER3
@@ -31728,6 +31728,7 @@ U5c440f775b,,,XIX Corps,,,,Cavalry Command,"Cavalry Command, 19th Army Corps",18
 U5c440f775b,,,,,,Defences of New Orleans,La,"Defences of New Orleans, La",1863-08,1863-09,month,regimental_history,,DYER3:p616,DYER3_019,DYER3
 U5c440f775b,Separate Cavalry Brigade,,XIX Corps,,Dept. Gulf,,,"Separate Cavalry Brigade, 19th Army Corps, Dept. Gulf",1864-07,1864-08,month,regimental_history,,DYER3:p616,DYER3_019,DYER3
 U5c440f775b,,,,,,Morganza,La,"Morganza, La",1864-08,1864-12,month,regimental_history,,DYER3:p616,DYER3_019,DYER3
+U5c440f775b,Separate Cavalry Brigade,,Reserve Corps,,Military Division West Mississippi,,,"Separate Cavalry Brigade, Reserve Corps, Military Division West Mississippi",1864-12,1865-02,month,regimental_history,,DYER3:p616,DYER3_019,DYER3
 U5c440f775b,Separate Cavalry Brigade,,,,,District West Florida,,"Separate Cavalry Brigade, District West Florida",1865-02,1865-03,month,regimental_history,,DYER3:p616,DYER3_019,DYER3
 U5c440f775b,1st Brigade,Lucas' Cavalry Division,,,Military Division West Mississippi,,Steele's Command,"1st Brigade, Lucas' Cavalry Division, Steele's Command, Military Division West Mississippi",1865-03,1865-04,month,regimental_history,,DYER3:p616,DYER3_019,DYER3
 U5c440f775b,3rd Brigade,Cavalry Division,,,Dept. Gulf,,,"3rd Brigade, Cavalry Division, Dept. Gulf",1865-04,1865-07,month,regimental_history,,DYER3:p616,DYER3_019,DYER3
@@ -34775,6 +34776,7 @@ U083d09781a,Augur's Brigade,McDowell's Division,,Army of the Potomac,,,,"Augur's
 U083d09781a,1st Brigade,King's 3rd Division,McDowell's 1st Army Corps,Army of the Potomac,,,,"1st Brigade, King's 3rd Division, McDowell's 1st Army Corps, Army of the Potomac",1862-03,1862-04,month,regimental_history,,DYER3:p1177,DYER3_035,DYER3
 U083d09781a,1st Brigade,King's Division,,,Dept. of the Rappahannock,,,"1st Brigade, King's Division, Dept. of the Rappahannock",1862-04,1862-06,month,regimental_history,,DYER3:p1177,DYER3_035,DYER3
 U083d09781a,1st Brigade,1st Division,III Corps,Pope's Army of Virginia,,,Pope's Army of Virginia,"1st Brigade, 1st Division, 3rd Corps, Pope's Army of Virginia",1862-06,1862-09,month,regimental_history,,DYER3:p1177,DYER3_035,DYER3
+U083d09781a,1st Brigade,1st Division,I Corps,Army of the Potomac,,,,"1st Brigade, 1st Division, 1st Army Corps, Army of the Potomac",1862-09,1863-05,month,regimental_history,,DYER3:p1177,DYER3_035,DYER3
 U017e9569a1,,,,,Dept. of Washington,,"Mansfield's Command, D.C","Mansfield's Command, Dept. of Washington, D.C",1861-04,,,regimental_history,,DYER3:p1178,DYER3_035,DYER3
 U90313677e0,,,,,,"Garrison at Fort Albany, Defences of Washington","Garrison at Fort Albany, Defences of Washington","Garrison at Fort Albany, Defences of Washington",,1861-07-21,day,regimental_history,,DYER3:p1178,DYER3_035,DYER3
 U90313677e0,McCunn's Brigade,,,Army of Northeastern Virginia,,,,"McCunn's Brigade, Army of Northeast Virginia",1861-07-21,1861-08-04,day,regimental_history,,DYER3:p1178,DYER3_035,DYER3

@@ -6,6 +6,8 @@ Usage: python3 -I pipeline/clean.py <work_dir> <curation_dir> [--res <resolved_d
 
 Reads and rewrites the resolved CSVs in place (atomic temp-file + rename, which also breaks any hard link
 to an older master build). Keeps every column and the header order. Idempotent: a second run changes nothing.
+Round 28 step U (after the clause split S): every undated unit_service row is dropped as junk, merged into the dated row it
+duplicates, dated from a date its text holds, or given an inferred date from its dated neighbours (date_precision 'inferred').
 Every curation file is optional. Writes <res>/clean_log.json with every count.
 
 Order of operations
@@ -3243,6 +3245,238 @@ for x in T['unit_service']:
         log(f"S.unit_service.cut_row_retyped.{x['service_type']}->{nt_}"); x['service_type'] = nt_
 for k_, v_ in SPLIT_PAT.items(): LOG['S.unit_service.split_by_pattern.' + k_] = v_
 for k_, v_ in SPLIT_WHY.items(): LOG['S.unit_service.left_reason.' + k_] = v_
+
+# ---- U (round 28) undated unit_service rows. Runs after the clause split (S) and the whitespace pass. Every row with no
+# date_start is taken in turn (unit rows in seq order):
+#  U1 junk: no 3-letter word, '[text lost]' alone, or a bare place/connective fragment -> dropped.
+#  U2 duplicate: the same text (punctuation/case ignored, Org./Organized folded) as a dated row of the unit, or the whole of a
+#     dated row's original sentence (text_raw: the row was split into dated parts), or a >=20-char piece of one dated row's text,
+#     with a source on the same or the next page of the same Part -> the undated row is dropped and its sources are added to the
+#     dated row(s). Org./mustered twins (one sentence typed twice, Organizing + Mustered) keep the dated (Mustered) row.
+#  U3 missed date: a month + day (or month + year) in the text outside 'till/until/to' -> date_start (date_end from a 'May 20-22'
+#     range); a 'till <date>' -> date_end when empty. A year left out is taken from the unit's neighbouring dated rows (previous
+#     dated row's year, +1 when the month/day falls 60+ days before it; must not pass the next dated row by more than 45 days, else
+#     left for curation). precision day / month. A row dated here that now repeats a dated row (same text, same date) folds as U2.
+#  U4 inferred: a row still undated between two dated rows of the unit in the same Part (seq order) gets the previous row's
+#     date_end (else date_start) when that is not after the next dated row (nor after the row's own date_end), the two neighbours
+#     are at most 400 days apart, and the row is not an attachment line; date_precision 'inferred'.
+#  Rows a curation service_fixes date_start reached (row '_cur') keep it; their empty precision becomes day/month by length.
+#  Remaining rows stay undated. seq is renumbered afterwards as in D8.
+_UNDT_ORG = re.compile(r'^(?:org|orgs|organized)\b', re.I)
+def _un_key(s):
+    s = re.sub(r'^\W*(?:\d+(?:st|nd|rd|th|d)\.?\s+)?(?:Or[gs]\.|Organized)\s', 'organized ', s or '', flags=re.I)
+    return ntext(s)
+def _un_pages(s):
+    out = set()
+    for x in split(s):
+        m = re.match(r'(DYER\d):p(\d+)', x)
+        if m: out.add((m.group(1), int(m.group(2))))
+    return out
+def _un_near(a, b):
+    pa, pb = _un_pages(a), _un_pages(b)
+    return any(x[0] == y[0] and abs(x[1] - y[1]) <= 1 for x in pa for y in pb)
+def _un_part(r): return (r.get('sources') or '')[:5]
+def _un_d(s):
+    """ISO prefix -> datetime.date (month -> 1st)"""
+    try:
+        if len(s) >= 10: return datetime.date(int(s[:4]), int(s[5:7]), int(s[8:10]))
+        if len(s) == 7: return datetime.date(int(s[:4]), int(s[5:7]), 1)
+        if len(s) == 4: return datetime.date(int(s), 1, 1)
+    except ValueError: return None
+    return None
+def _un_iso(y, m, d):
+    if d:
+        try: datetime.date(y, m, d)
+        except ValueError: return None
+        return f'{y:04d}-{m:02d}-{d:02d}'
+    return f'{y:04d}-{m:02d}'
+_UN_JUNK = re.compile(r'^\W*(?:\[text lost\]|and|then|thence|there|etc|ditto|do|same|\d+)\W*$', re.I)
+_UN_NOTE = re.compile(r'\bsee\b|\bhistory\b|never served|composed of|composition|which see|consisted of|designation', re.I)
+_UN_ATT = re.compile(r'^\W*(?:Attached|Att\.|Assigned|Assd\.|Unattached|Unassigned|From\b|No change|Attd)', re.I)
+UN_STAT = collections.Counter(); UN_DEC = {}
+_UN_FIXED = [(r'surrender of lee', '1865-04-09', ''), (r'surrender of johnston', '1865-04-26', ''), (r'mine explosion', '1864-07-30', ''),
+             (r"grant's central mississippi campaign", '1862-11-02', '1863-01-10'), (r'pursuit (?:of lee )?to appomattox', '1865-04-03', '1865-04-09'),
+             (r'griswoldsville', '1864-11-22', ''), (r'campaign from the rapidan|rapidan campaign', '1864-05-03', '1864-06-15'),
+             (r'red river campaign', '1864-03-10', '1864-05-22'), (r'gettysburg campaign', '1863-06-11', '1863-07-24'), (r'maryland campaign', '1862-09-06', '1862-09-22'),
+             (r'^battle of resaca', '1864-05-14', '1864-05-15'), (r"mud march|burnside's second campaign", '1863-01-20', '1863-01-24'), (r'^battle of antietam', '1862-09-16', '1862-09-17'),
+             (r'^battle of cedar creek', '1864-10-19', ''), (r'grand review', '1865-05-23', '1865-05-24')]
+_UN_XREF = re.compile(r'^\W*\(?\s*(?:See|For (?:further )?(?:service|history),? see)\b[^.;]{0,80}\.?\s*\)?\.?\s*$', re.I)
+_UN_NOINF = re.compile(r'^\W*(?:Org\.|Orgs\.|Organized|Originally|The nucleus|Formerly|Failed|Not organized|Called into|Sometimes designated)', re.I)
+_UN_CONT = {'moved', 'march', 'duty', 'garrison', 'guard', 'picket', 'operations', 'expedition', 'surrender', 'campaign', 'pursuit', 'occupation', 'scout'}
+def _un_curprec(r):
+    if r.get('_cur') and r['date_start'] and not r['date_precision']:
+        r['date_precision'] = 'day' if len(r['date_start']) >= 10 else 'month' if len(r['date_start']) == 7 else 'year'
+        log('U.unit_service.curated_date_precision_set')
+for r in T['unit_service']: _un_curprec(r)
+LOG['U.unit_service.undated_before'] = sum(1 for r in T['unit_service'] if not r['date_start'])
+_unbyu = collections.defaultdict(list)
+for i_, r in enumerate(T['unit_service']): r['_i'] = i_; _unbyu[r['unit_id']].append(r)
+_ungone = set(); _untouched = set()
+def _un_fold(r, tgts, why):
+    for q in tgts:
+        q['sources'] = srcjoin(q['sources'], r['sources'])
+        if not q.get('location_ids') and r.get('location_ids'): q['location_ids'] = r['location_ids']
+        if not q.get('event_id') and r.get('event_id'): q['event_id'], q['event_name'] = r['event_id'], r['event_name']
+    UN_DEC[r['row_id']] = 'merged:' + why + '->' + tgts[0]['row_id']
+    _ungone.add(r['_i']); log('U.unit_service.merged.' + why); UN_STAT['merged'] += 1
+    sample('U.unit_service.merged.' + why, [r['row_id'], r['unit_id'], r['text'][:70], tgts[0]['row_id'], tgts[0]['date_start']], 20)
+def _un_dup(r, rows):
+    k = _un_key(r['text'])
+    if not k: return None
+    dated = [q for q in rows if q['date_start'] and q['_i'] not in _ungone and q is not r]
+    hit = [q for q in dated if _un_key(q['text']) == k and _un_near(q['sources'], r['sources'])]
+    if r['date_start']: hit = [q for q in hit if q['date_start'][:7] == r['date_start'][:7]]
+    if hit: return hit, 'same_text'
+    if r['date_start']: return None
+    j_ = rows.index(r)
+    adj = [q for q in rows[max(0, j_ - 1):j_ + 2] if q in dated]
+    if len(k) >= 8:
+        hit = [q for q in adj if _un_key(q['text']).startswith(k) or (len(k) >= 14 and k in _un_key(q['text']))]
+        if hit: return hit[:1], 'adjacent_fragment'
+    hit = [q for q in dated if q.get('text_raw') and _un_key(q['text_raw']) == k and _un_near(q['sources'], r['sources'])]
+    if hit: return hit, 'split_sentence'
+    if len(k) >= 20:
+        p_, n_ = _un_ctx(rows, r)
+        lo_, hi_ = (p_['date_start'][:7] if p_ else ''), (n_['date_start'][:7] if n_ else '9999')
+        dated = [q for q in dated if lo_ <= q['date_start'][:7] <= hi_]   # a same-worded move elsewhere in the history is another event
+        hit = [q for q in dated if k in _un_key(q['text']) and _un_near(q['sources'], r['sources'])]
+        if len(hit) == 1: return hit, 'contained'
+        hit = [q for q in dated if q.get('text_raw') and k in _un_key(q['text_raw']) and _un_near(q['sources'], r['sources'])]
+        if hit and len({q['text_raw'] for q in hit}) == 1:
+            # the piece must be covered by one of the parts (else it is a part the split did not date: leave it to U3/U4)
+            cov = [q for q in hit if k in _un_key(q['text']) or _un_key(q['text']) in k]
+            if cov: return cov[:1], 'contained'
+    return None
+def _un_ctx(rows, r):
+    """(previous dated row, next dated row) by seq among the unit's rows"""
+    j = rows.index(r); p = n = None; pt = _un_part(r)
+    rows = [q for q in rows[:j] if _un_part(q) == pt] + [r] + [q for q in rows[j + 1:] if _un_part(q) == pt]; j = rows.index(r)
+    for q in reversed(rows[:j]):
+        if q['date_start'] and q['_i'] not in _ungone and q['date_precision'] != 'inferred': p = q; break
+    for q in rows[j + 1:]:
+        if q['date_start'] and q['_i'] not in _ungone and q['date_precision'] != 'inferred': n = q; break
+    return p, n
+def _un_parse(r, rows):
+    """U3: (date_start, date_end, precision, note) or None"""
+    txt = r['text'] or ''
+    ms = _sdates(txt)
+    if not ms: return None
+    st_ = [m for m, k in ms if k == 'start']; tl_ = [m for m, k in ms if k == 'till']
+    p, n = _un_ctx(rows, r)
+    def year_for(mo, dy, ycol):
+        if ycol: return _syr(ycol), 'written'
+        ref = p and _un_d(p['date_end'] or p['date_start'])
+        if not ref: ref = n and _un_d(n['date_start'])
+        if not ref: return None, 'no_ref'
+        y = ref.year
+        try: c = datetime.date(y, mo, dy or 1)
+        except ValueError: c = datetime.date(y, mo, 28)
+        if p and (c - ref).days < -60: y += 1
+        elif not p and (c - ref).days > 45: y -= 1
+        try: c = datetime.date(y, mo, dy or 1)
+        except ValueError: c = datetime.date(y, mo, 28)
+        if n and p:
+            nd = _un_d(n['date_start'])
+            if nd and (c - nd).days > 45: return None, 'conflict'
+        return y, 'context'
+    ds = de = ''; prec = ''
+    if st_:
+        m = st_[0]; mo = _mnum(m.group(1)); dy = int(m.group(2)) if m.group(2) else None
+        y, how = year_for(mo, dy, m.group(5))
+        if not y: return ('', '', '', how)
+        ds = _un_iso(y, mo, dy); prec = 'day' if dy else 'month'
+        if m.group(4) and dy:
+            em = _mnum(m.group(3)) if m.group(3) else mo
+            ey = y + (1 if em < mo else 0)
+            de = _un_iso(ey, em, int(m.group(4))) or ''
+        if not ds: return ('', '', '', 'bad_day')
+        later = [x for x in tl_ if x.start() > m.start()]
+        if later and not de:
+            x = later[0]; emo = _mnum(x.group(1)); edy = int(x.group(2)) if x.group(2) else None
+            ey = _syr(x.group(5)) or (y + (1 if (emo, edy or 1) < (mo, dy or 1) else 0))
+            de = _un_iso(ey, emo, edy) or ''
+        return (ds, de, prec, how)
+    x = tl_[0]; emo = _mnum(x.group(1)); edy = int(x.group(2)) if x.group(2) else None
+    y, how = year_for(emo, edy, x.group(5))
+    if not y: return None
+    return ('', _un_iso(y, emo, edy) or '', '', 'till_' + how)
+for u_, rows in _unbyu.items():
+    rows.sort(key=lambda q: (int(q['seq']) if (q.get('seq') or '').isdigit() else 10**6, q['_i']))
+    for r in rows:
+        if r['date_start'] or r['_i'] in _ungone: continue
+        if r.get('_cur'): log('U.unit_service.left_undated.curated'); r['_ucur'] = 1; continue
+        t_ = (r['text'] or '').strip()
+        if not re.search(r'[A-Za-z]{3}', t_) or _UN_JUNK.match(t_) or _UN_XREF.match(t_) or re.fullmatch(r'\W*(?:Moved(?: to)?|Action at|Mustered out:?|Organized and mustered in:?|\[(?:gap|text \w+)\][\s\d,-]*)\W*', t_, re.I):
+            _ungone.add(r['_i']); UN_DEC[r['row_id']] = 'dropped:junk'; log('U.unit_service.dropped_junk'); UN_STAT['dropped'] += 1
+            sample('U.unit_service.dropped_junk', [r['row_id'], r['unit_id'], t_], 30); continue
+        d_ = _un_dup(r, rows)
+        if d_: _un_fold(r, *d_); continue
+        fx_ = next(((a, b) for pat, a, b in _UN_FIXED if re.search(pat, t_, re.I) and len(t_) < 90), None)
+        pr = (fx_[0], fx_[1], 'day', 'known_event') if fx_ else _un_parse(r, rows)
+        if pr and pr[0]:
+            r['date_start'] = pr[0]
+            if pr[1] and (not r['date_end'] or r['date_end'] < pr[0]): r['date_end'] = pr[1]
+            if r['date_end'] and r['date_end'] < r['date_start']: r['date_end'] = ''
+            r['date_precision'] = pr[2]; r['_und'] = 1; log('U.unit_service.dated.' + pr[3]); UN_STAT['dated'] += 1
+            sample('U.unit_service.dated.' + pr[3], [r['row_id'], r['unit_id'], r['text'][:90], r['date_start'], r['date_end']], 25)
+            d_ = _un_dup(r, rows)
+            if d_: _un_fold(r, *d_)
+            continue
+        if pr and not pr[0] and pr[1] and not r['date_end']:
+            r['date_end'] = pr[1]; log('U.unit_service.till_date_end_set')
+        elif pr and not pr[0] and pr[3] in ('conflict', 'no_ref', 'bad_day'):
+            log('U.unit_service.date_unresolved.' + pr[3]); sample('U.unit_service.date_unresolved', [r['row_id'], r['unit_id'], r['text'][:90]], 40)
+    # U4 inference (second pass so U3 dates are available as neighbours)
+    for r in rows:
+        if r['date_start'] or r['_i'] in _ungone or r.get('_ucur'): continue
+        if _UN_NOINF.match(r['text'] or ''): log('U.unit_service.left_undated.background'); continue
+        if _UN_ATT.match(r['text'] or '') or _UN_NOTE.search(r['text'] or '') or r['service_type'] == 'attachment_note': log('U.unit_service.left_undated.attachment'); continue
+        p, n = _un_ctx(rows, r)
+        if r['date_end'] and (not p or not n or (p['date_end'] or p['date_start'])[:len(r['date_end'])] > r['date_end']):
+            # U4b a 'till <date>' row with no usable neighbour pair: the unit's latest dated row (any Part) not after its end
+            ed = _un_d(r['date_end']); best = None
+            for q in rows:
+                if not q['date_start'] or q['_i'] in _ungone or q['date_precision'] == 'inferred' or q is r: continue
+                for c in (q['date_end'], q['date_start']):
+                    cd = c and _un_d(c)
+                    if cd and ed and cd < ed and (ed - cd).days <= 400 and c[:len(r['date_end'])] < r['date_end'] and (not p or cd >= (_un_d(p['date_start']) or cd)) and (best is None or cd > best[0]): best = (cd, c)
+            if best:
+                r['date_start'] = best[1]; r['date_precision'] = 'inferred'; r['_und'] = 1; log('U.unit_service.inferred_before_till'); UN_STAT['inferred'] += 1
+                sample('U.unit_service.inferred_before_till', [r['row_id'], r['unit_id'], r['text'][:80], best[1], r['date_end']], 25)
+            else: log('U.unit_service.left_undated.till_no_start')
+            continue
+        if p and not n and r['date_end'] and (p['date_end'] or p['date_start'])[:len(r['date_end'])] >= r['date_end']: log('U.unit_service.left_undated.after_own_end'); continue
+        if p and not n and p['service_type'] not in ('mustered_out', 'discharged', 'consolidated') and r['service_type'] in _UN_CONT and not re.search(r'\(|\bsee\b|transferred|designation|text (?:lost|missing)', r['text'] or '', re.I) and _un_part(p) == _un_part(r):
+            r['date_start'] = p['date_end'] or p['date_start']; r['date_precision'] = 'inferred'; r['_und'] = 1
+            log('U.unit_service.inferred_after_last'); UN_STAT['inferred'] += 1
+            sample('U.unit_service.inferred_after_last', [r['row_id'], r['unit_id'], r['text'][:80], r['date_start'], p['text'][:40]], 25); continue
+        if not p or not n: log('U.unit_service.left_undated.no_neighbours'); continue
+        if _un_part(p) != _un_part(r) or _un_part(n) != _un_part(r): log('U.unit_service.left_undated.other_part'); continue
+        if p['service_type'] in ('mustered_out', 'discharged'): log('U.unit_service.left_undated.after_muster_out'); continue
+        j_ = rows.index(r)   # the latest date among all earlier rows of the Part, not only the nearest dated one
+        c = max(((q['date_end'] or q['date_start']) for q in rows[:j_] if q['date_start'] and q['_i'] not in _ungone and _un_part(q) == _un_part(r) and q['date_precision'] != 'inferred'), default=p['date_end'] or p['date_start'])
+        cd, pd, nd = _un_d(c), _un_d(p['date_start']), _un_d(n['date_start'])
+        if not (cd and pd and nd) or (nd - pd).days > 400: log('U.unit_service.left_undated.wide_gap'); continue
+        if c[:len(n['date_start'])] > n['date_start'] or cd > nd: log('U.unit_service.left_undated.order'); continue
+        if r['date_end'] and c[:len(r['date_end'])] >= r['date_end']: log('U.unit_service.left_undated.after_own_end'); continue
+        r['date_start'] = c; r['date_precision'] = 'inferred'; r['_und'] = 1; log('U.unit_service.inferred'); UN_STAT['inferred'] += 1
+        sample('U.unit_service.inferred', [r['row_id'], r['unit_id'], r['text'][:80], c, p['text'][:40], n['date_start']], 25)
+_untouched |= {r['unit_id'] for r in T['unit_service'] if r['_i'] in _ungone or r.get('_und')}
+T['unit_service'] = [r for r in T['unit_service'] if r['_i'] not in _ungone]
+for r in T['unit_service']: r.pop('_i', None); r.pop('_und', None); r.pop('_ucur', None)
+LOG['U.unit_service.undated_after'] = sum(1 for r in T['unit_service'] if not r['date_start'])
+for k_, v_ in UN_STAT.items(): LOG['U.unit_service.total.' + k_] = v_
+_unb = collections.defaultdict(list)
+for i_, r in enumerate(T['unit_service']): _unb[r['unit_id']].append((int(r['seq']) if (r.get('seq') or '').isdigit() else 10**6, i_, r))
+for u_, rows in _unb.items():
+    if u_ not in _untouched: continue
+    rows.sort(key=lambda x: (x[0], x[1])); eff = ''; keyed = []
+    for o, i_, r in rows:
+        if r['date_start']: eff = r['date_start']
+        keyed.append(((r['date_start'] or eff), o, i_, r))
+    keyed.sort(key=lambda x: (x[0], x[1], x[2]))
+    for n_, (_, _, _, r) in enumerate(keyed, 1):
+        if r['seq'] != str(n_): r['seq'] = str(n_); log('U.unit_service.seq_renumbered')
 
 def _ws(v):
     if not v: return v

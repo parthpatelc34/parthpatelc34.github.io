@@ -93,6 +93,7 @@ E03ac4c2b5b,E234ce31b62,component_of,date_containment,low
 E03ac4c2b5b,E78de3e0813,in_campaign,campaign_list,medium
 E03cab57ba0,E01771383bf,in_campaign,curated,high
 E03e3426b13,E1dd7f5e68e,in_campaign,campaign_list,high
+E03ea577345,E66d378f7d6,in_campaign,campaign_list,high
 E03f9e33b5b,E182ff16085,in_campaign,campaign_list,medium
 E040739d281,Eba7b3b972d,in_operation,name,high
 E040739d281,Eec6924b559,in_campaign,campaign_list,high
@@ -142,6 +143,7 @@ E05967de774,Ef9b88cd492,component_of,date_containment,low
 E05a97fd8e5,E76811c005e,in_campaign,curated,high
 E05ae28e9fe,E2c895967d9,in_campaign,campaign_list,medium
 E05ae28e9fe,E4326c11842,component_of,date_containment,low
+E05ae28e9fe,E5fb1b02355,component_of,date_containment,low
 E05b5ba4ea7,E036ae13bce,in_campaign,campaign_list,high
 E05c5c9eed9,E2d2bd23bd8,in_campaign,curated,high
 E05cd09ebba,E8f5d165331,in_campaign,campaign_list,high
@@ -396,6 +398,7 @@ E1018d53b4d,E9d3c3c8c73,in_campaign,campaign_list,high
 E101f4be8e0,E4079937f95,in_campaign,campaign_list,high
 E102232e52f,E6efa55a65e,component_of,date_containment,low
 E102232e52f,Ea0527a169c,component_of,date_containment,low
+E102232e52f,Eaa0700204a,component_of,date_containment,low
 E102232e52f,Ee0724d7cd2,in_campaign,campaign_list,high
 E10452ee7e0,Eec6924b559,in_campaign,campaign_list,high
 E10517ce318,Ee92f7155e8,in_campaign,curated,high
@@ -406,6 +409,7 @@ E10878bbcba,E03948ddcd2,in_operation,name,high
 E108a91e781,Ed212a0aae2,in_campaign,campaign_list,high
 E109cdb4827,Eefbf916c20,in_campaign,campaign_list,high
 E10a2b84040,Eeaf62e2d61,in_campaign,campaign_list,high
+E10ca688648,E66d378f7d6,in_campaign,campaign_list,medium
 E10ce50f38d,E251454e8c3,component_of,date_containment,low
 E10ce50f38d,E59987d3dfc,in_campaign,campaign_list,high
 E10d1276d4a,Eb5d6cf700a,in_campaign,campaign_list,high
@@ -481,6 +485,9 @@ E1368cf7f55,E623fe4ffa9,in_campaign,campaign_list,high
 E136f45bf34,Eeaf62e2d61,in_campaign,curated,high
 E1375ee5f62,E66d378f7d6,in_campaign,campaign_list,medium
 E137fc34f3d,E042ef7dfc5,in_campaign,curated,high
+E1381cdb2ef,E2820599594,component_of,date_containment,low
+E1381cdb2ef,E677bf2a87a,in_campaign,campaign_list,medium
+E1381cdb2ef,E7adbe033d8,component_of,date_containment,low
 E1387c31131,Ee0c8ce95f1,in_operation,name,high
 E13b63493d5,E176ef4b2f0,component_of,date_containment,low
 E13b63493d5,E65e7c9c462,in_campaign,curated,high
@@ -512,7 +519,6 @@ E14ad66b05d,Ed212a0aae2,in_campaign,campaign_list,high
 E14b408d0a7,Ea9588296d4,component_of,date_containment,low
 E14b408d0a7,Eefbf916c20,in_campaign,campaign_list,high
 E14ba3878fa,E8f5d165331,in_campaign,campaign_list,medium
-E14c0e834f7,E49a7db93fa,component_of,date_containment,low
 E14c0e834f7,E56be40c6f9,in_campaign,campaign_list,high
 E14c0e834f7,Ee4e0610f85,component_of,date_containment,low
 E14c3306d12,E9d3c3c8c73,in_campaign,campaign_list,medium
@@ -718,6 +724,7 @@ E1c3b6843a1,E66d378f7d6,in_campaign,campaign_list,medium
 E1c3b6843a1,E730f890641,component_of,date_containment,low
 E1c3b6843a1,E8105052d00,component_of,date_containment,low
 E1c3b6843a1,Ebfe2979d51,component_of,date_containment,low
+E1c3ca93ffa,E66d378f7d6,in_campaign,campaign_list,medium
 E1c40cc741c,Ec26b6a0dfb,in_campaign,curated,high
 E1c4f4ce3ea,E298d7346e1,in_campaign,campaign_list,high
 E1c50b6fce8,E9d3c3c8c73,in_campaign,campaign_list,high
@@ -739,9 +746,10 @@ E1cb085718a,Eb17820df6b,in_campaign,campaign_list,high
 E1cbb93e86a,E3ae11194e6,in_campaign,curated,high
 E1cbd45b427,E68b34ed7f9,in_campaign,campaign_list,high
 E1cbd45b427,E94ec480011,component_of,date_containment,low
-E1cefc7f2a0,E49a7db93fa,component_of,name,high
 E1cefc7f2a0,E56be40c6f9,in_campaign,campaign_list,medium
+E1cefc7f2a0,Ecd772ef058,component_of,name,high
 E1d0a6bf09b,Ef3af27ae2f,in_campaign,campaign_list,medium
+E1d0c75e663,E623fe4ffa9,in_campaign,campaign_list,medium
 E1d0eb68a45,E94e95d4b5b,in_campaign,curated,high
 E1d46dbcbca,E588e1225c6,in_campaign,campaign_list,medium
 E1d583b557e,E6f794ad58e,in_campaign,campaign_list,medium
@@ -916,7 +924,6 @@ E234ce31b62,E78de3e0813,in_campaign,campaign_list,high
 E23575f1872,E55ef4fdf77,in_campaign,campaign_list,medium
 E237277bc51,E68b34ed7f9,in_campaign,campaign_list,high
 E237277bc51,E7fd150d839,component_of,date_containment,low
-E237277bc51,E8820cb8e19,component_of,date_containment,low
 E237277bc51,Ee0e1b35594,component_of,date_containment,low
 E237989eefd,Eefbf916c20,in_campaign,campaign_list,high
 E2390f96924,Ee9f9440e8c,in_campaign,curated,high
@@ -956,7 +963,6 @@ E255641848d,Ef9b88cd492,component_of,date_containment,low
 E256245e8b4,E1dd7f5e68e,in_campaign,curated,high
 E2564afba58,Ec8a8c800c6,in_operation,name,high
 E256f44d0fc,Efea45e1e9d,in_campaign,curated,high
-E2594f1703d,E49a7db93fa,component_of,date_containment,low
 E2594f1703d,E56be40c6f9,in_campaign,campaign_list,high
 E2594f1703d,Ee4e0610f85,component_of,date_containment,low
 E25b6a2f56e,E778040daf7,component_of,date_containment,low
@@ -982,8 +988,8 @@ E263ffda803,Edf160e5982,in_operation,name,high
 E2650336219,E0a6211760f,in_campaign,curated,high
 E2655563f39,Ee7b45ad5c1,in_campaign,campaign_list,high
 E266cf1c098,E9d3c3c8c73,in_campaign,campaign_list,high
-E268affc576,E49a7db93fa,component_of,date_containment,low
 E268affc576,E56be40c6f9,in_campaign,campaign_list,medium
+E268affc576,Ecd772ef058,component_of,date_containment,low
 E268c5b61c8,E27dabccc96,in_operation,name,medium
 E268c5b61c8,Eaf8bc8d991,in_operation,name,medium
 E26a0884ddb,E585ed0f90a,in_operation,name,high
@@ -1090,7 +1096,6 @@ E2a4ddacd1d,E78de3e0813,in_campaign,campaign_list,medium
 E2a5570f18a,E9d3c3c8c73,in_campaign,campaign_list,high
 E2a5ae42d35,E6f794ad58e,in_campaign,campaign_list,high
 E2a8387924b,E2c895967d9,in_campaign,campaign_list,medium
-E2a8387924b,E77e207d7db,component_of,date_containment,low
 E2aa8403ef5,E623fe4ffa9,in_campaign,campaign_list,high
 E2aad760a4c,E5e91b851b3,component_of,date_containment,low
 E2aad760a4c,E677bf2a87a,in_campaign,campaign_list,high
@@ -1120,7 +1125,6 @@ E2bae32acd7,E7d3aeca5a8,component_of,date_containment,low
 E2bae32acd7,Ec5e87f5648,in_campaign,campaign_list,medium
 E2bbf74ca38,Ea015f2a354,in_campaign,curated,high
 E2bc45e261a,E3b6bde72d1,component_of,date_containment,low
-E2bc45e261a,E3efc67e166,component_of,date_containment,low
 E2bc45e261a,E66d378f7d6,in_campaign,campaign_list,high
 E2bd37af57d,E677bf2a87a,in_campaign,campaign_list,high
 E2bd37af57d,E7680522cfc,component_of,date_containment,low
@@ -1135,6 +1139,7 @@ E2c42c4300b,E66d378f7d6,in_campaign,campaign_list,medium
 E2c42c4300b,Edeb64f22c3,component_of,date_containment,low
 E2c45ad6442,E6efa55a65e,component_of,date_containment,low
 E2c45ad6442,Ea0527a169c,component_of,date_containment,low
+E2c45ad6442,Eaa0700204a,component_of,date_containment,low
 E2c45ad6442,Ee0724d7cd2,in_campaign,campaign_list,high
 E2c4b299d01,E9d3c3c8c73,in_campaign,campaign_list,high
 E2c4c00d8f2,E66d378f7d6,in_campaign,campaign_list,medium
@@ -1147,7 +1152,6 @@ E2d4994c22e,Ecd4ad676eb,in_campaign,campaign_list,medium
 E2d64ee02c7,E2d2bd23bd8,in_campaign,curated,high
 E2d6546691e,E6348635692,in_campaign,campaign_list,medium
 E2d6546691e,E6d1d0fadc5,component_of,date_containment,low
-E2d6546691e,Ea2c0013edd,component_of,date_containment,low
 E2d6546691e,Ea30229b498,component_of,date_containment,low
 E2d6546691e,Ec16d5ecc82,component_of,date_containment,low
 E2d86373a31,E3a6b4795d8,in_campaign,curated,high
@@ -1177,7 +1181,6 @@ E2e87676d87,Efea45e1e9d,in_campaign,curated,high
 E2e9f0b0208,E4079937f95,in_campaign,campaign_list,high
 E2ea213caa0,E9552b42956,in_campaign,curated,high
 E2ea93f24b6,E2c895967d9,in_campaign,campaign_list,medium
-E2ea93f24b6,E77e207d7db,component_of,date_containment,low
 E2ecfb52a8c,E176ef4b2f0,component_of,date_containment,low
 E2ecfb52a8c,E65e7c9c462,in_campaign,campaign_list,high
 E2f0a50c10d,Ee7b45ad5c1,in_campaign,campaign_list,high
@@ -1265,7 +1268,6 @@ E32fe5545b9,E9d3c3c8c73,in_campaign,campaign_list,high
 E32ffd7817c,E623fe4ffa9,in_campaign,campaign_list,high
 E3300f214f6,E298d7346e1,in_campaign,campaign_list,high
 E33038b7655,E2c895967d9,in_campaign,campaign_list,medium
-E33038b7655,E77e207d7db,component_of,date_containment,low
 E33460c1df0,E68b34ed7f9,in_campaign,campaign_list,high
 E335b9c0331,E6489e7d985,in_campaign,curated,high
 E3360db678e,E588befaf76,in_campaign,curated,high
@@ -1486,9 +1488,9 @@ E3baad0c9b7,E7b443a1e27,in_campaign,campaign_list,high
 E3be97346ca,E56be40c6f9,in_campaign,campaign_list,high
 E3bfbde5948,E786ae8d47e,in_campaign,campaign_list,high
 E3c0a7173c1,E2c895967d9,in_campaign,campaign_list,high
-E3c0a7173c1,E77e207d7db,component_of,name,high
 E3c1dee2a7c,E2c895967d9,in_campaign,campaign_list,medium
 E3c1dee2a7c,E4326c11842,component_of,date_containment,low
+E3c1dee2a7c,E5fb1b02355,component_of,date_containment,low
 E3c24ae8902,Eaf598bd0de,in_campaign,campaign_list,medium
 E3c3799b726,Ea51950b9e4,in_operation,name,high
 E3c3d28e620,E9d3c3c8c73,in_campaign,campaign_list,medium
@@ -1522,8 +1524,8 @@ E3d37d638df,Ec04fe5a259,component_of,date_containment,low
 E3d37d638df,Ec5e87f5648,in_campaign,campaign_list,high
 E3d3c02c719,E9d3c3c8c73,in_campaign,campaign_list,high
 E3d3c02c719,Ed9e8a67495,component_of,date_containment,low
-E3d3cf10cfe,E49a7db93fa,component_of,date_containment,low
 E3d3cf10cfe,E56be40c6f9,in_campaign,campaign_list,high
+E3d3cf10cfe,Ecd772ef058,component_of,date_containment,low
 E3d3cf10cfe,Ee4e0610f85,component_of,date_containment,low
 E3d3ea56825,E94e95d4b5b,in_campaign,campaign_list,high
 E3d434b067c,Eb1a683f855,in_campaign,campaign_list,medium
@@ -1562,7 +1564,6 @@ E3ec16d363a,Efa9261a97b,component_of,date_containment,low
 E3ec485664a,Ea0b4b53d73,in_campaign,campaign_list,medium
 E3ed762cc70,E66d378f7d6,in_campaign,campaign_list,high
 E3ee626d9a2,E66d378f7d6,in_campaign,campaign_list,high
-E3efc67e166,E66d378f7d6,in_campaign,campaign_list,high
 E3f0b19db0e,E992095b6b8,in_campaign,campaign_list,medium
 E3f1b04f926,E2619c2f45b,component_of,date_containment,low
 E3f1b04f926,E7d3aeca5a8,component_of,date_containment,low
@@ -1644,6 +1645,7 @@ E4239d5b408,Eb0f914b2da,in_campaign,campaign_list,high
 E423a9f67a1,E8f5d165331,in_campaign,curated,high
 E42556078ac,E6efa55a65e,component_of,name,high
 E42556078ac,Ea0527a169c,component_of,date_containment,low
+E42556078ac,Eaa0700204a,component_of,date_containment,low
 E42556078ac,Ee0724d7cd2,in_campaign,campaign_list,high
 E425862b95a,Eb17820df6b,in_campaign,campaign_list,medium
 E425e20fbe0,E3b6bde72d1,component_of,date_containment,low
@@ -1725,8 +1727,8 @@ E4579a973af,E677bf2a87a,in_campaign,campaign_list,high
 E4579a973af,E6cbbd188b3,component_of,date_containment,low
 E45a3113c28,Efea45e1e9d,in_campaign,curated,high
 E45a36a699a,E992095b6b8,in_campaign,campaign_list,high
-E45a7698404,E49a7db93fa,component_of,date_containment,low
 E45a7698404,E56be40c6f9,in_campaign,campaign_list,high
+E45a7698404,Ecd772ef058,component_of,date_containment,low
 E45ca81d3ef,E677bf2a87a,in_campaign,campaign_list,high
 E45d3c7cd1e,E68b34ed7f9,in_campaign,campaign_list,medium
 E45d3c7cd1e,E7ca537ba5e,component_of,date_containment,low
@@ -1793,6 +1795,7 @@ E4814e83e51,Eefbf916c20,in_campaign,campaign_list,high
 E48163cce36,E20cfab439b,in_operation,name,high
 E48377f882e,E2c895967d9,in_campaign,campaign_list,high
 E48377f882e,E4326c11842,component_of,date_containment,low
+E48377f882e,E5fb1b02355,component_of,date_containment,low
 E4839d0853f,E55ef4fdf77,in_campaign,campaign_list,medium
 E4846cbfc83,E8f5d165331,in_campaign,curated,high
 E4854e2fed2,E7d3aeca5a8,component_of,date_containment,low
@@ -1819,7 +1822,6 @@ E490ea3804c,E623fe4ffa9,in_campaign,campaign_list,high
 E491f555b08,E9552b42956,in_campaign,curated,high
 E49375d524c,E7c1a14602b,in_campaign,curated,high
 E49416317de,E677bf2a87a,in_campaign,campaign_list,high
-E49463fc279,E49a7db93fa,component_of,date_containment,low
 E49463fc279,E56be40c6f9,in_campaign,campaign_list,high
 E49463fc279,Ee4e0610f85,component_of,date_containment,low
 E4948b1f9e1,E9d3c3c8c73,in_campaign,campaign_list,medium
@@ -1835,7 +1837,6 @@ E4964326f4e,Ed716346f0b,component_of,date_containment,low
 E497bcaa1f0,E677bf2a87a,in_campaign,campaign_list,medium
 E497bcaa1f0,Ef9b88cd492,component_of,date_containment,low
 E49a27eb7ae,Eefbf916c20,in_campaign,campaign_list,high
-E49a7db93fa,E56be40c6f9,in_campaign,campaign_list,medium
 E49bcc1d87f,Eefbf916c20,in_campaign,campaign_list,high
 E49beb12f6d,E56be40c6f9,in_campaign,campaign_list,high
 E49cbea654d,E042ef7dfc5,in_campaign,campaign_list,high
@@ -1938,6 +1939,7 @@ E4cb2953b05,E66d378f7d6,in_campaign,campaign_list,medium
 E4cb2953b05,Eb6d94a16ab,component_of,date_containment,low
 E4ce5d125bd,E4223eb1130,component_of,date_containment,low
 E4ce5d125bd,Ea0527a169c,component_of,date_containment,low
+E4ce5d125bd,Eaa0700204a,component_of,date_containment,low
 E4ce5d125bd,Ee0724d7cd2,in_campaign,campaign_list,high
 E4ce6feb3ae,E1146bd0a6e,component_of,date_containment,low
 E4ce6feb3ae,E4a378d3fd7,component_of,date_containment,low
@@ -2093,12 +2095,10 @@ E53099a8ecd,E677bf2a87a,in_campaign,campaign_list,high
 E5323811f94,E064b39417f,component_of,date_containment,low
 E5323811f94,E298d7346e1,in_campaign,campaign_list,high
 E53373b976b,E6235a4fd9d,in_operation,name,high
-E53427377dc,E49a7db93fa,component_of,date_containment,low
 E53427377dc,E56be40c6f9,in_campaign,campaign_list,medium
 E53427377dc,Ee4e0610f85,component_of,date_containment,low
 E5345b8db89,Eaf598bd0de,in_campaign,campaign_list,high
 E5356afbd3a,E3b6bde72d1,component_of,date_containment,low
-E5356afbd3a,E3efc67e166,component_of,date_containment,low
 E5356afbd3a,E66d378f7d6,in_campaign,campaign_list,medium
 E53638a2a83,E677bf2a87a,in_campaign,campaign_list,high
 E53638a2a83,Ec3fcb94438,component_of,date_containment,low
@@ -2125,7 +2125,6 @@ E54e3d2aadb,E246bb1ec81,component_of,date_containment,low
 E54e3d2aadb,Ed012b67485,in_campaign,campaign_list,high
 E54e476dc1a,E2caa4b286e,in_operation,name,high
 E54e5f6864a,E3b6bde72d1,component_of,date_containment,low
-E54e5f6864a,E3efc67e166,component_of,date_containment,low
 E54e5f6864a,E66d378f7d6,in_campaign,campaign_list,medium
 E55007a2bd3,Ea9588296d4,component_of,date_containment,low
 E55007a2bd3,Eefbf916c20,in_campaign,campaign_list,high
@@ -2275,7 +2274,6 @@ E5adaef98fb,E001f345d6b,in_campaign,campaign_list,high
 E5aed5e161a,E536c52e532,component_of,date_containment,low
 E5aed5e161a,E6348635692,in_campaign,campaign_list,high
 E5aed5e161a,E6d1d0fadc5,component_of,date_containment,low
-E5aed5e161a,Ea2c0013edd,component_of,date_containment,low
 E5aed5e161a,Ea30229b498,component_of,date_containment,low
 E5aef6c48ba,E623fe4ffa9,in_campaign,campaign_list,high
 E5b0a72c5cf,E4eb2448c2c,in_campaign,campaign_list,high
@@ -2338,7 +2336,6 @@ E5d3f527288,E176ef4b2f0,component_of,date_containment,low
 E5d3f527288,E65e7c9c462,in_campaign,curated,high
 E5d426b1cad,E6348635692,in_campaign,campaign_list,high
 E5d426b1cad,E6d1d0fadc5,component_of,date_containment,low
-E5d426b1cad,Ea2c0013edd,component_of,date_containment,low
 E5d426b1cad,Ea30229b498,component_of,date_containment,low
 E5d426b1cad,Ec16d5ecc82,component_of,date_containment,low
 E5d45710a47,Eefbf916c20,in_campaign,campaign_list,high
@@ -2384,6 +2381,7 @@ E5f36d587d0,E4079937f95,in_campaign,campaign_list,high
 E5f5580a577,E7b443a1e27,in_campaign,campaign_list,high
 E5f582efd92,E6efa55a65e,component_of,date_containment,low
 E5f582efd92,Ea0527a169c,component_of,date_containment,low
+E5f582efd92,Eaa0700204a,component_of,date_containment,low
 E5f582efd92,Ee0724d7cd2,in_campaign,campaign_list,high
 E5f59752d78,E7b443a1e27,in_campaign,campaign_list,high
 E5f69cb731a,E5810fb2274,component_of,date_containment,low
@@ -2394,6 +2392,7 @@ E5f69cb731a,Ef95c1d2da0,component_of,date_containment,low
 E5f81024cda,Ee9f9440e8c,in_campaign,campaign_list,high
 E5f81da55a7,E2d2bd23bd8,in_campaign,campaign_list,medium
 E5f8f7fbc66,E66d378f7d6,in_campaign,campaign_list,high
+E5fb1b02355,E2c895967d9,in_campaign,campaign_list,medium
 E5fb45daad9,Ecd4ad676eb,in_campaign,campaign_list,high
 E5fd28674e2,E2c895967d9,in_campaign,campaign_list,medium
 E5fd28674e2,E7dd5cccdbc,component_of,date_containment,low
@@ -2535,8 +2534,8 @@ E65e8e4a791,Eec6924b559,in_campaign,campaign_list,high
 E65f28b0bd1,E5017bf221d,component_of,date_containment,low
 E65f28b0bd1,E677bf2a87a,in_campaign,campaign_list,high
 E65f28b0bd1,E6cbbd188b3,component_of,date_containment,low
-E65f7befe96,E49a7db93fa,component_of,date_containment,low
 E65f7befe96,E56be40c6f9,in_campaign,campaign_list,high
+E65f7befe96,Ecd772ef058,component_of,date_containment,low
 E66049ed465,Eefbf916c20,in_campaign,campaign_list,high
 E660ac35720,E6f794ad58e,in_campaign,campaign_list,medium
 E661ac466f3,E4eb2448c2c,in_campaign,campaign_list,high
@@ -2595,8 +2594,6 @@ E67a37dc834,E3a6b4795d8,in_campaign,campaign_list,high
 E67b7138855,E66d378f7d6,in_campaign,campaign_list,high
 E67b7138855,E730f890641,component_of,date_containment,low
 E67b7138855,E8105052d00,component_of,date_containment,low
-E67bbf24c1b,E2c895967d9,in_campaign,campaign_list,medium
-E67bbf24c1b,E77e207d7db,component_of,name,high
 E67bd7a3a33,E9d3c3c8c73,in_campaign,campaign_list,high
 E67bd7a3a33,Ea715508c22,component_of,date_containment,low
 E67beff48c0,E9d3c3c8c73,in_campaign,campaign_list,medium
@@ -2619,7 +2616,6 @@ E68b7907576,Ee732c38f7c,in_campaign,curated,high
 E68bd12d40e,E3ae11194e6,in_campaign,curated,high
 E68ccc899b0,E649f0c438f,in_campaign,curated,high
 E68cd0ffd89,E3b6bde72d1,component_of,date_containment,low
-E68cd0ffd89,E3efc67e166,component_of,date_containment,low
 E68cd0ffd89,E66d378f7d6,in_campaign,campaign_list,medium
 E68db56b002,E623fe4ffa9,in_campaign,campaign_list,medium
 E68e6863d1b,E1dd7f5e68e,in_campaign,campaign_list,high
@@ -2632,8 +2628,6 @@ E692e9fe09a,Ee9f9440e8c,in_campaign,campaign_list,medium
 E692ec6e830,Eb5d6cf700a,in_campaign,campaign_list,high
 E69348392aa,E7b443a1e27,in_campaign,campaign_list,high
 E694c4451e9,Ebd00c229da,in_campaign,campaign_list,high
-E694cc72837,E68b34ed7f9,in_campaign,campaign_list,medium
-E694cc72837,E7ca537ba5e,component_of,date_containment,low
 E695c2bfbe9,E1146bd0a6e,component_of,date_containment,low
 E695c2bfbe9,E4a378d3fd7,component_of,date_containment,low
 E695c2bfbe9,Ec5e87f5648,in_campaign,campaign_list,high
@@ -2737,7 +2731,6 @@ E6dc7d69aa1,Ecd4ad676eb,in_campaign,campaign_list,high
 E6dd72c0873,E036ae13bce,in_campaign,campaign_list,medium
 E6dded88ad3,E86b1130a10,in_campaign,campaign_list,high
 E6df0e3f9e3,E2c895967d9,in_campaign,campaign_list,medium
-E6df0e3f9e3,E77e207d7db,component_of,date_containment,low
 E6e090cd48c,E623fe4ffa9,in_campaign,campaign_list,high
 E6e090cd48c,E7f10bea6b7,component_of,date_containment,low
 E6e2357ffad,E1ac9de2eb8,in_operation,name,high
@@ -2836,7 +2829,6 @@ E7151c65a41,E9d3c3c8c73,in_campaign,campaign_list,medium
 E7155e6ec44,E55ef4fdf77,in_campaign,campaign_list,medium
 E715816f2a6,Ef6d8e9db68,in_operation,name,high
 E716b631502,E2c895967d9,in_campaign,campaign_list,medium
-E716b631502,E77e207d7db,component_of,date_containment,low
 E718ca73839,E56be40c6f9,in_campaign,campaign_list,medium
 E718ca73839,Efa9261a97b,component_of,date_containment,low
 E71941b46cc,E24acedb24b,component_of,date_containment,low
@@ -2852,6 +2844,8 @@ E71cbbd5a05,E7f9fb0cf9c,component_of,date_containment,low
 E71e1214367,E2d2bd23bd8,in_campaign,curated,high
 E71ef9abd7e,Ed012b67485,in_campaign,curated,medium
 E71fcd7dd10,E7bf9ac91f8,component_of,name,high
+E720e7ea92d,E2acd8d77a5,in_campaign,campaign_list,medium
+E720e7ea92d,E3481753e86,component_of,date_containment,low
 E72154336ad,E298d7346e1,in_campaign,campaign_list,high
 E721db98346,E6348635692,in_campaign,campaign_list,high
 E721f046ac0,E66d378f7d6,in_campaign,campaign_list,high
@@ -2864,7 +2858,6 @@ E729a8faf22,Eefbf916c20,in_campaign,campaign_list,high
 E729be96365,E4079937f95,in_campaign,campaign_list,medium
 E729be96365,E5270d37050,component_of,date_containment,low
 E72a1a7a4ea,E2c895967d9,in_campaign,campaign_list,medium
-E72a1a7a4ea,E77e207d7db,component_of,date_containment,low
 E72b91843a3,E30890b225b,component_of,date_containment,low
 E72b91843a3,Eefbf916c20,in_campaign,campaign_list,high
 E72c4a140a7,E001f345d6b,in_campaign,campaign_list,high
@@ -3030,6 +3023,7 @@ E7a33e8e2f0,E677bf2a87a,in_campaign,campaign_list,medium
 E7a37597122,E176ef4b2f0,component_of,date_containment,low
 E7a37597122,E65e7c9c462,in_campaign,campaign_list,high
 E7a419c70ae,Ea0527a169c,component_of,date_containment,low
+E7a419c70ae,Eaa0700204a,component_of,date_containment,low
 E7a419c70ae,Ee0724d7cd2,in_campaign,campaign_list,high
 E7a60751cbc,E1dd7f5e68e,in_campaign,campaign_list,medium
 E7a60751cbc,E68e6863d1b,component_of,date_containment,low
@@ -3137,6 +3131,7 @@ E7db4f31102,E4eb2448c2c,in_campaign,campaign_list,high
 E7db72355ea,E86b1130a10,in_campaign,campaign_list,high
 E7dbe3a0dfd,Ebdb12d164b,in_operation,name,high
 E7dd5cccdbc,E2c895967d9,in_campaign,campaign_list,medium
+E7dd5cccdbc,E5fb1b02355,component_of,date_containment,low
 E7dd7d954e7,E9d3c3c8c73,in_campaign,campaign_list,high
 E7dea1050e1,Ee7b45ad5c1,in_campaign,campaign_list,high
 E7dece483e2,E677bf2a87a,in_campaign,campaign_list,high
@@ -3179,7 +3174,6 @@ E7f78bf58ba,Eb1a683f855,in_campaign,campaign_list,high
 E7f82cbf60a,Eeaf62e2d61,in_campaign,campaign_list,high
 E7f8da01e0c,Eb625c8db61,in_operation,name,high
 E7f9796a63d,E2c895967d9,in_campaign,campaign_list,medium
-E7f9796a63d,E77e207d7db,component_of,date_containment,low
 E7f9c607f03,E4846cbfc83,component_of,date_containment,low
 E7f9c607f03,E8f5d165331,in_campaign,curated,high
 E7f9fb0cf9c,E78de3e0813,in_campaign,campaign_list,medium
@@ -3192,6 +3186,7 @@ E7fd150d839,E68b34ed7f9,in_campaign,campaign_list,medium
 E7fd27af9e2,E6f794ad58e,in_campaign,campaign_list,high
 E7fd3f058bf,E2c895967d9,in_campaign,campaign_list,medium
 E7fd3f058bf,E4326c11842,component_of,date_containment,low
+E7fd3f058bf,E5fb1b02355,component_of,date_containment,low
 E7fd3f058bf,E7dd5cccdbc,component_of,date_containment,low
 E7fd50e8d59,Ee0724d7cd2,in_campaign,campaign_list,medium
 E7fef4037b9,Ef3af27ae2f,in_campaign,campaign_list,medium
@@ -3204,7 +3199,6 @@ E80471e7061,E042ef7dfc5,in_campaign,campaign_list,high
 E805a4775e6,E677bf2a87a,in_campaign,campaign_list,high
 E805a4775e6,Ef9b88cd492,component_of,date_containment,low
 E805e4036de,E3b6bde72d1,component_of,date_containment,low
-E805e4036de,E3efc67e166,component_of,date_containment,low
 E805e4036de,E66d378f7d6,in_campaign,campaign_list,medium
 E806a495141,E7b443a1e27,in_campaign,campaign_list,high
 E807038df46,Eeaf62e2d61,in_campaign,curated,high
@@ -3354,7 +3348,6 @@ E86c0681ea9,E6e801bc596,in_campaign,campaign_list,medium
 E86d0326f26,E66d378f7d6,in_campaign,campaign_list,high
 E86d305f6c8,E55ef4fdf77,in_campaign,campaign_list,high
 E86dbce391e,E3b6bde72d1,component_of,date_containment,low
-E86dbce391e,E3efc67e166,component_of,date_containment,low
 E86dbce391e,E66d378f7d6,in_campaign,campaign_list,medium
 E86de8a7ce0,Eefbf916c20,in_campaign,campaign_list,high
 E86eca29f2d,E036ae13bce,in_campaign,campaign_list,high
@@ -3461,7 +3454,6 @@ E8b1afff039,E7adbe033d8,component_of,date_containment,low
 E8b1fb8e48e,E76c9c6969c,in_operation,name,high
 E8b2d54963d,E623fe4ffa9,in_campaign,campaign_list,high
 E8b33589aee,E3b6bde72d1,component_of,date_containment,low
-E8b33589aee,E3efc67e166,component_of,date_containment,low
 E8b33589aee,E66d378f7d6,in_campaign,campaign_list,medium
 E8b39e002c0,Ec29605705a,in_campaign,campaign_list,high
 E8b468c1798,Ee5a0554270,in_campaign,curated,high
@@ -3508,6 +3500,7 @@ E8cd470027b,E76811c005e,in_campaign,curated,high
 E8ce77ed936,E55ef4fdf77,in_campaign,campaign_list,high
 E8cef6dee63,E6efa55a65e,component_of,date_containment,low
 E8cef6dee63,Ea0527a169c,component_of,date_containment,low
+E8cef6dee63,Eaa0700204a,component_of,date_containment,low
 E8cef6dee63,Ee0724d7cd2,in_campaign,campaign_list,high
 E8cfb4de19e,E55ef4fdf77,in_campaign,campaign_list,medium
 E8d0022b9d9,E56be40c6f9,in_campaign,campaign_list,high
@@ -3703,10 +3696,12 @@ E9451322559,E66d378f7d6,in_campaign,campaign_list,high
 E945383a66f,E2c895967d9,in_campaign,campaign_list,high
 E945521bbec,E677bf2a87a,in_campaign,campaign_list,medium
 E945770400d,E677bf2a87a,in_campaign,campaign_list,high
-E945ced5d55,E49a7db93fa,component_of,date_containment,low
 E945ced5d55,E56be40c6f9,in_campaign,campaign_list,high
+E945ced5d55,Ecd772ef058,component_of,date_containment,low
 E945ced5d55,Ee4e0610f85,component_of,date_containment,low
 E94645272d5,Eb0763f3fc9,in_campaign,curated,high
+E94663837ff,E623fe4ffa9,in_campaign,campaign_list,high
+E94663837ff,E70f2b268ae,component_of,date_containment,low
 E9467b48b71,E5d29a1cdad,in_campaign,curated,high
 E9493cbff32,E677bf2a87a,in_campaign,campaign_list,high
 E94a32069c8,Eeaf62e2d61,in_campaign,campaign_list,high
@@ -3723,6 +3718,7 @@ E94fa213442,Ed212a0aae2,in_campaign,campaign_list,medium
 E94fc9e0d1d,E9d3c3c8c73,in_campaign,campaign_list,medium
 E94ffdceaf1,E8333d74b68,in_campaign,campaign_list,medium
 E950059f2fe,Eb5d6cf700a,in_campaign,campaign_list,high
+E9508001a32,E66d378f7d6,in_campaign,campaign_list,high
 E9525651053,E66d378f7d6,in_campaign,campaign_list,high
 E9526a33204,E8333d74b68,in_campaign,campaign_list,high
 E95310fae14,E6516afc50e,component_of,date_containment,low
@@ -3858,8 +3854,8 @@ E9ab7865202,E1146bd0a6e,component_of,date_containment,low
 E9ab7865202,E46425e907c,component_of,date_containment,low
 E9ab7865202,E4a378d3fd7,component_of,date_containment,low
 E9ab7865202,Ec5e87f5648,in_campaign,campaign_list,medium
-E9ac9511d33,E49a7db93fa,component_of,date_containment,low
 E9ac9511d33,E56be40c6f9,in_campaign,campaign_list,high
+E9ac9511d33,Ecd772ef058,component_of,date_containment,low
 E9ac9511d33,Ee4e0610f85,component_of,date_containment,low
 E9ad2bb39a2,Ecd4ad676eb,in_campaign,campaign_list,medium
 E9afa2a95de,E9552b42956,in_campaign,campaign_list,high
@@ -3927,6 +3923,7 @@ E9d071ae0b6,E3b6bde72d1,component_of,date_containment,low
 E9d071ae0b6,E66d378f7d6,in_campaign,campaign_list,medium
 E9d0c99eff2,E4223eb1130,component_of,date_containment,low
 E9d0c99eff2,Ea0527a169c,component_of,date_containment,low
+E9d0c99eff2,Eaa0700204a,component_of,date_containment,low
 E9d0c99eff2,Ee0724d7cd2,in_campaign,campaign_list,high
 E9d0e3ea3ec,E623fe4ffa9,in_campaign,campaign_list,high
 E9d1cd7d304,Eb5d6cf700a,in_campaign,campaign_list,high
@@ -3953,7 +3950,6 @@ E9e3c46da06,E9552b42956,in_campaign,curated,high
 E9e3f2c6358,Ec18db7b886,in_campaign,curated,high
 E9e49404853,Eeaf62e2d61,in_campaign,campaign_list,high
 E9e4daad800,Eeaf62e2d61,in_campaign,campaign_list,high
-E9e56a2b193,E49a7db93fa,component_of,date_containment,low
 E9e56a2b193,E56be40c6f9,in_campaign,campaign_list,high
 E9e56a2b193,Ee4e0610f85,component_of,date_containment,low
 E9e58d5d259,E66d378f7d6,in_campaign,campaign_list,high
@@ -4071,7 +4067,6 @@ Ea296785833,Ea9588296d4,component_of,date_containment,low
 Ea296785833,Eefbf916c20,in_campaign,campaign_list,high
 Ea2b907e25e,E166c410fc7,in_operation,name,high
 Ea2b907e25e,Eeaf62e2d61,in_campaign,campaign_list,medium
-Ea2c0013edd,E6348635692,in_campaign,campaign_list,medium
 Ea2c2c853c4,E30ab9a37c9,component_of,date_containment,low
 Ea2c2c853c4,E6f794ad58e,in_campaign,campaign_list,high
 Ea2c4808888,E5241113233,in_campaign,campaign_list,medium
@@ -4244,6 +4239,7 @@ Ea97e5a0c78,E66d378f7d6,in_campaign,campaign_list,medium
 Ea9b17eac63,E76811c005e,in_campaign,campaign_list,medium
 Ea9dca3f0c6,E7b443a1e27,in_campaign,campaign_list,high
 Ea9e1b119d6,E8f5d165331,in_campaign,campaign_list,high
+Eaa0700204a,Ee0724d7cd2,in_campaign,campaign_list,medium
 Eaa1506fba7,E778040daf7,component_of,date_containment,low
 Eaa1506fba7,Ec5e87f5648,in_campaign,campaign_list,medium
 Eaa33a2cfee,E66d378f7d6,in_campaign,campaign_list,medium
@@ -4321,7 +4317,6 @@ Eacd15b09c7,Edc7662ee24,in_campaign,campaign_list,high
 Eacd15b09c7,Ee07de47d80,component_of,date_containment,low
 Eacd1917013,E48850355cf,in_operation,name,high
 Eacd1b6df5b,E2c895967d9,in_campaign,campaign_list,high
-Eacd1b6df5b,E77e207d7db,component_of,date_containment,low
 Eacdb92e402,Efea45e1e9d,in_campaign,curated,high
 Eacddc7035e,E3a6b4795d8,in_campaign,campaign_list,high
 Eace9263d23,E3ae11194e6,in_campaign,curated,high
@@ -4418,6 +4413,7 @@ Eb0afd81a24,E5e91b851b3,component_of,date_containment,low
 Eb0afd81a24,E677bf2a87a,in_campaign,campaign_list,high
 Eb0b80320ad,E6efa55a65e,component_of,date_containment,low
 Eb0b80320ad,Ea0527a169c,component_of,date_containment,low
+Eb0b80320ad,Eaa0700204a,component_of,date_containment,low
 Eb0b80320ad,Ee0724d7cd2,in_campaign,campaign_list,high
 Eb0b93d61be,E7d3aeca5a8,component_of,date_containment,low
 Eb0b93d61be,Ec5e87f5648,in_campaign,campaign_list,high
@@ -4539,7 +4535,6 @@ Eb62cf5024e,E4455ae98b3,in_campaign,campaign_list,medium
 Eb638854579,Eaf598bd0de,in_campaign,campaign_list,high
 Eb65b1ec8b6,E56be40c6f9,in_campaign,campaign_list,high
 Eb6677577de,E042ef7dfc5,in_campaign,campaign_list,medium
-Eb669da6806,Eeaf62e2d61,in_campaign,campaign_list,medium
 Eb675537ed7,Eefbf916c20,in_campaign,campaign_list,high
 Eb683ae730e,E5b5ae5d7e8,in_operation,name,medium
 Eb683ae730e,E8aa4bf1b2e,in_operation,name,medium
@@ -4633,6 +4628,7 @@ Eb95d7717d9,E298d7346e1,in_campaign,campaign_list,high
 Eb95d7717d9,Eca1784e0f0,component_of,date_containment,low
 Eb96f0e4bb7,E677bf2a87a,in_campaign,campaign_list,high
 Eb96ffdb4ac,Eb244f5846d,in_campaign,curated,high
+Eb97758146d,E677bf2a87a,in_campaign,campaign_list,high
 Eb9a0a872b0,Ee732c38f7c,in_campaign,curated,high
 Eb9a467701c,E66d378f7d6,in_campaign,campaign_list,medium
 Eb9d2417596,E65e7c9c462,in_campaign,campaign_list,high
@@ -4790,7 +4786,6 @@ Ec0a772405f,E6f43a9fa88,in_operation,name,high
 Ec0a772405f,E750427c9e9,in_campaign,campaign_list,high
 Ec0a772405f,Eef8466ea84,component_of,date_containment,low
 Ec0aafb7976,E3b6bde72d1,component_of,date_containment,low
-Ec0aafb7976,E3efc67e166,component_of,date_containment,low
 Ec0aafb7976,E66d378f7d6,in_campaign,campaign_list,high
 Ec0b6980264,Eb0f914b2da,in_campaign,campaign_list,high
 Ec0c52b6e27,E66d378f7d6,in_campaign,campaign_list,medium
@@ -4807,7 +4802,6 @@ Ec148290a01,Eaf598bd0de,in_campaign,campaign_list,medium
 Ec16d5ecc82,E536c52e532,component_of,date_containment,low
 Ec16d5ecc82,E6348635692,in_campaign,campaign_list,high
 Ec16d5ecc82,E6d1d0fadc5,component_of,date_containment,low
-Ec16d5ecc82,Ea2c0013edd,component_of,date_containment,low
 Ec16d5ecc82,Ea30229b498,component_of,date_containment,low
 Ec188df878a,Ee732c38f7c,in_campaign,curated,high
 Ec18c1280aa,E4a378d3fd7,component_of,date_containment,low
@@ -4852,6 +4846,7 @@ Ec341407ffa,E56be40c6f9,in_campaign,campaign_list,high
 Ec36f6cadcb,Eb0763f3fc9,in_campaign,campaign_list,high
 Ec3ae1a18c5,E6efa55a65e,component_of,date_containment,low
 Ec3ae1a18c5,Ea0527a169c,component_of,date_containment,low
+Ec3ae1a18c5,Eaa0700204a,component_of,date_containment,low
 Ec3ae1a18c5,Ee0724d7cd2,in_campaign,campaign_list,high
 Ec3bd7908c2,E66d378f7d6,in_campaign,campaign_list,high
 Ec3be9d3df5,E66d378f7d6,in_campaign,campaign_list,medium
@@ -4943,7 +4938,6 @@ Ec77ef80761,E90a4449a77,component_of,name,high
 Ec77ef80761,Ead62903ab1,component_of,date_containment,low
 Ec77ef80761,Ed5ce7ef316,component_of,date_containment,low
 Ec78e4c5812,E3b6bde72d1,component_of,date_containment,low
-Ec78e4c5812,E3efc67e166,component_of,date_containment,low
 Ec78e4c5812,E66d378f7d6,in_campaign,campaign_list,medium
 Ec7a8f4fbf5,E623fe4ffa9,in_campaign,campaign_list,high
 Ec7a8f4fbf5,Ec500b1b32c,component_of,date_containment,low
@@ -4972,6 +4966,7 @@ Ec8a6f72cd0,Eaf598bd0de,in_campaign,campaign_list,medium
 Ec8b58184a3,E623fe4ffa9,in_campaign,campaign_list,high
 Ec8dea499f1,E6efa55a65e,component_of,date_containment,low
 Ec8dea499f1,Ea0527a169c,component_of,date_containment,low
+Ec8dea499f1,Eaa0700204a,component_of,date_containment,low
 Ec8dea499f1,Ee0724d7cd2,in_campaign,campaign_list,high
 Ec8f66ad5db,Ed012b67485,in_campaign,campaign_list,medium
 Ec904affadb,E623fe4ffa9,in_campaign,campaign_list,high
@@ -5097,6 +5092,7 @@ Ecd4eaab137,E76811c005e,in_campaign,curated,high
 Ecd65e382dd,Ec18db7b886,in_campaign,curated,high
 Ecd6d03ed1c,E623fe4ffa9,in_campaign,campaign_list,medium
 Ecd6d03ed1c,Ed3669c4056,component_of,date_containment,low
+Ecd772ef058,E56be40c6f9,in_campaign,campaign_list,high
 Ecd820e10ae,E2820599594,component_of,date_containment,low
 Ecd820e10ae,E677bf2a87a,in_campaign,campaign_list,high
 Ecd820e10ae,E7adbe033d8,component_of,date_containment,low
@@ -5119,7 +5115,6 @@ Ece3f1873ca,Eb5d6cf700a,in_campaign,campaign_list,high
 Ece3f1873ca,Ef07577bda2,in_operation,name,high
 Ece3f3542c9,E4079937f95,in_campaign,campaign_list,medium
 Ece4b1a6d58,E94e95d4b5b,in_campaign,curated,high
-Ece4b1f0198,E49a7db93fa,component_of,date_containment,low
 Ece4b1f0198,E56be40c6f9,in_campaign,campaign_list,high
 Ece4b1f0198,Ee4e0610f85,component_of,date_containment,low
 Ece6cc75af2,E6489e7d985,in_campaign,curated,high
@@ -5152,7 +5147,6 @@ Ecfa7b9ef3c,Eb9a8047db5,in_campaign,campaign_list,medium
 Ecfab75d715,E8e89270885,in_campaign,campaign_list,high
 Ecfb32a02be,E6348635692,in_campaign,campaign_list,medium
 Ecfb32a02be,E6d1d0fadc5,component_of,date_containment,low
-Ecfb32a02be,Ea2c0013edd,component_of,date_containment,low
 Ecfb32a02be,Ea30229b498,component_of,date_containment,low
 Ecfb32a02be,Ec16d5ecc82,component_of,date_containment,low
 Ecfc9a0fe70,E8f5d165331,in_campaign,campaign_list,high
@@ -5260,8 +5254,8 @@ Ed40c8e86d5,E4079937f95,in_campaign,campaign_list,medium
 Ed40cbc1737,Ee9f9440e8c,in_campaign,curated,high
 Ed40d9fb226,Eefbf916c20,in_campaign,campaign_list,high
 Ed418b3039c,Ebece241c06,in_operation,name,high
-Ed4227f2164,E49a7db93fa,component_of,date_containment,low
 Ed4227f2164,E56be40c6f9,in_campaign,campaign_list,high
+Ed4227f2164,Ecd772ef058,component_of,date_containment,low
 Ed4227f2164,Ee4e0610f85,component_of,date_containment,low
 Ed4270e627e,E182ff16085,in_campaign,campaign_list,high
 Ed44eca38ed,E94e95d4b5b,in_campaign,curated,high
@@ -5348,11 +5342,11 @@ Ed769708322,E66d378f7d6,in_campaign,campaign_list,high
 Ed7860c00aa,E66d378f7d6,in_campaign,campaign_list,medium
 Ed78617a585,E677bf2a87a,in_campaign,campaign_list,high
 Ed7877bf548,E2c895967d9,in_campaign,campaign_list,high
+Ed7877bf548,E5fb1b02355,component_of,date_containment,low
 Ed7877bf548,E7dd5cccdbc,component_of,date_containment,low
 Ed7977dbea0,E623fe4ffa9,in_campaign,campaign_list,high
 Ed7b3678125,E3a6b4795d8,in_campaign,campaign_list,high
 Ed7c93a4b94,E2c895967d9,in_campaign,campaign_list,high
-Ed7c93a4b94,E77e207d7db,component_of,date_containment,low
 Ed7cb51c70f,E623fe4ffa9,in_campaign,campaign_list,high
 Ed7ebec55a3,E3a6b4795d8,in_campaign,curated,high
 Ed7f9dafbe7,Ec18db7b886,in_campaign,curated,high
@@ -5372,7 +5366,6 @@ Ed8a8b39e18,E78de3e0813,in_campaign,campaign_list,medium
 Ed8a8b39e18,E7f9fb0cf9c,component_of,date_containment,low
 Ed8af01c705,E6348635692,in_campaign,campaign_list,high
 Ed8af01c705,E6d1d0fadc5,component_of,date_containment,low
-Ed8af01c705,Ea2c0013edd,component_of,date_containment,low
 Ed8af01c705,Ea30229b498,component_of,date_containment,low
 Ed8af01c705,Ec16d5ecc82,component_of,date_containment,low
 Ed8c8651bc5,E7cad5a8612,in_campaign,curated,high
@@ -5549,14 +5542,10 @@ Edfea256a07,E68b34ed7f9,in_campaign,campaign_list,high
 Edfea8e46d2,E4079937f95,in_campaign,campaign_list,high
 Edfecdd26f7,E3a6b4795d8,in_campaign,campaign_list,high
 Edffbe28061,E3b6bde72d1,component_of,date_containment,low
-Edffbe28061,E3efc67e166,component_of,date_containment,low
 Edffbe28061,E66d378f7d6,in_campaign,campaign_list,medium
 Ee011bf9b66,E4079937f95,in_campaign,campaign_list,medium
 Ee0152a893e,E4079937f95,in_campaign,campaign_list,high
 Ee023ec1b49,E992095b6b8,in_campaign,campaign_list,high
-Ee02542835e,E68b34ed7f9,in_campaign,campaign_list,high
-Ee02542835e,E7fd150d839,component_of,date_containment,low
-Ee02542835e,Ee0e1b35594,component_of,date_containment,low
 Ee02e449ece,E15d85012c7,in_campaign,campaign_list,medium
 Ee037cf4f00,Ea0b4b53d73,in_campaign,campaign_list,high
 Ee037cf4f00,Ed6f2c89452,in_operation,name,high
@@ -5596,11 +5585,6 @@ Ee17dece377,E992095b6b8,in_campaign,campaign_list,high
 Ee18327e1cb,E3b6bde72d1,component_of,date_containment,low
 Ee18327e1cb,E66d378f7d6,in_campaign,campaign_list,medium
 Ee18327e1cb,Eb6d94a16ab,component_of,date_containment,low
-Ee194e1b0c6,E3debd99eb5,component_of,date_containment,low
-Ee194e1b0c6,E5367c1ef7d,component_of,date_containment,low
-Ee194e1b0c6,Ed8d6650488,component_of,date_containment,low
-Ee194e1b0c6,Ee0f3e59af2,component_of,date_containment,low
-Ee194e1b0c6,Eef22355031,in_campaign,campaign_list,medium
 Ee1a5c1775b,E66d378f7d6,in_campaign,campaign_list,medium
 Ee1a5c1775b,E730f890641,component_of,date_containment,low
 Ee1a5c1775b,E8105052d00,component_of,date_containment,low
@@ -5943,8 +5927,8 @@ Eee89881d0c,Eefbf916c20,in_campaign,campaign_list,high
 Eeea909aec9,E4eb2448c2c,in_campaign,campaign_list,high
 Eeeaddb0e98,E992095b6b8,in_campaign,campaign_list,medium
 Eeeafcaa9f5,Eaf598bd0de,in_campaign,campaign_list,high
-Eeeb1a986b3,E49a7db93fa,component_of,date_containment,low
 Eeeb1a986b3,E56be40c6f9,in_campaign,campaign_list,high
+Eeeb1a986b3,Ecd772ef058,component_of,date_containment,low
 Eeeb9dab16e,E76811c005e,in_campaign,curated,high
 Eeebc610f15,Ee9f9440e8c,in_campaign,campaign_list,medium
 Eeebe6a8a4f,E623fe4ffa9,in_campaign,campaign_list,high
@@ -5982,7 +5966,6 @@ Eefccb43443,E6f794ad58e,in_campaign,campaign_list,high
 Eefccb43443,Ea216fdce1e,in_operation,name,high
 Eefeec25407,E66d378f7d6,in_campaign,campaign_list,high
 Eefeec6388d,E298d7346e1,in_campaign,campaign_list,high
-Ef001587635,E49a7db93fa,component_of,date_containment,low
 Ef001587635,E56be40c6f9,in_campaign,campaign_list,high
 Ef001587635,Ee4e0610f85,component_of,date_containment,low
 Ef015851589,E298d7346e1,in_campaign,campaign_list,high
@@ -6160,7 +6143,6 @@ Ef5fc4274b1,E68b34ed7f9,in_campaign,campaign_list,high
 Ef5fc4274b1,E7fd150d839,component_of,date_containment,low
 Ef5fc4274b1,E8820cb8e19,component_of,date_containment,low
 Ef5fc4274b1,Ee0e1b35594,component_of,date_containment,low
-Ef60439f38e,E49a7db93fa,component_of,date_containment,low
 Ef60439f38e,E56be40c6f9,in_campaign,campaign_list,high
 Ef60439f38e,Ee4e0610f85,component_of,date_containment,low
 Ef619b198fb,E76811c005e,in_campaign,curated,high
@@ -6184,7 +6166,6 @@ Ef6cb337454,Eb9a8047db5,in_campaign,campaign_list,medium
 Ef6cd653c45,E6e801bc596,in_campaign,campaign_list,high
 Ef6d73790e8,Eb244f5846d,in_campaign,campaign_list,medium
 Ef6d8ada3ac,Ee732c38f7c,in_campaign,curated,high
-Ef6db73be04,E49a7db93fa,component_of,date_containment,low
 Ef6db73be04,E56be40c6f9,in_campaign,campaign_list,high
 Ef6db73be04,Ee4e0610f85,component_of,date_containment,low
 Ef6ec61187e,E7b443a1e27,in_campaign,campaign_list,high
@@ -6255,7 +6236,6 @@ Ef9d0fb0408,Ebc7c197949,component_of,date_containment,low
 Ef9d0fb0408,Ee0724d7cd2,in_campaign,campaign_list,high
 Ef9d81de274,Ee92f7155e8,in_campaign,curated,high
 Ef9ee0f1120,E56be40c6f9,in_campaign,campaign_list,high
-Ef9f2f53684,E49a7db93fa,component_of,date_containment,low
 Ef9f2f53684,E56be40c6f9,in_campaign,curated,high
 Ef9f2f53684,Ee4e0610f85,component_of,date_containment,low
 Ef9f9689450,E786ae8d47e,in_campaign,campaign_list,high
@@ -6366,9 +6346,6 @@ Efdfcd98ee5,Eb6c56b573e,component_of,date_containment,low
 Efe03496d21,E68b34ed7f9,in_campaign,campaign_list,high
 Efe0905bb5b,E2acd8d77a5,in_campaign,campaign_list,high
 Efe0905bb5b,E3481753e86,component_of,date_containment,low
-Efe24b8b28f,E66d378f7d6,in_campaign,campaign_list,medium
-Efe24b8b28f,E730f890641,component_of,date_containment,low
-Efe24b8b28f,Ebfe2979d51,component_of,date_containment,low
 Efe306bd59f,E778040daf7,component_of,date_containment,low
 Efe306bd59f,Ec04fe5a259,component_of,date_containment,low
 Efe306bd59f,Ec5e87f5648,in_campaign,campaign_list,high

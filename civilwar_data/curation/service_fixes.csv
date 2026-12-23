@@ -2073,7 +2073,7 @@ fe9b37c23f79,location_ids,L4f278a71fb,"no-state 'Trenton' L82ab5f6ec3 -> TN copy
 d79526aefc01,location_ids,L4e87a271f0;L7dc8867ef8,"spot18 id36: DYER2 p520 'Aug. 23 Action, Big Hill, Henderson County KENTUCKY'; drop Big Hill, TN"
 a90862d368d5,location_ids,L34b9003ba2;Lf5dc563411,"spot18 id90: DYER3 p962 'moved to Sturgeon, Mo. ... Garrison duty there and at Columbia'"
 b98cdcc065b0,location_ids,,spot18 id109: DYER3 p926 bogus place 'Relieved from active service'
-74596276a482,date_start,,"spot18 id237: DYER3 p1257 'Organization completed at Albany, N.Y. Left State ... March 8, 1862' - no date for completion"
+74596276a482,date_start,,"r28 review: 'Organization completed at Albany' is regiment's organization, not after Nov 1864 election duty; inferred 1864-11-17 wrong"
 21334af13996,drop,1,"spot18 id30: fragment of 'Moved to Gloucester Point. Va., April' (DYER3 p1260); movement already in row 4660f5b181d2"
 be29c4ee4378,location_ids,Lf08666a5ae,"spot18 id94: DYER3 p186 Siege of Savannah (Ga.); drop Savannah, TN"
 fbafcaa4c401-2,event_id,,"spot19 id52: 202nd Pennsylvania 'Skirmishes at Salem October 8 and 16, 1864' (DYER3 p1756, guard duty on Manassas Gap Railroad) is Salem, Va.; not the Salem, Miss. action of 1863-10-08"
@@ -2150,3 +2150,1477 @@ b140e7d058b4-2,date_end,1864-11-23,"spot 132: as above, last company (D) Novembe
 00f406f18cf4,date_start,1861-10-25,"spot 143: DYER3 p922 'Organized at St. Joseph, Mo., for six months October 25, 1861. Scout and guard duty in Northwest Missouri till February, 1862.'"
 7807e5e20d0b,location_ids,Lc6425b954d,spot 183: DYER3 p1156 'Siege of Suffolk raised May 4.' - 'Suffolk raised' is not a place
 a70426807aac,location_ids,Lf35527dae1,spot 198: DYER3 p1983 'Reconnaissance to Charlestown October 16-17.' names no Harper's Ferry
+3bf020372b2a,date_start,1862-05,r28 review: Joining AoP on the Peninsula is 1862 (follows Baltimore duty till May 1862); inferred 1865-03 from misordered consolidation row
+3bf020372b2a,date_end,,r28 review: Joining AoP on the Peninsula is 1862 (follows Baltimore duty till May 1862); inferred 1865-03 from misordered consolidation row
+55e19eef5c2b,date_start,1862-05,"r28 review: Same Peninsula sentence; belongs to 1862-05 (duty till May 1862), not 1864-06"
+55e19eef5c2b,date_end,,"r28 review: Same Peninsula sentence; belongs to 1862-05 (duty till May 1862), not 1864-06"
+fb2daa89e21c,date_start,1865-04-09,"r28 review: Surrender of Lee = April 9, 1865 (Appomattox row adjacent)"
+fb2daa89e21c,date_end,1865-04-09,"r28 review: Surrender of Lee = April 9, 1865 (Appomattox row adjacent)"
+b5d693b7594b,date_start,1863-07,r28 review: 'July --' gives month; year from context 1863
+b5d693b7594b,date_end,1863-07,r28 review: 'July --' gives month; year from context 1863
+0ae4ee7f2041,date_start,1864-04-15,r28 review: OCR 'il 15-18' = April 15-18 (source d3.txt:347; other units read 'Camden April 15-18')
+0ae4ee7f2041,date_end,1864-04-18,r28 review: OCR 'il 15-18' = April 15-18 (source d3.txt:347; other units read 'Camden April 15-18')
+98725f913760,drop,1,r28 review: Fragment '17 (Detachment).' with lost date/place; inferred 1864-03-13 is out of sequence
+f1ec879b3eea,date_start,1861-10,r28 review: Text spans Oakland till Oct 1861 then LA till Dec 1861; start collapsed to end
+f1ec879b3eea,date_end,1861-12,r28 review: Text spans Oakland till Oct 1861 then LA till Dec 1861; start collapsed to end
+d47dcd06bd0f-2,date_start,1864-09,"r28 review: Follows 'duty in Humboldt District till September, 1864'; inferred used start (1862-06) of prev row instead of its end"
+d47dcd06bd0f-2,date_end,,"r28 review: Follows 'duty in Humboldt District till September, 1864'; inferred used start (1862-06) of prev row instead of its end"
+d47dcd06bd0f,date_start,1864-09,"r28 review: Follows 'Fort Tejon till September, 1864'; inferred 1863-06-11 is prev row's start"
+d47dcd06bd0f,date_end,,"r28 review: Follows 'Fort Tejon till September, 1864'; inferred 1863-06-11 is prev row's start"
+d47dcd06bd0f-3,date_start,1864-12,"r28 review: Follows 'Humboldt District till December, 1864'"
+d47dcd06bd0f-3,date_end,,"r28 review: Follows 'Humboldt District till December, 1864'"
+11667dec6f16,date_start,1864-12,"r28 review: Follows 'Old Fort Miller till December, 1864'"
+11667dec6f16,date_end,,"r28 review: Follows 'Old Fort Miller till December, 1864'"
+e39fffe05573,date_start,1863-12,r28 review: Wrong merge: target is Co. K Dec 1861; this row sits among Dec 1863 orders (another company)
+e39fffe05573,date_end,,r28 review: Wrong merge: target is Co. K Dec 1861; this row sits among Dec 1863 orders (another company)
+a907e5015b1b-2,date_start,1863-06,"r28 review: Follows 'Duty at Stockton till June, 1863'; inferred used prev row start"
+a907e5015b1b-2,date_end,,"r28 review: Follows 'Duty at Stockton till June, 1863'; inferred used prev row start"
+9719a145f0fd,date_start,1863-10,"r28 review: Follows 'Fort Churchill till October, 1863'"
+9719a145f0fd,date_end,,"r28 review: Follows 'Fort Churchill till October, 1863'"
+90a0e22a404e,date_start,1864-01,"r28 review: Follows 'Fort Yuma till January, 1864'"
+90a0e22a404e,date_end,,"r28 review: Follows 'Fort Yuma till January, 1864'"
+e4d7d5ceaf1d,date_start,1863-03,"r28 review: Follows 'At Camp Drum till March, 1863'"
+e4d7d5ceaf1d,date_end,,"r28 review: Follows 'At Camp Drum till March, 1863'"
+64b883319259,date_start,1864-06,"r28 review: Follows 'Fort Mojave till June, 1864'"
+64b883319259,date_end,,"r28 review: Follows 'Fort Mojave till June, 1864'"
+a51593e0c7d6,date_start,1864-07,"r28 review: Follows 'thence to San Luis Obispo July 27, 1864'"
+a51593e0c7d6,date_end,,"r28 review: Follows 'thence to San Luis Obispo July 27, 1864'"
+2401c0e65747,date_start,1863-09-07,"r28 review: Wrong merge: second move to Folly Island after capture of Wagner Sept 7 1863, target is Aug 1-12 move"
+2401c0e65747,date_end,,"r28 review: Wrong merge: second move to Folly Island after capture of Wagner Sept 7 1863, target is Aug 1-12 move"
+284da743df9b,date_start,1862-09-17,r28 review: After Antietam Sept 16-17; inferred took 09-14
+284da743df9b,date_end,,r28 review: After Antietam Sept 16-17; inferred took 09-14
+6f02afbe9a41,date_start,1862-09-17,r28 review: After Antietam; inferred took 09-14
+6f02afbe9a41,date_end,,r28 review: After Antietam; inferred took 09-14
+8cd0f32e57b3,date_start,1864-11,r28 review: Delaware election of 1864 = November 1864
+8cd0f32e57b3,date_end,1864-11,r28 review: Delaware election of 1864 = November 1864
+1d40be847ff8,date_start,1863-07-07,r28 review: After Dix's Peninsula Campaign ending July 7; next row 'duty there' starts 07-07
+1d40be847ff8,date_end,,r28 review: After Dix's Peninsula Campaign ending July 7; next row 'duty there' starts 07-07
+26a611a5694b,date_start,1863-07-07,r28 review: Same as above
+26a611a5694b,date_end,,r28 review: Same as above
+31aa7a29044d,date_start,1863-07-07,r28 review: Same as above
+31aa7a29044d,date_end,,r28 review: Same as above
+daa4ce377dbb,drop,1,"r28 review: 'Duty there' fragment of 'Duty there, at Norfolk till Jan 1864' (duplicate of 2cad1f1c7d45)"
+45cf50c4a11b,date_start,1864-08-30,"r28 review: Guard duty during service in District of Delaware Aug 1864-Jul 1865, not after muster out"
+45cf50c4a11b,date_end,1865-07,"r28 review: Guard duty during service in District of Delaware Aug 1864-Jul 1865, not after muster out"
+b130d80c6849,date_start,1865-04,r28 review: Inferred 1864-05-09 outside neighbor range (1865-04-05..04-07)
+b130d80c6849,date_end,,r28 review: Inferred 1864-05-09 outside neighbor range (1865-04-05..04-07)
+60e65e44956f,date_start,,r28 review: Note that companies never served; not an event
+ecf78f4ac6c8,date_start,1862-06,r28 review: Companies at Columbus till June then Memphis till July (1862); inferred 1862-10-24 matches no neighbor
+ecf78f4ac6c8,date_end,1862-07,r28 review: Companies at Columbus till June then Memphis till July (1862); inferred 1862-10-24 matches no neighbor
+93428881f4d0,date_start,1864-12,r28 review: Move to Nashville precedes march to Gravelly Springs (duty till Feb 1865); inferred 1865-07 from misordered row
+93428881f4d0,date_end,,r28 review: Move to Nashville precedes march to Gravelly Springs (duty till Feb 1865); inferred 1865-07 from misordered row
+9894a58c309b,date_start,1864-10,r28 review: Between Aug 21 and Oct 12/26 1864 rows; inferred 1864-06-11 is from an older row
+9894a58c309b,date_end,,r28 review: Between Aug 21 and Oct 12/26 1864 rows; inferred 1864-06-11 is from an older row
+e9867c9e0b3c,date_start,1862-08-16,r28 review: 'thence to Alexandria August 16-23' follows
+e9867c9e0b3c,date_end,,r28 review: 'thence to Alexandria August 16-23' follows
+50e7da3a3f9d,drop,1,r28 review: Same text as 'Moved to Napoleonville June 11'+'duty there till October' (duplicate of 7628cd25d9c3)
+9e45c01818ba,date_start,1864-09-30,r28 review: Following 'duty there till November 14' starts 1864-09-30; inferred 06-11 wrong
+9e45c01818ba,date_end,,r28 review: Following 'duty there till November 14' starts 1864-09-30; inferred 06-11 wrong
+513caab172bb,drop,1,"r28 review: Kansas/Plains till November is 1865 (=3c23d6+b85754), not 1864 (duplicate of b85754b8949c)"
+d97e34726538,drop,1,"r28 review: Same event as 'Ordered to Helena, Ark., July 24' (duplicate of 517bd930a171)"
+73f46f9a8951,date_start,,"r28 review: Cross-reference note, not an event"
+1b33b5a87770,date_start,,r28 review: Composition note fragment
+b1e45da2bf53,date_start,,"r28 review: 'For history, see these organizations' note"
+a9c52770379f,date_start,,r28 review: Composition note
+29745f505f6f,date_start,,"r28 review: Descriptive note, not an event"
+5d070c93702a,date_start,,r28 review: Inferred 1863-08-16 inconsistent with Nov 1863 neighbors; misplaced sentence
+af46a69f4c81,date_start,1863-07,r28 review: Inferred 1862-12-25 outside neighbors (July 1863)
+af46a69f4c81,date_end,,r28 review: Inferred 1862-12-25 outside neighbors (July 1863)
+98c6c7fc5d44,date_start,,r28 review: Hannibal/Bird's Point move is an early-war sentence misplaced into Atlanta Campaign; 1864-05-09 wrong
+06f776375279,drop,1,r28 review: Org./organized twin of 9721f610418d (duplicate of 9721f610418d)
+62d679c27945,drop,1,r28 review: fragment of same sentence (duplicate of 9721f610418d)
+cfa579708bdb,date_start,1865-02,"r28 review: follows duty till February 1865, precedes Carolinas March 1865"
+cfa579708bdb,date_end,1865-02,"r28 review: follows duty till February 1865, precedes Carolinas March 1865"
+8a9098ac76d9,date_start,,r28 review: inferred from muster-out (1865-07) but row is early narrative (before Louisville duty till Aug 1863)
+7b07861ef8e8,drop,1,r28 review: Duty in Dist. Cairo = Duty in District of Cairo till July (duplicate of 8bc5040aa186)
+1aa9985dc92b,drop,1,r28 review: summary line duplicate of Cairo duty row (duplicate of fe3d49721009)
+bcd6c2302f13,drop,1,r28 review: summary line duplicate (duplicate of f52da5575799)
+898f1a0c9fc6,drop,1,r28 review: summary line duplicate (duplicate of 0a995c100d56)
+27d406ccce2d,drop,1,r28 review: summary line duplicate of garrison duty at Cairo (duplicate of 286c7e8598d1)
+69795c7d27e1,drop,1,r28 review: summary line duplicate (duplicate of 7cb42e258ad2)
+7cdd0302681d,drop,1,r28 review: abbrev/full twin; also ~1861-07 after muster out (duplicate of 64529d405d3f)
+aaba22f30f92,drop,1,r28 review: 'Grant's Central Mississippi Campaign' header for following Operations on Miss. Central RR row (duplicate of 9d40f7a3650b)
+27030e0992b1,drop,1,r28 review: GCMC header; inferred start 1862-10-12 too early (duplicate of 98f2214f0898)
+ddef7c157b39,drop,1,r28 review: GCMC header; inferred start 1862-08-31 wrong (duplicate of 927e1caaa889)
+4ed4deab5783,drop,1,r28 review: GCMC header (duplicate of dc0d0ce6d542)
+6fe800adacb3,drop,1,r28 review: GCMC header (duplicate of f7a330087711)
+4dea579122ae,drop,1,r28 review: GCMC header (duplicate of 4d2ba747d8b4)
+8e02428a1ea5,drop,1,r28 review: GCMC header; dated 1863-01-10..1863-01-10 is wrong (duplicate of 377280e3d4f6)
+bd3b0dd9b010,drop,1,r28 review: GCMC header; start 1863-01 wrong (duplicate of cd782ad84b72)
+09bef4c20271,drop,1,r28 review: GCMC header = Tallahatchie March Nov-Dec 1862; inferred 1863-03 wrong (duplicate of 143597058b52)
+982a31847a92,date_start,1862-11,r28 review: GCMC was Nov 1862-Jan 10 1863; dated 1863-01-10..1863-01-10 point is wrong
+982a31847a92,date_end,1863-01-10,r28 review: GCMC was Nov 1862-Jan 10 1863; dated 1863-01-10..1863-01-10 point is wrong
+c38ed0e11754,date_start,1861-09-06,"r28 review: 'till Jan 25' start should be Paducah occupation, not end date"
+c38ed0e11754,date_end,1862-01-25,"r28 review: 'till Jan 25' start should be Paducah occupation, not end date"
+0587d13331f2,drop,1,r28 review: fragment of mustered-out sentence (duplicate of 0ae29754f64c)
+aa11367ced29,date_start,1863-12,"r28 review: follows Knoxville relief ending Dec 8 1863, not Nov 25"
+aa11367ced29,date_end,1863-12,"r28 review: follows Knoxville relief ending Dec 8 1863, not Nov 25"
+24d5c24d5a15,date_start,,"r28 review: March to Savannah, Tenn. is a Shiloh-era (spring 1862) move, misplaced next to Murfreesboro"
+3e63916b3c7c,date_start,,"r28 review: Curtis' Campaign in Mo/Ark was 1862, inferred 1863-02 wrong"
+22cc07f211c4,date_start,1864-06-17,r28 review: start set to end date; Bermuda front from June 1864
+22cc07f211c4,date_end,1864-08-14,r28 review: start set to end date; Bermuda front from June 1864
+9ec38f267dae,date_start,1862-05-30,"r28 review: march to Memphis followed Corinth siege (May 30), not March"
+9ec38f267dae,date_end,1862-06,"r28 review: march to Memphis followed Corinth siege (May 30), not March"
+82900c7f7de5,drop,1,r28 review: 'Duty there' fragment of Morganza duty (duplicate of e64aacdc6d7f)
+b68bad7002f6,drop,1,r28 review: fragment 'Veterans.'
+4777d04eaf29,date_start,,r28 review: 'Captured by Forest' is not the Sept 1864 Shelby capture; likely Humboldt companies 1862
+813292d507a1,date_start,1865-10,r28 review: discharge after Oct 1865 muster out
+813292d507a1,date_end,1865-10,r28 review: discharge after Oct 1865 muster out
+5a1d010117b0,date_start,,"r28 review: Union Brigade consolidation with 2nd/7th/12th/14th Iowa was 1862 (post-Shiloh), not May 1864"
+b472a9f7f6f6,drop,1,r28 review: Defeat of Marmaduke = Lake Chicot June 6 (duplicate of 050609ba9987)
+ad9eec500653,drop,1,"r28 review: fragment 'Harrisburg, .' (duplicate of 73cb8306b661)"
+41152178fba8,date_start,1863-10,"r28 review: garbled merge; primary statement is Waldron's Ridge/Kelly's Ferry guard till Jan 1864, not Feb 23-25"
+41152178fba8,date_end,1864-01,"r28 review: garbled merge; primary statement is Waldron's Ridge/Kelly's Ferry guard till Jan 1864, not Feb 23-25"
+76ed47e8d4c6,date_start,1862-06,r28 review: has end 1862-12; follows Columbus June 7 1862
+76ed47e8d4c6,date_end,1862-12,r28 review: has end 1862-12; follows Columbus June 7 1862
+d21f629d9a79,date_start,1862-12-20,r28 review: Detachment captured at Holly Springs Dec 20
+d21f629d9a79,date_end,1862-12-20,r28 review: Detachment captured at Holly Springs Dec 20
+b51525458c38,date_start,1863-04,r28 review: after duty at Chicago till April 1863
+b51525458c38,date_end,1863-04,r28 review: after duty at Chicago till April 1863
+d0572a6b8b7f,date_start,1863-04,r28 review: end Aug 1863 in text; follows exchange April 1863
+d0572a6b8b7f,date_end,1863-08,r28 review: end Aug 1863 in text; follows exchange April 1863
+91353a62f87d,drop,1,r28 review: summary duty line (duplicate of b7ad4ba0b4fa)
+7c903593466e,drop,1,r28 review: summary duty line (duplicate of d9e4c5baf780)
+8c94db354291,drop,1,r28 review: summary duty line (duplicate of 37071e44eae0)
+9e57a6112993,drop,1,r28 review: Org./Organized twin (duplicate of 0d7039088611)
+f32db956234c,date_start,1863-04-25,r28 review: Bruinsburg movement April 25-30; start set to end
+f32db956234c,date_end,1863-04-30,r28 review: Bruinsburg movement April 25-30; start set to end
+48e539abc511,date_start,1863-05-03,"r28 review: Streight surrender to Forrest May 3 1863, after Cedar Bluffs"
+48e539abc511,date_end,1863-05-03,"r28 review: Streight surrender to Forrest May 3 1863, after Cedar Bluffs"
+fd599b7bdf3b,date_start,1864-09,r28 review: companies detached during White River duty Sept 1864-Jan 1865
+fd599b7bdf3b,date_end,1865-01,r28 review: companies detached during White River duty Sept 1864-Jan 1865
+f2be1f5f7b5a,date_start,1862-11,r28 review: end in text; follows move to Jackson Nov 1862
+f2be1f5f7b5a,date_end,1863-03,r28 review: end in text; follows move to Jackson Nov 1862
+fb76c7070156,date_start,1863-04-10,r28 review: same date as consolidation/disbanding
+fb76c7070156,date_end,1863-04-10,r28 review: same date as consolidation/disbanding
+3f5e00b534c8,drop,1,r28 review: organization sentence of muster-in Oct 28 1862 (duplicate of 80879d6e108a)
+6751a86422f4,date_start,,r28 review: garbled 'At Big Black...' praise fragment; inferred after discharge
+489b8c49cd49,drop,1,r28 review: same event Near Island No. 82 May 11 (duplicate of 449d833dcca8)
+4208a157d188,drop,1,r28 review: summary of Rock Island guard row (duplicate of 09df2ca3b40a)
+25b85dd4cb15,date_start,1864-06,r28 review: 100-days unit between June 10 move and Sept muster out
+25b85dd4cb15,date_end,1864-09,r28 review: 100-days unit between June 10 move and Sept muster out
+ebe293c78306,date_start,,r28 review: inferred after muster out; row belongs earlier in 1864
+cf65dc0e3aa8,date_start,1864-09-18,r28 review: 1-yr unit duty in Illinois between muster-in and muster-out; sibling 8e33 got inferred
+cf65dc0e3aa8,date_end,1865-07,r28 review: 1-yr unit duty in Illinois between muster-in and muster-out; sibling 8e33 got inferred
+c1d3f3f6874a,date_start,1864-09-18,r28 review: same as above
+c1d3f3f6874a,date_end,1865-07,r28 review: same as above
+e0bd64ab97fe,date_start,1864-09-18,r28 review: same as above
+e0bd64ab97fe,date_end,1865-07,r28 review: same as above
+4912024467aa,date_start,1865-02-28,r28 review: end in text; follows Tullahoma Feb 28
+4912024467aa,date_end,1865-07,r28 review: end in text; follows Tullahoma Feb 28
+be3cfa77b967,drop,1,r28 review: bare 'Moved'
+795324cb7070,drop,1,r28 review: 'Moved [text missing]'
+83c038addf31,date_start,1862-04-05,r28 review: Siege of Yorktown; start 1861-07-17 absurd
+83c038addf31,date_end,1862-05-04,r28 review: Siege of Yorktown; start 1861-07-17 absurd
+211f14882a4b,date_start,1862-06-25,r28 review: Seven Days; start 1861-07-17 absurd
+211f14882a4b,date_end,1862-07-01,r28 review: Seven Days; start 1861-07-17 absurd
+1b890de04135,date_start,1862-09-06,r28 review: Maryland Campaign
+1b890de04135,date_end,1862-09-22,r28 review: Maryland Campaign
+cbcf74a056e4,date_start,1862-09-16,r28 review: Antietam
+cbcf74a056e4,date_end,1862-09-17,r28 review: Antietam
+202c94788a55,date_start,1862-10-30,"r28 review: Movement to Falmouth autumn 1862, not Aug"
+202c94788a55,date_end,1862-11-19,"r28 review: Movement to Falmouth autumn 1862, not Aug"
+734165716199,drop,1,r28 review: same text as -2; inferred 1862-02 wrong (duplicate of 734165716199-2)
+9ef4955c93d3,date_start,1862-06,r28 review: text says June (1862)
+9ef4955c93d3,date_end,1862-06,r28 review: text says June (1862)
+a1e30f40e074,drop,1,r28 review: cross-reference 'See 4th Regiment Cavalry'
+cb1ac1f5ab3d,drop,1,r28 review: March to Bowling Green Oct 1862; inferred 1864-05 wrong (duplicate of 6813f592ac25)
+42d1935436ee,date_start,1864-10,r28 review: text ends [De]cember 10; inferred 1864-08-15 too early
+42d1935436ee,date_end,1864-12-10,r28 review: text ends [De]cember 10; inferred 1864-08-15 too early
+7f10264f2e5c,date_start,1865-06-24,r28 review: company stations during garrison duty till Jan 1866
+7f10264f2e5c,date_end,1866-01,r28 review: company stations during garrison duty till Jan 1866
+96755f94c6d1,drop,1,r28 review: fragment contained in 7f10264f2e5c (duplicate of 7f10264f2e5c)
+f5e01ddfc4cb,date_start,1863-08-16,"r28 review: this campaign starts Aug 16 (std), start 1863-06-24 wrong"
+f5e01ddfc4cb,date_end,1863-09-22,"r28 review: this campaign starts Aug 16 (std), start 1863-06-24 wrong"
+e58a806768be,drop,1,r28 review: 'Expiration of term' fragment (duplicate of 2351f403327a)
+6c8db9663c7d,drop,1,r28 review: 'Expiration of term' fragment (duplicate of 830fc37c0d6d)
+d08dea9ec74c,date_start,1864-09-22,r28 review: transfer at muster out
+d08dea9ec74c,date_end,1864-09-22,r28 review: transfer at muster out
+91fe4e693fd2,date_start,1865-06-08,r28 review: transfer at muster out
+91fe4e693fd2,date_end,1865-06-08,r28 review: transfer at muster out
+b2add2034614,date_start,1864-06-16,r28 review: transfer at muster out
+b2add2034614,date_end,1864-06-16,r28 review: transfer at muster out
+9018086bc328,date_start,1863-05-02,r28 review: 23rd Georgia captured at Chancellorsville May 2
+9018086bc328,date_end,1863-05-02,r28 review: 23rd Georgia captured at Chancellorsville May 2
+b1243012cc09,date_start,1865-04-09,"r28 review: Surrender of Lee Apr 9, not Apr 7"
+b1243012cc09,date_end,1865-04-09,"r28 review: Surrender of Lee Apr 9, not Apr 7"
+323ece9f3e46,date_start,1862-06-06,r28 review: wrong merge: target is Nov 1862 Arkansas Post exp.; Memphis occupied June 6 1862 after Fort Pillow
+323ece9f3e46,date_end,1862-06-06,r28 review: wrong merge: target is Nov 1862 Arkansas Post exp.; Memphis occupied June 6 1862 after Fort Pillow
+5677bcf9b352,date_start,,"r28 review: Buckner's invasion of Kentucky was 1862, inferred 1864-06 wrong"
+0647c3496ad8,drop,1,r28 review: Prefix of the dated Camp Morton duty row (duplicate of 396550039ad9)
+d1dd81695214,drop,1,r28 review: Same 'failed to complete organization' as dated row (duplicate of 03070a2e8e50)
+6c34c80ebd34,drop,1,r28 review: Same 'failed to complete organization' as dated row (duplicate of b0e0fdbabb0a)
+26aa020d02a8,drop,1,r28 review: Same 'failed to complete organization' as dated row (duplicate of 66e2ec38048c)
+6782796afbc7,date_start,1862-08-30,r28 review: Captured at Richmond Aug 30; inference took 08-18 instead of previous row's 08-30
+6782796afbc7,date_end,,r28 review: Captured at Richmond Aug 30; inference took 08-18 instead of previous row's 08-30
+d17440a829d7,date_start,,r28 review: Organization row; inferred mid-1863 date from position is wrong
+1fa7178c218e,date_start,1864-10-11,r28 review: Text '...ctober 11' within Oct 1864 Hood operations
+1fa7178c218e,date_end,1864-10-11,r28 review: Text '...ctober 11' within Oct 1864 Hood operations
+ea33d006322f,date_start,1862-08-20,r28 review: Ordered to Louisville right after Aug 20 1862 muster-in
+ea33d006322f,date_end,,r28 review: Ordered to Louisville right after Aug 20 1862 muster-in
+ef966e349432,date_start,1864-05-25,r28 review: Pumpkin Vine Creek/Dallas/New Hope operations May 25-June 5 (text truncated)
+ef966e349432,date_end,1864-06-05,r28 review: Pumpkin Vine Creek/Dallas/New Hope operations May 25-June 5 (text truncated)
+cd5eb5eff0d7,date_start,1863-12-02,r28 review: Follows Walker's Ford Dec 2; 11-06 skipped preceding dated row
+cd5eb5eff0d7,date_end,,r28 review: Follows Walker's Ford Dec 2; 11-06 skipped preceding dated row
+b8a51ef52bce,drop,1,"r28 review: Cross-reference note, not an event"
+2731b5391dd9,drop,1,r28 review: Prefix of dated Wilson's Raid row (duplicate of 9a8f1e86edf0)
+6352d771ad5c,date_start,,r28 review: Original organization (1861) note; 1862-10 inference wrong
+c183343bf301,drop,1,r28 review: Fragment of organization company list
+6a86d8782343,date_start,,r28 review: Roster/assignment fragment; dated after muster-out
+4e729c081a29,date_start,,r28 review: Organization as 12th Kansas (1861); inferred Oct 1862 wrong
+b1938ef3550e,date_start,1863-10,r28 review: Shelby's raid pursuit Oct 1863 follows Baxter Springs Oct 10
+b1938ef3550e,date_end,,r28 review: Shelby's raid pursuit Oct 1863 follows Baxter Springs Oct 10
+78eab54380ad,date_start,1864-10,"r28 review: Price's raid Sept-Oct 1864, not Aug"
+78eab54380ad,date_end,,"r28 review: Price's raid Sept-Oct 1864, not Aug"
+76b27877b56a,drop,1,"r28 review: Same as 'Discontinued Oct., 1861' (duplicate of ba5a8e92bc99)"
+d93b2f3717eb,drop,1,"r28 review: Garbled duplicate of 'Prairie D'Ann ...ldron June 19, 1864' (duplicate of 2f0c5d3fd041)"
+1f88636bc840,drop,1,r28 review: Org. twin of dated organizing row (duplicate of c751c626ebd2)
+e61e8de1bc7a,drop,1,r28 review: Org. twin of dated organizing row (duplicate of 810ac0ae0db5)
+71b68bbcfb4c,drop,1,r28 review: Split fragment of 'Atlanta (Ga.) Campaign May to September' (duplicate of 57bb4ac01898)
+02a946237034,drop,1,r28 review: Split fragment of 'Atlanta (Ga.) Campaign May to August' (duplicate of ad6ecea515c0)
+6b6bd537220a,date_start,1865-01,r28 review: Gravelly Springs move follows Nashville duty till Jan 9 1865
+6b6bd537220a,date_end,,r28 review: Gravelly Springs move follows Nashville duty till Jan 9 1865
+0ed92c4a5958,date_start,1865-04-25,"r28 review: 'Moved to Louisville, thence to Louisa' after Asheville Apr 25"
+0ed92c4a5958,date_end,,"r28 review: 'Moved to Louisville, thence to Louisa' after Asheville Apr 25"
+da35a49e1e30,date_start,,r28 review: Pre-muster service note; dated at muster-out is wrong
+1442f16a98be,drop,1,r28 review: Contained in dated Aug 16-Sept 22 row (duplicate of 6d6e2af8ce63)
+f8ca0dc7d56e,date_start,1864-10-26,r28 review: Move to Nashville/Pulaski follows Hood ops ending Oct 26
+f8ca0dc7d56e,date_end,,r28 review: Move to Nashville/Pulaski follows Hood ops ending Oct 26
+f316ec29d2bf,date_start,1864-11-03,r28 review: Move to Nashville/Pulaski follows Hood ops ending Nov 3
+f316ec29d2bf,date_end,,r28 review: Move to Nashville/Pulaski follows Hood ops ending Nov 3
+a8bc3765e484,date_start,1864-11-03,r28 review: Move to Nashville/Pulaski follows Hood ops ending Nov 3
+a8bc3765e484,date_end,,r28 review: Move to Nashville/Pulaski follows Hood ops ending Nov 3
+e39cebe075e6,date_start,1864-10-26,r28 review: Move to Nashville/Pulaski follows Hood ops ending Oct 26
+e39cebe075e6,date_end,,r28 review: Move to Nashville/Pulaski follows Hood ops ending Oct 26
+c57bf06d632f,drop,1,r28 review: Prefix of dated Washington/Federal Point row (duplicate of 8b7c839489e9)
+2386493335b7,date_start,1863-05-16,"r28 review: Battle of Champion's Hill = May 16, 1863"
+2386493335b7,date_end,1863-05-16,"r28 review: Battle of Champion's Hill = May 16, 1863"
+9299334a0888,drop,1,r28 review: Prefix of dated March to Nashville row (duplicate of 47d9638c9d2b)
+82519604dfba,drop,1,r28 review: Same as 'Ordered to New Orleans June 19' + thence Texas; dated Dec wrongly (duplicate of 1c4fc0becb19)
+88ce0d0ae495,date_start,1862-03,"r28 review: March to Savannah, Tenn. (Shiloh) in March 1862, after Elizabethtown duty till March 1862"
+88ce0d0ae495,date_end,,"r28 review: March to Savannah, Tenn. (Shiloh) in March 1862, after Elizabethtown duty till March 1862"
+779e537a0100,drop,1,r28 review: Truncated 'Action at'
+e0733cc1d38c,date_start,,r28 review: Service summary before muster-out; dated after muster-out
+271552e9d7c2,date_start,1862-09,r28 review: 'till April 1864' after Sept 1862 org; start was set equal to end
+271552e9d7c2,date_end,1864-04,r28 review: 'till April 1864' after Sept 1862 org; start was set equal to end
+775ec65888d3,date_start,1863-12,r28 review: 'till March 1864' after org Sept-Dec 1863; start set equal to end
+775ec65888d3,date_end,1864-03,r28 review: 'till March 1864' after org Sept-Dec 1863; start set equal to end
+58f482277442,date_start,,r28 review: Defences of Washington duty (pre-1864); dated Apr 1865 wrongly
+f71bec9791c3,date_start,,r28 review: Original 3-month organization (1861); dated 1863 wrongly
+be9ec81d4d87,date_start,1862-08-28,r28 review: Bull Run battles Aug 28-30 1862 (within Pope's Campaign)
+be9ec81d4d87,date_end,1862-08-30,r28 review: Bull Run battles Aug 28-30 1862 (within Pope's Campaign)
+34f8ba0331c0,drop,1,r28 review: Fragment of 'Pursuit of Lee to Appomattox April 3-9' (duplicate of e2c7c7fb0154)
+c1f4e6156a00,date_start,1861-08-10,r28 review: Retreat after Wilson's Creek Aug 10
+c1f4e6156a00,date_end,,r28 review: Retreat after Wilson's Creek Aug 10
+78100190e2df,drop,1,r28 review: Same consolidation as dated July 1864 row (duplicate of 51a631fbfba4)
+3ae5fb6f2952,date_start,1862-04-06,r28 review: Hornet's Nest at Shiloh Apr 6
+3ae5fb6f2952,date_end,1862-04-06,r28 review: Hornet's Nest at Shiloh Apr 6
+f97db20bdf89,drop,1,r28 review: Cross-reference note
+ceec5b0b8ee0,date_start,1863-09-22,r28 review: Follows 'At Big Black till Sept 22'; used prev start not end
+ceec5b0b8ee0,date_end,,r28 review: Follows 'At Big Black till Sept 22'; used prev start not end
+3c9e9ac27fc6,date_start,1864-07,r28 review: Follows Atchafalaya exp. ending June 6; then Washington July
+3c9e9ac27fc6,date_end,,r28 review: Follows Atchafalaya exp. ending June 6; then Washington July
+3ae7fdfe316b,date_start,1863-11-25,r28 review: '...ber 25' in Chattanooga context = Nov 25 1863
+3ae7fdfe316b,date_end,1863-11-25,r28 review: '...ber 25' in Chattanooga context = Nov 25 1863
+1b8e405e48f4,date_start,,r28 review: Roster assignment fragment dated after muster-out
+3b20154e09dd,date_start,,r28 review: Roster assignment fragment dated after muster-out
+ce9553242826,date_start,,r28 review: Roster assignment fragment dated after muster-out
+dab80eb4aec1,date_start,1864-05-25,r28 review: Moved to St. Louis right after May 25 1864 organization
+dab80eb4aec1,date_end,,r28 review: Moved to St. Louis right after May 25 1864 organization
+4f48ab1dbcf1,date_start,1861-10,r28 review: Follows West Point Oct 5 1861
+4f48ab1dbcf1,date_end,,r28 review: Follows West Point Oct 5 1861
+1016c5235bdd,date_start,,r28 review: Joining Fremont is 1861; 1864 inference wrong
+2765bbdc60ed,date_start,1863-11,r28 review: Follows 'Ordered to Nashville' Nov 1863; inferable
+2765bbdc60ed,date_end,,r28 review: Follows 'Ordered to Nashville' Nov 1863; inferable
+3ccc6548402f,drop,1,"r28 review: Same designation change, Dec 13 1864 (duplicate of 2a565011afea)"
+a17c2627dc5a,drop,1,r28 review: Called into service Oct 9 1864 (duplicate of b362d567f9dd)
+411dbda414d6,drop,1,r28 review: Called into service Oct 9 1864 (duplicate of cf6ce4978844)
+69f822b4de72,drop,1,r28 review: Called into service Oct 9 1864 (duplicate of dd29d45ed13b)
+824a674dce31,drop,1,r28 review: Called into service Oct 9 1864 (duplicate of e5839f1e7053)
+04f89dce7375,date_start,1864-10-09,r28 review: 100-day/militia unit service Oct 9-29 1864
+04f89dce7375,date_end,1864-10-29,r28 review: 100-day/militia unit service Oct 9-29 1864
+1b029bb6937e,date_start,1864-10-09,r28 review: militia unit service Oct 9-29 1864
+1b029bb6937e,date_end,1864-10-29,r28 review: militia unit service Oct 9-29 1864
+a7138c5ed5ae,date_start,1864-09,r28 review: Narratively after Jonesboro (Sep 1 1864); inferred 1864-06-28 is wrong anchor
+a7138c5ed5ae,date_end,,r28 review: Narratively after Jonesboro (Sep 1 1864); inferred 1864-06-28 is wrong anchor
+f0b430335453,date_start,1864-09,"r28 review: thence to Pulaski, after Jonesboro; not June"
+f0b430335453,date_end,,"r28 review: thence to Pulaski, after Jonesboro; not June"
+bccdb1be846a,date_start,,r28 review: Inferred after discharge (1865-07-13); out-of-order fragment
+f4c3cc668906,date_start,,r28 review: Attachment fragment placed after muster-out
+5ac468a27418,date_start,,r28 review: Attachment fragment 'Dept. Ky.' after muster-out
+548ee6102197,drop,1,r28 review: Mustered out Jan 22 1865 already dated (duplicate of 2e8092d5bcae)
+9fc80ab6af91,drop,1,r28 review: Cross-reference '(See 6th Cavalry.'
+abc15c3ddcac,date_start,1864-03-03,"r28 review: Text has 'March 3 to May 6, 1864'"
+abc15c3ddcac,date_end,1864-05-06,"r28 review: Text has 'March 3 to May 6, 1864'"
+866aebb402c5,drop,1,r28 review: Designation change to 47th USCT Mar 11 1864 (duplicate of e087d1b0758c)
+aec1e13245b7,drop,1,r28 review: Transfer to 1st New Orleans Aug 4 1864 (duplicate of 234a2d440591)
+3f3e14f6eef7,date_start,1864-03-06,r28 review: Whole-service duty between org and muster out
+3f3e14f6eef7,date_end,1866-05,r28 review: Whole-service duty between org and muster out
+a1da6bdaaaf8,date_start,1865-04-09,r28 review: Surrender of Lee = Apr 9 1865 (follows Appomattox CH Apr 9)
+a1da6bdaaaf8,date_end,1865-04-09,r28 review: Surrender of Lee = Apr 9 1865 (follows Appomattox CH Apr 9)
+0302de58ac6f,date_start,1865-04-09,r28 review: Surrender of Lee = Apr 9 1865
+0302de58ac6f,date_end,1865-04-09,r28 review: Surrender of Lee = Apr 9 1865
+0e41107a3a13,date_start,1865-03-01,r28 review: Duty between org Mar 1865 and muster out May 29 1865
+0e41107a3a13,date_end,1865-05-29,r28 review: Duty between org Mar 1865 and muster out May 29 1865
+ef84dc2232b9,date_start,,r28 review: Company organization (1861) inferred as Aug 1865 after muster-out
+b40c8ee122cf,drop,1,r28 review: Org. twin: organized at Lowell Dec 1861 (duplicate of 03aac58cbb6a)
+1890476badc9,drop,1,r28 review: Continuation of assignment to 3rd Mass Cav June 17 1863 (duplicate of b7eb5f603397)
+c53a0514e3c5,date_start,,r28 review: Company organization at Readville inferred as Aug 1864 mid-campaign; wrong
+6513a0673447,date_start,,r28 review: 'Organized as 41st Mass Infantry' (1862) inferred Aug 1864
+b69b00c7589e,date_start,,r28 review: Organization at Readville inferred June 1864 mid-siege
+cdbca5050f75,drop,1,r28 review: Ordered to Washington Sept 26 1864 (duplicate of 9d63cbcd385d)
+b4f33a93b2c1,date_start,1864-01-08,r28 review: Follows left State Jan 8 1864
+b4f33a93b2c1,date_end,,r28 review: Follows left State Jan 8 1864
+e98337a585f9,drop,1,r28 review: 'Expiration of term' tail of muster-out sentence (duplicate of 6ca77da24285)
+def5c572689e,drop,1,r28 review: 'Expiration of term' tail of muster-out sentence (duplicate of 3ac980c37ee6-s2)
+c062dfeaa139,drop,1,"r28 review: Org./organized twin, Worcester Apr 1861 (duplicate of 6241b2f8f3c3)"
+d343a6532c33,drop,1,"r28 review: Org./organized twin, Wenham 1862 (duplicate of e73283f84e9a)"
+ec6d3822be58,drop,1,"r28 review: Org./organized twin, Wenham Sept 15-Oct 30 1862 (duplicate of 22d85096100b)"
+08062a179984,drop,1,r28 review: Cross-reference '(See 1st Heavy Artillery.)'
+3201cb038922,drop,1,r28 review: Contained in 'Moved to Washington... May 16-20' (duplicate of 2dcbd74b7d23)
+96beff238ec2,drop,1,r28 review: Cross-reference
+1c7c813c7894,drop,1,r28 review: Cross-reference
+16922d84ed41,date_start,,r28 review: 'Organized at Boxford' (1862) inferred Feb 1863
+1931c5d27177,date_start,,r28 review: Fort Wayne duty preceded the WV campaign; inferred July 1861 misplaced
+1f7716e0d228,date_start,,"r28 review: 'Pittsburg Landing, March' belongs to 1862; inferred after muster-out 1865"
+f380beb116f7,date_start,,r28 review: 'thence to New Madrid' is 1862 narrative; inferred 1865-07 wrong
+e1abad0c2e4d,drop,1,"r28 review: Ordered to Jackson, mustered out July 14 1865 (duplicate of ecd5486a4ce3)"
+adfb9abea9d8,drop,1,"r28 review: Contained in 'Ordered to Decatur, Ala., and garrison duty' (duplicate of 8f8520407835)"
+8d2a4931b376,drop,1,r28 review: Same Fort Foote sentence (duplicate of 4588705bd60a)
+27ef58d18377,drop,1,r28 review: Contained in 'Mounted and duty at Fort Bunker Hill May 15-22' (duplicate of 0f2f296e13dc)
+2bdad6fc85c1,drop,1,r28 review: Cross-reference
+35d119e000d1,drop,1,r28 review: Cross-reference
+b9bed3399ec9,drop,1,r28 review: Cross-reference
+8ab438ab0e81,drop,1,r28 review: Cross-reference
+1663d99cca22,date_start,1861-08-21,r28 review: Attached on organization (cf. e1a9a93d536b dated at org)
+1663d99cca22,date_end,,r28 review: Attached on organization (cf. e1a9a93d536b dated at org)
+a7abc9287171,date_start,1862-03-30,r28 review: Attached on organization
+a7abc9287171,date_end,,r28 review: Attached on organization
+07dcfcc5d927,date_start,1861-10-04,r28 review: Attached on organization
+07dcfcc5d927,date_end,,r28 review: Attached on organization
+0022b2bd4746,date_start,1863-08-18,r28 review: Burnside's East Tennessee campaign follows move to Crab Orchard (ends Aug 18); inferred start 1863-07-17 precedes prior row.
+0022b2bd4746,date_end,1863-10-19,r28 review: Burnside's East Tennessee campaign follows move to Crab Orchard (ends Aug 18); inferred start 1863-07-17 precedes prior row.
+f68e47b71435,drop,1,r28 review: Truncated prefix of the following 'Duty at Moccasin Point; engaged in Engineer duty till October 28' row. (duplicate of 7284d8915828)
+7284d8915828,date_start,1863-09-24,r28 review: Follows siege of Chattanooga start Sept 24; inferred start 1863-09-14 is earlier than preceding row.
+7284d8915828,date_end,1863-10-28,r28 review: Follows siege of Chattanooga start Sept 24; inferred start 1863-09-14 is earlier than preceding row.
+9e5633b4d0bb,drop,1,r28 review: Line-split fragment 'Atlanta (Ga.)' of 'Atlanta (Ga.) Campaign May 1-September 8'. (duplicate of ae0e546c721e)
+f5df57d45a17,drop,1,r28 review: Fragment 'Gettysburg (Pa.)' of the Gettysburg Campaign June 11-July 24 row; inferred May 4 wrong. (duplicate of 88eb5d518932)
+21f8b6ca506b,drop,1,r28 review: Fragment 'Gettysburg (Pa.)' of Gettysburg Campaign June 12-July 24 row. (duplicate of d44fb3ff28e6)
+e54917c027a6,drop,1,"r28 review: 'Reconnaissance -9, 1862' = garbled Reconnoissance from La Grange Nov 8-9, 1862. (duplicate of f129f967f36a)"
+347053eab5f9,drop,1,r28 review: Company station list; siblings already merged into c97b4e553812 which contains 'Company A at Buck Lodge'. (duplicate of c97b4e553812)
+9bfbdf4bda38,drop,1,r28 review: Same as sibling stations; c97b4e553812 lists Company C at Richland. (duplicate of c97b4e553812)
+f87240155810,drop,1,"r28 review: Fragment 'Companies A, B,' of the company muster list ccf32551d406. (duplicate of ccf32551d406)"
+5a16ad5d58e7,date_start,1864-04-21,"r28 review: Follows 'Duty at McMinnville till April 21, 1864'; order to join corps is ~April 21-May 1 1864."
+5a16ad5d58e7,date_end,,"r28 review: Follows 'Duty at McMinnville till April 21, 1864'; order to join corps is ~April 21-May 1 1864."
+61feb1b6abb7,date_start,1865-05,"r28 review: Lincoln funeral at Springfield, Ill. was May 3-4, 1865, during garrison there Feb 15-June 19 1865."
+61feb1b6abb7,date_end,1865-05,"r28 review: Lincoln funeral at Springfield, Ill. was May 3-4, 1865, during garrison there Feb 15-June 19 1865."
+30910aa4030c,date_start,1865-04,"r28 review: Next row: 'Vets. and recruits transferred to 11th Regt. (Reorg.), April, 1865' — same event."
+30910aa4030c,date_end,1865-04,"r28 review: Next row: 'Vets. and recruits transferred to 11th Regt. (Reorg.), April, 1865' — same event."
+1606a9c3a393,date_start,1864-05-16,r28 review: Sibling assignment rows b62fcf0dae97/eeaf9333d9f0 were inferred 1864-05-16 after move to Fort Abercrombie May 5-16; inconsistent to leave this undated.
+1606a9c3a393,date_end,,r28 review: Sibling assignment rows b62fcf0dae97/eeaf9333d9f0 were inferred 1864-05-16 after move to Fort Abercrombie May 5-16; inconsistent to leave this undated.
+cb74bc3d8c1c,drop,1,r28 review: Garbled duplicate of 'Tallahatchie River ... and Oxford August 9'. (duplicate of 6de126613340)
+17905099a51c,drop,1,"r28 review: 'Battle of Atlanta [text missing]' = garbled 'Battle of Atlanta ra Chapel, July 28'; inferred 1864-05-25 wrong. (duplicate of 33d9501b01cb)"
+6c073d3e4ddd,date_start,1865-06,"r28 review: Between 'Duty at Little Rock till June, 1865' and Powder River July 11; identical rows in sister batteries were inferred."
+6c073d3e4ddd,date_end,,"r28 review: Between 'Duty at Little Rock till June, 1865' and Powder River July 11; identical rows in sister batteries were inferred."
+70bb044e7092,date_start,1865-06,"r28 review: Moved to Omaha, sister batteries dated June 11-20, 1865."
+70bb044e7092,date_end,,"r28 review: Moved to Omaha, sister batteries dated June 11-20, 1865."
+fea63fb4c095,date_start,1864-01-20,"r28 review: Follows 'Reorganized at Sedalia January 20, 1864'; inferred 1863-09-29 uses an earlier row."
+fea63fb4c095,date_end,,"r28 review: Follows 'Reorganized at Sedalia January 20, 1864'; inferred 1863-09-29 uses an earlier row."
+344687a65437,date_start,1864-12-12,r28 review: Move to Clifton follows siege of Murfreesboro Dec 5-12 and precedes Jan 17 departure; inferred 1864-11-07 skips later rows.
+344687a65437,date_end,1865-01-17,r28 review: Move to Clifton follows siege of Murfreesboro Dec 5-12 and precedes Jan 17 departure; inferred 1864-11-07 skips later rows.
+c1cca4538bc0,date_start,1861-06,r28 review: Text explicitly says 'during summer and fall of 1861'; inferred 1863-06 wrong.
+c1cca4538bc0,date_end,1861-11,r28 review: Text explicitly says 'during summer and fall of 1861'; inferred 1863-06 wrong.
+6bd499d70c9f,date_start,1862-10-12,"r28 review: Text has 'till January, 1864'; follows Pursuit to Ripley Oct 5-12 1862. Left undated despite explicit end."
+6bd499d70c9f,date_end,1864-01,"r28 review: Text has 'till January, 1864'; follows Pursuit to Ripley Oct 5-12 1862. Left undated despite explicit end."
+ac0da52e9e27,date_start,,"r28 review: 'Moved to St. Genevieve and to Cape' is out-of-order early-service fragment, not Red River 1864; inferred date unsupported."
+858cfee56d0b,date_start,1862-03,"r28 review: Ordered to Pittsburg Landing precedes Shiloh (April 1862), follows 'Duty in Missouri till March, 1862'; inferred 1864-02 wrong."
+858cfee56d0b,date_end,,"r28 review: Ordered to Pittsburg Landing precedes Shiloh (April 1862), follows 'Duty in Missouri till March, 1862'; inferred 1864-02 wrong."
+6e01677acfca,date_start,,"r28 review: 'Moved to Cape Girardeau' sits after muster out June 12, 1865 — misplaced fragment; inferred 1865-06 is wrong."
+dbdc7a609fef,date_start,1864-11,"r28 review: Consolidation of veterans follows muster out by companies Aug 12-Nov 14, 1864; inferred 1864-06-17 precedes prior rows."
+dbdc7a609fef,date_end,,"r28 review: Consolidation of veterans follows muster out by companies Aug 12-Nov 14, 1864; inferred 1864-06-17 precedes prior rows."
+0aad4e36144c,drop,1,"r28 review: Same event as 'Designation changed to 25th Missouri September, 1861'. (duplicate of b785f6510057)"
+ec9e14bee789,drop,1,"r28 review: Identical text 'Called into service against Price, 1863.' (also contains year). (duplicate of 1c165a29ac9c)"
+e703c3dee9ba,drop,1,"r28 review: Org. twin of 'Organized at St. Louis, Mo., by consolidation of Gasconade Battalion and 3rd ... U.S. Reserve Corps' (Jan 1862). (duplicate of d0e664638ba0)"
+2b23e65b341f,date_start,1863-04-23,"r28 review: Long form of 'Duty in North Mo.' (be1991c9e1c6, inferred 1863-04-23) after 'Placed on duty April 23, 1863'."
+2b23e65b341f,date_end,,"r28 review: Long form of 'Duty in North Mo.' (be1991c9e1c6, inferred 1863-04-23) after 'Placed on duty April 23, 1863'."
+5c0ada281138,date_start,,"r28 review: Removal of arms from St. Louis arsenal to Springfield, Ill. was April 1861, not after Aug 21 1861; inferred date wrong."
+497544dba8be,date_start,1862-08,"r28 review: List of frontier stations elaborating 'On frontier duty ... August, 1862, to May, 1864'."
+497544dba8be,date_end,1864-05,"r28 review: List of frontier stations elaborating 'On frontier duty ... August, 1862, to May, 1864'."
+0fd296b11414,date_start,,r28 review: Cross-reference '(See 1st Battalion)' — not an event; should not get an inferred date.
+ec4ae017e449,date_start,,r28 review: Cross-reference 'See 5th S. M. Cav. (New)'; not an event.
+7304380ea75c,date_start,,r28 review: Cross-reference 'See these Regiments.'
+fdb2ddd13b78,date_start,,r28 review: Cross-reference 'For further service see that Battery.'
+599ec5610275,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of ea5f3b7ed6a1)
+dfe8638ab05f,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 8beb9d77a74f)
+67a7a457df2c,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 4582809d434e)
+27e1a2d46bef,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of ccd8ab20c666)
+88fb189dc6f8,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 0514ad748089)
+bb8ef75a446c,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of c6e88751df08)
+94479bdc5157,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 6aa231bd6f76)
+ca247c903076,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of e5d3ab30178d)
+41843d6329dd,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 93b4a7a40804)
+2388d6a52522,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 45c73e5e15c8)
+dbec15ab90f1,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of baff1363787b)
+8f4f354e2610,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 580d6f3f180f)
+55e9b50c1344,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 6ee98cc4eac5)
+18bbb0f91631,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of d850010bbf84)
+ee7068bcdb31,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of a7a433e7d948)
+91028210b698,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 6d6ac0dc968a)
+449feb93637f,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of d93fa2bca38a)
+4b9cabe93b65,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 6cb67e3c6cd2)
+b527436f9872,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of c6ab58f72bcc)
+4f223d69632e,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 9ef04a12b3e1)
+7828e0a40d79,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 75159992248c)
+88dedcc3eb24,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 0d77d8297321)
+67b3960f8678,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 9a66e2397330)
+70ca5ed995b1,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 5bc5fcadc434)
+398d302b5072,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 50db07afd19d)
+d55637495442,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of c8bbfb393268)
+18f3f58849c3,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 59c8bc8970d1)
+37f727900462,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 38495a6fef74)
+07a054b13a33,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of e6e042303862)
+51012953061c,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 813d2bb1da7d)
+8861670c26e7,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of e8fae86d68c8)
+0c5931324349,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of cab2d6aaae26)
+d51b67b46c4d,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 032dd2233d6d)
+6fe1c8f08a20,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 6d7a6bf2d2c7)
+21cdf5247094,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 78c0c1ab47de)
+6ca14fb66887,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 0a070da3bbe1)
+9a6d17e008bf,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of c05973a3cfce)
+60380243959f,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 6d1f6d1c2823)
+51cf7d207038,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 2317722ea07d)
+97f0540c4966,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 6774a3ae465d)
+f03c667b0256,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 6dff135bf6b1)
+a5da98c56ae3,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 7ade145091c4)
+92e1bc019d16,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 499d81792029)
+bdb57bde6c65,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 61715e2249b1)
+3c9f0928b244,drop,1,r28 review: Abbreviated DYER1 index twin of another (undated) row in same unit; merge into fuller text even though target is undated (duplicate of 6b4604f018f0)
+1d445e5ffcdc,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 3fabe284ea9c)"
+64157d6ef26c,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 843a040281e8)"
+f38757bf32fb,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 35db7e4e9b82)"
+cb8188a9cb88,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 1bbe724d1fed)"
+9708091c9564,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 16c951b53afa)"
+c2ca1e740e94,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 53ecc0ce8aa7)"
+2836fa960ae3,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 5bd780b3cd7a)"
+7e8b329fc8c7,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 36bb53d4ebac)"
+41a96a70daba,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 35d12f5b5646)"
+912eeebcd458,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 43612f2607f7)"
+4e99ee7df82e,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 817531b6885b)"
+459f350f706d,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 9d23f7449de2)"
+ecf6eed11530,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 4e50a9e480fd)"
+2b2392d93810,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 4d212227c484)"
+fbf1b6b708e9,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of fecd81f3b951)"
+c1419da4aa52,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of dfb323fca3d0)"
+d8391b1b453f,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 27ae2ec5a952)"
+4b05da26f539,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 7bd584812d49)"
+68e090196c66,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 7bd584812d49)"
+0b83eff6f0ba,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of a4c5b72adec0)"
+8f48af1f481a,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of a4c5b72adec0)"
+06915b3e280d,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 82586908a1a3)"
+312f1c3c89de,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 82586908a1a3)"
+c24e8dc024d9,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 82586908a1a3)"
+3dbfa8957f15,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of aa16439870bd)"
+d17eabf0ed12,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of 99df0c5494d3)"
+f2a8692d9b91,drop,1,"r28 review: Same duty/event as target row (abbreviated index form, fragment, or org twin); target carries the date (duplicate of cab7cb17482b)"
+77ef9fd16f42,date_start,1865-04-09,"r28 review: Surrender of Lee was April 9, 1865 (follows Appomattox C.H. April 9); inference picked 04-07"
+77ef9fd16f42,date_end,1865-04-09,"r28 review: Surrender of Lee was April 9, 1865 (follows Appomattox C.H. April 9); inference picked 04-07"
+d1d5ee20ad11,date_start,1865-04-09,r28 review: Surrender of Lee = 1865-04-09; inferred 04-07 skipped the preceding Apr 9 row
+d1d5ee20ad11,date_end,1865-04-09,r28 review: Surrender of Lee = 1865-04-09; inferred 04-07 skipped the preceding Apr 9 row
+eecb2eb44f1e,date_start,1865-04-09,r28 review: Surrender of Lee = 1865-04-09; inferred 04-02 wrong
+eecb2eb44f1e,date_end,1865-04-09,r28 review: Surrender of Lee = 1865-04-09; inferred 04-02 wrong
+4f50d7c5c03b,date_start,1865-03-02,r28 review: Charge at Waynesboro (follows 'Waynesboro March 2'); inferred 1865-02 wrong
+4f50d7c5c03b,date_end,1865-03-02,r28 review: Charge at Waynesboro (follows 'Waynesboro March 2'); inferred 1865-02 wrong
+4179e8a98405,date_start,1864-09-27,r28 review: Retreat to Leesburg follows Fort Davidson Sept 26-27; inferred 09-11 skipped intervening rows
+4179e8a98405,date_end,1864-09-29,r28 review: Retreat to Leesburg follows Fort Davidson Sept 26-27; inferred 09-11 skipped intervening rows
+99949b183253,date_start,1864-09-26,r28 review: Retreat before Price followed Sept 26 skirmishes; inferred 09-11 (org date) too early
+99949b183253,date_end,,r28 review: Retreat before Price followed Sept 26 skirmishes; inferred 09-11 (org date) too early
+fdbe7cb9734e,date_start,1861-12,r28 review: 'Duty at Rolla till Feb 1862' after organization ending Dec 27 1861; inferred start collapsed to end
+fdbe7cb9734e,date_end,1862-02,r28 review: 'Duty at Rolla till Feb 1862' after organization ending Dec 27 1861; inferred start collapsed to end
+af7508973e38,date_start,1861-06,r28 review: Duty till August after June 1861 organization; inferred start collapsed to end
+af7508973e38,date_end,1861-08,r28 review: Duty till August after June 1861 organization; inferred start collapsed to end
+7a1f936adc0c,date_start,1861-07,r28 review: Duty till Sept after June-July 1861 org; start collapsed to end
+7a1f936adc0c,date_end,1861-09,r28 review: Duty till Sept after June-July 1861 org; start collapsed to end
+3fabe284ea9c,date_start,1861-10-01,r28 review: Scout duty after org Oct 1 1861 till Feb 1862; start collapsed to end
+3fabe284ea9c,date_end,1862-02,r28 review: Scout duty after org Oct 1 1861 till Feb 1862; start collapsed to end
+1b0f0989353b,date_start,1863-09-26,"r28 review: Garrison till April 1864 starts at organization (Sept 1863), not 1864-03-11 designation change"
+1b0f0989353b,date_end,1864-04,"r28 review: Garrison till April 1864 starts at organization (Sept 1863), not 1864-03-11 designation change"
+175fc7e33ca6,date_start,1863-12,r28 review: Garrison till April 1864 started before Dec 1863 Natchez operations; 1864-03-11 is just designation-change date
+175fc7e33ca6,date_end,1864-04,r28 review: Garrison till April 1864 started before Dec 1863 Natchez operations; 1864-03-11 is just designation-change date
+884175b5f182,date_start,1864-03,"r28 review: Defences of Memphis till Aug 1864 starts at March 1864 organization, not 1864-08-01"
+884175b5f182,date_end,1864-08,"r28 review: Defences of Memphis till Aug 1864 starts at March 1864 organization, not 1864-08-01"
+a3cd988f2e0e,date_start,1863-07-27,r28 review: Post duty till March 1864 from organization July 27 1863; start taken from an inner expedition
+a3cd988f2e0e,date_end,1864-03,r28 review: Post duty till March 1864 from organization July 27 1863; start taken from an inner expedition
+1c8aa7052259,date_start,1863-05-19,r28 review: Duty till March 1864 from organization May 19 1863; start taken from inner event
+1c8aa7052259,date_end,1864-03,r28 review: Duty till March 1864 from organization May 19 1863; start taken from inner event
+cc8330abb02f,date_start,1863-08-27,r28 review: Post duty till March 1864 from org Aug 27 1863; start taken from inner skirmish
+cc8330abb02f,date_end,1864-03,r28 review: Post duty till March 1864 from org Aug 27 1863; start taken from inner skirmish
+796ce9efcf1b,date_start,1863-12-11,r28 review: Post duty till March 1864 from org Dec 11 1863; start taken from inner skirmish
+796ce9efcf1b,date_end,1864-03,r28 review: Post duty till March 1864 from org Dec 11 1863; start taken from inner skirmish
+ba8515329514,date_start,1863-09-04,r28 review: Camp Stoneman duty till Feb 1864 began when companies left state Sept 4 1863; start collapsed to end
+ba8515329514,date_end,1864-02,r28 review: Camp Stoneman duty till Feb 1864 began when companies left state Sept 4 1863; start collapsed to end
+528dbadf4b21,date_start,1864-10,"r28 review: Has explicit 'till April, 1865'; follows Sept-Oct 1864 departure for City Point; should not be left_undated"
+528dbadf4b21,date_end,1865-04,"r28 review: Has explicit 'till April, 1865'; follows Sept-Oct 1864 departure for City Point; should not be left_undated"
+26f593cbf7bf,date_start,1864-10,r28 review: Twin of 528dbadf4b21 (Fort Powhatan garrison till April 1865)
+26f593cbf7bf,date_end,1865-04,r28 review: Twin of 528dbadf4b21 (Fort Powhatan garrison till April 1865)
+c9c62de6640f,date_start,1864-09-29,r28 review: Garrison at Fort Harrison follows its capture Sept 29 1864
+c9c62de6640f,date_end,,r28 review: Garrison at Fort Harrison follows its capture Sept 29 1864
+2daf02ab37a3,date_start,1864-10,"r28 review: Defence of Rolla against Price = Price's raid, Oct 1864"
+2daf02ab37a3,date_end,1864-10,"r28 review: Defence of Rolla against Price = Price's raid, Oct 1864"
+97ea3f5ed375,date_start,1864-11,r28 review: Duty in New York during Presidential election = Nov 1864
+97ea3f5ed375,date_end,1864-11,r28 review: Duty in New York during Presidential election = Nov 1864
+c3c7772313f5,date_start,1861-06,r28 review: Bracketed by org June 1861 and muster-out July 16 1861
+c3c7772313f5,date_end,1861-07-16,r28 review: Bracketed by org June 1861 and muster-out July 16 1861
+e1b6cba09148,date_start,1861-10-02,r28 review: Bracketed by org Oct 2 1861 and muster-out Mar 13 1862
+e1b6cba09148,date_end,1862-03-13,r28 review: Bracketed by org Oct 2 1861 and muster-out Mar 13 1862
+eea05a265cb2,date_start,,"r28 review: 'Organized at Trenton' is org of the 1861 militia regiment (spring 1861), placed after a brigade heading; 1861-07-16 inferred is wrong"
+878224c39b57,date_start,,"r28 review: Designation note, not an event; inferred date meaningless"
+c7cda8650048,date_start,,r28 review: Cross-reference note ('See 3rd Cavalry'); not an event
+ae8ef6336d53,date_start,1865-04-09,"r28 review: Surrender of Lee is always April 9, 1865; inferred from earlier neighbour row"
+ae8ef6336d53,date_end,1865-04-09,"r28 review: Surrender of Lee is always April 9, 1865; inferred from earlier neighbour row"
+5fe098452fd5,date_start,1865-04-09,"r28 review: Surrender of Lee is always April 9, 1865; inferred from earlier neighbour row"
+5fe098452fd5,date_end,1865-04-09,"r28 review: Surrender of Lee is always April 9, 1865; inferred from earlier neighbour row"
+16ed1c85961a,date_start,1865-04-09,"r28 review: Surrender of Lee is always April 9, 1865; inferred from earlier neighbour row"
+16ed1c85961a,date_end,1865-04-09,"r28 review: Surrender of Lee is always April 9, 1865; inferred from earlier neighbour row"
+4d2384869d7b,date_start,1865-04-09,"r28 review: Surrender of Lee is always April 9, 1865; inferred from earlier neighbour row"
+4d2384869d7b,date_end,1865-04-09,"r28 review: Surrender of Lee is always April 9, 1865; inferred from earlier neighbour row"
+c7f4696f76ae,date_start,1865-04-09,"r28 review: Surrender of Lee is always April 9, 1865; inferred from earlier neighbour row"
+c7f4696f76ae,date_end,1865-04-09,"r28 review: Surrender of Lee is always April 9, 1865; inferred from earlier neighbour row"
+f488e6da208e,date_start,1865-04-09,"r28 review: Surrender of Lee is always April 9, 1865; inferred from earlier neighbour row"
+f488e6da208e,date_end,1865-04-09,"r28 review: Surrender of Lee is always April 9, 1865; inferred from earlier neighbour row"
+08eab044166b,date_start,1865-02-22,r28 review: garrison 'there' after Ordered to Baltimore Feb 22; inferred start wrongly equals end
+08eab044166b,date_end,1865-08,r28 review: garrison 'there' after Ordered to Baltimore Feb 22; inferred start wrongly equals end
+d8922de7ad6f,date_start,1862-12-19,r28 review: has end May 15 1864; start = org Dec 19 1862
+d8922de7ad6f,date_end,1864-05-15,r28 review: has end May 15 1864; start = org Dec 19 1862
+343a1d3e11ff,date_start,1864-12,r28 review: zero-length: prev row (moved Dec 1864-Mar 1865) end used; start should be 1864-12
+343a1d3e11ff,date_end,1865-03,r28 review: zero-length: prev row (moved Dec 1864-Mar 1865) end used; start should be 1864-12
+716833e79713,date_start,1861-10-31,r28 review: out-of-order row at unit end; left state Oct 31 1861
+716833e79713,date_end,1862-03,r28 review: out-of-order row at unit end; left state Oct 31 1861
+b4a6bd63c8df,date_start,1861-10-31,r28 review: out-of-order Camp Barry row; zero-length inferred
+b4a6bd63c8df,date_end,1862-03,r28 review: out-of-order Camp Barry row; zero-length inferred
+810abef14a43,date_start,1861-11-21,r28 review: out-of-order; left state Nov 21 1861
+810abef14a43,date_end,1862-04,r28 review: out-of-order; left state Nov 21 1861
+0af129cedc30,date_start,1862-04,"r28 review: out-of-order appended row; follows Camp Barry till April 1862, not 1865"
+0af129cedc30,date_end,1862-04,"r28 review: out-of-order appended row; follows Camp Barry till April 1862, not 1865"
+2fcfda5e6276,date_start,1861-11,r28 review: inferred start 1862-05-28 is after end; Camp Barry till Feb 1862 implies start late 1861 (approx)
+2fcfda5e6276,date_end,1862-05,r28 review: inferred start 1862-05-28 is after end; Camp Barry till Feb 1862 implies start late 1861 (approx)
+09f1db29730f,date_start,1861-12-19,r28 review: end in text; start = left state Dec 19 1861
+09f1db29730f,date_end,1863-09,r28 review: end in text; start = left state Dec 19 1861
+2ec6b2010a72,date_start,1862-12-27,r28 review: end in text; start = muster Dec 27 1862
+2ec6b2010a72,date_end,1865-07,r28 review: end in text; start = muster Dec 27 1862
+fc78c50e776e,date_start,1862-01-17,r28 review: zero-length inferred; moved to Washington Jan 17 1862
+fc78c50e776e,date_end,1862-08-25,r28 review: zero-length inferred; moved to Washington Jan 17 1862
+7def3e23881b,date_start,1864-08-18,r28 review: Six-Mile House = Weldon Railroad Aug 18-21 1864
+7def3e23881b,date_end,1864-08-21,r28 review: Six-Mile House = Weldon Railroad Aug 18-21 1864
+b2879ba1ecd1,date_start,1862-03-27,"r28 review: Ordered to NC = sailed Mar 27 1862, not Dec 1861"
+b2879ba1ecd1,date_end,1862-03-27,"r28 review: Ordered to NC = sailed Mar 27 1862, not Dec 1861"
+675a9e40969e,date_start,1863-04-16,"r28 review: text of 139a7dd2c070: duty till Apr 16 1863, ordered to Suffolk"
+675a9e40969e,date_end,1863-04-16,"r28 review: text of 139a7dd2c070: duty till Apr 16 1863, ordered to Suffolk"
+81f6163874e2,date_start,1865-04-03,"r28 review: pursuit to Appomattox, not Oct 1864"
+81f6163874e2,date_end,1865-04-09,"r28 review: pursuit to Appomattox, not Oct 1864"
+42363c96b144,date_start,1862-03,"r28 review: out-of-order: Peninsula move is spring 1862, inferred 1863-07"
+42363c96b144,date_end,1862-04,"r28 review: out-of-order: Peninsula move is spring 1862, inferred 1863-07"
+838e3f33a496,date_start,1862-09-17,r28 review: 'during and after the battle of Antietam'
+838e3f33a496,date_end,1862-10,r28 review: 'during and after the battle of Antietam'
+29727eb6bb71,date_start,1863-01,r28 review: Co. G at HQ to January 1863 then rejoined
+29727eb6bb71,date_end,1863-01,r28 review: Co. G at HQ to January 1863 then rejoined
+1427645bd82b,date_start,1862-08-30,r28 review: 'At Manassas' = 2nd Bull Run Aug 30 1862 (narrative note); or undate
+1427645bd82b,date_end,1862-08-30,r28 review: 'At Manassas' = 2nd Bull Run Aug 30 1862 (narrative note); or undate
+7afc2086ccf0,date_start,1864-07,r28 review: between duty to July 1864 and siege from July 6 1864
+7afc2086ccf0,date_end,1864-07-06,r28 review: between duty to July 1864 and siege from July 6 1864
+805ca0b509f3,date_start,1863-06-18,r28 review: bounded by 30-day org Jun 18 and muster out Jul 24 1863
+805ca0b509f3,date_end,1863-07-24,r28 review: bounded by 30-day org Jun 18 and muster out Jul 24 1863
+42e8bdaea9e5,date_start,1864-08-15,r28 review: Veterans/recruits transfer occurs at consolidation Aug 15 1864 in adjacent row
+42e8bdaea9e5,date_end,1864-08-15,r28 review: Veterans/recruits transfer occurs at consolidation Aug 15 1864 in adjacent row
+0771af2e9583,date_start,1864-10-25,r28 review: Veterans/recruits transfer occurs at transfer Oct 25 1864 in adjacent row
+0771af2e9583,date_end,1864-10-25,r28 review: Veterans/recruits transfer occurs at transfer Oct 25 1864 in adjacent row
+08067400f503,date_start,1864-12-31,r28 review: Veterans/recruits transfer occurs at consolidation Dec 31 1864 in adjacent row
+08067400f503,date_end,1864-12-31,r28 review: Veterans/recruits transfer occurs at consolidation Dec 31 1864 in adjacent row
+80e01cc64e20,date_start,1863-05-22,r28 review: Veterans/recruits transfer occurs at muster out May 22 1863 in adjacent row
+80e01cc64e20,date_end,1863-05-22,r28 review: Veterans/recruits transfer occurs at muster out May 22 1863 in adjacent row
+56b5f8b8cae4,date_start,1863-05-14,r28 review: Veterans/recruits transfer occurs at muster out May 14 1863 in adjacent row
+56b5f8b8cae4,date_end,1863-05-14,r28 review: Veterans/recruits transfer occurs at muster out May 14 1863 in adjacent row
+29800bb11238,date_start,,r28 review: retrospective origin/organization note; inferred position date meaningless
+56a18912f9d3,date_start,,r28 review: retrospective origin/organization note; inferred position date meaningless
+1db3df7b941c,date_start,,r28 review: retrospective origin/organization note; inferred position date meaningless
+04a423aa4e92,date_start,,r28 review: retrospective origin/organization note; inferred position date meaningless
+540b32f30910,date_start,,r28 review: retrospective origin/organization note; inferred position date meaningless
+1b0f97ea13aa,drop,1,r28 review: same sentence already dated row 86070a186514 (+ 29aa4e509fbc) (duplicate of 86070a186514)
+6b026a3beea0,drop,1,r28 review: 'Only four Companies organized' twin (duplicate of 86070a186514)
+8f5a8eaf5b35,drop,1,r28 review: Org. twin of dated organizing row (duplicate of 99ac31a8386a)
+3b3a79c3bda6,drop,1,r28 review: Org. twin of dated organizing row (duplicate of f9a47452e9d7)
+77111d95d74a,drop,1,r28 review: Org. twin of dated organizing row (duplicate of 6526c2879c6b)
+379b419d8eb8,drop,1,r28 review: Org. twin of dated organizing row (duplicate of ca5971f65e05)
+bb4a689fc133,drop,1,r28 review: Org. twin of dated organizing row (duplicate of 30c6dfbad87e)
+e1c7c5ef881c,drop,1,r28 review: Org. twin of dated organizing row (duplicate of 5e92ab44c98f)
+8fff82d4f037,drop,1,r28 review: Org. twin of dated organizing row (duplicate of 7e7e3afc953f)
+5d953c2c0576,drop,1,"r28 review: contained in 'Moved to Yorktown, Va., and duty there' (duplicate of 9d9a4dad9adc)"
+f3ffdaa39274,drop,1,r28 review: contained in 'Ordered to New Orleans and duty there' (duplicate of 6aa0308a0e08)
+1efcbb11c9e5,drop,1,r28 review: contained 'then to New York City' (duplicate of 1567302dc8d1)
+201bc6bf8912,drop,1,r28 review: fragment of 'Operations [gap] 10-12' Nov 10-12 (duplicate of b6a3131c3a3a)
+485ceb1fbf8c,drop,1,r28 review: '(See X.)' cross-reference fragment; merge into the transfer/designation row (as 3a4a314cab8c/419695098952 were) (duplicate of ef1b327b34a0)
+4646aec64300,drop,1,r28 review: '(See X.)' cross-reference fragment; merge into the transfer/designation row (as 3a4a314cab8c/419695098952 were) (duplicate of d9ca1ae46242)
+3bb9ceb71a9a,drop,1,r28 review: '(See X.)' cross-reference fragment; merge into the transfer/designation row (as 3a4a314cab8c/419695098952 were) (duplicate of 0dc8e278b867)
+a8b965002199,drop,1,r28 review: '(See X.)' cross-reference fragment; merge into the transfer/designation row (as 3a4a314cab8c/419695098952 were) (duplicate of 3d4a2caaeae8)
+10271ab0be0b,drop,1,r28 review: '(See X.)' cross-reference fragment; merge into the transfer/designation row (as 3a4a314cab8c/419695098952 were) (duplicate of 8422b5439d21)
+e2e7dd4dc156,drop,1,r28 review: '(See X.)' cross-reference fragment; merge into the transfer/designation row (as 3a4a314cab8c/419695098952 were) (duplicate of 43c58612ee10)
+852b95d48710,drop,1,r28 review: '(See X.)' cross-reference fragment; merge into the transfer/designation row (as 3a4a314cab8c/419695098952 were) (duplicate of b50c226eb694)
+2b5b6787f01b,drop,1,"r28 review: Full 'Organized at Elmira... July 2, 1861' sentence is the twin of the Org. row; dating it creates a duplicate organizing event (duplicate of 044177bd487a-2)"
+6477cf1f4ea3,drop,1,"r28 review: 'Battles of Groveton' = dated Groveton row Aug 29, 1862 (duplicate of fca1dd732136)"
+5d371c971f97,date_start,1864-04-19,"r28 review: Source: 'provost duty ... to April 19, 1864, when transferred to 68th'; year 1864 is in the text, inferred 1863 is wrong"
+5d371c971f97,date_end,1864-04-19,"r28 review: Source: 'provost duty ... to April 19, 1864, when transferred to 68th'; year 1864 is in the text, inferred 1863 is wrong"
+4a85eea6b5a1,drop,1,r28 review: Fragment 'also guarding bridge at Georgetown during battle of Bull Run' is the tail of 013d6c839bd9 (same sentence) (duplicate of 013d6c839bd9)
+9968b563852a,date_start,1863-07-13,"r28 review: Draft Riots = July 13-16, 1863; row sits before July 23, 1863 muster out"
+9968b563852a,date_end,1863-07-16,"r28 review: Draft Riots = July 13-16, 1863; row sits before July 23, 1863 muster out"
+0ba844915a44,date_start,1862-05-29,r28 review: 'Duty in N.Y. Harbor' belongs to the 1862 3-months term (DYER3 short entry after muster out); inferred start 1862-09-02 is the muster-out date
+0ba844915a44,date_end,1862-09-02,r28 review: 'Duty in N.Y. Harbor' belongs to the 1862 3-months term (DYER3 short entry after muster out); inferred start 1862-09-02 is the muster-out date
+8eb5fd141062,drop,1,r28 review: Identical 'Duty at Raleigh' twin of adjacent undated row (duplicate of 17868e88b9e1)
+69a0c8bedd9e,date_start,1863-01-31,r28 review: Combined sentence of 81f7342e7bba+7d210403f2fc; inferred start=end 1863-07-06 wrong. Alternatively merge into 81f7342e7bba
+69a0c8bedd9e,date_end,1863-07-06,r28 review: Combined sentence of 81f7342e7bba+7d210403f2fc; inferred start=end 1863-07-06 wrong. Alternatively merge into 81f7342e7bba
+51c71636ff5b,date_start,1862-07-01,r28 review: 'duty there (Harrison's Landing) till August 16'; inferred start=end 1862-08-16 because previous row ends Aug 16
+51c71636ff5b,date_end,1862-08-16,r28 review: 'duty there (Harrison's Landing) till August 16'; inferred start=end 1862-08-16 because previous row ends Aug 16
+ab4056d8f837,drop,1,r28 review: 'duty there till May 24' fragment of 'and duty there till May 24' (same dates); inferred start=end (duplicate of baed317b16b4)
+3318ad786c23,drop,1,r28 review: Fragment twin of 'and duty there till May 24'; inferred start=end (duplicate of 622927d06d49)
+9d6c8271d688,date_start,1861-11-04,"r28 review: Duty at Baltimore and toward Washington follows 'Left State for Baltimore Nov 4, 1861' (DYER3 row displaced among 1863 rows); 1863-11 is wrong"
+9d6c8271d688,date_end,1862-06,"r28 review: Duty at Baltimore and toward Washington follows 'Left State for Baltimore Nov 4, 1861' (DYER3 row displaced among 1863 rows); 1863-11 is wrong"
+9bd30c97f0d0,drop,1,"r28 review: Garbled OCR 'Org. at ed Brig., 1 Div., 2 Corps, Potomac.' - not an event"
+d61c6bb0bc32,drop,1,r28 review: 'High Bridge' = 'High Bridge and Farmville April 7'; inferred 1865-03-31 wrong (duplicate of c768ffb2782f)
+814c6c9eea76,date_start,1863-12-17,"r28 review: 'Assigned to Railroad Guard' immediately precedes garrison duty from Dec 17, 1863 after Knoxville march"
+814c6c9eea76,date_end,1863-12-17,"r28 review: 'Assigned to Railroad Guard' immediately precedes garrison duty from Dec 17, 1863 after Knoxville march"
+343e2cbee7d9,date_start,1861-06,"r28 review: Org. of 72nd NY (3rd Excelsior) at Camp Scott; source: left State July 24, 1861. Inferred 1864-05-21 wrong"
+343e2cbee7d9,date_end,1861-07-24,"r28 review: Org. of 72nd NY (3rd Excelsior) at Camp Scott; source: left State July 24, 1861. Inferred 1864-05-21 wrong"
+0e0494ce9eb0,date_start,1861-06,"r28 review: Org. of 74th NY (5th Excelsior); source: left State Aug 20, 1861. Inferred 1864-05-21 wrong"
+0e0494ce9eb0,date_end,1861-08-20,"r28 review: Org. of 74th NY (5th Excelsior); source: left State Aug 20, 1861. Inferred 1864-05-21 wrong"
+be4fef7ab30b,date_start,1864-06-20,"r28 review: Cos. C,G,H attached to 120th when the other 8 companies mustered out June 20, 1864"
+be4fef7ab30b,date_end,1864-06-20,"r28 review: Cos. C,G,H attached to 120th when the other 8 companies mustered out June 20, 1864"
+7bf44c72967a,date_start,,r28 review: Cross-reference '(See 80th Regiment Infantry.)' is not an event; should not get a date (or drop)
+50e06ab0829b,date_start,,r28 review: Cross-reference '(See 82nd Regiment Infantry.)'; should not get a date
+f8824970da62,date_start,1861-05,"r28 review: Source: 83rd NY 'Volunteered for three years' service. Left New York City ... May 27, 1861'; inferred 1864-05-12 wrong"
+f8824970da62,date_end,1861-05-27,"r28 review: Source: 83rd NY 'Volunteered for three years' service. Left New York City ... May 27, 1861'; inferred 1864-05-12 wrong"
+31a452c238c7,date_start,1863-07-03,"r28 review: 'Moved to Baltimore' right after org July 3, 1863 and before duty there from July 3"
+31a452c238c7,date_end,1863-07-03,"r28 review: 'Moved to Baltimore' right after org July 3, 1863 and before duty there from July 3"
+1f58fe43c8e8,drop,1,r28 review: 'Hare's' is the split first word of 'Hare's House June 24 and 28' (duplicate of d7f2a05b7c13)
+0a6c70ad2e55,date_start,1864-07-20,"r28 review: 'Served in State of New York' = the 100-days term July 20-Nov 1, 1864"
+0a6c70ad2e55,date_end,1864-11-01,"r28 review: 'Served in State of New York' = the 100-days term July 20-Nov 1, 1864"
+b0815fa3195c,drop,1,"r28 review: Fragment of 'Moved to Fredericksburg, Va., and duty there till May 25' (its sibling e18a83868dd7 was merged there); inferred start=end (duplicate of c4bdb1cd5aff)"
+45d7d4e72793,drop,1,r28 review: = 'Duty at Fortress Monroe till September 18' (duplicate of b3cd34573ff8-s2)
+ab4f7b2ee1d4,date_start,1861-11,"r28 review: 102nd NY: source 'Organized at New York City. Left State for Washington March 10, 1862'; inferred 1865-05-24 wrong (approximate start)"
+ab4f7b2ee1d4,date_end,1862-03-10,"r28 review: 102nd NY: source 'Organized at New York City. Left State for Washington March 10, 1862'; inferred 1865-05-24 wrong (approximate start)"
+05002505d457,drop,1,r28 review: Tail of 'Guard railroad from Annapolis Junction... and garrison duty in Defences of Washington till April 1864' (cf6c 1862-08-30..1864-04); inferred start=end (duplicate of cf6c9f01ca83)
+fbf3ee022ef6,date_start,1864-02,r28 review: Garrison at Fort Jefferson follows 'Thence to Key West Feb 1864'; inferred start=end 1865-08 wrong
+fbf3ee022ef6,date_end,1865-08,r28 review: Garrison at Fort Jefferson follows 'Thence to Key West Feb 1864'; inferred start=end 1865-08 wrong
+7da8afba0f9f,date_start,1862-12,r28 review: 111th NY: 'Ordered to Washington' follows duty guarding prisoners at Camp Douglas till Dec 1862 (c4fdce7e7250); row displaced among Oct 1863 rows
+7da8afba0f9f,date_end,1862-12,r28 review: 111th NY: 'Ordered to Washington' follows duty guarding prisoners at Camp Douglas till Dec 1862 (c4fdce7e7250); row displaced among Oct 1863 rows
+4932a07224c7,date_start,1864-06-18,r28 review: 'Duty in trenches before Petersburg... till August' = Aug 1864 (next rows Aug 13 1864); end 1865-08 wrong year
+4932a07224c7,date_end,1864-08,r28 review: 'Duty in trenches before Petersburg... till August' = Aug 1864 (next rows Aug 13 1864); end 1865-08 wrong year
+5caf95567339,date_start,1864-06-18,"r28 review: 'till September 27' = 1864 (Chaffin's Farm Sept 28, 1864 follows); end 1865-09-27 wrong year"
+5caf95567339,date_end,1864-09-27,"r28 review: 'till September 27' = 1864 (Chaffin's Farm Sept 28, 1864 follows); end 1865-09-27 wrong year"
+c597a5a16654,drop,1,"r28 review: Fragment of 'Moved to Washington, D.C., and duty there till June' (duplicate of dc08969c8075)"
+63c26d0fbd31,drop,1,"r28 review: Fragment of 'Moved to Washington, D.C., and duty there till June' (duplicate of dc08969c8075)"
+e15998ff9e9d,date_start,1862-12,"r28 review: 110th: after Baltimore till Nov 6, 1862 -> New Orleans/Baton Rouge Dec 1862; inferred 1863-02-28 start not grounded in narrative"
+e15998ff9e9d,date_end,1863-03,"r28 review: 110th: after Baltimore till Nov 6, 1862 -> New Orleans/Baton Rouge Dec 1862; inferred 1863-02-28 start not grounded in narrative"
+afa408fdc68b,date_start,1862-12,"r28 review: 133rd: same pattern, duty at Baton Rouge/New Orleans Dec 1862-Mar 1863; inferred start 1863-02-28 wrong"
+afa408fdc68b,date_end,1863-03,"r28 review: 133rd: same pattern, duty at Baton Rouge/New Orleans Dec 1862-Mar 1863; inferred start 1863-02-28 wrong"
+81f298be94bc,date_start,1862-10-02,"r28 review: 134th: 'duty there (Fairfax C.H.) till Nov 1' after joining corps Oct 2, 1862; inferred start=end"
+81f298be94bc,date_end,1862-11-01,"r28 review: 134th: 'duty there (Fairfax C.H.) till Nov 1' after joining corps Oct 2, 1862; inferred start=end"
+e471dbe72592,drop,1,"r28 review: Same 'At Falmouth till April 27, 1863' as e0c50c100311 (whose text has typo 1862, dates are right) (duplicate of e0c50c100311)"
+11ac5d681606,drop,1,r28 review: 'Failed to complete organization' is contained in ee0b3cc910d0 (dated 1863-10-14) (duplicate of ee0b3cc910d0)
+2907045986e6,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of 187b489bb688)"
+cdb1e3369cc8,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of d6aa17b13903)"
+4f7b786cccf4,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of d6aa17b13903)"
+04a3942f26de,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of 8937a2d6d62d)"
+4d6feb566925,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of 8937a2d6d62d)"
+fb236ad3709c,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of 4835a06b38ca)"
+243c95a2c107,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of fd741395ec6e)"
+08cf1fb513d1,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of 80462eb864a4)"
+eb9996e3bfd7,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of 59ab1bebb3a4)"
+85f0d1335298,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of 5a06f0c2747a)"
+0a90fc83981d,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of 5a06f0c2747a)"
+faf461645b96,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of 2f68af0d1517)"
+2fa0a3023fde,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of 2f68af0d1517)"
+87283fbbd603,drop,1,"r28 review: fragment of a compound ""Moved to X, and duty there till Y"" row that already exists dated (sibling fragment was merged but this one got an inferred date) (duplicate of e3657e90b262)"
+b3ca14a43739,drop,1,"r28 review: same March to Louisville, dated next row (duplicate of ffe229de865f)"
+037526922a05,drop,1,r28 review: same Woodville-Guntersville expedition (duplicate of 4317db23a3e4)
+f3d2edbb3989,drop,1,"r28 review: attached to 11th Pa Cav as Co M, Sept 1861 (duplicate of 49db61b5eb6e)"
+4b60be7f3e92,drop,1,r28 review: same (duplicate of 49db61b5eb6e)
+028cb4c623f6,drop,1,r28 review: org. twin (duplicate of 331fbba340c4)
+480f21306c92,drop,1,"r28 review: At Falmouth till April, same row (duplicate of 971a8ab957d9)"
+b8dfbebea801,drop,1,r28 review: same Johnson's Island guard duty (duplicate of 24977c0fbe1d)
+9497e42c6b07,drop,1,r28 review: rejoined 32nd Ohio and moved to Memphis Jan 20-25 1863 (duplicate of c2a92e126dd2)
+eab0ec38d47a,drop,1,"r28 review: ""(Reserve)"" qualifier of Port Gibson (duplicate of 9c8601c4d007)"
+1b938c43d81f,drop,1,r28 review: DYER1/DYER3 twin of another undated row in same unit (duplicate of 19c7fe80d6d5)
+a56ddadd3e72,drop,1,r28 review: DYER1/DYER3 twin of another undated row in same unit (duplicate of 6c09e6cb627b)
+a1a17e8493b1,drop,1,r28 review: DYER1/DYER3 twin of another undated row in same unit (duplicate of cce4c0ec92ed)
+e8e4478b4d3b,drop,1,r28 review: DYER1/DYER3 twin of another undated row in same unit (duplicate of ef4892337345)
+d37e386a0d2a,drop,1,r28 review: DYER1/DYER3 twin of another undated row in same unit (duplicate of 7c65f4a981b0)
+5da2a4446c3e,drop,1,r28 review: DYER1/DYER3 twin of another undated row in same unit (duplicate of c93e1455f6dc)
+9acc0fc3bb52,drop,1,r28 review: cross-reference only
+ecb00cfd94ab,drop,1,r28 review: fragment of Murphy N.C. Aug 2 row
+b92c0b6cf9b8,date_start,1862-10-02,r28 review: start=end; joined at Fairfax Oct 2 1862
+b92c0b6cf9b8,date_end,1862-11-01,r28 review: start=end; joined at Fairfax Oct 2 1862
+b94e34048c16,date_start,1864-07-30,r28 review: Petersburg Mine Explosion is July 30 1864
+b94e34048c16,date_end,1864-07-30,r28 review: Petersburg Mine Explosion is July 30 1864
+daab78887546,date_start,1863-01,r28 review: follows duty at Norfolk/Suffolk till Jan 1863
+daab78887546,date_end,,r28 review: follows duty at Norfolk/Suffolk till Jan 1863
+3579bab316c8,date_start,1862-10,"r28 review: fragment of ""Left State Oct 16 1862, thence Newport News""; misplaced at end"
+3579bab316c8,date_end,,"r28 review: fragment of ""Left State Oct 16 1862, thence Newport News""; misplaced at end"
+1c4b7d770dfc,date_start,1864-11-06,r28 review: follows At Atlanta till Nov 6
+1c4b7d770dfc,date_end,,r28 review: follows At Atlanta till Nov 6
+5ac788fe215c,date_start,1864-10-28,"r28 review: after Ladiga Oct 28, before duty there till Dec"
+5ac788fe215c,date_end,,"r28 review: after Ladiga Oct 28, before duty there till Dec"
+b9514ed87882,date_start,1864-09,r28 review: after Big Shanty Sept 2
+b9514ed87882,date_end,,r28 review: after Big Shanty Sept 2
+2613bff0691a,date_start,1862-05-30,r28 review: after March to Fort Laramie Apr 26-May 30
+2613bff0691a,date_end,,r28 review: after March to Fort Laramie Apr 26-May 30
+61c4ba6d758f,date_start,1862-05-30,r28 review: same
+61c4ba6d758f,date_end,,r28 review: same
+c7894e1ba16d,date_start,1861-07,r28 review: start=end; Kanawha service Jul-Sep 1861
+c7894e1ba16d,date_end,1861-09,r28 review: start=end; Kanawha service Jul-Sep 1861
+2e3e026bfde4,date_start,1864-03-26,r28 review: start=end; after Moved to Bridgeport Mar 26 1864
+2e3e026bfde4,date_end,1865-07,r28 review: start=end; after Moved to Bridgeport Mar 26 1864
+bb6289156afc,date_start,1862-08-29,"r28 review: Battle of Groveton Aug 29 1862, not June"
+bb6289156afc,date_end,1862-08-29,"r28 review: Battle of Groveton Aug 29 1862, not June"
+e2a07e92090a,date_start,1864-08-07,r28 review: Sheridan Valley Campaign Aug 7-Nov 28 1864
+e2a07e92090a,date_end,1864-11-28,r28 review: Sheridan Valley Campaign Aug 7-Nov 28 1864
+750f012373d5,date_start,1865-03,r28 review: start=end; after duty at Martinsburg till Mar 1865
+750f012373d5,date_end,,r28 review: start=end; after duty at Martinsburg till Mar 1865
+8a7ca5a5c204,date_start,1865-03,r28 review: start=end
+8a7ca5a5c204,date_end,1865-06,r28 review: start=end
+6b92ecad3397,date_start,1864-11-03,r28 review: after ops vs Hood to Nov 3; previous-row rule picked a June row
+6b92ecad3397,date_end,,r28 review: after ops vs Hood to Nov 3; previous-row rule picked a June row
+9ad1a57d9703,date_start,1862-11-11,r28 review: after duty at Pilot Knob till Nov 11; a move should not span to Dec 22
+9ad1a57d9703,date_end,,r28 review: after duty at Pilot Knob till Nov 11; a move should not span to Dec 22
+9cca3ffd5274,date_start,1862-11-11,r28 review: start should be Nov 11
+9cca3ffd5274,date_end,1862-12-22,r28 review: start should be Nov 11
+d2b5c30124e2,date_start,1862-11,r28 review: campaign Nov 1862-Jan 1863
+d2b5c30124e2,date_end,1863-01-10,r28 review: campaign Nov 1862-Jan 1863
+e520e471d66b,date_start,1862-11,r28 review: campaign Nov 1862-Jan 1863
+e520e471d66b,date_end,1863-01,r28 review: campaign Nov 1862-Jan 1863
+8d4044b6af41,date_start,1863-06-26,r28 review: start 1862-12-29 is before context; reported to Davidson June 26 1863
+8d4044b6af41,date_end,1863-09-14,r28 review: start 1862-12-29 is before context; reported to Davidson June 26 1863
+279d27f3069d,date_start,1864-06-24,"r28 review: after Left trenches June 24, before muster out July 13"
+279d27f3069d,date_end,,"r28 review: after Left trenches June 24, before muster out July 13"
+b6e87c53b2c0,date_start,1864-06,r28 review: Moved to Hilton Head follows duty at Jacksonville till June
+b6e87c53b2c0,date_end,,r28 review: Moved to Hilton Head follows duty at Jacksonville till June
+e6176f344731,date_start,1863-12-05,r28 review: after Siege of Knoxville ended Dec 5
+e6176f344731,date_end,,r28 review: after Siege of Knoxville ended Dec 5
+5b93f316ed71,date_start,1865-04-09,r28 review: Surrender of Lee Apr 9
+5b93f316ed71,date_end,1865-04-09,r28 review: Surrender of Lee Apr 9
+0b5531a7c37d,date_start,1864-06,"r28 review: Lost Mountain = June 1864, inferred May 25 from out-of-order row"
+0b5531a7c37d,date_end,,"r28 review: Lost Mountain = June 1864, inferred May 25 from out-of-order row"
+c0bb91dc5e79,date_start,1864-06,r28 review: same
+c0bb91dc5e79,date_end,,r28 review: same
+72e7ff806d53,date_start,,"r28 review: service description, inferred date is after muster out (Sept 1865)"
+f336237b1f04,date_start,,r28 review: Morgan pursuit to Gallatin is 1862; row misplaced among Aug 1864 rows
+bef7d3768cbb,drop,1,"r28 review: Split twin 'duty there till Jan 13, 1863' of 'March to Gallatin and duty there' (1862-10-08..1863-01-13); inferred single-day date is wrong (duplicate of cde8a2289857)"
+6bdbdc09692b,drop,1,r28 review: 'Garrison at Trenton' is contained in dated row 'Garrison at Trenton and duty along M&O RR till March 1863' (duplicate of c261073afec8)
+07d8927a386a,date_start,,"r28 review: 'Organized at Camp Lucas, Ohio' is the unit's organization; inferred 1863-05 from mid-narrative position is wrong"
+93aa8a9fa217,drop,1,"r28 review: Fragment 'Fayetteville, N. C.' is contained in next row (Fayetteville, N.C. Battle of Bentonville); inferred 1865-01 wrong (March 1865) (duplicate of 4219a3910ee6)"
+b3393ac80671,drop,1,"r28 review: Same 'Action at Slate Creek near Mt. Sterling, February 24' (OCR 'Mr.' split) (duplicate of 7f384212488d)"
+b7e7880702e6,drop,1,r28 review: 'Capture of 4.' is a truncated fragment
+78849c501c48,date_start,,"r28 review: Organization sentence (Morton's Independent Rifle Regiment, 1861); inferred 1862-01-04 from position is wrong"
+96bb7885cc67,drop,1,"r28 review: 'Prison Guard at Camp Chase' duplicates 'Prison guard at Camp Chase, Ohio, till September' (duplicate of a32a533c8d17)"
+ec84ebb8369a,drop,1,"r28 review: Split fragment 'Moved to Lebanon, Ky' of dated 'Moved to Lebanon, Ky., and duty there till December' (other twins of this pattern were merged contained) (duplicate of 162ac7929143)"
+314cafe61107,drop,1,"r28 review: Split fragment 'March to McMinnville' of dated 'March to McMinnville, and duty there till August 16' (duplicate of 4c5e8002a718)"
+87b21bbe6f5d,drop,1,"r28 review: Split fragment 'Moved to Lebanon, Ky' of dated full sentence (duplicate of 705edde35c56)"
+de937e143c86,date_start,1863-08-16,"r28 review: Chickamauga Campaign Aug 16-Sept 22, 1863 (standard Dyer span); inferred start 1863-07-07 too early"
+de937e143c86,date_end,1863-09-22,"r28 review: Chickamauga Campaign Aug 16-Sept 22, 1863 (standard Dyer span); inferred start 1863-07-07 too early"
+af1039d65ad5,drop,1,"r28 review: Split fragment 'Moved to Romney, W. Va' of dated full sentence (duplicate of 5f1855d06954)"
+38f68b683c6a,drop,1,"r28 review: '(Cover retreat.)' is an annotation of Battle of Monocacy July 9, 1864 (duplicate of 8623026e04ce)"
+e2a8e2a0c1b6,drop,1,"r28 review: Tail of org sentence ('to Jany., 1864') + 'Prison Guard at Johnson's Island' = guard duty row (1864-01..1865-07) (duplicate of c6631dc9a2df)"
+22419205650f,date_start,1864-05-12,"r28 review: Garrison at Forts McHenry etc. after leaving state May 12, till August 1864 (Defences of Baltimore till August)"
+22419205650f,date_end,1864-08,"r28 review: Garrison at Forts McHenry etc. after leaving state May 12, till August 1864 (Defences of Baltimore till August)"
+ecfed570314b,drop,1,r28 review: 'Duty at Gallipolis' duplicates 'Guard duty at Gallipolis till September' (duplicate of df4f400673f8)
+a8d6805307e9,drop,1,r28 review: 'River Guard.' fragment of the org sentence '...for River Guard' (duplicate of 9cf35b25482b)
+854161fc8ea2,date_start,1864-05-15,r28 review: 'Tanner's Bridge and Rome' is the first half of 'Tanner's Bridge and Rome May 15' (next row 'May 15.')
+854161fc8ea2,date_end,1864-05-15,r28 review: 'Tanner's Bridge and Rome' is the first half of 'Tanner's Bridge and Rome May 15' (next row 'May 15.')
+f9d48d1748b8,date_start,1862-01-10,"r28 review: Text has 'till March 5, 1862' (end already parsed) but left undated; start = previous row end 1862-01-10"
+f9d48d1748b8,date_end,1862-03-05,"r28 review: Text has 'till March 5, 1862' (end already parsed) but left undated; start = previous row end 1862-01-10"
+bde23e202691,date_start,,r28 review: Company detachment duty for the term; inferred 1865-07 places it after muster out
+ef1d4de5ef49,date_start,1863-06,r28 review: Guarding Susquehanna fords 'during Gettysburg Campaign' = June-July 1863; inferred 1863-10-13 wrong
+ef1d4de5ef49,date_end,1863-07,r28 review: Guarding Susquehanna fords 'during Gettysburg Campaign' = June-July 1863; inferred 1863-10-13 wrong
+6029cdf0f133,date_start,,"r28 review: '(See 5th Regt. Heavy Arty.)' cross-reference; other See-refs are left_undated, should not get an inferred date"
+5cff66f39b57,date_start,1865-03,r28 review: Text says 'in spring of 1865'; inferred 1864-10 wrong
+5cff66f39b57,date_end,1865-05,r28 review: Text says 'in spring of 1865'; inferred 1864-10 wrong
+f111c50860b0,date_start,1865-06,r28 review: 'Ordered to Pittsburg for muster out' is end-of-service (1865); inferred 1864-10 wrong
+f111c50860b0,date_end,1865-06,r28 review: 'Ordered to Pittsburg for muster out' is end-of-service (1865); inferred 1864-10 wrong
+42005188cd22,drop,1,r28 review: Text fully contained in the undated/inferred row 64c9731d5480 (same battalion stations) (duplicate of 64c9731d5480)
+390109d14027,date_start,1863-06-16,r28 review: Service-wide duty for the unit's term (org June 16 1863 - muster out Jan 28 1864); inferred date after muster out
+390109d14027,date_end,1864-01-28,r28 review: Service-wide duty for the unit's term (org June 16 1863 - muster out Jan 28 1864); inferred date after muster out
+12988f0b014f,drop,1,r28 review: 'Operations' single-word fragment
+0248126105b2,drop,1,r28 review: Twin (DYER variants) of 'Garrison at Fort Delaware entire term'; both undated (duplicate of 94bed2d7dcbf)
+b54624183369,date_start,1862-10-21,r28 review: 'Garrison duty ... entire term' spans org (Oct 21 1862) to muster out; inferred 1865-06 start wrong
+b54624183369,date_end,1865-06,r28 review: 'Garrison duty ... entire term' spans org (Oct 21 1862) to muster out; inferred 1865-06 start wrong
+be323c79790b,date_start,1862-08,r28 review: 'Ordered to Washington' follows organization Aug 9 1862 (precedes engineer duty in Defences of Washington); inferred date after muster out
+be323c79790b,date_end,1862-08,r28 review: 'Ordered to Washington' follows organization Aug 9 1862 (precedes engineer duty in Defences of Washington); inferred date after muster out
+128906c485db,date_start,1863-07,r28 review: Provost duty for the term between organization (June-July 1863) and muster out Jan 9 1864
+128906c485db,date_end,1864-01-09,r28 review: Provost duty for the term between organization (June-July 1863) and muster out Jan 9 1864
+affda6bdc95f,date_start,1862-08-28,"r28 review: Guarding trains 'during Bull Run Battles' = Aug 28-30, 1862; inferred Aug 9"
+affda6bdc95f,date_end,1862-08-30,"r28 review: Guarding trains 'during Bull Run Battles' = Aug 28-30, 1862; inferred Aug 9"
+265ea850cbd0,date_start,1862-08-28,"r28 review: Guard trains during the Bull Run battles = Aug 28-30, 1862; inferred 1862-07"
+265ea850cbd0,date_end,1862-08-30,"r28 review: Guard trains during the Bull Run battles = Aug 28-30, 1862; inferred 1862-07"
+4cf9a862a2f1,date_start,1863-06,r28 review: 'during Gettysburg Campaign' June-July 1863; inferred = muster-out date
+4cf9a862a2f1,date_end,1863-07,r28 review: 'during Gettysburg Campaign' June-July 1863; inferred = muster-out date
+4a319be1a232,date_start,,r28 review: 'Organized at Philadelphia' org sentence; inferred 1862-06 from mid-narrative position wrong
+9573865ddc10,date_start,1864-05-04,"r28 review: 'Rapidan Campaign' (end already parsed 1864-06-12) left undated; standard span May 4-June 12, 1864"
+9573865ddc10,date_end,1864-06-12,"r28 review: 'Rapidan Campaign' (end already parsed 1864-06-12) left undated; standard span May 4-June 12, 1864"
+45f28f2ce80b,date_start,1864-05-04,r28 review: Rapidan Campaign is May 1864 (unit mustered out May 12 1864); inferred 1863-11-08 wrong
+45f28f2ce80b,date_end,1864-05-12,r28 review: Rapidan Campaign is May 1864 (unit mustered out May 12 1864); inferred 1863-11-08 wrong
+9f9d2b34c957,date_start,,"r28 review: Winfield Scott shipwreck belongs to 1861 (Port Royal expedition), not after Fall of Petersburg; inferred 1865-04-02 wrong"
+bdf2d9347d14,drop,1,"r28 review: 'Burnside's second Campaign' = Mud March Jan 20-24, 1863 (next row) (duplicate of 89642cbccb93)"
+2334e68c21cb,drop,1,"r28 review: 'Burnside's second Campaign' = Mud March Jan 20-24, 1863 (next row) (duplicate of bc509d67dfd8)"
+4c104f4eac44,date_start,1865-04,r28 review: 'Regiment captured' sits among High Bridge/Rice's Station April 1865 rows
+4c104f4eac44,date_end,1865-04,r28 review: 'Regiment captured' sits among High Bridge/Rice's Station April 1865 rows
+4ff4371fce77,drop,1,"r28 review: 'Ordered to Washington, D.C.' = 'Moved to Washington, D.C., July 9-11' (1864); inferred 1864-05-21 wrong (duplicate of 32250850f3cc)"
+fc2bf5129995,date_start,1864-07-27,r28 review: Garbled 'Demonstration on north side of the [James July 27-29; Mine explosion Ju]ly 30 (Reserve)'; inferred 1864-05-21 wrong
+fc2bf5129995,date_end,1864-07-30,r28 review: Garbled 'Demonstration on north side of the [James July 27-29; Mine explosion Ju]ly 30 (Reserve)'; inferred 1864-05-21 wrong
+644287031c21,date_start,1862-10,r28 review: 'Moved to Poolesville' follows 'Camp at Arlington Heights till October'; inferred 1862-08 is the camp start
+644287031c21,date_end,1862-10,r28 review: 'Moved to Poolesville' follows 'Camp at Arlington Heights till October'; inferred 1862-08 is the camp start
+adc4a47628ee,date_start,1861-05,"r28 review: Text 'till July 1, 1861' (end parsed) left undated; start approximate"
+adc4a47628ee,date_end,1861-07-01,"r28 review: Text 'till July 1, 1861' (end parsed) left undated; start approximate"
+b9214a942afa,date_start,1863-06-11,"r28 review: 'Gettysburg (Pa.) Campaign' June 11-July 24, 1863; inferred 1863-04-27 wrong"
+b9214a942afa,date_end,1863-07-24,"r28 review: 'Gettysburg (Pa.) Campaign' June 11-July 24, 1863; inferred 1863-04-27 wrong"
+b4ac064f11b7,date_start,1864-10-19,"r28 review: Battle of Cedar Creek Oct 19, 1864; inferred 1864-09-22"
+b4ac064f11b7,date_end,1864-10-19,"r28 review: Battle of Cedar Creek Oct 19, 1864; inferred 1864-09-22"
+aa8cbf97885f,drop,1,r28 review: Split twin 'Duty there till October 30' of dated 'Moved to Harper's Ferry ... (1862-09-22..1862-10-30)' (duplicate of 21e1baf11698)
+b6d49924ce4b,drop,1,r28 review: Split twin 'Duty there till May 11' of dated row afe4e8f6f9b8 (duplicate of afe4e8f6f9b8)
+2d39286d557a,date_start,1865-05-23,r28 review: 'Duty at Washington and Alexandria to July' starts after Grand Review; inferred start = end month
+2d39286d557a,date_end,1865-07,r28 review: 'Duty at Washington and Alexandria to July' starts after Grand Review; inferred start = end month
+94c74b82d103,date_start,1862-08-16,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+94c74b82d103,date_end,1862-09-06,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+d9bc9afcffda,date_start,1862-08-16,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+d9bc9afcffda,date_end,1862-09-06,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+9681a7b46d3b,date_start,1863-01-23,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival (arrived Stafford CH Jan 19-23)
+9681a7b46d3b,date_end,1863-04-27,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival (arrived Stafford CH Jan 19-23)
+53310130dbdd,date_start,1862-09-22,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+53310130dbdd,date_end,1862-10-30,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+2a241c17e776,date_start,1862-11,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+2a241c17e776,date_end,1863-04,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+1637fdc8f711,date_start,1862-09-22,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+1637fdc8f711,date_end,1862-10-30,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+1a291f7eaefa,date_start,1862-09-10,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+1a291f7eaefa,date_end,1862-12-09,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+7c3680e513b8,date_start,1863-02,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+7c3680e513b8,date_end,1863-04-27,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+623a981b16da,date_start,1863-02,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+623a981b16da,date_end,1863-04-27,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+62f245548791,date_start,1865-02-10,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+62f245548791,date_end,1865-06,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+a86bd2e0ecaf,date_start,1862-11-01,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival (organized/ordered to Suffolk Nov 1)
+a86bd2e0ecaf,date_end,1862-12-28,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival (organized/ordered to Suffolk Nov 1)
+7351e7738e22,date_start,1865-03,"r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival (organized Mar 1865, ordered to Valley)"
+7351e7738e22,date_end,1865-07,"r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival (organized Mar 1865, ordered to Valley)"
+1b14d97fe845,date_start,1862-04-30,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival (ordered to Fort Vancouver Apr 1862)
+1b14d97fe845,date_end,1862-06-26,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival (ordered to Fort Vancouver Apr 1862)
+101bc1b9e1aa,date_start,1862-04-30,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+101bc1b9e1aa,date_end,1862-06-25,r28 review: 'Duty there till X': start collapsed to end because previous row's end already equals X; start should be previous row's start/arrival
+376f3e36ae5f,date_start,1863-05-06,r28 review: Moved to Harrisburg for muster out after Chancellorsville; inferred date precedes the battle
+376f3e36ae5f,date_end,,r28 review: Moved to Harrisburg for muster out after Chancellorsville; inferred date precedes the battle
+0ece1a8c8828,date_start,1862-09-29,r28 review: Misplaced row (136th Pa organized Aug 1862); follows 'Duty there till September 29' [1862]; not 1863-04-27
+0ece1a8c8828,date_end,,r28 review: Misplaced row (136th Pa organized Aug 1862); follows 'Duty there till September 29' [1862]; not 1863-04-27
+561a60009536,date_start,1863-02,"r28 review: Joined Army of Potomac Feb 1863 (next row 'Reported ... February, 1863'), not 1862-09"
+561a60009536,date_end,,"r28 review: Joined Army of Potomac Feb 1863 (next row 'Reported ... February, 1863'), not 1862-09"
+2c10cd3a6922,drop,1,"r28 review: Contained in 'thence to Elmira, N.Y., and duty there till June' (duplicate of cc7cbd35a5f7)"
+cdb32ad2033d,drop,1,"r28 review: Contained in 'thence to Elmira, N.Y., and duty there till June' (duplicate of cc7cbd35a5f7)"
+93e1cae031ad,drop,1,r28 review: '[GAP] 28-31' OCR fragment
+03a06a34ff9c,drop,1,r28 review: '[GAP] 1-12' OCR fragment
+a0b57869b7a9,drop,1,r28 review: 'Moved to' fragment with no place
+419466dc0bc0,drop,1,r28 review: 'Organized and mustered in:' header fragment
+a0644dc7ef3c,drop,1,r28 review: 'Mustered out:' header fragment; companies listed in following rows
+0a148da83c12,drop,1,"r28 review: 145th Pa moved to Chambersburg Sept 11-12, 1862; misplaced row, not 1863-07-24 (duplicate of 9d2c0682cc6b)"
+15c098d16744,drop,1,"r28 review: Same move to Washington July 8, 1863; inferred 1863-04-20 wrong (duplicate of a67980d1caaa)"
+f1dc6a90d0ee,drop,1,"r28 review: Same move to Washington July 8, 1863; inferred 1863-04-13 wrong (duplicate of 141e8f108f88)"
+d09ca4e825c4,drop,1,"r28 review: Contained in 'thence to Suffolk, Va., and duty there till December 28' (duplicate of ff52150e7d7f)"
+f9e2e50ea1fc,drop,1,r28 review: Contained in DYER1 org row '... Provost duty in Phila.' (duplicate of e19883fcd796)
+6e144b9fb487,drop,1,"r28 review: Contained in 'Duty in Delaware and at Fort Delaware till July, 1865' (duplicate of 5933ba60ed52)"
+237f3739d527,drop,1,"r28 review: Fragment of 'Organized at Harrisburg October, 1862, and February, 1863' (duplicate of 12407395e2e1)"
+9879e71f88f7,drop,1,"r28 review: Contained in 'Moved to Hilton Head, S.C., and duty there till February, 1864' (duplicate of f7615151eaed)"
+97aeb9ae687d,drop,1,"r28 review: Org twin ('Organized at Providence, 1861' vs 'Org. at Providence ... Oct. 30, 1861') (duplicate of 42807fdaa0f7)"
+6c5522290e17,drop,1,"r28 review: Contained in 'Battle of Poplar Springs Church, Peeble's Farm...' Sept 29-Oct 2 (duplicate of 5b2f25730b8f)"
+676e675c2c64,drop,1,r28 review: Contained in 'Garrison duty at Knoxville till July' (duplicate of de4e6c9fc995-s2)
+88fa74ddbcb8,drop,1,r28 review: Org twin (DYER1 'Org. at Port Hudson ... from surplus recruits of 2nd Vt Battery') (duplicate of 1e48790eccd0)
+100984dd811e,drop,1,"r28 review: Contained in 'Duty at Port Hudson, La., till July, 1865' (duplicate of 5c6ee15b4a23)"
+24a9fc81d58f,drop,1,r28 review: Same sentence with 'SERVICE.--' prefix (duplicate of daf98bf5b895)
+7498effad3c7,date_start,1864-11-27,"r28 review: Joined AoP after Bermuda Hundred duty 'till November 27, 1864' (prev row misdated 1865-04)"
+7498effad3c7,date_end,,"r28 review: Joined AoP after Bermuda Hundred duty 'till November 27, 1864' (prev row misdated 1865-04)"
+dadc920dd8b3,date_start,1864-11-27,r28 review: Same as 7498effad3c7
+dadc920dd8b3,date_end,,r28 review: Same as 7498effad3c7
+ca0e1ee10782,date_start,1864-09,"r28 review: 210th Pa (organized Sept 1864) joined AoP before Petersburg in fall 1864; misplaced row after muster out, not 1865-05-23"
+ca0e1ee10782,date_end,,"r28 review: 210th Pa (organized Sept 1864) joined AoP before Petersburg in fall 1864; misplaced row after muster out, not 1865-05-23"
+565e280220cc,date_start,1862-05,"r28 review: Organization row; battery moved to Washington May 27, 1862; inferred 1862-06-30 is after its arrival"
+565e280220cc,date_end,,"r28 review: Organization row; battery moved to Washington May 27, 1862; inferred 1862-06-30 is after its arrival"
+2736e75c073c,date_start,1862-09-27,"r28 review: 'at Fort Saratoga till November 17, 1862, then ...' so starts with regiment arrival Sept 1862, not 1863-07-11"
+2736e75c073c,date_end,1864-03,"r28 review: 'at Fort Saratoga till November 17, 1862, then ...' so starts with regiment arrival Sept 1862, not 1863-07-11"
+84e40a9a88a4,date_start,1862-09-27,"r28 review: Text says '... till November 17, 1862, then ...' so start is Sept 1862, not 1862-11-17"
+84e40a9a88a4,date_end,1864-05,"r28 review: Text says '... till November 17, 1862, then ...' so start is Sept 1862, not 1862-11-17"
+d7c094c855ea,date_start,1862-09-27,"r28 review: Text says '... till November 17, 1862, then ...' so start is Sept 1862, not 1862-11-17"
+d7c094c855ea,date_end,1864-05,"r28 review: Text says '... till November 17, 1862, then ...' so start is Sept 1862, not 1862-11-17"
+c8fc675ba499,date_start,1862-09-27,"r28 review: Text says '... till November 17, 1862, then ...' so start is Sept 1862, not 1862-11-17"
+c8fc675ba499,date_end,1864-05,"r28 review: Text says '... till November 17, 1862, then ...' so start is Sept 1862, not 1862-11-17"
+08e9b9390147,date_start,1863-07-11,"r28 review: Co. L organized July 11, 1863"
+08e9b9390147,date_end,1864-05,"r28 review: Co. L organized July 11, 1863"
+7cef30f1fa76,date_start,1863-10-07,"r28 review: Co. M organized October 7, 1863"
+7cef30f1fa76,date_end,1864-05,"r28 review: Co. M organized October 7, 1863"
+d82af061c875,date_start,1865-04-03,"r28 review: Pursuit of Lee follows fall of Petersburg Apr 2, 1865; inferred 1864-12-12 wrong"
+d82af061c875,date_end,1865-04-09,"r28 review: Pursuit of Lee follows fall of Petersburg Apr 2, 1865; inferred 1864-12-12 wrong"
+bfa70e1408b7,date_start,,r28 review: Organization of Means' company (1862); inferred 1864-08-21 is from misplaced position
+f79412bb4119,date_start,,"r28 review: 'Organized as Company C, 6th WV Inf' is an 1861-62 origin note; 1864-05-31 wrong"
+51e6a0013bf6,date_start,,r28 review: Organization by consolidation (1863); 1864-05 inferred from misplaced position
+14fa700f8a31,date_start,,r28 review: 'Not accepted by Pennsylvania' refers to 1861 company organization; 1864-01-26 wrong
+d08163d6d9f6,date_start,1864-11-24,r28 review: Garbled 'Guard fords of [Duck River till November] 30'; parallel unit row 7362e7e4c31a
+d08163d6d9f6,date_end,1864-11-30,r28 review: Garbled 'Guard fords of [Duck River till November] 30'; parallel unit row 7362e7e4c31a
+09532bde7079,date_start,1863-11-10,"r28 review: Continuation of 'At Beverly till May, 1864' (from Nov 10, 1863); inferred start 1864-05 is the end"
+09532bde7079,date_end,1864-05,"r28 review: Continuation of 'At Beverly till May, 1864' (from Nov 10, 1863); inferred start 1864-05 is the end"
+fb47af21fa95,date_start,1863-07,"r28 review: Follows 'Defences of Washington till July, 1863'; clear narrative position"
+fb47af21fa95,date_end,,"r28 review: Follows 'Defences of Washington till July, 1863'; clear narrative position"
+ad6098abd14e,drop,1,"r28 review: Fragment 'Kelly's Ford' of the garbled row d1c9f09925e8 (Kelly's Ford Nov 7, 1863 in source); not 1864-05-04 (duplicate of d1c9f09925e8)"
+237999160ad6,date_start,1865-04-09,"r28 review: 'Surrender of Lee and his army' is April 9, 1865; inferred from neighbour gives wrong date"
+237999160ad6,date_end,1865-04-09,"r28 review: 'Surrender of Lee and his army' is April 9, 1865; inferred from neighbour gives wrong date"
+d03231fa475d,date_start,1865-04-09,"r28 review: 'Surrender of Lee and his army' is April 9, 1865; inferred from neighbour gives wrong date"
+d03231fa475d,date_end,1865-04-09,"r28 review: 'Surrender of Lee and his army' is April 9, 1865; inferred from neighbour gives wrong date"
+797dddd17dfa,date_start,1865-04-09,"r28 review: 'Surrender of Lee and his army' is April 9, 1865; inferred from neighbour gives wrong date"
+797dddd17dfa,date_end,1865-04-09,"r28 review: 'Surrender of Lee and his army' is April 9, 1865; inferred from neighbour gives wrong date"
+f9f549eaa2d9,date_start,1865-04-09,"r28 review: 'Surrender of Lee and his army' is April 9, 1865; inferred from neighbour gives wrong date"
+f9f549eaa2d9,date_end,1865-04-09,"r28 review: 'Surrender of Lee and his army' is April 9, 1865; inferred from neighbour gives wrong date"
+7a6bd50aa56c,date_start,1865-04-03,r28 review: Pursuit of Lee/surrender: Apr 3-9 1865
+7a6bd50aa56c,date_end,1865-04-09,r28 review: Pursuit of Lee/surrender: Apr 3-9 1865
+ffba4b491297,date_start,1861-05,"r28 review: Regular Army regiment organized after May 4, 1861 creation; DYER3 header sentence misplaced in seq so neighbour inference lands in 1862-64"
+ffba4b491297,date_end,1861-12,"r28 review: Regular Army regiment organized after May 4, 1861 creation; DYER3 header sentence misplaced in seq so neighbour inference lands in 1862-64"
+111cc43f9ef6,date_start,1861-05,"r28 review: Regular Army regiment organized after May 4, 1861 creation; DYER3 header sentence misplaced in seq so neighbour inference lands in 1862-64"
+111cc43f9ef6,date_end,1861-12,"r28 review: Regular Army regiment organized after May 4, 1861 creation; DYER3 header sentence misplaced in seq so neighbour inference lands in 1862-64"
+a8ead461eb99,date_start,1861-05,"r28 review: Regular Army regiment organized after May 4, 1861 creation; DYER3 header sentence misplaced in seq so neighbour inference lands in 1862-64"
+a8ead461eb99,date_end,1861-12,"r28 review: Regular Army regiment organized after May 4, 1861 creation; DYER3 header sentence misplaced in seq so neighbour inference lands in 1862-64"
+7b5da6fdfeed,date_start,1861-05,"r28 review: Regular Army regiment organized after May 4, 1861 creation; DYER3 header sentence misplaced in seq so neighbour inference lands in 1862-64"
+7b5da6fdfeed,date_end,1861-12,"r28 review: Regular Army regiment organized after May 4, 1861 creation; DYER3 header sentence misplaced in seq so neighbour inference lands in 1862-64"
+e98dae09b843,date_start,1861-05,"r28 review: Regular Army regiment organized after May 4, 1861 creation; DYER3 header sentence misplaced in seq so neighbour inference lands in 1862-64"
+e98dae09b843,date_end,1861-12,"r28 review: Regular Army regiment organized after May 4, 1861 creation; DYER3 header sentence misplaced in seq so neighbour inference lands in 1862-64"
+732398cb5a58,date_start,1861-05,"r28 review: Regular Army regiment organized after May 4, 1861 creation; DYER3 header sentence misplaced in seq so neighbour inference lands in 1862-64"
+732398cb5a58,date_end,1861-12,"r28 review: Regular Army regiment organized after May 4, 1861 creation; DYER3 header sentence misplaced in seq so neighbour inference lands in 1862-64"
+0ae5b233e485,date_start,1862-03,"r28 review: Follows ""Defences of Washington till March, 1862"" in battery narrative; move to Peninsula was March 1862, seq misplaced so inference gave 1863-65"
+0ae5b233e485,date_end,1862-03,"r28 review: Follows ""Defences of Washington till March, 1862"" in battery narrative; move to Peninsula was March 1862, seq misplaced so inference gave 1863-65"
+b144dca82d6a,date_start,1862-03,"r28 review: Follows ""Defences of Washington till March, 1862"" in battery narrative; move to Peninsula was March 1862, seq misplaced so inference gave 1863-65"
+b144dca82d6a,date_end,1862-03,"r28 review: Follows ""Defences of Washington till March, 1862"" in battery narrative; move to Peninsula was March 1862, seq misplaced so inference gave 1863-65"
+43c3bc56aaef,date_start,1862-03,"r28 review: Follows ""Defences of Washington till March, 1862"" in battery narrative; move to Peninsula was March 1862, seq misplaced so inference gave 1863-65"
+43c3bc56aaef,date_end,1862-03,"r28 review: Follows ""Defences of Washington till March, 1862"" in battery narrative; move to Peninsula was March 1862, seq misplaced so inference gave 1863-65"
+fc0f7d8fb29c,date_start,1861,"r28 review: ""till March, 1862"" not parsed (sibling rows c241bfa20f95/03397cf58638 were dated)"
+fc0f7d8fb29c,date_end,1862-03,"r28 review: ""till March, 1862"" not parsed (sibling rows c241bfa20f95/03397cf58638 were dated)"
+d1f615e04f28,date_start,1861,"r28 review: ""till March, 1862"" not parsed (sibling rows c241bfa20f95/03397cf58638 were dated)"
+d1f615e04f28,date_end,1862-03,"r28 review: ""till March, 1862"" not parsed (sibling rows c241bfa20f95/03397cf58638 were dated)"
+c71a6625ef11,date_start,1861,"r28 review: ""till October, 1861"" not parsed"
+c71a6625ef11,date_end,1861-10,"r28 review: ""till October, 1861"" not parsed"
+aeb2421fd1d7,date_start,1861,"r28 review: ""till October, 1861"" not parsed"
+aeb2421fd1d7,date_end,1861-10,"r28 review: ""till October, 1861"" not parsed"
+0333d9ebfc78,date_start,1861,"r28 review: ""till March, 1862"" not parsed"
+0333d9ebfc78,date_end,1862-03,"r28 review: ""till March, 1862"" not parsed"
+c4e7ec0a5680,date_start,1864-04-26,"r28 review: ""till December, 1865"" not parsed; start after redesignation Apr 26 1864"
+c4e7ec0a5680,date_end,1865-12,"r28 review: ""till December, 1865"" not parsed; start after redesignation Apr 26 1864"
+7ef3165feb4d,date_start,1865-07,"r28 review: ""till October, 1866"" not parsed; follows arrival Brazos Santiago July 1 1865"
+7ef3165feb4d,date_end,1866-10,"r28 review: ""till October, 1866"" not parsed; follows arrival Brazos Santiago July 1 1865"
+5c4c0272e9db,date_start,1863,"r28 review: ""till March, 1864"" not parsed"
+5c4c0272e9db,date_end,1864-03,"r28 review: ""till March, 1864"" not parsed"
+4ca0bf4e3af2,date_start,1861-04,"r28 review: ""at outbreak of the Rebellion"" = April 1861, not Dec 1862"
+4ca0bf4e3af2,date_end,1861-04,"r28 review: ""at outbreak of the Rebellion"" = April 1861, not Dec 1862"
+0038e6c8282f,date_start,1861-06,"r28 review: With Lyon in Missouri = summer 1861, not 1863"
+0038e6c8282f,date_end,1861-08,"r28 review: With Lyon in Missouri = summer 1861, not 1863"
+6ed86b2c5109,date_start,1861-06,"r28 review: ""in summer of 1861"" not parsed; inferred 1863-02 wrong"
+6ed86b2c5109,date_end,1861-08,"r28 review: ""in summer of 1861"" not parsed; inferred 1863-02 wrong"
+28539dd15c88,date_start,,r28 review: McRae's Battery in New Mexico was 1861-62; 1864-06 inference wrong
+9df72159a56b,date_start,,r28 review: Regiment organization sentence; 1862-11-17 inference from misplaced seq is wrong (organized 1861)
+3d63645d2ce1,date_start,,"r28 review: Parenthetical note, not an event; 1863-09 inference meaningless"
+c9c82caf779a,date_start,1861-07-21,r28 review: Retreat after Bull Run July 21; inferred 07-09 precedes the battle
+c9c82caf779a,date_end,1861-07-22,r28 review: Retreat after Bull Run July 21; inferred 07-09 precedes the battle
+7dddfaf7d79b,date_start,1864-05-04,r28 review: Wilderness to Petersburg = May-June 1864; 04-05 too early
+7dddfaf7d79b,date_end,1864-06,r28 review: Wilderness to Petersburg = May-June 1864; 04-05 too early
+cc50c6ce060e,date_start,,"r28 review: ""Duty there till May"" placed among Dec 1864/Jan 1865 rows; 1864-05 inconsistent with position, year unknown"
+e22ba9b73af7,drop,1,r28 review: Org./Organized twin of dated DYER1 row Oct 5 1863 (duplicate of c52d975f2a47)
+800e735ef50c,drop,1,r28 review: Org./Organized twin; DYER1 Org. sibling already merged into this target (duplicate of 952eeef41c76)
+f4a9033b8a0b,drop,1,r28 review: Org./Organized twin; DYER1 Org. sibling already merged into this target (duplicate of b5762f287386)
+5879b2a956d6,drop,1,"r28 review: contained in dated ""Moved to Washington, D.C. (see First Defenders)..."" immediately following (duplicate of eb0eda338bd6)"
+57d7cb9a65df,drop,1,"r28 review: Same engagement ""Totopotomoy May 28-31."" with OCR tail (duplicate of eed86cfa2185)"
+42c39a5c7915-2,drop,1,r28 review: -2 split copy of same sentence; second copy given separate inferred date (duplicate of 42c39a5c7915)
+ca2f17737661-2,drop,1,r28 review: -2 split copy of same sentence (duplicate of ca2f17737661)
+0bfee82bd9ce-2,drop,1,r28 review: -2 split copy of same sentence (duplicate of 0bfee82bd9ce)
+04b77ef3d99e-2,drop,1,r28 review: -2 split copy of same sentence (duplicate of 04b77ef3d99e)
+16fe5c44a5d1,date_start,1863-10,"r28 review: ""till August, 1864"" after Oct 1863 organization; start collapsed to end month"
+16fe5c44a5d1,date_end,1864-08,"r28 review: ""till August, 1864"" after Oct 1863 organization; start collapsed to end month"
+55492b8aa9cc,date_start,1862-09,r28 review: Text says September and October 1862; start should be 1862-09
+55492b8aa9cc,date_end,1862-10,r28 review: Text says September and October 1862; start should be 1862-09
+a192f02f2c13,date_start,,"r28 review: Regimental designation note (1861 organization), not a Nov 1863 event"
+6d11436cc0ec,date_start,,"r28 review: Moved to the Peninsula is 1862; row misplaced among 1864 rows, inferred 1864-01-23 wrong"
+902c9a7e752e,drop,1,"r28 review: Fragment of 'Moved to Washington, D. C, thence to Harper's Ferry July 7-9' (duplicate of e581d52bd7d1)"
+d7c900d58632,date_start,1862-10-15,"r28 review: Duty 'till June 1865' spans whole service from organization Oct 15 1862, not just June 1865"
+d7c900d58632,date_end,1865-06,"r28 review: Duty 'till June 1865' spans whole service from organization Oct 15 1862, not just June 1865"
+49b9fd866890,drop,1,"r28 review: Clause fragment of d7c900d58632 (same stations, till June 1865) (duplicate of d7c900d58632)"
+6312291ecda7,date_start,1864-05-15,r28 review: Detachments during garrison period May 15-Aug 19; inferred start is the end
+6312291ecda7,date_end,1864-08-19,r28 review: Detachments during garrison period May 15-Aug 19; inferred start is the end
+0dd26187dece,date_start,1865-03-28,r28 review: Follows 'Duty at New Berne till March 28'; start 1865-03-28 not 02-08
+0dd26187dece,date_end,,r28 review: Follows 'Duty at New Berne till March 28'; start 1865-03-28 not 02-08
+46ab47dddfb3,drop,1,r28 review: Same sentence as next dated row 'Veterans and Recruits organizod as a Battalion...' (duplicate of b3bf41d557c4)
+08c98334eab4,date_start,,"r28 review: 'Moved to Lebanon, Ky.' is from early narrative; misplaced among 1864 Atlanta rows"
+62a639ee9586,date_start,1864-06-18,"r28 review: End year wrong: till September 27 means 1864, not 1865"
+62a639ee9586,date_end,1864-09-27,"r28 review: End year wrong: till September 27 means 1864, not 1865"
+796ff2907ed4,date_start,1862-10-09,r28 review: Follows 'Duty at Washington till October 9'
+796ff2907ed4,date_end,,r28 review: Follows 'Duty at Washington till October 9'
+eb783099d028,date_start,1864-02-29,r28 review: Duty from organization Feb 29 1864 till June 1864
+eb783099d028,date_end,1864-06,r28 review: Duty from organization Feb 29 1864 till June 1864
+3f8623cf9d36,drop,1,"r28 review: Fragment of 'Moved to Gauley and duty there till May, 1862' (1861-10-21); inferred 1862-05 wrong (duplicate of 3cde374af3b9)"
+c4628a3e11ef,date_start,1863-06-15,r28 review: Joining those not captured follows Battle of Winchester June 13-15 1863
+c4628a3e11ef,date_end,,r28 review: Joining those not captured follows Battle of Winchester June 13-15 1863
+6f822a43aa2d,date_start,,"r28 review: Organization note, not a Sept 1863 event"
+5ccadc43caff,date_start,,r28 review: 'Left State for Washington' belongs at start of service; inferred 1864-10-28 wrong
+ef3650d413f8,date_start,1864-12-30,r28 review: Duty in trenches from arrival Dec 30 till March 27; not a single day
+ef3650d413f8,date_end,1865-03-27,r28 review: Duty in trenches from arrival Dec 30 till March 27; not a single day
+61ab8dde9627,drop,1,"r28 review: Same as 'Mine Explosion. Petersburg, July 30, 1864' (duplicate of 8ccf3e8659f0)"
+ad821af9a5d9,drop,1,r28 review: Twin garbled copy of the Deep Run Ravine row (duplicate of 1846ed5bba0b)
+6dab2436f713,date_start,,r28 review: Recruitment/organization note; not July 1865
+90ce02f4f87e,date_start,,"r28 review: 'thence to Lebanon, Ky.' misplaced among Chattanooga 1863 rows"
+6f703705cf66,drop,1,"r28 review: Fragment of 'Mustered out August 6, 1864, expiration of term' (duplicate of 48621604a9bc)"
+5fd759753431,date_start,,"r28 review: Green River picketing is 1861-62 (Munfordsville), not May 1864"
+eb0c95425379,drop,1,r28 review: Garbled 'Siege of 4.' fragment of Siege of Savannah row
+91410452603d,date_start,1862-07-13,r28 review: Surrender at Forrest's attack on Murfreesboro July 13 1862
+91410452603d,date_end,,r28 review: Surrender at Forrest's attack on Murfreesboro July 13 1862
+3ca9b128b2c0,date_start,1862-10,r28 review: Battalion detachments vs Wheeler during Bragg pursuit Oct 1862 (sibling of 1744f64dff25); not Oct 1864
+3ca9b128b2c0,date_end,1862-10,r28 review: Battalion detachments vs Wheeler during Bragg pursuit Oct 1862 (sibling of 1744f64dff25); not Oct 1864
+e41afedfae7f,date_start,1862-10,r28 review: '3rd Battalion to Stanford' sibling of 1862 battalion rows; not April 1865
+e41afedfae7f,date_end,1862-10,r28 review: '3rd Battalion to Stanford' sibling of 1862 battalion rows; not April 1865
+4b7dad2374fd,date_start,1865-01-09,r28 review: Gravelly Springs after Nashville stay till Jan 9 1865
+4b7dad2374fd,date_end,,r28 review: Gravelly Springs after Nashville stay till Jan 9 1865
+84c127960337,drop,1,r28 review: Split fragment of 'Atlanta (Ga.) Campaign May to September' (duplicate of 81a9195a7573)
+f59fbabd6751,drop,1,r28 review: 'From Prisoners of War' is a roster-table fragment
+14862d5343cd,drop,1,r28 review: 'From Prisoners of War' is a roster-table fragment
+6c0f7cb9e895,date_start,,r28 review: Railroad guard duty precedes Streight's raid; misplaced inside April-May 1863 action list
+f238baf13eb6,date_start,1863-05-03,r28 review: Captured at Cedar Bluff May 3 1863
+f238baf13eb6,date_end,,r28 review: Captured at Cedar Bluff May 3 1863
+48e94c0dcd98,date_start,1862-09,"r28 review: Kirby Smith's threatened attack on Cincinnati = Sept 1862, not Feb 1864"
+48e94c0dcd98,date_end,1862-09,"r28 review: Kirby Smith's threatened attack on Cincinnati = Sept 1862, not Feb 1864"
+9c50493eb257,drop,1,r28 review: 'Assault on [lost]' = assault on Kenesaw June 27 1864 (duplicate of 34a7ee418720)
+4c528cbfef3a,date_start,,r28 review: Missouri move misplaced among Chattanooga 1863 rows
+3b6ea79229a7,date_start,1863-03-05,r28 review: Captured by Van Dorn at Thompson's Station March 5 1863
+3b6ea79229a7,date_end,,r28 review: Captured by Van Dorn at Thompson's Station March 5 1863
+2fc2690f528c,date_start,1864-07-05,r28 review: Chattahoochie River July 5-17 1864
+2fc2690f528c,date_end,1864-07-17,r28 review: Chattahoochie River July 5-17 1864
+1a9e1a961394,date_start,1864-05-01,r28 review: Atlanta Campaign spans May-Sept 1864
+1a9e1a961394,date_end,1864-09-08,r28 review: Atlanta Campaign spans May-Sept 1864
+1f129b9c607f,drop,1,r28 review: 'Rejoined' + next row 'Wilson at Macon May 1' is one sentence; inferred 1865-01-21 wrong (duplicate of cb7639445092)
+75830e887a92,drop,1,r28 review: Split fragment of 'Atlanta (Ga.) Campaign May to September' (duplicate of ab18a8429f05)
+1b8b2c59b9c7,date_start,1865-01,r28 review: Gravelly Springs camp precedes Wilson's Raid; not April 1865
+1b8b2c59b9c7,date_end,1865-01,r28 review: Gravelly Springs camp precedes Wilson's Raid; not April 1865
+042b08a17840,date_start,,r28 review: Garbled 'Lovejoy Station [gap] 1.' fragment; June 1865 date meaningless
+74d9428095a3,date_start,,"r28 review: Benton Barracks/Curtis is 1861-62, misplaced in Nov 1863 rows"
+42037f73c0d2,date_start,,"r28 review: Rolla/joined Curtis is 1861-62, misplaced"
+5508ff70d218,drop,1,"r28 review: OCR twin of 'Moved to Nashville, March 9-12' (duplicate of eb8fee9b1dae)"
+72116feabfe3,date_start,,"r28 review: Naming note, not Nov 1862 event"
+1422df04c1b2,date_start,,"r28 review: 'thence to Munfordsville' is Sept 1862 narrative, misplaced in Nov 1863"
+5097e62ea5c1,date_start,1865-03-03,r28 review: Duty at Murfreesboro from arrival Mar 3 till May 13
+5097e62ea5c1,date_end,1865-05-13,r28 review: Duty at Murfreesboro from arrival Mar 3 till May 13
+d8b48acb158c,date_start,1862-11,r28 review: Grant's Central Mississippi Campaign Nov 1862-Jan 1863
+d8b48acb158c,date_end,1863-01-10,r28 review: Grant's Central Mississippi Campaign Nov 1862-Jan 1863
+4dad846c44a8,date_start,,r28 review: Company station list (Indiana towns) scattered; inferred dates arbitrary
+bfc704f5cead,date_start,,r28 review: Company station list; inferred date arbitrary
+4b5c75d5add1,date_start,,r28 review: Company station list; inferred date arbitrary
+47a144f869bf,date_start,,r28 review: Company station list; inferred date arbitrary
+d115f2ceb245,date_start,,r28 review: Company station list; inferred date arbitrary
+b91735ed5937,date_start,,r28 review: Company station list; inferred date arbitrary
+a4b6339aee06,date_start,1863-07-03,r28 review: Duty during whole 30-day term
+a4b6339aee06,date_end,1863-08-15,r28 review: Duty during whole 30-day term
+bbebca3df4ab,date_start,1864-07-19,r28 review: Follows organization July 19 1864
+bbebca3df4ab,date_end,,r28 review: Follows organization July 19 1864
+749d42785810,date_start,1864-01,r28 review: 'entire term' = org Jan 1864 to muster out June 1865
+749d42785810,date_end,1865-06,r28 review: 'entire term' = org Jan 1864 to muster out June 1865
+2fed05749c69,date_start,1862-09,r28 review: 'entire term' Aug/Sept 1862-June 1863
+2fed05749c69,date_end,1863-06,r28 review: 'entire term' Aug/Sept 1862-June 1863
+cab4a76fef24,date_start,1861-07-04,r28 review: Ordered to Kanawha after org July 4 1861
+cab4a76fef24,date_end,,r28 review: Ordered to Kanawha after org July 4 1861
+f7234519e4ab,date_start,1861-06,r28 review: Between org June 5 and WV campaign July 6 1861
+f7234519e4ab,date_end,1861-07,r28 review: Between org June 5 and WV campaign July 6 1861
+9d7812b03b7e,date_start,1865-06-22,r28 review: Recruits transferred at muster out
+9d7812b03b7e,date_end,,r28 review: Recruits transferred at muster out
+1a76c74df7e7,date_start,1865-06-13,r28 review: Transferred at muster out
+1a76c74df7e7,date_end,,r28 review: Transferred at muster out
+8859a901196e,date_start,1864-07,r28 review: Transfer at muster out July 1864
+8859a901196e,date_end,,r28 review: Transfer at muster out July 1864
+edbcd407a72c,date_start,1864-10,r28 review: Transfer at muster out Oct 1864
+edbcd407a72c,date_end,,r28 review: Transfer at muster out Oct 1864
+d0e9c6bcdcc4,date_start,1864-10-10,r28 review: Transfer at muster out
+d0e9c6bcdcc4,date_end,,r28 review: Transfer at muster out
+a60a801541a2,date_start,1864-10-25,r28 review: Transfer at muster out
+a60a801541a2,date_end,,r28 review: Transfer at muster out
+0bf738576acd,date_start,1865-06-14,r28 review: Transfer at muster out
+0bf738576acd,date_end,,r28 review: Transfer at muster out
+32c4d181cc0e,date_start,1865-06-08,r28 review: Transfer at muster out
+32c4d181cc0e,date_end,,r28 review: Transfer at muster out
+52169dc1a2f2,date_start,1864-11-21,r28 review: Transfer at muster out
+52169dc1a2f2,date_end,,r28 review: Transfer at muster out
+620d70d736df,date_start,1864-11,r28 review: Transfer at consolidation Nov 1864
+620d70d736df,date_end,,r28 review: Transfer at consolidation Nov 1864
+c75592361bf9,date_start,1863-09-09,r28 review: Garrison after occupation of Chattanooga Sept 9
+c75592361bf9,date_end,,r28 review: Garrison after occupation of Chattanooga Sept 9
+7976414c4515,date_start,1864-11-22,"r28 review: Griswoldsville fought Nov 22, 1864; inferred date from wrong neighbour"
+7976414c4515,date_end,1864-11-22,"r28 review: Griswoldsville fought Nov 22, 1864; inferred date from wrong neighbour"
+067c26d91d65,date_start,1864-07-28,"r28 review: Hood's 2nd sortie = Ezra Chapel July 28, 1864"
+067c26d91d65,date_end,1864-07-28,"r28 review: Hood's 2nd sortie = Ezra Chapel July 28, 1864"
+ab7596a9205e,date_start,1862-03,"r28 review: Move to Savannah, Tenn. follows Feb 19-21 expedition; March 1862, not Feb 5"
+ab7596a9205e,date_end,,"r28 review: Move to Savannah, Tenn. follows Feb 19-21 expedition; March 1862, not Feb 5"
+9591c30c8800,date_start,1865-03-19,"r28 review: Bentonville Mar 19-21 through Johnston surrender Apr 26, 1865"
+9591c30c8800,date_end,1865-04-26,"r28 review: Bentonville Mar 19-21 through Johnston surrender Apr 26, 1865"
+ccd8751bdfff,date_start,1865-04-26,"r28 review: Surrender of Johnston = Apr 26, 1865 (inferred Feb 17 from wrong neighbour)"
+ccd8751bdfff,date_end,1865-04-26,"r28 review: Surrender of Johnston = Apr 26, 1865 (inferred Feb 17 from wrong neighbour)"
+da41e9453abc,date_start,1863-04-29,"r28 review: Demonstration on Haines' Bluff Apr 29-May 1, 1863"
+da41e9453abc,date_end,1863-05-01,"r28 review: Demonstration on Haines' Bluff Apr 29-May 1, 1863"
+7febfdcc9100,date_start,1862-11,r28 review: Grant's Central Mississippi Campaign = Nov 1862-Jan 1863
+7febfdcc9100,date_end,1863-01,r28 review: Grant's Central Mississippi Campaign = Nov 1862-Jan 1863
+11b430333984,date_start,1862-11,r28 review: Grant's Central Mississippi Campaign = Nov 1862-Jan 1863
+11b430333984,date_end,1863-01,r28 review: Grant's Central Mississippi Campaign = Nov 1862-Jan 1863
+da442b458235,date_start,1862-11,r28 review: Grant's Central Mississippi Campaign; inferred 1864-07-28 impossible
+da442b458235,date_end,1863-01,r28 review: Grant's Central Mississippi Campaign; inferred 1864-07-28 impossible
+4bd1c362f879,date_start,1862-11,r28 review: Grant's Central Mississippi Campaign; single day 1863-01-10 wrong
+4bd1c362f879,date_end,1863-01,r28 review: Grant's Central Mississippi Campaign; single day 1863-01-10 wrong
+b92ac083cd64,date_start,1862-11,r28 review: Grant's Central Mississippi Campaign; inferred 1863-03-17 wrong
+b92ac083cd64,date_end,1863-01,r28 review: Grant's Central Mississippi Campaign; inferred 1863-03-17 wrong
+7eeb964ffb5c,date_start,1862-11,"r28 review: Grant's Central Mississippi Campaign starts Nov 1862, not Oct 4"
+7eeb964ffb5c,date_end,1863-01,"r28 review: Grant's Central Mississippi Campaign starts Nov 1862, not Oct 4"
+f23301699c6b,date_start,1862-08-16,r28 review: Pope's Campaign Aug-Sep 1862; start 1861-11-16 wrong
+f23301699c6b,date_end,1862-09-02,r28 review: Pope's Campaign Aug-Sep 1862; start 1861-11-16 wrong
+7dadb09150ba,date_start,1862-03,r28 review: Move to Pittsburg Landing is March 1862 (row misplaced among 1863 rows)
+7dadb09150ba,date_end,,r28 review: Move to Pittsburg Landing is March 1862 (row misplaced among 1863 rows)
+842f41bb17d7,drop,1,r28 review: Fragment of Jones' Cross Roads skirmish (next row) (duplicate of 7daef7218270)
+565cdca640ad,date_start,1863-07-05,"r28 review: Split sentence: ""Advance on Jackson, Jul"" + ""y 5-10"""
+565cdca640ad,date_end,1863-07-10,"r28 review: Split sentence: ""Advance on Jackson, Jul"" + ""y 5-10"""
+0be4e52678f4,drop,1,r28 review: Same garbled North Edisto River line as previous row (duplicate of 6902e9260c8a)
+70590856f566,drop,1,"r28 review: Defeat of Marmaduke = Lake Chicot June 6, 1864 (duplicate of 9efa4e79f4ce)"
+06ec95555836,date_start,1863-02-09,r28 review: Text says till June; end 1863-04-01 wrong
+06ec95555836,date_end,1863-06,r28 review: Text says till June; end 1863-04-01 wrong
+bf8061b31967,date_start,1862-10-04,"r28 review: Occupation of Newtonia Oct 4, 1862 (next row); inferred Dec 1862 wrong"
+bf8061b31967,date_end,1862-10-04,"r28 review: Occupation of Newtonia Oct 4, 1862 (next row); inferred Dec 1862 wrong"
+ae9c3c109867,date_start,1862-10-04,"r28 review: Occupation of Newtonia Oct 4, 1862; inferred Nov 9 wrong"
+ae9c3c109867,date_end,1862-10-04,"r28 review: Occupation of Newtonia Oct 4, 1862; inferred Nov 9 wrong"
+c020c457fddb,date_start,1862-11-28,"r28 review: Battle of Cane Hill Nov 28, 1862; inferred Aug 12 wrong"
+c020c457fddb,date_end,1862-11-28,"r28 review: Battle of Cane Hill Nov 28, 1862; inferred Aug 12 wrong"
+cff0f697474e,date_start,1866-01-26,"r28 review: Text contains (truncated) January 26, 1866"
+cff0f697474e,date_end,1866-01-26,"r28 review: Text contains (truncated) January 26, 1866"
+12b729877207,date_start,1864-09-29,"r28 review: Operations against Hood Sep 29-Nov 3, 1864; inferred Aug 25 precedes context"
+12b729877207,date_end,1864-11-03,"r28 review: Operations against Hood Sep 29-Nov 3, 1864; inferred Aug 25 precedes context"
+2079a8c68f02,date_start,1864-11,"r28 review: Moved to Pulaski Nov 1864 (next row), not Aug 25"
+2079a8c68f02,date_end,,"r28 review: Moved to Pulaski Nov 1864 (next row), not Aug 25"
+ec191b10da99,date_start,1864-04-25,"r28 review: Captured at Marks Mill Apr 25, 1864"
+ec191b10da99,date_end,1864-04-25,"r28 review: Captured at Marks Mill Apr 25, 1864"
+c2c13e70da81,date_start,1864-06-06,r28 review: Moved to Baton Rouge after Atchafalaya exp ending Jun 6; duty there till July
+c2c13e70da81,date_end,,r28 review: Moved to Baton Rouge after Atchafalaya exp ending Jun 6; duty there till July
+79d75dd25d81,date_start,1864-07-02,r28 review: Fort Monroe move begins with Jul 2-13 trip to Washington
+79d75dd25d81,date_end,,r28 review: Fort Monroe move begins with Jul 2-13 trip to Washington
+c5fc8ea239c4,date_start,1861-11,"r28 review: Between Nov 14 and Nov 16, 1861 rows"
+c5fc8ea239c4,date_end,,"r28 review: Between Nov 14 and Nov 16, 1861 rows"
+f186d195655b,date_start,1864-06-24,r28 review: After move to Memphis Jun 21-24; till October
+f186d195655b,date_end,1864-10,r28 review: After move to Memphis Jun 21-24; till October
+1ad82fbe488e,date_start,1864-04-04,r28 review: Between organization Apr 4 and broken up Jul 1864
+1ad82fbe488e,date_end,1864-07,r28 review: Between organization Apr 4 and broken up Jul 1864
+6cb23e5824d8,date_start,,"r28 review: Organizational remark (owned horses; first 3-yr cavalry accepted), not an Aug 1862 event"
+58d1dfd300a7-2,drop,1,r28 review: Same text as sibling undated row (duplicate of 58d1dfd300a7)
+412d4d513635,date_start,1862-04-06,r28 review: Captured at Shiloh (next dated row); inferred took Mar 17 from row before
+412d4d513635,date_end,1862-04-07,r28 review: Captured at Shiloh (next dated row); inferred took Mar 17 from row before
+edef5c66fa47,date_start,1861-07-27,"r28 review: Paroled after surrender of 7 Cos. July 27, 1861"
+edef5c66fa47,date_end,,"r28 review: Paroled after surrender of 7 Cos. July 27, 1861"
+97f08ff79f52,date_start,,"r28 review: Evacuation of Forts Breckenridge/Buchanan is July 1861 (Arizona), not Nov 1861; misplaced row"
+162810280d6f,date_start,,r28 review: Pre-war/1861 NM station note sitting in 1863 Virginia rows; inferred 1862-07-01 is unrelated
+b5365bfbc3ce,date_start,1865-04-09,r28 review: Surrender of Lee is fixed 1865-04-09; inferred 1864-10-18 from wrong prev row
+b5365bfbc3ce,date_end,1865-04-09,r28 review: Surrender of Lee is fixed 1865-04-09; inferred 1864-10-18 from wrong prev row
+2adabad68980,date_start,1864-02-07,"r28 review: Text 'till May, 1865' after Feb 5-7 1864 move; left undated though end present"
+2adabad68980,date_end,1865-05,"r28 review: Text 'till May, 1865' after Feb 5-7 1864 move; left undated though end present"
+5bacb0283733,date_start,1864-04-13,r28 review: 'Duty there ... till May 20' started at Apr 13 move; start==end wrong
+5bacb0283733,date_end,1864-05-20,r28 review: 'Duty there ... till May 20' started at Apr 13 move; start==end wrong
+8020a1198a08,date_start,,r28 review: 'Moved to Cumberland Gap' misplaced in Atlanta Campaign rows
+88d2a3ea3fa4,date_start,1864-07-31,r28 review: Mostly captured at Sunshine Church July 30-31; inferred 07-01 wrong
+88d2a3ea3fa4,date_end,,r28 review: Mostly captured at Sunshine Church July 30-31; inferred 07-01 wrong
+b071e3d38528,date_start,,"r28 review: Pursuit of Price to Cassville is Feb 1862, not Aug 1863; misplaced"
+e8bd82c5141b,drop,1,"r28 review: Same as dated 'Moved to Prospect, Tenn., and duty there...' (duplicate of 4777e97f3838)"
+9bd543239d85,date_start,,"r28 review: 'Ordered to Commerce, Mo.' misplaced in 1864 Atlanta rows"
+170a2f627fd7,date_start,1864-05-14,r28 review: Battle of Resaca (May 1864); inferred 1863-04-30 wrong
+170a2f627fd7,date_end,1864-05-15,r28 review: Battle of Resaca (May 1864); inferred 1863-04-30 wrong
+bbd5fb954902,date_start,1862-11-02,r28 review: Grant's Central Miss. Campaign = next row's span; end already present
+bbd5fb954902,date_end,1863-01-10,r28 review: Grant's Central Miss. Campaign = next row's span; end already present
+4342c5c3f461,date_start,1864-11-03,r28 review: Ordered to Nashville after ops vs Hood ending Nov 3 (duty Nashville from Nov 3)
+4342c5c3f461,date_end,,r28 review: Ordered to Nashville after ops vs Hood ending Nov 3 (duty Nashville from Nov 3)
+43aebb647007,date_start,1863-09-16,r28 review: Ordered to Vicksburg after Toone Station exp. Sept 16; inferred 07-10 wrong
+43aebb647007,date_end,,r28 review: Ordered to Vicksburg after Toone Station exp. Sept 16; inferred 07-10 wrong
+2823b67ef577,date_start,,r28 review: Service-wide detachment note; inferred date is after muster out
+c44543f2e797,date_start,1862-11-02,r28 review: Campaign began Nov 1862 not Oct 5
+c44543f2e797,date_end,1863-01-10,r28 review: Campaign began Nov 1862 not Oct 5
+f635835543dc,date_start,,r28 review: Young's Point/Grand Gulf is 1863; misplaced in Oct 1864 rows
+abe74288ccc4,date_start,1862-03,"r28 review: Peninsula move follows city guard 'till March, 1862'"
+abe74288ccc4,date_end,,"r28 review: Peninsula move follows city guard 'till March, 1862'"
+20eeaad3d2d0,date_start,1864-12-10,"r28 review: Transfer of Veterans/Recruits at muster out (Dec 10, 1864)"
+20eeaad3d2d0,date_end,,"r28 review: Transfer of Veterans/Recruits at muster out (Dec 10, 1864)"
+5477df2b4624,date_start,1863-11-27,"r28 review: Garrison Chattanooga after Chattanooga campaign; paired with 'till April, 1865'"
+5477df2b4624,date_end,1865-04,"r28 review: Garrison Chattanooga after Chattanooga campaign; paired with 'till April, 1865'"
+efe418bf9b7b,date_start,1861-04,"r28 review: 'At outbreak ... till September, 1862' -> start 1861, not 1862-09"
+efe418bf9b7b,date_end,1862-09,"r28 review: 'At outbreak ... till September, 1862' -> start 1861, not 1862-09"
+44183e3d90b8,drop,1,r28 review: Fragment of preceding row (duplicate of efe418bf9b7b)
+1d1343feac0a,date_start,1864-06-06,r28 review: Defeat of Marmaduke = Lake Chicot June 6
+1d1343feac0a,date_end,1864-06-06,r28 review: Defeat of Marmaduke = Lake Chicot June 6
+c5d465cb5ec9,date_start,1865-04-10,r28 review: New companies joined Mar 30/Apr 10 assigned letters
+c5d465cb5ec9,date_end,,r28 review: New companies joined Mar 30/Apr 10 assigned letters
+c240881ac5b4,date_start,1865-06-10,r28 review: Parenthetical to duty at Darien June 10-Aug 28
+c240881ac5b4,date_end,1865-08-28,r28 review: Parenthetical to duty at Darien June 10-Aug 28
+af6c38ae9a43,date_start,,r28 review: 'thence to Duckport' (1863) misplaced in Mar 1864 Red River rows
+fd22360bed7b,date_start,,"r28 review: 'Moved to Columbus, Ky.' misplaced in Mar 1864 rows"
+54c752fc51a1,date_start,1864-05-20,r28 review: Wrong merge: target is Feb 1-6 1864 move; this one follows Yellow Bayou (May 20 move)
+54c752fc51a1,date_end,1864-05-22,r28 review: Wrong merge: target is Feb 1-6 1864 move; this one follows Yellow Bayou (May 20 move)
+a3113993b353,date_start,1866-03-27,r28 review: Parenthetical to Hilton Head duty
+a3113993b353,date_end,1866-06-21,r28 review: Parenthetical to Hilton Head duty
+65514e55ad08,date_start,1865-04,r28 review: Moved to Washington after Winchester duty till April 1865 (next row duty there Apr-Jun)
+65514e55ad08,date_end,,r28 review: Moved to Washington after Winchester duty till April 1865 (next row duty there Apr-Jun)
+448759930bb8,date_start,1864-03,"r28 review: Red River Campaign starts Mar 1864, not 1863-11-17"
+448759930bb8,date_end,1864-05-22,"r28 review: Red River Campaign starts Mar 1864, not 1863-11-17"
+acc91cbd70ae,date_start,,r28 review: Peninsula move (spring 1862) misplaced after Antietam
+674d35c66710,date_start,1862-03,r28 review: Unit in Defences till Mar 1862 then Yorktown; inferred 1864-10-28 wrong
+674d35c66710,date_end,,r28 review: Unit in Defences till Mar 1862 then Yorktown; inferred 1864-10-28 wrong
+f85e1d368e04,drop,1,r28 review: Concatenation of the three Co. HQ rows (duplicate of e0009e4280ab)
+f8e55a77edb4,date_start,1862-08,"r28 review: Retreat from Peninsula Aug 1862, not May 24"
+f8e55a77edb4,date_end,,"r28 review: Retreat from Peninsula Aug 1862, not May 24"
+a7f52e32b9a9,date_start,1865-04-09,r28 review: Surrender of Lee
+a7f52e32b9a9,date_end,1865-04-09,r28 review: Surrender of Lee
+c2e0e301823f,drop,1,r28 review: Same Cos. I/M detachment sentence (garbled prefix) (duplicate of 8fe44378765e)
+88a4d8c4ece9,date_start,1862-10-31,r28 review: Campaign span per next row
+88a4d8c4ece9,date_end,1863-01-10,r28 review: Campaign span per next row
+0875856ba824,date_start,1862-04,r28 review: Prisoners from Shiloh; inferred Mar 21 predates capture
+0875856ba824,date_end,,r28 review: Prisoners from Shiloh; inferred Mar 21 predates capture
+6aaa52861d3f,date_start,1862-04,r28 review: Prisoners from Shiloh; inferred Mar 21 predates capture
+6aaa52861d3f,date_end,,r28 review: Prisoners from Shiloh; inferred Mar 21 predates capture
+dbac2e54abf8,date_start,1861,"r28 review: Has end 'till October, 1861' yet left undated (start unknown 1861)"
+dbac2e54abf8,date_end,1861-10,"r28 review: Has end 'till October, 1861' yet left undated (start unknown 1861)"
+ac4f630f37d4,date_start,1861,"r28 review: Has end 'till October, 1861' yet left undated"
+ac4f630f37d4,date_end,1861-10,"r28 review: Has end 'till October, 1861' yet left undated"
+0253b9ed796b,date_start,1864-03-11,r28 review: 'entire term' = org to muster out
+0253b9ed796b,date_end,1866-04-30,r28 review: 'entire term' = org to muster out
+07f973131951,drop,1,r28 review: 'Exposition' OCR twin of Powder River Expedition (duplicate of a5ec27c2f459)
+fe6191b1777a,date_start,1864-08-31,"r28 review: 'till January 30, 1865' from organization; start==end wrong"
+fe6191b1777a,date_end,1865-01-30,"r28 review: 'till January 30, 1865' from organization; start==end wrong"
+3c9a8fb89ef5,date_start,1865-05-13,r28 review: 'Last action of the war' = Palmetto/White's Ranch May 13
+3c9a8fb89ef5,date_end,1865-05-13,r28 review: 'Last action of the war' = Palmetto/White's Ranch May 13
+488b346153e1,date_start,1864-08,r28 review: Unit at Chattanooga till Aug 1864; start 1863-11-27 wrong
+488b346153e1,date_end,1864-09-08,r28 review: Unit at Chattanooga till Aug 1864; start 1863-11-27 wrong
+f12f99fe923b,date_start,1864-04-20,r28 review: Service-long garrison duty org to muster out
+f12f99fe923b,date_end,1866-01-31,r28 review: Service-long garrison duty org to muster out
+eb238c8dab33,date_start,,"r28 review: Surrender en route north = 1861 Texas, misplaced in Petersburg rows"
+a5464718a42c,date_start,,r28 review: Peninsula move misplaced after Banks' Ford 1863
+d2bd7d095dce,date_start,1864-05-04,r28 review: Rapidan-to-James campaign is May-June 1864
+d2bd7d095dce,date_end,1864-06-15,r28 review: Rapidan-to-James campaign is May-June 1864
+7cda881ebf5c,date_start,,r28 review: Peninsula move misplaced in Aug 1864 Shenandoah rows
+fd7258ad17f5,date_start,1861-08-24,"r28 review: Left State: four Cos Aug 24, six Aug 31 (next rows)"
+fd7258ad17f5,date_end,1861-08-31,"r28 review: Left State: four Cos Aug 24, six Aug 31 (next rows)"
+9871b410e44e,date_start,1865-04-09,r28 review: Surrender of Lee
+9871b410e44e,date_end,1865-04-09,r28 review: Surrender of Lee
+f50998978ae5,date_start,1864-05-04,r28 review: Rapidan Campaign May 4-June 12
+f50998978ae5,date_end,1864-06-12,r28 review: Rapidan Campaign May 4-June 12
+0e9a584874c5,date_start,,r28 review: Peninsula move misplaced after Harrison's Landing/Centreville
+7ee2b1b86887,date_start,,r28 review: Peninsula move misplaced in 1863-64 rows
+c8abcdb6a651,drop,1,r28 review: Split of dated 'Ordered to New Berne... duty there till July' (duplicate of 6a080c764b07)
+6e23eb08e2cf,drop,1,r28 review: Split of dated 'Ordered to New Berne... duty there till July' (duplicate of 6a080c764b07)
+ef7a5bcd494b,drop,1,r28 review: Second half of 'Ordered to Bermuda Hundred Nov 22' row (already ends 1865-03) (duplicate of 65151f5f16d8)
+f00568cb389c,date_start,1862-10,"r28 review: Battery organized Oct 1862, Baltimore till May 1863"
+f00568cb389c,date_end,1863-05,"r28 review: Battery organized Oct 1862, Baltimore till May 1863"
+98795c40bda7,date_start,1861,"r28 review: Has 'till March, 1862' end yet left undated"
+98795c40bda7,date_end,1862-03,"r28 review: Has 'till March, 1862' end yet left undated"
+3cf83b2f8636,date_start,1863-07-07,r28 review: Moved to Portsmouth after Dix's campaign (duty there from Jul 7)
+3cf83b2f8636,date_end,,r28 review: Moved to Portsmouth after Dix's campaign (duty there from Jul 7)
+78308188052d,date_start,1862-12-27,"r28 review: 'till March, 1864' from organization"
+78308188052d,date_end,1864-03,"r28 review: 'till March, 1864' from organization"
+4fe5e05e7c9f,date_start,1864-05-04,r28 review: Wilderness train guard within Rapidan-James campaign
+4fe5e05e7c9f,date_end,1864-06,r28 review: Wilderness train guard within Rapidan-James campaign
+fc3506ce4e12,date_start,1864-05-04,r28 review: Wilderness to Petersburg train guard
+fc3506ce4e12,date_end,1864-06-15,r28 review: Wilderness to Petersburg train guard
+8e8dab45de33,date_start,1864-05-04,r28 review: Wilderness to Petersburg train guard (not Apr 18)
+8e8dab45de33,date_end,1864-06-15,r28 review: Wilderness to Petersburg train guard (not Apr 18)
+b681994d243b,drop,1,r28 review: Same text as -2 twin (duplicate of b681994d243b-2)
+284a840aae1a,date_start,1862-07-20,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+284a840aae1a,date_end,1862-10,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+b385c476dadd,date_start,1861-09-14,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+b385c476dadd,date_end,1861-12,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+7e55a201726d,date_start,1861-05,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+7e55a201726d,date_end,1861-10,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+8646e2c215f1,date_start,1861-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+8646e2c215f1,date_end,1861-09,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+df802cdc7c34,date_start,1861-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+df802cdc7c34,date_end,1861-08,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+3639f724afab,date_start,1861-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+3639f724afab,date_end,1861-09,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+26ea7d7a8c18,date_start,1861-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+26ea7d7a8c18,date_end,1861-09,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+c9d385492441,date_start,1861-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+c9d385492441,date_end,1861-09,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+8fe707ae004d,date_start,1861-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+8fe707ae004d,date_end,1861-09,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+3af3d7c416d5,date_start,1861-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+3af3d7c416d5,date_end,1861-09,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+2d4a7bf7e340,date_start,1861-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+2d4a7bf7e340,date_end,1861-08,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+fa436031ce68,date_start,1861-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+fa436031ce68,date_end,1861-09,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+f651ca64df13,date_start,1861-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+f651ca64df13,date_end,1861-08,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+ed15cd29ebab,date_start,1861-07,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+ed15cd29ebab,date_end,1861-12,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+5595a3eca543,date_start,1861-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+5595a3eca543,date_end,1861-10,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+8760e7a4a0f4,date_start,1861-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+8760e7a4a0f4,date_end,1861-10,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+ebe9e0113b96,date_start,1861-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+ebe9e0113b96,date_end,1861-08,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+2a5df05912b9,date_start,1865-03-08,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+2a5df05912b9,date_end,1865-06-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+c2b683fbd40f,date_start,1865-02,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+c2b683fbd40f,date_end,1865-06,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+a814b76e02c9,date_start,1865-01-02,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+a814b76e02c9,date_end,1865-08,"r28 review: ""till X"" row: inferred start collapsed to end/next row; start should be preceding organization/arrival date"
+195db31c3b9a,date_start,1864-06-03,r28 review: garrison at Paducah follows move June 3; inferred start took a later row (July 27)
+195db31c3b9a,date_end,1864-10,r28 review: garrison at Paducah follows move June 3; inferred start took a later row (July 27)
+8d7af6ae84d5,date_start,1861-08,r28 review: follows org Aug 1861; start taken from later Wilson's Creek row
+8d7af6ae84d5,date_end,1861-12,r28 review: follows org Aug 1861; start taken from later Wilson's Creek row
+f52558ebe60f,date_start,1866-01-01,r28 review: follows Shreveport till Jan 1 1866; start set to muster-out date
+f52558ebe60f,date_end,1867-03,r28 review: follows Shreveport till Jan 1 1866; start set to muster-out date
+3a3068ccff5c,date_start,1865-08-14,r28 review: company stations during 2nd Sub-District duty Aug 14-Dec 1865; inferred used end of that row
+3a3068ccff5c,date_end,1865-12,r28 review: company stations during 2nd Sub-District duty Aug 14-Dec 1865; inferred used end of that row
+3eceae83435c,date_start,1865-08-14,r28 review: company stations during 2nd Sub-District duty Aug 14-Dec 1865; inferred used end of that row
+3eceae83435c,date_end,1865-12,r28 review: company stations during 2nd Sub-District duty Aug 14-Dec 1865; inferred used end of that row
+36041f334fea,date_start,1865-05-13,r28 review: detachments while at Kingston May 13-July 28
+36041f334fea,date_end,1865-07-28,r28 review: detachments while at Kingston May 13-July 28
+4c1b966569de,date_start,1864-04-06,"r28 review: L&N guard duty follows Russellville/Bowling Green duty till Apr 6 1864, ends July 8 1864"
+4c1b966569de,date_end,1864-07-08,"r28 review: L&N guard duty follows Russellville/Bowling Green duty till Apr 6 1864, ends July 8 1864"
+c41067d91294,date_start,1864-04-06,"r28 review: L&N guard duty follows Russellville/Bowling Green duty till Apr 6 1864, ends July 8 1864"
+c41067d91294,date_end,1864-07-08,"r28 review: L&N guard duty follows Russellville/Bowling Green duty till Apr 6 1864, ends July 8 1864"
+070f28ec0935,date_start,1864-04-06,"r28 review: L&N guard duty follows Russellville/Bowling Green duty till Apr 6 1864, ends July 8 1864"
+070f28ec0935,date_end,1864-07-08,"r28 review: L&N guard duty follows Russellville/Bowling Green duty till Apr 6 1864, ends July 8 1864"
+fc2ed1a5d9b5,date_start,1864-04-06,"r28 review: L&N guard duty follows Russellville/Bowling Green duty till Apr 6 1864, ends July 8 1864"
+fc2ed1a5d9b5,date_end,1864-07-08,"r28 review: L&N guard duty follows Russellville/Bowling Green duty till Apr 6 1864, ends July 8 1864"
+f3cfb3695f80,date_start,1864-04-06,"r28 review: L&N guard duty follows Russellville/Bowling Green duty till Apr 6 1864, ends July 8 1864"
+f3cfb3695f80,date_end,1864-07-08,"r28 review: L&N guard duty follows Russellville/Bowling Green duty till Apr 6 1864, ends July 8 1864"
+4a92af5b02ca,date_start,1861-11-18,"r28 review: fragment ""Left State for Washington Nov 18, thence to Annapolis"" (1861); misplaced after 1862-09-10 row"
+4a92af5b02ca,date_end,,"r28 review: fragment ""Left State for Washington Nov 18, thence to Annapolis"" (1861); misplaced after 1862-09-10 row"
+88b51001b024,drop,1,"r28 review: contained in ""Moved to Baltimore, Md., and duty at Camp Bradford..."" (duplicate of 89289ed22718)"
+2869e3b46778,date_start,1861-04-19,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+2869e3b46778,date_end,,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+f47192c3c658,date_start,1865-03-10,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+f47192c3c658,date_end,1865-07,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+ba995bb8ae33,date_start,1862-07-20,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+ba995bb8ae33,date_end,,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+a81684b0e3c5,date_start,1861-06-20,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+a81684b0e3c5,date_end,,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+68d53ad7ce02,date_start,1864-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+68d53ad7ce02,date_end,,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+228faff06c53,date_start,1863-07-04,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+228faff06c53,date_end,1863-08-13,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+de6c85bf82f9,date_start,1863-07-10,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+de6c85bf82f9,date_end,1863-08-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+334a524b51a2,date_start,1861-09-19,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+334a524b51a2,date_end,1862-02,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+dbf40d9eecc1,date_start,1865-04-14,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+dbf40d9eecc1,date_end,1865-08-31,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+ad6356acbff9,date_start,1861-05-11,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+ad6356acbff9,date_end,1861-08-11,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+72a16427e539,date_start,1864-01-16,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+72a16427e539,date_end,,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+c3fe89e40ea7,date_start,1864-05-04,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+c3fe89e40ea7,date_end,1864-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+f2950bab2c60,date_start,1864-05-04,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+f2950bab2c60,date_end,1864-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+318c808f2e6a,date_start,1864-05-04,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+318c808f2e6a,date_end,1864-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+95f56494e4c3,date_start,1865-05,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+95f56494e4c3,date_end,,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+49870667ab85,date_start,1864-09-01,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+49870667ab85,date_end,,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+1c22680842d9,date_start,1864-10,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+1c22680842d9,date_end,,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+ffdc22449c79,date_start,1862-09-02,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+ffdc22449c79,date_end,1862-10-03,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+778f3e60e841,date_start,1862-09-02,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+778f3e60e841,date_end,1862-10-04,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+7aa3a7ea66f4,date_start,1861-04-24,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+7aa3a7ea66f4,date_end,1861-08-05,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+d9bab144ce0d,date_start,1865-03-02,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+d9bab144ce0d,date_end,1865-07-01,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+6be3822a0e10,date_start,1863-06-30,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+6be3822a0e10,date_end,1863-08-08,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+24cbac4f00db,date_start,1863-06-26,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+24cbac4f00db,date_end,1863-08-01,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+f7991d0399be,date_start,1863-07-03,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+f7991d0399be,date_end,1863-08-10,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+b09486309726,date_start,1863-07-04,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+b09486309726,date_end,1863-08-11,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+4bbba8bd7b3d,date_start,1863-07-04,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+4bbba8bd7b3d,date_end,1863-08-03,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+9945d71ad055,date_start,1863-07-04,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+9945d71ad055,date_end,1863-08-02,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+8161a55fe0b7,date_start,1863-07-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+8161a55fe0b7,date_end,1863-08-11,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+55ee4d26f1de,date_start,1863-07-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+55ee4d26f1de,date_end,1863-08-13,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+913ecb0ddfe8,date_start,1863-07-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+913ecb0ddfe8,date_end,1863-08-13,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+ed461acf3aeb,date_start,1863-07-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+ed461acf3aeb,date_end,1863-09-01,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+a1366c5c1059,date_start,1864-05-24,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+a1366c5c1059,date_end,1865-08-12,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+edcb31424c52,date_start,1864-12-13,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+edcb31424c52,date_end,1865-09-15,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+fcd682e7fba8,date_start,1864-02-29,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+fcd682e7fba8,date_end,1866-04-25,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+2a6144b0ce14,date_start,1865-03-10,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+2a6144b0ce14,date_end,1866-04-15,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+e1a3ab1333cb,date_start,1865-07-15,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+e1a3ab1333cb,date_end,1866-01-04,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+8f40458fac11,date_start,1865-07-15,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+8f40458fac11,date_end,1866-01-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+d3b39dd00901,date_start,1865-03,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+d3b39dd00901,date_end,1866-07-20,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+451c99d591b1,date_start,1861-09-03,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+451c99d591b1,date_end,1861-09-23,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+3ab1f25f6897,date_start,1861-08,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+3ab1f25f6897,date_end,1861-10,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+040e524e7228,date_start,1861-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+040e524e7228,date_end,1861-08,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+319b3243007f,date_start,1861-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+319b3243007f,date_end,1861-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+75033e7eed8a,date_start,1861-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+75033e7eed8a,date_end,1861-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+281e31b43d6f,date_start,1861-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+281e31b43d6f,date_end,1861-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+ee41a6df3c95,date_start,1861-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+ee41a6df3c95,date_end,1861-10,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+a73a596d9823,date_start,1861-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+a73a596d9823,date_end,1861-10,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+8da03eb2a79d,date_start,1861-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+8da03eb2a79d,date_end,1861-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+d43298d6f13a,date_start,1861-07,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+d43298d6f13a,date_end,1861-10,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+ee786351b906,date_start,1861-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+ee786351b906,date_end,1861-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+dd0ece7a3014,date_start,1861-07,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+dd0ece7a3014,date_end,1861-08,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+d3867d1a9193,date_start,1861-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+d3867d1a9193,date_end,1861-09-17,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+470df270859a,date_start,1861-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+470df270859a,date_end,1861-08,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+99d24668a0f0,date_start,1861-07,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+99d24668a0f0,date_end,1861-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+2db1b3a58ecd,date_start,1861-07,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+2db1b3a58ecd,date_end,1861-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+97b635f660ac,date_start,1861-07,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+97b635f660ac,date_end,1861-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+b74ada020a7b,date_start,1861-08,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+b74ada020a7b,date_end,1861-10,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+639130d55fcf,date_start,1861-07,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+639130d55fcf,date_end,1861-08,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+8b1f79e59eb7,date_start,1861-05,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+8b1f79e59eb7,date_end,1861-08,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+3e3aeb9da383,date_start,1861-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+3e3aeb9da383,date_end,1861-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+d92b8889e1d9,date_start,1861-07,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+d92b8889e1d9,date_end,1861-10,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+18be273294bb,date_start,1861-07,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+18be273294bb,date_end,1861-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+fb9580e3a162,date_start,1861-07,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+fb9580e3a162,date_end,1861-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+07c6635e6183,date_start,1861-06,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+07c6635e6183,date_end,1861-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+a15d93101ad4,date_start,1861-07,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+a15d93101ad4,date_end,1861-08-18,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
