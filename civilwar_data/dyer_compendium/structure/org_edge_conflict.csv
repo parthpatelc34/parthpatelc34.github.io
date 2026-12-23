@@ -1692,7 +1692,7 @@ army-0011,C01d4bd7b22,,[],C55e2703bd5,parent_raw:no_candidate,"Maryland Heights,
 army-0012,C01f6c993ea,,"[""C5604ede7e9"", ""Caaf109694f""]",C5604ede7e9,parent_raw:ambiguous,Cumberland·,army
 army-0013,C02e071528a,,"[""C19674bdaad"", ""C4ac63c15b7""]",C19674bdaad,parent_raw:parent_raw_vs_name_disagree,"Reserve, Gulf",army
 army-0014,C0303931d19,,"[""C5e5ebe42e2"", ""C7f0cb5dc4e"", ""C970c497db5"", ""Cc89bacc4c4""]",,parent_raw:ambiguous,Ohio.,army
-army-0015,C03480eeb32,,[],C3c217b8230,parent_raw:no_candidate,"District Kanawha, West Virginia",army
+army-0015,C03480eeb32,,[],C7e6560fb90,parent_raw:no_candidate,"District Kanawha, West Virginia",army
 army-0016,C040f30db14,,[],C246eafd08c,parent_raw:no_candidate,"Second, Dist. Florida, Tenth, South.",army
 army-0017,C042ba40a91,,[],C2775a53518,parent_raw:no_candidate,"S.C. Tenth, South.",army
 army-0018,C0435b86233,,"[""C2775a53518"", ""C5f61befa3f"", ""C86fc7adb30"", ""C94c3914f01"", ""Cbf693013ba""]",C94c3914f01,parent_raw:ambiguous,X Corps,army
@@ -1713,7 +1713,7 @@ army-0032,C0810c5ef95,,[],C7080187a29,parent_raw:no_candidate,"Colored, District
 army-0033,C08c18d775f,,[],Cc509c568c3,parent_raw:no_candidate,"Second. Cavalry, Thirteeenth, Tennessee.",army
 army-0034,C08ebc7439b,,[],C0d09f41bec,parent_raw:no_candidate,"W.F. Smith's, Potomac",army
 army-0035,C092f320ba3,,[],C561083a522,parent_raw:no_candidate,"Kimball's, Dist. E. Ark., Sixteenth Corps, Tennessee",army
-army-0036,C095e0808bf,,[],C7da810be54,parent_raw:no_candidate,"Centre Grand Division, Potomac.",army
+army-0036,C095e0808bf,,[],C91c23d6f9a,parent_raw:no_candidate,"Centre Grand Division, Potomac.",army
 army-0037,C09e90d92f1,,[],C83c21800b3,parent_raw:no_candidate,"First, Provisional, Army Shen.",army
 army-0038,C0a383c993b,,[],C04307f698b,parent_raw:no_candidate,"Seventh, Potomac",army
 army-0039,C0a8b805187,,[],C6f93b40278,parent_raw:no_candidate,"Terry's Prov'l, North Carolina",army
@@ -1804,7 +1804,7 @@ army-0123,C27665affc4,,[],C2775a53518,parent_raw:no_candidate,"Gordon's, Folly I
 army-0124,C27727048a6,,"[""Ccd5dbd2d4f"", ""Cfbefea5a7a""]",Cb660c03731,parent_raw:ambiguous,IX Corps (with Army of the Tennessee),army
 army-0125,C28016947ef,,"[""C563bcdc931"", ""C73cea93745""]",C563bcdc931,parent_raw:parent_raw_vs_name_disagree,"VIII Corps, Middle Department",army
 army-0126,C2833fc94fb,,[],C13040033fb,parent_raw:no_candidate,"Sixteenth Division, Tennessee",army
-army-0127,C2843ea1431,,[],C3c217b8230,parent_raw:no_candidate,"District Kanawha, West Virginia",army
+army-0127,C2843ea1431,,[],C7e6560fb90,parent_raw:no_candidate,"District Kanawha, West Virginia",army
 army-0128,C2891fe3052,,[],C859ff92336,parent_raw:no_candidate,"Div. Dist. Beaufort, N.C. North Carolina.",army
 army-0129,C289779c914,,[],C98269a6c1a,parent_raw:no_candidate,"Veteran Reserve Corps, Twenty-second, Washington.",army
 army-0130,C28f9ae8670,,[],C7080187a29,parent_raw:no_candidate,,army
@@ -1866,7 +1866,7 @@ army-0185,C40ad6d6910,,"[""C0cae004746"", ""C8a2fe61538""]",C0cae004746,parent_r
 army-0186,C410a156bd7,,[],C9e3fa07340,parent_raw:no_candidate,"U.S. Colored Troops, Port Hudson, La., Gulf.",army
 army-0187,C419e95ef5d,,[],C0588ccec2b,parent_raw:no_candidate,"1st Div. Dist. Kentucky, Twenty-third, Ohio.",army
 army-0188,C4309916359,,"[""Ccd51e1883b""]",Ccd51e1883b,parent_raw:echelon_order(brigade under artillery_reserve),"Artillery Reserve, Army of the Potomac",army
-army-0189,C44168e4a34,,[],C7da810be54,parent_raw:no_candidate,"Left Grand Division, Potomac",army
+army-0189,C44168e4a34,,[],C859b1410a6,parent_raw:no_candidate,"Left Grand Division, Potomac",army
 army-0190,C44d743892e,,[],C288cedf9a5,parent_raw:no_candidate,"First, Dist. Kentucky, Twenty-third, Ohio.",army
 army-0191,C4517d0b17b,,[],C0fd1b56039,parent_raw:no_candidate,"Third (Cavalry), Dist. Eastern Ark., Missouri.",army
 army-0192,C453f53c283,,[],C7f86645ec0,parent_raw:no_candidate,"First Cavalry, West Tenn., Tennessee.",army
@@ -1899,7 +1899,7 @@ army-0218,C4def08a9ee,,"[""C445680f042"", ""Cc8ccae91e2""]",Cc8ccae91e2,parent_r
 army-0219,C4e091f4eb4,,[],C0eef546350,parent_raw:no_candidate,"Thomas' Command, Camp Dick Robinson, Ky.",army
 army-0220,C4e196ac369,,[],C88b1e7d532,parent_raw:no_candidate,"Army Miss., Missouri.",army
 army-0221,C4e4d6d8c07,,"[""C537c5a6e2d"", ""Cc4a4266bd3""]",Cc4a4266bd3,parent_raw:parent_raw_vs_name_disagree,"Department of the South (reorganized April 25, 1864)",army
-army-0222,C4e6c9e9139,,[],Cda546bcf4d,parent_raw:no_candidate,"Fourth, Virginia",army
+army-0222,C4e6c9e9139,,[],C445680f042,parent_raw:no_candidate,"Fourth, Virginia",army
 army-0223,C4e96c40cea,,[],C1501f5c015,parent_raw:no_candidate,"Whipple's, Mil. Dist. Wash. Potomac.",army
 army-0224,C4f7c6723f9,,"[""C229a128127"", ""C88b1e7d532""]",C88b1e7d532,parent_raw:parent_raw_vs_name_disagree,"5th Division, Army of the Mississippi",army
 army-0225,C4fc0ca4c09,,"[""C9fa589b2af"", ""Caaf109694f""]",C9fa589b2af,parent_raw:parent_raw_vs_name_disagree,"Cavalry Forces, Department of the Cumberland",army
@@ -1944,7 +1944,7 @@ army-0263,C5e1fdeae62,,[],Cfd1d1ec389,parent_raw:no_candidate,"Hilton Head, Tent
 army-0264,C5e2fb624dd,,"[""C5604ede7e9"", ""Caaf109694f""]",C5604ede7e9,parent_raw:ambiguous,Cumberland,army
 army-0265,C5e3faa05ca,,[],C97515db624,parent_raw:no_candidate,"Army of the James, Dept. of Virginia and North Carolina",army
 army-0266,C5f12498bcb,,[],Ce0c04cafa9,parent_raw:no_candidate,"Cavalry, District of Kentucky",army
-army-0267,C5f61befa3f,,[],C97515db624,parent_raw:no_candidate,,army
+army-0267,C5f61befa3f,,[],C90b6c9d711,parent_raw:no_candidate,,army
 army-0268,C5f82e3a245,,[],C2c069f4ab0,parent_raw:no_candidate,"Cavalry, Dist. East Tenn., Cumberland.",army
 army-0269,C5febd04b02,,"[""C629419977a"", ""C979f965361"", ""C9839372e3b"", ""Cf849429e5a""]",C629419977a,parent_raw:ambiguous,"1st Division, XVI Corps",army
 army-0270,C5ff5192f00,,[],C39ee4ad869,parent_raw:no_candidate,"First, Dist. Memphis, R. W., Thirteenth, Tennessee.",army
@@ -2009,7 +2009,7 @@ army-0328,C72450f577e,,[],Cf62d376f2a,parent_raw:no_candidate,"Thirteenth, Gulf.
 army-0329,C72682e44ef,,[],Ccf8e0a3c25,parent_raw:no_candidate,"Def. Nash. and Chatta. R.R., Cumberland.",army
 army-0330,C726a2d0082,,"[""C4ac63c15b7""]",C19674bdaad,parent_raw:echelon_order(division under division),"Reserve, Gulf.",army
 army-0331,C7271cc29dd,,[],Cdfc1583048,parent_raw:no_candidate,"Kimball's Provisional, Sixteenth Corps, Tennessee",army
-army-0332,C7276506249,,[],Cda546bcf4d,parent_raw:no_candidate,"Fourth, Virginia",army
+army-0332,C7276506249,,[],C445680f042,parent_raw:no_candidate,"Fourth, Virginia",army
 army-0333,C72997e2078,,"[""Cbaa0400c4d"", ""Cc7c3272c52"", ""Cec77976739"", ""Cf16e7dc1c7""]",Cf16e7dc1c7,parent_raw:ambiguous,"3rd Division, XVI Corps",army
 army-0334,C7345c14f68,,[],Cbe61e136f0,parent_raw:no_candidate,"Terry's First, Tenth, South.",army
 army-0335,C734fbdca27,,[],C4b8d7233e8,parent_raw:no_candidate,"Frontier, Seventh, Arkansas.",army
@@ -2071,7 +2071,7 @@ army-0390,C8bd4f1666b,,[],,parent_raw:no_candidate,"District Florida, Missouri",
 army-0391,C8bd8c981f9,,[],C943e204656,parent_raw:no_candidate,"Dist. Ky., Twenty-third, Ohio",army
 army-0392,C8c6c244aec,,[],C0a8b805187,parent_raw:no_candidate,"Paine's, Terry's Prov'l, North Carolina.",army
 army-0393,C8c97e9a457,,[],C1dea00aede,parent_raw:no_candidate,"African, Forces North End Folly Is., Tenth, South.",army
-army-0394,C8d45fd91ce,,[],C97515db624,parent_raw:no_candidate,"Army of the James, Dept. of Virginia and North Carolina",army
+army-0394,C8d45fd91ce,,[],C90b6c9d711,parent_raw:no_candidate,"Army of the James, Dept. of Virginia and North Carolina",army
 army-0395,C8d6ed3cfe5,,[],C84dae3b48b,parent_raw:no_candidate,"2nd Division, XXIV Corps, Terry's Provisional Corps",army
 army-0396,C8e09ae781e,,"[""C61324e5c1b"", ""C8e09ae781e""]",C3c217b8230,parent_raw:ambiguous,RESERVE DIVISION,army
 army-0397,C8e0b70d51f,,[],Cce9691eeae,parent_raw:no_candidate,"5th, Dist. Memphis, Sixteenth, Tennessee",army
@@ -2151,7 +2151,7 @@ army-0470,Ca71dfd867f,,[],Cea1c7f50f5,parent_raw:no_candidate,"First, Cavalry, A
 army-0471,Ca7241df6a0,,"[""Cbaa0400c4d"", ""Cc7c3272c52"", ""Cec77976739"", ""Cf16e7dc1c7""]",Cf16e7dc1c7,parent_raw:ambiguous,"3rd Division, XVI Corps",army
 army-0472,Ca7717bcfbd,,"[""C5a280f47b9"", ""C726a2d0082""]",C726a2d0082,parent_raw:parent_raw_vs_name_disagree,"Second, Reserve, Gulf",army
 army-0473,Ca7c673e458,,[],C59c43a4998,parent_raw:no_candidate,"Landers', West Virginia.",army
-army-0474,Ca7cd7a6462,,[],C97515db624,parent_raw:no_candidate,"Army of the James, Dept. of Virginia and North Carolina",army
+army-0474,Ca7cd7a6462,,[],C90b6c9d711,parent_raw:no_candidate,"Army of the James, Dept. of Virginia and North Carolina",army
 army-0475,Ca89a7d100d,,"[""C12f57ec1a1"", ""C56f51c44d3"", ""C84af4b289a""]",C56f51c44d3,parent_raw:ambiguous,"2d Division, Dept. of the South",army
 army-0476,Ca970009696,,"[""C8a13fb420d"", ""Cb4654a2016""]",Cb4654a2016,parent_raw:ambiguous,"U.S. FORCES NORFOLK AND PORTSMOUTH, VA.",army
 army-0477,Ca979d58566,,[],C1e28b1bf0f,parent_raw:no_candidate,"Second, U.S. C.T., Gulf.'",army
@@ -2223,10 +2223,10 @@ army-0542,Cbf9a7f0cd7,,"[""C545768bf2a"", ""C5f57004ec3"", ""Cd9ff292718""]",Cd9
 army-0543,Cc01e02eaed,,"[""C2d73740d87"", ""Cb92928a79d"", ""Cbc7a35a138"", ""Cffc4d6dad1""]",Cffc4d6dad1,parent_raw:ambiguous,"2nd Division, XVI Corps",army
 army-0544,Cc0d956911c,,[],C9904936bbc,parent_raw:no_candidate,"First Right Wing, Fourteenth Corps, Cumberland",army
 army-0545,Cc0f5401523,,"[""C545768bf2a""]",C545768bf2a,parent_raw:echelon_order(division under division),"Army S. W. Mo., Missouri.",army
-army-0546,Cc136786812,,[],Cda546bcf4d,parent_raw:no_candidate,"Fourth, Virginia",army
+army-0546,Cc136786812,,[],C445680f042,parent_raw:no_candidate,"Fourth, Virginia",army
 army-0547,Cc153a715a9,,"[""C825a0d0422"", ""Ca9e8f3b2f3""]",Cfabeb3f2fc,parent_raw:parent_raw_vs_name_disagree,"District of Baton Rouge, La., Dept. of the Gulf",army
 army-0548,Cc19cbca4b6,,"[""C101e99e924"", ""C98a3723615""]",C98a3723615,parent_raw:ambiguous,"2d Division, XIX Corps",army
-army-0549,Cc1fee0581b,,[],C3c217b8230,parent_raw:no_candidate,Army of West Virginia,army
+army-0549,Cc1fee0581b,,[],C9c1359ca41,parent_raw:no_candidate,Army of West Virginia,army
 army-0550,Cc220ae3c45,,[],C7ce032630c,parent_raw:no_candidate,"U.S. Forces Morris Isl., Tenth Corps, South",army
 army-0551,Cc2813a015d,,[],C804d558009,parent_raw:no_candidate,"1st Div. Twenty-third, Ohio",army
 army-0552,Cc2a23ef503,,[],C04307f698b,parent_raw:no_candidate,"Seventh Division, Virginia",army
@@ -2312,7 +2312,7 @@ army-0631,Cdaf0ef4a76,,[],Cab4baa63bb,parent_raw:no_candidate,"Eighth, Thirteent
 army-0632,Cdb2c5fc212,,[],C4e4f29b71f,parent_raw:no_candidate,"Mouth White River, Gulf",army
 army-0633,Cdb6a2e2d89,,[],Ccc843a0b57,parent_raw:no_candidate,"Folly Island S.C., Tenth, South.",army
 army-0634,Cdb7de44dc6,,"[""C0fa5043e3d"", ""C208d5cb30e"", ""Ca5f8ab4c69""]",C5604ede7e9,parent_raw:ambiguous,Cumberland,army
-army-0635,Cdc13b24c97,,[],C7da810be54,parent_raw:no_candidate,"Left Grand Division, Potomac.",army
+army-0635,Cdc13b24c97,,[],C859b1410a6,parent_raw:no_candidate,"Left Grand Division, Potomac.",army
 army-0636,Cdc19e66f9c,,[],C069725fe62,parent_raw:no_candidate,"2nd Division, Right Wing, XIV Corps, Army and Department of the Cumberland",army
 army-0637,Cdc58f4c077,,"[""C02e071528a"", ""Cab6b6ec388""]",C02e071528a,parent_raw:parent_raw_vs_name_disagree,"First, Reserve, Gulf",army
 army-0638,Cdc5cf53b33,,[],Cd3546c3ecb,parent_raw:no_candidate,"Ninth, Left Wing, Thirteenth, Tennessee.",army
@@ -2392,7 +2392,7 @@ army-0711,Cf76e9a70b7,,[],Cba1a606164,parent_raw:no_candidate,"Dist. Vicks., Mis
 army-0712,Cf76fc67ab8,,[],C252330375d,parent_raw:no_candidate,"First Cavalry, Army S. E. M, Missouri",army
 army-0713,Cf788e68f8a,,[],Cacd9b4ef44,parent_raw:no_candidate,"First Division, District Florida, Tenth Corps, South",army
 army-0714,Cf8783d8a41,,[],C17f50cb071,parent_raw:no_candidate,"West Fla., Gulf",army
-army-0715,Cf8a3cec816,,[],C97515db624,parent_raw:no_candidate,"Army of the James, Dept. of Virginia and North Carolina",army
+army-0715,Cf8a3cec816,,[],C90b6c9d711,parent_raw:no_candidate,"Army of the James, Dept. of Virginia and North Carolina",army
 army-0716,Cf8a7a14823,,"[""Cfb3d4a6670""]",Cfb3d4a6670,parent_raw:echelon_order(division under division),"Army S. E. Mo., Missouri.",army
 army-0717,Cf8a8e6215a,,[],C6715da2c5f,parent_raw:no_candidate,"Upper Potomac, Eighth Corps, Middle Dept",army
 army-0718,Cf8f1f6bc54,,[],C97515db624,parent_raw:no_candidate,"Army of the James, Dept. of Virginia and North Carolina",army

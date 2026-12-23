@@ -2021,6 +2021,7 @@ C7e0b0988dc,command,brigade,USA,1,"1st Brigade, 3rd Division, XVI Corps",1st Bri
 C7e38f1afcc,command,post,USA,,"Fort Pulaski, Ga., X Corps",Fort Pulaski,1862-09,1864-04,month,C7e38f1afcc,,south,DYER1:p994,C7e38f1afcc,derived,army
 C7e3a3105ae,command,brigade,USA,1,"First Brigade, 2nd Division, Dist. East Ark., Tennessee",First Brigade,,,,C7e3a3105ae,,tennessee,DYER1:p240,C7e3a3105ae,,army
 C7e49bc7528,command,department,USA,,Department of the Susquehanna,Department of the Susquehanna,1863-06-09,1864-12-01,day,C7e49bc7528,,susquehanna,DYER1:p166;DYER1:p643,C7e49bc7528,lifecycle,army
+C7e6560fb90,command,district,USA,,"District of the Kanawha, Department of West Virginia",District of the Kanawha,1864-07,1865-08,month,C7e6560fb90,,,DYER1:p1076,C7e6560fb90,curated,army
 C7e6caa95aa,command,brigade,USA,3,"Johnson's 3rd Brigade, McCook's Command at Nolin",Johnson's 3rd Brigade,1861-10,1861-11,month,C7e6caa95aa,,mccook's command nolin,DYER1:p1182,C7e6caa95aa,derived,army
 C7e82346126,command,brigade,USA,2,"2d Brigade, 3d Division, First Army Corps, Army of the Potomac (March-April 1862)",2d Brigade,1862-03,1862-04-04,month,C7e82346126,,potomac,DYER1:p720,C7e82346126,derived,army
 C7e855db67b,command,brigade,USA,4,"4th Brigade, District of Jackson, XVI Corps",4th Brigade,1862-12,1863-03-18,month,C7e855db67b,,,DYER1:p1445,C7e855db67b,derived,army
@@ -2151,6 +2152,7 @@ C8580cb056e,command,other,USA,,"Artillery, French's Division, VIII Corps",Artill
 C85891a8e1e,command,brigade,USA,2,"2d Brigade, 1st Division, 21st Army Corps, Army and Dept. of the Cumberland",2d Brigade,1863-01,1863-10-09,month,C85891a8e1e,,cumberland,DYER1:p1259;DYER1:p150;DYER1:p225;DYER1:p254;DYER1:p261,C85891a8e1e,derived,army
 C858ab9843d,command,brigade,USA,3,"3rd Brigade, 2nd Division, Reserve, Gulf",3rd Brigade,,,,C858ab9843d,,gulf,DYER1:p154,C858ab9843d,,army
 C8591c40764,command,brigade,USA,3,"3rd Brigade, Blenker's Division, Mountain Department",3rd Brigade,1862-04,1862-06-26,month,C8591c40764,,mountain,DYER1:p901,C8591c40764,derived,army
+C859b1410a6,command,wing,USA,,"Left Grand Division, Army of the Potomac",Left Grand Division,1862-11,1863-02,month,C859b1410a6,,,DYER1:p151;DYER1:p186,C859b1410a6,curated,army
 C859ff92336,command,division,USA,,"Division, District of Beaufort, Department of North Carolina",Division,1865-03-18,1865-04-02,day,C859ff92336,,north_carolina,DYER1:p973,C859ff92336,lifecycle,army
 C85a2f3f876,command,division,USA,3,"3rd Provisional Division, Army of the Shenandoah",3rd Provisional Division,1865-04,1865-08,month,C85a2f3f876,,md:middle,DYER1:p1142,C85a2f3f876,derived,army
 C85d55338a5,command,brigade,USA,1,"1st Brigade, 2nd Division, Military District of Cairo",1st Brigade,1862-02,1862-02-17,month,C85d55338a5,,,DYER1:p1349,C85d55338a5,derived,army
@@ -2311,6 +2313,7 @@ C90809581e1,command,division,USA,3,"3d Cavalry Division, Dept. of the Cumberland
 C90854cdff3,command,other,USA,,"Artillery, 1st Division, X Corps, Army of the James",Artillery,1864-04,1864-08,month,C90854cdff3,,james,DYER1:p1092,C90854cdff3,derived,army
 C9085a69b0b,command,other,USA,,"Artillery, Provisional Division, Detachment Army of the Tennessee (Red River)",Artillery,1864-03,1864-06,month,C9085a69b0b,,detachment tennessee,DYER1:p1646,C9085a69b0b,derived,army
 C90957bfc50,command,brigade,USA,2,"2nd Brigade, 3rd Division, Infantry, West Virginia",2nd Brigade,,,,C90957bfc50,,west_virginia,DYER1:p165,C90957bfc50,,army
+C90b6c9d711,command,army,USA,,Army of the James,Army of the James,1864-04,,month,C90b6c9d711,,,DYER1:p643;DYER1:p639,C90b6c9d711,curated,army
 C90bec0611a,command,brigade,USA,1,"1st Brigade, Casey's Division, XXII Corps",1st Brigade,1863-02,1863-04-17,month,C90bec0611a,,,DYER1:p1025,C90bec0611a,derived,army
 C90c179d498,command,brigade,USA,1,"1st Brigade, 3d Division, XXIII Corps",1st Brigade,1863-06,1865-07,month,C90c179d498,,north_carolina,DYER1:p1536;DYER1:p245;DYER1:p246;DYER1:p977,C90c179d498,derived,army
 C90f62dc1d7,command,brigade,USA,1,"First Brigade, First Division, U.S. C. T., W. Fla., Gulf",First Brigade,,,,C90f62dc1d7,,gulf,DYER1:p227;DYER1:p263,C90f62dc1d7,,army
@@ -2326,6 +2329,7 @@ C9178bcbd9a,command,division,USA,,"2nd, Yazoo Expedition, Army/Dept. of the Tenn
 C9198b93fc1,command,district,USA,,"District of Florida, Department of the South",District of Florida,1864-04-25,1864-10-26,day,C9198b93fc1,,south,DYER1:p1016;DYER1:p154;DYER1:p185;DYER1:p193,C9198b93fc1,lifecycle,army
 C91a5647a96,command,brigade,USA,3,"3d Brigade, 2d Cavalry Division, Dept. of the Cumberland",3d Brigade,1863-08,1863-11-08,month,C91a5647a96,,cumberland,DYER1:p1299,C91a5647a96,lifecycle,army
 C91a898b763,command,division,USA,11,"11th Division, Army of the Ohio",11th Division,1862-09,,month,C91a898b763,,ohio,DYER1:p1205;DYER1:p238,C91a898b763,lifecycle,army
+C91c23d6f9a,command,wing,USA,,"Centre Grand Division, Army of the Potomac",Centre Grand Division,1862-11,1863-02,month,C91c23d6f9a,,,DYER1:p148,C91c23d6f9a,curated,army
 C91c752b7a2,command,division,USA,2,"2d Division, District of Memphis, 13th Army Corps, Department of the Tennessee",2d Division,1862-11-12,1862-12-18,day,C91c752b7a2,,tennessee,DYER1:p1388;DYER1:p242,C91c752b7a2,lifecycle,army
 C91d27eb4cd,command,sub_district,USA,,"Sub-District of Beaufort, District of North Carolina",Sub-District of Beaufort,1863-08,1865-01-31,month,C91d27eb4cd,,,DYER1:p1087,C91d27eb4cd,derived,army
 C91d72331a6,command,brigade,USA,1,"1st Brigade, Stone's Division, Army of the Potomac",1st Brigade,1861-10,1862-03-13,month,C91d72331a6,,potomac,DYER1:p185;DYER1:p693,C91d72331a6,derived,army
@@ -3525,6 +3529,7 @@ Cdc5fbc1175,command,division,USA,,"Provisional, IX Corps, Army of the Potomac",P
 Cdc60107aca,command,brigade,USA,2,"Second Brigade, Third Division, Sixteenth Corps, Dept. of the Gulf",Second Brigade,,,,Cdc60107aca,,gulf,DYER1:p255,Cdc60107aca,,army
 Cdc63af5bad,command,brigade,USA,1,"1st Brigade, 2d Division, First Army Corps, Army of the Potomac",1st Brigade,1862-09,1864-03-24,month,Cdc63af5bad,,potomac,DYER1:p166;DYER1:p175;DYER1:p206;DYER1:p208;DYER1:p212;DYER1:p225;DYER1:p230;DYER1:p233;DYER1:p725,Cdc63af5bad,derived,army
 Cdc7c3246c5,command,brigade,USA,3,"3d Brigade, 3d Division, 13th Army Corps (New), Department of the Gulf",3d Brigade,1865-02,1865-07-20,month,Cdc7c3246c5,,gulf,DYER1:p1660,Cdc7c3246c5,derived,army
+Cdc9d168114,command,wing,USA,,"Right Grand Division, Army of the Potomac",Right Grand Division,1862-11,1863-02,month,Cdc9d168114,,,DYER1:p606,Cdc9d168114,curated,army
 Cdca008a580,command,defenses,USA,,"Defences of Newberne, XVIII Corps, Department of North Carolina",Defences of Newberne,1863-07,1863-08-01,month,Cdca008a580,,north_carolina,DYER1:p965,Cdca008a580,lifecycle,army
 Cdcb7973aaf,command,other,USA,,"Artillery, 3d Cavalry Division, Dept. of the Cumberland",Artillery,1864-04,1864-10,month,Cdcb7973aaf,,cumberland,DYER1:p1301,Cdcb7973aaf,derived,army
 Cdcccd4af61,command,brigade,USA,1,"1st Brigade, Dist. of Memphis, W. Tenn. Corps, Army of the Tennessee",1st Brigade,,,,Cdcccd4af61,,tennessee,DYER1:p196,Cdcccd4af61,,army

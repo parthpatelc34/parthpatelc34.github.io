@@ -1,0 +1,6 @@
+node_id,name,command_type,side,parent_id,valid_from,valid_to,sources,note
+C90b6c9d711,Army of the James,army,USA,C97515db624,1864-04,,DYER1:p643;DYER1:p639,"Organized April 1864 in Dept. of Va. and N.C. (p643); Dept. of Virginia also known as Army of the James from Jan. 31, 1865 (p639). Second parent Cda546bcf4d via org_edge_override."
+Cdc9d168114,"Right Grand Division, Army of the Potomac",wing,USA,C7da810be54,1862-11,1863-02,DYER1:p606,"Dates from regimental entries only (Averill's Cav. Brig., Right Grand Div., Nov. 1862 to Feb. 1863). No child node yet."
+C91c23d6f9a,"Centre Grand Division, Army of the Potomac",wing,USA,C7da810be54,1862-11,1863-02,DYER1:p148,Dates from regimental entries only (Nov. 1862 to Feb. 1863).
+C859b1410a6,"Left Grand Division, Army of the Potomac",wing,USA,C7da810be54,1862-11,1863-02,DYER1:p151;DYER1:p186,Dates from regimental entries only (Nov. 1862 to Feb. 1863).
+C7e6560fb90,"District of the Kanawha, Department of West Virginia",district,USA,C3c217b8230,1864-07,1865-08,DYER1:p1076,"1st Separate Brigade, Kanawha District commanders July 1864 to Aug. 1, 1865 (p1076)."

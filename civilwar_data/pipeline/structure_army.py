@@ -707,6 +707,41 @@ def main():
                               confidence=0.9, detachment=t['detachment'], match='command_troops',
                               raw=t['unit_raw'], sources=t['sources'], superseded_by=''))
 
+    # ---------------- curated new nodes (curation/structure/org_node_add.csv)
+    # node_id,name,command_type,side,parent_id,valid_from,valid_to,sources,note: formations Dyer names
+    # but commands.csv has no row for. Each becomes a command org_node plus a curated parent edge
+    # spanning the node's validity; later override rows can clip/add further parents.
+    nap = os.path.join(CUR, 'org_node_add.csv')
+    n_add = collections.Counter()
+    if os.path.exists(nap):
+        for r in rd(nap):
+            nid = (r.get('node_id') or '').strip()
+            if not nid or nid in byid:
+                n_add['skipped_existing' if nid else 'skipped_blank'] += 1
+                continue
+            a, b = r.get('valid_from', '').strip(), r.get('valid_to', '').strip()
+            byid[nid] = dict(command_id=nid, name=r['name'], command_type=r['command_type'], side=r['side'],
+                             number='', parent_raw='', created=a, discontinued=b, notes=r.get('note', ''),
+                             sources=r.get('sources', ''))
+            nodes.append(dict(node_id=nid, kind='command', echelon=r['command_type'], side=r['side'], number='',
+                              canonical_name=r['name'], short_name=split_paren(r['name'])[0],
+                              valid_from=a, valid_to=b, date_precision=prec(a) or prec(b),
+                              validity_basis='curated', legacy_command_id=nid, legacy_unit_id='', theater='',
+                              rep_node_id=nid, signature='', sources=r.get('sources', '')))
+            names.append(dict(node_id=nid, name=r['name'], name_kind='official', valid_from='', valid_to='',
+                              sources=r.get('sources', '')))
+            n_add['nodes'] += 1
+            p = (r.get('parent_id') or '').strip()
+            if p and p in byid and p != nid:
+                edge_rows.append(dict(edge_id=eid('node_add', nid, p), child_id=nid, parent_id=p,
+                                      valid_from=a, valid_to=b, precision=prec(a) or prec(b),
+                                      basis='curated_override', confidence=0.95, detachment='',
+                                      match='org_node_add', raw='', sources=r.get('sources', ''),
+                                      superseded_by=''))
+                n_add['parent_edges'] += 1
+            elif p:
+                n_add['parent_unknown'] += 1
+
     # ---------------- curated overrides (curation/structure/org_edge_override.csv)
     # action add: new command edge (basis curated_override); drop: remove every edge child->parent;
     # clip: set valid_from/valid_to of existing child->parent edges.  Idempotent; unknown ids skipped.
@@ -744,6 +779,7 @@ def main():
     # ---------------- validation
     val = {}
     val['edge_overrides'] = dict(sorted(n_ov.items()))
+    val['node_add'] = dict(sorted(n_add.items()))
     cmd_edges = [e for e in edge_rows if e['basis'] == 'part1_header']
     par = {e['child_id']: e['parent_id'] for e in cmd_edges}
     cyc = 0

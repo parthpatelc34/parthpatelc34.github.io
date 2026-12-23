@@ -7,8 +7,8 @@
    "violations": 5
   },
   "V11_participation_echelon_coverage": {
-   "coverage_pct_combined_edges": 92.5,
-   "echelon_at_event_filled_pct": 62.91,
+   "coverage_pct_combined_edges": 92.85,
+   "echelon_at_event_filled_pct": 63.22,
    "rows": 71660,
    "status": "PASS"
   },
@@ -40,14 +40,14 @@
   "V2_echelon_order": {
    "edges_dropped_to_queue": 71,
    "status": "PASS",
-   "unchecked_edges": 5581,
+   "unchecked_edges": 5661,
    "violations": 0
   },
   "V3_edge_in_node_validity": {
-   "checked": 36613,
-   "rate": 0.023,
+   "checked": 37067,
+   "rate": 0.0227,
    "status": "WARN",
-   "violations": 842
+   "violations": 841
   },
   "V4_single_parent_per_month": {
    "child_months_with_multiple_parents": 2405,
@@ -55,8 +55,8 @@
    "status": "WARN"
   },
   "V5_unit_parent_coverage": {
-   "coverage_pct": 89.53,
-   "status": "WARN",
+   "coverage_pct": 91.81,
+   "status": "PASS",
    "target_pct": 90,
    "unit_months": 29850
   },
@@ -107,9 +107,9 @@
  },
  "table_rows": {
   "army_conflicts.csv": 737,
-  "army_org_edge.csv": 18839,
-  "army_org_node.csv": 6434,
-  "army_org_node_name.csv": 4077,
+  "army_org_edge.csv": 18846,
+  "army_org_node.csv": 6439,
+  "army_org_node_name.csv": 4082,
   "attach_conflicts.csv": 942,
   "attach_org_edge.csv": 776,
   "attach_resolved.csv": 40208,
@@ -144,11 +144,11 @@
   "naval_participation.csv": 497,
   "navy_conflicts.csv": 153,
   "opposing_ref.csv": 1039,
-  "org_edge.csv": 20151,
+  "org_edge.csv": 20384,
   "org_edge_conflict.csv": 2416,
   "org_lineage.csv": 5790,
-  "org_node.csv": 8319,
-  "org_node_name.csv": 4812,
+  "org_node.csv": 8324,
+  "org_node_name.csv": 4817,
   "org_node_name_formerly.csv": 17,
   "person.csv": 2225,
   "person_alias.csv": 6936,
