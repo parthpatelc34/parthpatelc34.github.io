@@ -2,14 +2,14 @@
  "checks": {
   "V10_no_double_count": {
    "note": "violations mean children sum > parent total x1.1; the rollup (event_casualty_rollup.csv) uses own totals first, so it does not double count",
-   "parents_checked": 23,
+   "parents_checked": 22,
    "status": "WARN",
    "violations": 5
   },
   "V11_participation_echelon_coverage": {
-   "coverage_pct_combined_edges": 93.0,
-   "echelon_at_event_filled_pct": 63.66,
-   "rows": 71650,
+   "coverage_pct_combined_edges": 93.01,
+   "echelon_at_event_filled_pct": 63.74,
+   "rows": 71822,
    "status": "PASS"
   },
   "V12_unit_losses_le_event_total": {
@@ -27,7 +27,7 @@
    "bad": 0,
    "status": "PASS",
    "status_counts": {
-    "ambiguous": 4,
+    "ambiguous": 5,
     "raw": 527,
     "resolved": 508
    }
@@ -93,7 +93,7 @@
   "army_conflicts.csv": 778,
   "attach_conflicts.csv": 905,
   "commanders_conflicts.csv": 1128,
-  "csa_conflicts.csv": 92,
+  "csa_conflicts.csv": 93,
   "events_conflicts.csv": 187,
   "integration_conflicts.csv": 8,
   "lineage_conflicts.csv": 5505,
@@ -118,7 +118,7 @@
   "commanders_conflicts.csv": 1128,
   "commanders_validation.csv": 7,
   "csa_command_assignment.csv": 223,
-  "csa_conflicts.csv": 92,
+  "csa_conflicts.csv": 93,
   "csa_event_participation.csv": 95,
   "csa_org_edge.csv": 235,
   "csa_org_node.csv": 293,
@@ -127,12 +127,12 @@
   "csa_person_alias.csv": 1693,
   "csa_spotcheck.csv": 20,
   "csa_validation.csv": 11,
-  "event.csv": 14102,
-  "event_casualties.csv": 2038,
-  "event_casualty_rollup.csv": 2201,
-  "event_part_of.csv": 6301,
-  "event_participation.csv": 71658,
-  "event_participation_all.csv": 71753,
+  "event.csv": 14098,
+  "event_casualties.csv": 2039,
+  "event_casualty_rollup.csv": 2202,
+  "event_part_of.csv": 6315,
+  "event_participation.csv": 71830,
+  "event_participation_all.csv": 71925,
   "events_conflicts.csv": 187,
   "events_validation.csv": 6,
   "integration_conflicts.csv": 8,
@@ -142,7 +142,7 @@
   "naval_org.csv": 15,
   "naval_participation.csv": 497,
   "navy_conflicts.csv": 153,
-  "opposing_ref.csv": 1039,
+  "opposing_ref.csv": 1040,
   "org_edge.csv": 19248,
   "org_edge_conflict.csv": 2877,
   "org_lineage.csv": 5116,

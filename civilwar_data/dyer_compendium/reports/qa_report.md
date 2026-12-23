@@ -4,20 +4,20 @@
 
 | table | rows |
 |---|---|
-| campaign_events | 4,458 |
-| campaign_units | 13,607 |
+| campaign_events | 4,463 |
+| campaign_units | 13,745 |
 | campaigns | 117 |
-| citations | 255,629 |
-| command_commanders | 10,084 |
+| citations | 255,440 |
+| command_commanders | 9,624 |
 | command_troops | 14,825 |
-| commands | 4,269 |
+| commands | 4,075 |
 | conflicts | 26,521 |
 | crosswalk | 169,015 |
 | dropped_events | 304 |
-| event_participants | 71,830 |
-| events | 14,023 |
+| event_participants | 71,638 |
+| events | 14,027 |
 | issues | 4,269 |
-| locations | 11,714 |
+| locations | 11,716 |
 | loss_records | 4,860 |
 | movements | 17,400 |
 | naval_events | 219 |
@@ -26,7 +26,7 @@
 | sources | 3 |
 | statistics | 10,428 |
 | unit_attachments | 40,208 |
-| unit_service | 111,035 |
+| unit_service | 111,049 |
 | units | 3,967 |
 | vessels | 306 |
 
@@ -57,19 +57,19 @@
 
 | child.column | parent | non-empty | missing | unlinked (empty) |
 |---|---|---|---|---|
-| event_participants.event_id | events | 71,830 | 0 | 0 |
-| event_participants.unit_id | units | 71,830 | 0 | 0 |
-| unit_service.unit_id | units | 111,035 | 0 | 0 |
-| unit_service.event_id | events | 73,378 | 0 | 37,657 |
+| event_participants.event_id | events | 71,638 | 0 | 0 |
+| event_participants.unit_id | units | 71,638 | 0 | 0 |
+| unit_service.unit_id | units | 111,049 | 0 | 0 |
+| unit_service.event_id | events | 73,391 | 0 | 37,658 |
 | unit_attachments.unit_id | units | 40,208 | 0 | 0 |
-| command_commanders.command_id | commands | 9,239 | 0 | 845 |
-| command_commanders.person_id | persons | 10,033 | 0 | 51 |
+| command_commanders.command_id | commands | 8,779 | 0 | 845 |
+| command_commanders.person_id | persons | 9,573 | 0 | 51 |
 | command_troops.command_id | commands | 14,825 | 0 | 0 |
 | command_troops.unit_id | units | 14,820 | 0 | 5 |
 | loss_records.event_id | events | 2,006 | 0 | 2,854 |
 | loss_records.unit_id | units | 2,739 | 0 | 2,121 |
-| events.locations | locations | 22,034 | 0 | |
-| unit_service.location_ids | locations | 122,036 | 0 | |
+| events.locations | locations | 22,065 | 0 | |
+| unit_service.location_ids | locations | 121,949 | 0 | |
 
 ## Cross-check: Part I (regimental index) vs Part III (regimental histories), corps by unit-month
 
@@ -78,25 +78,25 @@
 
 ## Cross-check: Part II (chronology, troops engaged) vs Part III (regimental service), unit-event links
 
-- links: 71,830; supported by Part II: 52,328; by Part III: 61,055; by both: 41,604
-- events found in both Part II and Part III: 7,618 of 14,023
+- links: 71,638; supported by Part II: 52,328; by Part III: 60,850; by both: 41,591
+- events found in both Part II and Part III: 7,619 of 14,027
 
 ## Geocoding
 
 - nominatim: 4,985
 - not_found: 3,457
-- no_state: 2,939
-- pending: 215
+- no_state: 2,942
+- pending: 214
 - curated: 92
 - curated_none: 26
-- events with ≥1 geocoded location: 10,529 of 14,023
+- events with ≥1 geocoded location: 10,525 of 14,027
 
 ## Event classes and campaigns
 
-- combat: 10,325 · operation: 3,049 · movement: 485 · administrative: 85 · campaign: 79
+- combat: 10,333 · operation: 3,045 · movement: 485 · administrative: 85 · campaign: 79
 - dropped as not events (fragments, unit names, OCR junk): 304 (dropped_events.csv)
-- campaigns: 117; combat events assigned to a campaign: 3,705 of 10,325
-- events classified by keyword rule only (new or re-merged ids awaiting agent review): 33
+- campaigns: 117; combat events assigned to a campaign: 3,709 of 10,333
+- events classified by keyword rule only (new or re-merged ids awaiting agent review): 35
 
 ## Independent spot check against the page text
 
@@ -116,4 +116,4 @@
 
 ## ID stability vs previous build
 
-- canonical ids that changed (merged into or split from another record): 0 — see id_changes.csv
+- canonical ids that changed (merged into or split from another record): 259 — see id_changes.csv
