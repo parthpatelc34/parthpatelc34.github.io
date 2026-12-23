@@ -70,7 +70,7 @@
   /* companies: unit shard `co` = [[company, [[kind, d0, d1, place, event_id, text, src], ...]], ...] (pipeline/companies.py) */
   const CO_ORD = 'ABCDEFGHIKLMN';
   const CO_KIND = { organized: 'Organized', mustered_in: 'Mustered in', mustered_out: 'Mustered out', service: 'Service', event: 'Engagement', attached: 'Attached', transferred: 'Transferred', consolidated: 'Consolidated' };
-  const coShort = c => CO_ORD.includes(c) || /^\d+$/.test(c) ? c : ({ detachment: 'Det.', section: 'Sec.', veterans: 'Vet.', 'non-veterans': 'Non-vet.', recruits: 'Rec.', 'right wing': 'R. wing', 'left wing': 'L. wing' })[c] || c.replace(/^battalion (\d)$/, (m, n) => n + (['st', 'nd', 'rd'][n - 1] || 'th') + ' Bn.');
+  const coShort = c => CO_ORD.includes(c) || /^\d+$/.test(c) ? 'Co.\u00a0' + c : ({ detachment: 'Detachments', section: 'Sections', veterans: 'Veterans', 'non-veterans': 'Non-veterans', recruits: 'Recruits', 'right wing': 'Right wing', 'left wing': 'Left wing' })[c] || c.replace(/^battalion (\d)$/, (m, n) => n + (['st', 'nd', 'rd'][n - 1] || 'th') + ' Bn.').replace(/^./, m => m.toUpperCase());
   const coLong = c => CO_ORD.includes(c) || /^\d+$/.test(c) ? 'Company ' + c : c.replace(/^battalion (\d)$/, (m, n) => n + (['st', 'nd', 'rd'][n - 1] || 'th') + ' Battalion').replace(/^./, m => m.toUpperCase());
   /* a service row's detachment text -> companies it names ('Cos. "B," "D"' -> ['B','D']); '' when none */
   function coOf(det) {
@@ -87,7 +87,7 @@
   function companiesHtml(co) {
     if (!co || !co.length) return '';
     const lettered = co.filter(c => CO_ORD.includes(c[0]) || /^\d+$/.test(c[0]));
-    const btns = co.map(([c, es], i) => `<button type="button" class="dt-cobtn${CO_ORD.includes(c) || /^\d+$/.test(c) ? '' : ' dt-cogrp'}" role="tab" id="dt-cob-${esc(c.replace(/\W/g, '_'))}" aria-selected="${i ? 'false' : 'true'}" data-co="${esc(c)}" title="${esc(coLong(c))}: ${es.length} ${es.length === 1 ? 'entry' : 'entries'}"><span class="dt-col">${esc(coShort(c))}</span><span class="dt-coc">${num(es.length)}</span></button>`).join('');
+    const btns = co.map(([c, es], i) => `<button type="button" class="dt-cobtn${CO_ORD.includes(c) || /^\d+$/.test(c) ? '' : ' dt-cogrp'}" role="tab" id="dt-cob-${esc(c.replace(/\W/g, '_'))}" aria-selected="${i ? 'false' : 'true'}" data-co="${esc(c)}" title="${esc(coLong(c))}: ${es.length} ${es.length === 1 ? 'entry' : 'entries'}"><span class="dt-col">${esc(coShort(c))}</span><span class="dt-coc" aria-label="${es.length} ${es.length === 1 ? 'entry' : 'entries'}">${num(es.length)}</span></button>`).join('');
     const panels = co.map(([c, es], i) => {
       const first = k => es.find(e => e[0] === k);
       const o = first('organized') || first('mustered_in'), m = first('mustered_out');
@@ -98,7 +98,8 @@
       }).join('');
       return `<div class="dt-copanel" role="tabpanel" data-co="${esc(c)}" aria-labelledby="dt-cob-${esc(c.replace(/\W/g, '_'))}"${i ? ' hidden' : ''}><h4 class="dt-coh">${esc(coLong(c))}${head ? ` <span class="dt-note">${head}</span>` : ''}</h4><ol class="dt-tl">${items}</ol></div>`;
     }).join('');
-    const note = `${lettered.length ? `${num(lettered.length)} ${lettered.length === 1 ? 'company' : 'companies'} named in the record` : 'No lettered companies named'}${co.length > lettered.length ? '; also detachments and other groups' : ''}. Choose one to see its own timeline.`;
+    const grp = co.length > lettered.length;
+    const note = lettered.length ? `${num(lettered.length)} ${lettered.length === 1 ? 'company is' : 'companies are'} named in the record${grp ? ', plus detachments or other groups' : ''}. Choose one to see its own timeline; the badge counts its entries.` : `No lettered companies are named in the record, only detachments or other groups.${co.length > 1 ? ' Choose one to see its timeline;' : ''} The badge counts entries.`.replace('; The', '; the');
     return `<p class="dt-note dt-conote">${note}</p><div class="dt-cogrid" role="tablist" aria-label="Companies">${btns}</div>${panels}`;
   }
 

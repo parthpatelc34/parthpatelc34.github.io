@@ -1305,6 +1305,30 @@ for k, idx in grp.items():
         cc_dead.add(id(r)); log('C.command_commanders.same_dates_merged')
 T['command_commanders'] = [r for r in T['command_commanders'] if id(r) not in cc_dead]
 
+# R13 (round 13): garbled unit_attachments command fields. The DYER1 index and Part III histories sometimes run a date
+# clause or the next assignment into a field ('to October, 1863, and Army of the Cumberland', '8 Corps Middle Dept. (July',
+# '1863, Det'). Each of brigade..other_command is cut at the first date clause, loses parentheticals holding a year or an
+# OCR note, a trailing company list and unbalanced parentheses; a field left with no letters, or only company letters / 'Det', is blanked.
+# command_path_raw (the text as printed) is kept.
+_R13_MON = r"(?:Jan(?:uary|y)?|Feb(?:ruary|y)?|March|Mar|April|Apr|May|June|July|Aug(?:ust)?|Sept(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?"
+_R13_CUT = re.compile(r"[,;.]?\s*(?:\b(?:to|from|until|till)\s+" + _R13_MON + r"(?=\W|$)|\b" + _R13_MON + r"(?:\s*-\s*" + _R13_MON + r")?[,;]?\s+(?:\d{1,2},?\s+)?1[86]\d\d\b|(?<![\w'])1[86]\d\d\b)")
+def r13_clean(v):
+    s = re.sub(r"\s*\([^()]*(?:\b1[86]\d\d\b|OCR|\bCo\.?'?s?\b|\bCos\b)[^()]*\)", '', v)
+    m = _R13_CUT.search(s)
+    if m: s = s[:m.start()]
+    s = re.sub(r"[,;]?\s*\b(?:Co\.?'?s?|Cos)\.?\s+[A-M1](?:\s*[,;.]\s*(?:and\s+)?[A-M1]\b)*\.?\)?\s*$", '', s)
+    while s.count('(') > s.count(')'): s = s[:s.rfind('(')]
+    while s.count(')') > s.count('('): i = s.find(')'); s = s[:i] + s[i + 1:]
+    s = s.strip(' ,;:-')
+    if not re.search(r'[A-Za-z]', s) or re.fullmatch(r'[A-M1](?:\s*[,;]\s*(?:and\s+)?[A-M1]\b)+\.?|Det\.?|and', s): s = ''
+    return s
+for r in T['unit_attachments']:
+    for f in ('brigade', 'division', 'corps', 'army', 'department', 'district_or_post', 'other_command'):
+        v = r.get(f) or ''
+        if not v: continue
+        c = r13_clean(v)
+        if c != v: sample('R13.attachment_field_cleaned', [f, v, c], 80); r[f] = c; log('R13.unit_attachments.field_cleaned' if c else 'R13.unit_attachments.field_blanked')
+
 # round 4: unit_attachments rows with the same (unit, brigade, division, corps, army, dates, detachment) from different bases
 # (regimental index / history / troop table) -> one row; department/district/other must agree or be blank (blanks filled);
 # basis and part become ';'-joined lists, sources/chunk merged.

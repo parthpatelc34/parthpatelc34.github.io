@@ -340,7 +340,7 @@ U0939a07b47,F,attached,1863-12,,,,,"Attached to Cavalry Brigade, 1st Division, D
 U0939a07b47,F,attached,1863-12,,,,,"Attached to 1st Division, West Virginia, Cavalry, 1st Division West Virginia",att:ac15887b80d0,DYER3:p675,attachment
 U0939a07b47,F,attached,1864-07,1865-01,,,,"Attached to RESERVE DIVISION WEST OF SLEEPY HOLLOW, Department of West Virginia, CAVALRY",att:4ff9d9e6d9c7,DYER1:p1075,attachment
 U0939a07b47,detachment,event,1864-01-30,1864-01-30,,,E114475ae81,"Skirmish at Medley, W. Va.",ep:E114475ae81:U0939a07b47,DYER2:p1111;DYER3:p675,participant
-U094e28c045,detachment,attached,1864-07,1865-03,,,,"Attached to Provisional Brigade, Casey's Division, 22 Corps. (4 Co.'s to March",att:c33770a136ed,DYER1:p628,attachment
+U094e28c045,detachment,attached,1864-07,1865-03,,,,"Attached to Provisional Brigade, Casey's Division, 22 Corps.",att:c33770a136ed,DYER1:p628,attachment
 U094e28c045,detachment,attached,1864-07,1865-03,,,,"Attached to XXII Corps, Department of Washington, Provisional Troops",att:12df40034507,DYER1:p1040,attachment
 U094e28c045,detachment,attached,1864-07,1865-03,,,,"Attached to Provisional Brigade, Casey's Division, XXII Corps, garrison duty at Arlington Heights, Va",att:d102a72022b6,DYER3:p2060,attachment
 U094e28c045,detachment,service,1864-07,,Washington,L09059a4375,,"Moved to Washington, D.C. (4 Cos.), July, 1864.",9922e4a1fb9f,DYER3:p2060,service_detachment
@@ -1305,7 +1305,7 @@ U16ab6ee1fe,section,event,1863-04-13,1863-04-21,,,E35b4731c8c,Expedition to Swif
 U16c8b690db,detachment,event,1864-08-21,1864-08-21,,,E9506866bf8,"Action at Memphis, Tenn.",ep:E9506866bf8:U16c8b690db,DYER2:p868;DYER3:p2066;DYER3:p2067,participant
 U16d20854f3,non-veterans,mustered_out,1864-06-08,,,,,Non-Veterans left front June 8.,15996f05cf9e,DYER3:p991,service_detachment
 U16d55b840d,detachment,mustered_out,1865-08-15,1865-11-11,,,,"Mustered out August 15 to November 11, 1865, by detachments.",d61fd83135d5,DYER3:p2094,service_detachment
-U16f1cb18e1,M,attached,1863-03,1864-02,,,,"Attached to Haskins' Division, XXII Corps, "" 1st Maine Heavy Artillery)",att:c1f7a3fe0a23,DYER3:p629,attachment
+U16f1cb18e1,M,attached,1863-03,1864-02,,,,"Attached to Haskins' Division, XXII Corps, "" 1st Maine Heavy Artillery",att:c1f7a3fe0a23,DYER3:p629,attachment
 U170a996266,detachment,event,1863-08-24,1863-08-24,,,E7872b3afbe,"Skirmish at Warm Springs, W. Va.",ep:E7872b3afbe:U170a996266,DYER2:p1108;DYER3:p1866,participant
 U1734dc5ac6,detachment,event,1864-02-29,1864-02-29,,,E040739d281,"Skirmish at Canton, Miss.",ep:E040739d281:U1734dc5ac6,DYER2:p648;DYER3:p297,participant
 U17a54f27b1,A,service,,,Tigerville,Lca62a76ad7,,"Companies ""A"" and ""D"" at Tigerville",4fab07a0bb6e,DYER3:p188,service_text
@@ -1604,7 +1604,7 @@ U2082acbdc1,detachment,event,1863-02-18,1863-02-18,,,E6beda9579e,"Skirmish at Mo
 U2082acbdc1,detachment,event,1864-02-28,1864-02-28,,,E6650693946,"Skirmish at Pearl River, Miss.",ep:E6650693946:U2082acbdc1,DYER2:p648;DYER3:p217,participant
 U20bbe8f3a8,detachment,event,1862-08-11,,Columbia and Kinderhook,Ldf5f290da1,E621faadffb,Columbia and Kinderhook August 11 (Detachment).,292d659e8653,DYER2:p791;DYER2:p819;DYER3:p556,service_detachment
 U20bbe8f3a8,detachment,event,1862-08-14,1862-08-14,,,E919ede7f62,"Skirmish at Mount Pleasant, Tenn.",ep:E919ede7f62:U20bbe8f3a8,DYER2:p795;DYER2:p819;DYER3:p556,participant
-U20bbe8f3a8,detachment,attached,1863-08,1863-10,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, Russellville, Ky., 1st Division as organized August, 1863 (not brigaded)",att:9bfdcbab64b3,DYER1:p1528,attachment
+U20bbe8f3a8,detachment,attached,1863-08,1863-10,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, Russellville, Ky., 1st Division as organized",att:9bfdcbab64b3,DYER1:p1528,attachment
 U20bbe8f3a8,detachment,event,1863-11-27,1863-11-27,La Fayette,Lc7da1779e2,E18f8e9e12d,Lafayette November 27 (Detachment).,3e09bfe00ae3,DYER2:p530;DYER3:p557,service_detachment
 U20cf9afa1c,detachment,event,1862-05-09,1862-05-09,,,Eb035645a06,"Skirmish near Corinth, Miss.",ep:Eb035645a06:U20cf9afa1c,DYER2:p600;DYER2:p620;DYER3:p1689,participant
 U20f84745a2,A,attached,1862-06,1862-07,,,,"Attached to Army of Southwest Missouri, Dept. Mo",att:cd7de99d6f17,DYER1:p280,attachment
@@ -1691,7 +1691,7 @@ U21b53eefb8,M,event,1865-02-23,1865-02-24,Yorktown,L2bda68e4af,Ec3be9d3df5,Exped
 U21b53eefb8,detachment,event,1864-08-16,,Dutch Gap Canal,L932d25b278,E86d0326f26,Action at Dutch Gap Canal August 16 (Detachment),a6dff650e08a,DYER2:p1049;DYER3:p1104,service_detachment
 U21b53eefb8,detachment,attached,1864-10,1864-12,,,,"Attached to Artillery Brigade, X Corps, Army of the James, Dept. of Virginia and North Carolina",att:decf856a3c16,DYER1:p1097,attachment
 U21b53eefb8,detachment,attached,1864-12,1865-07,,,,"Attached to Artillery Brigade, XXV Corps, Army of the James, Dept. of Virginia and North Carolina",att:016774abd85a,DYER1:p1126,attachment
-U21b53eefb8,detachment,attached,1865-01,1865-03,,,,"Attached to 2nd Brigade, Terry's Provisional Corps, Department of North Carolina, Department of North Carolina (reorganized 1865)",att:29cfeb184c77,DYER1:p969,attachment
+U21b53eefb8,detachment,attached,1865-01,1865-03,,,,"Attached to 2nd Brigade, Terry's Provisional Corps, Department of North Carolina, Department of North Carolina",att:29cfeb184c77,DYER1:p969,attachment
 U21b53eefb8,detachment,attached,1865-03,1865-04,,,,"Attached to 2nd Brigade, 1st Division, X Corps, Department of North Carolina",att:e200130676a4,DYER1:p979,attachment
 U22443d7b24,section,event,1863-06-13,1863-06-13,Manchester Pike,L483ca84bbf,E94c8f560f8,Scouts on Manchester Pike June 13 (Section).,d9e81e39d215,DYER2:p838;DYER3:p141,service_detachment
 U22443d7b24,section,event,1863-09-03,1863-09-03,,,E101f4be8e0,"Skirmish at Alpine, Ga.",ep:E101f4be8e0:U22443d7b24,DYER2:p438;DYER2:p453;DYER3:p142,participant
@@ -1731,12 +1731,12 @@ U243795b9c4,detachment,attached,1863-07,1863-12,,,,"Attached to African Brigade,
 U243795b9c4,detachment,service,1863-07-29,1863-08-09,,,,"(A Detachment, with African Brigade, to Folly Island, S.C., 10th Army Corps, Dept. of the South, July 29-August 9, 1863",c187c1d460a4,DYER3:p1334,service_detachment
 U243795b9c4,detachment,event,1863-08-09,1863-12,,,E6b02beae92,"in operations on Morris Island and Folly Island against Fort Sumpter and Charleston till December, 1863.)",0434934920b7,DYER3:p1334;DYER3:p1335,service_detachment
 U243795b9c4,detachment,event,1863-12-21,1863-12-24,,,E3d44270a62,"(A Detachment at New Berne, N. C., and participated in scout from Rocky Run toward Trenton, N. C., December 21-24, 1863.)",f7f70f46a0cf,DYER3:p1334;DYER3:p1335,service_detachment
-U24a1eed430,A,attached,1862-09,1863-01,,,,"Attached to Sherman's Division (U.S. Forces at Carrollton, Department of the Gulf",att:89354156723f,DYER1:p1603,attachment
+U24a1eed430,A,attached,1862-09,1863-01,,,,"Attached to Sherman's Division, Department of the Gulf",att:89354156723f,DYER1:p1603,attachment
 U24a1eed430,A,attached,1863-01,1863-06,,,,"Attached to 2nd Division, XIX Corps, Department of the Gulf, Cavalry",att:dc8b83cecc6c,DYER1:p1613,attachment
 U24a1eed430,A,consolidated,1863-06,,,,,"Co. A, Mass. Indpt. Battn. Jan., 1863 From Sherman's Div. Gulf Consolidated with 3d Mass. Cav June, 1863",4592930fdee4,DYER1:p1613,service_detachment
 U24a1eed430,B,event,1862-08-29,1862-08-29,St. Charles Court House,L3ee55c83ce,E595d6afe2b,"Aug. 29 Skirmish, St. Charles Court House",4ca0ff936662,DYER2:p553,service_detachment
 U24a1eed430,B,attached,1862-09,1863-01,,,,"Attached to Weitzel's Reserve Brigade, Department of the Gulf",att:e9f62d5011a2,DYER1:p1602,attachment
-U24a1eed430,B,attached,1862-12,1863-01,,,,"Attached to Grover's Division (U.S. Forces Baton Rouge, Department of the Gulf, Cavalry",att:cab9d1bde5aa,DYER1:p1604,attachment
+U24a1eed430,B,attached,1862-12,1863-01,,,,"Attached to Grover's Division, Department of the Gulf, Cavalry",att:cab9d1bde5aa,DYER1:p1604,attachment
 U24a1eed430,B,attached,1863-01,1863-06,,,,"Attached to 1st Division, XIX Corps, Department of the Gulf, Cavalry",att:3d05e4a8ab08,DYER1:p1609,attachment
 U24a1eed430,C,attached,1862-09,1863-05,,,,"Attached to Department of the Gulf, Defences of New Orleans, Cavalry",att:b97c5d05f19e,DYER1:p1598,attachment
 U24dc8af1e0,detachment,event,1864-08-11,1864-08-13,Helena,L3735582f46,E3e227833d5,Aug. 11-13 Exp. from Helena to Kent's Landing,eda39ccb02a3,DYER2:p412,service_detachment
@@ -1808,7 +1808,7 @@ U27dbf56ce9,G,event,1862-06-21,,Hernando,L3055861687,E420b5bb2e8,"ILLINOIS--6th 
 U27dbf56ce9,G,event,1862-06-21,1862-06-21,Coldwater Station,L26427087b7,E2deb29b533,"Action at Coldwater Station, Miss., June 21, 1862 (Cos. ""G,"" ""H,"" ""I,"" ""K,"" ""L"")",1a96be832f12,DYER2:p600;DYER2:p622;DYER3:p87,service_detachment
 U27dbf56ce9,I,event,1864-01-03,1864-01-03,,,E91d2379ffd,"Scout toward Hernando, Miss., January 3, 1864 (Cos. ""I,"" ""K"")",9a4339454d48,DYER3:p88,service_detachment
 U27dbf56ce9,M,event,1863-12-10,1863-12-10,Memphis,L0462230382,E227252c532,"Scout from Memphis, Tenn., December 10 (Co. ""M"")",ad7dcd1a9456,DYER2:p858;DYER3:p88,service_detachment
-U27dbf56ce9,detachment,attached,1862-02,1862-11,,,,"Attached to Dist. Columbus, Ky., and Dist. Memphis; Tenn. from July; 1862",att:ff9a1267ceea,DYER1:p278,attachment
+U27dbf56ce9,detachment,attached,1862-02,1862-11,,,,"Attached to Dist. Columbus, Ky., and Dist. Memphis; Tenn",att:ff9a1267ceea,DYER1:p278,attachment
 U27dbf56ce9,detachment,attached,1862-07,1862-11,,,,"Attached to 5th Division, District and Army of West Tennessee, District of Memphis, Cavalry; District and Army of West Tennessee",att:7a0435656f72,DYER1:p1382,attachment
 U27dbf56ce9,detachment,attached,1862-07,1862-11,,,,"Attached to District and Army of West Tennessee, District of Mississippi (District of Columbus), District and Army of West Tennessee",att:d76c7bd9629f,DYER1:p1383,attachment
 U27dbf56ce9,detachment,event,1862-08-07,1862-08-07,,,Ead1d28da80,"Skirmish at Wood Springs, Tenn.",ep:Ead1d28da80:U27dbf56ce9,DYER2:p783;DYER2:p811;DYER2:p819;DYER3:p86,participant
@@ -1829,7 +1829,7 @@ U27dbf56ce9,detachment,event,1863-08-17,1863-08-17,,,Eb6cbf38c3a,"Skirmish at Pa
 U27dbf56ce9,detachment,event,1863-10-22,1863-10-24,,,Ecadebfb66f,"Scout at Germantown, Tenn.",ep:Ecadebfb66f:U27dbf56ce9,DYER2:p849;DYER3:p87,participant
 U27dbf56ce9,detachment,event,1864-08-21,1864-08-21,Memphis,L0462230382,E9506866bf8,Repulse of Forest's attack on Memphis August 21 (Detachment),a14743b4e06d,DYER2:p868;DYER3:p88,service_detachment
 U281dd0a283,A,service,1862-09,1862-09,Gallipolis,L730fa24d59,,"(Cos. ""A,"" ""B"" and ""C"" garrison duty at Gallipolis, Ohio, September.)",369521b7805b,DYER3:p1516,service_detachment
-U284312db88,detachment,attached,1863-10,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of South Central Kentucky, 1st Division as organized Oct., 1863",att:fa32b5522b4d,DYER1:p1530,attachment
+U284312db88,detachment,attached,1863-10,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of South Central Kentucky, 1st Division as organized",att:fa32b5522b4d,DYER1:p1530,attachment
 U284312db88,detachment,event,1864-11-05,1864-11-05,,,Edd7cc6d732,"Skirmish at Bloomfield, Ky.",ep:Edd7cc6d732:U284312db88,DYER2:p504;DYER2:p533;DYER3:p609,participant
 U2850b1a190,detachment,event,1864-06-27,1864-06-27,Crittenden,Lc023c2bac0,Ee9b762cdb0,"June 27 Affair, Crittenden",9355a197a139,DYER2:p532,service_detachment
 U28f3d60006,A,event,1862-01-08,,Silver Creek,Lba494d9f63,E9b40d8c91d,"Action at Silver Creek January 8 (Cos. ""A,"" ""F,"" ""G"" and ""I"").",719661ae45ca,DYER2:p682;DYER2:p694;DYER3:p463,service_detachment
@@ -2328,7 +2328,7 @@ U3942ba2d52,detachment,service,1861-09-12,1861-09-21,Benton Barracks,L7b7a521cfe
 U3942ba2d52,detachment,service,1861-09-21,,Benton Barracks,L7b7a521cfe,,"Moved to Benton Barracks September 12, thence to Jefferson City, Mo., September 21 (5 Cos.).",b702d6bb7b0f-2,DYER3:p861,service_detachment
 U3942ba2d52,detachment,event,1862-03-08,1862-03-09,Rolla,La4b0b6aa91,E3f0b19db0e,Operations near Rolla,bb41a24b9ae6,DYER2:p695;DYER2:p680,service_detachment
 U3942ba2d52,detachment,event,1862-04-01,1862-04-01,Little Sni,L646693b4c7,E69dc46edce,Skirmish on Little Sni,d80805966f64,DYER2:p697;DYER2:p671,service_detachment
-U3942ba2d52,detachment,attached,1862-05,1862-12,,,,"Attached to 2nd Division, Army of Southwest Missouri (organization from May, Department of the Missouri",att:af5afe0afbee,DYER1:p1570,attachment
+U3942ba2d52,detachment,attached,1862-05,1862-12,,,,"Attached to 2nd Division, Army of Southwest Missouri, Department of the Missouri",att:af5afe0afbee,DYER1:p1570,attachment
 U3942ba2d52,detachment,event,1862-05-15,1862-05-17,Little Blue,L48dbb02dc3,E3f9f9eeb6a,Scout to Little Blue May 15-17 (Detachment).,e9711c63cd52,DYER2:p671;DYER2:p698;DYER3:p861,service_detachment
 U3942ba2d52,detachment,event,1862-05-16,1862-05-16,Independence,L1240ef79ae,E12c6a57f75,Independence May 16 (Detachment).,f6f92919b465,DYER2:p668;DYER2:p698;DYER3:p861,service_detachment
 U3942ba2d52,detachment,event,1862-10-04,1862-10-04,,,E21f5234983,"Occupation of Newtonia, Mo.",ep:E21f5234983:U3942ba2d52,DYER2:p704;DYER3:p862;DYER3:p877,participant
@@ -2516,7 +2516,7 @@ U3f56d523f5,E,event,1864-09-01,1864-09-29,Camp Grant,Lec5232f81b,Ed555a6a437,Exp
 U3f56d523f5,E,service,,1865-06,Camp Grant,Lec5232f81b,,"Company ""E""--Duty at Camp Grant till June, 1865.",3c65aee3c94b,DYER3:p21,service_detachment
 U3f56d523f5,detachment,event,1863-09-03,1863-09-03,Hoopa Valley,Lc97375ef01,E6a167f6b40,"Sept. 3 Skirmish, Hoopa Valley",c6961d8086aa,DYER2:p425,service_detachment
 U3f62457d17,A,service,1862-02-25,1862-02-25,Washington,L09059a4375,,"Companies ""A,"" ""B,"" ""C,"" ""E,"" ""F,"" ""I"" and ""K"" moved to Washington, D.C., February 25, 1862.",2626d87268e0,DYER3:p1610,service_detachment
-U3f62457d17,A,attached,1865-01,1865-03,,,,"Attached to Terry's Provisional Corps, Department of North Carolina, Department of North Carolina (reorganized 1865), Artillery",att:9d416be2024b,DYER1:p971,attachment
+U3f62457d17,A,attached,1865-01,1865-03,,,,"Attached to Terry's Provisional Corps, Department of North Carolina, Department of North Carolina, Artillery",att:9d416be2024b,DYER1:p971,attachment
 U3f62457d17,D,service,1862-01-09,1862-03-19,Fort Delaware,Lb703bcdc1c,,"(Cos. ""D,"" ""G"" and ""H"" ordered to Fort Delaware January 9, and duty there till March 19, 1862, when rejoined Regiment in Defences of Washington.) Companies ""A,"" ""B,"" ""C,"" ""E,"" ""F,"" ""I"" and ""K"" moved to Washington, D.C., February 25, 1862.",d54afdd07344,DYER3:p1610,service_detachment
 U3f62457d17,G,event,1864-10-27,1864-10-28,"Fair Oaks (Co. ""G"")",L2bb4db0a32,E79732cb128,"Fair Oaks October 27-28 (Co. ""G"").",a03405f4b6cd,DYER3:p1610,service_detachment
 U3f62457d17,L,attached,1862-02,1862-11,,,,Attached to Fort Delaware,att:5b5442eba99e,DYER1:p539,attachment
@@ -2631,7 +2631,7 @@ U43ef41d2c5,C,event,1862-10-31,1863-01-10,Bolivar,L8b87b10abf,E7b443a1e27,"Grant
 U43ef41d2c5,C,event,1863-02-24,1863-04-08,Helena,L3735582f46,E20ec013689,"Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moon Lake. Yazoo Pass, and Coldwater and Tallahatchie Rivers",a43b44b23017,DYER2:p398,service_detachment
 U43ef41d2c5,C,event,1863-03-13,1863-04-05,Fort Pemberton,La1fc800d61,Eeb27db65b0,"Operations against Fort Pemberton and Greenwood, Miss.",098d34f04ed9,DYER2:p629,service_detachment
 U43ef41d2c5,C,event,1863-05-12,1863-05-12,Raymond,L58908c64a5,E0b426b66a0,"Engagement, Raymond, Miss.",d97040288c5c,DYER2:p632,service_detachment
-U43ef41d2c5,detachment,attached,1862-05,1862-10,,,,"Attached to 3rd Division, Army of Southwest Missouri (organization from May, Department of the Missouri",att:bcd14ffed586,DYER1:p1570,attachment
+U43ef41d2c5,detachment,attached,1862-05,1862-10,,,,"Attached to 3rd Division, Army of Southwest Missouri, Department of the Missouri",att:bcd14ffed586,DYER1:p1570,attachment
 U43ef41d2c5,detachment,event,1862-09-26,1862-09-26,Helena,L3735582f46,E2caf6d4a75,Sept. 26 Expedition from Helena to Jeffersonville and Marianna,e41c8f948b00,DYER2:p394,service_detachment
 U440e6dcb99,C,event,1864-09-30,1864-10-01,Huntsville,Lafb92e1325,Ea49a524cba,"Repulse of Buford's attack on Huntsville September 30-October 1 and October 18 (Cos. ""C,"" ""D"" and ""H"").",6d3cf9c33f19,DYER2:p362;DYER3:p328,service_detachment
 U440e6dcb99,C,event,1864-10-18,1864-10-18,Huntsville,Lafb92e1325,Ee46802edc3,"Repulse of Buford's attack on Huntsville September 30-October 1 and October 18 (Cos. ""C,"" ""D"" and ""H"").",6d3cf9c33f19-2,DYER2:p362;DYER3:p328,service_detachment
@@ -2834,7 +2834,7 @@ U4720d2c276,detachment,event,1863-05-01,1863-05-01,,,E6e8969e9f1,"Skirmish at Lo
 U4720d2c276,detachment,event,1863-05-20,1863-05-26,Northern Neck,L8fa1446d5a,Ede6519b602,Operations on Northern Neck May 20-26 (Detachment),f06d293b41e0,DYER2:p986;DYER3:p624,service_detachment
 U4720d2c276,detachment,event,1864-01-03,1864-01-03,Salem,Lafc6057e0d,Ebb9af325b5,Near Salem January 3 (Detachment),00a6ff75a583,DYER3:p624,service_detachment
 U4720d2c276,detachment,event,1864-09-19,,Lee's Mills,Ld614fb2b93,Eefb3446c4d,Sept. 19 Scout to Lee's Mills and Proctor's House,1e3572f78003,DYER2:p1053,service_detachment
-U4720d2c276,detachment,attached,,1862-04,,,,"Attached to V Corps (Banks) (Mch. 13-Apr. 4, 1862), Army of the Potomac, Cavalry Command",att:e108e2f09d0c,DYER1:p776,attachment
+U4720d2c276,detachment,attached,,1862-04,,,,"Attached to V Corps (Banks), Army of the Potomac, Cavalry Command",att:e108e2f09d0c,DYER1:p776,attachment
 U473688ee83,G,attached,1863-03,1863-06,,,,"Attached to 2nd Brigade, 1st Division, VIII Corps, Middle Department",att:ae67f33e46ab,DYER1:p921,attachment
 U473688ee83,I,service,1865-04-23,1865-04-27,,,,"(Co. ""I"" march to Danville with 6th Army Corps April 23-27.)",333ba96f92b1,DYER3:p1153,service_detachment
 U473688ee83,detachment,service,1864-05-10,,Fredericksburg,Laf9701bc0b,,"To expedite the transportation of wounded three Companies made a forced march to Fredericksburg on May 10, starting at 11:30 a.m.",340190b597c0,DYER3:p1153,service_detachment
@@ -3191,7 +3191,7 @@ U4f3827122a,detachment,event,1864-04-18,1864-04-20,,,E4a96e38f9a,"Expedition to 
 U4f5e728568,detachment,event,1862-09-14,1862-09-17,,,Eae8142c0a0,"Siege at Munfordsville, Ky.",ep:Eae8142c0a0:U4f5e728568,DYER2:p510;DYER2:p516;DYER2:p521;DYER3:p370,participant
 U4f5e728568,detachment,event,1863-11-14,1863-11-17,,,E3590c23b7e,"Expedition to Whitesburg, Ala.",ep:E3590c23b7e:U4f5e728568,DYER2:p352;DYER2:p357;DYER3:p370,participant
 U4f5e728568,recruits,service,1862-09-21,1862-10-18,Bardstown,L199de8fada,,"A detachment of recruits en route to join Regiment captured September 21.) Moved to Bardstown, Ky., October 1 and duty there till October 18.",8dc253a42a7b,DYER3:p370,service_detachment
-U4f7b7f4bde,B,attached,1862-10,1864-01,,,,"Attached to Res. Arty. Army Potomac, Cos. B. M. to Jany.; 1864.)",att:a317b7639667,DYER1:p267,attachment
+U4f7b7f4bde,B,attached,1862-10,1864-01,,,,Attached to Res. Arty. Army Potomac,att:a317b7639667,DYER1:p267,attachment
 U4f7b7f4bde,B,attached,1862-10,1863-05,,,,"Attached to Army of the Potomac, Siege Artillery",att:40824056fc6f,DYER1:p716,attachment
 U4f7b7f4bde,B,attached,1862-10,1864-01,,,,"Attached to Artillery Reserve, Army Potomac",att:de06d71785b7,DYER3:p34,attachment
 U4f7b7f4bde,B,event,1862-12-12,1862-12-15,Fredericksburg,Laf9701bc0b,E2134e78766,"Cos. ""B"" and ""M"" detached with Army Potomac, participating in battle of Fredericksburg, Va., Dec. 12-15.",d7dbbdc34521,DYER2:p973;DYER2:p974;DYER3:p35,service_detachment
@@ -3206,7 +3206,7 @@ U4f7b7f4bde,B,event,1863-11-07,1863-11-08,,,Eb274dd7db2,Nov. 7-8 Advance to line
 U4f7b7f4bde,B,event,1863-11-08,,Brandy Station,L0ab34ced4f,Ee2bef89661,"1st Heavy Arty. (Cos. ""B"" ""M"" )",fbf52dca37e7,DYER2:p1003;DYER2:p1004,service_detachment
 U4f7b7f4bde,B,event,1863-11-26,1863-12-02,Mine Run,L0e3297314c,E2acd8d77a5,"1st Heavy Arty. (Cos. ""B"" ""M"" )",f95b209a0ade,DYER2:p1004;DYER2:p1005,service_detachment
 U4f7b7f4bde,B,attached,1864-03,1864-04,,,,"Attached to Department of the Potomac (Army of the Potomac), ARTILLERY RESERVE",att:12ec7bc6e02d,DYER1:p709,attachment
-U4f7b7f4bde,B,attached,1865-01,1865-03,,,,"Attached to Terry's Provisional Corps, Department of North Carolina, Department of North Carolina (reorganized 1865), Artillery",att:91bf8a448d82,DYER1:p971,attachment
+U4f7b7f4bde,B,attached,1865-01,1865-03,,,,"Attached to Terry's Provisional Corps, Department of North Carolina, Department of North Carolina, Artillery",att:91bf8a448d82,DYER1:p971,attachment
 U4f7b7f4bde,B,event,1865-01-03,1865-01-15,Fort Fisher,L46230fe0bf,E78d7f7231f,"Expedition to Fort Fisher, N. C., January 3-15, 1865 (Cos. ""B,"" ""G,"" ""L"").",0fb3c2bebd1f,DYER2:p1066;DYER3:p35,service_detachment
 U4f7b7f4bde,B,event,1865-01-15,,Fort Fisher,L46230fe0bf,Ecf601119ca,"Capture of Fort Fisher January 15 (Cos. ""B,"" ""G,"" ""L"").",e77c7ca8cafe,DYER3:p35,service_detachment
 U4f7b7f4bde,E,event,1865-03-25,1865-03-25,Fort Stedman,L46dbd1e160,Ea0605e4bc2,Assault on Fort Stedman,8645f8597f81,DYER2:p1069,service_detachment
@@ -3424,7 +3424,7 @@ U52edf1f989,M,service,1862-03-12,1862-03-31,Rolla,La4b0b6aa91,,"(Cos. ""D"" and 
 U52edf1f989,M,service,1862-05-01,1862-11,Lebanon,L9f8784312c,,"(Cos. ""L"" and ""M"" detached at Lebanon, Mo., operating against guerillas till November, 1862; then join Cos. ""E,"" ""F,"" ""G"" and ""H"").",6c0c5276784b,DYER3:p468,service_detachment
 U52edf1f989,detachment,event,1862-02-18,1862-02-19,Norfolk,L5796278ba5,E3123c43705,Reconnoissance toward Norfolk,96f639f65675,DYER2:p694,service_detachment
 U52edf1f989,detachment,event,1862-03-18,,Salem,Lb9b6c19469,Ea9901eefb4,"Skirmish, Salem, Spring River",610e96562516,DYER2:p392;DYER2:p386,service_detachment
-U52edf1f989,detachment,attached,1862-05,1862-12,,,,"Attached to 1st Division, Army of Southwest Missouri (organization from May, Department of the Missouri",att:660d0791c2e5,DYER1:p1569,attachment
+U52edf1f989,detachment,attached,1862-05,1862-12,,,,"Attached to 1st Division, Army of Southwest Missouri, Department of the Missouri",att:660d0791c2e5,DYER1:p1569,attachment
 U52edf1f989,detachment,event,1862-07-22,1862-07-22,,,Eb4626f3026,"Skirmish at Florida, Mo.",ep:Eb4626f3026:U52edf1f989,DYER2:p664;DYER2:p699;DYER3:p470,participant
 U52edf1f989,detachment,event,1862-08-06,1862-08-06,Kirksville,Le4bd1637b3,Ea3ec9faff2,"Action, Kirksville",444bce18850c,DYER2:p701;DYER2:p670,service_detachment
 U52edf1f989,detachment,event,1862-08-08,1862-08-08,Stockton,Lfe851913c7,Ef4ffd36092,"Skirmish near Stockton, Macon County",a79d89e646db,DYER2:p701;DYER2:p682,service_detachment
@@ -3459,7 +3459,7 @@ U52fd9d85e6,detachment,event,1864-01-31,,Benn's Church,Lfc3540c6f5,E43d705eb8c,9
 U52fd9d85e6,detachment,event,1864-01-31,,Smithfield,L2842d0187b,E1c780a6b37,"Smithfield, N. C., January 31 and February 1 (Detachment)",9e373be2cb8b,DYER2:p1009;DYER3:p1259,service_detachment
 U52fd9d85e6,detachment,event,1864-02-01,,Smithfield,L2842d0187b,E1c780a6b37,"Smithfield, N. C., January 31 and February 1 (Detachment)",9e373be2cb8b-2,DYER2:p1009;DYER3:p1259,service_detachment
 U52fd9d85e6,detachment,event,1864-03-09,1864-03-22,Piankatank River,Led1a80964d,E0d940a6c6d,99th Infantry (Detachment),cf150738770a,DYER2:p1012,service_detachment
-U52fd9d85e6,detachment,attached,1865-01,1865-07,,,,"Attached to Department of North Carolina (reorganized 1865), Sub-District of Newberne",att:9800e4eae6b4,DYER1:p966,attachment
+U52fd9d85e6,detachment,attached,1865-01,1865-07,,,,"Attached to Department of North Carolina, Sub-District of Newberne",att:9800e4eae6b4,DYER1:p966,attachment
 U52fd9d85e6,detachment,attached,,1865-07,,,,"99th N.Y. Infy. (3 Co's). Jan., 1865 From Def. Newberne Dept. Va. & N.C. No change to Muster Out July, 1865",7e175d9d1948,DYER1:p966,service_detachment
 U53001d122f,A,service,1861-04,1861-04,Pittsburg,L82f48f6fc5,,"Company ""A"" organized at Pittsburg, Pa., April, 1861.",436f75f58a19,DYER3:p1857,service_detachment
 U53001d122f,A,service,1861-05-09,,Wheeling,L6233b2ce00,,"Moved to Wheeling, W. Va., May 9, 1861.",1531a00b56ff,DYER3:p1857;DYER3:p1858,service_detachment
@@ -3703,7 +3703,7 @@ U5c440f775b,A,event,1863-04-11,1863-04-20,,,E59987d3dfc,"Campaign at Bayou Teche
 U5c440f775b,A,event,1863-04-12,1863-04-13,,,E251454e8c3,"Engagement at Fort Bisland, La.",ep:E251454e8c3:U5c440f775b,DYER2:p557;DYER3:p616,participant
 U5c440f775b,A,event,1863-04-14,1863-04-14,,,Ec269c1db1e,"Skirmish at Jeanerette, La.",ep:Ec269c1db1e:U5c440f775b,DYER2:p557;DYER3:p616;DYER3:p628,participant
 U5c440f775b,B,event,1863-01-14,1863-01-14,,,E19d0a8a18b,"Engagement at Bayou Teche, La.",ep:E19d0a8a18b:U5c440f775b,DYER2:p549;DYER2:p554;DYER3:p616,participant
-U5c440f775b,C,attached,1862-12,1863-01,,,,"Attached to Grover's Division (U.S. Forces Baton Rouge, Department of the Gulf, Cavalry",att:9ac14aaf8f20,DYER1:p1604,attachment
+U5c440f775b,C,attached,1862-12,1863-01,,,,"Attached to Grover's Division, Department of the Gulf, Cavalry",att:9ac14aaf8f20,DYER1:p1604,attachment
 U5c440f775b,F,event,1863-04-17,1863-04-17,,,E04c75f4b84,"Action at Bayou Vermillion, La.",ep:E04c75f4b84:U5c440f775b,DYER2:p558;DYER3:p616;DYER3:p618,participant
 U5c440f775b,F,event,1863-04-21,1863-04-26,,,E3f35a7403c,"Expedition from Opelousas to Barre Landing April 21-26 (Co. ""F"")",f95dffd7f435,DYER3:p616,service_detachment
 U5c440f775b,F,event,1863-04-22,1863-04-22,Bayou Boeuf,L42d463a7f1,Eb78976eb02,"Skirmishes at Bayou Boeuf and near Washington April 22 (Co. ""F"")",3b3fcde00008,DYER2:p558;DYER3:p616,service_detachment
@@ -4367,8 +4367,8 @@ U6d64eeed9f,detachment,event,1863-03-22,1863-03-22,,,E5c57fb2286,"Action at Mt. 
 U6d64eeed9f,detachment,event,1863-06-11,1863-06-11,,,Ed02ae1c949,"Skirmish at Slate Creek, Ky.",ep:Ed02ae1c949:U6d64eeed9f,DYER2:p511;DYER2:p514;DYER2:p527;DYER3:p569,participant
 U6d64eeed9f,detachment,event,1863-06-13,1863-06-26,,,E8503fcb3e4,Operations in Eastern Kentucky,ep:E8503fcb3e4:U6d64eeed9f,DYER2:p506;DYER2:p528;DYER3:p569,participant
 U6d64eeed9f,detachment,event,1863-07-25,1863-08-06,,,E2c6191e7d4,Operations in Eastern Kentucky against Scott,ep:E2c6191e7d4:U6d64eeed9f,DYER2:p506;DYER2:p515;DYER2:p529;DYER3:p569,participant
-U6d64eeed9f,detachment,attached,1863-08,1863-10,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, Mount Sterling, Ky., 1st Division as organized August, 1863 (not brigaded)",att:8827a8f09f7d,DYER1:p1528,attachment
-U6d64eeed9f,detachment,attached,1863-12,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of Somerset, Ky., 1st Division as organized Oct., 1863",att:f4d784c0062b,DYER1:p1530,attachment
+U6d64eeed9f,detachment,attached,1863-08,1863-10,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, Mount Sterling, Ky., 1st Division as organized",att:8827a8f09f7d,DYER1:p1528,attachment
+U6d64eeed9f,detachment,attached,1863-12,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of Somerset, Ky., 1st Division as organized",att:f4d784c0062b,DYER1:p1530,attachment
 U6d9386dea0,detachment,event,1864-08-01,1864-08-01,Baxter Springs,L49da8c34ca,E7492204181,Aug. 1 Scout to Baxter Springs,1ffe3c49e738,DYER2:p501,service_detachment
 U6d994f4015,H,event,1865-02-06,1865-02-08,Ozark County,Leb96b30c60,Ef2ed454eea,Feb. 6-8 Operations in Ozark COunty,e77278c431f8,DYER2:p725,service_detachment
 U6d994f4015,H,event,1865-02-12,1865-02-12,Ozark County,Leb96b30c60,Ea0f91ae9f3,"Operations in Ozark County February 12, 1865",5efe6b75e8dc,DYER3:p964,service_detachment
@@ -4431,7 +4431,7 @@ U7046968b15,K,service,1861-09,1862-02,,,,"(Co. ""K"" served detached at St. Loui
 U7046968b15,detachment,service,1861-08-18,1861-09-09,,,,"Left State for St. Louis, Mo., August 18; thence moved to Medon September 6 (9 Cos.).",5dcbc6c78612,DYER3:p1451,service_detachment
 U70b0029b40,A,event,1862-08-16,1862-09-02,,,E56be40c6f9,Pope's Campaign in Northern Virginia,ep:E56be40c6f9:U70b0029b40,DYER2:p963;DYER2:p964;DYER3:p417,participant
 U70b0029b40,A,mustered_out,1865-05-03,,,,,"Companies ""A,"" ""B,"" ""C"" and ""D"" mustered out May 3, 1865.",da3aa16fae9d,DYER3:p418,service_text
-U70b0029b40,detachment,attached,1863-10,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of South Central Kentucky, 1st Division as organized Oct., 1863",att:72a7b121606c,DYER1:p1530,attachment
+U70b0029b40,detachment,attached,1863-10,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of South Central Kentucky, 1st Division as organized",att:72a7b121606c,DYER1:p1530,attachment
 U70fe2e135c,A,service,1865-07-08,1865-07-22,Washington,L09059a4375,,"Companies ""A,"" ""B,"" ""C"" and ""F"" march from Washington to Camden July 8-22, 1865.",7c0a9d4436c5,DYER3:p826,service_detachment
 U70fe2e135c,D,service,1865-11-01,,,,,"Companies ""D,"" ""G"" and ""I"" to Camden November 1, 1865.",e7a209554f9c,DYER3:p826,service_detachment
 U70fe2e135c,E,service,1865-07-19,1865-07-22,Arkadelphia,Lff14b3f843,,"Company ""E"" to Arkadelphia July 19-22, 1865.",3e528495ac77,DYER3:p826,service_detachment
@@ -4487,7 +4487,7 @@ U7313852942,detachment,event,1864-12-23,1864-12-24,,,E85441422bd,"Expedition fro
 U731c7745ec,H,event,1863-12-24,1863-12-24,,,Ef8f24334a7,"Skirmish at Lee County, Va.",ep:Ef8f24334a7:U731c7745ec,DYER2:p1007;DYER3:p322,participant
 U731c7745ec,L,organized,1863-09-01,,,,,"Company ""L"" organized September 1, 1863.",464cf50b855c,DYER3:p322,service_text
 U731c7745ec,M,organized,1863-10-12,,,,,"Company ""M"" organized October 12, 1863.",9c2ccd819526,DYER3:p322,service_text
-U731c7745ec,detachment,attached,1863-08,1863-09,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, Lexington, Ky., 1st Division as organized August, 1863 (not brigaded)",att:ff70180847c1,DYER1:p1528,attachment
+U731c7745ec,detachment,attached,1863-08,1863-09,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, Lexington, Ky., 1st Division as organized",att:ff70180847c1,DYER1:p1528,attachment
 U731c7745ec,detachment,attached,1863-09,1863-10,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of North Central Kentucky, Cavalry",att:b0bf9942d3ce,DYER1:p1530,attachment
 U731c7745ec,detachment,event,1863-10-08,1863-10-11,,,E11798f31dd,"Reconnaissance from Olympian Springs, Ky.",ep:E11798f31dd:U731c7745ec,DYER2:p512;DYER2:p530;DYER3:p322,participant
 U731c7745ec,detachment,event,1864-01-19,1864-01-19,Big Springs,Lb010c940fd,E6937089763,"Big Springs January 19, 1864 (Detachment).",74d4c91ee3a2,DYER2:p861;DYER3:p322,service_detachment
@@ -5064,7 +5064,7 @@ U7e941ad6df,F,event,1863-05-14,1863-05-14,Jackson,L2feb7ac419,E7f82cbf60a,"Jacks
 U7e941ad6df,F,event,1863-05-16,1863-05-16,Champion's Hill,Lc579504810,Eb8eee84c1a,"Champion's Hill, Miss., May 16 (Co. ""F"").",ae4e6eb054ab,DYER2:p633;DYER2:p634;DYER3:p873,service_detachment
 U7e941ad6df,F,event,1863-05-18,1863-07-04,Vicksburg,L0cdea0513c,Ec9b5282820,"Siege of Vicksburg, Miss., May 18-July 4, 1863 (Co. ""F"").",16bb63c6da71,DYER3:p873,service_detachment
 U7e941ad6df,detachment,event,1861-11-29,1861-11-29,Black Walnut Creek,L69a7d7f2a6,E56c6e01e4c,"Skirmish, Black Walnut Creek, Sedalia",aab36f2b25b8,DYER2:p693;DYER2:p681,service_detachment
-U7e941ad6df,detachment,attached,1862-05,1862-10,,,,"Attached to 3rd Division, Army of Southwest Missouri (organization from May, Department of the Missouri",att:11bac5ccee49,DYER1:p1570,attachment
+U7e941ad6df,detachment,attached,1862-05,1862-10,,,,"Attached to 3rd Division, Army of Southwest Missouri, Department of the Missouri",att:11bac5ccee49,DYER1:p1570,attachment
 U7e941ad6df,detachment,event,1862-05-17,,Little Red River,Lc6a454c0ad,E8e735b3f10,Little Red River May 17 (Detachment).,c7f286bcc4fe,DYER2:p380;DYER2:p392;DYER3:p872,service_detachment
 U7e941ad6df,detachment,event,1862-05-31,,Grand Glaze,Lb238179169,Ea288518dea,Expedition to Grand Glaze May 31 (Detachment).,dc7144df9b25,DYER2:p376;DYER2:p392;DYER3:p872,service_detachment
 U7e941ad6df,detachment,event,1862-06-16,1862-06-17,,,E39ab8ec0cd,"Scout at Batesville, Ark.",ep:E39ab8ec0cd:U7e941ad6df,DYER2:p368;DYER2:p369;DYER2:p373;DYER2:p375;DYER2:p377;DYER2:p393;DYER3:p872,participant
@@ -5208,7 +5208,7 @@ U7f68928d0e,detachment,event,1863-05-23,1863-05-23,Haines' Bluff,L8c5426ac02,E1e
 U7f68928d0e,detachment,event,1863-05-24,1863-05-24,Mechanicsville,L4c1a8d3804,E224d71bb9a,"Skirmish, Mechanicsville, Miss.",fe9526684487,DYER2:p636,service_detachment
 U7f68928d0e,detachment,event,1863-05-29,1863-05-29,Mechanicsburg,L094cf6f787,Ea6009761a5,"Action, Mechanicsburg, Miss.",093a3bf8c697,DYER2:p636,service_detachment
 U7f68928d0e,detachment,event,1863-07-05,1863-07-10,Jackson,L2feb7ac419,E7970735f4a,"Advance on Jackson, Miss., July 5-10 (4 Cos.)",8226f4a3a265,DYER2:p639;DYER2:p640;DYER3:p78,service_detachment
-U7f68928d0e,detachment,attached,1863-08,1863-12,,,,"Attached to 2 Brig. Cav. Div., Cav. Brig. 13 Corps, Gulf, Dept. Gulf. Aug.-Sept., 1863",att:44e2e2715d8b,DYER1:p277,attachment
+U7f68928d0e,detachment,attached,1863-08,1863-12,,,,"Attached to 2 Brig. Cav. Div., Cav. Brig. 13 Corps, Gulf, Dept. Gulf. Aug.-Sept.",att:44e2e2715d8b,DYER1:p277,attachment
 U7f68928d0e,detachment,attached,1863-08,1863-09,,,,"Attached to Cavalry Brigade, XIII Corps, Dept. of the Gulf",att:fae916b38422,DYER3:p77,attachment
 U7f68928d0e,detachment,service,1863-08,1863-08,,,,"Moved to Dept. of the Gulf August, 1863 (7 Cos.)",ebbf33ae0b70,DYER3:p79,service_detachment
 U7f68928d0e,detachment,event,1863-08-03,1863-08-03,Fort Pillow,L77deb3f84d,E6a9e5cbcc1,"Scout from Fort Pillow, Tenn., August 3 (Detachment)",a3779de3e3a6,DYER2:p843;DYER3:p78,service_detachment
@@ -5228,7 +5228,7 @@ U7f68928d0e,detachment,attached,1863-12,1864-01,,,,"Attached to 3rd Brigade, Cav
 U7f68928d0e,detachment,event,1863-12-03,1863-12-03,St. Martinsville,Ledef928f70,E6e57e473aa,St. Martinsville December 3 (Detachment),d0d1d496d17f,DYER2:p566;DYER3:p79,service_detachment
 U7f68928d0e,detachment,event,1863-12-09,1863-12-09,Okolona,La6aae383c3,E26e391b7e3,"Okolona, Miss., December 9 (Detachment)",6fdd930194e3,DYER2:p644;DYER3:p79,service_detachment
 U7f68928d0e,detachment,event,1863-12-09,1863-12-09,Madrid Bend,L2c039156e8,E24a7e15244,"Madrid Bend, La., December 9 (Detachment)",d8836c0b7028,DYER2:p566;DYER3:p79,service_detachment
-U7f68928d0e,detachment,attached,1864-01,1864-01,,,,"Attached to 3rd Brigade, Cavalry Division, Gulf, Dec.; 1863",att:d5aaa60cf163,DYER1:p277,attachment
+U7f68928d0e,detachment,attached,1864-01,1864-01,,,,"Attached to 3rd Brigade, Cavalry Division, Gulf",att:d5aaa60cf163,DYER1:p277,attachment
 U7f68928d0e,detachment,attached,1864-01,1864-06,,,,"Attached to 4th Brigade, Cavalry Division, Gulf",att:fcbdb0386ed1,DYER1:p277,attachment
 U7f68928d0e,detachment,attached,1864-01,1864-06,,,,"Attached to 1st Brigade, 1st Cavalry Division, XVI Corps",att:4b6ba4d2e1ac,DYER3:p77,attachment
 U7f68928d0e,detachment,attached,1864-01,1864-06,,,,"Attached to 4th Brigade, Cavalry Division, Dept. of the Gulf",att:2ee6f61bb4b0,DYER3:p77,attachment
@@ -5485,7 +5485,7 @@ U82f805adf4,battalion 1,event,1862-12-30,1862-12-30,,,Eeeeab4beb7,"Skirmish at W
 U82f805adf4,battalion 2,service,1862-12-20,1862-12-31,,,,"2nd Battalion ordered to Lexington, Ky., December 20, 1862, and 3rd Battalion to same point December 31, 1862.",677e6a0344a1,DYER3:p1349,service_detachment
 U82f805adf4,detachment,event,1863-02-18,1863-03-05,,,Ef34f3855bd,Operations in Central Kentucky,ep:Ef34f3855bd:U82f805adf4,DYER2:p505;DYER2:p526;DYER3:p1349,participant
 U82f805adf4,detachment,event,1863-07-27,1863-07-27,,,E1c73c2b9b0,"Skirmish at Rogersville, Ky.",ep:E1c73c2b9b0:U82f805adf4,DYER2:p514;DYER2:p529;DYER3:p1339;DYER3:p1350,participant
-U82f805adf4,detachment,attached,1863-12,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of Somerset, Ky., 1st Division as organized Oct., 1863",att:a1461ec32014,DYER1:p1530,attachment
+U82f805adf4,detachment,attached,1863-12,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of Somerset, Ky., 1st Division as organized",att:a1461ec32014,DYER1:p1530,attachment
 U82f805adf4,detachment,event,1864-05-31,1864-06-20,,,Eb84feb940c,Operations against Morgan in Kentucky May 31-June 20 (Detachment).,9c9c018112cf,DYER2:p531;DYER3:p1350,service_detachment
 U8313d128cf,B,service,,,,,,"Cos. ""B,"" ""F"" and ""G"" at Fort Ellsworth",cbf67fc944a3,DYER3:p55,service_text
 U8387fd70cd,detachment,event,1864-11-01,1864-11-01,,,E9e4d7fa6b1,"Skirmish at Big Piney, Mo.",ep:E9e4d7fa6b1:U8387fd70cd,DYER2:p723;DYER3:p959,participant
@@ -5497,7 +5497,7 @@ U8395b545d7,non-veterans,mustered_out,1864-06-29,1864-06-29,,,,"Nonveterans must
 U83a5e2bc3a,detachment,event,1863-06-23,1863-07-07,Tullahoma,L7dc82c6641,Edc7662ee24,(A detachment on Tullahoma Campaign June 23-July 7.),c7c09ebf46a7,DYER2:p839;DYER3:p408,service_detachment
 U83a5e2bc3a,non-veterans,mustered_out,1864-12-14,1864-12-14,,,,"Non-Veterans mustered out December 14, 1864.",17ef83c122ab,DYER3:p408,service_detachment
 U83bc01aa47,detachment,attached,1864-11,1865-02,,,,"Attached to 1st Brigade, Coast Division, Dept. of the South, Regiment garrison at Fort Pulaski, Ga.",att:a860f812b68b,DYER3:p1310,attachment
-U83bc01aa47,detachment,attached,1864-11,1864-11,,,,"Attached to 1st Brigade, Coast Division, Dept. of the South, to February, 1865 (Detachment)",att:de4f2486bd65,DYER3:p1310,attachment
+U83bc01aa47,detachment,attached,1864-11,1864-11,,,,"Attached to 1st Brigade, Coast Division, Dept. of the South",att:de4f2486bd65,DYER3:p1310,attachment
 U83bc01aa47,detachment,event,1864-11-28,1864-11-30,,,Ebdba661ea6,"A detachment with Hatch's Expedition up Broad River November 28-30, 1864",4d512f5652dd,DYER3:p1311,service_detachment
 U83c3531a09,A,event,1863-07-06,1863-07-06,Quaker Bridge,L481b171a88,Ed6c153f433,"Action at Quaker Bridge July 6 (Cos. ""A,"" ""B,"" ""E,"" ""F"" and ""I"").",bf7cb0856782,DYER3:p739,service_detachment
 U83c3531a09,B,event,1862-11-02,1862-11-02,Rawles Mills,Lc319a5a66f,Ecbb827272f,"Action at Rawle's Mill November 2 (Cos. ""B,"" ""C,"" ""D,"" ""G"" and ""I"").",b6c56a3dc24a,DYER3:p739,service_detachment
@@ -5550,7 +5550,7 @@ U8451bfc7e4,detachment,event,1864-08-01,1864-08-30,Lagrange,L7c6bb37575,E4e61ab9
 U8451bfc7e4,detachment,event,1864-08-21,1864-08-21,,,E9506866bf8,"Action at Memphis, Tenn.",ep:E9506866bf8:U8451bfc7e4,DYER2:p868;DYER3:p82;DYER3:p91,participant
 U8451bfc7e4,veterans,event,1864-08-21,1864-08-21,Memphis,L0462230382,E9506866bf8,Forest's attack on Memphis August 21 (Veterans),7aa978ccc491,DYER2:p868;DYER3:p91,service_detachment
 U846464a3ed,A,organized,1861-11,,,,,"Companies ""A,"" ""B"" and ""C"" organized November, 1861, for service as Garrison Artillery in State of Maine.",cced36e69283,DYER3:p633,service_text
-U847756e38b,D,attached,1865-01,1865-06,,,,"Attached to Department of North Carolina (reorganized 1865), Roanoke Island",att:228b5cf68b3a,DYER1:p967,attachment
+U847756e38b,D,attached,1865-01,1865-06,,,,"Attached to Department of North Carolina, Roanoke Island",att:228b5cf68b3a,DYER1:p967,attachment
 U847756e38b,G,attached,1863-08,1864-05,,,,"Attached to Department of Virginia and North Carolina, SUB DISTRICT OF THE PALMICO",att:5fb712bfc773,DYER1:p1086,attachment
 U8509e9e74c,B,event,1862-02-23,1862-02-25,Greenville,L509b081085,E9d389a8c98,"Expedition from Greenville February 23-25, 1862 (Co. ""B"").",600a2a7ab372,DYER2:p682;DYER2:p695;DYER3:p889,service_detachment
 U8509e9e74c,B,event,1862-02-24,1862-02-24,"Mingo Creek, near St. Francisville",L2fe8c57ac4,E4e11c5e5dc,"Mingo Creek, near St. Francisville, February 24 (Co. ""B"").",86908849d814,DYER2:p682;DYER2:p695;DYER3:p889,service_detachment
@@ -6855,7 +6855,7 @@ Ua9a69badbe,detachment,event,1862-08-04,,Sparta,L0150ba13e0,E2d90c9dd4b,Sparta A
 Ua9a69badbe,detachment,event,1862-08-19,1862-08-21,Louisville & Nashville R. R,Lc022b62bbe,E5671901c9c,Raid on Louisville & Nashville Railroad August 19-21 (Detachment).,1589e52dfcee,DYER2:p792;DYER2:p820;DYER3:p558,service_detachment
 Ua9a69badbe,detachment,event,1863-03-04,1863-03-05,,,Ef021a54c27,"Expedition to Spring Hill, Tenn.",ep:Ef021a54c27:Ua9a69badbe,DYER2:p832;DYER3:p558,participant
 Ua9a69badbe,detachment,event,1863-03-05,1863-03-05,,,E0acedf7611,"Engagement at Spring Hill, Tenn.",ep:E0acedf7611:Ua9a69badbe,DYER2:p832;DYER3:p558,participant
-Ua9a69badbe,detachment,attached,1863-10,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of Somerset, Ky., 1st Division as organized Oct., 1863",att:20945f5495ec,DYER1:p1530,attachment
+Ua9a69badbe,detachment,attached,1863-10,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of Somerset, Ky., 1st Division as organized",att:20945f5495ec,DYER1:p1530,attachment
 Ua9a69badbe,detachment,event,1863-12-12,1863-12-12,,,Ee8e8716373,"Scout at Rossville, Ga.",ep:Ee8e8716373:Ua9a69badbe,DYER2:p442;DYER2:p448;DYER2:p456;DYER3:p559,participant
 Ua9a69badbe,detachment,event,1863-12-12,1863-12-12,,,E22218c1f3f,"Skirmish at LaFayette, Ga.",ep:E22218c1f3f:Ua9a69badbe,DYER2:p445;DYER2:p456;DYER3:p559;DYER3:p562,participant
 Ua9a69badbe,detachment,event,1863-12-21,1863-12-23,,,Efaebf4aedc,"Scout at Rossville, Ga.",ep:Efaebf4aedc:Ua9a69badbe,DYER2:p445;DYER2:p448;DYER2:p457;DYER3:p559;DYER3:p562,participant
@@ -7961,7 +7961,7 @@ Uc598df4bd4,I,organized,1865-02-06,,,,,"Company ""I""--Organized in Yuba and Sie
 Uc598df4bd4,I,service,1865-02-06,1865-10,Fort Point,L858f28d13a,,"Stationed at Fort Point till October, 1865.",6431060ca8c3,DYER3:p27,service_detachment
 Uc598df4bd4,K,organized,1865-02-25,,,,,"Company ""K""--Organized at Placerville and Sacramento and mustered in at San Francisco February 25, 1865.",bf66cedb3e9a,DYER3:p27,service_text
 Uc598df4bd4,K,service,1865-02-25,1865-10,Fort Point,L858f28d13a,,"Stationed at Fort Point till October, 1865.",6431060ca8c3-2,DYER3:p27,service_detachment
-Uc5c5fb0d79,detachment,attached,1863-10,1864-04,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of South Central Kentucky, 1st Division as organized Oct., 1863",att:2224048d1913,DYER1:p1530,attachment
+Uc5c5fb0d79,detachment,attached,1863-10,1864-04,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of South Central Kentucky, 1st Division as organized",att:2224048d1913,DYER1:p1530,attachment
 Uc5dc803b9d,C,attached,1864-12,1865-06,,,,"Attached to 3rd Brigade, XXII Corps, Department of Washington, Defences South of the Potomac",att:c89b418fc5a1,DYER1:p1050,attachment
 Uc5dc803b9d,C,attached,1865-06,1865-06,,,,"6th Pa. H. A. Cos. C, M. Dec., 1864 From 2-B. Def. South Pot. 22-Corps. No change to Muster Out June, 1865",4f70910854da,DYER1:p1050,service_detachment
 Uc5dc803b9d,E,attached,1864-12,1865-06,,,,"Attached to 1st Brigade, XXII Corps, Department of Washington, Defences South of the Potomac",att:00ee1810cafa,DYER1:p1046,attachment
@@ -8222,7 +8222,7 @@ Ucc821c6328,detachment,event,1862-04-18,1862-04-18,Rappahannock River,L766a66d49
 Ucc821c6328,detachment,attached,1862-05,1862-06,,,,"Attached to Shield's Division, Dept. Rappahannock",att:6c411c18a445,DYER1:p569,attachment
 Ucc821c6328,detachment,attached,1862-05,1862-06,,,,"Attached to Dept. Rappahannock, Geary's Command",att:670a358ed692,DYER1:p569,attachment
 Ucc8808a71d,detachment,event,1863-05-02,1863-05-06,,,Efe54e6755e,"Expedition from Bowling Green to Tennessee State Line, Ky.",ep:Efe54e6755e:Ucc8808a71d,DYER2:p503;DYER2:p515;DYER2:p527;DYER3:p564,participant
-Ucc8808a71d,detachment,attached,1863-08,1863-09,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, Bowling Green, Ky., 1st Division as organized August, 1863 (not brigaded)",att:4ca57d996196,DYER1:p1527,attachment
+Ucc8808a71d,detachment,attached,1863-08,1863-09,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, Bowling Green, Ky., 1st Division as organized",att:4ca57d996196,DYER1:p1527,attachment
 Ucd3fca3ee4,detachment,event,1861-06-17,1861-06-17,,,E4235211a87,"Skirmish at Conrad's Ferry, Va.",ep:E4235211a87:Ucd3fca3ee4,DYER2:p581;DYER2:p587;DYER2:p941;DYER3:p989,participant
 Ucd65454080,A,organized,1862-09-12,,,,,"Organized at Sackett's Harbor, N. Y, and mustered in Companies ""A"" and ""B"" September 12, 1862",13d3d7a1442b,DYER3:p1097,service_text
 Ucd65454080,A,service,1862-09-20,,,,,"Companies ""A,"" ""B"" and ""D"" moved to Washington, D.C., September 20, 1862",b8e139ca030d,DYER3:p1097,service_detachment
@@ -8858,7 +8858,7 @@ Udb104f5617,detachment,event,1862-07-06,,Lewinsville,Ldf0a7e34e5,E96210aae88,"Ac
 Udb104f5617,detachment,event,1863-10-01,1863-10-01,Lewinsville,Ldf0a7e34e5,E821bf6119a,"Action at Lewinsville, Va., July 6, 1862, and October 1, 1863 (Detachment)",8d2206b89b0f-2,DYER2:p996;DYER3:p1093,service_detachment
 Udb1e7e8600,detachment,event,1862-08-31,1862-08-31,Little River Bridge,Lbee5973436,E2d03b9cb5b,"Little River Bridge August 31, 1862 (Detachment).",96cc72c3086d,DYER3:p911,service_detachment
 Udb79f2af3f,detachment,event,1863-01-28,1863-01-28,Indian Village,L14784ee96c,E8ec768a95c,"Jan. 28 Skirmish, Indian Village, Bayou Plaquemine",680086a77ed6,DYER2:p555,service_detachment
-Udb7a952318,A,attached,1861-10,1862-02,,,,"Attached to Dist. Cairo, 1861, to Aug., 1863.)",att:c0404c96ca45,DYER1:p278,attachment
+Udb7a952318,A,attached,1861-10,1862-02,,,,Attached to Dist. Cairo,att:c0404c96ca45,DYER1:p278,attachment
 Udb7a952318,A,service,1861-10,1862-02,,,,"and duty in that district till February, 1862",e10d718109bb,DYER3:p82,service_detachment
 Udb7a952318,A,attached,1861-11,1863-08,,,,Attached to escort to General Grant,att:4bc88b673f47,DYER3:p82,attachment
 Udb7a952318,A,service,1861-11,1863-08,,,,"Co. ""A"" detached as escort to General Grant, November, 1861, to August, 1863",aaec62aee9ac,DYER3:p82,service_text
@@ -8948,7 +8948,7 @@ Ude07a5964b,A,service,1862-12-22,1864-03,,,,"Moved to Baltimore, Md., and duty t
 Ude07a5964b,A,attached,1863-07,1863-12,,,,"Attached to 1st Brigade, MARYLAND HEIGHTS DIVISION, Department of West Virginia",att:ea475ca29ca2,DYER1:p1055,attachment
 Ude07a5964b,B,event,1862-06-22,1862-06-30,Strasburg,L55e6759ea8,E323b255fec,"Scout from Strasburg June 22-30 (Co. ""B"").",4d83fd5042d1,DYER2:p955;DYER3:p33,service_detachment
 Ude07a5964b,detachment,event,1862-12-21,1862-12-23,Stafford Court House,Laa26910679,E465874488a,Dec. 21-23 Reconnoissance from Stafford C. H. to Kellysville,285191065fb5,DYER2:p975,service_detachment
-Ude07a5964b,detachment,attached,1863-07,1863-10,,,,"Attached to Lockwood's Md. Heights Div., Dept. W. Va., Det",att:38c7b0ac3202,DYER1:p267,attachment
+Ude07a5964b,detachment,attached,1863-07,1863-10,,,,"Attached to Lockwood's Md. Heights Div., Dept. W. Va.",att:38c7b0ac3202,DYER1:p267,attachment
 Ude07a5964b,detachment,event,1863-08-08,,Waterford,L7f79fb9a77,E757783fb5e,"Skirmish at Waterford Aug. 8, 1863 (Detachment).",035e3fcce722,DYER2:p992;DYER3:p33,service_detachment
 Ude07a5964b,detachment,event,1863-10-18,1863-10-18,,,Ed7eaacd5c0,"Skirmish at Berryville, Va.",ep:Ed7eaacd5c0:Ude07a5964b,DYER2:p1001;DYER3:p33,participant
 Ude07a5964b,detachment,event,1863-11-15,1863-11-18,,,E1131a43082,"Expedition from Charlestown, W. Va.",ep:E1131a43082:Ude07a5964b,DYER2:p1110;DYER3:p33,participant
@@ -9048,7 +9048,7 @@ Ue225e0e9a7,detachment,event,1863-07-25,1863-07-27,,,E25a2a31f7e,"Scout at Goose
 Ue225e0e9a7,detachment,event,1864-02-18,1864-02-18,Piedmont,L66cdc5187c,E197c3a3c5d,Near Piedmont February 18 (Detachment).,488de21cb11e,DYER2:p1010;DYER3:p1008,service_detachment
 Ue22fd1724b,detachment,event,1863-06-21,1863-06-21,,,E739a526073,"Skirmish at Powder Springs Gap, Tenn.",ep:E739a526073:Ue22fd1724b,DYER2:p839;DYER3:p1366,participant
 Ue22fd1724b,section,attached,1862-10,1862-11,,,,"Attached to 33rd Brigade, 10th Division, I Corps, Army of the Ohio",att:b36816c339b4,DYER1:p499;DYER1:p500,attachment
-Ue22fd1724b,section,attached,1862-11,1862-12,,,,"Attached to 2nd Brigade, Cavalry Division, Army of the Cumberland, to December, 1862 (Section",att:032882536058,DYER1:p499;DYER1:p500;DYER3:p1365,attachment
+Ue22fd1724b,section,attached,1862-11,1862-12,,,,"Attached to 2nd Brigade, Cavalry Division, Army of the Cumberland",att:032882536058,DYER1:p499;DYER1:p500;DYER3:p1365,attachment
 Ue22fd1724b,section,attached,1862-11,1863-01,,,,"Attached to Artillery, Cavalry Division, XIV Corps, Army of the Cumberland, Dept. of the Cumberland, Artillery",att:9373e2318b18,DYER1:p1238,attachment
 Ue22fd1724b,section,attached,1862-12,1863-03,,,,"Attached to 1st Cavalry Division, Army of the Cumberland, Arty.",att:e807c6301bdb,DYER1:p499;DYER1:p500,attachment
 Ue22fd1724b,section,event,1862-12-26,1862-12-27,,,E79640ec5aa,"Skirmishes at LaVergne, Tenn.",ep:E79640ec5aa:Ue22fd1724b,DYER2:p827;DYER3:p1363;DYER3:p1366;DYER3:p1381,participant
@@ -9059,7 +9059,7 @@ Ue22fd1724b,section,event,1863-01-31,,Rover,Lbaae35dc79,E509db2a597,"Jan. 31 Act
 Ue22fd1724b,section,event,1863-01-31,1863-01-31,,,E7eb1cc53af,"Skirmish at Unionville and Middleton, Tenn.",ep:E7eb1cc53af:Ue22fd1724b,DYER2:p830,participant
 Ue22fd1724b,section,event,1863-02-13,1863-02-13,,,Ec5cf35882a,"Skirmish at Rover, Tenn.",ep:Ec5cf35882a:Ue22fd1724b,DYER2:p831;DYER3:p1366,participant
 Ue22fd1724b,section,attached,1863-03,1863-12,,,,"Attached to 2 Div. Cav., Army of the Cumberland, Arty.",att:c1b978a05a79,DYER1:p499;DYER1:p500,attachment
-Ue22fd1724b,section,attached,1863-03,1863-12,,,,"Attached to 2nd Cavalry Division, Army of the Cumberland, Artillery, to December, 1863 (Section",att:6ad902f11acb,DYER3:p1365,attachment
+Ue22fd1724b,section,attached,1863-03,1863-12,,,,"Attached to 2nd Cavalry Division, Army of the Cumberland, Artillery",att:6ad902f11acb,DYER3:p1365,attachment
 Ue22fd1724b,section,event,1863-03-04,1863-03-04,,,Ebe682f4799,"Skirmish at Unionville, Tenn.",ep:Ebe682f4799:Ue22fd1724b,DYER2:p832;DYER3:p1366,participant
 Ue22fd1724b,section,event,1863-03-08,1863-03-12,,,Edccd925c25,"Expedition from Franklin, Tenn.",ep:Edccd925c25:Ue22fd1724b,DYER2:p832;DYER3:p1366,participant
 Ue22fd1724b,section,event,1863-03-09,1863-03-09,,,E55119a1934,"Action at Thompson's Station, Tenn.",ep:E55119a1934:Ue22fd1724b,DYER2:p833;DYER3:p1366,participant
@@ -9158,7 +9158,7 @@ Ue5035091ad,E,organized,1863-02-08,,,,,"Companies ""A"" to ""E"" left State for 
 Ue5035091ad,M,attached,1863-09,1865-02,,,,Attached to Dist. West Fla.,att:8a8f909b1511,DYER1:p444,attachment
 Ue5035091ad,M,attached,1863-09,1865-02,,,,"Attached to District of West Florida, Fort Barrancas; Fla.",att:046b4b26de5f,DYER3:p1081,attachment
 Ue5035091ad,M,service,1863-09,,,,,"(Co. M at Pensacola, Fla., Dist. West Fla., Sept., 1863, to Feby., 1865.)",eca6a1745c00,DYER1:p444,service_detachment
-Ue5035091ad,M,attached,1863-10,1865-02,,,,"Attached to Department of the Gulf, District of West Florida (Pensacola",att:56c2774af99f,DYER1:p1594,attachment
+Ue5035091ad,M,attached,1863-10,1865-02,,,,"Attached to Department of the Gulf, District of West Florida",att:56c2774af99f,DYER1:p1594,attachment
 Ue5035091ad,M,event,1864-01-25,1864-01-25,Jackson's Bridge,L4bbb0faedc,E0bde9eae80,"Company ""M"" at Jackson's Bridge, Grand Bayou, Fla., January 25, 1864.",3424bbdfd1c4,DYER2:p433;DYER3:p1082,service_detachment
 Ue5035091ad,M,event,1864-04-02,1864-04-02,Cow Ford Creek,L9e514045eb,Eaa75bd411f,"Cow Ford Creek, near Pensacola, Fla., April 2.",3ff089bc9ce4,DYER2:p434;DYER3:p1082,service_detachment
 Ue5035091ad,M,event,1864-05-25,1864-05-25,Jackson's Bridge,L4bbb0faedc,E9a575d5018,Jackson Bridge May 25.,1d90aa84058a,DYER2:p435;DYER3:p1082,service_detachment
@@ -9287,8 +9287,8 @@ Ue8c14f80bd,K,event,1862-10-06,1862-10-06,Lake Beresford,L4d5f4b3141,E1ff71fd947
 Ue8c14f80bd,detachment,event,1862-10-06,1862-10-09,,,E1ff71fd947,"Expedition to Beresford Lake, Fla.",ep:E1ff71fd947:Ue8c14f80bd,DYER2:p433;DYER3:p1661,participant
 Ue8e839d8d0,A,event,1864-02-22,1864-02-22,Powell River Bridge,L3a5788f551,Efe5e56ecce,"Powell River Bridge February 22, 1864 (Cos. ""A"" and ""D"")",9a044a264ada,DYER2:p863;DYER3:p608,service_detachment
 Ue8e839d8d0,D,event,1864-02-22,1864-02-22,Powell River Bridge,L3a5788f551,Efe5e56ecce,"Powell River Bridge February 22, 1864 (Cos. ""A"" and ""D"")",9a044a264ada,DYER2:p863;DYER3:p608,service_detachment
-Ue8e839d8d0,G,attached,1863-10,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of South Central Kentucky, 1st Division as organized Oct., 1863",att:9f795138ec09,DYER1:p1530,attachment
-Ue8e839d8d0,G,attached,1864-01,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of Southwest Kentucky, 1st Division as organized Oct., 1863",att:4a08dda18357,DYER1:p1531,attachment
+Ue8e839d8d0,G,attached,1863-10,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of South Central Kentucky, 1st Division as organized",att:9f795138ec09,DYER1:p1530,attachment
+Ue8e839d8d0,G,attached,1864-01,1864-01,,,,"Attached to 1st Division, XXIII Corps, Department of the Ohio, District of Southwest Kentucky, 1st Division as organized",att:4a08dda18357,DYER1:p1531,attachment
 Ue8e839d8d0,K,event,1862-09-14,1862-09-17,Munfordsville,Lf0bfbe4901,Eae8142c0a0,"Co. ""K"" at Munfordsville, Ky., September 14-17, 1862",89cc7cd4fc19,DYER2:p521;DYER3:p608,service_detachment
 Ue95374e5c2,detachment,event,1861-06-10,1861-06-10,Big Bethel,Lfe6f2d2b91,Ec34e1573d3,2d Arty. (Detachment),d3f30ae5f371,DYER2:p941,service_detachment
 Uea192e591a,B,event,1861-07-05,1861-07-05,Neosho,L1c5e4b09e4,Ef1c39180fd,"Skirmish, Neosho",b241cc80732e,DYER2:p689;DYER2:p675,service_detachment
@@ -9415,7 +9415,7 @@ Uea518ed362,D,service,1865-04-23,1865-04-29,Danville,L5932a9f336,,March to Danvi
 Uea518ed362,D,service,1865-04-29,1865-08,,,,Duty in the Department of Virginia till August.,cdc8665eeb4b,DYER3:p663,service_detachment
 Uea518ed362,D,mustered_out,1865-08-08,1865-08-08,,,,"Mustered out August 8, 1865.",762ef65832d9,DYER3:p663,service_detachment
 Uea518ed362,G,organized,1861-04-05,,,,,"Company ""G"" organized at Pittsburg, Pa., as Patterson's Union Cavalry April 5, 1861.",3bbbef1f7f18,DYER3:p661,service_text
-Uea518ed362,G,attached,1861-08,1862-01,,,,"Attached to 1st Virginia Union Cavalry (Cos. G, H, I, K attached)",att:2692e357985e,DYER3:p661,attachment
+Uea518ed362,G,attached,1861-08,1862-01,,,,Attached to 1st Virginia Union Cavalry,att:2692e357985e,DYER3:p661,attachment
 Uea518ed362,G,service,1861-08,1862-01,,,,"Companies ""G,"" ""H,"" ""I"" and ""K"" were attached to 1st Virginia Union Cavalry August, 1861, to January, 1862, when assigned to 1st Maryland Cavalry.",a956b2ffddf2,DYER3:p661,service_detachment
 Uea518ed362,G,event,1861-10-03,1861-10-03,Greenbrier,Lb974e50b8f,E4c34ab921d,"Action at Greenbrier, W. Va., October 3, 1861 (Co. ""G"").",265a877b289d,DYER3:p661,service_detachment
 Uea518ed362,G,event,1862-01-04,1862-01-04,"Stone's Cross Roads, Ball's Bluff, Bath",Lff3729e157,E682479f33c,"Stone's Cross Roads, Ball's Bluff, Bath and Alpine Station, January 4, 1862 (Cos. ""G,"" ""H"" and ""I"").",b976433637c0,DYER3:p661,service_detachment
@@ -9521,7 +9521,8 @@ Ueabe8df5fb,E,service,1861-12,,,,,"Company ""E""--Ordered to Fort Humboldt Decem
 Ueabe8df5fb,E,event,1862-03-22,1862-08-31,,,E7a79320788,"Operations in Humboldt District March 22-August 31, 1862.",cc601af4a424,DYER3:p18,service_detachment
 Ueabe8df5fb,E,event,1862-06-06,1862-06-07,Daley's Ferry,La36f0ca39e,E276c57041f,Skirmishes at Daley's Ferry and on Mad River June 6-7.,402c79d9362a,DYER2:p424;DYER3:p18,service_detachment
 Ueabe8df5fb,E,event,1862-07-02,,Cutterback's House,L535be4ef3e,E6194726e0e,"Cutterback's House, on Van Dusen Creek, July 2.",f287c0f800b7,DYER3:p18,service_detachment
-Ueabe8df5fb,E,service,1862-09,1862-12-29,Visalia,L36292e1fbf,,"Ordered to San Francisco September, 1862, thence to Visalia December 29, 1862.",436249f8d891,DYER3:p18,service_detachment
+Ueabe8df5fb,E,service,1862-09,,,,,"Ordered to San Francisco September, 1862.",436249f8d891,DYER3:p18,service_detachment
+Ueabe8df5fb,E,service,1862-12-29,,Visalia,L36292e1fbf,,"Thence to Visalia December 29, 1862.",436249f8d891-s2,DYER3:p18,service_detachment
 Ueabe8df5fb,E,service,1863-03-11,,Owens River,Ld2b58127f0,,"To Camp Independence, Owens River, March 11, 1863.",436249f8d891-s2,DYER3:p18,service_detachment
 Ueabe8df5fb,E,event,1863-04-24,1863-05-26,,,E92c5fa2ef9,Operations in Owens River Valley April 24-May 26.,5ed1e5791957,DYER3:p18,service_detachment
 Ueabe8df5fb,E,service,1863-07-06,1863-08-17,Fort Tejon,L9ba2d05d02,,"Moved to Fort Tejon, Cali., July 6-August 17, 1863.",dec2ade90175,DYER3:p18,service_detachment

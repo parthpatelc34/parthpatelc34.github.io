@@ -123,3 +123,13 @@
   #v-map .warside .cw-slot[data-slot=side-top]{min-height:0}
   #v-map .warside>.cw-slot:empty{display:none}
 }
+/* map is height-fitted now: floating legend never taller than the map */
+.mt-legend{max-height:calc(100% - 20px);overflow:auto;overscroll-behavior:contain}
+/* short windows: tighten the date strips so the map keeps room (map height = window minus this chrome) */
+@media (max-height:720px) and (min-width:768px){
+  .mt-nav{margin-top:var(--sp-1);padding-top:var(--sp-1)}
+  .mt-presets{margin-bottom:2px}
+  #mt-strip{height:40px}
+  body.on-map #hist{height:44px;margin-top:0}
+  body.on-map .dhead{margin-bottom:var(--sp-1)}
+}

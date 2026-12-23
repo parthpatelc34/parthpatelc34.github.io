@@ -54,7 +54,10 @@ const S={t:d2t('1862-09-17'),playing:false,fade:21,filt:[true,true,true,false],c
 const ZOOMS={all:[0,0,975,610]};const ZB={east:[[-81.8,36.4],[-74.8,41.0]],wt:[[-91.7,30.2],[-82.2,39.3]],tm:[[-106.5,26.0],[-89.6,40.8]],coast:[[-91.2,25.2],[-75.4,36.6]],pac:[[-124.6,31.2],[-103,49]],
   /* older area keys, kept so shared links still open */ va:[[-80.6,36.5],[-75.9,39.9]],shen:[[-79.5,38.1],[-77.3,39.7]],tn:[[-90.3,34.4],[-81.6,38.9]],msv:[[-93,29.4],[-87.6,37.4]],ga:[[-86.2,30.6],[-76.5,36.4]],trans:[[-97.5,33],[-89.2,40.6]],gulf:[[-97.8,25.6],[-80.5,31.6]],west:[[-124.5,31],[-102,49]]};
 const GROUPC=()=>[COL.r,COL.s,COL.e,COL.inc];
-let EVX={},proj,cv,ctx,W=0,H=0,K=1,DPR=1,VB=[0,0,975,610],VBA=0,NET=null,NETP=null,NADJ,NGRID,RAILC=new Map(),stFeat,COL={},EVM=[],MOVERS=[],HB=null,START=0,END=1,LBOX=[],HITS=[],raf=0,lastTs=0,shownDay=-1,RZ=1;
+let EVX={},proj,cv,ctx,W=0,H=0,K=1,DPR=1,VB=[0,0,975,610],LVB=[0,0,975,610],VBA=0,NET=null,NETP=null,NADJ,NGRID,RAILC=new Map(),stFeat,COL={},EVM=[],MOVERS=[],HB=null,START=0,END=1,LBOX=[],HITS=[],raf=0,lastTs=0,shownDay=-1,RZ=1;
+/* the map box can have any aspect: LVB is the requested view (theater bounds), VB = LVB grown to the box aspect (contain) */
+const ZK=()=>975/Math.min(VB[2],VB[3]*975/610);
+const fitA=v=>{if(!W||!H)return v.slice();const a=W/H;let[x,y,w,h]=v;if(w/h<a){const n=h*a;x-=(n-w)/2;w=n}else{const n=w/a;y-=(n-h)/2;h=n}return[x,y,w,h]};
 const X=p=>(p[0]-VB[0])*K,Y=p=>(p[1]-VB[1])*K;
 function colors(){const probe=document.createElement('span');document.body.appendChild(probe);const get=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
   COL={cat:['--cat1','--cat2','--cat3','--cat4','--cat5','--cat6'].map(get),r:get('--red'),s:get('--sk'),e:get('--ex'),u:get('--u'),c:get('--c'),ink:get('--ink'),bg:get('--bg'),hl:get('--hl'),mute:get('--mute'),inc:get('--inc'),line:get('--line')};probe.remove()}
@@ -101,13 +104,13 @@ function buildMap(){
   const zq=new URLSearchParams(location.hash.slice(1)).get('zoom');if(zq&&ZOOMS[zq]){$('#zoom').value=zq;setTimeout(()=>setVB(ZOOMS[zq]),0)}
   update();
 }
-function size(force){const r=document.getElementById('mapbox').getBoundingClientRect();if(!r.width||!cv)return;const dpr=devicePixelRatio||1,cw=Math.round(r.width*dpr),ch=Math.round(r.height*dpr);DPR=dpr;W=r.width;H=r.height;K=W/VB[2];if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;force=true}if(force)paintNet();draw()}
-function setVB(v){VB=v.slice();if(!VBA){const z=document.getElementById('zoom');if(z&&z.value&&ZOOMS[z.value]&&!ZOOMS[z.value].every((x,i)=>Math.abs(x-VB[i])<.5))z.value=''}document.getElementById('base').setAttribute('viewBox',VB.join(' '));K=W?W/VB[2]:K;paintNet();draw()}
+function size(force){const r=document.getElementById('mapbox').getBoundingClientRect();if(!r.width||!cv)return;const dpr=devicePixelRatio||1,cw=Math.round(r.width*dpr),ch=Math.round(r.height*dpr);DPR=dpr;const asp=W&&H?W/H:0;W=r.width;H=r.height;if(!VBA){VB=fitA(LVB);document.getElementById('base').setAttribute('viewBox',VB.join(' '))}K=W/VB[2];if(Math.abs(asp-W/H)>1e-3)force=true;if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;force=true}if(force)paintNet();draw()}
+function setVB(v){LVB=v.slice();VB=fitA(v);if(!VBA){const z=document.getElementById('zoom');if(z&&z.value&&ZOOMS[z.value]&&!ZOOMS[z.value].every((x,i)=>Math.abs(x-LVB[i])<.5))z.value=''}document.getElementById('base').setAttribute('viewBox',VB.join(' '));K=W?W/VB[2]:K;paintNet();draw()}
 /* during a tween only the main canvas redraws; the rail canvas and SVG base move by a compositor-only transform */
 function setView(v,from,K0){VB=v.slice();K=W/VB[2];const s=K/K0,tx=(from[0]-VB[0])*K,ty=(from[1]-VB[1])*K,tf=`translate(${tx}px,${ty}px) scale(${s})`;for(const id of['ncv','base']){const el=document.getElementById(id);el.style.transformOrigin='0 0';el.style.transform=tf}draw()}
 function clearViewTf(){for(const id of['ncv','base']){const el=document.getElementById(id);if(el)el.style.transform=''}}
 function tweenVB(to,ms=750){if(VBA){cancelAnimationFrame(VBA);VBA=0;clearViewTf();setVB(VB)}const from=VB.slice();if(!ms||matchMedia('(prefers-reduced-motion: reduce)').matches){setVB(to);CW._mapStateChanged();return}const t0=performance.now();
-  const K0=K;const f=now=>{const k=Math.min(1,(now-t0)/ms),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;if(k<1){setView(from.map((v,i)=>v+(to[i]-v)*e),from,K0);VBA=requestAnimationFrame(f)}else{VBA=0;clearViewTf();setVB(to);CW._mapStateChanged()}};VBA=requestAnimationFrame(f)}
+  const K0=K,tf=fitA(to);const f=now=>{const k=Math.min(1,(now-t0)/ms),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;if(k<1){setView(from.map((v,i)=>v+(tf[i]-v)*e),from,K0);VBA=requestAnimationFrame(f)}else{VBA=0;clearViewTf();setVB(to);CW._mapStateChanged()}};VBA=requestAnimationFrame(f)}
 function paintNet(){const c=document.getElementById('ncv');if(!c||!W)return;c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);const g=c.getContext('2d');g.setTransform(DPR*K,0,0,DPR*K,-VB[0]*K*DPR,-VB[1]*K*DPR);
   if(S.rr&&NETP){g.lineCap='round';g.strokeStyle=COL.u;g.globalAlpha=.45;g.lineWidth=1.1/K;for(const p of NETP.rv)g.stroke(p);g.strokeStyle=COL.mute;g.globalAlpha=.4;g.lineWidth=.7/K;g.setLineDash([3/K,2/K]);for(const p of NETP.rr)g.stroke(p);g.setLineDash([]);g.globalAlpha=1}}
 function nearNode(lat,lon){const N=NET.g.n,gx=Math.round(lon*4),gy=Math.round(lat*4);let best=-1,bd=25;for(let x=gx-1;x<=gx+1;x++)for(let y=gy-1;y<=gy+1;y++)for(const i of NGRID.get(x+','+y)||[]){const d=hav([lat,lon],[N[i][1],N[i][0]]);if(d<bd){bd=d;best=i}}return best}
@@ -179,7 +182,7 @@ function drawWar(){const vis=visible(),t=S.t;vis.sort((a,b)=>b.size-a.size);RZ=M
   const fs=Math.round(Math.max(12,Math.min(15,13*W/975)));let n=0;
   for(const o of vis){if(t>o.end+4||!o.key)continue;const nm=o.e[1].replace(/^(Battle|Engagement|Action|Siege|Assault)( of| at)?\s+/i,'');if(lab(nm.length>30?nm.slice(0,28)+'…':nm,proj([o.lon,o.lat]),rad(o),COL.ink,fs)&&++n>=6)break}}
 const CITIES=[['Washington',-77.03,38.9],['Richmond',-77.44,37.54],['Petersburg',-77.4,37.23],['Nashville',-86.78,36.16],['Chattanooga',-85.31,35.05],['Atlanta',-84.39,33.75],['Vicksburg',-90.88,32.35],['New Orleans',-90.07,29.95],['Memphis',-90.05,35.15],['Charleston',-79.93,32.78],['Savannah',-81.09,32.08],['St. Louis',-90.2,38.63],['Little Rock',-92.29,34.75],['Mobile',-88.04,30.69],['Knoxville',-83.92,35.96],['Louisville',-85.76,38.25],['Harpers Ferry',-77.74,39.32],['Fredericksburg',-77.46,38.3],['Winchester',-78.16,39.19],['Baltimore',-76.61,39.29],['Corinth',-88.52,34.93],['Jackson',-90.18,32.3],['Raleigh',-78.64,35.78],['Wilmington',-77.94,34.23],['Kansas City',-94.58,39.1],['Santa Fe',-105.94,35.69]];
-function drawCities(){if(VB[2]>620)return;const fs=Math.round(Math.max(11,Math.min(13,12*W/975)));ctx.globalAlpha=.85;
+function drawCities(){if(Math.min(VB[2],VB[3]*975/610)>620)return;const fs=Math.round(Math.max(11,Math.min(13,12*W/975)));ctx.globalAlpha=.85;
   for(const[n,lo,la]of CITIES){const p=proj([lo,la]);if(!p)continue;const x=X(p),y=Y(p);if(x<0||y<0||x>W||y>H)continue;ctx.fillStyle=COL.mute;ctx.fillRect(x-2.5,y-2.5,5,5);lab(n,p,3,COL.mute,fs)}ctx.globalAlpha=1}
 /* campaign scope areas and labels, as on /civilwar_v2 */
 function campActive(){if(S.camp!=null)return[S.camp];if(!S.cp)return[];const t=S.t;return D.camps.map((c,i)=>i).filter(i=>{const c=D.camps[i];return c.t0!=null&&c.t0-5<=t&&t<=c.t1+10&&campPts(i).length>=5})}
@@ -504,8 +507,8 @@ const CW=window.CW=(()=>{
   /* map state <-> URL */
   const mapVal={
     date:()=>t2iso(S.t),
-    zoom:()=>{const z=$('#zoom').value;return z!=='all'&&ZOOMS[z]&&ZOOMS[z].every((v,i)=>Math.abs(v-VB[i])<.5)?z:''},
-    view:()=>{if(VB.every((v,i)=>Math.abs(v-ZOOMS.all[i])<.5)||mapVal.zoom())return'';const c=proj.invert([VB[0]+VB[2]/2,VB[1]+VB[3]/2]);return c?`${c[0].toFixed(3)},${c[1].toFixed(3)},${(975/VB[2]).toFixed(2)}`:''},
+    zoom:()=>{const z=$('#zoom').value;return z!=='all'&&ZOOMS[z]&&ZOOMS[z].every((v,i)=>Math.abs(v-LVB[i])<.5)?z:''},
+    view:()=>{if(LVB.every((v,i)=>Math.abs(v-ZOOMS.all[i])<.5)||mapVal.zoom())return'';const c=proj.invert([VB[0]+VB[2]/2,VB[1]+VB[3]/2]);return c?`${c[0].toFixed(3)},${c[1].toFixed(3)},${ZK().toFixed(2)}`:''},
     chap:()=>S.chap||'',camp:()=>S.camp!=null&&D.camps[S.camp]?D.camps[S.camp][0]:'',follow:()=>S.follow!=null&&UN(S.follow)?UN(S.follow)[7]:'',
     f:()=>{const v=S.filt.map(b=>b?1:0).join('');return v==='1110'?'':v},
     g:()=>{const v=[S.cp,S.mv,S.rr,S.rail,S.sure].map(b=>b?1:0).join('');return v==='11100'?'':v},
@@ -633,13 +636,13 @@ const CW=window.CW=(()=>{
     fitBounds(b,opts={}){const ps=[b[0],b[1],[b[0][0],b[1][1]],[b[1][0],b[0][1]]].map(c=>proj(c)).filter(Boolean);if(!ps.length)return false;const pad=opts.padding??1.2;
       let x0=Math.min(...ps.map(p=>p[0])),x1=Math.max(...ps.map(p=>p[0])),y0=Math.min(...ps.map(p=>p[1])),y1=Math.max(...ps.map(p=>p[1]));let w=Math.max(40,(x1-x0)*pad),h=Math.max(25,(y1-y0)*pad);if(w/h<975/610)w=h*975/610;tweenVB(fitVB((x0+x1)/2,(y0+y1)/2,w),opts.duration??750);return true},
     resetView(){$('#zoom').value='all';tweenVB(ZOOMS.all)},
-    getView(){const c=proj.invert([VB[0]+VB[2]/2,VB[1]+VB[3]/2]);return{lon:c&&c[0],lat:c&&c[1],k:975/VB[2],viewBox:VB.slice()}},
+    getView(){const c=proj.invert([VB[0]+VB[2]/2,VB[1]+VB[3]/2]);return{lon:c&&c[0],lat:c&&c[1],k:ZK(),viewBox:VB.slice()}},
     project:ll=>FR.project(ll),
     projectRaw:ll=>proj(ll),
     invert:xy=>proj.invert([xy[0]/K+VB[0],xy[1]/K+VB[1]]),
     focus(spec){spec=String(spec);const m=spec.match(/^(?:(event|unit|campaign|camp)\/)?(.+)$/),type=m[1],id=m[2];
       if(/^-?[\d.]+,-?[\d.]+(,[\d.]+)?$/.test(spec)){const[lo,la,k]=spec.split(',').map(Number);return CW.map.flyTo(lo,la,k||6)}
-      if(type==='event'||(!type&&D.byEv[id]!=null)){const i=D.byEv[id];if(i==null)return false;show('map');pickEv(i);const o=EVX[i];if(o)CW.map.flyTo(o.lon,o.lat,Math.max(975/VB[2],5));return true}
+      if(type==='event'||(!type&&D.byEv[id]!=null)){const i=D.byEv[id];if(i==null)return false;show('map');pickEv(i);const o=EVX[i];if(o)CW.map.flyTo(o.lon,o.lat,Math.max(ZK(),5));return true}
       if(type==='unit'||(!type&&D.byUn[id]!=null)){const i=D.byUn[id];if(i==null)return false;followUnit(i);return true}
       const ci=CW.data.campaignIndex(id);if(ci!=null){showCampOnMap(ci);return true}return false},
     follow(id){if(id==null){S.follow=null;$('#ufind').value='';draw();CW._mapStateChanged();return}const i=D.byUn[id];if(i!=null)followUnit(i)},

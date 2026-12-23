@@ -5,10 +5,10 @@
 | table | rows |
 |---|---|
 | campaign_events | 4,508 |
-| campaign_units | 13,662 |
+| campaign_units | 13,665 |
 | campaigns | 117 |
 | citations | 255,340 |
-| command_commanders | 9,581 |
+| command_commanders | 9,549 |
 | command_troops | 14,825 |
 | commands | 4,065 |
 | conflicts | 26,521 |
@@ -25,8 +25,8 @@
 | persons | 2,223 |
 | sources | 3 |
 | statistics | 10,428 |
-| unit_attachments | 40,165 |
-| unit_service | 112,215 |
+| unit_attachments | 40,138 |
+| unit_service | 112,102 |
 | units | 3,966 |
 | vessels | 306 |
 
@@ -59,22 +59,22 @@
 |---|---|---|---|---|
 | event_participants.event_id | events | 71,427 | 0 | 0 |
 | event_participants.unit_id | units | 71,427 | 0 | 0 |
-| unit_service.unit_id | units | 112,215 | 0 | 0 |
-| unit_service.event_id | events | 73,065 | 0 | 39,150 |
-| unit_attachments.unit_id | units | 40,165 | 0 | 0 |
-| command_commanders.command_id | commands | 8,765 | 0 | 816 |
-| command_commanders.person_id | persons | 9,579 | 0 | 2 |
+| unit_service.unit_id | units | 112,102 | 0 | 0 |
+| unit_service.event_id | events | 73,030 | 0 | 39,072 |
+| unit_attachments.unit_id | units | 40,138 | 0 | 0 |
+| command_commanders.command_id | commands | 8,740 | 0 | 809 |
+| command_commanders.person_id | persons | 9,547 | 0 | 2 |
 | command_troops.command_id | commands | 14,825 | 0 | 0 |
 | command_troops.unit_id | units | 14,820 | 0 | 5 |
 | loss_records.event_id | events | 2,000 | 0 | 2,855 |
 | loss_records.unit_id | units | 2,739 | 0 | 2,116 |
-| events.locations | locations | 21,049 | 0 | |
-| unit_service.location_ids | locations | 122,943 | 0 | |
+| events.locations | locations | 21,046 | 0 | |
+| unit_service.location_ids | locations | 122,908 | 0 | |
 
 ## Cross-check: Part I (regimental index) vs Part III (regimental histories), corps by unit-month
 
-- unit-months with a corps in both parts: 23,264
-- agreeing: 22,933 (98.6%)  ·  disagreeing: 331
+- unit-months with a corps in both parts: 23,250
+- agreeing: 22,927 (98.6%)  ·  disagreeing: 323
 
 ## Cross-check: Part II (chronology, troops engaged) vs Part III (regimental service), unit-event links
 

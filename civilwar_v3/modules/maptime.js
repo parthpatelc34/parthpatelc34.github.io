@@ -104,6 +104,23 @@
       <p class="note fs-s mt-note">Strip: Union losses (or engagements) per week, from the engagements on the map (Dyer Pt. II–III). Square-root scale.</p>
     </div>`, { id: 'maptime-nav' });
     const $ = s => panel.querySelector(s);
+    /* fit: keep the map's aspect ratio but cap its width so the map, the date histogram and the
+       intensity strip all fit in the window (dvh). --map-chrome = page height used by everything
+       above the map plus everything down to the bottom of the intensity strip. */
+    let fitT = 0, lastChrome = -1;
+    const fitMap = () => {
+      const mb = document.getElementById('mapbox'), end = panel.querySelector('.mt-strip-wrap');
+      if (!mb || !end || !mb.offsetParent) return;
+      const chrome = Math.round(end.getBoundingClientRect().bottom - mb.getBoundingClientRect().height + scrollY + 12);
+      if (Math.abs(chrome - lastChrome) < 2) return;
+      lastChrome = chrome; document.documentElement.style.setProperty('--map-chrome', chrome + 'px');
+    };
+    const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(fitMap, 120); };
+    addEventListener('resize', fitSoon);
+    if (window.visualViewport) visualViewport.addEventListener('resize', fitSoon);
+    if (window.ResizeObserver) { const ro = new ResizeObserver(fitSoon); ro.observe(panel); const dh = document.querySelector('#v-map .dhead'); if (dh) ro.observe(dh); }
+    cw.on && cw.on('view', fitSoon);
+    requestAnimationFrame(fitMap); setTimeout(fitMap, 600);
     const inp = $('#mt-date'), selM = $('#mt-mon'), selY = $('#mt-yr'), cv = $('#mt-strip'), tip = $('#mt-tip'), selMet = $('#mt-metric');
     const clampIso = iso => iso < MIN ? MIN : iso > MAX ? MAX : iso;
     const go = iso => cw.map.setDate(clampIso(iso));
@@ -270,7 +287,7 @@
     const mapbox = document.getElementById('mapbox');
     if (mapbox && !mapbox.querySelector('.mt-legend')) {
       const lg = document.createElement('section'); lg.className = 'mt-legend'; lg.setAttribute('aria-label', 'Map legend');
-      const open0 = localStorage.getItem('mt-legend') != null ? localStorage.getItem('mt-legend') === '1' : matchMedia('(min-width:1280px)').matches;
+      const open0 = localStorage.getItem('mt-legend') != null ? localStorage.getItem('mt-legend') === '1' : matchMedia('(min-width:1280px) and (min-height:760px)').matches;
       lg.innerHTML = `<div class="mt-lg-h"><button type="button" class="mt-lg-t" aria-expanded="${open0}">${ic('legend')}<span>Legend</span>${ic('chev')}</button><button type="button" class="mt-lg-help" aria-label="About this map" aria-expanded="false">${ic('help')}</button></div><div class="mt-lg-tip" hidden></div><div class="mt-lg-b"></div>`;
       lg.classList.toggle('open', open0);
       const body = lg.querySelector('.mt-lg-b'), tipEl = lg.querySelector('.mt-lg-tip');

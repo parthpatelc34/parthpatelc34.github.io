@@ -16,9 +16,9 @@
     if (!m0) return String(y0);
     if (!d0) return M[m0 - 1] + ' ' + y0;
     if (!b || b === a || !m1 || !d1) return `${M[m0 - 1]} ${d0}, ${y0}`;
-    if (y0 === y1 && m0 === m1) return `${M[m0 - 1]} ${d0}-${d1}, ${y0}`;
-    if (y0 === y1) return `${M[m0 - 1]} ${d0} - ${M[m1 - 1]} ${d1}, ${y0}`;
-    return `${M[m0 - 1]} ${d0}, ${y0} - ${M[m1 - 1]} ${d1}, ${y1}`;
+    if (y0 === y1 && m0 === m1) return `${M[m0 - 1]} ${d0}–${d1}, ${y0}`;
+    if (y0 === y1) return `${M[m0 - 1]} ${d0} – ${M[m1 - 1]} ${d1}, ${y0}`;
+    return `${M[m0 - 1]} ${d0}, ${y0} – ${M[m1 - 1]} ${d1}, ${y1}`;
   };
   const color = (tf, slot) => (tf ? tf.colors : cw.theme.colors()).cat[[0, 2, 4][slot] % 6];
   const cssColor = slot => `var(--cat${[1, 3, 5][slot]})`;
@@ -179,12 +179,17 @@
   }
   function showCard(b, f) {
     lastCardEv = b.ev;
+    // every followed unit at this battle, the triggering one first
+    const at = [[f, b]];
+    for (const g of F) if (g !== f) { const gb = g.battles.find(x => x.ev === b.ev); if (gb) at.push([g, gb]); }
+    const MAX = 4, li = ([g, gb]) => `<li style="--fw-c:${cssColor(g.slot)}"><span class="fw-sw" aria-hidden="true">${g.slot + 1}</span><span class="fw-cn">${U.esc(g.name)}</span>${gb.src ? `<span class="fw-cs">${U.cite(gb.src, 2)}</span>` : ''}</li>`;
     card.style.setProperty('--fw-c', cssColor(f.slot));
-    card.innerHTML = `<button class="fw-x" title="Close">✕</button>
-      <div class="fw-cd">${U.esc(fmtDay(b.start, b.end))} — <a href="${cw.route.href('event/' + b.ev)}" data-ev="${U.esc(b.ev)}">${U.esc(b.name)}</a></div>
-      <div class="fw-cu">${U.esc(f.name)} ${U.cite(b.src)}</div>`;
+    card.innerHTML = `<button type="button" class="btn btn-icon btn-quiet fw-x" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+      <div class="fw-cd">${U.esc(fmtDay(b.start, b.end))}</div>
+      <h3 class="fw-ct"><a href="${cw.route.href('event/' + b.ev)}" data-ev="${U.esc(b.ev)}">${U.esc(b.name)}</a></h3>
+      <ul class="fw-cl" aria-label="Followed units engaged">${at.slice(0, MAX).map(li).join('')}</ul>${at.length > MAX ? `<div class="fw-cm">+${at.length - MAX} more</div>` : ''}`;
     card.hidden = false;
-    card.classList.remove('fw-in'); void card.offsetWidth; card.classList.add('fw-in');
+    card.classList.remove('fw-pop-in'); void card.offsetWidth; card.classList.add('fw-pop-in');
   }
   function hideCard() { card.hidden = true; lastCardEv = null; }
 
@@ -279,7 +284,7 @@
     });
     panel.querySelector('.fw-cam').onchange = e => { camOn = e.target.checked; };
     card.addEventListener('click', e => {
-      if (e.target.classList.contains('fw-x')) { card.hidden = true; return; }
+      if (e.target.closest('.fw-x')) { card.hidden = true; return; }
       const a = e.target.closest('a[data-ev]'); if (a) { e.preventDefault(); cw.openDetail('event', a.dataset.ev); }
     });
   }
