@@ -39,7 +39,7 @@
 .fw-panel:not(.fw-active),.fw-panel:not(:focus-within):not(.fw-active){width:240px}
 .fw-panel:not(.fw-active) .fw-row .fw-in{height:32px;border-radius:var(--r-pill);padding-left:32px;border-color:var(--rule-strong);background:var(--paper-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a8274' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='m10.5 10.5 3 3'/%3E%3C/svg%3E") no-repeat 11px 50%/15px;font:500 var(--fs-s) var(--ff-ui);color:var(--ink)}
 .fw-panel:not(.fw-active) .fw-row .fw-in::placeholder{color:var(--ink-2)}
-.fw-panel.fw-active{background:color-mix(in srgb,var(--paper-2) 96%,transparent);border:var(--float-border);box-shadow:var(--sh-1);backdrop-filter:blur(4px)}
+.fw-panel.fw-active{background:color-mix(in srgb,var(--paper-2) 96%,transparent);border:var(--float-border);box-shadow:var(--sh-1)}
 .fw-panel button{background:var(--paper-2);border-color:var(--rule-strong)}
 .fw-sp button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 @media (max-width:767px){.fw-panel:not(.fw-active),.fw-panel:not(:focus-within):not(.fw-active){width:min(220px,calc(100% - 20px))}}

@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Franklin:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
 <script>try{const t=localStorage.getItem('cw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;
@@ -61,7 +62,7 @@
 .cw-slot[data-slot=map-controls]{display:contents}
 .cw-slot[data-slot=map-overlay]{position:absolute;inset:0;pointer-events:none;z-index:2}.cw-slot[data-slot=map-overlay]>*{pointer-events:auto}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-base)/var(--lh-prose) var(--ff-text);font-variant-numeric:oldstyle-nums proportional-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3{font-family:var(--ff-text);font-weight:600;line-height:1.2;letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
 h1{font:400 var(--fs-h1)/var(--lh-display) var(--ff-display);letter-spacing:0}
@@ -136,7 +137,6 @@ td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-v
 tr:hover td{background:var(--hover)}
 .tbl-compact td:first-child{white-space:nowrap}
 td.n,th.n,td.num,th.num{text-align:right;font-variant-numeric:tabular-nums lining-nums;font-family:var(--ff-ui)}td.dt{white-space:nowrap;font-family:var(--ff-ui);font-variant-numeric:tabular-nums}
-.view table tbody tr{content-visibility:auto;contain-intrinsic-size:auto 36px}
 .tblbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
 .count{font:500 var(--fs-sm) var(--ff-ui);color:var(--mute)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:1000px){.two{grid-template-columns:1fr}}

@@ -128,3 +128,13 @@ body.on-map .dhead{flex-wrap:nowrap;gap:12px}
 #v-map .mt-filters select.mt-sel{flex:0 1 auto;min-width:5.5rem;max-width:11rem;padding:0 24px 0 11px;background-position:right 7px center;font-size:var(--fs-s)}
 }
 @media (min-width:1025px){body.on-map .dhead .bigdate{overflow:hidden}body.on-map .dhead .bigdate small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* ---------- scroll stability: frosted glass only on the main nav ----------
+   backdrop-filter on sticky/fixed layers (table headers, sub-nav, section nav, legend, the full-viewport scrim)
+   re-samples the page under them every scroll frame; Safari/iOS blanks or flashes them white while scrolling.
+   Keep the frosted look on .cw-top (and its dropdown), use near-opaque fills elsewhere. */
+th,.tabs,.dt-snav,.dt-mbar,.mt-legend{-webkit-backdrop-filter:none;backdrop-filter:none}
+th{background:var(--paper)}
+.tabs,.dt-snav,.dt-mbar{background:var(--paper)}
+.mt-legend{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
+body::after{-webkit-backdrop-filter:none;backdrop-filter:none}
