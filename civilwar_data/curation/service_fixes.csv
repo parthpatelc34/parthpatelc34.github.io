@@ -1013,7 +1013,7 @@ d3962ac0973c,location_ids,Ld54c48d325;L82cace8da7,text states the place in anoth
 43774184a757,location_ids,L0cdea0513c;L094a7f93d8,text states the place in another state: Vicksburg AL->MS (L287a7f356c->L0cdea0513c) [DYER3:p1793]
 411ad69a70e8,location_ids,L2ac76dbe83,text states the place in another state: Union City KY->TN (L319b3b0552->L2ac76dbe83) [DYER3:p1803]
 bc0998520449,location_ids,Ldfda62f0a5;L82cace8da7,text states the place in another state: Louisville TN->KY (Lb4f8abe4e3->Ldfda62f0a5) [DYER3:p1806]
-bc04f24cd653,location_ids,Ldfda62f0a5;Lbb7fcd9d73,text states the place in another state: Louisville OH->KY (L1fe239d3a7->Ldfda62f0a5) [DYER3:p1808]
+bc04f24cd653,location_ids,Ldfda62f0a5;Lb7cf679bde;L82cace8da7,"spot18 id101: DYER3 p1808 'Ordered to Louisville, Ky., Cincinnati, Ohio, and thence to Nashville, Tenn.'"
 25da6fe4f61f,location_ids,L7cc521e0dd;L371b2a4b82,text states the place in another state: Barboursville TN->KY (L0ebb4c5e9e->L7cc521e0dd) [DYER3:p1812]
 439d2a46fb10,location_ids,Ldfda62f0a5;Lb7cf679bde,text states the place in another state: Louisville OH->KY (L1fe239d3a7->Ldfda62f0a5) [DYER3:p1813]
 eb0bae50033c,location_ids,L09059a4375;L46230fe0bf,text states the place in another state: Washington NC->DC (L2f2e4fd8f7->L09059a4375) [DYER3:p1813]
@@ -2070,3 +2070,9 @@ f63e8f654046,location_ids,L5864c899f6,"no-state 'Lafayette' L45a6fcd5dc -> TN co
 fbafcaa4c401-2,location_ids,Lb77251f93d;Ld5494d20a6,"no-state 'Salem' Le680b27cfc -> MS copy Lb77251f93d: linked event ""Skirmish at Salem, Miss."" is in MS"
 fcac65a376e7,location_ids,Lafc6057e0d;L0e6414f5ca,"no-state 'Salem' Le680b27cfc -> VA copy Lafc6057e0d: linked event ""Skirmish at Salem, Va."" is in VA"
 fe9b37c23f79,location_ids,L4f278a71fb,"no-state 'Trenton' L82ab5f6ec3 -> TN copy L4f278a71fb: text names ""Trenton, TN"""
+d79526aefc01,location_ids,L4e87a271f0;L7dc8867ef8,"spot18 id36: DYER2 p520 'Aug. 23 Action, Big Hill, Henderson County KENTUCKY'; drop Big Hill, TN"
+a90862d368d5,location_ids,L34b9003ba2;Lf5dc563411,"spot18 id90: DYER3 p962 'moved to Sturgeon, Mo. ... Garrison duty there and at Columbia'"
+b98cdcc065b0,location_ids,,spot18 id109: DYER3 p926 bogus place 'Relieved from active service'
+74596276a482,date_start,,"spot18 id237: DYER3 p1257 'Organization completed at Albany, N.Y. Left State ... March 8, 1862' - no date for completion"
+21334af13996,drop,1,"spot18 id30: fragment of 'Moved to Gloucester Point. Va., April' (DYER3 p1260); movement already in row 4660f5b181d2"
+be29c4ee4378,location_ids,Lf08666a5ae,"spot18 id94: DYER3 p186 Siege of Savannah (Ga.); drop Savannah, TN"

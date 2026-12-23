@@ -329,3 +329,6 @@ P5a8a372b21,,1863-04,1863-07,person_id,Pa214401d72,"Stevenson's Brigade, Seabroo
 P18413fd685,,1861-11,1862-03,drop,1,"'Milroy's Brigade, Reynolds' Command, Cheat Mountain' (DYER3:p1442, 32nd Ohio): Milroy led the brigade; Reynolds led the parent command (held separately as Reynolds' Cheat Mountain), not Milroy's Brigade"
 P58cf4e2cd3,,1862-07,1862-09,drop,1,"'Piatt's Brigade, White's Division, Winchester, Va.' (DYER3:p1442, 32nd Ohio): Piatt led the brigade; White led the division (held separately), not Piatt's Brigade"
 P8973867c57,,1862-03,1862-05,drop,1,"'3rd Brigade, Shields' 2nd Division, Banks' 5th Army Corps' (DYER3:p623 etc.): Banks led the corps/department, not the 3rd Brigade of Shields' Division"
+P5dfaed75bd,C7c351c6c2a,,,command_id,Cca3348e71b,"spot18 id60: DYER1 p187 'Greusel, N. ... Thirty-seventh, Eleventh, Army Ohio' = 37th Brigade, 11th Division (not XI Corps)"
+P6b5fc63565,C9fda94e22e,,,drop,1,"spot18 id115: DYER1 p261 'Fifth, Second, Army Ohio. / Sixth, Army Ohio.' - no 6th Brigade, 2nd Division; both real commands already present (Caecf5b05cd, C253a2d9d17)"
+P012a579b86,C57449136ee,1864-01-02,1864-02-06,command_id,Ccb170a2e15,"spot18 id203: DYER1 p1287 23d Corps '3d DIVISION ... 3d BRIGADE.-COMMANDERS. J. G. Spear Jan. 2, 1864, to Feb. 6, 1864'"

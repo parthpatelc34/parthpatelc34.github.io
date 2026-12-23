@@ -4876,7 +4876,7 @@ Ed81d265945,date_end,1864-06-21,"wrong date: index 'Powder Springs Combats June 
 E8783ad855b,date_start,1863-04-30,"wrong date: index 'Snyder's Mill Engmt Apr. 30-May 1, 1863' and date_raw; was 1863-04-29"
 Ec447e0b7c0,date_end,1862-04-02,"wrong date: index 'Woodstock Skirs Apr. 1-2, 1862' and date_raw; was 1862-04-01"
 E11b7ab723f,date_end,1864-10-02,"wrong date: index 'Wyatt's Farm Battle Sept. 29-Oct. 2, 1864' and date_raw; was 1864-09-29"
-E1b0f3a6193,date_start,1864-06-15,"wrong date: index 'Petersburg Assaults June 15-18, 1864' and date_raw; was 1864-06-16"
+E1b0f3a6193,date_start,1864-06-16,spot18 id142: DYER2 p1036-1037 'June 16-18 Assaults on Petersburg'
 E003ed5550e,locations,Le3bc9f0737,"no-state 'Spring Hill' L4134ff0ae5 -> MO copy Le3bc9f0737: text names ""Spring Hill, MO"""
 E0086ac79ad,locations,L69ebf43a99,"no-state 'Pleasant Hill' Lf83b350969 -> GA copy L69ebf43a99: text names ""Pleasant Hill, GA"""
 E01894ac8d4,locations,Le5cb529ce0,"no-state 'West Point' L7d3715aecf -> AR copy Le5cb529ce0: text names ""West Point, AR"""
@@ -5591,3 +5591,13 @@ E2f5eb722e8,name,"Attacks on the Bermuda Hundred lines, Va.","1st Conn Heavy Art
 E3395548d34,name,"Attacks on the Bermuda Hundred lines, Va.","1st Conn Heavy Arty, Bermuda front, May 27 1864"
 Ed5d36a40a4,name,"Attacks on the Bermuda Hundred lines, Va.","1st Conn Heavy Arty, Bermuda front, May 30 1864"
 Ee2f7865f2c,name,"Attacks on the Bermuda Hundred lines, Va.","1st Conn Heavy Arty, Bermuda front, May 31 1864"
+E11a3f652a5,event_type,action,"spot18 id52: DYER2 p642 'Oct. 8 Action, Salem'"
+E11a3f652a5,name,"Action at Salem, Miss.",spot18 id52: name follows Part II label
+E0e9aba12df,event_type,action,"spot18 id211: DYER2 p995 'Sept. 14-16 Action, Raccoon Ford, Rapidan Station'"
+E0e9aba12df,name,"Action at Raccoon Ford, Va.",spot18 id211: name follows Part II label
+E96e0da5bb9,event_type,passage,spot18 id2: DYER2 p616 'March 25 Passage of Vicksburg Battys U.S. Ram Switzerland'
+E96e0da5bb9,name,"Passage of Vicksburg Batteries, Miss.",spot18 id2: DYER2 p616
+E95c4b19766,event_type,engagement,"spot18 id161: DYER2 p1096 'July 11 Engagement, Camp Garnett, Rich Mountain'; p275 'Engm't'"
+E95c4b19766,name,"Engagement at Rich Mountain, W. Va.",spot18 id161: name follows Part II label
+E32a9bab88e,event_type,engagement,"spot18 id137: DYER2 p366 'April 2 Engagement, Selma'"
+E32a9bab88e,name,"Engagement at Selma, Ala.",spot18 id137: name follows Part II label

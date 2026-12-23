@@ -4,7 +4,7 @@ Writes <work>/spot/batch_*.json; verify them with spot_workflow.js, saving <work
 import csv, random, json, sys, os
 csv.field_size_limit(10**9)
 M, W = sys.argv[1], sys.argv[2]; PFX = sys.argv[3] if len(sys.argv) > 3 else ''; NB = int(sys.argv[4]) if len(sys.argv) > 4 else 8
-os.makedirs(os.path.join(W, 'spot'), exist_ok=True); random.seed(42)
+os.makedirs(os.path.join(W, 'spot'), exist_ok=True); random.seed(int(os.environ.get('SPOT_SEED','42')))
 def R(n): return list(csv.DictReader(open(os.path.join(M, n + '.csv'))))
 def has(r): return PFX in (r.get('sources') or '')
 U = {u['unit_id']: u['designation'] for u in R('units')}; E = {e['event_id']: e for e in R('events')}
