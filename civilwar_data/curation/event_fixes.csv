@@ -1747,9 +1747,9 @@ E8faaa154b0,state,VA,unit service context: preceding and following service items
 Ee47dda315e,state,NC,unit service context: preceding and following service items of every linked unit are in NC
 E5b52df7f60,state,WV,unit service context: preceding and following service items of every linked unit are in WV
 E91fe6b9441,locations,Le0f5e3a4d6,event in AL; off-state links: Florence [IL] -> same-name AL location
-Ef263944ea7,locations,L131fd639fc;L5c72e17cd7,event in AL; off-state links: Muddy Creek [FL] -> same-name AL location
-Ee65d810eda,locations,Ldcf8ee9684;L7a9453fed1;L34fea1ea48,event in AL; off-state links: Mt. Pleasant [NC] -> same-name AL location
-E6cc9ff7a75,locations,L480c078303;Lf0796b81ba;Ld9f80bb600;L0c7a3ed551;L7e582d2c27;Lf6ec89d24a,event in AR; off-state links: Leetown [WV] -> same-name AR location
+Ef263944ea7,locations,L131fd639fc,"no-state 'Muddy Creek' L5c72e17cd7 -> AL copy L131fd639fc: text names ""Muddy Creek, AL"""
+Ee65d810eda,locations,Ldcf8ee9684;L34fea1ea48,"no-state 'Mt. Pleasant' L7a9453fed1 -> AL copy Ldcf8ee9684: text names ""Mt. Pleasant, AL"""
+E6cc9ff7a75,locations,L480c078303;Lf0796b81ba;Ld9f80bb600;L0c7a3ed551,"no-state 'Pea Ridge' L7e582d2c27 -> AR copy L480c078303: linked event ""Battle of Bentonville, Ark."" is in AR"
 Ea98cc0b2af,locations,L00d9f5557f;L9f7f422a65,event in AR; off-state links: Kickapoo Bottom [MO] -> same-name AR location
 Ef591e7a2d8,locations,Lf7ed134805;L1310c52803;L197388c1d0,event in AR; off-state links: Waddell's Farm [MO] -> same-name AR location; Village Creek [MO] -> same-name AR location
 E39b4631d8c,locations,Ld4892d0595;Lfc2b3c0420;L005b9f9771;L73b1fafb9f;L00a0950f8d;L2324817649;L2541a320fa;L08cfa55b3f,event in AR; off-state links: Hill's Plantation [MO] -> same-name AR location; Cache River [MO] -> same-name AR location
@@ -1771,7 +1771,7 @@ E7c3e6f0884,locations,L586a26e90a;Laf8a130b9b,event in AR; off-state links: Okol
 E9ee39c0425,locations,L989642011c,event in AR; off-state links: Moscow [TN] -> same-name AR location
 Ee7a68e0934,locations,Lece9850268,event in AR; off-state links: Moro Bottom [LA] -> same-name AR location
 E120c8f7970,locations,L003bed4522;Lfeb302d5d6;L54c0f14a7e,event in AR; off-state links: drop Massard Prairie [VA]
-Ea58f9a687b,locations,Lf4407b6534;L913d5ce03f,event in FL; off-state links: Gainesville [VA] -> same-name FL location
+Ea58f9a687b,locations,Lf4407b6534,"no-state 'Gainesville' L913d5ce03f -> FL copy Lf4407b6534: text names ""Gainesville, FL"""
 Ed71ccdd7e5,locations,L6cbf07749a;L7dfda63758;Lfdc6fae1e3,event in FL; off-state links: Braddock's Farm [AL] -> same-name FL location
 E1336bc1632,locations,L0de7caff8f,event in GA; off-state links: Whitmarsh Island [SC] -> same-name GA location
 Eea7b744466,locations,L1cb15780e8;Lebcfb203f6;L54f2560ed7;L16195ccbc1,event in GA; off-state links: Tunnel Hill [TN] -> same-name GA location
@@ -1783,41 +1783,41 @@ E9b42fbc30d,locations,Lf08666a5ae;Lb2f4a73c82;L70e7164809;L5435c277f8,event in G
 E999ee6f3b7,locations,L49da8c34ca;L7f27820650,event in KS; off-state links: Baxter Springs [AR] -> same-name KS location
 E246bb1ec81,locations,L5812248b4a;L6f0f266300;L3c55d98d10;Lff94c8905f,event in KY; off-state links: Perryville [MD] -> same-name KY location
 E436901aba5,locations,L2394a3fdba;L961d71cc53,event in KY; off-state links: Lawrenceburg [TN] -> same-name KY location
-Eefa42000c4,locations,Lc9a6fcb444;L5c144eec14;Lc534b55bbf;Ld8de702ccd;L79d041f6e1,event in KY; off-state links: Monticello [AR] -> same-name KY location
+Eefa42000c4,locations,Lc9a6fcb444;L5c144eec14;Lc534b55bbf;L79d041f6e1,"no-state 'Rocky Gap' Ld8de702ccd -> KY copy L5c144eec14: text names ""Rocky Gap, KY"""
 E8016363ad6,locations,Lf3a8f5adaa,event in KY; off-state links: Wolf River [MS] -> same-name KY location
 E7cf0eca60f,locations,L0c171e9373,event in KY; off-state links: Frankfort [WV] -> same-name KY location
 E72ba4c78f0,locations,L83b3050716;L8ee3fbd934;L74a271a8f7,event in LA; off-state links: Georgia Landing [GA] -> same-name LA location
 E19d0a8a18b,locations,L58c9c42a60;Lf63dea5eef,"event in LA; off-state links: drop Steamer ""Cotton"" [GA]"
-E251454e8c3,locations,L03d6701b83;L82a00f28f4;L58c9c42a60;L1df02c3ed8;Lf63dea5eef;L1ef0119aa8;L8004fa35f8,"event in LA; off-state links: drop Fort Bisland, Bayou Teche [VA]; drop Fort Bisland, near Centreville [VA]; Centreville [VA] -> same-name LA location"
+E251454e8c3,locations,L03d6701b83;L82a00f28f4;L58c9c42a60;L1df02c3ed8;Lf63dea5eef;L8004fa35f8,"no-state 'Centreville' L1ef0119aa8 -> LA copy L1df02c3ed8: linked event ""Engagement at Fort Bisland, La."" is in LA"
 E4394d916cd,locations,Ldb988f548e;L98780f623a;L0768a68186;L24f5a36fd6,"event in LA; off-state links: drop Assaults on Fort Wagner, Morris Island [SC]"
 E54014c9fa1,locations,Ldb988f548e;L98780f623a;L0768a68186;L24f5a36fd6,"event in LA; off-state links: drop Assaults on Fort Wagner, Morris Island [SC]"
-E6c5ea67037,locations,L6910e93ed2;L8f5fc34c54,event in LA; off-state links: Richmond [VA] -> same-name LA location
+E6c5ea67037,locations,L6910e93ed2,"no-state 'Richmond' L8f5fc34c54 -> LA copy L6910e93ed2: text names ""Richmond, LA"""
 Efe3681ef3a,locations,L113220dcdd;L2400236ee0;L38bfdaf382;Lb37f2403db,event in MD; off-state links: drop Boonsboro [VA]; Williamsport [VA] -> same-name MD location
 Ebbda8450b7,locations,L2400236ee0;L113220dcdd;L0e1e57b259,event in MD; off-state links: drop Williamsburg [VA]
-E55007a2bd3,locations,Lbeb9913109;L05bd74c908;Lb4441c9a3d;L3e989bb9cc,event in MD; off-state links: Benevola or Beaver Creek [VA] -> same-name MD location
+E55007a2bd3,locations,Lbeb9913109;L05bd74c908;L3e989bb9cc,"no-state 'Beaver Creek' Lb4441c9a3d -> MD copy L05bd74c908: linked event ""Skirmish at Benevola, Md."" is in MD"
 E8e17f33603,locations,L315887a45b;L29afcc0b67;Lb484f50f40;L7610074efc,event in MD; off-state links: drop Boonesboro [AR]; drop Boonsboro [VA]
 Ef27816053c,locations,L47f27b8e3f;L113220dcdd;L751d1987fc;Lb37f2403db;L38bfdaf382,event in MD; off-state links: Jones' Cross Roads [MS] -> same-name MD location
 Ebf3fd8921c,locations,L113220dcdd;Lbad5b54f39,event in MD; off-state links: Williamsport [VA] -> same-name MD location
 Eb5ff0ebc1e,locations,Lb85371d862;Lc76c99b416;L38bfdaf382;L1f4c0e3c35,event in MD; off-state links: Falling Waters [WV] -> same-name MD location
 E064b39417f,locations,Lcd82a1ed3e,event in MD; off-state links: Maryland Heights [WV] -> same-name MD location
-E0bbc908dab,locations,L182f8338a5;L8eaa83b2fb,event in MS; off-state links: Booneville [MO] -> same-name MS location
+E0bbc908dab,locations,L182f8338a5,"no-state 'Booneville' L8eaa83b2fb -> MS copy L182f8338a5: text names ""Booneville, MS"""
 E7a75af501d,locations,Lc50d5728fb;Lf14af0623e;L98342afbfc;L8e9a093a49;Lb460838610;Lffb9b1f795,event in MS; off-state links: Waterford [VA] -> same-name MS location
 E0687a049d2,locations,L5a5fc8acb1,"event in VA; off-state links: drop Port Gibson [MS]; drop Thompson's Hill [MS]; drop Magnolia Hills [MS]; drop Anderson's Hill [MS]; drop Thompson's Hill, Port Gibson [LA]; drop Thompson's Plantation, or Port Gibson [LA]"
-E7f82cbf60a,locations,L2feb7ac419;L14ad8ab651,event in MS; off-state links: Jackson [TN] -> same-name MS location; Jackson [NC] -> same-name MS location
+E7f82cbf60a,locations,L2feb7ac419,"no-state 'Jackson' L14ad8ab651 -> MS copy L2feb7ac419: text names ""Jackson, MS"""
 E4454773032,locations,L3ddf62faa1;Lcaae092edb,event in MS; off-state links: Hill's Plantation [MO] -> same-name MS location
-E7970735f4a,locations,L2feb7ac419;L14ad8ab651,event in MS; off-state links: Jackson [NC] -> same-name MS location
+E7970735f4a,locations,L2feb7ac419,"no-state 'Jackson' L14ad8ab651 -> MS copy L2feb7ac419: text names ""Jackson, MS"""
 E74f41136e0,locations,L950294d951,event in MS; off-state links: Coldwater [TN] -> same-name MS location
 Ec14c33667c,locations,L0336314f58;Lcb76fa6430;L82c18b851e,"event in MS; off-state links: Ingraham's Mills, near Byhalia [TN] -> same-name MS location"
 Ed85ceb418c,locations,L9f00a3e377,event in MS; off-state links: Brownsville [TN] -> same-name MS location; Brownsville [AR] -> same-name MS location
 E9d444faa76,locations,L2feb7ac419;Le12c9121a3;L14ad8ab651,event in MS; off-state links: Jackson [TN] -> same-name MS location; Clinton [TN] -> same-name MS location; Clinton [MO] -> same-name MS location
 E5e37eaf40c,locations,La8b0a2667e;L8f83cc0056;Le4592a18a6,event in MS; off-state links: Chunky Station [LA] -> same-name MS location
-E10452ee7e0,locations,Lc78566fec6;L7d3715aecf;L591577e5f4,event in MS; off-state links: West Point [GA] -> same-name MS location
+E10452ee7e0,locations,Lc78566fec6;L591577e5f4,"no-state 'West Point' L7d3715aecf -> MS copy Lc78566fec6: text names ""West Point, MS"""
 E1d85d3167d,locations,Lfef320862a,event in MS; off-state links: Holly Springs [TN] -> same-name MS location
 E8711e5c56e,locations,L82c7853208;La79d5be91b;Lca12980943;L4f823fa05d;Ld080903344;Lad1569b700;L7768a7740b;L32e5d96904;Ldbe74d751e;Lfc7c88a3b0,event in MS; off-state links: Brice's Cross Roads [TN] -> same-name MS location
 E7ec0e7bb3c,locations,Ld2cceda6bb;L4ef7bf38ff;L2cb03db1b1;Ld4dd894f66;L4b17e1c179,"event in MS; off-state links: Harrisburg, near Tupelo [PA] -> same-name MS location"
 E817fe28a48,locations,L46a5a3146b,event in AR; off-state links: Hurricane Creek [MS] -> same-name AR location
 Eeab6618b8f,locations,Lb4a4073f5b;Lc769dc3175,event in MS; off-state links: Franklin Creek [LA] -> same-name MS location
-Ed09da1980c,locations,Lc769dc3175;L0405091008;Ld93faa2016,event in MS; off-state links: Franklin [TN] -> same-name MS location; Lexington [MO] -> same-name MS location; Franklin [LA] -> same-name MS location
+Ed09da1980c,locations,Lc769dc3175;Ld93faa2016,"no-state 'Franklin' L0405091008 -> MS copy Lc769dc3175: text names ""Franklin, MS"""
 E9ed01dc45d,locations,L407c961d60,event in MO; off-state links: Dallas [KY] -> same-name MO location
 E8041241e5a,locations,La3d3524e01;L99888bed29,event in MO; off-state links: Black River [LA] -> same-name MO location
 E5979ed4a01,locations,L3e3c97ad79,event in MO; off-state links: Morristown [TN] -> same-name MO location
@@ -1835,9 +1835,9 @@ E1f49f1b5cb,locations,L48dbb02dc3;Lc8328b8f39;L868f95ece8,event in MO; off-state
 Ece3c13f8bc,locations,L19ea3b0d45,event in MO; off-state links: Camden Point [KS] -> same-name MO location
 E54ad0da5ad,locations,L398ee1597f,event in MO; off-state links: Fredericksburg [KS] -> same-name MO location
 E0c3d5d8456,locations,L7c280f1283,event in MO; off-state links: Ozark [AR] -> same-name MO location
-E1acb64df9a,locations,L19ea3b0d45;L20699d988d;L5da00964e6,event in MO; off-state links: Camden Point [CO] -> same-name MO location
+E1acb64df9a,locations,L19ea3b0d45;L20699d988d;Le7a6a9c544,"no-state 'Union Mills' L5da00964e6 -> MO copy Le7a6a9c544: linked event ""Skirmish at Camden Point, Mo."" is in MO"
 Eff9ca1732f,locations,L75dfcf0788,event in MO; off-state links: Rutledge [TN] -> same-name MO location
-E6e23caf708,locations,L5ca62806ee;L629eb3dae7,event in MO; off-state links: Glasgow [KY] -> same-name MO location
+E6e23caf708,locations,L5ca62806ee,"no-state 'Glasgow' L629eb3dae7 -> MO copy L5ca62806ee: text names ""Glasgow, MO"""
 E220bacf890,locations,Le0dd02efa9,"event in NC; off-state links: drop Hamilton's Plantation [MS]; drop Grand Gulf [MS]; drop Hamilton's Plantation, near Grand Gulf [MS]"
 E2a3d1c1403,locations,L2f2e4fd8f7;La8dfaba405,event in NC; off-state links: Washington [DC] -> same-name NC location
 E551a97234c,locations,L2f2e4fd8f7;L799d956620,event in NC; off-state links: Washington [DC] -> same-name NC location; Little Washington [VA] -> same-name NC location
@@ -1845,19 +1845,19 @@ E9950281e28,locations,L6949f75811,event in NC; off-state links: Pasquotank [VA] 
 E719f46c37f,locations,Ldb7583bf42,event in NC; off-state links: Greenville [TN] -> same-name NC location; Greenville [AL] -> same-name NC location
 E5a4d803d87,locations,Ldb7583bf42,event in NC; off-state links: Greenville [TN] -> same-name NC location; Greenville [AL] -> same-name NC location
 E48de07cd74,locations,L724d82eb7d;L53c413947e,"event in NC; off-state links: drop Fort Anderson, Paducah [KY]"
-E68f39e03ac,locations,Lb2a55aa150;Labc2962a98;Ld839bdc61c,event in PA; off-state links: drop Monterey Pass [VA]; Monterey Gap [VA] -> same-name PA location
+E68f39e03ac,locations,Lb2a55aa150;Labc2962a98,"no-state 'Monterey' Ld839bdc61c -> PA copy Labc2962a98: linked event ""Action at Monterey Gap, Pa."" is in PA"
 E935394a889,locations,L00aa5e9a23;La923cedf2d;L54f6cf1503;Lf65590d5fc;Leffd6b9322;Lc1f031e936;L969835ac68;L79d102cfa0;L18fb1a5241;L1efacfad57;L5aabf2b3f1;L45f387630e;L9270339acd;L7e2e9dc79d;L202a186e8d,event in SC; off-state links: Frampton's Plantation [FL] -> same-name SC location
 E427523a25b,locations,L864c502560;L332eee1cce;L0fdb5016ad;Le5d828ff6a;L394b5d0d65,"event in SC; off-state links: Assaults on Fort Wagner, Morris Island [MO] -> same-name SC location"
 E1f1f3a6906,locations,L8aba5498d8;L21b6c2fb11,event in SC; off-state links: Columbia [TN] -> same-name SC location; Columbia [MS] -> same-name SC location; Columbia [GA] -> same-name SC location; Columbia [AL] -> same-name SC location
-Ef497f74bf8,locations,L3ef7e6b909;Ld839bdc61c,event in TN; off-state links: Monterey [PA] -> same-name TN location
+Ef497f74bf8,locations,L3ef7e6b909,"no-state 'Monterey' Ld839bdc61c -> TN copy L3ef7e6b909: text names ""Monterey, TN"""
 E7608747180,locations,L6932676613;L568f921995,event in TN; off-state links: Lebanon [KY] -> same-name TN location
 E7c2a957242,locations,L00782f7143,event in TN; off-state links: Decatur [AL] -> same-name TN location
-E457dcc56ac,locations,L876b3dfcc7;L27aa6e85bb;L2f539a2aa8;L6932676613;La9b1819299,event in TN; off-state links: Lebanon [KY] -> same-name TN location
+E457dcc56ac,locations,L876b3dfcc7;L27aa6e85bb;L6932676613;La9b1819299,"no-state 'Mill Creek' L2f539a2aa8 -> TN copy L27aa6e85bb: linked event ""Skirmish at Kimbrough's Mills, Tenn."" is in TN"
 Eff283beb40,locations,L1487fc9de2;L6475cb9f15;L7003d64299;L7dc9f0727b,event in TN; off-state links: Franklin Pike [VA] -> same-name TN location
 E5921249753,locations,Lcad5cc18ff,event in TN; off-state links: Lexington [MO] -> same-name TN location
 E1f0ec41f4a,locations,L3716c5be87;L8b87b10abf,event in TN; off-state links: Middleburg [VA] -> same-name TN location
-Ef9ba01731b,locations,L8d57f589d4;L3e9fce3b18;L02e4ec1994;Ld95ad50324;L628cff54bd,event in TN; off-state links: Jackson [MS] -> same-name TN location
-E5d3f527288,locations,L35ac206e71;L16bf97e04a,event in TN; off-state links: Jefferson [KY] -> same-name TN location
+Ef9ba01731b,locations,L8d57f589d4;L3e9fce3b18;L02e4ec1994;Ld95ad50324,"no-state 'Red Mound' L628cff54bd -> TN copy L02e4ec1994: linked event ""Engagement at Parker's Cross Roads, Tenn."" is in TN"
+E5d3f527288,locations,L35ac206e71,"no-state 'Jefferson' L16bf97e04a -> TN copy L35ac206e71: text names ""Jefferson, TN"""
 Ebcd7d9cbfa,locations,L23574ecd89,event in TN; off-state links: Woodbury [KY] -> same-name TN location
 Eff46bb36ac,locations,Ld724a41970,event in TN; off-state links: Auburn [VA] -> same-name TN location
 E4df155614f,locations,L3efa4ea1cc;L9b77d7f036;Lc1d2d76be7,event in TN; off-state links: Belmont [MO] -> same-name TN location
@@ -1873,47 +1873,47 @@ Ea7bfa71921,locations,L77c365782c;Ld434d1dcb8;L0c5b81b2a1,event in TN; off-state
 E2d50d38f7a,locations,Le1e1511e84,event in TN; off-state links: Kelly's Ford [VA] -> same-name TN location
 Ed1c0438256,locations,L7cf5426f1f;L8cc2b2d562;L12828e72e1,event in TN; off-state links: Pine Bluff [AR] -> same-name TN location
 Eb18672775e,locations,L45fa27d3f7;L8d5b804b9f,event in TN; off-state links: Campbellsville [AL] -> same-name TN location; Campbellsville [MS] -> same-name TN location
-E0775ebf3b5,locations,La1156e3653;L0405091008;L64f481ae8c,event in TN; off-state links: Franklin [LA] -> same-name TN location; Franklin [AL] -> same-name TN location; Franklin [MO] -> same-name TN location; Franklin [MS] -> same-name TN location
+E0775ebf3b5,locations,La1156e3653;L64f481ae8c,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
 E4846cbfc83,locations,L7382039095;Ld3684f7ef4;L9485d26f32;L85e730396e;L86474ef3aa;L338d13065d,event in VA; off-state links: Winchester [TN] -> same-name VA location; Winchester [KY] -> same-name VA location
 Ee45388cccb,locations,L2bda68e4af,event in VA; off-state links: Yorktown [PA] -> same-name VA location
-Eb91946cb2b,locations,La22e34bac5;L7d3715aecf,event in VA; off-state links: West Point [MS] -> same-name VA location
+Eb91946cb2b,locations,La22e34bac5,"no-state 'West Point' L7d3715aecf -> VA copy La22e34bac5: text names ""West Point, VA"""
 E1d8384f59c,locations,L7382039095;Lb2cb50453c;Ld3684f7ef4,event in VA; off-state links: Winchester [TN] -> same-name VA location
 E793779287d,locations,Lbda6bed066,event in VA; off-state links: Vienna [AL] -> same-name VA location
 E7be1f029bf,locations,L6c0a489f10;L7382039095;La123fb77e4;Le2af9b2d5e,event in VA; off-state links: Opequan Creek [WV] -> same-name VA location
 E2ba954cacb,locations,L7382039095;Ld3684f7ef4,event in VA; off-state links: Winchester [KY] -> same-name VA location
 E2627238325,locations,L9630f841a2,event in VA; off-state links: drop Perryville [KY]
 E9798c13e5e,locations,Laa9369e720,event in VA; off-state links: Smithfield [WV] -> same-name VA location
-E617e2284bd,locations,L472a62a2b9;L22b512b200;L7f5e3959fa,event in VA; off-state links: White's Ford [PA] -> same-name VA location
+E617e2284bd,locations,L472a62a2b9;L22b512b200;Le75bbf3ff5,"no-state 'White's Ford' L7f5e3959fa -> VA copy Le75bbf3ff5: text names ""White's Ford, VA"""
 E0537e37689,locations,L61e5cfb2fd;Ldc66fef58a;L6830e534d9;L573ecd4885;Le93cf802a1,event in VA; off-state links: Auburn [PA] -> same-name VA location
 E996ed68248,locations,L4409bb4b56,event in VA; off-state links: Germantown [TN] -> same-name VA location
 E4a0ca48fa1,locations,Lbda6bed066;Lbc7741057c;L093b2a8650;L5ca2678ea9,event in VA; off-state links: Vienna [AL] -> same-name VA location
-E1c780a6b37,locations,Laa9369e720;L36a22ca4a9,event in VA; off-state links: Smithfield [NC] -> same-name VA location
+E1c780a6b37,locations,Laa9369e720,"no-state 'Smithfield' L36a22ca4a9 -> VA copy Laa9369e720: text names ""Smithfield, VA"""
 Efe603d6c71,locations,L26f1664c0b;Lbcafa553d5;Ld0f96a4c3c;Lcd664cb139;L6faf38b11d,event in VA; off-state links: drop Gibson's and Wyerman 's [MS]; Wyerman's Mills [KY] -> same-name VA location
 E559702f1c1,locations,L7382039095;Ld3684f7ef4,event in VA; off-state links: Winchester [KY] -> same-name VA location
-E8812bb88f8,locations,L9ecc2ff8ba;Lc524ee4896;L4382f8cfb3,event in VA; off-state links: Middletown [PA] -> same-name VA location; New Market [PA] -> same-name VA location
+E8812bb88f8,locations,L9ecc2ff8ba;Lc524ee4896,"no-state 'Middletown' L4382f8cfb3 -> VA copy L9ecc2ff8ba: text names ""Middletown, VA"""
 E8e0737d477,locations,L6ec5b4466f;L85d9c59c2f;L8812ee3e07,event in VA; off-state links: Blackwater River [MO] -> same-name VA location
 E975fabd7b5,locations,L8a36c67edc;L5c09829df9;Lbdb42abebe;L2a11cb3013;Lc14a32a38b;L3d9bee96a2;Le899cfce98;L7098239b94,event in VA; off-state links: Ground Squirrel Church [PA] -> same-name VA location
-E31843f0a98,locations,Lc524ee4896;L71406b5359,event in VA; off-state links: New Market [PA] -> same-name VA location
+E31843f0a98,locations,Lc524ee4896,"no-state 'New Market' L71406b5359 -> VA copy Lc524ee4896: text names ""New Market, VA"""
 Eb46bcb2c7b,locations,L2028749c4c;L0522fba0d5;Ld73e0e71da;L2fcb7956f1;L928df91b3d;Ldd6a5abe13;L752d91a418,event in VA; off-state links: Hanovertown Ferry [PA] -> same-name VA location; Crump's Creek [PA] -> same-name VA location
 E140009a954,locations,Lc6805d12fe;L44a169fb37;L3f5606d284,event in VA; off-state links: Old Church [PA] -> same-name VA location; Mattadequin Creek [PA] -> same-name VA location
 E1a2d660c9d,locations,L66cdc5187c;L622f013528;Lb0ceb5f0f2;Ldd4912d04f;L300bfd4bd0,event in VA; off-state links: Piedmont [WV] -> same-name VA location
 E80471e7061,locations,L9f29868784,event in VA; off-state links: Lexington [MO] -> same-name VA location; Lexington [KY] -> same-name VA location
-Ecd13032fdf,locations,L5f5310e629;Lc14a32a38b;Lf45c7a45c6;L1fc1489e88;L8f5fc34c54;L5e08aa696d;La35d91076f,event in VA; off-state links: Petersburg [WV] -> same-name VA location
+Ecd13032fdf,locations,L5f5310e629;Lc14a32a38b;Lf45c7a45c6;La35d91076f,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: text names ""Richmond, VA"""
 E1b0f3a6193,locations,L5f5310e629;L1fc1489e88;Lf45c7a45c6;L570fcd883b;Ld524ec59a2;L91a73b49b0;La35d91076f;Lcde96f1fd3,event in VA; off-state links: Petersburg [WV] -> same-name VA location
 Ebf221034a0,locations,L55939babb1;L44d998b2f8;L148479aade;L222923c343;L7b25ad4749;L7382039095;Le4e7e053cc,"event in VA; off-state links: drop Tell Gate, near White Post [DC] Lc592aa1c94; drop Tell Gate, near White Post [MD] L6aa4beec59 [DYER2:p1047]"
 Ea3044eabd1,locations,L7382039095;L38a8b09f1e;Ld3684f7ef4,event in VA; off-state links: Winchester [AL] -> same-name VA location; Winchester [KY] -> same-name VA location
 E1a19abba24,locations,Le0629c0408;La53fba706c;L5fdf6e950c;L398382a09b;Lc26ac41629;L942be16277;La0389eb7dd;L5c09829df9;L6a6869d409,event in VA; off-state links: drop Six- Mile House [PA]
 E7f10bea6b7,locations,Lebfff8ef06;L7382039095;Ld3684f7ef4;Lc234963769;L6c0a489f10;L1b023a56cf;L860bf6ec7b;L53d3dff8eb,event in VA; off-state links: Opequan [DC] -> same-name VA location; Winchester [DC] -> same-name VA location; Opequan [MD] -> same-name VA location; Winchester [MD] -> same-name VA location; Winchester [AL] -> same-name VA location
 E730f890641,locations,L9dc82ec9ac;L120f39a27c;Lb7ef5afa21;L57f3578c9c;Lb85f82187a;Ld98286febb;L29670970a4;L4b383008cc;L707eb293ba;Ldc62d8bcfa;L26f50d4056;Lfd193d0c34;Lc8a70adb6d;L84d8722747,event in VA; off-state links: Pegram's Farm [KY] -> same-name VA location
-E5aef6c48ba,locations,Ld9dc9bdb0c;L9ecc2ff8ba;L93990f7874;La2ab03e3fe;L39ce7b6075,event in VA; off-state links: Cedar Creek [DC] -> same-name VA location
-E65419b841e,locations,Lfe360b4bdc;L9adb409229,event in VA; off-state links: Marion [TN] -> same-name VA location
+E5aef6c48ba,locations,Ld9dc9bdb0c;L9ecc2ff8ba;L93990f7874;L39ce7b6075,"no-state 'Cedar Creek' La2ab03e3fe -> VA copy Ld9dc9bdb0c: text names ""Cedar Creek, VA"""
+E65419b841e,locations,Lfe360b4bdc,"no-state 'Marion' L9adb409229 -> VA copy Lfe360b4bdc: text names ""Marion, VA"""
 Ed5a005b86c,locations,L39a88c5f96,event in VA; off-state links: South Quay [NC] -> same-name VA location
 Ea0605e4bc2,locations,L46dbd1e160;Lf45c7a45c6;Lacf8dfab39;L9dc82ec9ac;L5f5310e629;Lde2369fefc,event in VA; off-state links: drop Fort Stealman [KY] La6568a1b37 [DYER2:p1069]
 E282f22c720,locations,L99586ab829;Lf335174cfb;L3f5f2d9e53;L6cd97db6b7;Lef5fbbb1f4;L3e1e38b95c;Lc7f77d3acf;L37d9fe4ed7;L1a96c4c553;La3ead479fb;L485826df7c;L0d1b8aa526,event in VA; off-state links: drop Junction [PA]; drop Quaker [PA]; Boydton Roads [PA] -> same-name VA location
 Efd7cc5eb6d,locations,L5f5310e629;Ldcfd249c51;Lafdb69c7b4;Lf45c7a45c6;Lc14a32a38b;L2a7b3a4c75;Lf07ad8b4d6;L0da9b559b9;L1a96c4c553;L78cb06b642;L13adcb01cd;L4e04414e15;L1fc1489e88;Lb0753613ae;L4f2f119c35;L16d84887ad,event in VA; off-state links: Petersburg [WV] -> same-name VA location; drop Baldwin [FL]; drop Fort Gregg [SC]
 Edc2b217694,locations,L98f5294b47;L22e38321c0,event in WV; off-state links: Laurel Hill [VA] -> same-name WV location
 Ef819c6ae43,locations,L1c85fed6d2,event in WV; off-state links: drop Hurricane Creek [MS]
-E0cfb410cd1,locations,L4deed8d001;L62a17a93ba,event in WV; off-state links: Fayetteville [VA] -> same-name WV location
+E0cfb410cd1,locations,L4deed8d001,"no-state 'Fayetteville' L62a17a93ba -> WV copy L4deed8d001: text names ""Fayetteville, WV"""
 E7bf3dbf9af,locations,L297db956e2;Lf0e6e33f43;L26eec6254a,event in WV; off-state links: Springfield [MO] -> same-name WV location
 E43f08a465d,locations,Ld13a5f08cb,event in WV; off-state links: drop Oldtown [AR]
 E4216874a6b,locations,L67f62b131d;L65fad5e052,event in WV; off-state links: Shepherdstown [MD] -> same-name WV location; drop Shephardstown [DC]
@@ -1925,7 +1925,7 @@ E21606f05d0,locations,L4e8c3d57af;L50fd6eac91;L8547a740f3;L87223d4ee8;L5fc0c20e2
 E42cac61351,locations,L90d5bc3d0a;L3e4794ae02;L09059a4375;L933f9b9d01;L5a2b25983f;L40266c1ebd;Lba7acccf10;La0c69286d7,event in DC; off-state links: Fort Stevens [VA] -> same-name DC location; Washington [NC] -> same-name DC location; Fort Stevens [PA] -> same-name DC location
 E3d4cc01b0a,locations,L11893f5e70,event in OH; off-state links: Lawrenceburg [IN] -> same-name OH location
 E6c6c007242,locations,L03cbad2c77,event in MO; off-state links: Albany [KY] -> same-name MO location
-Ed30352a47a,locations,L7f732a247d;La56b330150,event in LA; off-state links: Alexandria [MS] -> same-name LA location
+Ed30352a47a,locations,L7f732a247d,"no-state 'Alexandria' La56b330150 -> LA copy L7f732a247d: text names ""Alexandria, LA"""
 E31eaa1eeab,locations,L5fc54d9e0d,event in MD; off-state links: Altamont [WV] -> same-name MD location
 Ef5210eac45,locations,L4cddc2c298,event in VA; off-state links: Arlington Mills [DC] -> same-name VA location
 E0f34b07963,locations,L7938ae6fdc,event in LA; off-state links: Ashton [AR] -> same-name LA location
@@ -1950,8 +1950,8 @@ Ecb216d1c7c,locations,La65ebdc470,event in MO; off-state links: drop Brown's Fer
 E70a33ad910,locations,Lb75fc95b2b;L7797b2f9e6;L02a9591fa9,event in MS; off-state links: Bolivar [TN] -> same-name MS location
 Ec97dda9fdc,locations,Lb75fc95b2b;L7797b2f9e6,event in MS; off-state links: Bolivar [TN] -> same-name MS location
 E29848627f6,locations,L8b87b10abf;L3716c5be87,event in TN; off-state links: Middleburg [VA] -> same-name TN location
-E8a026d71bb,locations,L182f8338a5;L8eaa83b2fb;L21b2cae5e6,event in MS; off-state links: Booneville [MO] -> same-name MS location
-Ea05e7a11c3,locations,Ldf4a2ef59d;L8eaa83b2fb,event in MO; off-state links: Booneville [AR] -> same-name MO location
+E8a026d71bb,locations,L182f8338a5;L21b2cae5e6,"no-state 'Booneville' L8eaa83b2fb -> MS copy L182f8338a5: text names ""Booneville, MS"""
+Ea05e7a11c3,locations,Ldf4a2ef59d,"no-state 'Booneville' L8eaa83b2fb -> MO copy Ldf4a2ef59d: text names ""Booneville, MO"""
 E6b9a4434db,locations,Lfdd10b4cea;L3db98bb12d,event in VA; off-state links: Bowling Green [KY] -> same-name VA location
 E65e8e4a791,locations,L23d1374d69,event in MS; off-state links: Brandon [TN] -> same-name MS location
 E8b1bbbf10c,locations,L7a45a64858;L10393e60e8;L944c9af135,event in TX; off-state links: drop Participated [AL]
@@ -1970,9 +1970,9 @@ Ee30960db47,locations,L10fe42d89b;Lee590e806b,event in WV; off-state links: Bull
 Ef87da870eb,locations,L576cb0e3c3;L40ffc689cd,event in AL; off-state links: Glendale [MS] -> same-name AL location; Burnsville [MS] -> same-name AL location
 Ec556075f6d,locations,L82c18b851e;L73fa70880f,event in MS; off-state links: Forked Deer Creek [TN] -> same-name MS location
 Ed1af97ccce,locations,L3ecc86211b,event in WV; off-state links: Cacapon Bridge [MD] -> same-name WV location
-Ee58900607f,locations,L70b96fb1ec;L8eaa83b2fb;L45843b0c51;L09b860c9ef,event in MO; off-state links: Russellville [TN] -> same-name MO location
+Ee58900607f,locations,L70b96fb1ec;Ldf4a2ef59d;L45843b0c51;L09b860c9ef,"no-state 'Booneville' L8eaa83b2fb -> MO copy Ldf4a2ef59d: linked event ""Skirmish at California, Mo."" is in MO"
 E8dcd59c00d,locations,Lb1d46b4d2c;L4ef7bf38ff;Lf373293bbc;L2cb03db1b1,"event in MS; off-state links: Harrisburg, near Tupelo [PA] -> same-name MS location"
-Efec632f39d,locations,Lab36d8cdfe;L74a593c99a,event in SC; off-state links: Camden [AR] -> same-name SC location
+Efec632f39d,locations,Lab36d8cdfe,"no-state 'Camden' L74a593c99a -> SC copy Lab36d8cdfe: text names ""Camden, SC"""
 Ea66322f4ac,locations,Lde9969afe6;Lb974e50b8f;L5eb4956d9e;L65325a8df7;La06367f622;L0c449cee77;Lae22ef7c50;L27ec20057a,event in WV; off-state links: drop Buffalo Mountain [AR]
 E5b35bc4cac,locations,L073577ce5d,event in GA; off-state links: drop Opelika [TN] Ld2b0e7da0b [DYER2:p441]
 E10500b9830,locations,Le7e9e08662;La3ab03214b,event in MO; off-state links: Cane Creek [AL] -> same-name MO location
@@ -1987,30 +1987,30 @@ E41ad50f643,locations,L3ebe5073f6;Ld2f08e2704,event in VA; off-state links: Ceda
 E072dd19a04,locations,L9dd8e26ef9;L91307b2e10;L31e6bb57e8,event in MO; off-state links: drop North Missouri Railroad [AR] L81da380c73 [DYER2:p101]
 Ebf9bbd5f95,locations,Le8f2d2550e,event in TN; off-state links: Centreville [GA] -> same-name TN location
 Ee0f3e59af2,locations,Lb853562dcb;L8ffdf99807;L8af7219886;L40b37135d1;L2bf5b16704;L1338db81f7;L62a2d3683e;L3598a2c53a;L1329175b80;L0211745136;L59b57db613;La83440afd5;L241b671bad,event in VA; off-state links: Glendale [MD] -> same-name VA location
-Ecfb32a02be,locations,L77c365782c;Ld134385510;L0839d583e5;Ld9c0c30280,event in TN; off-state links: Charleston [SC] -> same-name TN location; Charleston [GA] -> same-name TN location; Charleston [PA] -> same-name TN location
-E2aa8403ef5,locations,Lf35527dae1;Ld134385510;L052927af31,event in WV; off-state links: Charleston [VA] -> same-name WV location
+Ecfb32a02be,locations,L77c365782c;L0839d583e5,"no-state 'Charleston' Ld134385510 -> TN copy L77c365782c: text names ""Charleston, TN"""
+E2aa8403ef5,locations,Lf35527dae1;L052927af31,"no-state 'Charleston' Ld134385510 -> WV copy L052927af31: linked event ""Skirmish at Charlestown, W. Va."" is in WV"
 E62bf36fcbe,locations,L9da43de72b;Led08b1fa1d;L7b731e5ef7;L2f3328f568;L1a9e1ebcf8;La89600b90a;L996a36734d,event in MO; off-state links: drop Charlot Prairie [OK] L3fb5d837cc [DYER2:p105]
 Ebbd09eaf33,locations,L8a538da56a;Lb4441c9a3d,event in VA; off-state links: drop Benevola [MD]
 Ef70e022c97,locations,L3ca708866e,event in MS; off-state links: Chickasawba Bridge [TN] -> same-name MS location
 E02cf360abd,locations,L8a5ccea0a5,event in TN; off-state links: Clark's Creek Church [MS] -> same-name TN location
 E72e36dcf8e,locations,L589e84cdcb;L50189dccbd;L6514b6bd22,event in TN; off-state links: Clarksville [AR] -> same-name TN location
 E5992dbaeb4,locations,La2e17ec59e;L0771be3587;Lcbb71c0a95,event in GA; off-state links: Clear Creek [MO] -> same-name GA location; Newnan [TN] -> same-name GA location; Clear Creek [TN] -> same-name GA location
-E2f0a50c10d,locations,Le12c9121a3;L5a85d87e4c,event in MS; off-state links: Clinton [MO] -> same-name MS location
-E760312d8a5,locations,Le12c9121a3;L5a85d87e4c,event in MS; off-state links: Clinton [AR] -> same-name MS location; drop Smithfield [MD]; Clinton [LA] -> same-name MS location; Clinton [GA] -> same-name MS location
+E2f0a50c10d,locations,Le12c9121a3,"no-state 'Clinton' L5a85d87e4c -> MS copy Le12c9121a3: text names ""Clinton, MS"""
+E760312d8a5,locations,Le12c9121a3,"no-state 'Clinton' L5a85d87e4c -> MS copy Le12c9121a3: text names ""Clinton, MS"""
 E887590ff5b,locations,L08566f1fcf,event in AR; off-state links: Columbia [MS] -> same-name AR location
-E18f282c40d,locations,Lf5dc563411;L21b6c2fb11,event in MO; off-state links: Columbia [AR] -> same-name MO location; Columbia [TN] -> same-name MO location
-E14127589f3,locations,Lfa292cfa12;L73e1be90e4;L14cb71184b;L3e12ad4b5c;L21b6c2fb11;L8f884e43ab,event in TN; off-state links: Columbia [GA] -> same-name TN location; Columbia [AL] -> same-name TN location
+E18f282c40d,locations,Lf5dc563411,"no-state 'Columbia' L21b6c2fb11 -> MO copy Lf5dc563411: text names ""Columbia, MO"""
+E14127589f3,locations,Lfa292cfa12;L73e1be90e4;L14cb71184b,"no-state 'Columbia' L21b6c2fb11 -> TN copy Lfa292cfa12: text names ""Columbia, TN"""
 E54379c7353,locations,La9dcc2e5ca,event in KY; off-state links: Columbus [MO] -> same-name KY location
 Ecd307286af,locations,L65305df5a5,event in AL; off-state links: Coosa River [TN] -> same-name AL location
 E8b482bd29a,locations,Lbdaa96fed5,event in GA; off-state links: Coosa River [AL] -> same-name GA location
 E3a36e90979,locations,L39c63526e4,event in GA; off-state links: Coreysville [AL] -> same-name GA location
 E7155e6ec44,locations,L7c0636c671;Le494a5d11d,event in MS; off-state links: Glendale [VA] -> same-name MS location
-E6dc62e6657,locations,Le494a5d11d;L8eaa83b2fb;L182f8338a5;L116c6c4157,event in MS; off-state links: Booneville [MO] -> same-name MS location
+E6dc62e6657,locations,Le494a5d11d;L182f8338a5,"no-state 'Booneville' L8eaa83b2fb -> MS copy L182f8338a5: linked event ""Occupation of Corinth, Miss."" is in MS"
 E4031f9a62d,locations,Lfc16429bf2,event in MS; off-state links: Corinth Road [TN] -> same-name MS location
 E03ad9ec999,locations,L5f7c241f23,event in TN; off-state links: Cotton Grove [MS] -> same-name TN location
 E8ccf3b766a,locations,L201dda8d06;L1288eb6cb8;L7c175f1b3a;Lea3ac24a16;Lbb492fdb8c;Ld83c5f8872;Lc1872fa534;L9716832df3;La6c96258d2;Lf04a3cc2c8;L789e1f7b86,event in VA; off-state links: drop Cove Gap [WV]
 Edd93786e53,locations,L3f38cd7a52,event in GA; off-state links: Cove Springs [AL] -> same-name GA location
-Efd10b65f8e,locations,L0ee97676a5;Le2346d1d49,event in GA; off-state links: drop Oxford [MS] L67ff3ae991 [DYER2:p118]
+Efd10b65f8e,locations,L0ee97676a5,"no-state 'Covington' Le2346d1d49 -> GA copy L0ee97676a5: text names ""Covington, GA"""
 E6194726e0e,locations,L4f23c8c881;L28c0f2926f;Lcd4f9ebfae,event in CA; off-state links: Cutterback's House [AZ] -> same-name CA location; Van Dusen Creek [AZ] -> same-name CA location
 Ee50790ede3,locations,Leab448542f,event in LA; off-state links: Cypress Creek [AR] -> same-name LA location
 E4cfe575b6a,locations,Lff6020eb45;L6f23be1a22,event in TN; off-state links: Cypress Creek Bridge [MS] -> same-name TN location
@@ -2026,15 +2026,15 @@ Ec9a94f6d78,locations,Lc26c13373d;Lb62c0bbb17;Lbd9d6e2bd2,event in GA; off-state
 E0b86a12338,locations,L4485c9098a;L3519cd9e05;Le4ac60990e;L13958e0b62;L0b32499afa;Lae12ca0349;L8734c7eeaf;L61ee52cb0f;L946ff89168;L10aca6e333;L05a2d72085;Lb853562dcb;L8d006821d0;L79d470b9b2;Lbfe29f0b5e;L6ed5e904e4;L0c239643f1;L62a2d3683e;Lf1187a27e3;Ldbf71e184c;L98a02aa8aa;L308536e35a;L6f54e1bf2b;L3a740f7100,event in VA; off-state links: Strawberry Plains [TN] -> same-name VA location
 E9077772591,locations,L4c8ddb5ac0;L971c51049c;Lf796e17395;Le0b19c974b,event in MS; off-state links: Hatchie Bottom [TN] -> same-name MS location; Denmark [TN] -> same-name MS location
 E95d9e0e664,locations,L1acd5fadb4;Le161d7c4a0;La3cc10c94a;L815945cd13;L0a19a5d787;Leed0a32097;L39e33b0130,event in AL; off-state links: Dickson [MS] -> same-name AL location
-E2390f96924,locations,Lf2ffb97bc9;Lf2cd88c9ce,event in MO; off-state links: Dover [AR] -> same-name MO location
-Ea4d1935614,locations,L8599be4b53;Lf2cd88c9ce,event in VA; off-state links: Dover [NH] -> same-name VA location
+E2390f96924,locations,Lf2ffb97bc9,"no-state 'Dover' Lf2cd88c9ce -> MO copy Lf2ffb97bc9: text names ""Dover, MO"""
+Ea4d1935614,locations,L8599be4b53,"no-state 'Dover' Lf2cd88c9ce -> VA copy L8599be4b53: text names ""Dover, VA"""
 Ebfe1b972ab,locations,Le8b78b3142,event in MD; off-state links: Downsville [VA] -> same-name MD location
 Ea36ba3a815,locations,Le17f68929e;L88b93116af;Lfa188087b3,event in TN; off-state links: Pilot Knob [MO] -> same-name TN location
 Ef5afbdc926,locations,L09dba43ebc,event in TN; off-state links: Dresden [MS] -> same-name TN location
 E339d022bc5,locations,L6dab6cffd9,event in TN; off-state links: Duck River Island [MS] -> same-name TN location
 E878c7d1073,locations,L8e97fd7e41;L501df429ce;Leba9955582;Lba9d80f768;L55cc6b350d;L204ddbee53,event in AL; off-state links: Blountsville [TN] -> same-name AL location
 Edd760119c4,locations,L1d93f7e643,event in TN; off-state links: Eastport [MS] -> same-name TN location
-E8e87bb412a,locations,Lf240f0f7f6;Lbcbd8b2b3d;L74d607e60a;Lb943ed74f0;Lbe5648c776;Lb86f0405da;Lcfc0c9c0ac,event in AL; off-state links: Ebenezer Church [GA] -> same-name AL location; Maysville [TN] -> same-name AL location; Maplesville [GA] -> same-name AL location
+E8e87bb412a,locations,Lf240f0f7f6;Lbcbd8b2b3d;L74d607e60a;Lb943ed74f0;Lbe5648c776;Lcfc0c9c0ac,"no-state 'Maysville' Lb86f0405da -> AL copy L74d607e60a: linked event ""Action at Ebenezer Church, Ala."" is in AL"
 E62fbf623b2,locations,L2a12768cc8,event in GA; off-state links: Edenton [VA] -> same-name GA location
 Ef39a689aca,locations,L912989c639,event in VA; off-state links: Edenton Road [NC] -> same-name VA location
 Edf9bbbe689,locations,L912989c639;Lc6425b954d;Ldbe5a92566,event in VA; off-state links: Edenton Road [NC] -> same-name VA location
@@ -2072,8 +2072,8 @@ E0eec152613,locations,L864c502560;L332eee1cce;L0fdb5016ad;Le5d828ff6a;L394b5d0d6
 Ef0497f4dd5,locations,L6c8280d644,event in TN; off-state links: Fouche Springs [AL] -> same-name TN location
 E45dc51360f,locations,L0c171e9373,event in KY; off-state links: Frankfort [WV] -> same-name KY location
 E54e3d2aadb,locations,L0c171e9373,event in KY; off-state links: Frankfort [WV] -> same-name KY location
-Edade2416b5,locations,L62a5f5fe7d;L0405091008,event in WV; off-state links: Franklin [MS] -> same-name WV location; Franklin [LA] -> same-name WV location
-E72ef984f0d,locations,L62a5f5fe7d;L0405091008,event in WV; off-state links: Franklin [VA] -> same-name WV location
+Edade2416b5,locations,L62a5f5fe7d,"no-state 'Franklin' L0405091008 -> WV copy L62a5f5fe7d: text names ""Franklin, WV"""
+E72ef984f0d,locations,L62a5f5fe7d,"no-state 'Franklin' L0405091008 -> WV copy L62a5f5fe7d: text names ""Franklin, WV"""
 Ec78c612e69,locations,L398ee1597f,event in MO; off-state links: Fredericksburg [KS] -> same-name MO location
 Ea76ced3ef3,locations,L398ee1597f,event in MO; off-state links: Fredericksburg [VA] -> same-name MO location
 Ee0de1767cf,locations,Lf0e5d85a36;Ld195a670f9;Lca4f081831,event in VA; off-state links: drop Buckland's Mill [PA]
@@ -2086,7 +2086,7 @@ Eff189a3d99,locations,L5c499d2753,event in LA; off-state links: Goodrich Landing
 Ec2d3fff818,locations,L0b2484c7c5,event in AL; off-state links: Goshen [GA] -> same-name AL location
 Edf7962397c,locations,L2046c92491;L0d07760528,event in AR; off-state links: Grand Lake [LA] -> same-name AR location
 E47056e96c8,locations,L5060448807,event in MO; off-state links: Grand Prairie [AR] -> same-name MO location
-E156c29d3a6,locations,L19161fc562;L9f1e9e2ac6,event in KY; off-state links: Greenville [MS] -> same-name KY location; Greenville [TN] -> same-name KY location
+E156c29d3a6,locations,L19161fc562,"no-state 'Greenville' L9f1e9e2ac6 -> KY copy L19161fc562: text names ""Greenville, KY"""
 E4d203798e7,locations,L9169008a9d,event in MS; off-state links: Greenville [LA] -> same-name MS location
 E6084e18a66,locations,L9169008a9d,event in MS; off-state links: Greenville [LA] -> same-name MS location
 E4c836cc95b,locations,L60786b52e9;La7a5acfce5,event in MS; off-state links: Hall's Ferry [LA] -> same-name MS location
@@ -2096,24 +2096,24 @@ Eec66007451,locations,L8a701d7c58,event in VA; off-state links: Harrison's Landi
 E3d73bbf0a4,locations,L8a701d7c58,event in VA; off-state links: Harrison's Landing [AR] -> same-name VA location
 E008fc14d82,locations,L779c03d48b;L3227f54fc5;L76eca55ca8;Ldbc94d4e31;Ld2f2a71561;Lc9db89638f,event in VA; off-state links: Aenon Church [PA] -> same-name VA location
 E55e80df539,locations,L4937806583,event in WV; off-state links: Hedgesville [PA] -> same-name WV location
-Ebd57d1e8e0,locations,Ldf96869dbb;Lf28d7913ee;L2a88dadd77;L5452e43f61;L9133d53974,event in GA; off-state links: drop Hillsboro [AL] Lc5eb00cd10 [DYER2:p15]
-E4a0632e414,locations,L6fafdbe569;L2a88dadd77,event in MS; off-state links: drop Hillsboro [AL] Lc5eb00cd10 [DYER2:p177]
+Ebd57d1e8e0,locations,Ldf96869dbb;Lf28d7913ee;L5452e43f61;L9133d53974,"no-state 'Hillsborough' L2a88dadd77 -> GA copy Ldf96869dbb: text names ""Hillsborough, GA"""
+E4a0632e414,locations,L6fafdbe569,"no-state 'Hillsborough' L2a88dadd77 -> MS copy L6fafdbe569: text names ""Hillsborough, MS"""
 Edb5eedbc78,locations,Lde6310798e;L51b3dd109f;L9749e2197b;L646b5174dc,event in NC; off-state links: Howard's Gap [VA] -> same-name NC location; Blue Ridge Mountains [VA] -> same-name NC location
 E5f05098c8e,locations,L0c7be1cc85,event in AR; off-state links: Huntersville [WV] -> same-name AR location
 Eb3191d940d,locations,Laa2c2dd764,event in AR; off-state links: Huntsville [MO] -> same-name AR location
 Eff82d3f1f7,locations,Laa2c2dd764;L631ecfb5cf,event in AR; off-state links: Huntsville [AL] -> same-name AR location
-E92ba36728b,locations,Lf5557d47e9;Lea78c856c8,event in MO; off-state links: Huntsville [AR] -> same-name MO location
+E92ba36728b,locations,Lf5557d47e9,"no-state 'Huntsville' Lea78c856c8 -> MO copy Lf5557d47e9: text names ""Huntsville, MO"""
 E655ee78617,locations,L3f98c39835;L67ff3ae991,event in MS; off-state links: Hurricane Creek [AR] -> same-name MS location
 Eddbcb042d6,locations,L3f98c39835,event in MS; off-state links: Hurricane Creek [AR] -> same-name MS location
 E35545062f6,locations,L3f98c39835,event in MS; off-state links: Hurricane Creek [AR] -> same-name MS location
 E1bd8e003b0,locations,L3f98c39835,event in MS; off-state links: Hurricane Creek [AR] -> same-name MS location
 E2588f13526,locations,L33737f4d4f,event in MS; off-state links: Independence [MO] -> same-name MS location
 Eb3881d4731,locations,Lf1f5ef6da0,event in TN; off-state links: Jack's Creek [AL] -> same-name TN location
-Ed0da4363f9,locations,L13c809e626;L14ad8ab651,event in AR; off-state links: Jackson [MO] -> same-name AR location
-E79e49bd806,locations,L2feb7ac419;L14ad8ab651;L5a85d87e4c,event in MS; off-state links: Jackson [LA] -> same-name MS location
+Ed0da4363f9,locations,L13c809e626,"no-state 'Jackson' L14ad8ab651 -> AR copy L13c809e626: text names ""Jackson, AR"""
+E79e49bd806,locations,L2feb7ac419;Le12c9121a3,"no-state 'Jackson' L14ad8ab651 -> MS copy L2feb7ac419: text names ""Jackson, MS""; no-state 'Clinton' L5a85d87e4c -> MS copy Le12c9121a3: linked event ""Engagement at Jackson, Miss."" is in MS"
 Eb7dffdc0d1,locations,L9634d49e6d,event in MO; off-state links: Jackson [MS] -> same-name MO location
-Ed8b2ea784a,locations,Lafab965b48;L14ad8ab651,event in NC; off-state links: Jackson [VA] -> same-name NC location
-Eee3491e2ad,locations,L3e9fce3b18;L14ad8ab651,event in TN; off-state links: Jackson [MS] -> same-name TN location
+Ed8b2ea784a,locations,Lafab965b48,"no-state 'Jackson' L14ad8ab651 -> NC copy Lafab965b48: text names ""Jackson, NC"""
+Eee3491e2ad,locations,L3e9fce3b18,"no-state 'Jackson' L14ad8ab651 -> TN copy L3e9fce3b18: text names ""Jackson, TN"""
 Ebb8c321425,locations,L0b4c488116;L6697e16dcd;L65742bf1d5,event in GA; off-state links: drop Jones' Bridge [VA]; Ogeechee River [AL] -> same-name GA location
 E5170b530b1,locations,L3284fa1a3e,event in KY; off-state links: Johnson County [MO] -> same-name KY location
 E8777e05b39,locations,L873311ccfd;Lfbee8d6a94,event in TN; off-state links: Jonesboro [GA] -> same-name TN location
@@ -2123,9 +2123,9 @@ Ee12eab540d,locations,L47f27b8e3f,event in MD; off-state links: Jones' Cross Roa
 E75e41f4f95,locations,L47f27b8e3f;Lb37f2403db;L751d1987fc,event in MD; off-state links: Jones' Cross Roads [MS] -> same-name MD location
 Ead1e586069,locations,Le1e1511e84;Lb1b6208dfd,event in TN; off-state links: Kelly's Ford [VA] -> same-name TN location
 E7152b0a1f2,locations,Lbc9ff176a1,event in KY; off-state links: Kettle Creek [TN] -> same-name KY location
-Edc37218479,locations,L63f9fac06e;L892c5bcf0f;L53a55139ab,event in GA; off-state links: Kingston [KY] -> same-name GA location; Near Kingston [AL] -> same-name GA location
-E095dd865fb,locations,L47d8d8c9fc;L892c5bcf0f;Lb94a4c996e,event in TN; off-state links: Kingston [GA] -> same-name TN location; Kingston [KY] -> same-name TN location
-Ef042773064,locations,L47d8d8c9fc;L892c5bcf0f,event in TN; off-state links: Kingston [KY] -> same-name TN location; Kingston [GA] -> same-name TN location
+Edc37218479,locations,L63f9fac06e;L53a55139ab,"no-state 'Kingston' L892c5bcf0f -> GA copy L63f9fac06e: text names ""Kingston, GA"""
+E095dd865fb,locations,L47d8d8c9fc;Lb94a4c996e,"no-state 'Kingston' L892c5bcf0f -> TN copy L47d8d8c9fc: text names ""Kingston, TN"""
+Ef042773064,locations,L47d8d8c9fc,"no-state 'Kingston' L892c5bcf0f -> TN copy L47d8d8c9fc: text names ""Kingston, TN"""
 E8d431891db,locations,L5ec17afefa;Le79b2001e8,event in SC; off-state links: Kirk's Bluff [GA] -> same-name SC location
 E0ef320aa5b,locations,L534788fd7a;La67546f070;L51443b8da8,event in TN; off-state links: Ripley [MS] -> same-name TN location
 E1b0cd385aa,locations,La8d9cc3045;L8024d0c52e;L1092cfd727;L10e7d8bb4f;L59918c5db1,event in KY; off-state links: Lancaster [OH] -> same-name KY location; Paint Lick Bridge [OH] -> same-name KY location
@@ -2169,11 +2169,11 @@ E5f7625cd6d,locations,Le054ee7a3c,event in MO; off-state links: Martinsburg [WV]
 E9c3f761b76,locations,Lc9bfdc2a73,event in WV; off-state links: Martinsburg [MD] -> same-name WV location
 E307c81401f,locations,Lc9bfdc2a73,event in WV; off-state links: Martinsburg [MD] -> same-name WV location
 Ef6660321b1,locations,Lc9bfdc2a73,event in WV; off-state links: Martinsburg [MD] -> same-name WV location
-E0a9cf1b1b9,locations,L0462230382;L80bbbc717c;L9adb409229;La43158ecf2,event in TN; off-state links: Memphis [AR] -> same-name TN location
+E0a9cf1b1b9,locations,L0462230382;L80bbbc717c;Lae4877b567;La43158ecf2,"no-state 'Marion' L9adb409229 -> TN copy Lae4877b567: linked event ""Expedition from Memphis, Tenn."" is in TN"
 Eb8d6481af7,locations,Le623b62f0f;Lea68956e32;Lb9e23d9bca,event in AR; off-state links: Bayou Boeuf [LA] -> same-name AR location
 Ee290611ef3,locations,L8c840742fd;L2ac76dbe83;L61df4c8693,event in TN; off-state links: drop Merriweather Ferry [AR]
 E07e0de0b4f,locations,Lad7bdafaf3,event in AR; off-state links: Middletown [MO] -> same-name AR location
-E6a6ef23595,locations,L8500f75d58;L4382f8cfb3,event in MS; off-state links: Middletown [TN] -> same-name MS location
+E6a6ef23595,locations,L8500f75d58,"no-state 'Middletown' L4382f8cfb3 -> MS copy L8500f75d58: text names ""Middletown, MS"""
 E79459b1b60,locations,Le34878c1ac,event in AL; off-state links: Montevallo [GA] -> same-name AL location
 E4edd14bbba,locations,Le34878c1ac,event in AL; off-state links: Montevallo [MO] -> same-name AL location; Montevallo [GA] -> same-name AL location
 E017a9f7c58,locations,L19a259e02a,event in MO; off-state links: Montevallo [GA] -> same-name MO location
@@ -2181,18 +2181,18 @@ Edbe130cde2,locations,L19a259e02a;L957e410f56;L594d299819,event in MO; off-state
 E909a7c93a9,locations,Lc9a6fcb444,event in KY; off-state links: Monticello [AR] -> same-name KY location
 E9727e54151,locations,L7bb12f4363;L838d4555f4,event in MS; off-state links: drop Morris Bluff [OK]
 E09ab0c144f,locations,Le0ecdb4f49;Lf0faba521f;L2083426022;L770530022b;L53db73e648,event in MO; off-state links: Moreau Creek [AR] -> same-name MO location
-Eb17d03451c,locations,L68134a88c4;L3651eaa1f5,event in MS; off-state links: Morton [TN] -> same-name MS location
-E63ceb5f7c3,locations,L90910d1a44;L45a6fcd5dc,event in TN; off-state links: Moscow [MS] -> same-name TN location
+Eb17d03451c,locations,L68134a88c4,"no-state 'Morton' L3651eaa1f5 -> MS copy L68134a88c4: text names ""Morton, MS"""
+E63ceb5f7c3,locations,L90910d1a44;L5864c899f6,"no-state 'Lafayette' L45a6fcd5dc -> TN copy L5864c899f6: linked event ""Skirmish at Moscow, Tenn."" is in TN"
 Eea24c8edfa,locations,L730d158f0e,event in LA; off-state links: Mound Plantation [MS] -> same-name LA location
 Ef86e569987,locations,L730d158f0e,event in LA; off-state links: Mound Plantation [MS] -> same-name LA location
 E436ec285ad,locations,L05682ca379,event in TN; off-state links: Mt. Carmel [MS] -> same-name TN location
 E6436251ec1,locations,L7f96549448,event in KY; off-state links: Mount Vernon [MO] -> same-name KY location
-Ee442ccfcaa,locations,L6323b75dda;L5c72e17cd7,event in GA; off-state links: Muddy Creek [FL] -> same-name GA location
+Ee442ccfcaa,locations,L6323b75dda,"no-state 'Muddy Creek' L5c72e17cd7 -> GA copy L6323b75dda: text names ""Muddy Creek, GA"""
 E117fa601b5,locations,L287c784371;Ld2d9cc4e69,event in AL; off-state links: Munford's Station [GA] -> same-name AL location
-Ed40c8e86d5,locations,Lfd39b57d87;L68d3797c95;L8eb38e5810;L0df6c64703,event in TN; off-state links: Narrows [GA] -> same-name TN location
+Ed40c8e86d5,locations,Lfd39b57d87;L68d3797c95;L0df6c64703,"no-state 'Narrows' L8eb38e5810 -> TN copy Lfd39b57d87: text names ""Narrows, TN"""
 E9c942fadd8,locations,Le0dd02efa9;L4ba1572bea;L10c190791f;L024f33ecc0;L29dcd8e538;Lac6d2e97c0,event in NC; off-state links: Beech Grove [TN] -> same-name NC location
 E5257f8c86a,locations,L8cb70ce29d,"event in VA; off-state links: drop Mountain, near Newby's Cross Roads [PA]"
-E8e6dbb35a2,locations,Lc524ee4896;L71406b5359,event in VA; off-state links: New Market [DC] -> same-name VA location
+E8e6dbb35a2,locations,Lc524ee4896,"no-state 'New Market' L71406b5359 -> VA copy Lc524ee4896: text names ""New Market, VA"""
 Ef8b6dcf9ad,locations,L8429d67d9f,event in VA; off-state links: Newport [NC] -> same-name VA location
 E0c3275ae80,locations,L8429d67d9f,event in VA; off-state links: Newport [NC] -> same-name VA location
 Ec3bd328096,locations,Le11280ffc0,event in AR; off-state links: Newton County [MO] -> same-name AR location
@@ -2209,16 +2209,16 @@ E8cac0fdf2f,locations,L8f762bb1f3,event in OK; off-state links: Perryville [KY] 
 E09301681e7,locations,Lc811c4cc8e,event in WV; off-state links: Petersburg [VA] -> same-name WV location
 Ed8af01c705,locations,La42fbacc8d;L660df15018,event in TN; off-state links: Pigeon Hills [GA] -> same-name TN location
 E714e645a25,locations,L9a89a50541,event in MO; off-state links: Pilot Knob [TN] -> same-name MO location
-Eb0afd81a24,locations,Lfbbeefdd0a;Lfaf6f31823;Ld29db1f5f3,event in GA; off-state links: Pine Mount [AL] -> same-name GA location
+Eb0afd81a24,locations,Lfbbeefdd0a,"no-state 'Pine Mountain' Lfaf6f31823 -> GA copy Lfbbeefdd0a: text names ""Pine Mountain, GA"""
 Ebd29435cb7,locations,L7797a8042b;L1e207b21d5,event in NM; off-state links: drop Pinos Altas Mines [UT]
-E1cbd45b427,locations,L7263a643b4;Lf83b350969,event in LA; off-state links: Pleasant Hill [MS] -> same-name LA location
+E1cbd45b427,locations,L7263a643b4,"no-state 'Pleasant Hill' Lf83b350969 -> LA copy L7263a643b4: text names ""Pleasant Hill, LA"""
 Ec3574fbcb6,locations,L6c6ada65d8,event in MO; off-state links: Pleasant Hill [MS] -> same-name MO location
 E52f46daa5c,locations,L6c6ada65d8,event in MO; off-state links: Pleasant Hill [CO] -> same-name MO location
 E82f0684ee9,locations,L6c6ada65d8,event in MO; off-state links: Pleasant Hill [OK] -> same-name MO location
 Eac5a68a80b,locations,L45cfb3b898,event in AR; off-state links: Pope County [MO] -> same-name AR location
 E68e6863d1b,locations,L386beb3235;L8349b3cc48;L1756bd6ee2;Lf635bf5014,event in VA; off-state links: drop Drury's Bluffs [GA] L5a746753b5; drop Drewery's Bluff [GA] L8a8357b222 [DYER2:p1023]
-E32fe5545b9,locations,Lafb0485f3f;Lf23cfb7cdd,event in NC; off-state links: Raleigh [TN] -> same-name NC location
-E322b0a3a10,locations,Lafb0485f3f;Lf23cfb7cdd;L7f1cb654c6,event in NC; off-state links: Raleigh [TN] -> same-name NC location
+E32fe5545b9,locations,Lafb0485f3f,"no-state 'Raleigh' Lf23cfb7cdd -> NC copy Lafb0485f3f: text names ""Raleigh, NC"""
+E322b0a3a10,locations,Lafb0485f3f;L7f1cb654c6,"no-state 'Raleigh' Lf23cfb7cdd -> NC copy Lafb0485f3f: text names ""Raleigh, NC"""
 Eb1e52ccaa7,locations,Lb11c9dee6b,event in TN; off-state links: Richland Creek [MS] -> same-name TN location
 E7c4296bde7,locations,Lb11c9dee6b,event in TN; off-state links: Richland Creek [MS] -> same-name TN location
 E74ae6ca2fe,locations,L7923cf67f5;L5f5310e629,event in VA; off-state links: drop Petersburg & Richmond Turnpike [SC]
@@ -2237,7 +2237,7 @@ E48898b07c5,locations,L7adf7968ac;Lecb44823f6;L5acb3f47c5,event in NM; off-state
 E15d4417b8c,locations,L65c6c7d54e,event in TN; off-state links: drop Sandersville [GA]
 Edad7c3b872,locations,L610d2faddb;L0baf65df79,event in OK; off-state links: Scullyville [AR] -> same-name OK location
 E65b6bc5d80,locations,L65fad5e052;L23d430d87c,event in WV; off-state links: Shepherdstown [MD] -> same-name WV location
-E3c3d28e620,locations,L2842d0187b;L36a22ca4a9,event in NC; off-state links: Smithfield [VA] -> same-name NC location
+E3c3d28e620,locations,L2842d0187b,"no-state 'Smithfield' L36a22ca4a9 -> NC copy L2842d0187b: text names ""Smithfield, NC"""
 E989faa205f,locations,L96558941e2,event in VA; off-state links: drop Summerville [WV]
 E2abaf7cb89,locations,Ld86d891e71,event in GA; off-state links: South Newport [FL] -> same-name GA location
 Efd44dc8748,locations,L91ca0dfeb3,event in GA; off-state links: Spring Place [TN] -> same-name GA location
@@ -2246,8 +2246,8 @@ E156d29f5ed,locations,Ldcb4441d75,event in KY; off-state links: Springfield [MO]
 Efc4335d9bf,locations,Ldcb4441d75,event in KY; off-state links: Springfield [MO] -> same-name KY location
 Ee023ec1b49,locations,Lc8d8c890ec,event in MO; off-state links: Springfield [IL] -> same-name MO location
 E61965d1f49,locations,Lf0e6e33f43,event in WV; off-state links: Springfield [MO] -> same-name WV location
-E119c315bc3,locations,Lb28682552e;L4134ff0ae5,event in TN; off-state links: Spring Hill [AL] -> same-name TN location
-E5f00cf63e2,locations,Lb28682552e;L4134ff0ae5,event in TN; off-state links: Spring Hill [MS] -> same-name TN location; Spring Hill [AL] -> same-name TN location
+E119c315bc3,locations,Lb28682552e,"no-state 'Spring Hill' L4134ff0ae5 -> TN copy Lb28682552e: text names ""Spring Hill, TN"""
+E5f00cf63e2,locations,Lb28682552e,"no-state 'Spring Hill' L4134ff0ae5 -> TN copy Lb28682552e: text names ""Spring Hill, TN"""
 E7af398c98a,locations,L193f00ac3e,event in MO; off-state links: Spring River [AR] -> same-name MO location
 E4a408bf2f9,locations,Lfd5c7ee452;L197388c1d0;L967dbd2a9f,event in AR; off-state links: Stewart's Plantation [MO] -> same-name AR location; Village Creek [MO] -> same-name AR location
 E05c2e56c0c,locations,Lbb977dea1e,event in NC; off-state links: Stony Creek [VA] -> same-name NC location
@@ -2257,14 +2257,14 @@ E935472b026,locations,L58a4f71ee0;Lab54b63d19;L6c0c2e9bed;Ld504d464de,event in N
 Ecab2550806,locations,Le35250560a;L65305df5a5;L37b57c525d;L9b07eadb78,event in AL; off-state links: Ten Island Ford [TN] -> same-name AL location; Coosa River [TN] -> same-name AL location
 E1abbf49052,locations,L0c93c65f79,event in AL; off-state links: Tennessee River [TN] -> same-name AL location
 E5029f395ed,locations,L95151ef087,event in TN; off-state links: Tiptonville [MO] -> same-name TN location
-Ef5081ecc01,locations,L7d0fcb44e6;Lb8966bccd2,event in AL; off-state links: Town Creek [MS] -> same-name AL location
+Ef5081ecc01,locations,L7d0fcb44e6,"no-state 'Town Creek' Lb8966bccd2 -> AL copy L7d0fcb44e6: text names ""Town Creek, AL"""
 E2923ae7b23,locations,L1cb15780e8;L16195ccbc1;L5aa396b0df,event in GA; off-state links: Tunnel Hill [AL] -> same-name GA location
 E0f11203054,locations,L5b5bd7aed1,event in KY; off-state links: Tunnel Hill [GA] -> same-name KY location
 Ec16d5ecc82,locations,Lbf4d208ba8;L08f7eac64f;L450079dcc7,event in TN; off-state links: Tunnel Hill [GA] -> same-name TN location; Tunnel Hill [AL] -> same-name TN location
 E4a8445a50e,locations,Lc3fb88654c,event in AL; off-state links: Tuscaloosa [GA] -> same-name AL location
 Ef7aaa95840,locations,L54f1f599db;L329a41d373;L85b4933243;Lf632a04625;Lc46453c68e;L4ff2101433,event in VA; off-state links: Bloomfield [MO] -> same-name VA location
 Ebb3b593d92,locations,L45882bbc70,event in VA; off-state links: Union Church [MS] -> same-name VA location
-Edd8512eddd,locations,Le7a6a9c544;L5da00964e6,event in MO; off-state links: Union Mills [CO] -> same-name MO location
+Edd8512eddd,locations,Le7a6a9c544,"no-state 'Union Mills' L5da00964e6 -> MO copy Le7a6a9c544: text names ""Union Mills, MO"""
 E82e2d4f715,locations,L15979fdace,event in MO; off-state links: Upshaw's Farm [AR] -> same-name MO location
 Eefd3b2c992,locations,L671666eb7e,event in AR; off-state links: Van Buren [MO] -> same-name AR location
 E841f32e182,locations,Lcccb3d0173,event in GA; off-state links: Venus Point [SC] -> same-name GA location
@@ -2284,7 +2284,7 @@ E63098e2c36,locations,L27a0cf9d7b,event in GA; off-state links: Wetumpka [AL] ->
 E32b969fb64,locations,L2a020712c8;L027c15761f,event in SC; off-state links: White Post [VA] -> same-name SC location
 E67d62d3729,locations,L80bca7acd9,event in AR; off-state links: White River [MO] -> same-name AR location
 E277e0ab6b8,locations,L80bca7acd9,event in AR; off-state links: White River [MO] -> same-name AR location
-Ec8dea499f1,locations,Lef14b63d76;L7f5e3959fa,event in MD; off-state links: White's Ford [VA] -> same-name MD location
+Ec8dea499f1,locations,Lef14b63d76,"no-state 'White's Ford' L7f5e3959fa -> MD copy Lef14b63d76: text names ""White's Ford, MD"""
 E87b199db43,locations,L423dbd9d58;L0de7caff8f,event in GA; off-state links: Whitmarsh Island [SC] -> same-name GA location
 Ea3ca40a982,locations,L31114581d0;Ld3684f7ef4,event in TN; off-state links: Winchester [AL] -> same-name TN location
 E533644b42c,locations,L31114581d0;Ld3684f7ef4,event in TN; off-state links: Winchester [KY] -> same-name TN location
@@ -2310,16 +2310,16 @@ Eced709a143,locations,L98a4fa35e8;L711664de5b;L771388a92e,event in FL; off-state
 E9c46129994,locations,L0771be3587;L609bb57ba0,event in GA; off-state links: Newnan's [TN] -> same-name GA location
 E3dc0607f42,locations,L1cb15780e8,event in GA; off-state links: Tunnel Hill [TN] -> same-name GA location
 Eaa48500d0a,locations,Lb1cd1d43e5;L7f96549448;Lbee465ccb4,event in KY; off-state links: Mount Vernon [IN] -> same-name KY location
-E87ad1e06ae,locations,Lbc48aa91ef;L2a93cb0dd4;L7f5e3959fa;Leb8d78e9c0;Lef14b63d76;L5c7b562504,event in MD; off-state links: White's Ford [VA] -> same-name MD location
+E87ad1e06ae,locations,Lbc48aa91ef;L2a93cb0dd4;Lef14b63d76;Leb8d78e9c0;L5c7b562504,"no-state 'White's Ford' L7f5e3959fa -> MD copy Lef14b63d76: linked event ""Skirmish at Mouth of Monocacy, Md."" is in MD"
 E80b1f21fe0,locations,L513b4edb7d,event in MS; off-state links: Birmingham [TN] -> same-name MS location
 E7d54621256,locations,La6c5c6eb74;Lacd8fd0102;L84eea41113,event in MS; off-state links: Bayou Pierre [LA] -> same-name MS location
 Ea341ed5b5b,locations,L8f97352901;L6c22685955,event in MS; off-state links: Baldwyn's Ferry [LA] -> same-name MS location
 E43adda68c7,locations,L9f00a3e377,event in MS; off-state links: Brownsville [AR] -> same-name MS location
-E2e3777dc7c,locations,Le12c9121a3;Lc16a576771;L09f3d747b4;L5a85d87e4c;L8fe7c657ad;Lf28d361f0f;L9a29d9844c;L8439cfbf41;L2d06257be8,event in MS; off-state links: Clinton [TN] -> same-name MS location; Vernon Cross Roads [TN] -> same-name MS location; Clinton [MO] -> same-name MS location
+E2e3777dc7c,locations,Le12c9121a3;Lc16a576771;Lf28d361f0f;L8fe7c657ad;L9a29d9844c;L8439cfbf41;L2d06257be8,"no-state 'Clinton' L5a85d87e4c -> MS copy Le12c9121a3: linked event ""Skirmish at Clinton and Vernon Cross Roads, Miss."" is in MS"
 E1ad783fc44,locations,L9af3c3baab;L9888a692c9;Lc735df3dcd,event in MS; off-state links: Langley's Plantation [LA] -> same-name MS location
-Ec64c2da548,locations,L838d4555f4;Laf30e9d17f;La89a00f330;L18372c3764,event in MS; off-state links: drop Morris' Ford [TN]; drop Burton [TN]
-E344c45a1a5,locations,L3db7f4adf2;L5a85d87e4c;Le12c9121a3;Ld63812ddc4;Lcc26a5a576,event in MS; off-state links: Clinton [GA] -> same-name MS location
-E9d389a8c98,locations,L509b081085;L36e4cb8943;L9f1e9e2ac6,event in MO; off-state links: Greenville [LA] -> same-name MO location
+Ec64c2da548,locations,L838d4555f4;Laf30e9d17f;La89a00f330;L17a854adff,"no-state 'Benton' L18372c3764 -> MS copy L17a854adff: linked event ""Skirmish at Moore's Ford, Miss."" is in MS"
+E344c45a1a5,locations,L3db7f4adf2;Le12c9121a3;Lcc26a5a576,"no-state 'Clinton' L5a85d87e4c -> MS copy Le12c9121a3: linked event ""Skirmish at Bolton's Depot, Miss."" is in MS"
+E9d389a8c98,locations,L509b081085;L36e4cb8943,"no-state 'Greenville' L9f1e9e2ac6 -> MO copy L509b081085: linked event ""Reconnaissance from Greenville to St. Francisville, Mo."" is in MO"
 E7fb8cd83fd,locations,L2bfd0a9599;L1c8cdcfd06,event in MO; off-state links: Brown Springs [MS] -> same-name MO location
 Ef1d2e2dcdf,locations,L9d8897d01d,event in MO; off-state links: Bull Creek [AR] -> same-name MO location
 Ec123623438,locations,Lfe3a173c37;L6faad18f3f,event in MO; off-state links: Norris Creek [AR] -> same-name MO location
@@ -2331,7 +2331,7 @@ E5e81411790,locations,L9dca79b392,event in SC; off-state links: Monroe's Cross R
 E3d26e45794,locations,L7adf0f11a2,event in SC; off-state links: Mattis Plantation [GA] -> same-name SC location
 E83efe85628,locations,L60b1907d95;Lf8e563fc9b;L9f99a076da;Lbe3fb1bcfa,event in TN; off-state links: Mississippi River [MO] -> same-name TN location
 Ea027a01a69,locations,L55efd7b778,event in TN; off-state links: Butler Creek [MS] -> same-name TN location
-E88b6605e45,locations,Le8f2d2550e;L1ef0119aa8,event in TN; off-state links: Centreville [LA] -> same-name TN location
+E88b6605e45,locations,Le8f2d2550e,"no-state 'Centreville' L1ef0119aa8 -> TN copy Le8f2d2550e: text names ""Centreville, TN"""
 Ee37a843160,locations,Lfa292cfa12,event in TN; off-state links: Columbia [MS] -> same-name TN location
 E33b110c803,locations,Lcad5cc18ff;Le14f4346ec;L43f78954c2,event in TN; off-state links: Lexington [MO] -> same-name TN location
 E5e641b1b52,locations,L2d76ed7fbd,event in TN; off-state links: drop Stickleyville [VA]
@@ -2374,7 +2374,7 @@ Ef08c704ff2,locations,L586a26e90a,event in AR; off-state links: Okolona [MS] -> 
 Ecc49335f3e,locations,Lb4f8abe4e3,event in TN; off-state links: Louisville [KY] -> same-name TN location
 E7dece483e2,locations,L3c086ee8ca,event in GA; off-state links: Dallas [AL] -> same-name GA location
 E555fa74f8f,locations,Lc8d8c890ec;L434e8ec5c5,event in MO; off-state links: Springfield [IL] -> same-name MO location
-Ef87dbfac97,locations,L21b6c2fb11;Lf5dc563411,event in MO; off-state links: Columbia [MS] -> same-name MO location
+Ef87dbfac97,locations,Lf5dc563411,"no-state 'Columbia' L21b6c2fb11 -> MO copy Lf5dc563411: text names ""Columbia, MO"""
 Edc0b07af73,locations,L50706ea583;Le771eaba9d;Lce149b9cbb;L16287b0942,event in TN; off-state links: Noyes' Creek [GA] -> same-name TN location
 Ea1110f3574,locations,L2e472faf6a,event in VA; off-state links: drop Waynesborough [GA]
 E87748e90f3,locations,L9024b89dee;Ld1e7a0224b;L015ef6d982,event in GA; off-state links: Missionary Ridge [TN] -> same-name GA location
@@ -2419,7 +2419,7 @@ Efbfb792140,locations,L7b15a4122e,drop Humboldt River [UT] duplicate
 E17139214f2,locations,L5f494a00ba;L382448a0b0;L4402fc5f11,Light Prairie and Arcata [UT] -> same-name CA locations
 Ece6cc75af2,locations,La51a1adf92;Lfe71afc899;L4a80ea70aa;L3e9fce3b18,drop Jackson [MS]; Jackson [TN] already linked
 Ea11e8160fa,locations,L8c82cd775a;L8ba1604a23;L89b160902a;L237dffddae;Lc3d2c0741b,drop Little Missouri River [AR] homonym
-E42bf7fc048,locations,La56b330150;L90919d9104;L7f732a247d;L4e0f4b7159;Lb4b937aee4;L6a2ebd699a,drop Alexandria and Simsport [VA]; Alexandria on Red River [GA] -> LA
+E42bf7fc048,locations,L7f732a247d;L90919d9104;L4e0f4b7159;L6a2ebd699a,"no-state 'Alexandria' La56b330150 -> LA copy L7f732a247d: linked event ""Expedition to Alexandria and Simsport, La."" is in LA"
 E7a61a3cd40,locations,Lde54d8dbad;Lc021c82b3c,drop Manassas Gap [PA] homonym
 E7a61a3cd40,state,VA,"Pursuit of Lee to Manassas Gap, Va.; PA state came from homonym"
 Ebc7da65bb4,locations,L3f964f3cd9;La132d66cc8,drop Phelps' [TX]
@@ -2674,24 +2674,24 @@ Eff00950745,locations,L3950c0726b,event in GA; off-state links: drop Bombardment
 E4586bfefad,locations,L423dbd9d58;L0de7caff8f;Le9a6a051bd,event in GA; off-state links: drop Wilmington [NC] Lcb98e40bf7 [DYER2:p14]
 Efa085171cf,locations,L54f2560ed7;Le72aeb8c38;Lc36de39bb4;L1cb15780e8;L6e017a824b;L13ac9bdd57;Lebcfb203f6,"event in GA; off-state links: drop Rocky Gap, near White Sulphur Springs [WV] Le3d1828246 [DYER2:p15]"
 E6cbbd188b3,locations,L0a9ba2b8f9;L5a746753b5;L8a8357b222,event in GA; off-state links: drop Drewry's Bluff [VA] L8349b3cc48 [DYER2:p15]
-E491f555b08,locations,L9d10bd52fb;L7d3715aecf;L97e3173d30,event in GA; off-state links: Columbus [MO] Lbca57cbdd4 -> same-name GA L9d10bd52fb [DYER2:p114]
+E491f555b08,locations,L9d10bd52fb;L488ca6ff2f;L97e3173d30,"no-state 'West Point' L7d3715aecf -> GA copy L488ca6ff2f: linked event ""Skirmish at Columbus, Ga."" is in GA"
 E5518e285b5,locations,Lb484f50f40;Lf7ae3cfbb1;L29afcc0b67;L315887a45b,event in MD; off-state links: drop Boonesboro [AR] Lefd8718577; drop Boonsboro [VA] L42d2b82a44 [DYER2:p21]
 Ecb958b4296,locations,Lc25f742b48;L6de62e4201;L9bd710f1b0;L70a57cd9aa;L4a30eeee49,"event in MS; off-state links: drop Chancellorsville [VA] L5a5fc8acb1; drop Thompson's Hill, Port Gibson [LA] Lc8af6c23f3; drop Thompson's Plantation, or Port Gibson [LA] Lc0de67a6f2 [DYER2:p215]"
 E1a953c461b,locations,Lc470fdcb27;L1b36950074;L820c60bc23;Ld3a72dff54;Lbbd47c0f35;Lf609352e3e,event in MS; off-state links: Brookhaven [LA] L80bdb66cdc -> same-name MS Lc470fdcb27 [DYER2:p20]
-E08af4cd0c7,locations,Ld724a41970;L68d4a5d490;Lcc164cc265;L229b9e775e;L742d66fc9c;L19c7ec6d2e;L64c69c44e3,event in TN; off-state links: Auburn [VA] L6830e534d9 -> same-name TN Ld724a41970 [DYER2:p106]
+E08af4cd0c7,locations,Ld724a41970;L68d4a5d490;Lcc164cc265;L229b9e775e;L742d66fc9c;L19c7ec6d2e;Le6c00ce554,"no-state 'Liberty' L64c69c44e3 -> TN copy Le6c00ce554: linked event ""Rec. to Auburn, etc, Tenn."" is in TN"
 E10a5830fc9,locations,L6932676613,event in TN; off-state links: Lebanon [MO] L9f8784312c -> same-name TN L6932676613; Lebanon [AL] L2887a5efee -> same-name TN L6932676613 [DYER2:p202]
 E95006df794,locations,L0fe5ae44d2;L9cdfdd1cda;Lc46453c68e;L85b4933243;L329a41d373;L7d221dbf04,event in VA; off-state links: Bloomfield [MO] La65ebdc470 -> same-name VA L329a41d373 [DYER2:p296]
 E5356afbd3a,locations,L22fedbb372;L7870cf9fe9;L56a59f4793;L5c83be47ff;Lbf5cd1228b;Ldb593bde44;L9f23e426f1;L32f6bc88ae;L329e2b1a39;Lf515f863ed;Ld059629c2b,event in VA; off-state links: Black Creek [FL] Lb31927dc23 -> same-name VA L22fedbb372 [DYER2:p1040]
-Ecff54474fd,locations,L3d50db6e91;L2a88dadd77;Le9d8981f0f,event in VA; off-state links: drop Hillsboro [AL] Lc5eb00cd10; drop Hillsboro [MD] L4ae7dbeb1b [DYER2:p1044]
+Ecff54474fd,locations,L3d50db6e91;Le9d8981f0f,"no-state 'Hillsborough' L2a88dadd77 -> VA copy L3d50db6e91: text names ""Hillsborough, VA"""
 E0464582695,locations,L02236a2f70;Lc57722ea6a;L41f4ff93e0,event in VA; off-state links: drop Brightwood [DC] Le22412771c [DYER2:p102]
-Eb06649979a,locations,Ld724a41970;L64c69c44e3;La56b330150;Ldd66bd051a;Le6c00ce554,event in TN; off-state links: Auburn [VA] L6830e534d9 -> same-name TN Ld724a41970; Alexandria [LA] L7f732a247d -> same-name TN Ldd66bd051a [DYER2:p205]
+Eb06649979a,locations,Ld724a41970;Le6c00ce554;Ldd66bd051a,"no-state 'Liberty' L64c69c44e3 -> TN copy Le6c00ce554: linked event ""Expedition to Auburn, Tenn."" is in TN; no-state 'Alexandria' La56b330150 -> TN copy Ldd66bd051a: linked event ""Expedition to Auburn, Tenn."" is in TN"
 Efaa4cc9f12,locations,L6649b76ce6;La65ebdc470;L407c961d60;L6845107997,event in MO; off-state links: Benton [MS] L17a854adff -> same-name MO L6649b76ce6; Dallas [GA] L3c086ee8ca -> same-name MO L407c961d60 [DYER2:p123]
 E5677538508,locations,L8cc6dd496b,event in AR; off-state links: Berryville [VA] L9630f841a2 -> same-name AR L8cc6dd496b [DYER2:p368]
 Eb98f05cce1,locations,L62a1f87e89;L7d04288fd1,event in AR; off-state links: Big Lake [MS] L68f45d4529 -> same-name AR L62a1f87e89 [DYER2:p369]
 E38e11e7758,locations,Lfd64a01a58;Ld8ab310109,event in KY; off-state links: Big Springs [TN] Lb010c940fd -> same-name KY Ld8ab310109 [DYER2:p77]
 Eced81b4c58,locations,L8812ee3e07,event in VA; off-state links: Blackwater River [MO] Lea8e82af7a -> same-name VA L8812ee3e07 [DYER2:p79]
 E3b2e3f590c,locations,L73a3494ba6,event in VA; off-state links: Blue Ridge Mountains [NC] L51b3dd109f -> same-name VA L73a3494ba6 [DYER2:p1004]
-E86d305f6c8,locations,L182f8338a5;L6b1bea19cd;L8eaa83b2fb,event in MS; off-state links: Booneville [MO] Ldf4a2ef59d -> same-name MS L182f8338a5 [DYER2:p597]
+E86d305f6c8,locations,L182f8338a5;L6b1bea19cd,"no-state 'Booneville' L8eaa83b2fb -> MS copy L182f8338a5: text names ""Booneville, MS"""
 E59fa6a6615,locations,Lb87c31ba49;L9b154816d2;L74aa92111b;L6ec74324af,event in MO; off-state links: Salisbury [NC] L6ef78bbd63 -> same-name MO L6ec74324af [DYER2:p194]
 Ec8a8c800c6,locations,Le6b445b8a6;L315004bdfe,event in WV; off-state links: Buffalo [MO] L1b76cfb1be -> same-name WV Le6b445b8a6 [DYER2:p1079]
 Eb335f96998,locations,L3646018bf0;L2920af70cc;L5a667e9ee9,event in AR; off-state links: drop Bullitt's Bayou [LA] L1d6ec132d3 [DYER2:p370]
@@ -2700,14 +2700,14 @@ E0e9cf4bbe8,locations,L432fe7cc86;L8fc874eda4;Lecf1e29405;Lf60b94dcb8;L8f6355faf
 Ebe9f0d8776,locations,L5c0d845f91;L56c3a054bd;Lee80212d4e;L518a9af271,event in MO; off-state links: Doniphan [AR] La43e5e6a5a -> same-name MO L56c3a054bd [DYER2:p262]
 E87dc559cc1,locations,La4369f190a;Ld6e0c0dfb5,event in MO; off-state links: Cassville [AR] L55bd72dce9 -> same-name MO La4369f190a [DYER2:p661]
 Ebe66156e80,locations,L3ebe5073f6,event in VA; off-state links: Cedar Run [FL] L49ae254de8 -> same-name VA L3ebe5073f6 [DYER2:p100]
-E1131a43082,locations,Lf35527dae1;Lc524ee4896;L71406b5359;Ld134385510,event in WV; off-state links: drop Charleston to near New Market [PA] L5be329af85; drop New Market [PA] L55e4cc54a6 [DYER2:p104]
+E1131a43082,locations,Lf35527dae1;Lc524ee4896;L71406b5359;L052927af31,"no-state 'Charleston' Ld134385510 -> WV copy L052927af31: linked event ""Expedition from Charlestown, W. Va."" is in WV"
 Eeb973d95db,locations,L2d7e2fda6b;L516281364e;L6af19eee9f,event in TN; off-state links: drop Chickamauga [GA] La5000795dc; Cumberland Mountains [GA] Lc80a18ee07 -> same-name TN L516281364e; drop Goldsboro [NC] L7f1cb654c6 [DYER2:p107]
 E2d6546691e,locations,L2623939147;L1717e66fa0,event in TN; off-state links: Chickamauga Station [AL] L2a391e8bea -> same-name TN L2623939147 [DYER2:p107]
-E04dfa6b5ac,locations,Lfa292cfa12;L21b6c2fb11,event in TN; off-state links: Columbia [MS] Lf31b371c75 -> same-name TN Lfa292cfa12; Columbia [SC] L8aba5498d8 -> same-name TN Lfa292cfa12 [DYER2:p114]
+E04dfa6b5ac,locations,Lfa292cfa12,"no-state 'Columbia' L21b6c2fb11 -> TN copy Lfa292cfa12: text names ""Columbia, TN"""
 E64532f5ab3,locations,La9dcc2e5ca,event in KY; off-state links: Columbus [GA] L9d10bd52fb -> same-name KY La9dcc2e5ca [DYER2:p114]
-E8852957549,locations,L1ca53b45dc;L4e87a271f0;L2943b4ae8d;L8f5fc34c54,event in KY; off-state links: Big Hill [TN] Lf4ff229ff4 -> same-name KY L4e87a271f0 [DYER2:p119]
+E8852957549,locations,L1ca53b45dc;L4e87a271f0;L2943b4ae8d,"no-state 'Richmond' L8f5fc34c54 -> KY copy L2943b4ae8d: linked event ""Expedition from Crab Orchard, Ky."" is in KY"
 Efced0111a4,locations,L4565e4d67a;L34f5b60a9c;L094a7f93d8;L45a0dd4c6b,event in MS; off-state links: N. O. and Jackson R. R [LA] Ld657250a9b -> same-name MS L34f5b60a9c [DYER2:p120]
-E68c5cf8292,locations,L5932a9f336;Le29cbd39b7;L1994f1ef77;Ldccf14205c,event in VA; off-state links: Danville [MS] Lbe3a5bbd24 -> same-name VA L5932a9f336 [DYER2:p1077]
+E68c5cf8292,locations,L5932a9f336;L1994f1ef77;Ldccf14205c,"no-state 'Danville' Le29cbd39b7 -> VA copy L5932a9f336: text names ""Danville, VA"""
 E7c816033ce,locations,L91859724f7,event in MS; off-state links: drop Davis' Mill [TN] L0d3e8fe712 [DYER2:p125]
 E8ea7dde6ce,locations,Ld359495d74;L82cace8da7,event in TN; off-state links: Nashville [AL] L019465cea7 -> same-name TN L82cace8da7 [DYER2:p126]
 E489363513e,locations,L0c5e711839;L2112909535;L9df74c16c3,event in LA; off-state links: drop Grand Glaze [AR] Lb238179169 [DYER2:p129]
@@ -2719,16 +2719,16 @@ E3b0865ee6e,locations,L092d812378;L8db5050b2b;L0cdea0513c;L758b951be2,event in M
 Ed828a12b95,locations,Laa9a635478;L077d251fae;L6c9eab4988,event in AL; off-state links: Flint River [GA] L573ae5694c -> same-name AL Laa9a635478 [DYER2:p143]
 E8ad2424468,locations,L01a3aff7dd;L0b85c13e33,event in SC; off-state links: Florence [AL] Le0f5e3a4d6 -> same-name SC L01a3aff7dd [DYER2:p106]
 E8e0c3828eb,locations,L77deb3f84d;L3e9fce3b18,event in TN; off-state links: Jackson [MS] L2feb7ac419 -> same-name TN L3e9fce3b18 [DYER2:p151]
-Eb57059246f,locations,La1156e3653;L0405091008,event in TN; off-state links: Franklin [LA] L2de5851e24 -> same-name TN La1156e3653 [DYER2:p154]
+Eb57059246f,locations,La1156e3653,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
 E4573597bb0,locations,L9169008a9d;L8adddbca04;L4efeae4366,event in MS; off-state links: Greenville [AR] Le95db914e0 -> same-name MS L9169008a9d [DYER2:p122]
-E82dbb8333b,locations,L9169008a9d;L09a50fe7e3;L9f1e9e2ac6;L4699b4f0d9,event in MS; off-state links: Snyder's Bluff [LA] Lffc16f2699 -> same-name MS L09a50fe7e3 [DYER2:p166]
+E82dbb8333b,locations,L9169008a9d;L09a50fe7e3;L4699b4f0d9,"no-state 'Greenville' L9f1e9e2ac6 -> MS copy L9169008a9d: text names ""Greenville, MS"""
 E09379414d7,locations,Lb44b75f1f2;L912e698e36,event in AL; off-state links: Warrenton [VA] L4380995335 -> same-name AL L912e698e36 [DYER2:p168]
-E03c84f0a27,locations,L613c3ba293;L4b17e1c179;Le2e486d100,event in LA; off-state links: Harrisonburg [MS] L39ca0006e4 -> same-name LA L613c3ba293 [DYER2:p171]
-E34805fc418,locations,L5ba032a5fb;L1208c0bae1;Lf7773545e5;Lb3efc9edcc,event in MS; off-state links: Ripley [OH] La98ff00832 -> same-name MS L1208c0bae1 [DYER2:p173]
+E03c84f0a27,locations,L613c3ba293;Le2e486d100,"no-state 'Harrisonburg' L4b17e1c179 -> LA copy L613c3ba293: text names ""Harrisonburg, LA"""
+E34805fc418,locations,L5ba032a5fb;L1208c0bae1;Lb3efc9edcc,"no-state 'Hatchie River' Lf7773545e5 -> MS copy L5ba032a5fb: text names ""Hatchie River, MS"""
 E07eba52efc,locations,Lfef320862a,event in MS; off-state links: Holly Springs [TN] L7171f86004 -> same-name MS Lfef320862a [DYER2:p178]
-Ecc289434f7,locations,Lafb92e1325;Lea78c856c8;Ld88cdde619;Lbf1f4d4001,event in AL; off-state links: Huntsville [AR] Laa2c2dd764 -> same-name AL Lafb92e1325 [DYER2:p182]
+Ecc289434f7,locations,Lafb92e1325;Le75f7b1ea2;Ld88cdde619;Lbf1f4d4001,"no-state 'Huntsville' Lea78c856c8 -> AL copy Le75f7b1ea2: text names ""Huntsville, AL"""
 E876e3a3bd2,locations,L445497356b;L1d824659bb;La385a85319;L2f939db04e;Laa9369e720;Ld14abb9af8;L64b58f8923,event in VA; off-state links: Smithfield [NC] L2842d0187b -> same-name VA Laa9369e720 [DYER2:p1012]
-E90fab9371d,locations,L9634d49e6d;L407c961d60;L14ad8ab651,event in MO; off-state links: Jackson [MS] L2feb7ac419 -> same-name MO L9634d49e6d; Dallas [GA] L3c086ee8ca -> same-name MO L407c961d60 [DYER2:p186]
+E90fab9371d,locations,L9634d49e6d;L407c961d60,"no-state 'Jackson' L14ad8ab651 -> MO copy L9634d49e6d: text names ""Jackson, MO"""
 E1e4366815d,locations,L1a1844cdaf,event in GA; off-state links: Jasper [TN] L31e034504c -> same-name GA L1a1844cdaf [DYER2:p189]
 Ebd5294b989,locations,Ld11ae318eb,event in NC; off-state links: drop Rocky Faced Ridge [GA] L54f2560ed7 [DYER2:p195]
 Ef4a22c6032,locations,Ld11ae318eb;Le0dd02efa9;L2f2e4fd8f7,event in NC; off-state links: Washington [DC] L09059a4375 -> same-name NC L2f2e4fd8f7 [DYER2:p195]
@@ -2745,12 +2745,12 @@ E91f059c96f,locations,Ld72f736248,event in MS; off-state links: drop Mobile & Oh
 E13248b8a49,locations,Lc9a6fcb444;L73765f1c6b;L4df019be6f,event in KY; off-state links: Monticello [AR] Lf64081e5fd -> same-name KY Lc9a6fcb444 [DYER2:p229]
 Eb84feb940c,locations,,event in KY; off-state links: drop Morgan [AL] L622f5099ef [DYER2:p231]
 Eb15493d961,locations,L7c4017c2ac;L91e69fd268;L216c4edcd6,event in IN; off-state links: Mt. Vernon [AR] Ld3f8803e32 -> same-name IN L7c4017c2ac [DYER2:p1144]
-Ee0c83c0e84,locations,L68d4a5d490;Ld724a41970;Le6c00ce554;L742d66fc9c;L64c69c44e3;La29556e83d,event in TN; off-state links: Auburn [VA] L6830e534d9 -> same-name TN Ld724a41970 [DYER2:p205]
-E47f0629324,locations,L68d4a5d490;L6932676613;L1f71f4f8bb;Le6c00ce554;Ld724a41970;Lcc164cc265;L19c7ec6d2e;L229b9e775e;L742d66fc9c;L568f921995;L64c69c44e3,event in TN; off-state links: Lebanon [KY] L2ebdf4072b -> same-name TN L6932676613; Lebanon [MO] L9f8784312c -> same-name TN L6932676613 [DYER2:p201]
+Ee0c83c0e84,locations,L68d4a5d490;Ld724a41970;Le6c00ce554;L742d66fc9c;La29556e83d,"no-state 'Liberty' L64c69c44e3 -> TN copy Le6c00ce554: linked event ""Reconnaissance from Murfreesborough, Tenn."" is in TN"
+E47f0629324,locations,L68d4a5d490;L6932676613;L1f71f4f8bb;Le6c00ce554;Ld724a41970;Lcc164cc265;L19c7ec6d2e;L229b9e775e;L742d66fc9c;L568f921995,"no-state 'Liberty' L64c69c44e3 -> TN copy Le6c00ce554: linked event ""Expedition from Murfreesborough, Tenn."" is in TN"
 E6ccb15d081,locations,L82cace8da7;L9cb935f857,event in TN; off-state links: drop Nashville on Nolensville Pike [OH] Lbb7fcd9d73 [DYER2:p238]
 E68b7907576,locations,Lde42521372,event in OH; off-state links: drop Lisbon [MD] Lfeeddd7f5d [DYER2:p1144]
 E6006b1a556,locations,L74c733c23b;Lf4ec76739a,event in LA; off-state links: Nibletts Bluff [GA] Le3e0bbeed1 -> same-name LA L74c733c23b [DYER2:p245]
-E281fa9fa19,locations,L5bfaad0bf7;L59eaa9489e;Lc6ef2f0315;L76272c7c79;L78c230247a,event in LA; off-state links: Chicotsville [GA] L7db20eda7b -> same-name LA L76272c7c79; drop Bayou Boeuff [GA] L05819aad24 [DYER2:p249]
+E281fa9fa19,locations,L5bfaad0bf7;L59eaa9489e;L76272c7c79;L78c230247a,"no-state 'Chicotsville' Lc6ef2f0315 -> LA copy L76272c7c79: linked event ""Expedition from Opelousas, La."" is in LA"
 E82b06b5f99,locations,Lee80212d4e,event in AR; off-state links: drop Pocahontas County [WV] La0aa18b43a [DYER2:p1091]
 E7ca60852cb,locations,Lb3898b25bd,event in LA; off-state links: Point Pleasant [WV] L315004bdfe -> same-name LA Lb3898b25bd [DYER2:p263]
 Eb052db8d8f,locations,L702275c156;L8c59088a21,event in MO; off-state links: Point Pleasant [WV] L315004bdfe -> same-name MO L702275c156 [DYER2:p263]
@@ -2759,12 +2759,12 @@ E6192b9296b,locations,Lb8a21a0c8c;L766a66d49f;L46a4c1c577;Lbf163a0bef,event in V
 E634423c2f0,locations,L7b184016a4;L23574ecd89,event in TN; off-state links: Woodbury [KY] L4e433bdd20 -> same-name TN L23574ecd89 [DYER2:p272]
 E0be92c2405,locations,L1208c0bae1;Lc8e48dad5e;L0462230382;Lf952057757;L1baa88ed81,event in MS; off-state links: Ripley [OH] La98ff00832 -> same-name MS L1208c0bae1 [DYER2:p222]
 E8d51a81fec,locations,Ld778cc6382;L8fb626a7ab,event in NC; off-state links: drop Burnside's Expedition to Roanoke Island [MD] L281876c198 [DYER2:p277]
-E4becb785a1,locations,L3ee55c83ce;L014e7e8ca9;L650b4e8dc9;L7b74a3f4e6,event in LA; off-state links: St. Charles [AR] La581659a8b -> same-name LA L650b4e8dc9 [DYER2:p283]
+E4becb785a1,locations,L3ee55c83ce;L014e7e8ca9;L650b4e8dc9,"no-state 'Carrollton' L7b74a3f4e6 -> LA copy L014e7e8ca9: linked event ""Expedition to St. Charles C. H., La."" is in LA"
 E7db36f37cf,locations,Lfe0880ad30;Leef9c28b3b;Le2532cee41;L97533204e6;L0b5a44b317;Lec681a806d,event in AR; off-state links: Madison [IN] L2732c8f5b1 -> same-name AR L0b5a44b317 [DYER2:p207]
 E4d555a3aa5,locations,Leac9123858;La138e98065;Lc908587e2a;L20818dcfb3;L4adc5cefeb,event in MO; off-state links: Salem [AR] Lb9b6c19469 -> same-name MO Leac9123858 [DYER2:p206]
 Eb0eec82dcd,locations,Lff3c9ebf62;Lbf1bf2f435;L19514838dc;L6882c15a7f;L7861146f3d,event in OR; off-state links: S.E. Oregon [WA] Lb8f10087ef -> same-name OR L19514838dc [DYER2:p1130]
 Ead82689167,locations,Lc1c5cc1ae2,event in OK; off-state links: drop Spring Creek [GA] L70778cbd2e [DYER2:p1124]
-E0d798ac7b8,locations,Lc8d8c890ec;Laa2c2dd764;Lcc1dbc1995;L8cc6dd496b;L5284c74995;Ldca7666c9b;Lf5557d47e9;L4efeae4366;L6910e93ed2;Lc381a69612;L7b74a3f4e6,event in MO; off-state links: drop Berryville [VA] L9630f841a2 [DYER2:p182]
+E0d798ac7b8,locations,Lc8d8c890ec;Laa2c2dd764;Lcc1dbc1995;L8cc6dd496b;L5284c74995;Ldca7666c9b;Lf5557d47e9;L4efeae4366;L6910e93ed2;Lc381a69612,"no-state 'Carrollton' L7b74a3f4e6 -> MO copy Ldca7666c9b: linked event ""Expedition from Springfield, Mo."" is in MO"
 E0448410316,locations,Lc8d8c890ec;L2a7bf3713e;La78e0cefff;L8a1f18dcc9;Leca223fcac;Ldcf5f74086;Ldd67ec265c;Laf9331e6b4,event in MO; off-state links: drop Wright [CA] Lf03958c709 [DYER2:p180]
 E3793a4eebe,locations,Lfb3c067695;Le0f5e3a4d6,event in AL; off-state links: Sweetwater [TN] L50706ea583 -> same-name AL Lfb3c067695; Florence [IL] Ld35dd84cf7 -> same-name AL Le0f5e3a4d6 [DYER2:p308]
 E89d0cc3f06,locations,L50706ea583;L554e9738bf,event in TN; off-state links: Sweetwater [NE] Lad381e0b2e -> same-name TN L50706ea583 [DYER2:p308]
@@ -2787,7 +2787,7 @@ Eacc3a527e4,locations,L93076b5b42;L9f6e40cf2c;Lcf3e081cc6,event in KS; off-state
 Eb5a449f132,locations,Lb0c446a5f1;Lc667295c07;L57962621ce;Lc022b62bbe;Lcdbbf73de0;L24f6952c53,event in KY; off-state links: drop Morgan [AL] L622f5099ef [DYER2:p231]
 Ee08ed49179,locations,L4cf12a21c1;L17ca58e9ba;Lb0c446a5f1,event in KY; off-state links: drop Morgan [AL] L622f5099ef [DYER1:p337]
 E2c6191e7d4,locations,L9ad4506642;L747efdb862;L65f06c4d15;L470bb7f157;Lae2388c09d;Ld5087c7325,event in KY; off-state links: drop Scott's [VA] Lc038b7c80a [DYER2:p133]
-E7ba797a0ad,locations,L2de5851e24;L7f732a247d;La56b330150;L0405091008,event in LA; off-state links: Alexandria [VA] L34a0d36e23 -> same-name LA L7f732a247d [DYER2:p154]
+E7ba797a0ad,locations,L2de5851e24;L7f732a247d,"no-state 'Alexandria' La56b330150 -> LA copy L7f732a247d: linked event ""Advance from Franklin, La."" is in LA; no-state 'Franklin' L0405091008 -> LA copy L2de5851e24: text names ""Franklin, LA"""
 E3e8a1fde20,locations,Lb3daf3e15b,event in LA; off-state links: Hermitage Landing [MS] L48d3ea327e -> same-name LA Lb3daf3e15b [DYER2:p176]
 E558f222f26,locations,L9a89a50541;L3c3599f761;L56c3a054bd,event in MO; off-state links: Doniphan [AR] La43e5e6a5a -> same-name MO L56c3a054bd [DYER2:p56]
 E0482742cf9,locations,La3d4a7edc2;L371b2a4b82;Le20829c19f,event in TN; off-state links: Ooltewah [AL] L5c5abea1a9 -> same-name TN Le20829c19f [DYER2:p171]
@@ -2799,11 +2799,11 @@ Ef08ef404a1,locations,La7e2515b06;Ld68ea5e69c;L3a8a41a756;L38a6dd637b,event in N
 E9354456f60,locations,,event in OK; off-state links: drop 14-mile Creek [MS] L96dcf686c8; drop Fourteen Mile Creek [MS] L11071134c1 [DYER2:p1123]
 Eee055a9bfd,locations,L1240ef79ae;L466d901bc8;L0bb42e75a8;L7f6a8518e4,event in MO; off-state links: Big Blue [AR] L69c6c7fb7a -> same-name MO L466d901bc8; State Line [AR] Lcfd8c00869 -> same-name MO L0bb42e75a8 [DYER3:p10]
 E4455ae98b3,locations,Lc8d8c890ec;L09ff0a063e,event in MO; off-state links: Springfield [IL] L0cd8738e32 -> same-name MO Lc8d8c890ec [DYER3:p130]
-E632ff7758e,locations,Le494a5d11d;L8eaa83b2fb,event in MS; off-state links: drop Boonesville [NC] L05d19187d0 [DYER3:p124]
+E632ff7758e,locations,Le494a5d11d;L182f8338a5,"no-state 'Booneville' L8eaa83b2fb -> MS copy L182f8338a5: linked event ""Occupation of Corinth and pursuit to Booneville"" is in MS"
 E9bc88855bd,locations,L0881168f91;L80bca7acd9;Lade6ae8355,event in AR; off-state links: White River [MO] L77e42d71e0 -> same-name AR L80bca7acd9 [DYER3:p1904]
 E1e72f42fa0,locations,L315980ba57,event in TN; off-state links: Paris [KY] Le8ff46a583 -> same-name TN L315980ba57 [DYER3:p323]
 Ed765e05fea,locations,L39e2dba055;L42da905913;Ldcbfe4cae8,event in TN; off-state links: Loudoun [DC] L3260d4cfde -> same-name TN L42da905913 [DYER3:p1358]
-Ed66e209cda,locations,L14ad8ab651;L5696ddf6db,event in VA; off-state links: Jackson [NC] Lafab965b48 -> same-name VA L5696ddf6db [DYER3:p1175]
+Ed66e209cda,locations,L5696ddf6db,"no-state 'Jackson' L14ad8ab651 -> VA copy L5696ddf6db: text names ""Jackson, VA"""
 E92e02386bd,locations,,event in ND; off-state links: drop White River [AR] L80bca7acd9 [DYER3:p538]
 E07910d9a00,locations,L31457d483f;L6bc378084c,event in SC; off-state links: Black River [LA] L12012bf5ac -> same-name SC L6bc378084c [DYER3:p768]
 Eb08d3e195a,locations,Leca223fcac,event in MO; off-state links: drop Huntsville [AL] Lafb92e1325 [DYER3:p869]
@@ -4058,7 +4058,7 @@ Eea48e5b046,state,WV;MD,"R11 events3: named: Harper's Ferry, W. Va., and Berlin,
 Eef386cd601,state,WV;VA,R11 events3: operating from Harper's Ferry in the Shenandoah Valley
 Ed4fbe19244,state,TX,R11 events3: San Lucas Springs is in Texas (8th U.S. Infantry surrender May 9 1861); 'VA' is wrong
 Ec4f1cff8ad,state,TN;AL,"R11 events3: Shelbyville and Fayetteville are Tenn. (Mitchel's advance on Huntsville, Ala.)"
-E578d26309b,locations,L7e4d572f7c;L628427ef49;L9f1e9e2ac6;L9169008a9d,R11 events3: event in MS; off-state link(s) Fish Lake [MO] -> dropped (no same-name location in state)
+E578d26309b,locations,L7e4d572f7c;L628427ef49;L9169008a9d,"no-state 'Greenville' L9f1e9e2ac6 -> MS copy L9169008a9d: linked event ""Action at Fish Lake Bridge, Miss."" is in MS"
 Ea14a8347e2,locations,Lc25f742b48;L70a57cd9aa;L9bd710f1b0;L6de62e4201;Lc8af6c23f3;Lc0de67a6f2;L683df9268f;Lcbc694741e,R11 events3: event in MS; off-state link(s) Chancellorsville [VA] -> dropped (no same-name location in state)
 Ebb1efdf665,locations,Lbebabc9767;L5ff91392f3;L2184e6e1fb,R11 events3: event in MS; off-state link(s) Bay Springs [AL] -> dropped (no same-name location in state)
 E6bec7bc2e6,locations,L8ee8ebed88;L9a89a50541;Lcdee8a1759,R11 events3: event in MO; off-state link(s) Fort Donelson [TN] -> dropped (no same-name location in state)
@@ -4068,8 +4068,8 @@ Eb06f59455d,locations,La0a9a71daa;Lf2a8eed220,R11 events3: event in VA; off-stat
 E961315e378,locations,Lf35527dae1,R11 events3: event in WV; off-state link(s) Charleston [PA] -> Charlestown [WV]
 E7b7f211199,locations,L215edcae7e,R11 events3: event in NM; off-state link(s) Pueblo [CO] -> dropped (no same-name location in state)
 E4be873ffac,locations,L7b821b4723;L5bfd25c372;Ld104871230,R11 events3: event in MS; off-state link(s) Sharp's Mill [MO] -> dropped (no same-name location in state)
-E84e2eff0ca,locations,Lc5c0c2753b;L02b5437ea2,R11 events3: event in MD; off-state link(s) Barnesville [VA] -> Barnesville [MD]
-E1eaad91b8c,locations,Lf0796b81ba;Lc12c256f46;L065afc87b3;Lb93ab2c827,R11 events3: event in AR; off-state link(s) Bentonville [MO] -> dropped (no same-name location in state)
+E84e2eff0ca,locations,Lc5c0c2753b,"no-state 'Barnesville' L02b5437ea2 -> MD copy Lc5c0c2753b: text names ""Barnesville, MD"""
+E1eaad91b8c,locations,Lf0796b81ba;L065afc87b3;Lb93ab2c827,"no-state 'Bentonville' Lc12c256f46 -> AR copy Lf0796b81ba: text names ""Bentonville, AR"""
 Eca9fe88f54,locations,La5d6eeb2ff;L455bc91790,R11 events3: event in KY; off-state link(s) Bushy Creek [MO] -> dropped (no same-name location in state)
 E4770985b57,locations,L1ef0119aa8,R11 events3: event in WV; off-state link(s) Centreville [VA] -> dropped (no same-name location in state)
 Ee823495f41,locations,L725a7eb768;L9b9bf11a42;Lcd45077477;L57aaae2f84,R11 events3: event in MO; off-state link(s) Union Church [MS] -> Union Church [MO]
@@ -4078,7 +4078,7 @@ E45a36a699a,locations,Ldc02c4c8ea;L6d293734b0,R11 events3: event in MO; off-stat
 Ee36667118c,locations,L39e33b0130,R11 events3: event in AL; off-state link(s) Dickson Station [MS] -> dropped (no same-name location in state)
 E98b9c58d37,locations,L6887aa5451;L67ff3ae991,R11 events3: event in MS; off-state link(s) Double Bridges [GA] -> dropped (no same-name location in state)
 E7759d73999,locations,,R11 events3: event in VA; off-state link(s) Double Bridges [GA] -> dropped (no same-name location in state)
-Ee29c4ff107,locations,L613c3ba293;L776d35e61d;L4b17e1c179,R11 events3: event in LA; off-state link(s) Fort Beauregard [SC] -> dropped (no same-name location in state)
+Ee29c4ff107,locations,L613c3ba293;L776d35e61d,"no-state 'Harrisonburg' L4b17e1c179 -> LA copy L613c3ba293: text names ""Harrisonburg, LA"""
 E2af0ddacbf,locations,L8a701d7c58;L1b69d844b1,R11 events3: event in VA; off-state link(s) Harrison's Landing [AR] -> dropped (no same-name location in state)
 Ec7b015692f,locations,L8432b4bd07,R11 events3: event in MO; off-state link(s) New Iberia [LA] -> dropped (no same-name location in state)
 Ec3186e2b9c,locations,L3335d47d90,R11 events3: event in GA; off-state link(s) Jonesborough [TN] -> dropped (no same-name location in state)
@@ -4088,7 +4088,7 @@ E6d2eac4c6f,locations,L8de12c7e40;L2c5cfdf8e5,R11 events3: event in MO; off-stat
 Ef4f6b67519,locations,L5a04c88271;L1bb302a615;L3f0a393809,R11 events3: event in MO; off-state link(s) Clintonville [KY] -> Clintonville [MO]
 E739a526073,locations,L4528551789,R11 events3: event in TN; off-state link(s) Powder Springs [GA] -> dropped (no same-name location in state)
 E01de83eac4,locations,L4efeae4366;L6910e93ed2,R11 events3: event in LA; off-state link(s) Richmond [VA] -> dropped (no same-name location in state)
-E620c745651,locations,Lc14a32a38b;L8f5fc34c54;L5f5310e629,R11 events3: event in VA; off-state link(s) Richmond [LA] -> dropped (no same-name location in state)
+E620c745651,locations,Lc14a32a38b;L5f5310e629,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: text names ""Richmond, VA"""
 Ec86d4dd0bd,locations,Lc655a6bd92,R11 events3: event in NC; off-state link(s) Shiloh [TN] -> dropped (no same-name location in state)
 Ef1b1c3ca62,locations,Lf0e6e33f43,R11 events3: event in WV; off-state link(s) Springfield Station [VA] -> dropped (no same-name location in state)
 E9ff06c15ec,locations,Lff6b60365c;Lc5df8d05a2,R11 events3: event in GA; off-state link(s) Sweetwater [TN] -> Sweetwater [GA]
@@ -4102,7 +4102,7 @@ Ee914aaa289,locations,Ld239ffff9d;L79f741c48f;L049b2b1c87;L26c32e3cf4;Lc220213f2
 Eac5f3b3f5f,locations,L6c6ada65d8,R11 events3: event in MO; off-state link(s) Pleasant Hill [OK] -> Pleasant Hill [MO]
 Eb726c439bf,locations,L4eec8e0a54;Lb77251f93d,R11 events3: event in MS; off-state link(s) Salem [TN] -> Salem [MS]
 E6fce3f5564,locations,Lba494d9f63,R11 events3: event in MO; off-state link(s) Silver Creek [GA] -> Silver Creek [MO]
-Ecd7b6c9d7b,locations,L4134ff0ae5;L7f88316b46;L77393e25d9;L2d3af48250;L84f853e457,R11 events3: event in GA; off-state link(s) Montpelier Springs [AL] -> dropped (no same-name location in state)
+Ecd7b6c9d7b,locations,L439be2e86f;L7f88316b46;L77393e25d9;L2d3af48250;L84f853e457,"no-state 'Spring Hill' L4134ff0ae5 -> GA copy L439be2e86f: linked event ""Spring Hill, Mimm's Mills, Tobasofkee Creek, Montpelier Springs and Ro"" is in GA"
 E121ed46614,locations,,R11 events3: event in SC; off-state link(s) South River [GA] -> dropped (no same-name location in state)
 E5ada3f28c6,locations,,R11 events3: event in MS; off-state link(s) Salisbury [NC] -> dropped (no same-name location in state)
 E7a6989e61d,locations,L9556d0ca2c,R11 events3: event in MO; off-state link(s) Utica [MS] -> Utica [MO]
@@ -4125,7 +4125,7 @@ Ec3ae1a18c5,locations,L4ce7712b85;L46a8720281,R11 events3: event in MD;PA; off-s
 E6d124d94e8,locations,Lb484f50f40,R11 events3: event in MD; off-state link Boonsboro [VA] -> Boonsborough [MD]
 E033291c6c0,locations,Lf87cf01599,R11 events3: event in AL; off-state link(s) Davis Creek [LA] -> dropped (no same-name location in state)
 E1b4416c6b8,locations,L2f2e4fd8f7,R11 events3: event in NC; off-state link(s) Washington [DC] -> Washington [NC]
-E829ac2bae6,locations,Le0dd02efa9;L2f2e4fd8f7;Le2030a857c,R11 events3: event in NC; off-state link(s) Washington [DC] -> dropped (no same-name location in state)
+E829ac2bae6,locations,Le0dd02efa9;L2f2e4fd8f7;L799d956620,"no-state 'Little Washington' Le2030a857c -> NC copy L799d956620: linked event ""Expedition from Newberne, N.C."" is in NC"
 Ec3a8d68e62,locations,L1208c0bae1,R11 events3: event in MS; off-state link(s) Ripley [OH] -> dropped (no same-name location in state)
 E2564afba58,locations,Le6b445b8a6,R11 events3: event in WV; off-state link(s) Buffalo [MO] -> Buffalo [WV]
 E9d8f0635d5,locations,Lf5572e7f80,R11 events3: event in GA; off-state link(s) Briar Creek [MS] -> Briar Creek [GA]
@@ -4877,3 +4877,655 @@ E8783ad855b,date_start,1863-04-30,"wrong date: index 'Snyder's Mill Engmt Apr. 3
 Ec447e0b7c0,date_end,1862-04-02,"wrong date: index 'Woodstock Skirs Apr. 1-2, 1862' and date_raw; was 1862-04-01"
 E11b7ab723f,date_end,1864-10-02,"wrong date: index 'Wyatt's Farm Battle Sept. 29-Oct. 2, 1864' and date_raw; was 1864-09-29"
 E1b0f3a6193,date_start,1864-06-15,"wrong date: index 'Petersburg Assaults June 15-18, 1864' and date_raw; was 1864-06-16"
+E003ed5550e,locations,Le3bc9f0737,"no-state 'Spring Hill' L4134ff0ae5 -> MO copy Le3bc9f0737: text names ""Spring Hill, MO"""
+E0086ac79ad,locations,L69ebf43a99,"no-state 'Pleasant Hill' Lf83b350969 -> GA copy L69ebf43a99: text names ""Pleasant Hill, GA"""
+E01894ac8d4,locations,Le5cb529ce0,"no-state 'West Point' L7d3715aecf -> AR copy Le5cb529ce0: text names ""West Point, AR"""
+E01e52ebbd8,locations,La9b2515ab4,"no-state 'Linden' Laf47a90864 -> VA copy La9b2515ab4: text names ""Linden, VA"""
+E02602bfce2,locations,Lfc83b5a95f;L220bde4462;Lce014188e5,"no-state 'Warm Springs' Ldd7bef470d -> NM copy Lfc83b5a95f: linked event ""Skirmish at Warm Springs, N. Mex."" is in NM"
+E028c360758,locations,L3869be1aab;L892e2d4d28;Le3d1828246,"no-state 'White Sulphur Springs' Lee2c259255 -> WV copy L892e2d4d28: linked event ""Engagement at Rocky Gap, W. Va."" is in WV; no-state 'Rocky Gap' Ld8de702ccd -> WV copy L3869be1aab: text names ""Rocky Gap, WV"""
+E02f3d4cc9c,locations,Lafc6057e0d;L54cbe83936;L4f1220d120,"no-state 'Salem' Le680b27cfc -> VA copy Lafc6057e0d: text names ""Salem, VA"""
+E0350c7d832,locations,Ld5d42056ff,"no-state 'Clinton' L5a85d87e4c -> LA copy Ld5d42056ff: text names ""Clinton, LA"""
+E03d7f5173a,locations,L9ecc2ff8ba,"no-state 'Middletown' L4382f8cfb3 -> VA copy L9ecc2ff8ba: text names ""Middletown, VA"""
+E048395c7cf,locations,L03a599cc3a,"no-state 'Harrisonburg' L4b17e1c179 -> VA copy L03a599cc3a: text names ""Harrisonburg, VA"""
+E0486ad67ac,locations,L5864c899f6;Le0f0d3040d,"no-state 'Lafayette' L45a6fcd5dc -> TN copy L5864c899f6: linked event ""Skirmish at LaFayette, Tenn."" is in TN"
+E04de922aba,locations,L1c8bf89890,"no-state 'Grand Lake' L6b4a653e38 -> LA copy L1c8bf89890: text names ""Grand Lake, LA"""
+E04e85b58a0,locations,L052927af31,"no-state 'Charleston' Ld134385510 -> WV copy L052927af31: text names ""Charleston, WV"""
+E05af9a909c,locations,Lc5444adc70,"no-state 'Waverly' Lf8858f7d39 -> MO copy Lc5444adc70: text names ""Waverly, MO"""
+E05d3c2f826,locations,L27aa6e85bb;L2b60279659,"no-state 'Mill Creek' L2f539a2aa8 -> TN copy L27aa6e85bb: text names ""Mill Creek, TN"""
+E06891d0ad8,locations,L16eb3470b1,"no-state 'Carrollton' L7b74a3f4e6 -> KY copy L16eb3470b1: text names ""Carrollton, KY"""
+E06a21620af,locations,L9169008a9d;L1fe29e8068;L6f90fa2dc7;Le32bb649ae,"no-state 'Greenville' L9f1e9e2ac6 -> MS copy L9169008a9d: text names ""Greenville, MS"""
+E0820e18694,locations,L2fb5e2bca4;Lafb0485f3f;L6608321b63,"no-state 'Raleigh' Lf23cfb7cdd -> NC copy Lafb0485f3f: linked event ""Skirmish at Morrisville, N.C."" is in NC"
+E08eb2c8b8f,locations,L382b9bfbfb,"no-state 'Lafayette' L45a6fcd5dc -> GA copy L382b9bfbfb: text names ""Lafayette, GA"""
+E0947ad0118,locations,Lbe3a5bbd24,"no-state 'Danville' Le29cbd39b7 -> MS copy Lbe3a5bbd24: text names ""Danville, MS"""
+E0962483665,locations,L2feb7ac419,"no-state 'Jackson' L14ad8ab651 -> MS copy L2feb7ac419: text names ""Jackson, MS"""
+E09c7bf6115,locations,L7f732a247d,"no-state 'Alexandria' La56b330150 -> LA copy L7f732a247d: text names ""Alexandria, LA"""
+E09e46512b7,locations,L641ffc6b7c,"no-state 'Maysville' Lb86f0405da -> AR copy L641ffc6b7c: text names ""Maysville, AR"""
+E0a1f260f73,locations,L645df3d231;L01e3e2728b,"no-state 'Scottsville' L2fd84342eb -> AL copy L645df3d231: text names ""Scottsville, AL"""
+E0a3397e9da,locations,L05333579ea,"no-state 'Shady Grove' L75163de111 -> VA copy L05333579ea: text names ""Shady Grove, VA"""
+E0a59ea4b14,locations,Lf83ba49e41,"no-state 'Hatchie River' Lf7773545e5 -> TN copy Lf83ba49e41: text names ""Hatchie River, TN"""
+E0a82fbe9e1,locations,L8b87b10abf;L7797b2f9e6;L61dc565c3c,"no-state 'Middletown' L4382f8cfb3 -> TN copy L61dc565c3c: linked event ""Skirmish at Bolivar, Tenn."" is in TN"
+E0a9ae8592f,locations,Laef1ff448c,"no-state 'Scottsville' L2fd84342eb -> KY copy Laef1ff448c: text names ""Scottsville, KY"""
+E0ab93e029f,locations,L551e0721d4,"no-state 'Camden' L74a593c99a -> AR copy L551e0721d4: text names ""Camden, AR"""
+E0acedf7611,locations,Lb28682552e;L6661a3948b;L81fedbbc4d,"no-state 'Spring Hill' L4134ff0ae5 -> TN copy Lb28682552e: text names ""Spring Hill, TN"""
+E0ad8cd3647,locations,L964dfb5192;Lc3d320d538,"no-state 'Centreville' L1ef0119aa8 -> AL copy L964dfb5192: text names ""Centreville, AL"""
+E0ae98d14f8,locations,L4f09c2821b;L3051831d17;L3c7fd22fde,"no-state 'Houston' Laa34e70de7 -> MS copy L3c7fd22fde: linked event ""Skirmish at Houlka Swamp, Miss."" is in MS"
+E0b1c016fbf,locations,L55b0acb8fb,"no-state 'Smithville' L9f65496723 -> TN copy L55b0acb8fb: text names ""Smithville, TN"""
+E0bde9eae80,locations,L8e25f307fc;L4bbb0faedc;L88bdfa2608,"no-state 'Grand Bayou' L4755a950e6 -> FL copy L8e25f307fc: text names ""Grand Bayou, FL"""
+E0bdfd841ef,locations,Lf8ddb21839,"no-state 'Town Creek' Lb8966bccd2 -> NC copy Lf8ddb21839: text names ""Town Creek, NC"""
+E0c85af3250,locations,L6b808f2be8,"no-state 'Greenville' L9f1e9e2ac6 -> TN copy L6b808f2be8: text names ""Greenville, TN"""
+E0cf09ce91e,locations,L2feb7ac419,"no-state 'Jackson' L14ad8ab651 -> MS copy L2feb7ac419: text names ""Jackson, MS"""
+E0d3366f76b,locations,Le8f2d2550e,"no-state 'Centreville' L1ef0119aa8 -> TN copy Le8f2d2550e: text names ""Centreville, TN"""
+E0e6f1f06ad,locations,L46ba242fe5;Lbfee00c489;L4f819bc391;L4adc5cefeb;Ldf1d1a6844;Lc47a0b396c,"no-state 'Houston' Laa34e70de7 -> MO copy L46ba242fe5: text names ""Houston, MO"""
+E0e78237500,locations,L74d607e60a;L2aa1e8f747,"no-state 'New Market' L71406b5359 -> AL copy L2aa1e8f747: linked event ""Skirmish at Maysville, Ala."" is in AL; no-state 'Maysville' Lb86f0405da -> AL copy L74d607e60a: text names ""Maysville, AL"""
+E0e90de61d1,locations,Ldf4a2ef59d,"no-state 'Booneville' L8eaa83b2fb -> MO copy Ldf4a2ef59d: text names ""Booneville, MO"""
+E0f8d5a1d8e,locations,Lbb2bf55676,"no-state 'Chapel Hill' L2ed3c63904 -> TN copy Lbb2bf55676: text names ""Chapel Hill, TN"""
+E0fd2c52ac5,locations,L9f55717fcf;Lf15fe8ddcf,"no-state 'Marion' L9adb409229 -> MS copy L9f55717fcf: text names ""Marion, MS"""
+E102fcafa09,locations,L58a4f71ee0;Le0dd02efa9;L1ef679ef3b;L4a236ae934;L0273f8f51f,"no-state 'Swift Creek' Lb149a48fa8 -> NC copy L0273f8f51f: linked event ""Expedition to Tarborough, N.C."" is in NC"
+E11328bbc82,locations,Lddafa8933c,"no-state 'Jackson' L14ad8ab651 -> LA copy Lddafa8933c: text names ""Jackson, LA"""
+E1147235e10,locations,L382b9bfbfb,"no-state 'Lafayette' L45a6fcd5dc -> GA copy L382b9bfbfb: linked event ""Skirmish at LaFayette, Ga."" is in GA"
+E11a3f652a5,locations,Lb77251f93d;Ld5494d20a6,"no-state 'Salem' Le680b27cfc -> MS copy Lb77251f93d: text names ""Salem, MS"""
+E1246e10d04,locations,Ld6df02b782,"no-state 'Lamar' Lfc908a2a48 -> TX copy Ld6df02b782: text names ""Lamar, TX"""
+E1266f7a913,locations,L7f732a247d,"no-state 'Alexandria' La56b330150 -> LA copy L7f732a247d: text names ""Alexandria, LA"""
+E126f009df3,locations,Leac9123858,"no-state 'Salem' Le680b27cfc -> MO copy Leac9123858: text names ""Salem, MO"""
+E12c45ffcc5,locations,L63f9fac06e,"no-state 'Kingston' L892c5bcf0f -> GA copy L63f9fac06e: text names ""Kingston, GA"""
+E134c418e0f,locations,L53002a3c4a,"no-state 'Trenton' L82ab5f6ec3 -> NC copy L53002a3c4a: text names ""Trenton, NC"""
+E137fc34f3d,locations,L897243038e;Lafc6057e0d;L58fb2d6385;Lac06f042bc,"no-state 'Salem' Le680b27cfc -> VA copy Lafc6057e0d: linked event ""Skirmish at Catawba Mountains, Va."" is in VA"
+E13e32e11cb,locations,L63f9fac06e,"no-state 'Kingston' L892c5bcf0f -> GA copy L63f9fac06e: text names ""Kingston, GA"""
+E1404aad487,locations,L8898ac2943,"no-state 'Charleston' Ld134385510 -> SC copy L8898ac2943: text names ""Charleston, SC"""
+E152ba64297,locations,La8ac77be8b,"no-state 'Mt. Pleasant' L7a9453fed1 -> MS copy La8ac77be8b: linked event ""Skirmish at Mount Pleasant, Miss."" is in MS"
+E15845ceb25,locations,Lea6b9f9b25;Lef444b55f6,"no-state 'Liberty' L64c69c44e3 -> MO copy Lea6b9f9b25: linked event ""Skirmishes at Liberty and Sibley's Landing, Mo."" is in MO"
+E16807a99fb,locations,Le7226fa394;L6c84d88725,"no-state 'Glasgow' L629eb3dae7 -> VA copy Le7226fa394: text names ""Glasgow, VA"""
+E17009a82a1,locations,L2feb7ac419,"no-state 'Jackson' L14ad8ab651 -> MS copy L2feb7ac419: text names ""Jackson, MS"""
+E177372ae9d,locations,L052927af31,"no-state 'Charleston' Ld134385510 -> WV copy L052927af31: text names ""Charleston, WV"""
+E1821bc56b7,locations,Lf55011497f,"no-state 'Trenton' L82ab5f6ec3 -> AR copy Lf55011497f: text names ""Trenton, AR"""
+E182593ac7d,locations,L640f53f8ea,"no-state 'Johnstown' L523713c444 -> WV copy L640f53f8ea: text names ""Johnstown, WV"""
+E183d2221d0,locations,Ld10ff29428;Laf629af3e1;Ld35339e233;L9fe8b1abcf;L98140b9727,"no-state 'Reed's Bridge' L119a6fa2fa -> AR copy Laf629af3e1: linked event ""Action at Bayou Metoe, Ark."" is in AR"
+E1905115aa4,locations,Lbf7390efef;L1f912b3215;Ldcf59db707;Labdee16a51;Lb6e96b5f19;Ld9dc9bdb0c;Lc524ee4896,"no-state 'Cedar Creek' La2ab03e3fe -> VA copy Ld9dc9bdb0c: linked event ""Skirmish at Rude's Hill, Va."" is in VA; no-state 'New Market' L71406b5359 -> VA copy Lc524ee4896: linked event ""Skirmish at Rude's Hill, Va."" is in VA"
+E195255430d,locations,Ldf4a2ef59d,"no-state 'Booneville' L8eaa83b2fb -> MO copy Ldf4a2ef59d: text names ""Booneville, MO"""
+E19879024a2,locations,L60ec60e943,"no-state 'Osceola' L687cee8444 -> MO copy L60ec60e943: text names ""Osceola, MO"""
+E1997f5adf5,locations,L8882e91e4d;Ldd53f83f18;L65e1d47dda;L94d637647c,"no-state 'Trinity' Lf125d7feeb -> AL copy L65e1d47dda: linked event ""Action at Courtland Bridge, Ala."" is in AL"
+E1a9a626d02,locations,Lc14a32a38b;L38058f5bf0,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: linked event ""Reconnaissance toward Richmond and to Turkey Island Creek Bridge"" is in VA"
+E1ade0f3a3d,locations,Lf0e5d85a36;Lfb413ffd73,"no-state 'Gainesville' L913d5ce03f -> VA copy Lf0e5d85a36: text names ""Gainesville, VA"""
+E1b73425a20,locations,L4df274e8d8,"no-state 'Calhoun' L53d3e9d3ad -> GA copy L4df274e8d8: text names ""Calhoun, GA"""
+E1c3b6843a1,locations,Lc14a32a38b,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: text names ""Richmond, VA"""
+E1c3e5a9b67,locations,L4f278a71fb;L315980ba57;L09dba43ebc,"no-state 'Trenton' L82ab5f6ec3 -> TN copy L4f278a71fb: text names ""Trenton, TN"""
+E1ce052a90c,locations,L3e9fce3b18;L039e24a8b6;Lce322398a6,"no-state 'Jackson' L14ad8ab651 -> TN copy L3e9fce3b18: text names ""Jackson, TN"""
+E1d0eb68a45,locations,Lc667295c07,"no-state 'Glasgow' L629eb3dae7 -> KY copy Lc667295c07: text names ""Glasgow, KY"""
+E1dd46c563c,locations,L052927af31;Ld737284be9;Lcc470e75ab;Lbc95049d54;Lf35527dae1,"no-state 'Charleston' Ld134385510 -> WV copy L052927af31: text names ""Charleston, WV"""
+E1e1f894381,locations,L551e0721d4,"no-state 'Camden' L74a593c99a -> AR copy L551e0721d4: text names ""Camden, AR"""
+E1e245526f3,locations,L336f4e4998;Lb11c9dee6b;Lc1d3f1c33e,"no-state 'Richland Creek' Le366b8a92a -> TN copy Lc1d3f1c33e: text names ""Richland Creek, TN""; no-state 'Waverly' Lf8858f7d39 -> TN copy L336f4e4998: linked event ""Skirmish near Waverly and Richland Creek, Tenn."" is in TN"
+E1e803ed487,locations,L4df274e8d8,"no-state 'Calhoun' L53d3e9d3ad -> GA copy L4df274e8d8: text names ""Calhoun, GA"""
+E1ee2f8e723,locations,L86442115e7,"no-state 'Fairfield' Le70228f82b -> PA copy L86442115e7: text names ""Fairfield, PA"""
+E1f7145fb61,locations,L7af2dcdd9c;L306532433d,"no-state 'Fairfield' Le70228f82b -> NC copy L7af2dcdd9c: text names ""Fairfield, NC"""
+E20b29ccb6f,locations,Ld625bb48fb,"no-state 'Columbia' L21b6c2fb11 -> NC copy Ld625bb48fb: text names ""Columbia, NC"""
+E210a338171,locations,Ld9dc9bdb0c,"no-state 'Cedar Creek' La2ab03e3fe -> VA copy Ld9dc9bdb0c: text names ""Cedar Creek, VA"""
+E212a26c3b1,locations,L5ca62806ee;L4931c2a87c,"no-state 'Glasgow' L629eb3dae7 -> MO copy L5ca62806ee: text names ""Glasgow, MO"""
+E213097943c,locations,L8898ac2943,"no-state 'Charleston' Ld134385510 -> SC copy L8898ac2943: text names ""Charleston, SC"""
+E217c6fb35a,locations,Lb77251f93d,"no-state 'Salem' Le680b27cfc -> MS copy Lb77251f93d: text names ""Salem, MS"""
+E2195f86890,locations,Ld2df224fa3;L51111e1069;L310b418f77,"no-state 'Milford' L9e8a380099 -> VA copy L310b418f77: text names ""Milford, VA"""
+E22218c1f3f,locations,L382b9bfbfb,"no-state 'Lafayette' L45a6fcd5dc -> GA copy L382b9bfbfb: linked event ""Skirmish at LaFayette, Ga."" is in GA"
+E224c3e2520,locations,Lfa292cfa12,"no-state 'Columbia' L21b6c2fb11 -> TN copy Lfa292cfa12: text names ""Columbia, TN"""
+E226dac8490,locations,Le6c00ce554,"no-state 'Liberty' L64c69c44e3 -> TN copy Le6c00ce554: text names ""Liberty, TN"""
+E254cc77dfb,locations,L455aa47708,"no-state 'Chapel Hill' L2ed3c63904 -> NC copy L455aa47708: text names ""Chapel Hill, NC"""
+E25cdaecdf5,locations,Lac9e3657de,"no-state 'Liberty' L64c69c44e3 -> KY copy Lac9e3657de: text names ""Liberty, KY"""
+E2662eda9e3,locations,L9ecc2ff8ba,"no-state 'Middletown' L4382f8cfb3 -> VA copy L9ecc2ff8ba: text names ""Middletown, VA"""
+E266cf1c098,locations,L7f1cb654c6;Lafb0485f3f,"no-state 'Raleigh' Lf23cfb7cdd -> NC copy Lafb0485f3f: text names ""Raleigh, NC"""
+E26af9d2649,locations,L4aee8edeb9;L4284f591c1;Lf8d884c5b2;L05a8ffc40b;L61dc565c3c,"no-state 'Middletown' L4382f8cfb3 -> TN copy L61dc565c3c: linked event ""Scout on Middeton and Eagleville Pike, Tenn."" is in TN"
+E26e2db9a2b,locations,L7f732a247d,"no-state 'Alexandria' La56b330150 -> LA copy L7f732a247d: text names ""Alexandria, LA"""
+E27c9df1586,locations,L6859062aa4;Lc70165e8bc,"no-state 'Milton' L0f8c388e3f -> TN copy Lc70165e8bc: text names ""Milton, TN"""
+E280d8027a9,locations,L97a918d6db;L7aee7874d0;L8a7050a289,"no-state 'Jeffersonville' L8066d663c2 -> VA copy L97a918d6db: text names ""Jeffersonville, VA"""
+E283b4d05a7,locations,Le8ff46a583,"no-state 'Paris' Lf7cd045bf3 -> KY copy Le8ff46a583: text names ""Paris, KY"""
+E28d7a9ad6b,locations,L2de5851e24,"no-state 'Franklin' L0405091008 -> LA copy L2de5851e24: text names ""Franklin, LA"""
+E2913fdec52,locations,La0458b89c3,"no-state 'White County' Lf3974623e1 -> TN copy La0458b89c3: text names ""White County, TN"""
+E29e775166f,locations,L03a599cc3a,"no-state 'Harrisonburg' L4b17e1c179 -> VA copy L03a599cc3a: text names ""Harrisonburg, VA"""
+E2a0cdf2796,locations,L53002a3c4a;L6bcc2193af,"no-state 'Trenton' L82ab5f6ec3 -> NC copy L53002a3c4a: text names ""Trenton, NC"""
+E2a114f23e4,locations,L221202c7a6;L778edd0668;L6f8d08c052;Ld48ded05f0;L69ac13a931;L4eddad534a,"no-state 'Cockletown' L72d9a467e1 -> VA copy L778edd0668: text names ""Cockletown, VA"""
+E2a26d7d6e4,locations,La2efd4192b;L7bfcc795b1,"no-state 'Salem' Le680b27cfc -> KS copy La2efd4192b: text names ""Salem, KS"""
+E2ab89aaf64,locations,L3b657380f2,"no-state 'Danville' Le29cbd39b7 -> KY copy L3b657380f2: text names ""Danville, KY"""
+E2ac1bc03da,locations,Lc14a32a38b;L2bda68e4af,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: text names ""Richmond, VA"""
+E2b20620f7b,locations,Lcc164cc265;L23574ecd89;Le6c00ce554;L51d5caecd7;L591f824787;Le1fe0e8dce,"no-state 'Liberty' L64c69c44e3 -> TN copy Le6c00ce554: linked event ""Action at Snow Hill, Tenn."" is in TN"
+E2b6559e539,locations,Lf5dc563411,"no-state 'Columbia' L21b6c2fb11 -> MO copy Lf5dc563411: text names ""Columbia, MO"""
+E2bbaeb4637,locations,Le58f73a393;L316235150c;L47d8d8c9fc,"no-state 'Kingston' L892c5bcf0f -> TN copy L47d8d8c9fc: linked event ""Scout to England Cove, Tenn."" is in TN"
+E2c6e8a4478,locations,L6b808f2be8,"no-state 'Greenville' L9f1e9e2ac6 -> TN copy L6b808f2be8: text names ""Greenville, TN"""
+E2c985815f8,locations,L879f7121a1,"no-state 'Dover' Lf2cd88c9ce -> NC copy L879f7121a1: text names ""Dover, NC"""
+E2d178303bf,locations,Leac9123858,"no-state 'Salem' Le680b27cfc -> MO copy Leac9123858: text names ""Salem, MO"""
+E2d61611671,locations,L2de5851e24,"no-state 'Franklin' L0405091008 -> LA copy L2de5851e24: text names ""Franklin, LA"""
+E2d7bde64c8,locations,L52068b4d23;Ld31fe803e0;L9348b78155,"no-state 'Crooked Creek' L1e480484b2 -> AR copy Ld31fe803e0: linked event ""Skirmish at Clapper's Saw Mill, Ark."" is in AR"
+E2d93bcbbdc,locations,L6ee0d4b509,"no-state 'Hartsville' L1420f088e7 -> MO copy L6ee0d4b509: text names ""Hartsville, MO"""
+E2e0c748a9f,locations,Lb77251f93d,"no-state 'Salem' Le680b27cfc -> MS copy Lb77251f93d: text names ""Salem, MS"""
+E2e5247a321,locations,Lf5dc563411,"no-state 'Columbia' L21b6c2fb11 -> MO copy Lf5dc563411: text names ""Columbia, MO"""
+E2e7d3b3cc7,locations,Ld794d23391;L6de44b3dcb,"no-state 'Pine Mountain' Lfaf6f31823 -> TN copy Ld794d23391: text names ""Pine Mountain, TN"""
+E2e9f0b0208,locations,L76fdb83b1f,"no-state 'Summerville' Lc1d2d76be7 -> GA copy L76fdb83b1f: text names ""Summerville, GA"""
+E2fa52c3eb3,locations,L9e22091f3d;L668ee36f0e;L75e391b6ab;Ldaec2968c7;Ld2586aa0bf,"no-state 'New Market' L71406b5359 -> TN copy L75e391b6ab: linked event ""Skirmish at Peck's House and Mossy Creek Station, Tenn."" is in TN"
+E307a9c63f0,locations,Lf8698eac5e,"no-state 'Centreville' L1ef0119aa8 -> VA copy Lf8698eac5e: text names ""Centreville, VA"""
+E30898065b5,locations,La1156e3653;Ld9727c62f2;Lfb9a2fe1f7,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+E30ae12af65,locations,L85a8e1a68f,"no-state 'Chapel Hill' L2ed3c63904 -> MO copy L85a8e1a68f: text names ""Chapel Hill, MO"""
+E30e359508f,locations,Lc1d3f1c33e;L8d5b804b9f;L6e64b8baab;Lce0e074d1f;La0a5a067e4;L06cfeed0af,"no-state 'Richland Creek' Le366b8a92a -> TN copy Lc1d3f1c33e: linked event ""Skirmish at Richland Creek and Lynnville, Tenn."" is in TN"
+E31455fb9e6,locations,Lbd4ebe94bf;L7fb63d5288,"no-state 'Winfield' L7226dc70d0 -> WV copy Lbd4ebe94bf: text names ""Winfield, WV"""
+E316ed33476,locations,L3d24844108,"no-state 'Gum Swamp' L5f7eff0637 -> FL copy L3d24844108: text names ""Gum Swamp, FL"""
+E31b98b1ef6,locations,Lc14a32a38b,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: text names ""Richmond, VA"""
+E32bfbaf261,locations,L8898ac2943,"no-state 'Charleston' Ld134385510 -> SC copy L8898ac2943: text names ""Charleston, SC"""
+E335b9c0331,locations,L4f278a71fb;Lb3e7b76e5e,"no-state 'Trenton' L82ab5f6ec3 -> TN copy L4f278a71fb: text names ""Trenton, TN"""
+E33aea9161c,locations,Lfa292cfa12;Le8f2d2550e,"no-state 'Columbia' L21b6c2fb11 -> TN copy Lfa292cfa12: linked event ""Expedition to Columbia and Centreville, Tenn."" is in TN; no-state 'Centreville' L1ef0119aa8 -> TN copy Le8f2d2550e: text names ""Centreville, TN"""
+E34646d4fed,locations,Lf8698eac5e;Lb7fc8d5fc3,"no-state 'Centreville' L1ef0119aa8 -> VA copy Lf8698eac5e: text names ""Centreville, VA"""
+E349fef2911,locations,Lebcfb203f6;L0bd9c3b593;L77677a2d57;L1482da94f5;L16195ccbc1;Lc0d0d2050e;L4d4361483b,"no-state 'Mill Creek' L2f539a2aa8 -> GA copy L0bd9c3b593: linked event ""Combat of Buzzard's Roost Gap, Ga."" is in GA"
+E34c6434c0f,locations,L841ab98199;L319b0c47ff,"no-state 'Mt. Pleasant' L7a9453fed1 -> TN copy L319b0c47ff: linked event ""Skirmish at Germantown, Tenn."" is in TN"
+E35bf0f4c07,locations,Lf35527dae1;L052927af31,"no-state 'Charleston' Ld134385510 -> WV copy L052927af31: linked event ""Action of Charlestown, W. Va."" is in WV"
+E35cdae6c85,locations,Laa9369e720,"no-state 'Smithfield' L36a22ca4a9 -> VA copy Laa9369e720: text names ""Smithfield, VA"""
+E364111e34a,locations,La1156e3653,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+E3641f5e378,locations,L6e960ba151;Lc14a32a38b,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: text names ""Richmond, VA"""
+E368ddb7e7c,locations,Lf5557d47e9,"no-state 'Huntsville' Lea78c856c8 -> MO copy Lf5557d47e9: text names ""Huntsville, MO"""
+E37007ce866,locations,Le983834e92;L6b808f2be8;Lb4cf2a34a5,"no-state 'Greenville' L9f1e9e2ac6 -> TN copy L6b808f2be8: linked event ""Action at Park's Gap, Tenn."" is in TN"
+E3711efd145,locations,La1156e3653,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+E37d87e3676,locations,L382b9bfbfb,"no-state 'Lafayette' L45a6fcd5dc -> GA copy L382b9bfbfb: linked event ""Action at LaFayette, Ga."" is in GA"
+E380080af0d,locations,Lccd14a2dd4,"no-state 'Raleigh' Lf23cfb7cdd -> WV copy Lccd14a2dd4: text names ""Raleigh, WV"""
+E385844413f,locations,L5696ddf6db,"no-state 'Jackson' L14ad8ab651 -> VA copy L5696ddf6db: text names ""Jackson, VA"""
+E386b0e935d,locations,L0bd9c3b593,"no-state 'Mill Creek' L2f539a2aa8 -> GA copy L0bd9c3b593: text names ""Mill Creek, GA"""
+E3889a98f40,locations,Le3bdb80ba3;L581f800b7f;L0aa888c2f0;L645c286de6,"no-state 'Crooked Creek' L1e480484b2 -> AL copy L0aa888c2f0: linked event ""Skirmish at Day's Gap, Ala."" is in AL"
+E38c58955fd,locations,L755cda8218,"no-state 'Jones' Ford' Lb99a722ac8 -> TN copy L755cda8218: text names ""Jones' Ford, TN"""
+E39665995a7,locations,L7dd63e21f6;Lc14a32a38b,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: text names ""Richmond, VA"""
+E39aabc2c6f,locations,Lf8698eac5e;L84f4245000,"no-state 'Centreville' L1ef0119aa8 -> VA copy Lf8698eac5e: linked event ""Cover Pope's retreat to Fairfax Court House"" is in VA"
+E3a4d8b9c62,locations,Ld5d42056ff,"no-state 'Clinton' L5a85d87e4c -> LA copy Ld5d42056ff: text names ""Clinton, LA"""
+E3afc531caa,locations,Ldca7666c9b,"no-state 'Carrollton' L7b74a3f4e6 -> MO copy Ldca7666c9b: text names ""Carrollton, MO"""
+E3b670b5b5d,locations,Lafc6057e0d,"no-state 'Salem' Le680b27cfc -> VA copy Lafc6057e0d: text names ""Salem, VA"""
+E3cae15a845,locations,L7f732a247d;L9e6071994d,"no-state 'Alexandria' La56b330150 -> LA copy L7f732a247d: text names ""Alexandria, LA"""
+E3cde05b87b,locations,Le8f2d2550e,"no-state 'Centreville' L1ef0119aa8 -> TN copy Le8f2d2550e: text names ""Centreville, TN"""
+E3ce70fc90e,locations,L7f732a247d,"no-state 'Alexandria' La56b330150 -> LA copy L7f732a247d: text names ""Alexandria, LA"""
+E3cf9906ad9,locations,L6b808f2be8,"no-state 'Greenville' L9f1e9e2ac6 -> TN copy L6b808f2be8: text names ""Greenville, TN"""
+E3dbae2077b,locations,Lafb92e1325;Le75f7b1ea2,"no-state 'Huntsville' Lea78c856c8 -> AL copy Le75f7b1ea2: text names ""Huntsville, AL"""
+E3ddf2dae83,locations,L8898ac2943;L489032ed6a,"no-state 'Charleston' Ld134385510 -> SC copy L8898ac2943: text names ""Charleston, SC"""
+E3e210b6e68,locations,Ldd5075037b,"no-state 'Fayetteville' L62a17a93ba -> TN copy Ldd5075037b: text names ""Fayetteville, TN"""
+E3ec9c354ba,locations,Lda8b2ac29b;L14ac1d77ac;L8f771f40af,"no-state 'Trenton' L82ab5f6ec3 -> AL copy L14ac1d77ac: linked event ""Expedition at Bridgeport, Ala."" is in AL"
+E3f93064557,locations,Ld9dc9bdb0c,"no-state 'Cedar Creek' La2ab03e3fe -> VA copy Ld9dc9bdb0c: text names ""Cedar Creek, VA"""
+E3fbfc322ef,locations,L767d664ab7;L1cd3963601,"no-state 'West Point' L7d3715aecf -> MO copy L767d664ab7: text names ""West Point, MO"""
+E406f537f37,locations,L3ef7e6b909,"no-state 'Monterey' Ld839bdc61c -> TN copy L3ef7e6b909: text names ""Monterey, TN"""
+E40e7a611e1,locations,L5864c899f6,"no-state 'Lafayette' L45a6fcd5dc -> TN copy L5864c899f6: linked event ""Skirmish at LaFayette, Tenn."" is in TN"
+E415519f14d,locations,Lb1b8c12ec4,"no-state 'Mt. Zion Church' L57193416c5 -> GA copy Lb1b8c12ec4: linked event ""Skirmishes at Mount Zion Church, Ga."" is in GA"
+E41a4a7c1e5,locations,L63f9fac06e,"no-state 'Kingston' L892c5bcf0f -> GA copy L63f9fac06e: text names ""Kingston, GA"""
+E423a9f67a1,locations,Lb4e122d800,"no-state 'Monterey' Ld839bdc61c -> VA copy Lb4e122d800: text names ""Monterey, VA"""
+E42503bbecb,locations,Ldce4d2e976,"no-state 'Covington' Le2346d1d49 -> VA copy Ldce4d2e976: text names ""Covington, VA"""
+E42dbc0a001,locations,La2efd4192b,"no-state 'Salem' Le680b27cfc -> KS copy La2efd4192b: linked event ""Expedition from Salem to Mulberry Creek, Kan."" is in KS"
+E436019b247,locations,Lbad483c485,"no-state 'Covington' Le2346d1d49 -> TN copy Lbad483c485: text names ""Covington, TN"""
+E444a296338,locations,Lc404339431,"no-state 'Gum Swamp' L5f7eff0637 -> NC copy Lc404339431: text names ""Gum Swamp, NC"""
+E447ea9cc53,locations,L509b081085;Lb0821a7c1d,"no-state 'Greenville' L9f1e9e2ac6 -> MO copy L509b081085: text names ""Greenville, MO"""
+E4520c52582,locations,L2378caebe3;L8898ac2943;Lbc8eda30c6;L9b4140e65e,"no-state 'Charleston' Ld134385510 -> SC copy L8898ac2943: linked event ""Bombardment at Fort Sumter, S.C."" is in SC"
+E46817c20f3,locations,Le553457a80;L88c83ac79e,"no-state 'Blackwater' Lacab8c90dc -> VA copy L88c83ac79e: linked event ""Skirmish at Zuni, Va."" is in VA"
+E475f69066c,locations,L61bfed9f18;L551e0721d4;Lc2ac025e65,"no-state 'Camden' L74a593c99a -> AR copy L551e0721d4: linked event ""Action at Jenkins' Ferry, Ark."" is in AR"
+E48377f882e,locations,L93293e4f18;Lb5c76ff13d;L1fc5394ae8;L44afdd5159;L1a96c4c553;Lfc19eb415d;L2cc55166e5;L75c5aa0289;Lbbe1626856;Le75fc0e415;Lc127df99a4;L6a9ce76206;L10c6a2cd90;Lfe1c755242;Lb40b9aa20e;L8435995b74,"no-state 'White Oak Ridge' L9012c9ba30 -> VA copy L75c5aa0289: linked event ""Action at Hatcher's Run or Boydton Road, Va."" is in VA"
+E4839d0853f,locations,Le7c7d59385,"no-state 'Pea Ridge' L7e582d2c27 -> TN copy Le7c7d59385: text names ""Pea Ridge, TN"""
+E48850355cf,locations,Lf35527dae1;Lc10988ec70;L052927af31,"no-state 'Charleston' Ld134385510 -> WV copy L052927af31: linked event ""Reconnaissance to Charlestown, W. Va."" is in WV"
+E49463fc279,locations,Lf8698eac5e,"no-state 'Centreville' L1ef0119aa8 -> VA copy Lf8698eac5e: text names ""Centreville, VA"""
+E4993b14196,locations,Ldce4d2e976,"no-state 'Covington' Le2346d1d49 -> VA copy Ldce4d2e976: text names ""Covington, VA"""
+E49e9be3f2c,locations,Ldf4a2ef59d;L7c1b570186;L7bc0bab534,"no-state 'Booneville' L8eaa83b2fb -> MO copy Ldf4a2ef59d: text names ""Booneville, MO"""
+E4a12c88f1e,locations,La1156e3653,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+E4a9677ed7d,locations,Ld1d7fb4337,"no-state 'Franklin' L0405091008 -> VA copy Ld1d7fb4337: text names ""Franklin, VA"""
+E4aa4b2a4c2,locations,Ld67012a4b2,"no-state 'New River' L2dbaefe52e -> WV copy Ld67012a4b2: text names ""New River, WV"""
+E4ae973e572,locations,L76fdb83b1f,"no-state 'Summerville' Lc1d2d76be7 -> GA copy L76fdb83b1f: text names ""Summerville, GA"""
+E4b01881511,locations,L88c83ac79e,"no-state 'Blackwater' Lacab8c90dc -> VA copy L88c83ac79e: text names ""Blackwater, VA"""
+E4b39df2dff,locations,L75e391b6ab,"no-state 'New Market' L71406b5359 -> TN copy L75e391b6ab: text names ""New Market, TN"""
+E4c5f85e08f,locations,L496327d2ac,"no-state 'Liberty' L64c69c44e3 -> VA copy L496327d2ac: text names ""Liberty, VA"""
+E4ce5d125bd,locations,L8c6129261a;Le9772eced1;Lccd5ea300e;Lf6472a5e92,"no-state 'Middletown' L4382f8cfb3 -> MD copy Le9772eced1: linked event ""Skirmishes at Catoctin Mountain, Middletown, Jefferson and South Mount"" is in MD; no-state 'Jefferson' L16bf97e04a -> MD copy Lccd5ea300e: linked event ""Skirmishes at Catoctin Mountain, Middletown, Jefferson and South Mount"" is in MD"
+E4d11800b48,locations,Lef49f6859a;L02236a2f70;Lcc8f34f71b,"no-state 'Mt. Zion Church' L57193416c5 -> VA copy Lef49f6859a: text names ""Mt. Zion Church, VA"""
+E4d344035e7,locations,Lfec38f267a;Lc50ed721e1;L7263a643b4,"no-state 'Pleasant Hill' Lf83b350969 -> LA copy L7263a643b4: text names ""Pleasant Hill, LA"""
+E4d536f013a,locations,Lbf7390efef;Lc524ee4896;La8495f1535;Ldcf59db707,"no-state 'New Market' L71406b5359 -> VA copy Lc524ee4896: linked event ""Skirmish at Rude's Hill, Va."" is in VA"
+E4d55b07fec,locations,L551e0721d4,"no-state 'Camden' L74a593c99a -> AR copy L551e0721d4: text names ""Camden, AR"""
+E4dceac16cf,locations,Lb11c9dee6b;Laff206089b;Lc1d3f1c33e;L29617fa5f0,"no-state 'Richland Creek' Le366b8a92a -> TN copy Lc1d3f1c33e: text names ""Richland Creek, TN"""
+E4e5e6666e2,locations,L03a599cc3a,"no-state 'Harrisonburg' L4b17e1c179 -> VA copy L03a599cc3a: text names ""Harrisonburg, VA"""
+E4e6b62e60b,locations,La1156e3653;Ldc2b4a993d;La604d44140;L64f481ae8c,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+E4e8150cb5a,locations,L6910e93ed2,"no-state 'Richmond' L8f5fc34c54 -> LA copy L6910e93ed2: text names ""Richmond, LA"""
+E4ec4507bb6,locations,Lc7760e814f;L090e776304;L7711fee5a4,"no-state 'Little River' L08f7ecf00b -> VA copy Lc7760e814f: text names ""Little River, VA"""
+E4ed241bca1,locations,Ld03972d225,"no-state 'Cumberland River' L57962621ce -> KY copy Ld03972d225: text names ""Cumberland River, KY"""
+E504fe961d0,locations,L5ba032a5fb,"no-state 'Hatchie River' Lf7773545e5 -> MS copy L5ba032a5fb: text names ""Hatchie River, MS"""
+E50eecaa09d,locations,L0da8a4c059;L8812ee3e07;L88c83ac79e,"no-state 'Blackwater' Lacab8c90dc -> VA copy L88c83ac79e: linked event ""Reconnaissance from Portsmouth, Va."" is in VA"
+E5126c1c403,locations,L182f8338a5,"no-state 'Booneville' L8eaa83b2fb -> MS copy L182f8338a5: text names ""Booneville, MS"""
+E5158abf0e6,locations,L63353a2188;L925e6c374a;Lade6ae8355;L0561c3cc65;L4326271b5b;L6de3dbac06,"no-state 'Benton' L18372c3764 -> AR copy L6de3dbac06: linked event ""Expedition from Little Rock, Ark."" is in AR"
+E51b564968a,locations,L92dbb7398f,"no-state 'Richland Creek' Le366b8a92a -> AR copy L92dbb7398f: text names ""Richland Creek, AR"""
+E51bcd12983,locations,Lbd5b8c2efb,"no-state 'Warm Springs' Ldd7bef470d -> NC copy Lbd5b8c2efb: text names ""Warm Springs, NC"""
+E51de5e3cbe,locations,Leac9123858,"no-state 'Salem' Le680b27cfc -> MO copy Leac9123858: text names ""Salem, MO"""
+E51f0da0126,locations,Ld9dc9bdb0c,"no-state 'Cedar Creek' La2ab03e3fe -> VA copy Ld9dc9bdb0c: text names ""Cedar Creek, VA"""
+E51f12a4d93,locations,Lf8698eac5e,"no-state 'Centreville' L1ef0119aa8 -> VA copy Lf8698eac5e: text names ""Centreville, VA"""
+E52a4916876,locations,Le5cb529ce0,"no-state 'West Point' L7d3715aecf -> AR copy Le5cb529ce0: text names ""West Point, AR"""
+E5300067620,locations,Lafb92e1325;La7a3d8b4ef;Ldd5075037b,"no-state 'Fayetteville' L62a17a93ba -> AL copy La7a3d8b4ef: text names ""Fayetteville, AL"""
+E53427377dc,locations,L7a85905942;Lf0e5d85a36,"no-state 'Gainesville' L913d5ce03f -> VA copy Lf0e5d85a36: text names ""Gainesville, VA"""
+E53638a2a83,locations,L63f9fac06e,"no-state 'Kingston' L892c5bcf0f -> GA copy L63f9fac06e: text names ""Kingston, GA"""
+E5380aed4ab,locations,L99527d8056;Le01aa893cc;La83af8d3a8,"no-state 'Lafayette' L45a6fcd5dc -> MO copy La83af8d3a8: linked event ""Operations in Johnson County, Mo."" is in MO"
+E53e4ebd9f3,locations,Lafb0485f3f,"no-state 'Raleigh' Lf23cfb7cdd -> NC copy Lafb0485f3f: text names ""Raleigh, NC"""
+E54a1e64b10,locations,L7dd8bf9608;L601d2a02f7;L5a13991308,"no-state 'Big Creek' L4453a5a266 -> AR copy L601d2a02f7: linked event ""Action at Wallace's Ferry, Ark."" is in AR"
+E54bc4cb256,locations,L6de3dbac06,"no-state 'Benton' L18372c3764 -> AR copy L6de3dbac06: text names ""Benton, AR"""
+E54db4127f0,locations,L0c5b81b2a1,"no-state 'Calhoun' L53d3e9d3ad -> TN copy L0c5b81b2a1: text names ""Calhoun, TN"""
+E54fe9ceec9,locations,La8ac77be8b,"no-state 'Mt. Pleasant' L7a9453fed1 -> MS copy La8ac77be8b: text names ""Mt. Pleasant, MS"""
+E555cd0dbc5,locations,L5c240154aa,"no-state 'Narrows' L8eb38e5810 -> GA copy L5c240154aa: text names ""Narrows, GA"""
+E55861511c9,locations,L310b418f77,"no-state 'Milford' L9e8a380099 -> VA copy L310b418f77: text names ""Milford, VA"""
+E5599664e55,locations,Le12c9121a3,"no-state 'Clinton' L5a85d87e4c -> MS copy Le12c9121a3: text names ""Clinton, MS"""
+E55cbd7344d,locations,Laa2c2dd764,"no-state 'Huntsville' Lea78c856c8 -> AR copy Laa2c2dd764: text names ""Huntsville, AR"""
+E579fab859e,locations,L2bda68e4af;La22e34bac5;L5c83be47ff,"no-state 'West Point' L7d3715aecf -> VA copy La22e34bac5: linked event ""Expedition from Yorktown, Va."" is in VA"
+E57b4744ba1,locations,L551e0721d4,"no-state 'Camden' L74a593c99a -> AR copy L551e0721d4: text names ""Camden, AR"""
+E5968838f5f,locations,L892e2d4d28,"no-state 'White Sulphur Springs' Lee2c259255 -> WV copy L892e2d4d28: text names ""White Sulphur Springs, WV"""
+E597dc6bd99,locations,Lcba11f1a08;L88742c256d;L977f37537f;La8166bd55c,"no-state 'Hartsville' L1420f088e7 -> TN copy L88742c256d: linked event ""Skirmish at Carthage Road, Tenn."" is in TN"
+E59ae1a0fdf,locations,Ldf4a2ef59d,"no-state 'Booneville' L8eaa83b2fb -> MO copy Ldf4a2ef59d: text names ""Booneville, MO"""
+E59e2d43156,locations,Lbb2bf55676,"no-state 'Chapel Hill' L2ed3c63904 -> TN copy Lbb2bf55676: text names ""Chapel Hill, TN"""
+E59ea18bc71,locations,L2356abc980,"no-state 'Centreville' L1ef0119aa8 -> MO copy L2356abc980: text names ""Centreville, MO"""
+E5a347cf26d,locations,Lf88c61d8ae;L7bb0b8c9e6;Led821af620,"no-state 'Cedar Creek' La2ab03e3fe -> FL copy Lf88c61d8ae: linked event ""Skirmish at Cedar and McGurt's Creek, Fla."" is in FL"
+E5a3a809856,locations,L5864c899f6,"no-state 'Lafayette' L45a6fcd5dc -> TN copy L5864c899f6: linked event ""Skirmish at LaFayette, Tenn."" is in TN"
+E5c507cfee5,locations,Ld9dc9bdb0c,"no-state 'Cedar Creek' La2ab03e3fe -> VA copy Ld9dc9bdb0c: text names ""Cedar Creek, VA"""
+E5c5efdf955,locations,L76fdb83b1f,"no-state 'Summerville' Lc1d2d76be7 -> GA copy L76fdb83b1f: text names ""Summerville, GA"""
+E5cb728d097,locations,Le5db9871bb,"no-state 'Dripping Springs' L5b048c43b9 -> MO copy Le5db9871bb: text names ""Dripping Springs, MO"""
+E5cc82ba57a,locations,L6fafdbe569,"no-state 'Hillsborough' L2a88dadd77 -> MS copy L6fafdbe569: text names ""Hillsborough, MS"""
+E5d45710a47,locations,Le9772eced1,"no-state 'Middletown' L4382f8cfb3 -> MD copy Le9772eced1: text names ""Middletown, MD"""
+E5d7605da9f,locations,L2ac76dbe83;L4f278a71fb,"no-state 'Trenton' L82ab5f6ec3 -> TN copy L4f278a71fb: linked event ""Expedition from Union City, Tenn."" is in TN"
+E5e21e41672,locations,L03a599cc3a,"no-state 'Harrisonburg' L4b17e1c179 -> VA copy L03a599cc3a: text names ""Harrisonburg, VA"""
+E5e87a6b26b,locations,L4aee8edeb9;L61dc565c3c,"no-state 'Middletown' L4382f8cfb3 -> TN copy L61dc565c3c: linked event ""Action at Middleton, Tenn."" is in TN"
+E5ed9c216ab,locations,L0273f8f51f,"no-state 'Swift Creek' Lb149a48fa8 -> NC copy L0273f8f51f: linked event ""Swift Creek and Neuse River, N.C."" is in NC"
+E5f1457b4a2,locations,Ld9dc9bdb0c,"no-state 'Cedar Creek' La2ab03e3fe -> VA copy Ld9dc9bdb0c: text names ""Cedar Creek, VA"""
+E5f5580a577,locations,L950294d951;L8914d7130a,"no-state 'Lamar' Lfc908a2a48 -> MS copy L8914d7130a: linked event ""Skirmish at Coldwater, Miss."" is in MS"
+E5f9d34aee1,locations,Lbd5b8c2efb,"no-state 'Warm Springs' Ldd7bef470d -> NC copy Lbd5b8c2efb: text names ""Warm Springs, NC"""
+E5fb45daad9,locations,L5450ddde35;L05c40d4419;Lf80203286b;Lbad4513ad4;L1b9e18b2b8,"no-state 'Shady Grove' L75163de111 -> GA copy L05c40d4419: linked event ""Skirmish at Millen's Grove, Ga."" is in GA"
+E6086cdfb5c,locations,L47d8d8c9fc,"no-state 'Kingston' L892c5bcf0f -> TN copy L47d8d8c9fc: text names ""Kingston, TN"""
+E60a28e0312,locations,L8898ac2943,"no-state 'Charleston' Ld134385510 -> SC copy L8898ac2943: text names ""Charleston, SC"""
+E618d668ed1,locations,Lf266d482ac;L6cab11bd47;Led62457a02;L8d5c503584;Lda699a316f;Lb9ca006f43;Ld1af774384;Le752fa312e;Lb09d20b048;L4931392a46;L3cc786876c,"no-state 'Milford' L9e8a380099 -> MO copy L6cab11bd47: linked event ""Action at Shawnee Mound, Mo."" is in MO; no-state 'Blackwater' Lacab8c90dc -> MO copy Lb09d20b048: linked event ""Action at Shawnee Mound, Mo."" is in MO"
+E61f6b0f611,locations,L46ba242fe5;Lcc781cbbe3,"no-state 'Houston' Laa34e70de7 -> MO copy L46ba242fe5: text names ""Houston, MO"""
+E631782e84d,locations,Le0c8f16a5a;L9ecc2ff8ba;Labdee16a51,"no-state 'Middletown' L4382f8cfb3 -> VA copy L9ecc2ff8ba: linked event ""Skirmish at Buckton Station, Va."" is in VA"
+E634d8f5d4c,locations,L03a599cc3a;Lf42d604c34,"no-state 'Harrisonburg' L4b17e1c179 -> VA copy L03a599cc3a: text names ""Harrisonburg, VA"""
+E63bfbd6d08,locations,L88742c256d,"no-state 'Hartsville' L1420f088e7 -> TN copy L88742c256d: text names ""Hartsville, TN"""
+E643310bfd2,locations,L0d0923db91,"no-state 'Salem' Le680b27cfc -> TN copy L0d0923db91: text names ""Salem, TN"""
+E64bcdae917,locations,L5044e28ca3,"no-state 'Red River' L6a2ebd699a -> LA copy L5044e28ca3: text names ""Red River, LA"""
+E651365c63d,locations,Lfa292cfa12,"no-state 'Columbia' L21b6c2fb11 -> TN copy Lfa292cfa12: text names ""Columbia, TN"""
+E6523910fd9,locations,La1156e3653,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+E652ec214d5,locations,L4deed8d001;L00e511bdce,"no-state 'Fayetteville' L62a17a93ba -> WV copy L4deed8d001: text names ""Fayetteville, WV""; no-state 'Summerville' Lc1d2d76be7 -> WV copy L00e511bdce: linked event ""Skirmish at Fayetteville, W. Va."" is in WV"
+E66f934364f,locations,L310b418f77,"no-state 'Milford' L9e8a380099 -> VA copy L310b418f77: text names ""Milford, VA"""
+E671497e43e,locations,Le6c00ce554,"no-state 'Liberty' L64c69c44e3 -> TN copy Le6c00ce554: linked event ""Skirmish at Snow Hill, Tenn."" is in TN"
+E6805b69bc5,locations,L12e8e7b120,"no-state 'Smithville' L9f65496723 -> AR copy L12e8e7b120: text names ""Smithville, AR"""
+E682cb984ec,locations,Lddafa8933c,"no-state 'Jackson' L14ad8ab651 -> LA copy Lddafa8933c: text names ""Jackson, LA"""
+E68411fe960,locations,L7c1b570186;Lf45520440d;L3c34693516,"no-state 'Missouri River' L7bc0bab534 -> MO copy L7c1b570186: text names ""Missouri River, MO"""
+E68a06244e8,locations,L87097051fe;L40b818b6b4;Lf0796b81ba;L6e241ab436,"no-state 'Bentonville' Lc12c256f46 -> AR copy Lf0796b81ba: linked event ""Action at Sugar Creek, Ark."" is in AR"
+E695bd120a3,locations,L65e1d47dda,"no-state 'Trinity' Lf125d7feeb -> AL copy L65e1d47dda: text names ""Trinity, AL"""
+E69d297560a,locations,Lcecb04aa40,"no-state 'Shanghai' La25122848a -> WV copy Lcecb04aa40: text names ""Shanghai, WV"""
+E6a312f9e04,locations,Leac9123858,"no-state 'Salem' Le680b27cfc -> MO copy Leac9123858: text names ""Salem, MO"""
+E6b0d7905a6,locations,L5864c899f6,"no-state 'Lafayette' L45a6fcd5dc -> TN copy L5864c899f6: linked event ""Skirmish at La Fayette, Tenn."" is in TN"
+E6bc0a65a4c,locations,L84559f7517,"no-state 'Red Mound' L628cff54bd -> AR copy L84559f7517: text names ""Red Mound, AR"""
+E6d54484a1a,locations,Lda9156bc94,"no-state 'Paris' Lf7cd045bf3 -> MO copy Lda9156bc94: text names ""Paris, MO"""
+E6db98626e0,locations,L767d664ab7,"no-state 'West Point' L7d3715aecf -> MO copy L767d664ab7: text names ""West Point, MO"""
+E6eb93291ff,locations,Lc1d26ddd36,"no-state 'Little Washington' Le2030a857c -> VA copy Lc1d26ddd36: text names ""Little Washington, VA"""
+E6f3b3450fe,locations,Lb09d20b048;L85a8e1a68f;Led62457a02,"no-state 'Blackwater' Lacab8c90dc -> MO copy Lb09d20b048: linked event ""Expedition toward Blackwater and Chapel Hill, Mo."" is in MO"
+E6f8ea5fbfa,locations,L2539c963d3,"no-state 'Reed's Bridge' L119a6fa2fa -> GA copy L2539c963d3: text names ""Reed's Bridge, GA"""
+E6fa5f592c7,locations,Laf0609d563,"no-state 'Jefferson' L16bf97e04a -> VA copy Laf0609d563: text names ""Jefferson, VA"""
+E6fca7ee4d5,locations,L2943b4ae8d,"no-state 'Richmond' L8f5fc34c54 -> KY copy L2943b4ae8d: text names ""Richmond, KY"""
+E708ef30952,locations,La45f7f3e3d,"no-state 'Mississippi River' Lf8e563fc9b -> MS copy La45f7f3e3d: text names ""Mississippi River, MS"""
+E709c833eae,locations,L83136aaa67;L382b9bfbfb;Le17ad72c4f;Lab4c2a5bb9;L6b3c9c9df2,"no-state 'Lafayette' L45a6fcd5dc -> GA copy L382b9bfbfb: linked event ""Reconnaissance from Lee and Gordon's Mills, Ga."" is in GA"
+E709fce62ef,locations,Ld3e77abc2b,"no-state 'Osceola' L687cee8444 -> AR copy Ld3e77abc2b: text names ""Osceola, AR"""
+E70ae26f599,locations,Lddafa8933c;L6ac7f9505b,"no-state 'Jackson' L14ad8ab651 -> LA copy Lddafa8933c: text names ""Jackson, LA"""
+E7107d9a5e6,locations,L4f278a71fb,"no-state 'Trenton' L82ab5f6ec3 -> TN copy L4f278a71fb: text names ""Trenton, TN"""
+E71ef9abd7e,locations,L2943b4ae8d;L31422bebaf;L44e4e95bc7;L4e87a271f0,"no-state 'Richmond' L8f5fc34c54 -> KY copy L2943b4ae8d: text names ""Richmond, KY"""
+E7201b56beb,locations,La1156e3653,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+E721f046ac0,locations,Lc14a32a38b,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: text names ""Richmond, VA"""
+E72ecfa2d62,locations,Lf0e5d85a36,"no-state 'Gainesville' L913d5ce03f -> VA copy Lf0e5d85a36: text names ""Gainesville, VA"""
+E73dfbf1e55,locations,Leac9123858,"no-state 'Salem' Le680b27cfc -> MO copy Leac9123858: text names ""Salem, MO"""
+E743668bbbb,locations,L7382039095;L5f89cdd721;L07d77a8b6e;L316117dd5f,"no-state 'Charleston' Ld134385510 -> VA copy L316117dd5f: linked event ""Reconnaissance at Winchester, Va."" is in VA"
+E74898ce0dc,locations,Lb1f260d39f;Lc14a32a38b;L059d5e2eb5,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: linked event ""Raid against Richmond & Danville R. R. (Kautz's), Va."" is in VA"
+E74b88dd382,locations,Ld5d42056ff;L1157964587,"no-state 'Clinton' L5a85d87e4c -> LA copy Ld5d42056ff: text names ""Clinton, LA""; no-state 'Liberty' L64c69c44e3 -> LA copy L1157964587: linked event ""Clinton, La."" is in LA"
+E74f9764a42,locations,Lf9c7f3961d;Lff7bfec133;L7af5912081;L34a0d36e23,"no-state 'Alexandria' La56b330150 -> VA copy L34a0d36e23: linked event ""Occupation of Arlington Heights, Va."" is in VA"
+E7622f29e65,locations,Lcc1dbc1995,"no-state 'Carrollton' L7b74a3f4e6 -> AR copy Lcc1dbc1995: text names ""Carrollton, AR"""
+E762447b3f6,locations,Leac9123858,"no-state 'Salem' Le680b27cfc -> MO copy Leac9123858: text names ""Salem, MO"""
+E765e401630,locations,L6b808f2be8,"no-state 'Greenville' L9f1e9e2ac6 -> TN copy L6b808f2be8: text names ""Greenville, TN"""
+E76dc255be8,locations,L7f732a247d,"no-state 'Alexandria' La56b330150 -> LA copy L7f732a247d: text names ""Alexandria, LA"""
+E779a8eb40e,locations,Lc667295c07,"no-state 'Glasgow' L629eb3dae7 -> KY copy Lc667295c07: text names ""Glasgow, KY"""
+E7817283e05,locations,L6685bc158a,"no-state 'Lamar' Lfc908a2a48 -> MO copy L6685bc158a: text names ""Lamar, MO"""
+E783b950f68,locations,Lf8698eac5e,"no-state 'Centreville' L1ef0119aa8 -> VA copy Lf8698eac5e: text names ""Centreville, VA"""
+E786ef4d591,locations,Le239ce505f,"no-state 'Cross Roads' L4ebe0b41ae -> MS copy Le239ce505f: text names ""Cross Roads, MS"""
+E7872b3afbe,locations,Ld128fa1d7b,"no-state 'Warm Springs' Ldd7bef470d -> WV copy Ld128fa1d7b: text names ""Warm Springs, WV"""
+E78839b3ed3,locations,Ld9dc9bdb0c,"no-state 'Cedar Creek' La2ab03e3fe -> VA copy Ld9dc9bdb0c: text names ""Cedar Creek, VA"""
+E788e1143a4,locations,La1156e3653,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+E78abb22253,locations,Lc35986af62,"no-state 'Beaver Creek' Lb4441c9a3d -> KY copy Lc35986af62: linked event ""Expedition up Big Sandy Valley to Beaver Creek"" is in KY"
+E7937c53bfe,locations,L2de5851e24,"no-state 'Franklin' L0405091008 -> LA copy L2de5851e24: text names ""Franklin, LA"""
+E7a1f2eeb9c,locations,L2a24a17676;L0cdea0513c;L17a854adff,"no-state 'Benton' L18372c3764 -> MS copy L17a854adff: linked event ""Expedition to Yazoo City, Miss."" is in MS"
+E7a48225b65,locations,La8ac77be8b,"no-state 'Mt. Pleasant' L7a9453fed1 -> MS copy La8ac77be8b: linked event ""Skirmish at Mount Pleasant, Miss."" is in MS"
+E7a9a636e93,locations,L47d8d8c9fc,"no-state 'Kingston' L892c5bcf0f -> TN copy L47d8d8c9fc: text names ""Kingston, TN"""
+E7a9cc8479e,locations,L891d3dbfc2,"no-state 'Aberdeen' L608aef83e3 -> MS copy L891d3dbfc2: text names ""Aberdeen, MS"""
+E7aed15a1b0,locations,Lbca57cbdd4;Lf5dc563411,"no-state 'Columbia' L21b6c2fb11 -> MO copy Lf5dc563411: linked event ""Skirmish at Columbus, Mo."" is in MO"
+E7b13bfab59,locations,L6de3dbac06,"no-state 'Benton' L18372c3764 -> AR copy L6de3dbac06: text names ""Benton, AR"""
+E7b904371e6,locations,Lafc6057e0d;L75c41bcd86;Laf3d9cb767,"no-state 'Salem' Le680b27cfc -> VA copy Lafc6057e0d: text names ""Salem, VA"""
+E7cae6f4d3c,locations,Lf45c7a45c6;Lc14a32a38b;L5f5310e629;La35d91076f,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: linked event ""Assaults on Petersburg, Va."" is in VA"
+E7d0338e9b2,locations,L7e6c96ad58,"no-state 'Fayetteville' L62a17a93ba -> AR copy L7e6c96ad58: text names ""Fayetteville, AR"""
+E7d28f231bb,locations,Lc1768b57bc,"no-state 'Johnstown' L523713c444 -> MO copy Lc1768b57bc: text names ""Johnstown, MO"""
+E7e9b7ad4b5,locations,Lf9930b3df4;L681a5a6833,"no-state 'Pine Barren Creek' Lc396e22f3f -> FL copy L681a5a6833: linked event ""Skirmish at Pine Barren Ford, Fla."" is in FL"
+E7eb1cc53af,locations,Ld008767ea9;L4aee8edeb9;Lbaae35dc79;L61dc565c3c;Ldf35059d2b,"no-state 'Middletown' L4382f8cfb3 -> TN copy L61dc565c3c: linked event ""Skirmish at Unionville and Middleton, Tenn."" is in TN"
+E7efd619629,locations,Ld67012a4b2,"no-state 'New River' L2dbaefe52e -> WV copy Ld67012a4b2: text names ""New River, WV"""
+E7f1f4eb104,locations,L649f7db4a1;L49da8c34ca,"no-state 'Grand River' L82a17042a0 -> KS copy L649f7db4a1: text names ""Grand River, KS"""
+E7f390b8e54,locations,Lf5dc563411,"no-state 'Columbia' L21b6c2fb11 -> MO copy Lf5dc563411: text names ""Columbia, MO"""
+E7f50328891,locations,L3e9fce3b18,"no-state 'Jackson' L14ad8ab651 -> TN copy L3e9fce3b18: text names ""Jackson, TN"""
+E80aa60aab9,locations,Lb4be2456e5,"no-state 'Pine Barren Creek' Lc396e22f3f -> AL copy Lb4be2456e5: text names ""Pine Barren Creek, AL"""
+E81df8ca5e7,locations,La2758bc7c5,"no-state 'Columbia' L21b6c2fb11 -> KY copy La2758bc7c5: text names ""Columbia, KY"""
+E821a931717,locations,L88c83ac79e;L8812ee3e07,"no-state 'Blackwater' Lacab8c90dc -> VA copy L88c83ac79e: text names ""Blackwater, VA"""
+E825a1adcbd,locations,L03a599cc3a,"no-state 'Harrisonburg' L4b17e1c179 -> VA copy L03a599cc3a: linked event ""Harrisonburg and Staunton, Va."" is in VA"
+E82944831da,locations,L46ba242fe5,"no-state 'Houston' Laa34e70de7 -> MO copy L46ba242fe5: text names ""Houston, MO"""
+E8323415131,locations,Ldf4a2ef59d,"no-state 'Booneville' L8eaa83b2fb -> MO copy Ldf4a2ef59d: text names ""Booneville, MO"""
+E83bea2cfae,locations,La1156e3653,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+E83fc08dcf2,locations,Ldd5075037b,"no-state 'Fayetteville' L62a17a93ba -> TN copy Ldd5075037b: text names ""Fayetteville, TN"""
+E84211d83e3,locations,L6910e93ed2,"no-state 'Richmond' L8f5fc34c54 -> LA copy L6910e93ed2: text names ""Richmond, LA"""
+E84341cd90f,locations,L6c6ada65d8,"no-state 'Pleasant Hill' Lf83b350969 -> MO copy L6c6ada65d8: text names ""Pleasant Hill, MO"""
+E847c7ea5ba,locations,Lbe3a5bbd24,"no-state 'Danville' Le29cbd39b7 -> MS copy Lbe3a5bbd24: text names ""Danville, MS"""
+E8518ea1a1c,locations,L62a5f5fe7d,"no-state 'Franklin' L0405091008 -> WV copy L62a5f5fe7d: text names ""Franklin, WV"""
+E8533f166b7,locations,L8d1621216a,"no-state 'Big Creek' L4453a5a266 -> MO copy L8d1621216a: text names ""Big Creek, MO"""
+E853d8c8b90,locations,Ld5d42056ff;Ldb988f548e,"no-state 'Clinton' L5a85d87e4c -> LA copy Ld5d42056ff: text names ""Clinton, LA"""
+E859af3e820,locations,L034267633d;L8e85c080f2;L6bf4ed43e0;Laf509d42b7,"no-state 'Grand River' L82a17042a0 -> LA copy L034267633d: text names ""Grand River, LA"""
+E860d412cba,locations,Ld5d42056ff;L7991e16d26;Le12c9121a3,"no-state 'Clinton' L5a85d87e4c -> LA copy Ld5d42056ff: text names ""Clinton, LA"""
+E86308d4e7b,locations,L4df274e8d8,"no-state 'Calhoun' L53d3e9d3ad -> GA copy L4df274e8d8: text names ""Calhoun, GA"""
+E8639708986,locations,L3e42102642;La8804780a3,"no-state 'Little River' L08f7ecf00b -> AL copy L3e42102642: text names ""Little River, AL"""
+E86ba679543,locations,L5864c899f6,"no-state 'Lafayette' L45a6fcd5dc -> TN copy L5864c899f6: linked event ""Skirmish at LaFayette, Tenn."" is in TN"
+E8743002b24,locations,L3c7fd22fde,"no-state 'Houston' Laa34e70de7 -> MS copy L3c7fd22fde: text names ""Houston, MS"""
+E876f14c0fe,locations,L20aa1a494d,"no-state 'White Oak Ridge' L9012c9ba30 -> MO copy L20aa1a494d: text names ""White Oak Ridge, MO"""
+E87b11f991a,locations,L3068700747,"no-state 'Uniontown' L74ec37997f -> MO copy L3068700747: text names ""Uniontown, MO"""
+E87cabb1143,locations,Lf0e5d85a36,"no-state 'Gainesville' L913d5ce03f -> VA copy Lf0e5d85a36: linked event ""Expedition from Gainesville"" is in VA"
+E87e3a823fd,locations,La22e34bac5,"no-state 'West Point' L7d3715aecf -> VA copy La22e34bac5: text names ""West Point, VA"""
+E8813e81704,locations,L00e511bdce,"no-state 'Summerville' Lc1d2d76be7 -> WV copy L00e511bdce: text names ""Summerville, WV"""
+E883518ec79,locations,La45f7f3e3d,"no-state 'Mississippi River' Lf8e563fc9b -> MS copy La45f7f3e3d: text names ""Mississippi River, MS"""
+E886b274028,locations,Ld5d42056ff,"no-state 'Clinton' L5a85d87e4c -> LA copy Ld5d42056ff: text names ""Clinton, LA"""
+E88a5dd29b2,locations,L49ae254de8;L7bb0b8c9e6;L57f17cfd07;Lf88c61d8ae,"no-state 'Cedar Creek' La2ab03e3fe -> FL copy Lf88c61d8ae: linked event ""Skirmish at Cedar Run, Fla."" is in FL"
+E88cf4a7b59,locations,La1156e3653,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+E88f1db51c7,locations,L0d78d73fca,"no-state 'Paris' Lf7cd045bf3 -> VA copy L0d78d73fca: text names ""Paris, VA"""
+E89edc7a89c,locations,L6de3dbac06;L240781ab7b,"no-state 'Benton' L18372c3764 -> AR copy L6de3dbac06: text names ""Benton, AR"""
+E89fa700acf,locations,Lac3f772632;L53002a3c4a;Le0dd02efa9;L8a2da8d666;L214f19f95c,"no-state 'Trenton' L82ab5f6ec3 -> NC copy L53002a3c4a: linked event ""Reconnaissance to Pollocksville, N.C."" is in NC"
+E8a19c8d674,locations,Ldf4a2ef59d;La548872dbc,"no-state 'Booneville' L8eaa83b2fb -> MO copy Ldf4a2ef59d: text names ""Booneville, MO"""
+E8aab946a97,locations,Lc99c8a5547,"no-state 'Raleigh' Lf23cfb7cdd -> TN copy Lc99c8a5547: text names ""Raleigh, TN"""
+E8b2d54963d,locations,L222923c343;L9ecc2ff8ba;Ld9dc9bdb0c;Le3ac914dc9;L6cf67b9bdc;Ld5be45f305;Lc40845b3db;L508f90ce1d,"no-state 'Middletown' L4382f8cfb3 -> VA copy L9ecc2ff8ba: linked event ""Action at Newtown, Va."" is in VA; no-state 'Cedar Creek' La2ab03e3fe -> VA copy Ld9dc9bdb0c: linked event ""Action at Newtown, Va."" is in VA"
+E8b35b40692,locations,L0273f8f51f;L33e815fd38,"no-state 'Swift Creek' Lb149a48fa8 -> NC copy L0273f8f51f: text names ""Swift Creek, NC"""
+E8b5fcbc877,locations,La1156e3653,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+E8ba65acdd0,locations,Lddafa8933c,"no-state 'Jackson' L14ad8ab651 -> LA copy Lddafa8933c: text names ""Jackson, LA"""
+E8be0a21eba,locations,L9ecc2ff8ba,"no-state 'Middletown' L4382f8cfb3 -> VA copy L9ecc2ff8ba: text names ""Middletown, VA"""
+E8c8ed3601b,locations,L88742c256d,"no-state 'Hartsville' L1420f088e7 -> TN copy L88742c256d: text names ""Hartsville, TN"""
+E8d050c9462,locations,Le58f73a393;L316235150c;L47d8d8c9fc,"no-state 'Kingston' L892c5bcf0f -> TN copy L47d8d8c9fc: linked event ""Scout to England Cove, Tenn."" is in TN"
+E8d0a24f904,locations,Lc524ee4896,"no-state 'New Market' L71406b5359 -> VA copy Lc524ee4896: text names ""New Market, VA"""
+E8d476808ea,locations,L8812ee3e07;L88c83ac79e;L8481ac3fa7,"no-state 'Blackwater' Lacab8c90dc -> VA copy L88c83ac79e: linked event ""Action at Blackwater River, Va."" is in VA"
+E8d49808d6a,locations,L62a5f5fe7d,"no-state 'Franklin' L0405091008 -> WV copy L62a5f5fe7d: text names ""Franklin, WV"""
+E8d6e4f0a39,locations,Lc9b5a5b356,"no-state 'Mill Creek' L2f539a2aa8 -> NC copy Lc9b5a5b356: text names ""Mill Creek, NC"""
+E8d8b076a45,locations,L54e278cec9;Lf9e79df616;Ld5d42056ff;L713958b8e9,"no-state 'Clinton' L5a85d87e4c -> LA copy Ld5d42056ff: linked event ""Skirmish at Olive Branch, La."" is in LA"
+E8d92cab3dd,locations,Lc1d26ddd36,"no-state 'Little Washington' Le2030a857c -> VA copy Lc1d26ddd36: text names ""Little Washington, VA"""
+E8db7a00e62,locations,L488dc9a781;Lbaae35dc79;L722ad1c04e;Le238163866;L92aecfc4d3,"no-state 'Uniontown' L74ec37997f -> TN copy L722ad1c04e: linked event ""Eaglesville and Rover, Tenn."" is in TN"
+E8e9a44d2a8,locations,L3b657380f2,"no-state 'Danville' Le29cbd39b7 -> KY copy L3b657380f2: text names ""Danville, KY"""
+E8eb6bc8a67,locations,L439be2e86f,"no-state 'Spring Hill' L4134ff0ae5 -> GA copy L439be2e86f: text names ""Spring Hill, GA"""
+E8ef26341e6,locations,L3b657380f2,"no-state 'Danville' Le29cbd39b7 -> KY copy L3b657380f2: text names ""Danville, KY"""
+E8f120d5f1a,locations,L9ecc2ff8ba;L55e6759ea8,"no-state 'Middletown' L4382f8cfb3 -> VA copy L9ecc2ff8ba: text names ""Middletown, VA"""
+E8fbea0689c,locations,Lf5557d47e9,"no-state 'Huntsville' Lea78c856c8 -> MO copy Lf5557d47e9: text names ""Huntsville, MO"""
+E903727a899,locations,L7af2dcdd9c,"no-state 'Fairfield' Le70228f82b -> NC copy L7af2dcdd9c: text names ""Fairfield, NC"""
+E9048372c99,locations,L9ecc2ff8ba,"no-state 'Middletown' L4382f8cfb3 -> VA copy L9ecc2ff8ba: text names ""Middletown, VA"""
+E91443c4ae3,locations,L551e0721d4,"no-state 'Camden' L74a593c99a -> AR copy L551e0721d4: text names ""Camden, AR"""
+E91545dc843,locations,L4b000a8076;Ld9dc9bdb0c;La2b378e030,"no-state 'Cedar Creek' La2ab03e3fe -> VA copy Ld9dc9bdb0c: text names ""Cedar Creek, VA"""
+E919ede7f62,locations,L319b0c47ff,"no-state 'Mt. Pleasant' L7a9453fed1 -> TN copy L319b0c47ff: linked event ""Skirmish at Mount Pleasant, Tenn."" is in TN"
+E91b8b45825,locations,Lf0e5d85a36,"no-state 'Gainesville' L913d5ce03f -> VA copy Lf0e5d85a36: text names ""Gainesville, VA"""
+E93126a77d0,locations,La1156e3653,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+E93ab400da5,locations,L8bd3ae07ae,"no-state 'Aberdeen' L608aef83e3 -> AR copy L8bd3ae07ae: text names ""Aberdeen, AR"""
+E93d80c6b9f,locations,L2943b4ae8d,"no-state 'Richmond' L8f5fc34c54 -> KY copy L2943b4ae8d: text names ""Richmond, KY"""
+E93e4a7b9e9,locations,L5ca62806ee,"no-state 'Glasgow' L629eb3dae7 -> MO copy L5ca62806ee: text names ""Glasgow, MO"""
+E943076284f,locations,L50f2d9c73c,"no-state 'Olive Branch' Lbf8cbe74eb -> MS copy L50f2d9c73c: text names ""Olive Branch, MS"""
+E948da2a3a3,locations,Lf9e79df616;Ld5d42056ff,"no-state 'Clinton' L5a85d87e4c -> LA copy Ld5d42056ff: linked event ""Skirmish at Comite River, La."" is in LA"
+E94aec66934,locations,Ld1d7fb4337,"no-state 'Franklin' L0405091008 -> VA copy Ld1d7fb4337: text names ""Franklin, VA"""
+E952e68f919,locations,L82cace8da7;La1156e3653;Laac8736ed2,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: linked event ""Reconnaissance from Nashville, Tenn."" is in TN"
+E954035fdae,locations,L62a5f5fe7d;L0ca3f0b955,"no-state 'Franklin' L0405091008 -> WV copy L62a5f5fe7d: text names ""Franklin, WV"""
+E9569797bb0,locations,Lafb92e1325;Le75f7b1ea2,"no-state 'Huntsville' Lea78c856c8 -> AL copy Le75f7b1ea2: text names ""Huntsville, AL"""
+E95a485af9c,locations,Le42764fa67;Leb48a53d0a,"no-state 'Cockletown' L72d9a467e1 -> WV copy Leb48a53d0a: linked event ""Skirmish at Cackletown, W. Va."" is in WV"
+E95a9d926eb,locations,Ld1d7fb4337,"no-state 'Franklin' L0405091008 -> VA copy Ld1d7fb4337: text names ""Franklin, VA"""
+E95b48611a4,locations,Ld03972d225,"no-state 'Cumberland River' L57962621ce -> KY copy Ld03972d225: text names ""Cumberland River, KY"""
+E960aecd6cf,locations,L23a57af7a7;L2a5866515a,"no-state 'Mound City' Lc008f58779 -> KS copy L23a57af7a7: text names ""Mound City, KS"""
+E96bbab6f9b,locations,Lc6a8232409;L19dee128bc,"no-state 'Cedar Creek' La2ab03e3fe -> MO copy L19dee128bc: linked event ""Skirmish at Sims' Cove, Mo."" is in MO"
+E971e9aa163,locations,L7c0d4c0d10;L23574ecd89;Lf313cd2ab0,"no-state 'Round Mountain' L7db4ab7eea -> TN copy L7c0d4c0d10: text names ""Round Mountain, TN"""
+E98786c0d06,locations,L034267633d;L8e85c080f2;L1c8bf89890;Ldd969ea13e;Ladb8eb87d9;Laf509d42b7;Ldb1b2ec7b3;L6b4a653e38;Lcc6a9c5803,"no-state 'Grand River' L82a17042a0 -> LA copy L034267633d: text names ""Grand River, LA"""
+E98d4eb0c16,locations,La45f7f3e3d,"no-state 'Mississippi River' Lf8e563fc9b -> MS copy La45f7f3e3d: text names ""Mississippi River, MS"""
+E98d540ba1f,locations,L5864c899f6,"no-state 'Lafayette' L45a6fcd5dc -> TN copy L5864c899f6: linked event ""Skirmish at LaFayette, Tenn."" is in TN"
+E991e69cc77,locations,L9169008a9d,"no-state 'Greenville' L9f1e9e2ac6 -> MS copy L9169008a9d: text names ""Greenville, MS"""
+E993419471d,locations,Ld9cd9f98aa,"no-state 'Milton' L0f8c388e3f -> FL copy Ld9cd9f98aa: text names ""Milton, FL"""
+E99c462963b,locations,Ldd66bd051a,"no-state 'Alexandria' La56b330150 -> TN copy Ldd66bd051a: text names ""Alexandria, TN"""
+E9a11bf8e51,locations,Lf4407b6534,"no-state 'Gainesville' L913d5ce03f -> FL copy Lf4407b6534: text names ""Gainesville, FL"""
+E9a157fef53,locations,L22f16b1cee,"no-state 'Missouri River' L7bc0bab534 -> ND copy L22f16b1cee: text names ""Missouri River, ND"""
+E9a4e988486,locations,L3068700747,"no-state 'Uniontown' L74ec37997f -> MO copy L3068700747: text names ""Uniontown, MO"""
+E9a672cac95,locations,Lb28682552e,"no-state 'Spring Hill' L4134ff0ae5 -> TN copy Lb28682552e: text names ""Spring Hill, TN"""
+E9a6ac7cdb6,locations,Le6c00ce554,"no-state 'Liberty' L64c69c44e3 -> TN copy Le6c00ce554: text names ""Liberty, TN"""
+E9af768ad8e,locations,L2764ac81f1,"no-state 'Columbia' L21b6c2fb11 -> LA copy L2764ac81f1: text names ""Columbia, LA"""
+E9b9a547470,locations,Lb917d51297,"no-state 'Clinton' L5a85d87e4c -> AR copy Lb917d51297: text names ""Clinton, AR"""
+E9c06db24fe,locations,La1156e3653,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+E9c3780fd3c,locations,Lb110416324,"no-state 'Kingston' L892c5bcf0f -> PA copy Lb110416324: text names ""Kingston, PA"""
+E9d24177123,locations,Ld5d42056ff,"no-state 'Clinton' L5a85d87e4c -> LA copy Ld5d42056ff: text names ""Clinton, LA"""
+E9ddec37959,locations,Le6c00ce554,"no-state 'Liberty' L64c69c44e3 -> TN copy Le6c00ce554: text names ""Liberty, TN"""
+E9df3c47cf7,locations,Lddafa8933c,"no-state 'Jackson' L14ad8ab651 -> LA copy Lddafa8933c: text names ""Jackson, LA"""
+E9efcbeff3a,locations,L551e0721d4;L63353a2188;Lb5007d7ed4,"no-state 'Camden' L74a593c99a -> AR copy L551e0721d4: linked event ""Camden Expedition, Ark."" is in AR"
+Ea1f0be7eee,locations,L315980ba57,"no-state 'Paris' Lf7cd045bf3 -> TN copy L315980ba57: text names ""Paris, TN"""
+Ea23b4637a6,locations,L39ff035d5d;Le8871ed070;L744be9cbdb,"no-state 'Mitchell's Cross Roads' L1761bd619b -> MS copy L39ff035d5d: text names ""Mitchell's Cross Roads, MS"""
+Ea37c8e8638,locations,Laf0609d563,"no-state 'Jefferson' L16bf97e04a -> VA copy Laf0609d563: text names ""Jefferson, VA"""
+Ea4109ff16d,locations,L68134a88c4;L23d1374d69,"no-state 'Morton' L3651eaa1f5 -> MS copy L68134a88c4: text names ""Morton, MS"""
+Ea453e46379,locations,L63f9fac06e,"no-state 'Kingston' L892c5bcf0f -> GA copy L63f9fac06e: text names ""Kingston, GA"""
+Ea470d55768,locations,La22e34bac5,"no-state 'West Point' L7d3715aecf -> VA copy La22e34bac5: text names ""West Point, VA"""
+Ea47424a6ea,locations,L62a5f5fe7d,"no-state 'Franklin' L0405091008 -> WV copy L62a5f5fe7d: text names ""Franklin, WV"""
+Ea48dccc776,locations,L68cb094bbb;Lc5444adc70,"no-state 'Waverly' Lf8858f7d39 -> MO copy Lc5444adc70: linked event ""Operations at Miami, Mo."" is in MO"
+Ea49a25cd21,locations,L6859062aa4;Lc70165e8bc;Lb5eb809d74,"no-state 'Milton' L0f8c388e3f -> TN copy Lc70165e8bc: linked event ""Action at Vaught's Hill, Tenn."" is in TN"
+Ea49a524cba,locations,Lafb92e1325;Le75f7b1ea2,"no-state 'Huntsville' Lea78c856c8 -> AL copy Le75f7b1ea2: text names ""Huntsville, AL"""
+Ea5019a4b49,locations,L0d0923db91;L3096aa20ba,"no-state 'Salem' Le680b27cfc -> TN copy L0d0923db91: linked event ""Reconnaissance from Salem to Versailles"" is in TN"
+Ea63f88140b,locations,L7e6c96ad58,"no-state 'Fayetteville' L62a17a93ba -> AR copy L7e6c96ad58: text names ""Fayetteville, AR"""
+Ea6852273fd,locations,L2feb7ac419,"no-state 'Jackson' L14ad8ab651 -> MS copy L2feb7ac419: text names ""Jackson, MS"""
+Ea715508c22,locations,L3f15b0ddb2,"no-state 'Bentonville' Lc12c256f46 -> NC copy L3f15b0ddb2: text names ""Bentonville, NC"""
+Ea768f2e8e3,locations,Lafc6057e0d,"no-state 'Salem' Le680b27cfc -> VA copy Lafc6057e0d: text names ""Salem, VA"""
+Ea83ffe92bf,locations,L291c940c0c;Lf8042ac18f;L10254145ef;L2aa1e8f747,"no-state 'New Market' L71406b5359 -> AL copy L2aa1e8f747: linked event ""Skirmish at Bucktown Tavern, Ala."" is in AL"
+Ea9eb62e221,locations,La1156e3653;L56aa26a8c8;Lfa292cfa12;L644f120fee;Lcced17c360;L5cffd4d2be,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN"""
+Ea9fb18911c,locations,Lda9156bc94;Lb389232edf;Le394065b7e,"no-state 'Paris' Lf7cd045bf3 -> MO copy Lda9156bc94: linked event ""Expedition to Paris, Palmyra and Hannibal, Mo."" is in MO"
+Eaa3d99c991,locations,L198d29fc65;Lf44ff520e2;Lbd8db9e1b7;Lb7160e1f03;Lece21f76c5,"no-state 'Jones' Ford' Lb99a722ac8 -> MS copy Lb7160e1f03: linked event ""Skirmish at Messenger's Ferry, Miss."" is in MS"
+Eab57ad551b,locations,L7e6c96ad58;Ld6eb92e9d4,"no-state 'Fayetteville' L62a17a93ba -> AR copy L7e6c96ad58: text names ""Fayetteville, AR"""
+Eab78cab4d7,locations,Ld9cd9f98aa,"no-state 'Milton' L0f8c388e3f -> FL copy Ld9cd9f98aa: text names ""Milton, FL"""
+Eabb8395476,locations,Lab36d8cdfe,"no-state 'Camden' L74a593c99a -> SC copy Lab36d8cdfe: text names ""Camden, SC"""
+Eabc8483de3,locations,L6ee0d4b509;Ld3f9db7ce4;L1b48db6f1a,"no-state 'Hartsville' L1420f088e7 -> MO copy L6ee0d4b509: text names ""Hartsville, MO"""
+Eacb489c384,locations,L3c34693516,"no-state 'Grand River' L82a17042a0 -> MO copy L3c34693516: text names ""Grand River, MO"""
+Eacc08b1b46,locations,L0d0923db91,"no-state 'Salem' Le680b27cfc -> TN copy L0d0923db91: text names ""Salem, TN"""
+Eaceb16f9c2,locations,L0d78d73fca,"no-state 'Paris' Lf7cd045bf3 -> VA copy L0d78d73fca: text names ""Paris, VA"""
+Eada0f879d7,locations,L88c83ac79e;L8b9eec4e1e;L8812ee3e07,"no-state 'Blackwater' Lacab8c90dc -> VA copy L88c83ac79e: text names ""Blackwater, VA"""
+Eadd85e9b4c,locations,L4def0d2343;Ld0bc3e4a1f,"no-state 'Little River' L08f7ecf00b -> MO copy L4def0d2343: text names ""Little River, MO"""
+Eae012a4bd1,locations,Le5cb529ce0;L80bca7acd9;La9432a28ca,"no-state 'West Point' L7d3715aecf -> AR copy Le5cb529ce0: text names ""West Point, AR"""
+Eaeb5c42e99,locations,Lc667295c07;L6b425e6b42;Lf8be7c1a8d,"no-state 'Glasgow' L629eb3dae7 -> KY copy Lc667295c07: text names ""Glasgow, KY""; no-state 'Burkesville' L0663ce61b3 -> KY copy L6b425e6b42: linked event ""Expedition from Glasgow, Ky."" is in KY"
+Eaed9718486,locations,L68cb094bbb;L6c5697a7e9;L7bb8f5ac91;Lc5444adc70;L5c9f4e9196;Lc426352b33;L53f9b740ae,"no-state 'Franklin' L0405091008 -> MO copy L53f9b740ae: linked event ""Scout at Miami, Mo."" is in MO"
+Eaedc3e9c59,locations,Lf2ffb97bc9,"no-state 'Dover' Lf2cd88c9ce -> MO copy Lf2ffb97bc9: text names ""Dover, MO"""
+Eaf621a6adb,locations,Le12c9121a3,"no-state 'Clinton' L5a85d87e4c -> MS copy Le12c9121a3: text names ""Clinton, MS"""
+Eb0ea415a05,locations,Ld794d23391,"no-state 'Pine Mountain' Lfaf6f31823 -> TN copy Ld794d23391: text names ""Pine Mountain, TN"""
+Eb14a635e92,locations,L46ba242fe5,"no-state 'Houston' Laa34e70de7 -> MO copy L46ba242fe5: text names ""Houston, MO"""
+Eb190f9575a,locations,L54e278cec9;Lf9e79df616,"no-state 'Olive Branch' Lbf8cbe74eb -> LA copy L54e278cec9: text names ""Olive Branch, LA"""
+Eb1d47bcd94,locations,L0d0923db91;L3096aa20ba,"no-state 'Salem' Le680b27cfc -> TN copy L0d0923db91: text names ""Salem, TN"""
+Eb2beea588b,locations,L9ecc2ff8ba,"no-state 'Middletown' L4382f8cfb3 -> VA copy L9ecc2ff8ba: text names ""Middletown, VA"""
+Eb3b5564d07,locations,Lb9b6c19469,"no-state 'Salem' Le680b27cfc -> AR copy Lb9b6c19469: text names ""Salem, AR"""
+Eb41ad01588,locations,L0d813d9c6f;Ld9cd9f98aa,"no-state 'Milton' L0f8c388e3f -> FL copy Ld9cd9f98aa: text names ""Milton, FL"""
+Eb459c8d4c0,locations,Le33626ba76;L9a61393933,"no-state 'Trinity' Lf125d7feeb -> LA copy L9a61393933: linked event ""Expedition from Vidalia, La."" is in LA"
+Eb46a45a511,locations,L1d3683108e,"no-state 'Cumberland River' L57962621ce -> TN copy L1d3683108e: text names ""Cumberland River, TN"""
+Eb48e5db706,locations,L6a8d9557b4,"no-state 'Fairfield' Le70228f82b -> TN copy L6a8d9557b4: text names ""Fairfield, TN"""
+Eb4cb0855b5,locations,Ld9dc9bdb0c;L3ebe5073f6;L90814b2734,"no-state 'Cedar Creek' La2ab03e3fe -> VA copy Ld9dc9bdb0c: text names ""Cedar Creek, VA"""
+Eb524088323,locations,Lc5444adc70,"no-state 'Waverly' Lf8858f7d39 -> MO copy Lc5444adc70: text names ""Waverly, MO"""
+Eb5949e3c94,locations,L88c83ac79e;L8812ee3e07;L6982cf6d89,"no-state 'Blackwater' Lacab8c90dc -> VA copy L88c83ac79e: text names ""Blackwater, VA"""
+Eb61ccc1439,locations,L8914d7130a,"no-state 'Lamar' Lfc908a2a48 -> MS copy L8914d7130a: text names ""Lamar, MS"""
+Eb6677577de,locations,Ldce4d2e976,"no-state 'Covington' Le2346d1d49 -> VA copy Ldce4d2e976: text names ""Covington, VA"""
+Eb688c5cbeb,locations,L5f95291e71;L382b9bfbfb;L77dcfc6954;L76fdb83b1f,"no-state 'Lafayette' L45a6fcd5dc -> GA copy L382b9bfbfb: linked event ""Reconnaissance at Alpine, Ga."" is in GA"
+Eb697cdcfda,locations,L310b418f77,"no-state 'Milford' L9e8a380099 -> VA copy L310b418f77: text names ""Milford, VA"""
+Eb6c08e4277,locations,L88c83ac79e;L8812ee3e07;L6982cf6d89,"no-state 'Blackwater' Lacab8c90dc -> VA copy L88c83ac79e: text names ""Blackwater, VA"""
+Eb6fd16f5fe,locations,L26bae329c0,"no-state 'Barnesville' L02b5437ea2 -> GA copy L26bae329c0: text names ""Barnesville, GA"""
+Eb7213b5b8f,locations,L2e9c7e3f84,"no-state 'Salem' Le680b27cfc -> KY copy L2e9c7e3f84: text names ""Salem, KY"""
+Eb74e80a775,locations,La1156e3653;L942801a6a9,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: linked event ""Reconnaissance to Franklin and Brentwood, Tenn."" is in TN"
+Eb773eb2f7a,locations,L9ecc2ff8ba,"no-state 'Middletown' L4382f8cfb3 -> VA copy L9ecc2ff8ba: text names ""Middletown, VA"""
+Eb8bf0cef86,locations,L7f732a247d,"no-state 'Alexandria' La56b330150 -> LA copy L7f732a247d: text names ""Alexandria, LA"""
+Eb8f1762654,locations,L681a5a6833;L6339ee01c3,"no-state 'Pine Barren Creek' Lc396e22f3f -> FL copy L681a5a6833: text names ""Pine Barren Creek, FL"""
+Eba77bfc852,locations,Le0d05691ad,"no-state 'Summerville' Lc1d2d76be7 -> AL copy Le0d05691ad: text names ""Summerville, AL"""
+Ebac179a159,locations,L496327d2ac,"no-state 'Liberty' L64c69c44e3 -> VA copy L496327d2ac: text names ""Liberty, VA"""
+Ebaf389f25b,locations,L00e511bdce;L4a6edb1634,"no-state 'Summerville' Lc1d2d76be7 -> WV copy L00e511bdce: text names ""Summerville, WV"""
+Ebb46008e41,locations,Lb11c9dee6b;Laff206089b;Lc1d3f1c33e,"no-state 'Richland Creek' Le366b8a92a -> TN copy Lc1d3f1c33e: text names ""Richland Creek, TN"""
+Ebb9af325b5,locations,Lafc6057e0d,"no-state 'Salem' Le680b27cfc -> VA copy Lafc6057e0d: text names ""Salem, VA"""
+Ebba82f8256,locations,L63353a2188;L6de3dbac06,"no-state 'Benton' L18372c3764 -> AR copy L6de3dbac06: linked event ""Expedition from Little Rock, Ark."" is in AR"
+Ebbfefdc43a,locations,L5631306cde;L77e42d71e0,"no-state 'Linden' Laf47a90864 -> MO copy L5631306cde: text names ""Linden, MO"""
+Ebc891ba967,locations,L25a698a331;Lf449b1a8e7;L4e80003d41;Lc524ee4896,"no-state 'New Market' L71406b5359 -> VA copy Lc524ee4896: linked event ""Pursuit of Jackson up the Valley"" is in VA"
+Ebcaa0a720a,locations,L3b657380f2,"no-state 'Danville' Le29cbd39b7 -> KY copy L3b657380f2: text names ""Danville, KY"""
+Ebcbaa66236,locations,L17a854adff,"no-state 'Benton' L18372c3764 -> MS copy L17a854adff: text names ""Benton, MS"""
+Ebcd3d45429,locations,L2f21ec9d2c;L6b425e6b42;L4774ff8169;Lfb3cd6d70e,"no-state 'Burkesville' L0663ce61b3 -> KY copy L6b425e6b42: linked event ""Skirmish at Marrowbone, Ky."" is in KY"
+Ebd754e6be6,locations,L46ba242fe5;L4e200895e2,"no-state 'Houston' Laa34e70de7 -> MO copy L46ba242fe5: text names ""Houston, MO"""
+Ebe481ea9a0,locations,Le12c9121a3,"no-state 'Clinton' L5a85d87e4c -> MS copy Le12c9121a3: text names ""Clinton, MS"""
+Ebf48dba609,locations,L42a6c0e2a5,"no-state 'Shanghai' La25122848a -> MO copy L42a6c0e2a5: text names ""Shanghai, MO"""
+Ec006e74136,locations,Lafb92e1325;Le75f7b1ea2,"no-state 'Huntsville' Lea78c856c8 -> AL copy Le75f7b1ea2: text names ""Huntsville, AL"""
+Ec0272f8dbb,locations,Ld86ade90ee,"no-state 'New River' L2dbaefe52e -> LA copy Ld86ade90ee: text names ""New River, LA"""
+Ec09602892b,locations,L03a599cc3a,"no-state 'Harrisonburg' L4b17e1c179 -> VA copy L03a599cc3a: text names ""Harrisonburg, VA"""
+Ec09bf05bb3,locations,Lfbbeefdd0a,"no-state 'Pine Mountain' Lfaf6f31823 -> GA copy Lfbbeefdd0a: text names ""Pine Mountain, GA"""
+Ec1120a7bec,locations,Lfa292cfa12,"no-state 'Columbia' L21b6c2fb11 -> TN copy Lfa292cfa12: text names ""Columbia, TN"""
+Ec1d9a730aa,locations,Lbdc86babd3;L6b808f2be8,"no-state 'Greenville' L9f1e9e2ac6 -> TN copy L6b808f2be8: text names ""Greenville, TN"""
+Ec1ed583aa0,locations,L99888bed29;L2356abc980,"no-state 'Centreville' L1ef0119aa8 -> MO copy L2356abc980: linked event ""Reconnaissance from Ironton, Mo."" is in MO"
+Ec235f3e11e,locations,Lbab7cf4833;Lf2b3812f9e;Lf335174cfb;L95fe4689d4;L80d513a9cd;L1994f1ef77;L75e205ae01,"no-state 'Burkesville' L0663ce61b3 -> VA copy L1994f1ef77: linked event ""Engagement at Sailor's Creek, Va."" is in VA"
+Ec29d7eff6c,locations,L6de3dbac06,"no-state 'Benton' L18372c3764 -> AR copy L6de3dbac06: text names ""Benton, AR"""
+Ec2cf36ce07,locations,Ld3a72dff54;Ld5d42056ff;L9940788368;L56e44766ef;L3ddd8fedc9;L2df24c916f,"no-state 'Clinton' L5a85d87e4c -> LA copy Ld5d42056ff: linked event ""Expedition from Baton Rouge, La."" is in LA"
+Ec2d5112d21,locations,L45aa609cf1,"no-state 'Newark' La3d8e872c6 -> MO copy L45aa609cf1: text names ""Newark, MO"""
+Ec2fd2f85f3,locations,Ldd5075037b,"no-state 'Fayetteville' L62a17a93ba -> TN copy Ldd5075037b: text names ""Fayetteville, TN"""
+Ec4a72beedf,locations,Lb28682552e,"no-state 'Spring Hill' L4134ff0ae5 -> TN copy Lb28682552e: text names ""Spring Hill, TN"""
+Ec4d2895486,locations,L3e9fce3b18,"no-state 'Jackson' L14ad8ab651 -> TN copy L3e9fce3b18: text names ""Jackson, TN"""
+Ec4e57ed0c5,locations,L62a5f5fe7d,"no-state 'Franklin' L0405091008 -> WV copy L62a5f5fe7d: text names ""Franklin, WV"""
+Ec4e6dde9c1,locations,L54be25ba66,"no-state 'Danville' Le29cbd39b7 -> AR copy L54be25ba66: text names ""Danville, AR"""
+Ec5778d51f2,locations,Ldefd4759b6,"no-state 'Liberty' L64c69c44e3 -> MS copy Ldefd4759b6: text names ""Liberty, MS"""
+Ec61283e94c,locations,Lf83ba49e41;Lbad483c485;L3e9fce3b18,"no-state 'Hatchie River' Lf7773545e5 -> TN copy Lf83ba49e41: text names ""Hatchie River, TN"""
+Ec618901cef,locations,L641ffc6b7c,"no-state 'Maysville' Lb86f0405da -> AR copy L641ffc6b7c: text names ""Maysville, AR"""
+Ec655fd3f95,locations,Ld3e77abc2b,"no-state 'Osceola' L687cee8444 -> AR copy Ld3e77abc2b: text names ""Osceola, AR"""
+Ec6fe0cca07,locations,L7e6c96ad58,"no-state 'Fayetteville' L62a17a93ba -> AR copy L7e6c96ad58: text names ""Fayetteville, AR"""
+Ec7001eeb74,locations,Ldefd4759b6,"no-state 'Liberty' L64c69c44e3 -> MS copy Ldefd4759b6: text names ""Liberty, MS"""
+Ec792eab0d4,locations,L2112909535,"no-state 'Grand Bayou' L4755a950e6 -> LA copy L2112909535: text names ""Grand Bayou, LA"""
+Ec7f3f235ce,locations,Lc5c0c2753b;Lc593f37ad6,"no-state 'Barnesville' L02b5437ea2 -> MD copy Lc5c0c2753b: text names ""Barnesville, MD"""
+Ec85936182c,locations,L76fdb83b1f,"no-state 'Summerville' Lc1d2d76be7 -> GA copy L76fdb83b1f: text names ""Summerville, GA"""
+Ec87141d144,locations,Lc0e686c8b4;La0e42edec5,"no-state 'Mt. Zion Church' L57193416c5 -> MO copy Lc0e686c8b4: text names ""Mt. Zion Church, MO"""
+Ec8f7aeee73,locations,Lc605a53c5e,"no-state 'Livingston' L3c974fa5d8 -> MS copy Lc605a53c5e: text names ""Livingston, MS"""
+Ec900026afa,locations,L1f912b3215;Lc524ee4896;L176a2dfc42,"no-state 'New Market' L71406b5359 -> VA copy Lc524ee4896: linked event ""Occupation of Mount Jackson, Va."" is in VA"
+Ec904affadb,locations,Lc524ee4896,"no-state 'New Market' L71406b5359 -> VA copy Lc524ee4896: text names ""New Market, VA"""
+Ec9783275e9,locations,L182f8338a5,"no-state 'Booneville' L8eaa83b2fb -> MS copy L182f8338a5: text names ""Booneville, MS"""
+Eca1c79fb12,locations,L052927af31,"no-state 'Charleston' Ld134385510 -> WV copy L052927af31: text names ""Charleston, WV"""
+Eca50e2cd56,locations,L310b418f77,"no-state 'Milford' L9e8a380099 -> VA copy L310b418f77: text names ""Milford, VA"""
+Eca84907c04,locations,Leac9123858,"no-state 'Salem' Le680b27cfc -> MO copy Leac9123858: text names ""Salem, MO"""
+Eca9c4f5e36,locations,L9966ca9416;L671666eb7e,"no-state 'Dripping Springs' L5b048c43b9 -> AR copy L9966ca9416: text names ""Dripping Springs, AR"""
+Ecb347bc5e6,locations,Lc0e6064307;Lcedb51db97;L6a1b39f1b4;L6771cba396;L018e4db1ad;Lc14a32a38b;L6c60d1692e,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: linked event ""Engagement at Brook's Church or Richmond fortifications, Va."" is in VA"
+Ecb4f154b28,locations,L45aa609cf1,"no-state 'Newark' La3d8e872c6 -> MO copy L45aa609cf1: text names ""Newark, MO"""
+Ecbc12a98bd,locations,Ldc2b4a993d;La1156e3653;La604d44140;L21bec0ca1f,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: linked event ""Action at Hollow Tree Gap, Tenn."" is in TN"
+Eccc2129aef,locations,L1994f1ef77;Lfc88d0d3f9;L4c99fe1495,"no-state 'Burkesville' L0663ce61b3 -> VA copy L1994f1ef77: linked event ""Pursuit of Lee, Va."" is in VA"
+Eccc96102c9,locations,L004c2ad4e1;L1cecf6fdb3;L71ed02b346;L4641bb2a70,"no-state 'Newark' La3d8e872c6 -> VA copy L1cecf6fdb3: linked event ""Action at Mallory's Cross Roads, Va."" is in VA"
+Ecce517180f,locations,Le12c9121a3,"no-state 'Clinton' L5a85d87e4c -> MS copy Le12c9121a3: text names ""Clinton, MS"""
+Ecd2def68db,locations,Le9b999c6d7;L319b0c47ff,"no-state 'Mt. Pleasant' L7a9453fed1 -> TN copy L319b0c47ff: linked event ""Skirmish at Henryville, Tenn."" is in TN"
+Ecd4a156dda,locations,Ld1d7fb4337;L88c83ac79e;Le553457a80;L6233e4b4e3,"no-state 'Franklin' L0405091008 -> VA copy Ld1d7fb4337: text names ""Franklin, VA""; no-state 'Blackwater' Lacab8c90dc -> VA copy L88c83ac79e: linked event ""Reconnaissance to Franklin, Va."" is in VA"
+Ecd747ddc28,locations,Ld554337d74;L462ec6d206;Lc605a53c5e;Lcae0f8d5e8;Lf829a7db1b,"no-state 'Livingston' L3c974fa5d8 -> MS copy Lc605a53c5e: linked event ""Skirmish at Robinson's Mills, Miss."" is in MS"
+Ecdd4033ba6,locations,L0d0923db91,"no-state 'Salem' Le680b27cfc -> TN copy L0d0923db91: text names ""Salem, TN"""
+Ecde951c629,locations,L90910d1a44;Lf17bc610b8;L5864c899f6,"no-state 'Lafayette' L45a6fcd5dc -> TN copy L5864c899f6: linked event ""Skirmish at Moscow, Tenn."" is in TN"
+Ecdf017cdb6,locations,L76fdb83b1f,"no-state 'Summerville' Lc1d2d76be7 -> GA copy L76fdb83b1f: text names ""Summerville, GA"""
+Ece8e8885ef,locations,L310b418f77;Lc20296a388,"no-state 'Milford' L9e8a380099 -> VA copy L310b418f77: text names ""Milford, VA"""
+Ecf009198f1,locations,L509b081085,"no-state 'Greenville' L9f1e9e2ac6 -> MO copy L509b081085: text names ""Greenville, MO"""
+Ecf0c465668,locations,L89bbef1f57,"no-state 'Winfield' L7226dc70d0 -> NC copy L89bbef1f57: text names ""Winfield, NC"""
+Ecf56a6f67c,locations,Le7c7d59385,"no-state 'Pea Ridge' L7e582d2c27 -> TN copy Le7c7d59385: text names ""Pea Ridge, TN"""
+Ecf5f286317,locations,Lfa292cfa12,"no-state 'Columbia' L21b6c2fb11 -> TN copy Lfa292cfa12: text names ""Columbia, TN"""
+Ed00c9f9c66,locations,Ld4ab6d7868;Lb28682552e,"no-state 'Spring Hill' L4134ff0ae5 -> TN copy Lb28682552e: linked event ""Skirmish at Bent Creek, Tenn."" is in TN"
+Ed042a9dd8c,locations,L71d34d1acd,"no-state 'Mitchell's Cross Roads' L1761bd619b -> GA copy L71d34d1acd: text names ""Mitchell's Cross Roads, GA"""
+Ed0698ed62b,locations,Lffbbf5ec55,"no-state 'Charleston' Ld134385510 -> MO copy Lffbbf5ec55: text names ""Charleston, MO"""
+Ed087098320,locations,L42a6c0e2a5,"no-state 'Shanghai' La25122848a -> MO copy L42a6c0e2a5: text names ""Shanghai, MO"""
+Ed088141b2d,locations,L1b90966aa1;L496327d2ac;L78ee547259,"no-state 'Liberty' L64c69c44e3 -> VA copy L496327d2ac: linked event ""Skirmish at Otter Creek, Va."" is in VA"
+Ed09c323971,locations,Le7a6a9c544,"no-state 'Union Mills' L5da00964e6 -> MO copy Le7a6a9c544: text names ""Union Mills, MO"""
+Ed0ccddd2b4,locations,L4aee8edeb9;L61dc565c3c,"no-state 'Middletown' L4382f8cfb3 -> TN copy L61dc565c3c: linked event ""Skirmish at Middleton, Tenn."" is in TN"
+Ed15879fa96,locations,L671666eb7e;L9966ca9416,"no-state 'Dripping Springs' L5b048c43b9 -> AR copy L9966ca9416: linked event ""Capture of Van Buren, Ark."" is in AR"
+Ed1d5166fa1,locations,Lc312b8496d;L6910e93ed2;Lac2aaf4140,"no-state 'Richmond' L8f5fc34c54 -> LA copy L6910e93ed2: linked event ""Skirmish at Roundaway Bayou, La."" is in LA"
+Ed1fe1bd26d,locations,L0ee97676a5,"no-state 'Covington' Le2346d1d49 -> GA copy L0ee97676a5: text names ""Covington, GA"""
+Ed26f092a48,locations,Ld1d7fb4337;L88c83ac79e,"no-state 'Franklin' L0405091008 -> VA copy Ld1d7fb4337: text names ""Franklin, VA""; no-state 'Blackwater' Lacab8c90dc -> VA copy L88c83ac79e: linked event ""Action at Franklin, Va."" is in VA"
+Ed28f879194,locations,La2758bc7c5,"no-state 'Columbia' L21b6c2fb11 -> KY copy La2758bc7c5: text names ""Columbia, KY"""
+Ed2981dcfa6,locations,L6cab11bd47;L88b61a7a4d,"no-state 'Milford' L9e8a380099 -> MO copy L6cab11bd47: text names ""Milford, MO"""
+Ed325184ea8,locations,L896a141507;L0273f8f51f;Lbd28747a58,"no-state 'Swift Creek' Lb149a48fa8 -> NC copy L0273f8f51f: linked event ""Skirmish at Street's Ferry, N.C."" is in NC"
+Ed32ea5d51a,locations,Lc524ee4896,"no-state 'New Market' L71406b5359 -> VA copy Lc524ee4896: text names ""New Market, VA"""
+Ed3bd73c048,locations,L76fdb83b1f,"no-state 'Summerville' Lc1d2d76be7 -> GA copy L76fdb83b1f: text names ""Summerville, GA"""
+Ed412f9ad08,locations,L23574ecd89;Lb28682552e,"no-state 'Spring Hill' L4134ff0ae5 -> TN copy Lb28682552e: linked event ""Action at Woodbury, Tenn."" is in TN"
+Ed460f784a5,locations,L68134a88c4,"no-state 'Morton' L3651eaa1f5 -> MS copy L68134a88c4: text names ""Morton, MS"""
+Ed5063d345e,locations,L942801a6a9;La604d44140;La1156e3653;L9058f7ffd7,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: linked event ""Skirmish at Brentwood and West Harpeth River, Tenn."" is in TN"
+Ed5859cbc6a,locations,L31f46a9d3d;Lcd91957572,"no-state 'Fayetteville' L62a17a93ba -> NC copy L31f46a9d3d: text names ""Fayetteville, NC"""
+Ed5a87f9a14,locations,Lfbfd4b1296,"no-state 'Blackwater' Lacab8c90dc -> MS copy Lfbfd4b1296: text names ""Blackwater, MS"""
+Ed5ce7ef316,locations,L62a2d3683e;Lc524ee4896;L8083911bde,"no-state 'New Market' L71406b5359 -> VA copy Lc524ee4896: linked event ""Engagement at New Market Road, Va."" is in VA"
+Ed5dbc3e923,locations,Lf5dc563411,"no-state 'Columbia' L21b6c2fb11 -> MO copy Lf5dc563411: text names ""Columbia, MO"""
+Ed697667b9d,locations,Lcb032e1c80,"no-state 'Uniontown' L74ec37997f -> KY copy Lcb032e1c80: text names ""Uniontown, KY"""
+Ed6b9a02117,locations,Leac9123858,"no-state 'Salem' Le680b27cfc -> MO copy Leac9123858: text names ""Salem, MO"""
+Ed6f5f91a2b,locations,L88c83ac79e;Ld1d7fb4337;L8481ac3fa7;L8812ee3e07;L6233e4b4e3,"no-state 'Franklin' L0405091008 -> VA copy Ld1d7fb4337: text names ""Franklin, VA""; no-state 'Blackwater' Lacab8c90dc -> VA copy L88c83ac79e: linked event ""Action on the Blackwater, near Franklin, Va."" is in VA"
+Ed7c5fb3188,locations,Lbb2bf55676,"no-state 'Chapel Hill' L2ed3c63904 -> TN copy Lbb2bf55676: text names ""Chapel Hill, TN"""
+Ed8260ae625,locations,Lfc33fde7a6;L67f62b131d;L04fd6a7ac2;Lb78c8ee948,"no-state 'Smithfield' L36a22ca4a9 -> WV copy Lfc33fde7a6: text names ""Smithfield, WV"""
+Ed8301b6c06,locations,Lfa292cfa12,"no-state 'Columbia' L21b6c2fb11 -> TN copy Lfa292cfa12: text names ""Columbia, TN"""
+Ed926b6d9bf,locations,L88c83ac79e;L8812ee3e07;L6982cf6d89,"no-state 'Blackwater' Lacab8c90dc -> VA copy L88c83ac79e: text names ""Blackwater, VA"""
+Ed96bc099ce,locations,Leac9123858;L224685fd5d,"no-state 'Salem' Le680b27cfc -> MO copy Leac9123858: text names ""Salem, MO"""
+Eda29ce0bbc,locations,L03a599cc3a,"no-state 'Harrisonburg' L4b17e1c179 -> VA copy L03a599cc3a: text names ""Harrisonburg, VA"""
+Eda49420059,locations,Laef1ff448c,"no-state 'Scottsville' L2fd84342eb -> KY copy Laef1ff448c: text names ""Scottsville, KY"""
+Edad2d12d45,locations,Lf83ba49e41,"no-state 'Hatchie River' Lf7773545e5 -> TN copy Lf83ba49e41: text names ""Hatchie River, TN"""
+Edbd7fae66c,locations,L62a5f5fe7d,"no-state 'Franklin' L0405091008 -> WV copy L62a5f5fe7d: text names ""Franklin, WV"""
+Edc0b0f21ca,locations,L12828e72e1;L04da20e570;Lfa292cfa12;Laff206089b,"no-state 'Columbia' L21b6c2fb11 -> TN copy Lfa292cfa12: linked event ""Pursuit of Hood to the Tennessee River"" is in TN"
+Edc4e024f6b,locations,Lfd632ff642;L4bbc57e46f;Lc7884145cf;L2d7cf46af5;L9ccc903496,"no-state 'Swift Creek' Lb149a48fa8 -> VA copy L4bbc57e46f: linked event ""Swift Creek or Arrowfield Church, Va."" is in VA"
+Edccd925c25,locations,La1156e3653;Lfa292cfa12,"no-state 'Franklin' L0405091008 -> TN copy La1156e3653: text names ""Franklin, TN""; no-state 'Columbia' L21b6c2fb11 -> TN copy Lfa292cfa12: linked event ""Expedition from Franklin, Tenn."" is in TN"
+Edd43eab3e6,locations,Lac56e6d142;Lfc33fde7a6,"no-state 'Smithfield' L36a22ca4a9 -> WV copy Lfc33fde7a6: text names ""Smithfield, WV"""
+Edd674a18fa,locations,Lde85e46cda,"no-state 'Linden' Laf47a90864 -> TN copy Lde85e46cda: text names ""Linden, TN"""
+Edd7ce6445f,locations,L06f8226ec0;L488ca6ff2f;L13b3a5b78b;L4b14be2652,"no-state 'West Point' L7d3715aecf -> GA copy L488ca6ff2f: linked event ""Action at Fort Tyler, Ga."" is in GA"
+Edd8eb94e06,locations,L2112909535,"no-state 'Grand Bayou' L4755a950e6 -> LA copy L2112909535: text names ""Grand Bayou, LA"""
+Ede43aad583,locations,Lf5f1d97f96,"no-state 'Union Mills' L5da00964e6 -> VA copy Lf5f1d97f96: text names ""Union Mills, VA"""
+Ede45f9705c,locations,L7150e1470c;Lb09d20b048;Led62457a02,"no-state 'Blackwater' Lacab8c90dc -> MO copy Lb09d20b048: linked event ""Scout at Sedalia, Mo."" is in MO"
+Edef8ca5303,locations,Lc14a32a38b;L92d0fdca9c,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: text names ""Richmond, VA"""
+Edf2b5b4610,locations,L34a0d36e23;L041f968a67;Lc14a32a38b;Lf0a8dbc23f;Lb98efddc0e;La2cb847402;Leb3245f4ad;L00129cfb44,"no-state 'Alexandria' La56b330150 -> VA copy L34a0d36e23: text names ""Alexandria, VA"""
+Edf6b216fd6,locations,Ld5d42056ff,"no-state 'Clinton' L5a85d87e4c -> LA copy Ld5d42056ff: text names ""Clinton, LA"""
+Edfa192ae66,locations,Lb28682552e,"no-state 'Spring Hill' L4134ff0ae5 -> TN copy Lb28682552e: text names ""Spring Hill, TN"""
+Edfbb1f2f4b,locations,Lf45c7a45c6;Lc14a32a38b;Le8184e3730;L13958e0b62,"no-state 'Richmond' L8f5fc34c54 -> VA copy Lc14a32a38b: text names ""Richmond, VA"""
+Ee0152a893e,locations,L382b9bfbfb,"no-state 'Lafayette' L45a6fcd5dc -> GA copy L382b9bfbfb: linked event ""Skirmish at LaFayette, Ga."" is in GA"
+Ee060bf94e7,locations,Lb09d20b048;Led62457a02,"no-state 'Blackwater' Lacab8c90dc -> MO copy Lb09d20b048: text names ""Blackwater, MO"""
+Ee243fde643,locations,L4deed8d001,"no-state 'Fayetteville' L62a17a93ba -> WV copy L4deed8d001: text names ""Fayetteville, WV"""
+Ee36b8583e2,locations,Lc038b7c80a;L3de821cf30;L6c55e501d6;Ldce4d2e976;L47abe1c6aa;Lb412297016,"no-state 'Covington' Le2346d1d49 -> VA copy Ldce4d2e976: linked event ""Skirmish at Scott's, Va."" is in VA"
+Ee3a61667f4,locations,Lc20296a388;L310b418f77,"no-state 'Milford' L9e8a380099 -> VA copy L310b418f77: linked event ""Skirmish at Fisher's Hill, Va."" is in VA"
+Ee3abaca998,locations,L46ba242fe5,"no-state 'Houston' Laa34e70de7 -> MO copy L46ba242fe5: text names ""Houston, MO"""
+Ee3c6f44f32,locations,Lfc33fde7a6,"no-state 'Smithfield' L36a22ca4a9 -> WV copy Lfc33fde7a6: text names ""Smithfield, WV"""
+Ee46802edc3,locations,Lafb92e1325;Le75f7b1ea2,"no-state 'Huntsville' Lea78c856c8 -> AL copy Le75f7b1ea2: text names ""Huntsville, AL"""
+Ee4dfb49426,locations,L7f732a247d,"no-state 'Alexandria' La56b330150 -> LA copy L7f732a247d: text names ""Alexandria, LA"""
+Ee663c61d47,locations,L76fdb83b1f,"no-state 'Summerville' Lc1d2d76be7 -> GA copy L76fdb83b1f: text names ""Summerville, GA"""
+Ee683098dea,locations,Lef49f6859a,"no-state 'Mt. Zion Church' L57193416c5 -> VA copy Lef49f6859a: linked event ""Skirmish at Mount Zion Church, Va."" is in VA"
+Ee846dc7f54,locations,Le601d8da57,"no-state 'Little River' L08f7ecf00b -> TN copy Le601d8da57: text names ""Little River, TN"""
+Ee8a26f9f43,locations,Lf35527dae1;L052927af31,"no-state 'Charleston' Ld134385510 -> WV copy L052927af31: linked event ""Skirmish at Charlestown, W. Va."" is in WV"
+Ee8ef4b0aff,locations,L05ab2f2f2b;L1f7a18fbdd;Le12c9121a3,"no-state 'Clinton' L5a85d87e4c -> MS copy Le12c9121a3: text names ""Clinton, MS"""
+Ee9a7d38c0f,locations,L7f732a247d,"no-state 'Alexandria' La56b330150 -> LA copy L7f732a247d: text names ""Alexandria, LA"""
+Ee9fc1770f0,locations,Lfa292cfa12,"no-state 'Columbia' L21b6c2fb11 -> TN copy Lfa292cfa12: text names ""Columbia, TN"""
+Eea22c43fd5,locations,Ldf4f4c9849,"no-state 'Clinton' L5a85d87e4c -> GA copy Ldf4f4c9849: text names ""Clinton, GA"""
+Eea2ee00f38,locations,Lf8698eac5e,"no-state 'Centreville' L1ef0119aa8 -> VA copy Lf8698eac5e: linked event ""Retreat from the Peninsula and movement to Centreville"" is in VA"
+Eea50e347f0,locations,Le12c9121a3,"no-state 'Clinton' L5a85d87e4c -> MS copy Le12c9121a3: text names ""Clinton, MS"""
+Eea9e6e0e32,locations,L88742c256d,"no-state 'Hartsville' L1420f088e7 -> TN copy L88742c256d: text names ""Hartsville, TN"""
+Eeabe857e23,locations,L220e5dcb54;L63daa34d3c;Lf0dc7602cf;L0a665eca25;Lce161e25ec;Lf0e5d85a36,"no-state 'Gainesville' L913d5ce03f -> VA copy Lf0e5d85a36: linked event ""Battle of Gaines' Mill, Va."" is in VA"
+Eeae20af12f,locations,L5ba032a5fb,"no-state 'Hatchie River' Lf7773545e5 -> MS copy L5ba032a5fb: text names ""Hatchie River, MS"""
+Eeb40b8de0f,locations,Laff206089b;L2aa1e8f747;L75e391b6ab,"no-state 'New Market' L71406b5359 -> TN copy L75e391b6ab: linked event ""Expedition from Pulaski, Tenn."" is in TN"
+Eeb440a07bd,locations,L8914d7130a,"no-state 'Lamar' Lfc908a2a48 -> MS copy L8914d7130a: text names ""Lamar, MS"""
+Eebefada75e,locations,Lc6425b954d;L88c83ac79e;L8812ee3e07,"no-state 'Blackwater' Lacab8c90dc -> VA copy L88c83ac79e: linked event ""Expedition from Suffolk, Va."" is in VA"
+Eec862d2252,locations,L9ecc2ff8ba;L3a6db5e53c;Le18d1bfe31;L9485d26f32;L222923c343,"no-state 'Middletown' L4382f8cfb3 -> VA copy L9ecc2ff8ba: text names ""Middletown, VA"""
+Eecbf9b6c23,locations,L63f9fac06e,"no-state 'Kingston' L892c5bcf0f -> GA copy L63f9fac06e: text names ""Kingston, GA"""
+Eedaec4ab7d,locations,Lf0e5d85a36,"no-state 'Gainesville' L913d5ce03f -> VA copy Lf0e5d85a36: text names ""Gainesville, VA"""
+Eedba4bf6e7,locations,L76bac108c9,"no-state 'Hillsborough' L2a88dadd77 -> TN copy L76bac108c9: text names ""Hillsborough, TN"""
+Eeeb1a986b3,locations,Lf8698eac5e;L41f4ff93e0,"no-state 'Centreville' L1ef0119aa8 -> VA copy Lf8698eac5e: text names ""Centreville, VA"""
+Eef4eb50568,locations,Lbe3a5bbd24;L70c74b4ac6;L93665b0155,"no-state 'Danville' Le29cbd39b7 -> MS copy Lbe3a5bbd24: linked event ""Danville, Tuscumbia Bridge and Rienzi, Miss."" is in MS"
+Ef00faccf86,locations,L62a5f5fe7d;L3b775b006e,"no-state 'Franklin' L0405091008 -> WV copy L62a5f5fe7d: text names ""Franklin, WV"""
+Ef021a54c27,locations,Lb28682552e;La1156e3653;L6661a3948b,"no-state 'Spring Hill' L4134ff0ae5 -> TN copy Lb28682552e: text names ""Spring Hill, TN""; no-state 'Franklin' L0405091008 -> TN copy La1156e3653: linked event ""Expedition to Spring Hill, Tenn."" is in TN"
+Ef0b198cd71,locations,L6de3dbac06,"no-state 'Benton' L18372c3764 -> AR copy L6de3dbac06: text names ""Benton, AR"""
+Ef15adea224,locations,Le6b2ddf055;L601d2a02f7;L8222ffe4d4;L6d0626a845,"no-state 'Big Creek' L4453a5a266 -> AR copy L601d2a02f7: linked event ""Action at Mt. Elba, Ark."" is in AR"
+Ef2801f1bf9,locations,Lbd5b8c2efb,"no-state 'Warm Springs' Ldd7bef470d -> NC copy Lbd5b8c2efb: text names ""Warm Springs, NC"""
+Ef2be29a899,locations,Lffbbf5ec55,"no-state 'Charleston' Ld134385510 -> MO copy Lffbbf5ec55: text names ""Charleston, MO"""
+Ef30998a1a2,locations,Lb110416324,"no-state 'Kingston' L892c5bcf0f -> PA copy Lb110416324: text names ""Kingston, PA"""
+Ef351661702,locations,L052927af31,"no-state 'Charleston' Ld134385510 -> WV copy L052927af31: linked event ""Skirmish at Charlestown, W. Va."" is in WV"
+Ef364687979,locations,Lddafa8933c,"no-state 'Jackson' L14ad8ab651 -> LA copy Lddafa8933c: text names ""Jackson, LA"""
+Ef38b30fd46,locations,L7e6c96ad58,"no-state 'Fayetteville' L62a17a93ba -> AR copy L7e6c96ad58: text names ""Fayetteville, AR"""
+Ef3b1539328,locations,L61dc565c3c;L4aee8edeb9,"no-state 'Middletown' L4382f8cfb3 -> TN copy L61dc565c3c: linked event ""Skirmish at Middleton, Tenn."" is in TN"
+Ef3c54802b3,locations,L86442115e7,"no-state 'Fairfield' Le70228f82b -> PA copy L86442115e7: text names ""Fairfield, PA"""
+Ef4548936c8,locations,Lc524ee4896,"no-state 'New Market' L71406b5359 -> VA copy Lc524ee4896: text names ""New Market, VA"""
+Ef505c1dbb0,locations,L6c55e501d6;Ldce4d2e976;Lfb6f3fef96,"no-state 'Covington' Le2346d1d49 -> VA copy Ldce4d2e976: linked event ""Action at Jackson River, Va."" is in VA"
+Ef56861bda5,locations,L2de5851e24;L1df02c3ed8,"no-state 'Franklin' L0405091008 -> LA copy L2de5851e24: text names ""Franklin, LA""; no-state 'Centreville' L1ef0119aa8 -> LA copy L1df02c3ed8: linked event ""Skirmish at Franklin, La."" is in LA"
+Ef5dedadaa4,locations,Lac9e3657de,"no-state 'Liberty' L64c69c44e3 -> KY copy Lac9e3657de: text names ""Liberty, KY"""
+Ef652d12eb2,locations,L5864c899f6,"no-state 'Lafayette' L45a6fcd5dc -> TN copy L5864c899f6: linked event ""Action at LaFayette, Tenn."" is in TN"
+Ef6ae7bf934,locations,L551e0721d4,"no-state 'Camden' L74a593c99a -> AR copy L551e0721d4: text names ""Camden, AR"""
+Ef75d2839d8,locations,Lc99c8a5547;L982aabb51e,"no-state 'Raleigh' Lf23cfb7cdd -> TN copy Lc99c8a5547: text names ""Raleigh, TN"""
+Ef80bc97e61,locations,L63d5f6a1d6;L2eb78c0cfc,"no-state 'Dover' Lf2cd88c9ce -> AR copy L2eb78c0cfc: linked event ""Skirmish at Rockport, Ark."" is in AR"
+Ef822ab2398,locations,Le5cb529ce0,"no-state 'West Point' L7d3715aecf -> AR copy Le5cb529ce0: text names ""West Point, AR"""
+Ef906fbefb7,locations,L3b176f88c0;L45cb9c983c,"no-state 'Cross Roads' L4ebe0b41ae -> AR copy L3b176f88c0: text names ""Cross Roads, AR"""
+Ef9b739efea,locations,Le3bc9f0737,"no-state 'Spring Hill' L4134ff0ae5 -> MO copy Le3bc9f0737: text names ""Spring Hill, MO"""
+Ef9d81de274,locations,Lf9b86324f7;L0aa888c2f0;L645c286de6;L7650ca7bf1;L581f800b7f,"no-state 'Crooked Creek' L1e480484b2 -> AL copy L0aa888c2f0: linked event ""Skirmish at Day's Gap, Sand Mountain and Crooked Creek and Hog Mountai"" is in AL"
+Ef9f2f53684,locations,Lf0e5d85a36;L7b2850911d;Ld982587ece,"no-state 'Gainesville' L913d5ce03f -> VA copy Lf0e5d85a36: text names ""Gainesville, VA"""
+Efa9261a97b,locations,La2b378e030;Ld2f08e2704;L3ebe5073f6;L4c0914e701;L1a11da3e78;L4da43a6032;L6c87ba672d;Ld9dc9bdb0c,"no-state 'Cedar Creek' La2ab03e3fe -> VA copy Ld9dc9bdb0c: linked event ""Battle of Cedar Mountain, Va."" is in VA"
+Efaebf4aedc,locations,L42e591a658;L382b9bfbfb,"no-state 'Lafayette' L45a6fcd5dc -> GA copy L382b9bfbfb: linked event ""Scout at Rossville, Ga."" is in GA"
+Efb10c1c85d,locations,L925e6c374a;Le5cb529ce0,"no-state 'West Point' L7d3715aecf -> AR copy Le5cb529ce0: linked event ""Scout at Searcy, Ark."" is in AR"
+Efb6a7c8276,locations,Ld3a72dff54;Ld5d42056ff;Lf9e79df616,"no-state 'Clinton' L5a85d87e4c -> LA copy Ld5d42056ff: linked event ""Expedition from Baton Rouge, La."" is in LA"
+Efb86da3a1f,locations,Laa9369e720,"no-state 'Smithfield' L36a22ca4a9 -> VA copy Laa9369e720: text names ""Smithfield, VA"""
+Efba3bf1229,locations,L551e0721d4,"no-state 'Camden' L74a593c99a -> AR copy L551e0721d4: text names ""Camden, AR"""
+Efbad91246b,locations,L315980ba57,"no-state 'Paris' Lf7cd045bf3 -> TN copy L315980ba57: text names ""Paris, TN"""
+Efbe46ec879,locations,L319b0c47ff,"no-state 'Mt. Pleasant' L7a9453fed1 -> TN copy L319b0c47ff: linked event ""Skirmish at Mount Pleasant, Tenn."" is in TN"
+Efc3832e15e,locations,La8ac77be8b;L27757132db;L7c6bb37575,"no-state 'Mt. Pleasant' L7a9453fed1 -> MS copy La8ac77be8b: linked event ""Scout at Mount Pleasant, Miss."" is in MS"
+Efc8c858809,locations,L1f9faa3de7;Le5cb529ce0;L925e6c374a;L56186bf4c3;L7f900d0665;L47741b6470,"no-state 'West Point' L7d3715aecf -> AR copy Le5cb529ce0: linked event ""Expedition from Searcy Landing to West Point, Searcy and Bayou Des Arc"" is in AR"
+Efcc46dca02,locations,Lfe360b4bdc;Ld83c5f8872,"no-state 'Marion' L9adb409229 -> VA copy Lfe360b4bdc: text names ""Marion, VA"""
+Efdb8c2cb7b,locations,L0c5b81b2a1,"no-state 'Calhoun' L53d3e9d3ad -> TN copy L0c5b81b2a1: text names ""Calhoun, TN"""
+Efe2f4216a0,locations,Leb48a53d0a;L697c74af65;La0aa18b43a,"no-state 'Cockletown' L72d9a467e1 -> WV copy Leb48a53d0a: text names ""Cockletown, WV"""
+Eff4accadd5,locations,L8d921abbf5,"no-state 'Muddy Creek' L5c72e17cd7 -> WV copy L8d921abbf5: text names ""Muddy Creek, WV"""
+Effecd4d3ee,locations,Lafb92e1325;Le75f7b1ea2,"no-state 'Huntsville' Lea78c856c8 -> AL copy Le75f7b1ea2: text names ""Huntsville, AL"""

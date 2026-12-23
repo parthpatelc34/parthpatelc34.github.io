@@ -326,3 +326,6 @@ P0127ebb2f0,,1861-09-07,1861-11,person_id,P6e490b5e44,"DYER3:p188 'McCook's Comm
 P04c53cbcc2,,1861-09-07,1861-11,person_id,Pa7c2a390c4,"Johnson's 3rd Brigade, McCook's Command, Nolin Ky. 1861 (DYER3:p188) = R.W. Johnson"
 P04580c92c7,,,1862-03,person_id,P2160cb8170,"Smith's Division, Army of the Potomac 1861-62 (DYER3:p1580) = W.F. Smith"
 P5a8a372b21,,1863-04,1863-07,person_id,Pa214401d72,"Stevenson's Brigade, Seabrook Island S.C. (DYER3:p47) = T.G. Stevenson (linked brigade C6200989914)"
+P18413fd685,,1861-11,1862-03,drop,1,"'Milroy's Brigade, Reynolds' Command, Cheat Mountain' (DYER3:p1442, 32nd Ohio): Milroy led the brigade; Reynolds led the parent command (held separately as Reynolds' Cheat Mountain), not Milroy's Brigade"
+P58cf4e2cd3,,1862-07,1862-09,drop,1,"'Piatt's Brigade, White's Division, Winchester, Va.' (DYER3:p1442, 32nd Ohio): Piatt led the brigade; White led the division (held separately), not Piatt's Brigade"
+P8973867c57,,1862-03,1862-05,drop,1,"'3rd Brigade, Shields' 2nd Division, Banks' 5th Army Corps' (DYER3:p623 etc.): Banks led the corps/department, not the 3rd Brigade of Shields' Division"
