@@ -834,8 +834,8 @@ T55f79be170,U0616e326dd,1862-03,1862-05,II Corps,1st Division,,Army of the Potom
 T805fba4484,U0616e326dd,1862-03,1863-05,II Corps,1st Division,,Army of the Potomac,regimental_index,,DYER1:p450,resolved,division,C9ab6e04100,C1950f1d93d,C9ab6e04100,0.85,,confirms_ancestor
 T8ce9b2ae3e,U0616e326dd,1862-03,1863-05,II Corps,1st Division,,Army of the Potomac,troop_table,,DYER1:p738,resolved,division,C9ab6e04100,C1950f1d93d,C9ab6e04100,0.85,,confirms_ancestor
 T591f8720c1,U0616e326dd,1862-05,1863-05,II Corps,,Artillery Brigade,,regimental_history,,DYER3:p1107,resolved,brigade,C14ae633238,C1950f1d93d,,0.8,,disagrees_part1
-Tbb91d100f4,U0616e326dd,1863-05,1863-06,II Corps,,Artillery Brigade,,regimental_index,,DYER1:p450,resolved,brigade,C14ae633238,C1950f1d93d,,0.85,,confirms
-T5a8d20ff96,U0616e326dd,1863-05,1863-06,II Corps,,Artillery Brigade,Army of the Potomac,troop_table,,DYER1:p753,resolved,brigade,C14ae633238,C1950f1d93d,,0.85,,confirms
+Tbb91d100f4,U0616e326dd,1863-05,1863-06,II Corps,,Artillery Brigade,,regimental_index,,DYER1:p450,resolved,brigade,C14ae633238,C1950f1d93d,,0.85,,disagrees_part1
+T5a8d20ff96,U0616e326dd,1863-05,1863-06,II Corps,,Artillery Brigade,Army of the Potomac,troop_table,,DYER1:p753,resolved,brigade,C14ae633238,C1950f1d93d,,0.85,,disagrees_part1
 Td1a2314859,U0616e326dd,1863-05,1863-07,,,1st Volunteer Brigade,Army of the Potomac,regimental_history;troop_table,,DYER1:p713;DYER3:p1107,not_corps_rooted,,,,,,,
 Tac7e1714ce,U0616e326dd,1863-06,1863-07,,,1st Volunteer Brigade,Army of the Potomac,regimental_index,,DYER1:p450,not_corps_rooted,,,,,,,
 T919437d15f,U0616e326dd,1863-07,1863-07,II Corps,,Artillery Brigade,,regimental_history;regimental_index,,DYER1:p450;DYER3:p1107,resolved,brigade,C14ae633238,C1950f1d93d,,0.85,,new
@@ -2880,7 +2880,7 @@ T7fe7735013,U135938d22f,,1863-05,,,,Army of the Potomac,regimental_history,,DYER
 T682bd0aa0d,U135938d22f,1863-03,1863-05,,,,Army of the Potomac,regimental_index,,DYER1:p459,not_corps_rooted,,,,,,,
 Tec30155551,U135938d22f,1863-05,1863-07,,,2nd Volunteer Brigade,Army of the Potomac,regimental_history;troop_table,,DYER1:p714;DYER3:p1146,not_corps_rooted,,,,,,,
 Td0b4f0c0eb,U135938d22f,1863-05,1863-07,,,2nd Volunteer Brigade,Army of the Potomac,regimental_index,,DYER1:p459,not_corps_rooted,,,,,,,
-Tbd33f45285,U135938d22f,1863-06,1863-07,XXII Corps,,,,troop_table,,DYER1:p1031,resolved,corps,C98269a6c1a,C98269a6c1a,,0.85,,confirms_ancestor
+Tbd33f45285,U135938d22f,1863-06,1863-07,XXII Corps,,,,troop_table,,DYER1:p1031,resolved,corps,C98269a6c1a,C98269a6c1a,,0.85,,disagrees_part1
 T377046f2c8,U135938d22f,1863-07,1863-08,,1st Division,,,regimental_history,,DYER3:p1146,not_corps_rooted,,,,,,,
 T569b7370ec,U135938d22f,1863-07,1863-08,,1st Division,,,regimental_index,,DYER1:p459,not_corps_rooted,,,,,,,
 T202f043f8e,U135938d22f,1863-08,1863-12,,,,,regimental_history,,DYER3:p1146,not_corps_rooted,,,,,,,
@@ -13672,7 +13672,7 @@ Te005e2e5f7,U5928af0f4b,1863-08,1863-12,XIX Corps,,,,regimental_history,,DYER3:p
 Tc671396ec8,U5928af0f4b,1863-12,1865-02,,,,,regimental_history,,DYER3:p1141,not_corps_rooted,,,,,,,
 Tdaad6f8bdc,U5928af0f4b,1863-12,1865-02,,,,,regimental_index,,DYER1:p458,not_corps_rooted,,,,,,,
 Td6a7a3c304,U5928af0f4b,1863-12,1865-02,,,,,troop_table,,DYER1:p1625,not_corps_rooted,,,,,,,
-Te958c1f6ff,U5928af0f4b,1864-02,1864-03,XIX Corps,2nd Division,,,troop_table,,DYER1:p1613,resolved,division,C98a3723615,C83b73d06f0,C98a3723615,0.6,,confirms_ancestor
+Te958c1f6ff,U5928af0f4b,1864-02,1864-03,XIX Corps,2nd Division,,,troop_table,,DYER1:p1613,resolved,division,C98a3723615,C83b73d06f0,C98a3723615,0.6,,disagrees_part1
 T9616879bd3,U5928af0f4b,1865-02,1865-07,,,,,regimental_history,,DYER3:p1141,not_corps_rooted,,,,,,,
 Tef5b5e0af1,U5928af0f4b,1865-02,1865-07,,,,,regimental_index,,DYER1:p458,not_corps_rooted,,,,,,,
 T00ee1e4987,U594481f980,,,,,Rosecran's Brigade,Army of West Virginia,regimental_history,,DYER3:p1424,not_corps_rooted,,,,,,,
@@ -28324,7 +28324,7 @@ T7e2d65fe84,Ub76816fc7e,1862-09,1863-05,XII Corps,2nd Division,,Army of the Poto
 T3516f47400,Ub76816fc7e,1862-09,1863-06,XII Corps,2nd Division,,Army of the Potomac,regimental_history,,DYER3:p631;DYER3:p632,resolved,division,C4fa04ac8d8,Cb6d8f142a7,C4fa04ac8d8,0.85,,confirms_ancestor
 T7526a3d80b,Ub76816fc7e,1863-05,1863-06,,,1st Volunteer Brigade,,regimental_index,,DYER1:p370;DYER1:p371,not_corps_rooted,,,,,,,
 T192ccd0ff9,Ub76816fc7e,1863-05,1863-06,,,1st Volunteer Brigade,Army of the Potomac,troop_table,,DYER1:p713,not_corps_rooted,,,,,,,
-T810ade7513,Ub76816fc7e,1863-05,1864-03,I Corps,,,Army of the Potomac,troop_table,,DYER1:p731,resolved,corps,C63128b5637,C63128b5637,,0.85,,confirms_ancestor
+T810ade7513,Ub76816fc7e,1863-05,1864-03,I Corps,,,Army of the Potomac,troop_table,,DYER1:p731,resolved,corps,C63128b5637,C63128b5637,,0.85,,disagrees_part1
 T77abdf89d2,Ub76816fc7e,1863-06,1863-07,,,4th Volunteer Brigade,,regimental_index,,DYER1:p370;DYER1:p371,not_corps_rooted,,,,,,,
 T191323e6d7,Ub76816fc7e,1863-06,1863-07,,,4th Volunteer Brigade,Army of the Potomac,troop_table,,DYER1:p716,not_corps_rooted,,,,,,,
 Tc7561a2e82,Ub76816fc7e,1863-06,1863-09,,,4th Volunteer Brigade,Army of the Potomac,regimental_history,,DYER3:p631;DYER3:p632,not_corps_rooted,,,,,,,
@@ -36152,7 +36152,7 @@ Ta32a0972f6,Ue7ac617682,1863-04,1863-06,XXII Corps,Arty. Abercrombie's Div.,,,re
 Td84c76e63e,Ue7ac617682,1863-06,1863-08,,,2nd Volunteer Brigade,Artillery Reserve Army Potomac,regimental_history,,DYER3:p37,not_corps_rooted,,,,,,,
 Tb0bdfcb0b4,Ue7ac617682,1863-06,1863-08,,,2nd Volunteer Brigade,Army of the Potomac,regimental_index,,DYER1:p268,not_corps_rooted,,,,,,,
 T57d202a914,Ue7ac617682,1863-07,1863-08,,,2nd Volunteer Brigade,Army of the Potomac,troop_table,,DYER1:p714,not_corps_rooted,,,,,,,
-T4b85b319ed,Ue7ac617682,1863-07,1863-08,XXII Corps,,,,troop_table,,DYER1:p1031,resolved,corps,C98269a6c1a,C98269a6c1a,,0.85,,confirms_ancestor
+T4b85b319ed,Ue7ac617682,1863-07,1863-08,XXII Corps,,,,troop_table,,DYER1:p1031,resolved,corps,C98269a6c1a,C98269a6c1a,,0.85,,disagrees_part1
 Tb510e2eb1f,Ue7ac617682,1863-08,1863-10,,,,,regimental_history,,DYER3:p37,not_corps_rooted,,,,,,,
 T4eb2904a1e,Ue7ac617682,1863-08,1863-10,,,,,regimental_index,,DYER1:p268,not_corps_rooted,,,,,,,
 T0437a3d4f1,Ue7ac617682,1863-10,1864-02,XXII Corps,,,,regimental_history;regimental_index,,DYER1:p268;DYER3:p37,resolved,corps,C98269a6c1a,C98269a6c1a,,0.85,,confirms_ancestor
@@ -39272,7 +39272,7 @@ Tf33cc63dcc,Ufba027fe05,1863-07,,,Md. Heights Div,,,regimental_index,,DYER1:p543
 Te3f3a65688,Ufba027fe05,1863-07,1863-07,III Corps,,Artillery Brigade,Army of the Potomac,regimental_history;regimental_index,,DYER1:p543;DYER3:p1627,resolved,brigade,Cdf64e0d8f4,C4ba28821a7,,0.85,,new
 Ta14ef5d386,Ufba027fe05,1863-07,1863-08,,MARYLAND HEIGHTS DIVISION,,,troop_table,,DYER1:p1056,not_corps_rooted,,,,,,,
 Tab6c72a37b,Ufba027fe05,1863-07,1863-08,,Maryland Heights Division,,,regimental_history,,DYER3:p1627,not_corps_rooted,,,,,,,
-T0c73c372c5,Ufba027fe05,1863-07,1863-08,III Corps,,Artillery Brigade,Army of the Potomac,troop_table,,DYER1:p765,resolved,brigade,Cdf64e0d8f4,C4ba28821a7,,0.85,,confirms
+T0c73c372c5,Ufba027fe05,1863-07,1863-08,III Corps,,Artillery Brigade,Army of the Potomac,troop_table,,DYER1:p765,resolved,brigade,Cdf64e0d8f4,C4ba28821a7,,0.85,,disagrees_part1
 T229805c3ae,Ufba66896eb,1862-10,1863-01,XIII Corps (Old),,,,regimental_history,,DYER3:p519,resolved,corps,Cd3546c3ecb,Cd3546c3ecb,,0.85,,disagrees_part1
 T521bc63cb9,Ufba66896eb,1862-11,1862-12,,,,,regimental_index,,DYER1:p348;DYER1:p349,not_corps_rooted,,,,,,,
 T3fa76d3618,Ufba66896eb,1862-11,1863-07,,,,,regimental_history,"Cos. A, D, F and G",DYER3:p520,not_corps_rooted,,,,,,,

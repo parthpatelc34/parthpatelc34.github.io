@@ -7,8 +7,8 @@
    "violations": 5
   },
   "V11_participation_echelon_coverage": {
-   "coverage_pct_combined_edges": 92.59,
-   "echelon_at_event_filled_pct": 63.8,
+   "coverage_pct_combined_edges": 92.65,
+   "echelon_at_event_filled_pct": 63.81,
    "rows": 71502,
    "status": "PASS"
   },
@@ -40,18 +40,18 @@
   "V2_echelon_order": {
    "edges_dropped_to_queue": 71,
    "status": "PASS",
-   "unchecked_edges": 5627,
+   "unchecked_edges": 5620,
    "violations": 0
   },
   "V3_edge_in_node_validity": {
-   "checked": 36835,
+   "checked": 36815,
    "rate": 0.0213,
    "status": "WARN",
    "violations": 786
   },
   "V4_single_parent_per_month": {
-   "child_months_with_multiple_parents": 1387,
-   "of_which_child_in_conflict_queue": 962,
+   "child_months_with_multiple_parents": 1358,
+   "of_which_child_in_conflict_queue": 931,
    "status": "WARN"
   },
   "V5_unit_parent_coverage": {
@@ -91,14 +91,14 @@
  },
  "conflict_queues": {
   "army_conflicts.csv": 737,
-  "attach_conflicts.csv": 960,
+  "attach_conflicts.csv": 967,
   "commanders_conflicts.csv": 1053,
   "csa_conflicts.csv": 95,
   "events_conflicts.csv": 206,
   "integration_conflicts.csv": 84,
   "lineage_conflicts.csv": 2569,
   "navy_conflicts.csv": 153,
-  "org_edge_conflict.csv": 2021
+  "org_edge_conflict.csv": 2001
  },
  "hard_failures": [],
  "integration_conflicts": {
@@ -107,10 +107,10 @@
  },
  "table_rows": {
   "army_conflicts.csv": 737,
-  "army_org_edge.csv": 18736,
-  "army_org_node.csv": 6439,
-  "army_org_node_name.csv": 4082,
-  "attach_conflicts.csv": 960,
+  "army_org_edge.csv": 18720,
+  "army_org_node.csv": 6440,
+  "army_org_node_name.csv": 4083,
+  "attach_conflicts.csv": 967,
   "attach_org_edge.csv": 792,
   "attach_resolved.csv": 40169,
   "attach_unparsed_corps.csv": 252,
@@ -144,11 +144,11 @@
   "naval_participation.csv": 496,
   "navy_conflicts.csv": 153,
   "opposing_ref.csv": 1040,
-  "org_edge.csv": 20291,
-  "org_edge_conflict.csv": 2021,
+  "org_edge.csv": 20280,
+  "org_edge_conflict.csv": 2001,
   "org_lineage.csv": 5790,
-  "org_node.csv": 8324,
-  "org_node_name.csv": 4817,
+  "org_node.csv": 8325,
+  "org_node_name.csv": 4818,
   "org_node_name_formerly.csv": 17,
   "person.csv": 2223,
   "person_alias.csv": 6975,
