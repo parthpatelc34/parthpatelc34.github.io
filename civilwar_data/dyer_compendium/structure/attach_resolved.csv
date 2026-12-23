@@ -5241,7 +5241,7 @@ T538ed6cea4,U20bbe8f3a8,1862-11,1863-01,,Cavalry Division,1st Brigade,Army of th
 Tab1c554ac6,U20bbe8f3a8,1862-11,1863-01,,Cavalry Division,1st Brigade,,regimental_index,,DYER1:p356,not_corps_rooted,,,,,,,
 T4ce9ccaa55,U20bbe8f3a8,1862-11,1863-01,XIV Corps,Cavalry Division,1st Brigade,Army of the Cumberland,troop_table,,DYER1:p1238,resolved,brigade,C11d99ffdc3,C613ed2916c,C8fefea8a67,0.85,,confirms
 Td6e0dfb60a,U20bbe8f3a8,1863-01,1863-03,,1st Cavalry Division,1st Brigade,Army of the Cumberland,regimental_history,,DYER3:p556,not_corps_rooted,,,,,,,
-T6d90e76639,U20bbe8f3a8,1863-01,1863-03,,Cavalry Division,1st Brigade,,troop_table,,DYER1:p1296,not_corps_rooted,,,,,,,
+Tee528a6b60,U20bbe8f3a8,1863-01,1863-03,,1st Cavalry Division,1st Brigade,,troop_table,,DYER1:p1296,not_corps_rooted,,,,,,,
 T176ff9a4df,U20bbe8f3a8,1863-01,1863-03,Cavalry Corps,1st Division,1st Brigade,,regimental_index,,DYER1:p356,corps_unparsed,,,,,,,
 T6396ecfa39,U20bbe8f3a8,1863-03,1863-06,,,,,regimental_history,,DYER3:p556,not_corps_rooted,,,,,,,
 Tf00ac5bfbb,U20bbe8f3a8,1863-03,1863-06,,,,,regimental_index,,DYER1:p356,not_corps_rooted,,,,,,,
@@ -8741,7 +8741,7 @@ T2b8c34f53a,U3a2920e9f1,1863-07,1863-08,XIII Corps,4th Division,2nd Brigade,,reg
 T876c1c89c4,U3a2920e9f1,1863-07,1863-08,XIII Corps (New),4th Division,2nd Brigade,,troop_table,,DYER1:p1420,resolved,brigade,C539c02f1ee,C64b144b5f8,Cf5fd0e9312,0.85,,confirms
 T89e94eea45,U3a2920e9f1,1863-08,1864-11,XVII Corps,4th Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p292;DYER3:p161,resolved,brigade,C4ba88c01b6,Cacd410d100,C3d1deee89a,0.85,,confirms
 T82b72c2ed3,U3a2920e9f1,1863-08,1864-11,XVII Corps,4th Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1493,resolved,brigade,C4ba88c01b6,Cacd410d100,C3d1deee89a,0.85,,confirms
-Taa60d540b2,U3a2920e9f1,1864-01,1865-01,VII Corps,,,,troop_table,,DYER1:p1679,resolved,corps,C092746e6e6,C092746e6e6,,0.85,,confirms_ancestor
+Taa60d540b2,U3a2920e9f1,1864-01,1865-01,VII Corps,,,,troop_table,,DYER1:p1679,resolved,corps,C092746e6e6,C092746e6e6,,0.85,,disagrees_part1
 T96f1d46c42,U3a2920e9f1,1864-11,1865-04,XVII Corps,4th Division,1st Brigade,,regimental_history;regimental_index,,DYER1:p292;DYER3:p161,resolved,brigade,Ca99b01b469,Cacd410d100,C3d1deee89a,0.6,,confirms
 Tac0f780c3d,U3a2920e9f1,1864-11,1865-04,XVII Corps,4th Division,1st Brigade,Army of the Tennessee,troop_table,,DYER1:p1493,resolved,brigade,Ca99b01b469,Cacd410d100,C3d1deee89a,0.6,,confirms
 T24ff936d01,U3a2920e9f1,1865-04,1865-06,XVII Corps,4th Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p292;DYER3:p161,resolved,brigade,C4ba88c01b6,Cacd410d100,C3d1deee89a,0.6,,confirms
@@ -9012,8 +9012,8 @@ Tc44743229a,U3c5d2c066d,1862-09,1863-05,III Corps,1st Division,,Army of the Poto
 Tcc1c9a67c9,U3c5d2c066d,1863-04,1864-12,,,2d Brigade Horse Artillery,Army of the Potomac,troop_table,,DYER1:p712,not_corps_rooted,,,,,,,
 Tcdd429664b,U3c5d2c066d,1863-05,1863-11,,,1st Regular Brigade,Army of the Potomac,regimental_history;troop_table,,DYER1:p712;DYER3:p1976;DYER3:p1977,not_corps_rooted,,,,,,,
 Te415483309,U3c5d2c066d,1863-05,1863-11,,,I Regular Brig,Army of the Potomac,regimental_index,,DYER1:p608,not_corps_rooted,,,,,,,
-T4e820bc3a9,U3c5d2c066d,1863-11,,V Corps,,Artillery Brigade,Army of the Potomac,regimental_index,,DYER1:p608,resolved,brigade,C22516014ab,C2db6c78000,,0.85,,disagrees_part1
-Taed310646f,U3c5d2c066d,1863-11,1864-02,V Corps,,Artillery Brigade,Army of the Potomac,regimental_history,,DYER3:p1976;DYER3:p1977,resolved,brigade,C22516014ab,C2db6c78000,,0.85,,disagrees_part1
+T4e820bc3a9,U3c5d2c066d,1863-11,,V Corps,,Artillery Brigade,Army of the Potomac,regimental_index,,DYER1:p608,resolved,brigade,C22516014ab,C2db6c78000,,0.85,,new
+Taed310646f,U3c5d2c066d,1863-11,1864-02,V Corps,,Artillery Brigade,Army of the Potomac,regimental_history,,DYER3:p1976;DYER3:p1977,resolved,brigade,C22516014ab,C2db6c78000,,0.85,,new
 T93fec0937e,U3c5d2c066d,1864-02,1864-08,,,2nd Brigade,Army of the Potomac,regimental_history,,DYER3:p1976;DYER3:p1977,not_corps_rooted,,,,,,,
 Tc31584b802,U3c5d2c066d,1864-03,1864-04,,,,,troop_table,,DYER1:p710,not_corps_rooted,,,,,,,
 Ta37f50f2f8,U3c5d2c066d,1864-08,1864-12,,,,Army of the Shenandoah,regimental_history,,DYER3:p1976;DYER3:p1977,not_corps_rooted,,,,,,,
@@ -10365,7 +10365,7 @@ T08a4032c15,U447711e452,1865-03,1865-07,,,1st Brigade,,regimental_index,,DYER1:p
 T5214a68a82,U447711e452,1865-03,1865-08,,,1st Brigade,,troop_table,,DYER1:p1341,not_corps_rooted,,,,,,,
 T701fd13d35,U4492eb3cb8,,,XIX Corps,3rd Division,,,regimental_index,,DYER1:p593,no_date,,,,,,,
 T63cef0cccc,U4492eb3cb8,,1862-02,,Dix's Division,,,regimental_history,,DYER3:p1880,not_corps_rooted,,,,,,,
-T8b161fda70,U4492eb3cb8,1861-07,,,Dix's Division,,,regimental_index,,DYER1:p593,not_corps_rooted,,,,,,,
+T1fea42a533,U4492eb3cb8,1861-07,1862-02,,Dix's Division,,,regimental_index,,DYER1:p593,not_corps_rooted,,,,,,,
 T0df8900ef5,U4492eb3cb8,1862-02,1862-04,,,Williams' Brigade,,regimental_history,,DYER3:p1880,not_corps_rooted,,,,,,,
 T87cd18cbb8,U4492eb3cb8,1862-04,1862-12,,,2nd Brigade,,regimental_history,,DYER3:p1880,not_corps_rooted,,,,,,,
 T92fb0e010d,U4492eb3cb8,1862-12,1863-01,,Grover's Division,,,regimental_history,,DYER3:p1880,not_corps_rooted,,,,,,,
@@ -22856,7 +22856,7 @@ Tc5fe2d81a3,U95600470f8,1862-12,1863-01,,,Amory's Unattached Brigade,,troop_tabl
 Tf648d65eaa,U95600470f8,1862-12,1863-01,,,Lee's Brigade,,regimental_index,,DYER1:p391,not_corps_rooted,,,,,,,
 T36a639756d,U95600470f8,1863-01,1863-06,XVIII Corps,1st Division,2nd Brigade,,regimental_history,,DYER3:p764,resolved,brigade,Cc709e1c9ca,C659be53ded,C9579670786,0.85,,confirms
 Ta54ef1d9cc,U95600470f8,1863-01,1863-06,XVIII Corps,1st Division,2nd Brigade,,regimental_index,,DYER1:p391,resolved,brigade,Cc709e1c9ca,C659be53ded,C9579670786,0.85,,confirms
-Tcc4db7120d,U95600470f8,1863-01,1863-06,"XVIII Corps, Department of North Carolina",1st Division,1st Brigade,,troop_table,,DYER1:p959,resolved,brigade,Cfad6b3400d,C659be53ded,C9579670786,0.85,,confirms
+Tcc4db7120d,U95600470f8,1863-01,1863-06,"XVIII Corps, Department of North Carolina",1st Division,1st Brigade,,troop_table,,DYER1:p959,resolved,brigade,Cfad6b3400d,C659be53ded,C9579670786,0.85,,disagrees_part1
 T17bc026f61,U95600470f8,1863-01,1863-06,"XVIII Corps, Department of North Carolina",1st Division,2nd Brigade,,troop_table,,DYER1:p959,resolved,brigade,Cc709e1c9ca,C659be53ded,C9579670786,0.85,,confirms
 T4daf422995,U95600470f8,1863-06,1863-07,VIII Corps,,,,regimental_index,,DYER1:p391,resolved,corps,C563bcdc931,C563bcdc931,,0.85,,new
 T683802ea15,U95600470f8,1863-07,,I Corps,,,Army of the Potomac,regimental_history,,DYER3:p764,resolved,corps,C63128b5637,C63128b5637,,0.85,,new
@@ -28930,7 +28930,7 @@ Tc232f29f43,Ubabc2ff842,1862-09,1863-05,III Corps,1st Division,,Army of the Poto
 Te5144e4dd3,Ubabc2ff842,1863-04,1864-12,,,2d Brigade Horse Artillery,Army of the Potomac,troop_table,,DYER1:p712,not_corps_rooted,,,,,,,
 T48cd083933,Ubabc2ff842,1863-05,1863-11,,,1st Regular Brigade,Army of the Potomac,regimental_history;troop_table,,DYER1:p712;DYER3:p1975,not_corps_rooted,,,,,,,
 Tec05e9b2d6,Ubabc2ff842,1863-05,1863-11,,,I Regular Brig,Army of the Potomac,regimental_index,,DYER1:p608,not_corps_rooted,,,,,,,
-T19ff2f8df5,Ubabc2ff842,1863-11,1864-03,V Corps,,Artillery Brigade,Army of the Potomac,regimental_history;regimental_index,,DYER1:p608;DYER3:p1975,resolved,brigade,C22516014ab,C2db6c78000,,0.85,,disagrees_part1
+T19ff2f8df5,Ubabc2ff842,1863-11,1864-03,V Corps,,Artillery Brigade,Army of the Potomac,regimental_history;regimental_index,,DYER1:p608;DYER3:p1975,resolved,brigade,C22516014ab,C2db6c78000,,0.85,,new
 T2693f1580a,Ubabc2ff842,1864-03,1864-04,,,,Army of the Potomac,regimental_history,,DYER3:p1975,not_corps_rooted,,,,,,,
 T2b0212b245,Ubabc2ff842,1864-03,1864-04,,,,Army of the Potomac,regimental_index,,DYER1:p608,not_corps_rooted,,,,,,,
 Te312f955b6,Ubabc2ff842,1864-03,1864-04,,,,,troop_table,,DYER1:p710,not_corps_rooted,,,,,,,

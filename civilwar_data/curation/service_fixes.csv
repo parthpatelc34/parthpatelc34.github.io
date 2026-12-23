@@ -2081,3 +2081,11 @@ fbafcaa4c401-2,event_id,,"spot19 id52: 202nd Pennsylvania 'Skirmishes at Salem O
 58b86be87fde,date_end,1863-10-08,spot19 id52: as above
 fb6fd5d3b3a8,location_ids,L8a701d7c58,"spot19 junk place: DYER3 p751 '(1 Co. Join[ed] at Harrison's Landing July 23, and 3 Cos. at Minor's Hill, Va., September 4, 1862.)' = Harrison's Landing, Va."
 4660f5b181d2,location_ids,L8fd0a8cf1e,"spot19 recheck of round18 id30: surviving row 'Moved to Gloucester Point, Va., April' (DYER3 p1260) had no place; Gloucester Point, VA"
+f10cb07aff6b,location_ids,L2400236ee0,"DYER3 p1319 'Join Army of the Potomac at Hagerstown, Md., July 14': place is Hagerstown"
+6294121ccea9,location_ids,,"DYER3 p1894 'Mustered into United States service May 17, 1861' (Milwaukee): 'United States' is not a place"
+943ffe7635d8,location_ids,Lfbcee5e5d1,sameName: no-state 'Rio Grande' L3832cad798 -> TX copy Lfbcee5e5d1: row text; DYER3:p193 prints Rio Grande with state TX
+320f25402b37,location_ids,L09059a4375,"sameName: no-state 'Washington' L8df6ede775 -> DC copy L09059a4375: linked event ""Cover retreat of Pope's Army to Washington, D.C.""; DYER3:p1207 prints Washington with state DC"
+239aa66506a1,location_ids,L09059a4375,"sameName: no-state 'Washington' L8df6ede775 -> DC copy L09059a4375: linked event ""Cover retreat of Pope's Army to Washington, D.C.""; DYER3:p1209 prints Washington with state DC"
+1ca4edc1e240,location_ids,L09059a4375,"sameName: no-state 'Washington' L8df6ede775 -> DC copy L09059a4375: linked event ""Cover retreat of Pope's Army to Washington, D.C.""; DYER3:p1211 prints Washington with state DC"
+5f05a5d4b6ad,location_ids,La5000795dc,"sameName: no-state 'Chickamauga' Lb67d7bfa69 -> GA copy La5000795dc: linked event ""Battle of Chickamauga, Ga.""; DYER3:p1492 prints Chickamauga with state GA"
+60690254b1fe,location_ids,Lbd9d6e2bd2,"sameName: no-state 'Atlanta' Lcdb13a28d1 -> GA copy Lbd9d6e2bd2: linked event ""Occupation of Atlanta, Ga.""; DYER3:p1742 prints Atlanta with state GA"

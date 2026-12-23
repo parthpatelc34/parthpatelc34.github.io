@@ -217,6 +217,15 @@ for k, v in es.items(): json.dump(v, open(os.path.join(SITE, 'd', f'e_{k}.json')
 # orgs: commands with commanders and troops count
 pn = {p['person_id']: p['name'] for p in P}
 cmd = {c['command_id']: dict(n=c['name'], t=c['command_type'], p=c['parent_raw'], cr=c['created'], dc=c['discontinued'], b=c['boundaries'][:300], src=pages(c['sources'], 4), cc=[], tr=0) for c in C}
+# Same command set as Browse (prep_browse.py: structure/army_org_node.csv, kind=command), so the Commands tab and Browse counts agree.
+_nf = os.path.join(os.path.dirname(os.path.abspath(M)), 'structure', 'army_org_node.csv')
+if os.path.exists(_nf):
+    _nodes = [n for n in csv.DictReader(open(_nf, encoding='utf-8')) if n['kind'] == 'command']
+    _ids = {n['node_id'] for n in _nodes}
+    for _i in [i for i in cmd if i not in _ids]: del cmd[_i]   # not a Browse command
+    for n in _nodes:   # curated structure nodes with no master commands.csv row
+        if n['node_id'] not in cmd:
+            cmd[n['node_id']] = dict(n=n['canonical_name'], t=n['echelon'], p='', cr=n['valid_from'], dc=n['valid_to'], b='', src=pages(n['sources'], 4), cc=[], tr=0)
 for r in CC:
     c = cmd.get(r['command_id'])
     if c and len(c['cc']) < 40: c['cc'].append([pn.get(r['person_id'], r['name_raw']), r['rank'], r['date_from'], r['date_to']])

@@ -10746,3 +10746,54 @@ L82d829c819,coords,35.46;-88.87,"geo9: Nominatim no_state; Meadon = Meadon = Med
 L83ad56f8e2,coords,36.25;-83.08,"geo9: Nominatim no_state; Bull's Gap = Bull's Gap, Tenn."
 L84340439a5,state,NC,"geo9: Camp on banks of the Trent near Newberne: Trent River near New Berne, N.C."
 L84340439a5,coords,35.10;-77.05,"geo9: Nominatim no_state; Camp on banks of the Trent near Newberne = Trent River near New Berne, N.C."
+Lf3d1705384,drop,,"text fragment 'Join Stoneman' (movement to join a commander, not a place; DYER3 p103, p1358)"
+Lb12d3c73bb,drop,,"text fragment 'Join Army of the Ohio in the field' (an army, not a place; DYER3 p349)"
+L0696006345,drop,,"text fragment 'Join Curtis' (march to join Gen. Curtis, not a place; DYER3 p530)"
+L3a9bc40fea,drop,,text fragment 'Join Sibley' (march to Fort Ridgely to join Sibley; DYER3 p853)
+L0a0b0eeae2,drop,,"text fragment 'Join Army of the Tennessee' (an army, not a place; DYER3 p913)"
+L15186c1e86,drop,,text fragment 'Join Army of the Potomac' (an army; p1319 row re-pointed to Hagerstown; DYER3 p1319-1330)
+Lb50739307f,drop,,text fragment 'Join army in rear of Vicksburg via Richmond' (DYER3 p1383)
+Lfe007b5c2c,drop,,text fragment 'Join Milroy at Monterey' (order to join a commander; DYER3 p1473)
+Lcbcb0ad152,drop,,text fragment 'Join Pope' (movement to join Gen. Pope; DYER3 p1615)
+Lf387d19bd7,drop,,text fragment 'Join Banks' (ordered to join Gen. Banks; DYER3 p1659)
+L09c6dce431,drop,,"text fragment 'United States' from 'Mustered into United States service' (DYER3 p1894, p1631); not a place"
+L00d88a1822,merge,L3db7f4adf2,"OCR fragment 'Bolton's Station ed' (DYER3 p877 'Near Baker's Creek July 7. Bolton's Station ed to the Dept. of the Gulf'); Bolton's Station = Bolton's Depot, Miss."
+Lb1f43a4f59,merge,Ld22e4ec0df,duplicate of Memphis & Charleston Railroad (AL): same 'Operations on Memphis & Charleston Railroad in Alabama October 20-29' rows
+La50f87414e,merge,Ld22e4ec0df,duplicate of Memphis & Charleston Railroad (AL): same 'Operations on Memphis & Charleston R. R. in Alabama October 20-29' rows
+L3512cdaae2,merge,Lfb58691036,duplicate spelling 'Nashville and Chattanooga R. R' of Nashville & Chattanooga Railroad (TN)
+Le03391c2a8,merge,Ldc4588357c,'South Side Railroad' rows are all Wilson's Raid on South Side & Danville Railroad June 22-30 1864
+Ld59d456873,merge,L16ce64ff9e,duplicate spelling 'Nashville and Northwestern R. R' of Nashville & Northwestern Railroad (TN)
+L116157a6e8,merge,Ld4292a996d,duplicate 'Mississippi Central R. R' of Mississippi Central Railroad; same Nov 1862-Jan 1863 operations rows
+L618e6a9ee9,merge,L237aff3f47,duplicate 'West Point and Montgomery R. R.' (GA copy) of West Point & Montgomery Railroad (AL); Rousseau's Raid July 1864
+L3906c3a5b4,merge,L237aff3f47,"stray TN copy of West Point & Montgomery Railroad ('Chehaw Station, West Point & Montgomery Railroad July 18'); road is in AL"
+Ld4292a996d,state,MS,"Mississippi Central Railroad operations Nov 1862-Jan 1863 toward the Yocknapatalfa, Miss."
+L281a7d4b83,state,TN,"Louisville & Nashville Railroad rows: guard duty headquarters at Gallatin, Tenn.; raid Aug 19-23 1862 at Gallatin"
+L4abb232061,coords,34.46;-84.99,"representative point: Lay's Ferry on the Oostanaula near Resaca/Calhoun, Ga.; all rows are Ley's/Lay's Ferry and Tanner's Bridge May 14-15 1864"
+Ld22e4ec0df,coords,34.76;-87.97,"representative point: Cherokee Station/Tuscumbia area, Ala.; rows are Operations on Memphis & Charleston R. R. in Alabama Oct 20-29 1863 (Sherman's advance east from Iuka)"
+Lef01bd90d5,coords,37.10;-80.62,"representative point: New River Bridge near Dublin, Va.; rows are Crook's/Averell's raids on the Virginia & Tennessee Railroad May 1864 (also Salem Dec 1863)"
+Lfb58691036,coords,35.85;-86.39,"representative point: Murfreesboro, Tenn., on the Nashville & Chattanooga Railroad; rows are guard duty Nashville-Tullahoma 1862-65"
+L4dd68cd14e,coords,32.59;-80.93,"representative point: Coosawhatchie, S.C.; rows are demonstration on Charleston & Savannah Railroad Dec 6-9 1864 and actions Dec 19/29"
+Ldc4588357c,coords,37.19;-78.20,"representative point: Burkeville Junction, Va.; rows are Wilson's Raid on South Side & Danville Railroad June 22-30 1864"
+L3ebd92a29f,coords,33.52;-84.67,"representative point: Palmetto, Ga.; rows are McCook's Raid on Atlanta & West Point Railroad July 27-31 1864"
+L45a0dd4c6b,coords,30.44;-90.44,"representative point: Ponchatoula, La.; rows are expeditions to Ponchatoula/New Orleans & Jackson Railroad 1862-63"
+L16ce64ff9e,coords,36.10;-87.20,"representative point: midline of Nashville & Northwestern Railroad west of Nashville, Tenn.; rows are guard duty and skirmishes 1863-64"
+L7da56d6efb,coords,34.60;-84.70,"representative point: Coosawattee River near Carters, Ga.; rows are Expedition from Dalton to Coosawattee River and Spring Place April 1-4 1865"
+L59101f70ad,coords,29.85;-100.03,"representative point: Nueces River near Fort Clark, Kinney Co., Tex.; row is Affair on Nueces River near Fort Clark Aug 10 1862"
+Ld4292a996d,coords,34.37;-89.52,"representative point: Oxford, Miss.; rows are Operations on the Mississippi Central Railroad to the Yocknapatalfa Nov 1862-Jan 1863"
+Ld72f736248,coords,34.19;-88.72,"representative point: Tupelo/Verona, Miss.; rows are raids on Mobile & Ohio R. R. (Grierson Dec 1864-Jan 1865, Apr-May 1862)"
+Lc53ecfee99,coords,38.62;-77.72,"representative point: Warrenton Junction, Va.; rows are Operations on Orange & Alexandria Railroad Mar 28-31 and Nov 10-12 1862"
+L237aff3f47,coords,32.61;-85.60,"representative point: Loachapoka/Chehaw, Ala.; rows are Rousseau's Raid on West Point & Montgomery Railroad July 10-22 1864"
+L51b3dd109f,coords,35.30;-82.31,"representative point: Howard's Gap, N.C.; most rows are Howard's Gap, Blue Ridge Mountains April 22 1865"
+L3519cd9e05,coords,,"too broad: James River, Va. (rows span the Rapidan campaign and north-of-the-James demonstrations)"
+Lf8e563fc9b,coords,,"too broad: Mississippi River (Island No. 10, Fort Pillow, Sultana, etc.)"
+L6a2ebd699a,coords,,too broad/ambiguous: Red River (La. and N. Mex. events)
+L57962621ce,coords,,too broad: Cumberland River (Ky. and Tenn. events)
+Lf7773545e5,coords,,"too broad: Hatchie River, no state (Tenn. and Miss. events)"
+L82a17042a0,coords,,ambiguous: Grand River in Mo. and Indian Territory
+L2dbaefe52e,coords,,ambiguous: New River without state
+L8d1b262987,coords,,too broad: Memphis and Charleston R. R. without state (Miss. and Ala. events)
+L9d928e439a,coords,,"too broad: 'along Memphis & Charleston Railroad' duty, no point"
+Le8c94f89cd,coords,,too broad: Upper Potomac region
+L32dac70b58,coords,,too broad: Upper Potomac region
+Lbf05d3aca0,coords,,too broad: Cumberland Mountains
+L811015d490,coords,,too broad: Ozark Mountains

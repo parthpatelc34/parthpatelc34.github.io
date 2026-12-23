@@ -2634,22 +2634,55 @@ def tidy(c):
     if c.count(')') > c.count('(') and c.endswith(')'): c = c[:-1]
     c = c.strip(' ,;')
     return (c[:1].upper() + c[1:] + '.') if c else c
-def split_group(text, date_raws):
+# round 20: garbled date_raw anchors. When a date_raw is not found exactly once as written, it is cleaned (leading 'and'/'till',
+# trailing '.', ', and' cut) and, failing that, reduced to the one date expression inside it that agrees with the row's
+# date_start (month, and day when given). A day-only reference ('22' or 'July 19' where the text reads 'May 19 and 22' /
+# 'July 10 and 19') is matched as a bare number whose nearest preceding month name in the text is the row's month. Each anchor
+# must still be found exactly once; anything else leaves the group alone.
+_MON = {'jan': 1, 'feb': 2, 'mar': 3, 'mch': 3, 'apr': 4, 'may': 5, 'jun': 6, 'jul': 7, 'aug': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dec': 12}
+_MONRE = r'(?:Jan(?:uary|y)?|Feb(?:ruary|y)?|Mar(?:ch)?|Mch|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?'
+_DEXP = re.compile(r'\b(' + _MONRE + r')(?:\s+(\d{1,2})(?:-(?:' + _MONRE + r'\s+)?\d{1,2})?)?(?:,?\s+18\d\d)?(?!\w)')
+_MONTOK = re.compile(r'\b' + _MONRE + r'(?=[\s,])')
+def _mnum(tok): return _MON.get(tok.lower()[:3]) if tok else None
+def _anchor(text, d, ds):
+    """yield candidate (pos, len), how for a date_raw, best first; each candidate occurs exactly once in text"""
+    def once(sub):
+        h = [m.start() for m in re.finditer(re.escape(sub), text)] if sub else []
+        return (h[0], len(sub)) if len(h) == 1 else None
+    r = once(d)
+    if r: yield r, 'exact'
+    c = re.sub(r'^(?:and|till|until)\s+', '', d.strip()); c = re.sub(r'(?:[,\s]+and)?[\s.,]+$', '', c)
+    r = once(c) if c != d else None
+    if r: yield r, 'cleaned'
+    dm = int(ds[5:7]) if len(ds) >= 7 else None; dd = int(ds[8:10]) if len(ds) >= 10 else None
+    if dm is None: return
+    ex = [m for m in _DEXP.finditer(c) if _mnum(m.group(1)) == dm and (not m.group(2) or dd is None or int(m.group(2)) == dd)]
+    if len(ex) == 1:
+        r = once(ex[0].group(0).rstrip(' .,'))
+        if r: yield r, 'date_expr'
+    m = re.fullmatch(r'(?:(' + _MONRE + r')\s+)?(\d{1,2})(?:-\d{1,2})?', c)
+    if m and (not m.group(1) or _mnum(m.group(1)) == dm) and dd == int(m.group(2)):
+        h = []
+        for x in re.finditer(r'(?<![\d-])' + re.escape(m.group(2)) + r'(?![\d])', text):
+            mons = list(_MONTOK.finditer(text[:x.start()]))
+            if mons and _mnum(mons[-1].group(0)) == dm and not re.search(r'18\d\d$', text[:x.end()]): h.append(x.start())
+        if len(h) == 1: yield (h[0], len(m.group(2))), 'day_only'
+ANCHOR_HOW = collections.Counter(); LEFT_WHY = collections.Counter()
+def split_group(text, date_raws, date_starts=None):
     """return list of new texts aligned to date_raws, or None (leave unchanged)"""
-    if len(set(date_raws)) < 2 or any(not d for d in date_raws): return None
+    if len(set(date_raws)) < 2 or any(not d for d in date_raws): LEFT_WHY['blank_date_raw'] += 1; return None
     sp = _spans(text)
-    if len(sp) < 2: return None
-    pos = []
-    for d in date_raws:
-        hits = [m.start() for m in re.finditer(re.escape(d), text)]
-        if len(hits) != 1: return None
-        pos.append(hits[0])
-    idx = []
-    for p, d in zip(pos, date_raws):
-        k = [i for i, (a, b) in enumerate(sp) if a <= p and p + len(d) <= b]
-        if len(k) != 1: return None
-        idx.append(k[0])
-    if len(set(idx)) != len(set(date_raws)): return None
+    if len(sp) < 2: LEFT_WHY['one_clause'] += 1; return None
+    idx = []; how = []
+    for d, ds in zip(date_raws, date_starts or [''] * len(date_raws)):
+        got = None; anyc = False
+        for (p, n), hw in _anchor(text, d, ds or ''):
+            anyc = True
+            k = [i for i, (a, b) in enumerate(sp) if a <= p and p + n <= b]
+            if len(k) == 1: got = (k[0], hw); break
+        if not got: LEFT_WHY['date_spans_clauses' if anyc else 'date_not_found_once'] += 1; return None
+        idx.append(got[0]); how.append(got[1])
+    if len(set(idx)) != len(set(date_raws)): LEFT_WHY['dates_share_clause'] += 1; return None
     # undated clauses attach to the nearest preceding dated clause (leading ones to the first)
     owners = sorted(set(idx)); seg = {}
     for i in range(len(sp)):
@@ -2657,15 +2690,17 @@ def split_group(text, date_raws):
         seg.setdefault(o, []).append(i)
     res = []
     for k in idx:
-        parts = [tidy(text[sp[i][0]:sp[i][1]]) for i in seg[k]]
-        res.append(' '.join(p for p in parts if p))
+        # round 20: a row's clauses are contiguous, so they are cut from the sentence as one piece (', thence to X' keeps its
+        # comma and lower case instead of becoming a new sentence 'Thence to X.')
+        res.append(tidy(text[sp[seg[k][0]][0]:sp[seg[k][-1]][1]]))
+    ANCHOR_HOW.update(how)
     return res
 
 _svc_groups = collections.defaultdict(list)
 for r in T['unit_service']: _svc_groups[(r['unit_id'], r['text'])].append(r)
 for (u_, txt_), rows_ in _svc_groups.items():
     if len(rows_) < 2 or len({x['date_raw'] for x in rows_}) < 2: continue
-    new_ = split_group(txt_, [x['date_raw'] for x in rows_])
+    new_ = split_group(txt_, [x['date_raw'] for x in rows_], [x['date_start'] for x in rows_])
     if not new_: log('P.unit_service.multi_clause_left'); continue
     pat_ = 'mustered_out+discharged' if re.search(r'mustered out', txt_, re.I) and re.search(r'discharged', txt_, re.I) else \
         'thence' if re.search(r'\bthence\b', txt_) else 'duty_till' if re.search(r'\bduty\b.*\btill\b', txt_) else \
@@ -2675,6 +2710,68 @@ for (u_, txt_), rows_ in _svc_groups.items():
         if t_ and t_ != txt_:
             x['text_raw'] = x.get('text_raw') or txt_; x['text'] = t_
             log('P.unit_service.rows_text_split'); sample('P.unit_service.rows_text_split', [x['row_id'], x['date_raw'], txt_, t_])
+for k_, v_ in ANCHOR_HOW.items(): LOG['P.unit_service.split_anchor.' + k_] = v_
+for k_, v_ in LEFT_WHY.items(): LOG['P.unit_service.multi_clause_left_reason.' + k_] = v_
+
+# round 20 (2): a split row left with a dangling 'there' ("Duty there till April, 1863.") gets the place back ("Duty at Helena,
+# Ark., till April, 1863.") when the row has exactly one location id, that location's name is plain (letters, spaces, '.', "'"),
+# the original sentence (text_raw) names it exactly once and the split text does not; 'there' must occur once. The place is
+# copied as written in the sentence, with a following state abbreviation when present. Otherwise the text is left.
+_LOCN = {l['location_id']: l['name'] for l in T.get('locations', [])}
+for x in T['unit_service']:
+    raw_ = x.get('text_raw') or ''
+    if not raw_ or raw_ == x['text'] or len(re.findall(r'\bthere\b', x['text'])) != 1: continue
+    ids_ = [i for i in (x['location_ids'] or '').split(';') if i]
+    nm_ = _LOCN.get(ids_[0], '') if len(ids_) == 1 else ''
+    if not nm_ or len(nm_) < 3 or not re.fullmatch(r"[A-Z][A-Za-z.' ]+", nm_) or nm_ in x['text']:
+        log('P.unit_service.there_left'); continue
+    ms_ = list(re.finditer(r'(?<![\w])' + re.escape(nm_) + r"(?:,\s+[A-Z][a-z]{0,5}\.(?:\s?[A-Z][a-z]{0,4}\.)?)?(?![\w'])", raw_))
+    if len(ms_) != 1: log('P.unit_service.there_left'); continue
+    pl_ = ms_[0].group(0)
+    t_ = re.sub(r'(?:,\s*|\s)\bthere\b', lambda m: ' at ' + pl_, x['text'], count=1)
+    t_ = re.sub(re.escape('at ' + pl_) + r'(?=\s+(?:till|until|to|from|and)\b)', lambda m: m.group(0) + (',' if pl_.endswith('.') and ',' in pl_ else ''), t_)
+    log('P.unit_service.there_replaced'); sample('P.unit_service.there_replaced', [x['row_id'], x['text'], t_], 40)
+    x['text'] = t_
+
+# round 20 (3): service_type 'discharged' for rows whose text starts with 'Discharged' (typed mustered_out before; the site's
+# prep_detail.py already shows them as DISCHARGED).
+for x in T['unit_service']:
+    if x['service_type'] == 'mustered_out' and re.match(r'\s*Discharged\b', x['text'] or ''):
+        x['service_type'] = 'discharged'; log('P.unit_service.service_type_discharged')
+
+# round 20 (4): events.name_variants / union_units_raw / summary: ';' pieces repeated by earlier event merges are dropped,
+# compared case-, whitespace- and punctuation-blind (first spelling kept). In union_units_raw that also holds a Part II
+# state-block troop list ('IOWA--3d and 4th Cavalry; ...'), a repeated piece is only dropped when it names a state itself
+# and has no '--', so block pieces ('93d Infantry.') are never dropped. In summary, a sentence repeated inside the field is
+# dropped too. Originals kept in name_variants_raw / union_units_raw_orig / summary_raw (only when changed).
+_STATES = r'(?:Alabama|Arkansas|California|Colorado|Connecticut|Dakota|Delaware|Florida|Georgia|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|Ohio|Oregon|Pennsylvania|Rhode Island|South Carolina|Tennessee|Texas|Vermont|Virginia|West Virginia|Washington|Wisconsin|U\.\s?S\.|United States|Colored|Veteran Reserve)'
+def _nk(v): return re.sub(r'\s+', ' ', re.sub(r'[^\w\s]', ' ', v.lower())).strip()
+for e in T['events']:
+    for f_, rf_ in (('name_variants', 'name_variants_raw'), ('union_units_raw', 'union_units_raw_orig'), ('summary', 'summary_raw')):
+        v = e.get(f_) or ''
+        if ';' not in v and f_ != 'summary': continue
+        blk = f_ == 'union_units_raw' and '--' in v
+        seen = set(); out = []
+        for pc in v.split(';'):
+            k = _nk(pc)
+            if k and k in seen and (not blk or ('--' not in pc and re.search(_STATES, pc))):
+                log(f'P.events.{f_}.dup_piece_dropped'); continue
+            if k: seen.add(k)
+            out.append(pc.strip() if f_ != 'union_units_raw' or not blk else pc)
+        if f_ == 'summary':
+            ss = set(); o2 = []
+            for pc in out:
+                sents = re.split(r'(?<=[a-z0-9)]{3}\.)\s+(?=[A-Z])', pc); keep = []
+                for st in sents:
+                    k = _nk(st)
+                    if len(k) > 20 and k in ss: log('P.events.summary.dup_sentence_dropped'); continue
+                    ss.add(k); keep.append(st)
+                if keep: o2.append(' '.join(keep))
+            out = o2
+        nv = ';'.join(out)
+        if nv != v and _nk(nv.replace(';', ' ')) != _nk(v.replace(';', ' ')):
+            e[rf_] = e.get(rf_) or v; e[f_] = nv; log(f'P.events.{f_}.rows_deduped')
+            sample(f'P.events.{f_}.rows_deduped', [e['event_id'], v[:300], nv[:300]], 15)
 
 def _ws(v):
     if not v: return v
@@ -2702,7 +2799,7 @@ for n, rows in T.items():
     for r in rows: r.pop('_i', None)
     if n == 'dropped_events' and HEAD.get(n) is not None and len(HEAD[n]) < 3 and T['events']:
         HEAD[n] = list(HEAD['events'])
-    W(n, rows, ('flag',) if n == 'loss_records' else ('text_raw',) if n == 'unit_service' else ())
+    W(n, rows, ('flag',) if n == 'loss_records' else ('text_raw',) if n == 'unit_service' else ('name_variants_raw', 'union_units_raw_orig', 'summary_raw') if n == 'events' else ())
     LOG[f'rows_out.{n}'] = len(rows)
 # round 5: remember every merge made here (see PERSIST above), followed to the final survivor
 rm = dict(PERSIST); rm.update(ev_remap)
