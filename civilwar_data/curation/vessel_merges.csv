@@ -1,0 +1,16 @@
+vessel_id,into_vessel_id,reason
+V16143bade3,V0223a3b9de,'Merrimac (CSS Virginia)' = CSA ironclad Merrimac/CSS Virginia at Hampton Roads Mar. 1862 (DYER3:p747); alias form
+Va928127a28,V0223a3b9de,'C.S.S. Virginia (Merrimac)' = CSA ironclad Merrimac (DYER3:p65); alias form
+V7bf8b2d912,V0223a3b9de,'CSS Virginia (ex-Merrimack)' = CSA ironclad Merrimac (DYER3:p374 etc.); alias form
+V020a0d2269,V0223a3b9de,'CSS Virginia (ex-USS Merrimack)' = CSA ironclad Merrimac (DYER3:p1886/p1988); alias form. USA transport Merrimac V07d3d59d3a is a different ship and is not merged
+V1b46f9674e,V3f171ff94e,"'Cotton (J. A. Cotton)' = CSA gunboat Cotton, Bayou Teche Jan. 14 1863; alias form"
+V0947e4a48b,V3f171ff94e,"'J. A. Cotton' = CSA gunboat Cotton, Bayou Teche Jan. 14 1863 (DYER3:p616); full name of same boat"
+V31fe6fd32e,V3f171ff94e,'J. A. Cotton (C.S. gunboat)' = CSA gunboat Cotton (DYER3:p1951); qualifier in name
+V0d2339edd9,V526558ae0b,"'Steamer \Clara Bell' (unclosed quote, DYER3:p2033) = steamer Clara Bell attacked July 24 1864; prefix/quote artifact"""
+Vdbde111a00,V97cd7578b9,"'Constitution (steamer)' = transport steamer Constitution, Boston to Ship Island 1861-62 (DYER3:p45, p1881); qualifier in name"
+Vc6b7dcbb36,Vce787472b9,Potomska/Potomski: same U.S. gunboat 'Potomski' (DYER3:p1198 and DYER2:p452 both print Potomski)
+V58d25008e7,V2ad94c35c4,"'Isaac Smith' = U.S. gunboat Isaac H. Smith (DYER2:p765 vs p452); same ship, middle initial dropped"
+V6b5458c91d,V01f069ec09,"'William Wallace' steamer attacked Jan. 29 [1864] (DYER3:p944) = Sir William Wallace, attacked 1864-01-29"
+V18077fdbb6,Vaaca784cad,"'Steamer Levi W., Va.' captured Feb. 3 1864 (DYER2:p302 index) = steamer 'Levi' captured at Red House Feb. 3 1864 (DYER2:p1112)"
+V9e73c7ec8d,V3561771f21,'Price' in Red River fleet list (DYER2:p567) = U.S. gunboat General Price
+V910b395ff5,Ve4e61a0ea4,Ram 'Fingal' captured in Warsaw Sound June 17 1863 (DYER2:p453) = C.S. ram Atlanta (ex-Fingal) captured same day (DYER2:p270); both linked to event E3c4e867d23

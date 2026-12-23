@@ -4,31 +4,31 @@
 
 | table | rows |
 |---|---|
-| campaign_events | 5,139 |
-| campaign_units | 13,048 |
-| campaigns | 112 |
-| citations | 260,135 |
-| command_commanders | 14,002 |
-| command_troops | 14,830 |
-| commands | 6,380 |
+| campaign_events | 4,658 |
+| campaign_units | 13,701 |
+| campaigns | 117 |
+| citations | 256,191 |
+| command_commanders | 10,475 |
+| command_troops | 14,825 |
+| commands | 4,565 |
 | conflicts | 26,521 |
 | crosswalk | 169,015 |
-| dropped_events | 0 |
-| event_participants | 77,951 |
-| events | 16,538 |
+| dropped_events | 283 |
+| event_participants | 73,330 |
+| events | 14,916 |
 | issues | 4,269 |
-| locations | 16,046 |
-| loss_records | 6,769 |
-| movements | 17,816 |
-| naval_events | 272 |
-| opposing_forces | 594 |
-| persons | 2,722 |
+| locations | 12,052 |
+| loss_records | 4,923 |
+| movements | 17,400 |
+| naval_events | 222 |
+| opposing_forces | 390 |
+| persons | 2,262 |
 | sources | 3 |
-| statistics | 10,835 |
-| unit_attachments | 45,352 |
-| unit_service | 156,074 |
-| units | 4,716 |
-| vessels | 323 |
+| statistics | 10,428 |
+| unit_attachments | 40,245 |
+| unit_service | 115,156 |
+| units | 4,170 |
+| vessels | 308 |
 
 ## Double-extraction agreement (chunks reporting agreement_stats)
 
@@ -57,52 +57,53 @@
 
 | child.column | parent | non-empty | missing | unlinked (empty) |
 |---|---|---|---|---|
-| event_participants.event_id | events | 77,951 | 315 | 0 |
-| event_participants.unit_id | units | 77,951 | 0 | 0 |
-| unit_service.unit_id | units | 156,074 | 0 | 0 |
-| unit_service.event_id | events | 114,381 | 376 | 41,693 |
-| unit_attachments.unit_id | units | 45,352 | 0 | 0 |
-| command_commanders.command_id | commands | 11,964 | 0 | 2,038 |
-| command_commanders.person_id | persons | 13,911 | 0 | 91 |
-| command_troops.command_id | commands | 14,830 | 0 | 0 |
-| command_troops.unit_id | units | 14,827 | 0 | 3 |
-| loss_records.event_id | events | 3,885 | 4 | 2,884 |
-| loss_records.unit_id | units | 2,855 | 0 | 3,914 |
-| events.locations | locations | 29,263 | 0 | |
-| unit_service.location_ids | locations | 156,772 | 0 | |
+| event_participants.event_id | events | 73,330 | 0 | 0 |
+| event_participants.unit_id | units | 73,330 | 0 | 0 |
+| unit_service.unit_id | units | 115,156 | 0 | 0 |
+| unit_service.event_id | events | 74,405 | 0 | 40,751 |
+| unit_attachments.unit_id | units | 40,245 | 0 | 0 |
+| command_commanders.command_id | commands | 9,616 | 0 | 859 |
+| command_commanders.person_id | persons | 10,424 | 0 | 51 |
+| command_troops.command_id | commands | 14,825 | 0 | 0 |
+| command_troops.unit_id | units | 14,822 | 0 | 3 |
+| loss_records.event_id | events | 2,069 | 0 | 2,854 |
+| loss_records.unit_id | units | 2,746 | 0 | 2,177 |
+| events.locations | locations | 22,819 | 0 | |
+| unit_service.location_ids | locations | 123,584 | 0 | |
 
 ## Cross-check: Part I (regimental index) vs Part III (regimental histories), corps by unit-month
 
-- unit-months with a corps in both parts: 34,103
-- agreeing: 33,782 (99.1%)  ·  disagreeing: 321
+- unit-months with a corps in both parts: 23,124
+- agreeing: 22,784 (98.5%)  ·  disagreeing: 340
 
 ## Cross-check: Part II (chronology, troops engaged) vs Part III (regimental service), unit-event links
 
-- links: 77,951; supported by Part II: 52,528; by Part III: 62,096; by both: 36,750
-- events found in both Part II and Part III: 7,319 of 16,538
+- links: 73,330; supported by Part II: 52,425; by Part III: 61,450; by both: 40,621
+- events found in both Part II and Part III: 7,522 of 14,916
 
 ## Geocoding
 
-- pending: 8,086
-- no_state: 3,534
-- nominatim: 3,136
-- not_found: 1,290
-- events with ≥1 geocoded location: 10,782 of 16,538
+- nominatim: 5,186
+- not_found: 3,724
+- no_state: 2,940
+- pending: 202
+- events with ≥1 geocoded location: 10,956 of 14,916
 
 ## Event classes and campaigns
 
-- combat: 11,919 · operation: 3,377 · movement: 619 · campaign: 455 · administrative: 168
-- dropped as not events (fragments, unit names, OCR junk): 0 (dropped_events.csv)
-- campaigns: 112; combat events assigned to a campaign: 3,887 of 11,919
-- events classified by keyword rule only (new or re-merged ids awaiting agent review): 38
+- combat: 10,971 · operation: 3,237 · movement: 521 · administrative: 107 · campaign: 80
+- dropped as not events (fragments, unit names, OCR junk): 283 (dropped_events.csv)
+- campaigns: 117; combat events assigned to a campaign: 3,859 of 10,971
+- events classified by keyword rule only (new or re-merged ids awaiting agent review): 47
 
 ## Independent spot check against the page text
 
 - 240 random records (service entries, events, assignments, unit-event links, commanders), checked by agents that did not extract them
-- correct 222 (92.5%) · minor error 15 (6.2%) · wrong 3 (1.2%) · not found 0
-  - wrong: attachment — the text gives this attachment for the 1st Potomac Home Brigade Infantry, not the 1st Maryland Infantry
-  - wrong: participation — Unit is a placeholder ('Unidentified'). The cited pages are N.Y. infantry records such as the 93rd Infantry, not the 13th Cavalry.
-  - wrong: unit_service — The 1st Louisiana Infantry was mustered out July 12, 1865. The May 1866 date belongs to the 1st New Orleans Infantry.
+- correct 222 (92.5%) · minor error 14 (5.8%) · wrong 4 (1.7%) · not found 0
+  - wrong: event — Part II date April 7 only (not to Apr 10); troops are 4th Del, 2d Mass Cav det, 6th NY Cav det, 169th Pa; 101st/103rd Pa, 3d/5th/8th Mass militia etc. not supported
+  - wrong: participation — Cited text belongs to 1st New York Veteran Cavalry, not 1st New York Cavalry
+  - wrong: event — The page's columns are misaligned. Nov. 20, 1863 is the action at Paint Rock, not Pond Springs. The index lists no Pond Springs event on Nov. 20, 1863; the Pond Springs action was May 27, 1864.
+  - wrong: unit_service — garbled OCR merge; Kelly's Ford was Nov 7, 1863; May 4-June 12 belongs to Rapidan campaign
 - The two unit-merge errors found here (Potomac Home Brigade, New Orleans regiments) were fixed in resolve.py before this build.
 
 ## Known limitations
@@ -114,4 +115,4 @@
 
 ## ID stability vs previous build
 
-- canonical ids that changed (merged into or split from another record): 7,360 — see id_changes.csv
+- canonical ids that changed (merged into or split from another record): 8,394 — see id_changes.csv

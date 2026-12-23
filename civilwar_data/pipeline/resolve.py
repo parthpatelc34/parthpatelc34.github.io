@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Stage 2: deterministic global resolution of merged chunk outputs into a master dataset.
 
-Usage: python3 -I resolve.py <work_dir> [<more_merged_dir> ...]
+Usage: python3 -I resolve.py <work_dir> [<more_merged_dir> ...] [--out <dir>] [--splits <csv>]
+--out defaults to <work>/resolved; --splits defaults to <work>/curation/record_splits.csv (optional file:
+local_id,table,new_key,reason -- see PIPELINE.md step 5 'record_splits').
 Reads <work>/merged/*.json (and *.json.gz) plus every extra merged dir (e.g. the repo's
 civilwar_data/<dataset>/merged/ folders for sources already in the master), and writes
 <work>/resolved/*.csv plus crosswalk.csv. Canonical IDs are hashes of normalized keys, so
@@ -10,10 +12,28 @@ re-running is idempotent and adding a source keeps existing IDs unless a merge c
 """
 import csv, glob, json, os, re, sys, collections, hashlib
 
-WORK = sys.argv[1]
-EXTRA = sys.argv[2:]
+_args = sys.argv[1:]; _opt = {}
+for _o in ('--out', '--splits'):
+    if _o in _args:
+        _i = _args.index(_o); _opt[_o] = _args[_i + 1]; del _args[_i:_i + 2]
+WORK = _args[0]
+EXTRA = _args[1:]
 import gzip
-OUT = os.path.join(WORK, 'resolved'); os.makedirs(OUT, exist_ok=True)
+OUT = _opt.get('--out') or os.path.join(WORK, 'resolved'); os.makedirs(OUT, exist_ok=True)
+# record_splits: local records that resolve.py wrongly fused; each listed local record resolves under new_key instead.
+SPLIT_U, SPLIT_E = {}, {}
+_sp = _opt.get('--splits') or os.path.join(WORK, 'curation', 'record_splits.csv')
+if os.path.exists(_sp):
+    for _r in csv.DictReader(open(_sp, newline='')):
+        _l, _t, _k = (_r.get('local_id') or '').strip(), (_r.get('table') or '').strip(), (_r.get('new_key') or '').strip()
+        if not (_l and _k): continue
+        if _t == 'unit': SPLIT_U[_l] = _k
+        elif _t == 'event':
+            _n, _, _d = _k.rpartition(' | ')
+            if _n.strip() and _d.strip(): SPLIT_E[_l] = (_n.strip(), _d.strip())
+            else: print('record_splits: bad event new_key (need "name | date")', _l, _k)
+        else: print('record_splits: unknown table', _t, _l)
+print('record_splits', len(SPLIT_U), 'units', len(SPLIT_E), 'events')
 
 STATES = {
  'AL':['ala','alabama'],'AZ':['ariz','arizona'],'AR':['ark','arkansas'],'CA':['cal','calif','california'],
@@ -167,11 +187,22 @@ def unit_key(r):
     key = f"{r.get('side') or 'USA'}|{s}|{'.'.join(nums[:2])}|{''.join(letters[:1])}|{'.'.join(sorted(toks))}|{rest}"
     return key, dn, s
 
-unit_by_key = {}; unit_local = {}
+unit_by_key = {}; unit_local = {}; split_ukeys = set()
+def split_unit_key(r, new):
+    # new_key goes through the same normalization; its trailing ', <State>' (if any) sets the state.
+    st_ = st(new.rsplit(',', 1)[1]) if ',' in new else None
+    k, dn, s = unit_key(dict(designation_normalized=new, state=st_ or r.get('state'), side=r.get('side')))
+    if k == unit_key(r)[0]:
+        # normalization cannot tell the two apart (e.g. 'Veteran' is a generic word): force a distinct key
+        k = k + '|split:' + ordn(norm(re.sub(r'\([^)]*\)', ' ', new)))
+    return k, new, s
 for c, d in data.items():
     for r in d.get('units', []):
         if not isinstance(r, dict) or not r.get('local_id'): continue
-        key, dn, s = unit_key(r)
+        if r['local_id'] in SPLIT_U:
+            key, dn, s = split_unit_key(r, SPLIT_U[r['local_id']]); split_ukeys.add(key)
+        else:
+            key, dn, s = unit_key(r)
         U = unit_by_key.get(key)
         if not U:
             U = unit_by_key[key] = dict(unit_id=cid('U', key), designation=dn, side=r.get('side') or 'USA', state=s,
@@ -195,6 +226,7 @@ for c, d in data.items():
 TERMTOK = {'3Y','1Y','3MO','100D','9MO','6MO','30D','60D','90D'}
 bykey = {}
 for k in unit_by_key:
+    if k in split_ukeys: continue  # curated split targets never take part in the bare->3yr fold
     side, s_, nums, let, toks, rest = k.split('|')
     tset = set(toks.split('.')) - {''}
     bykey.setdefault((side, s_, nums, let, '.'.join(sorted(tset - TERMTOK)), rest), []).append((k, tset & TERMTOK))
@@ -278,7 +310,7 @@ for c, d in data.items():
 # Key: start date + primary location (canonical) ; fall back to normalized name.
 TYPEGRP = {'battle':'B','engagement':'B','action':'B','skirmish':'B','affair':'B','assault':'B','attack':'B','siege':'S',
            'bombardment':'S','expedition':'X','scout':'X','reconnaissance':'X','raid':'X','campaign':'C','operation':'C','operations':'C'}
-ev_by_key = {}; ev_local = {}
+ev_by_key = {}; ev_local = {}; split_ekeys = {}
 def ekey(r):
     ds = r.get('date_start') or ''
     locs = [loc_local.get(x) for x in (r.get('location_local_ids') or []) if loc_local.get(x)]
@@ -287,10 +319,16 @@ def ekey(r):
     if locs and ds:
         return f"{grp}|{ds}|{locs[0]}"
     return f"{grp}|{ds}|{ordn(norm(r.get('name_normalized') or r.get('place_raw') or ''))}"
+def split_ekey(r, nm, ds):
+    # same form as ekey's name fallback, so it can match an existing name-keyed event
+    return ekey(dict(event_type=r.get('event_type'), date_start=ds, name_normalized=nm))
 for c, d in data.items():
     for r in d.get('events', []):
         if not isinstance(r, dict) or not r.get('local_id'): continue
-        key = ekey(r)
+        if r['local_id'] in SPLIT_E:
+            nm_, ds_ = SPLIT_E[r['local_id']]; key = split_ekey(r, nm_, ds_); split_ekeys[key] = (nm_, ds_)
+        else:
+            key = ekey(r)
         E = ev_by_key.get(key)
         locs = [loc_local.get(x) for x in (r.get('location_local_ids') or []) if loc_local.get(x)]
         if not E:
@@ -329,6 +367,11 @@ for c, d in data.items():
         if r.get('result') and not E['result']: E['result'] = r['result']
         if r.get('campaign_raw') and not E['campaign']: E['campaign'] = r['campaign_raw']
         ev_local[r['local_id']] = E['event_id']; X(r['local_id'], E['event_id'], 'event')
+for key, (nm_, ds_) in split_ekeys.items():
+    # a curated split event keeps the given name and start date and is kept out of the second pass
+    E = ev_by_key[key]; E['_split'] = True
+    if nm_ != E['name']: E['name_variants'].add(E['name']); E['name'] = nm_
+    E['_starts'] = collections.Counter({ds_: 10 ** 6}); E['date_start'] = ds_
 
 # ---- second pass: union events with same core name / shared location, compatible state, overlapping dates ----
 TYPEW = r'\b(battle|battles|skirmish|skirmishes|action|actions|engagement|affair|combat|siege|assault|assaults|attack|attacks|operations?|' \
@@ -367,6 +410,7 @@ def compound(E):
     return bool(re.search(r'\band\b|&|,\s*\w+\s*,', re.sub(r'\([^)]*\)', '', E['name'] or '')))
 buckets = collections.defaultdict(list)
 for i, (k, E) in enumerate(evl):
+    if E.get('_split'): continue  # never re-fused with the event it was split from
     c_ = core(E['name'])
     if len(c_) >= 4: buckets[('n', c_)].append(i)
     if compound(E): continue

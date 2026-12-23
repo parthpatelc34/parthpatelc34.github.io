@@ -23,6 +23,7 @@ def W(n, rows, cols=None):
     print(n, len(rows))
 
 E = R('events'); P = R('event_participants'); S = R('unit_service')
+if E and 'event_class' in E[0]: sys.exit('classify.py: resolved/ is already classified (and maybe cleaned) - run resolve.py first so drops and merges are applied once')
 cls = {r['event_id']: r for r in csv.DictReader(open(os.path.join(CUR, 'event_classes.csv')))}
 
 # ---- curated duplicate merges (curation/event_merges.csv: event_id,into_event_id,reason) ----
@@ -131,6 +132,11 @@ for r in S:
     if 'campaign' in t or 'march to the sea' in t or 'siege of petersburg' in t:
         for a, cid in alias.items():
             if len(a) > 8 and a in t: camp_units[cid].add(r['unit_id'])
+BORDER = [{'VA', 'WV'}, {'MD', 'VA', 'PA'}]
+def hint_state_ok(est, cst):
+    if not est or not cst: return True
+    return any(s_ in cst or any(s_ in g and (g & cst) for g in BORDER) for s_ in est.split(';'))
+hint_state_rejected = []
 ce = []
 cmap = {c['campaign_id']: c for c in camps}
 size = {c['campaign_id']: ((d(c['end']) or d(c['start'])) - d(c['start'])).days if d(c['start']) else 9999 for c in camps}
@@ -145,6 +151,8 @@ for e in keep:
         cid, basis = alias[h], 'hint'
         c = cmap[cid]; ds = d(e['date_start']); s0 = d(c['start']); s1 = d(c['end']) or s0
         if ds and s0 and not (s0 - datetime.timedelta(days=31) <= ds <= s1 + datetime.timedelta(days=31)): cid, basis = None, ''   # hint contradicts the dates
+        elif not hint_state_ok(e['state'], set(c.get('states') or [])):   # hint contradicts the state (VA/WV, MD/VA/PA borders allowed)
+            hint_state_rejected.append((e['event_id'], e['state'], cid)); cid, basis = None, ''
     if not cid:
         ds = d(e['date_start']); us = units_of.get(e['event_id'], set())
         best = None
@@ -164,6 +172,19 @@ for e in keep:
         e['campaign_id'] = cid; ce.append(dict(campaign_id=cid, event_id=e['event_id'], role=e['event_class'], basis=basis))
     else: e['campaign_id'] = ''
 
+# curated campaign links (curation/event_fixes.csv field campaign_id, also applied by clean.py) are applied here too, so the
+# campaign's n_units / campaign_units count the participants of every member event, including campaigns added after the agents ran
+ef = os.path.join(CUR, 'event_fixes.csv')
+if os.path.exists(ef):
+    keep_ids = {e['event_id']: e for e in keep}; camp_ids = {c['campaign_id'] for c in camps}
+    for r in csv.DictReader(open(ef)):
+        if (r.get('field') or '').strip() != 'campaign_id': continue
+        eid, v = root((r.get('event_id') or '').strip()), (r.get('value') or '').strip()
+        if eid not in keep_ids or (v and v not in camp_ids): continue
+        e = keep_ids[eid]; e['campaign_id'] = v
+        ce = [x for x in ce if x['event_id'] != eid or (x['role'] == 'campaign_record' and x['campaign_id'] == v)]
+        if v and not any(x['event_id'] == eid for x in ce):
+            ce.append(dict(campaign_id=v, event_id=eid, role=e['event_class'], basis='curated'))
 cu = collections.defaultdict(set)
 for r in ce:
     for u in units_of.get(r['event_id'], set()): cu[r['campaign_id']].add(u)
@@ -182,3 +203,4 @@ W('campaigns', crow); W('campaign_events', ce, ['campaign_id','event_id','role',
 W('campaign_units', [dict(campaign_id=k, unit_id=u) for k, v in cu.items() for u in sorted(v | camp_units[k])] or [dict(campaign_id='', unit_id='')])
 W('unclassified_events', unclassified, ['event_id','name','event_type','date_start','state','parts','event_class'])
 print(collections.Counter(e['event_class'] for e in keep))
+print('campaign hints rejected by the state gate', len(hint_state_rejected), hint_state_rejected[:20])

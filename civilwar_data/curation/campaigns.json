@@ -234,7 +234,6 @@
    ],
    "aliases": [
     "Advance on Springfield, Mo. and pursuit of Price to Cross Hollows, Ark.",
-    "Campaign against Price",
     "Campaign against Price in Missouri and Arkansas",
     "Curtis' Campaign against Price in Missouri and Arkansas",
     "Curtis' Campaign in Missouri and Arkansas",
@@ -379,7 +378,7 @@
    "name": "Advance on and Siege of Corinth",
    "theater": "Western",
    "start": "1862-04-29",
-   "end": "1862-05-30",
+   "end": "1862-06-12",
    "states": [
     "MS",
     "TN"
@@ -488,7 +487,7 @@
    "campaign_id": "pope-1862",
    "name": "Pope's Campaign in Northern Virginia",
    "theater": "Eastern",
-   "start": "1862-08-16",
+   "start": "1862-08-09",
    "end": "1862-09-02",
    "states": [
     "VA"
@@ -512,9 +511,9 @@
     "Campaign, Northern Va. (Pope's), Va.",
     "Campaign, Northern Virginia, Va.",
     "Northern Virginia Campaign",
-    "Northern Virginia Campaign. The Rappahannock, Bristoe Station, Gainesville, Groveton. Bull Run and Chantilly, Va.",
     "Pope's Campaign in Northern Virginia",
-    "Pope's campaign in Northern Va"
+    "Pope's campaign in Northern Va",
+    "Pope's Campaign in Northern Virginia (Cedar Mountain)"
    ]
   },
   {
@@ -552,7 +551,8 @@
    "start": "1862-08-30",
    "end": "1862-10-26",
    "states": [
-    "KY"
+    "KY",
+    "OH"
    ],
    "parent_id": null,
    "kind": "campaign",
@@ -887,8 +887,6 @@
     "Ebc6896361a"
    ],
    "aliases": [
-    "Operations against Vicksburg",
-    "Operations against Vicksburg, Miss.",
     "Sherman's expedition and operations against Vicksburg, Miss",
     "Siege operations against Vicksburg",
     "Siege operations against Vicksburg, Miss",
@@ -1014,12 +1012,13 @@
    "campaign_id": "gettysburg-1863",
    "name": "Gettysburg Campaign",
    "theater": "Eastern",
-   "start": "1863-06-11",
+   "start": "1863-06-09",
    "end": "1863-07-24",
    "states": [
     "VA",
     "MD",
-    "PA"
+    "PA",
+    "WV"
    ],
    "parent_id": null,
    "kind": "campaign",
@@ -1031,7 +1030,8 @@
     "E8ff2c99566",
     "Ea1014ff83c",
     "Eefbf916c20",
-    "Ef9447fd4e6"
+    "Ef9447fd4e6",
+    "Eb7f8a623db"
    ],
    "aliases": [
     "Campaign Gettysburg, Pa.",
@@ -1113,7 +1113,8 @@
    "kind": "raid",
    "event_ids": [],
    "aliases": [
-    "Morgan's Raid"
+    "Morgan's Raid into Indiana and Ohio",
+    "Morgan's Raid into Indiana and Ohio (pursuit)"
    ]
   },
   {
@@ -1134,10 +1135,10 @@
   },
   {
    "campaign_id": "charleston-1863",
-   "name": "Operations against Charleston",
+   "name": "Operations against Charleston, 1863",
    "theater": "Lower Seaboard & Gulf",
    "start": "1863-04-04",
-   "end": "1865-02-18",
+   "end": "1863-12-31",
    "states": [
     "SC"
    ],
@@ -1149,14 +1150,11 @@
     "E0f5f22099e",
     "E12110d2e2e",
     "E205295c0b8",
-    "E2359bd1ae8",
     "E4a84ecc72b",
     "E5096472cf4",
-    "E5f0aa8b5de",
     "E691a82f50c",
     "E6b02beae92",
     "E6d92bd4cc0",
-    "E7bc00d5837",
     "E8992bc6bf3",
     "Eb3323b37a3",
     "Eb4282acb3b",
@@ -1166,7 +1164,8 @@
     "Edadfa8f200",
     "Eea65646fc5",
     "Ef38ef9d851",
-    "Ef40c9c39f4"
+    "Ef40c9c39f4",
+    "E9526f73719"
    ],
    "aliases": [
     "Movements against Charleston",
@@ -1190,7 +1189,8 @@
     "Siege operations against Charleston",
     "Siege operations against Charleston, S.C.",
     "Siege operations against Fort Sumpter and Charleston, S.C., from Morris and Folly Islands, S. C.",
-    "siege operations against Fort Sumpter and Charleston"
+    "siege operations against Fort Sumpter and Charleston",
+    "Operations against Charleston and duty on Folly and Morris Islands, S.C."
    ]
   },
   {
@@ -1207,18 +1207,14 @@
    "event_ids": [
     "E0b054e7862",
     "E12b6c2c709",
-    "E35881a3cf8",
     "E4f44fa8f44",
-    "E54541ca802",
     "E55aae1bb8d",
     "E86b9990f52",
     "E88dd39666a",
-    "E9526f73719",
     "E9a16166d08",
     "Ea61cc4afa9",
     "Ea972c4a986",
     "Eb06923d2c2",
-    "Eb38993ce7d",
     "Eba5873f3d7",
     "Ebea2b79cb7",
     "Ec51d4da08d",
@@ -1230,7 +1226,6 @@
     "Ef25b40e6f2"
    ],
    "aliases": [
-    "Operations against Charleston and duty on Folly and Morris Islands, S.C.",
     "Operations against Charleston from Morris Island",
     "Operations against Fort Sumter and Charleston on Morris Island, S.C",
     "Operations against Forts Wagner and Gregg and against Fort Sumpter and Charleston, S. C.",
@@ -1299,7 +1294,6 @@
    ],
    "aliases": [
     "Blount's Campaign in Indian Nation and Arkansas",
-    "Blunt's Campaign",
     "Campaign to Perryville, C. N."
    ]
   },
@@ -1348,7 +1342,6 @@
     "Ed496ed02dd"
    ],
    "aliases": [
-    "Campaign",
     "Chickamauga (Ga.) Campaign",
     "Chickamauga Campaign",
     "Crossing Cumberland Mountains and Tennessee River and Chickamauga (Ga.) Campaign",
@@ -1390,8 +1383,7 @@
     "Burnside's Campaign in East Tennessee",
     "Burnside's Campaign in Fast Tennessee",
     "Burnside's march over Cumberland Mountains and Campaign in East Tennessee",
-    "March to Knoxville, Tenn., and Burnside's Campaign in East Tennessee",
-    "Operations in East Tennessee"
+    "March to Knoxville, Tenn., and Burnside's Campaign in East Tennessee"
    ]
   },
   {
@@ -1484,7 +1476,6 @@
     "Campaign in Western Louisiana",
     "Campaign in Western Louisiana (Teche Country), La.",
     "Operations in Teche Country, La.",
-    "Teche Campaign",
     "Western Louisiana Campaign and operations in the Teche Country"
    ]
   },
@@ -1544,7 +1535,7 @@
    "kind": "raid",
    "event_ids": [],
    "aliases": [
-    "Averell's Raid"
+    "Averell's Raid from Beverly against Lewisburg"
    ]
   },
   {
@@ -1632,7 +1623,6 @@
     "Ef41b821e78"
    ],
    "aliases": [
-    "Campaign in East Tennessee",
     "Operations in East Tennessee",
     "Operations in East Tennessee, Tenn."
    ]
@@ -2080,7 +2070,9 @@
    "states": [
     "MD",
     "DC",
-    "WV"
+    "WV",
+    "PA",
+    "VA"
    ],
    "parent_id": null,
    "kind": "operations",
@@ -2137,7 +2129,8 @@
    "states": [
     "VA",
     "WV",
-    "MD"
+    "MD",
+    "PA"
    ],
    "parent_id": null,
    "kind": "operations",
@@ -2192,7 +2185,8 @@
    "end": "1864-11-28",
    "states": [
     "VA",
-    "WV"
+    "WV",
+    "MD"
    ],
    "parent_id": null,
    "kind": "campaign",
@@ -2260,9 +2254,7 @@
     "Ef98a970576"
    ],
    "aliases": [
-    "Campaign against Price",
     "Campaign against Price in Arkansas and Missouri",
-    "Curtis' Campaign against Price in Missouri and Arkansas",
     "March in pursuit of Price through Arkansas and Missouri to Cape Girardeau, Mo",
     "March through Arkansas and Missouri in pursuit of Brite",
     "March through Arkansas and Missouri in pursuit of Price",
@@ -2407,7 +2399,8 @@
    "start": "1864-11-15",
    "end": "1864-12-21",
    "states": [
-    "GA"
+    "GA",
+    "SC"
    ],
    "parent_id": null,
    "kind": "campaign",
@@ -2502,7 +2495,8 @@
    "end": "1865-04-26",
    "states": [
     "SC",
-    "NC"
+    "NC",
+    "GA"
    ],
    "parent_id": null,
    "kind": "campaign",
@@ -2590,7 +2584,6 @@
     "E294cc68a57"
    ],
    "aliases": [
-    "Stoneman's Raid",
     "Stoneman's operations from East Tennessee into Southwestern Virginia and Western North Carolina"
    ]
   },
@@ -2608,6 +2601,7 @@
    "kind": "raid",
    "event_ids": [],
    "aliases": [
+    "Wilson's Raid from Chickasaw, Ala., to Macon, Ga.",
     "Wilson's Raid"
    ]
   },
@@ -2652,6 +2646,94 @@
    "event_ids": [],
    "aliases": [
     "Powder River Expedition"
+   ]
+  },
+  {
+   "campaign_id": "charleston-1864",
+   "name": "Operations against Charleston, 1864-1865",
+   "theater": "Lower Seaboard & Gulf",
+   "start": "1864-01-01",
+   "end": "1865-02-18",
+   "states": [
+    "SC"
+   ],
+   "parent_id": null,
+   "kind": "operations",
+   "event_ids": [
+    "E2359bd1ae8",
+    "E5f0aa8b5de",
+    "E7bc00d5837",
+    "E35881a3cf8",
+    "E54541ca802",
+    "Eb38993ce7d"
+   ],
+   "aliases": [
+    "Operations against Charleston from Morris and Folly Islands, S.C."
+   ]
+  },
+  {
+   "campaign_id": "shiloh-1862",
+   "name": "Shiloh Campaign (Expedition up the Tennessee River and Battle of Shiloh)",
+   "theater": "Western",
+   "start": "1862-03-01",
+   "end": "1862-04-08",
+   "states": [
+    "TN",
+    "MS"
+   ],
+   "parent_id": null,
+   "kind": "campaign",
+   "event_ids": [],
+   "aliases": [
+    "Shiloh Campaign"
+   ]
+  },
+  {
+   "campaign_id": "arkansas-post-1863",
+   "name": "Expedition against Arkansas Post (Fort Hindman)",
+   "theater": "Trans-Mississippi",
+   "start": "1863-01-03",
+   "end": "1863-01-11",
+   "states": [
+    "AR"
+   ],
+   "parent_id": null,
+   "kind": "expedition",
+   "event_ids": [],
+   "aliases": [
+    "Expedition against Arkansas Post"
+   ]
+  },
+  {
+   "campaign_id": "suffolk-1863",
+   "name": "Siege of Suffolk",
+   "theater": "Eastern",
+   "start": "1863-04-11",
+   "end": "1863-05-04",
+   "states": [
+    "VA"
+   ],
+   "parent_id": null,
+   "kind": "siege",
+   "event_ids": [],
+   "aliases": [
+    "Siege of Suffolk"
+   ]
+  },
+  {
+   "campaign_id": "rappahannock-1863",
+   "name": "Advance to the Line of the Rappahannock (Rappahannock Station and Kelly's Ford)",
+   "theater": "Eastern",
+   "start": "1863-11-07",
+   "end": "1863-11-08",
+   "states": [
+    "VA"
+   ],
+   "parent_id": null,
+   "kind": "operations",
+   "event_ids": [],
+   "aliases": [
+    "Advance to line of the Rappahannock"
    ]
   }
  ],

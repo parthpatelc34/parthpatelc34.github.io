@@ -1,0 +1,291 @@
+row_id,field,value,reason
+e672c7f1e418,drop,1,same engagement as state-table row a2aa150d5cd8 (Courtland July 25 1/3/80/84 (DYER2:p8)); narrative variant 3/21/80/104 would double count; table row kept as primary
+2b33c7ba5061,drop,1,"same engagement as state-table row bf38ed7d9d39 (Barton Station, Dickson's Station and Ca Oct. 20 1/3/-/4 (DYER2:p8)); narrative variant 1/4/-/4 would double count; table row kept as primary"
+b347e4486870,drop,1,"same engagement as state-table row cd2b93a60974 (Wilson's Raid on Macon, Ga. Mch. 22-Apr. 24 63/345/63/471 (DYER2:p9)); narrative variant 99/598/28/725 would double count; table row kept as primary"
+f9724ae376d8,drop,1,same engagement as state-table row c447618c8a1c (Mt. Pleasant Apr. 11 -/-/-/5 (DYER2:p9)); narrative variant -/5/-/- would double count; table row kept as primary
+cbae28c0d626,drop,1,same engagement as state-table row 82b34f4ddb0f (Near Helena Jan. 1 -/-/24/24 (DYER2:p10)); narrative variant -/-/27/27 would double count; table row kept as primary
+bb4a5d2db1de,drop,1,same engagement as state-table row dc59ccbf6e7d (Chalk Bluffs Apr. 1 4/1/15/20 (DYER2:p10)); narrative variant -/-/25/25 would double count; table row kept as primary
+c210c43b6454,drop,1,same engagement as state-table row 74cd57cc8517 (Little Rock Road Apr. 2 1/1/-/2 (DYER2:p10)); narrative variant 4/1/15/20 would double count; table row kept as primary
+9942e6897b8e,drop,1,same engagement as state-table row 39f43b9b5d7c (Prairie Grove Apr. 7 -/-/9/9 (DYER2:p12)); narrative variant 9/-/-/9 would double count; table row kept as primary
+23bc28468c48,drop,1,"same engagement as narrative row 133ef14d6a14 (Mark's Mills April 25 100/250/1100/1450 (DYER2:p408)); table figures 100/250/1000/1450 fail sum check/printed-total, narrative components sum to total; keep narrative"
+621f01f63e44,drop,1,same engagement as state-table row bc771d255c05 (Des Arc July 26 -/-/-/131 (DYER2:p12)); narrative variant -/5/-/5 would double count; table row kept as primary
+c0a9b9216e07,drop,1,same engagement as state-table row abfaa78cd769 (West Point July 28 2/-/10/12 (DYER2:p12)); narrative variant -/2/10/12 would double count; table row kept as primary
+6e24f534682d,drop,1,same engagement as state-table row 3dc754db350a (Owens River Valley Apr. 9 1/3/-/4 (DYER2:p13)); narrative variant 1/2/-/3 would double count; table row kept as primary
+0208924958c2,drop,1,same engagement as state-table row 4af1bae4d0ff (Fort Myers Feb. 20 5/1/-/6 (DYER2:p14)); narrative variant 5/-/1/6 would double count; table row kept as primary
+f54e8648ae3d,drop,1,"same engagement as narrative row cfa8cbc8bcee (Engagement, Ringgold Gap, Taylor's Ridge Nov. 27 65/367/-/432 (DYER2:p456)); table figures 65/267/-/432 fail sum check/printed-total, narrative components sum to total; keep narrative"
+ab6d8ffe961d,drop,1,same engagement as state-table row 3ef586d974cc (New Hope Church May 25 120/800/80/1000 (DYER2:p15)); narrative variant 130/800/80/1000 would double count; table row kept as primary
+293d60aaf9a0,drop,1,same engagement as state-table row 52239665df91 (Dallas May 26-June 1 240/1400/160/1800 (DYER2:p15)); narrative variant 340/1400/160/1800 would double count; table row kept as primary
+2ca3c87ab271,drop,1,same engagement as state-table row 18c062338f0d (Stoneman's Raid July 27-31 10/26/1239/1266 (DYER2:p15)); narrative variant 10/26/1229/1266 would double count; table row kept as primary
+ec30f6f53685,drop,1,same engagement as state-table row 6669bb7cbf5c (Jennie's Creek Jan. 7 3/-/1/4 (DYER2:p16)); narrative variant 3/1/-/4 would double count; table row kept as primary
+0df42b7d9b5c,drop,1,same engagement as state-table row eda4dfbfcc9f (Tompkinsville July 9 4/6/19/29 (DYER2:p17)); narrative variant 4/7/19/30 would double count; table row kept as primary
+b515efb3b933,drop,1,same engagement as state-table row d505d37588b3 (Augusta Sept. 27 9/15/96/120 (DYER2:p17)); narrative variant 9/15/96/115 would double count; table row kept as primary
+f2c7692a572c,drop,1,"same engagement as narrative row 791ce29e3df8 (Perryville Oct. 8 845/2851/515/4211 (DYER2:p523)); table figures 843/2851/515/4211 fail sum check/printed-total, narrative components sum to total; keep narrative"
+f38a74dcfda1,drop,1,same engagement as state-table row 0d7f4356dcf7 (Assault Port Hudson May 27 208/1545/157/1995 (DYER2:p19)); narrative variant 203/1545/157/1995 would double count; table row kept as primary
+ed527f6c69b2,drop,1,"same engagement as narrative row 02a11752e7d5 (Port Hudson June 14 203/1401/488/2092 (DYER2:p561)); table figures 203/1401/188/2092 fail sum check/printed-total, narrative components sum to total; keep narrative"
+7f3edb662bc3,drop,1,same engagement as state-table row 76eedc3e0001 (Vidalia Sept. 14 2/2/4/8 (DYER2:p19)); narrative variant 2/4/2/8 would double count; table row kept as primary
+786288276921,drop,1,same engagement as state-table row 4bbc2a3fbb7e (Williamsport July 14 2/5/-/7 (DYER2:p21)); narrative variant -/2/5/7 would double count; table row kept as primary
+f079b673c858,drop,1,"same engagement as narrative row 52cb21235cc4 (Battle of Corinth Oct. 3-4 355/1841/324/2520 (DYER2:p624)); table figures 355/1841/824/2520 fail sum check/printed-total, narrative components sum to total; keep narrative"
+c6712ccd2114,drop,1,same engagement as state-table row 88aec5a89981 (Perry's Ferry Apr. 19 5/12/1/18 (DYER2:p22)); narrative variant 5/12/1/13 would double count; table row kept as primary
+2cfe254d8101,drop,1,same engagement as state-table row a15fb30e6772 (Austin May 24 2/19/-/21 (DYER2:p23)); narrative variant 3/12/2/17 would double count; table row kept as primary
+99c477f108f8,drop,1,same engagement as state-table row d2e0cce4822c (Rodney Dec. 17-24 2/1/-/3 (DYER2:p24)); narrative variant 2/-/1/3 would double count; table row kept as primary
+ab0c6ce0705b,drop,1,same engagement as state-table row 0fe52333357a (Mt. Pleasant May 22 4/8/-/12 (DYER2:p24)); narrative variant 2/1/10/13 would double count; table row kept as primary
+f280cef4a5eb,drop,1,same engagement as state-table row b5d6a41c0354 (Franklin Creek Dec. 21-22 -/8/5/13 (DYER2:p24)); narrative variant 1/-/-/- would double count; table row kept as primary
+50296c6d35b7,drop,1,duplicate of state-table row 7690ab98b738 for same engagement (Camp Cole June 18 15/52/-/67 (DYER2:p25)); narrative line repeats identical figures
+ccec5361e1fd,drop,1,duplicate of state-table row c2352a31c1be for same engagement (Wentzville July 15-17 7/1/-/8 (DYER2:p25)); narrative line repeats identical figures
+0d19f269d5f1,drop,1,duplicate of state-table row 0195e5ac3784 for same engagement (Millsville July 16 7/1/-/8 (DYER2:p25)); narrative line repeats identical figures
+03b756b8956b,drop,1,duplicate of state-table row f3851df34304 for same engagement (Fulton July 17 1/15/-/16 (DYER2:p25)); narrative line repeats identical figures
+d73cea1094d3,drop,1,duplicate of state-table row a22c513bd052 for same engagement (Martinsburg July 17 1/1/-/2 (DYER2:p25)); narrative line repeats identical figures
+e20a9f999076,drop,1,duplicate of state-table row e7c9cc26bfa4 for same engagement (Harrisonville July 18 1/-/-/1 (DYER2:p25)); narrative line repeats identical figures
+e06605a7bae0,drop,1,same engagement as state-table row 40d0bb48a0a9 (Blue Mills July 24 1/12/-/13 (DYER2:p25)); narrative variant 1/-/-/1 would double count; table row kept as primary
+c6e9be49a5f9,drop,1,duplicate of state-table row 7f3e69ccffe6 for same engagement (Lane's Prairie July 26 -/3/-/3 (DYER2:p25)); narrative line repeats identical figures
+91e0420f0cae,drop,1,duplicate of state-table row 0499ae9accc7 for same engagement (Potosi Aug. 10 1/-/-/1 (DYER2:p25)); narrative line repeats identical figures
+a316d8ba6935,drop,1,same engagement as state-table row 5935d8734d78 (Brunswick Aug. 17 1/7/-/8 (DYER2:p25)); narrative variant 1/-/-/8 would double count; table row kept as primary
+4ae8142cf003,drop,1,duplicate of state-table row 9097d30904d6 for same engagement (Lookout Station Aug. 20 1/6/-/7 (DYER2:p25)); narrative line repeats identical figures
+744c3808230a,drop,1,duplicate of state-table row 86e7e55e571f for same engagement (Bennight's Mills Sept. 1 1/8/-/9 (DYER2:p25)); narrative line repeats identical figures
+74ea49e1cb41,drop,1,duplicate of state-table row 6a277e3cbd4c for same engagement (Dallas Sept. 2 2/-/-/2 (DYER2:p25)); narrative line repeats identical figures
+7ac8ced41c5b,drop,1,duplicate of state-table row 34f5e5bcc6da for same engagement (Booneville Sept. 13 1/4/-/5 (DYER2:p25)); narrative line repeats identical figures
+a7cf42d86bb4,drop,1,duplicate of state-table row 006d798140bc for same engagement (Blue Mills Landing Sept. 17 11/39/-/50 (DYER2:p25)); narrative line repeats identical figures
+25a68092a6e8,drop,1,duplicate of state-table row 892aad4b5dd6 for same engagement (Elliott's Mills Sept. 22 1/5/-/6 (DYER2:p25)); narrative line repeats identical figures
+2dcb66ea9494,drop,1,duplicate of state-table row 43ef76b4bfaf for same engagement (Cameron Oct. 12 1/4/-/5 (DYER2:p25)); narrative line repeats identical figures
+ffe1ec758328,drop,1,duplicate of state-table row 994d4c97403b for same engagement (Beckwith Farm Oct. 13 2/5/-/7 (DYER2:p25)); narrative line repeats identical figures
+058108ebf04d,drop,1,duplicate of state-table row 6815096e630e for same engagement (Big River Bridge Oct. 15 1/6/33/40 (DYER2:p25)); narrative line repeats identical figures
+632d9b1280a6,drop,1,duplicate of state-table row e040383a0e6c for same engagement (Big Hurricane Creek Oct. 19 2/14/-/16 (DYER2:p25)); narrative line repeats identical figures
+c8013c4b38a5,drop,1,duplicate of state-table row 78db01378a34 for same engagement (Spring Hill Oct. 27 -/7/-/7 (DYER2:p25)); narrative line repeats identical figures
+c3a69acf45e6,drop,1,"same engagement as narrative row 924d3e2b500e (Belmont Nov. 7 80/322/99/501 (DYER2:p693)); table figures 80/320/99/501 fail sum check/printed-total, narrative components sum to total; keep narrative"
+9ed7cb54570b,drop,1,duplicate of state-table row 6744adc93cd6 for same engagement (Little Blue Nov. 11 7/9/-/16 (DYER2:p26)); narrative line repeats identical figures
+403231b0d8b5,drop,1,duplicate of state-table row adfc52413880 for same engagement (Lancaster Nov. 24 1/2/-/3 (DYER2:p26)); narrative line repeats identical figures
+628f45e12b4b,drop,1,duplicate of state-table row 91411262bcb3 for same engagement (Black Walnut Creek Nov. 29 -/15/-/15 (DYER2:p26)); narrative line repeats identical figures
+69bd7dd731e1,drop,1,duplicate of state-table row c359855e4f39 for same engagement (Salem Dec. 3 4/8/-/12 (DYER2:p26)); narrative line repeats identical figures
+87f1c622ef66,drop,1,duplicate of state-table row a4cf15d85222 for same engagement (Bertrand Dec. 11 1/-/-/1 (DYER2:p26)); narrative line repeats identical figures
+8e08c7d71bfe,drop,1,same engagement as state-table row 9f2ea81effff (Hudson Dec. 21 -/5/-/5 (DYER2:p26)); narrative variant -/-/-/- would double count; table row kept as primary
+e70a8d3dae0e,drop,1,duplicate of state-table row ab1772e30746 for same engagement (Wadesburg Dec. 24 1/2/-/3 (DYER2:p26)); narrative line repeats identical figures
+1bdec743332d,drop,1,same engagement as state-table row 2a654fb3ef39 (Roan's Tan Yard Jan. 8 6/19/-/25 (DYER2:p26)); narrative variant 6/18/-/25 would double count; table row kept as primary
+35cb14ec6e88,drop,1,duplicate of state-table row 6157428a1fcd for same engagement (Keetsville Feb. 25 2/1/-/3 (DYER2:p26)); narrative line repeats identical figures
+7209f4b9bd99,drop,1,duplicate of state-table row 66ac18dfbc7c for same engagement (Mountain Grove Mch. 9 10/2/-/12 (DYER2:p26)); narrative line repeats identical figures
+c86a5867c9c6,drop,1,same engagement as state-table row 2b39ce35c3c5 (Lexington Mch. 10 1/1/-/2 (DYER2:p26)); narrative variant 1/4/-/5 would double count; table row kept as primary
+8e5d886c2094,drop,1,duplicate of state-table row e4ab9057d47b for same engagement (Leesville Mch. 19 -/4/-/4 (DYER2:p26)); narrative line repeats identical figures
+06a2528c4e33,drop,1,duplicate of state-table row 315e21b93c52 for same engagement (McKay's Farm Mch. 21 1/1/-/2 (DYER2:p26)); narrative line repeats identical figures
+3cbea3a79580,drop,1,duplicate of state-table row 7dd8783bbd9f for same engagement (Little Santa Fe Mch. 22 1/1/-/2 (DYER2:p26)); narrative line repeats identical figures
+f7b43d847a23,drop,1,duplicate of state-table row 06133213eb34 for same engagement (Carthage Mch. 23 -/1/-/1 (DYER2:p26)); narrative line repeats identical figures
+b1328f1c6b73,drop,1,duplicate of state-table row b725cc35b813 for same engagement (Post Oak Mch. 26 2/7/-/9 (DYER2:p26)); narrative line repeats identical figures
+8b7e58340731,drop,1,duplicate of state-table row 0b636036b1fd for same engagement (Humansville Mch. 26 2/4/-/6 (DYER2:p26)); narrative line repeats identical figures
+8362b9a1e194,drop,1,duplicate of state-table row 00e5d7a6d0a8 for same engagement (Clinton Mch. 30 -/1/-/1 (DYER2:p26)); narrative line repeats identical figures
+0a185775be03,drop,1,duplicate of state-table row 75441f6a0157 for same engagement (Pink Hill Mch. 31 -/3/-/3 (DYER2:p26)); narrative line repeats identical figures
+3c06483d1010,drop,1,duplicate of state-table row 63203e0b6aff for same engagement (Walkersville Apr. 2 2/6/-/8 (DYER2:p26)); narrative line repeats identical figures
+b685ec8c55ff,drop,1,duplicate of state-table row ee5a5716f05f for same engagement (Medicine Creek Apr. 8 1/2/-/3 (DYER2:p26)); narrative line repeats identical figures
+dab3833c6631,drop,1,same engagement as state-table row 4844c3b9cf88 (Jackson Apr. 9 -/1/-/1 (DYER2:p26)); narrative variant 1/-/-/1 would double count; table row kept as primary
+a515b854262e,drop,1,duplicate of state-table row 5085cf67c27d for same engagement (Neosho Apr. 26 3/3/-/6 (DYER2:p26)); narrative line repeats identical figures
+4c8922bee358,drop,1,duplicate of state-table row 9902e1e18c16 for same engagement (Butler May 15 3/1/-/4 (DYER2:p26)); narrative line repeats identical figures
+8f8c5f75286b,drop,1,duplicate of state-table row 2e38b9661b64 for same engagement (Florida May 22 -/2/-/2 (DYER2:p26)); narrative line repeats identical figures
+06e9c54162bc,drop,1,duplicate of state-table row 57382ea4334a for same engagement (Monaghan Springs May 27 3/2/-/5 (DYER2:p26)); narrative line repeats identical figures
+bb90c6944571,drop,1,duplicate of state-table row b25e3314f1fe for same engagement (Near Cassville June 11 1/2/1/4 (DYER2:p26)); narrative line repeats identical figures
+02210d168a2b,drop,1,duplicate of state-table row 3475ba385b55 for same engagement (Warrensburg June 17 2/2/-/4 (DYER2:p27)); narrative line repeats identical figures
+c26f2752a471,drop,1,duplicate of state-table row c7ce18153c53 for same engagement (Near Newark July 7 -/2/-/2 (DYER2:p27)); narrative line repeats identical figures
+1dc3ef59aa55,drop,1,duplicate of state-table row e71399bd200d for same engagement (Black Run July 8 1/3/-/4 (DYER2:p27)); narrative line repeats identical figures
+806c6989c9bf,drop,1,duplicate of state-table row 80f426c188f9 for same engagement (Clinton July 9 1/2/-/3 (DYER2:p27)); narrative line repeats identical figures
+147e8dbc59ac,drop,1,duplicate of state-table row d9df16d80b38 for same engagement (Greenville July 20 4/5/-/9 (DYER2:p27)); narrative line repeats identical figures
+7678197a7cb1,drop,1,duplicate of state-table row 575f1aa1a35a for same engagement (Florida July 22 -/22/-/22 (DYER2:p27)); narrative line repeats identical figures
+3ef0c8cb3465,drop,1,duplicate of state-table row d79f7789ea9d for same engagement (Blackwater July 23 -/2/-/2 (DYER2:p27)); narrative line repeats identical figures
+39e73c3dabb9,drop,1,duplicate of state-table row bf45bfe0be86 for same engagement (Boles' Farm July 23 1/9/-/10 (DYER2:p27)); narrative line repeats identical figures
+8982dc255af2,drop,1,duplicate of state-table row 6ff5658d5c43 for same engagement (Santa Fe July 24-25 2/13/-/15 (DYER2:p27)); narrative line repeats identical figures
+b89810956457,drop,1,same engagement as state-table row 07acd352768b (Greenville July 26 2/5/-/7 (DYER2:p27)); narrative variant 2/6/-/7 would double count; table row kept as primary
+e9748e9d48cb,drop,1,duplicate of state-table row eb340120af80 for same engagement (Newark Aug. 1 4/4/60/68 (DYER2:p27)); narrative line repeats identical figures
+4ae8ae9a3366,drop,1,duplicate of state-table row 8887219de6dc for same engagement (Clear Creek Aug. 2 5/14/-/19 (DYER2:p27)); narrative line repeats identical figures
+cfeffa3bc0ab,drop,1,duplicate of state-table row 8dc39fb87db2 for same engagement (Ozark Aug. 2 -/2/-/2 (DYER2:p27)); narrative line repeats identical figures
+cfbcfb45a9c8,drop,1,duplicate of state-table row 904970652751 for same engagement (Chariton Bridge Aug. 3 -/2/-/2 (DYER2:p27)); narrative line repeats identical figures
+70b398444ca4,drop,1,duplicate of state-table row 3eaabd43a24b for same engagement (Cravensville Aug. 5 -/5/-/5 (DYER2:p27)); narrative line repeats identical figures
+fd4d732bd97c,drop,1,duplicate of state-table row 9e60f39ec42a for same engagement (Mussel Shoals Aug. 13 -/-/-/100 (DYER2:p27)); narrative line repeats identical figures
+c120e7feedea,drop,1,same engagement as state-table row 8158d46456af (Hickory Grove Sept. 19 1/2/-/3 (DYER2:p27)); narrative variant 1/-/2/3 would double count; table row kept as primary
+690145ce4e9d,drop,1,same engagement as state-table row 7e2dc0d049a5 (Hazel Bottom Oct. 14 1/2/-/3 (DYER2:p28)); narrative variant 1/-/2/3 would double count; table row kept as primary
+6e61a5914fd1,drop,1,same engagement as state-table row 437ec4404481 (Blue Springs Mch. 22 9/5/-/14 (DYER2:p28)); narrative variant 9/-/5/14 would double count; table row kept as primary
+9d1576caf42d,drop,1,same engagement as state-table row e689bf349992 (Scout from Newtonia May 16-18 6/2/-/8 (DYER2:p28)); narrative variant 4/2/-/6 would double count; table row kept as primary
+a74abf4dbef4,drop,1,same engagement as state-table row 38ec54b6311a (Quincy Sept. 4 2/-/-/2 (DYER2:p29)); narrative variant 2/4/-/6 would double count; table row kept as primary
+efdb30793a85,drop,1,same engagement as state-table row 8003a9b9c089 (Columbia June 17 -/2/-/2 (DYER2:p29)); narrative variant 2/-/-/2 would double count; table row kept as primary
+63fab4b85754,drop,1,same engagement as state-table row a4c6f52ca3df (Platte City July 3 -/2/-/2 (DYER2:p29)); narrative variant -/-/-/- would double count; table row kept as primary
+61563204b1c6,drop,1,same engagement as state-table row a79c95b351e5 (Warder's Church July 10 -/1/1/2 (DYER2:p29)); narrative variant -/1/-/1 would double count; table row kept as primary
+b39854efa464,drop,1,"same engagement as narrative row 4e5fd846849a (Engagement, Fort Davidson, Pilot Knob Sept. 26 28/56/100/184 (DYER2:p721)); table figures 28/56/100/174 fail sum check/printed-total, narrative components sum to total; keep narrative"
+cee6ec7a6a73,drop,1,same engagement as state-table row b9ecd2c948e9 (Glasgow Oct. 15 11/32/469/512 (DYER2:p30)); narrative variant 11/52/469/512 would double count; table row kept as primary
+dcf5a55003c5,drop,1,same engagement as state-table row 81e914d9d71f (Roanoke Island Feb. 8 37/214/13/264 (DYER2:p30)); narrative variant 37/214/18/264 would double count; table row kept as primary
+a94782043487,drop,1,same engagement as state-table row 241aa2fcc0eb (New Berne Feb. 27 1/2/-/3 (DYER2:p31)); narrative variant -/1/2/3 would double count; table row kept as primary
+0c4170695921,drop,1,same engagement as state-table row cd2d864781ce (Half Moon Batty Jan. 19 1/3/2/6 (DYER2:p31)); narrative variant -/12/-/12 would double count; table row kept as primary
+e4d92aa81b18,drop,1,same engagement as state-table row 426047fa870c (Near Nashville Mch. 9 2/-/-/2 (DYER2:p33)); narrative variant 2/2/-/4 would double count; table row kept as primary
+8c19450b941a,drop,1,same engagement as state-table row 5ceaba864eb4 (Clarksville Aug. la -/-/-/320 (DYER2:p34)); narrative variant -/-/-/200 would double count; table row kept as primary
+f05e3e8c65df,drop,1,same engagement as state-table row e151a46228ab (Salem Cemetery Dec. 19 1/5/6/12 (DYER2:p34)); narrative variant 2/4/-/6 would double count; table row kept as primary
+1fad667a0f2b,drop,1,"duplicate of state-table row 8f116960076e for same engagement (Carter's Raid Dec. 20-Jan. 5, '63 2/4/19/25 (DYER2:p34)); narrative line repeats identical figures"
+ad404a14ad8a,drop,1,duplicate of state-table row 773b8e55e268 for same engagement (Union City. Dec. 21 -/-/-/94 (DYER2:p34)); narrative line repeats identical figures
+992d1d53acc9,drop,1,duplicate of state-table row 1d478b22248c for same engagement (Prim's Blacksmith Shop Dec. 25 1/2/-/3 (DYER2:p34)); narrative line repeats identical figures
+fdf641647a84,drop,1,duplicate of state-table row f90d59b9bcc1 for same engagement (Moscow Feb. 9 -/2/-/2 (DYER2:p35)); narrative line repeats identical figures
+99f3956e64a9,drop,1,duplicate of state-table row dfe4549f41ee for same engagement (Near Auburn Feb. 15 -/1/1/2 (DYER2:p35)); narrative line repeats identical figures
+97faf377c8f0,drop,1,duplicate of state-table row 4aac0e937e31 for same engagement (Near Nolensville Feb. 15 -/2/-/2 (DYER2:p35)); narrative line repeats identical figures
+693762c63f5b,drop,1,same engagement as state-table row b134077fc956 (Brentwood Mch. 25 -/3/748/751 (DYER2:p35)); narrative variant -/13/348/751 would double count; table row kept as primary
+5ea46bedf637,drop,1,duplicate of state-table row 39a81bfc56ec for same engagement (Woodbury Pike Mch. 27 -/-/11/11 (DYER2:p35)); narrative line repeats identical figures
+5f7cd03c7abd,drop,1,duplicate of state-table row cae9dd2b237e for same engagement (Somerville and Belmont. Mch. 28 13/38/1/52 (DYER2:p35)); narrative line repeats identical figures
+2c3bd7b38dd8,drop,1,duplicate of state-table row f114767e7c81 for same engagement (Nonconnah Creek Apr. 4 -/2/2/4 (DYER2:p35)); narrative line repeats identical figures
+a63d90b58da9,drop,1,duplicate of state-table row b0ed06fc22e5 for same engagement (Antioch Station Apr. 10 9/10/-/19 (DYER2:p35)); narrative line repeats identical figures
+3fc2ebad203e,drop,1,same engagement as state-table row 7f981a968a24 (College Grove Apr. 26 -/1/-/1 (DYER2:p35)); narrative variant 1/-/-/1 would double count; table row kept as primary
+4a69e95c6180,drop,1,duplicate of state-table row aa3dcd183706 for same engagement (Rover May 5 -/2/-/2 (DYER2:p35)); narrative line repeats identical figures
+8989df1934d1,drop,1,duplicate of state-table row 09d37564e730 for same engagement (Lafayette May ll 1/2/4/7 (DYER2:p35)); narrative line repeats identical figures
+9f15ac334be7,drop,1,duplicate of state-table row 9c2c33c9ebf3 for same engagement (Bradyville Pike May 17 -/5/-/5 (DYER2:p35)); narrative line repeats identical figures
+4a773c99d198,drop,1,duplicate of state-table row 1d20db5d7f2e for same engagement (Yellow Creek May 22 -/3/-/3 (DYER2:p36)); narrative line repeats identical figures
+9e87e522a051,drop,1,duplicate of state-table row f3c25f65450d for same engagement (Union City July 10 2/8/90/100 (DYER2:p36)); narrative line repeats identical figures
+04e7499d2b1e,drop,1,same engagement as state-table row 8b183f4d1d2f (Denmark Aug. 3 -/1/2/3 (DYER2:p36)); narrative variant 1/-/2/3 would double count; table row kept as primary
+67fc0ea6b40a,drop,1,duplicate of state-table row 82da3de7b761 for same engagement (Llmestone Station Sept. 8 12/20/240/272 (DYER2:p36)); narrative line repeats identical figures
+2b31802cbe30,drop,1,duplicate of state-table row 4f78f20e1099 for same engagement (Johnson's Depot Sept. 22 -/2/-/2 (DYER2:p36)); narrative line repeats identical figures
+c9fc2659ed0f,drop,1,duplicate of state-table row 89d45e4d6b24 for same engagement (Stone's River R. R. Bdge Oct. 4 -/6/44/50 (DYER2:p36)); narrative line repeats identical figures
+58b97ae84e4a,drop,1,duplicate of state-table row ad540dc57fba for same engagement (Sugar Creek Oct. 9 -/2/-/2 (DYER2:p36)); narrative line repeats identical figures
+a61dee313b82,drop,1,duplicate of state-table row ad027341fe08 for same engagement (Blountsville Oct. 13 -/6/-/6 (DYER2:p36)); narrative line repeats identical figures
+ff5293135540,drop,1,duplicate of state-table row f866460ba8fe for same engagement (Philadelphia Oct. 25-26 3/-/-/3 (DYER2:p36)); narrative line repeats identical figures
+1c87ee011671,drop,1,duplicate of state-table row 4381f18c2267 for same engagement (Centreville Oct. 29 -/8/-/8 (DYER2:p36)); narrative line repeats identical figures
+66a2e406bafb,drop,1,duplicate of state-table row 6ddffecc00e2 for same engagement (Lawrenceburg Nov. 3 -/3/-/3 (DYER2:p36)); narrative line repeats identical figures
+653bbc1bc6e9,drop,1,same engagement as state-table row 5dc4a576878c (Huff's Ferry Nov. 14 6/55/59/120 (DYER2:p37)); narrative variant 10/42/60/112 would double count; table row kept as primary
+dd90456a0f14,drop,1,same engagement as state-table row f268f092dbac (Union City Mch. 24 1/-/450/451 (DYER2:p38)); narrative variant -/1/450/451 would double count; table row kept as primary
+2527a3a94343,drop,1,same engagement as state-table row 2e28e91d2f5c (Pine Bluff Aug. 20 8/-/-/8 (DYER2:p38)); narrative variant 8/-/2/10 would double count; table row kept as primary
+790f98a27e0f,drop,1,"same engagement as narrative row f7061de9ea37 (Engagement, Memphis (with Forest) Aug. 21 15/65/116/196 (DYER2:p868)); table figures 15/105/116/236 fail sum check/printed-total, narrative components sum to total; keep narrative"
+63f913e23447,drop,1,same engagement as state-table row 5ca86484ab13 (Bull's Gap and Morristown Nov. 11-13 13/36/200/249 (DYER2:p38)); narrative variant 13/36/200/248 would double count; table row kept as primary
+1cd18a7726bc,drop,1,same engagement as state-table row 88a5b959bf6d (Block House 2 Dec. 2-3 -/-/-/100 (DYER2:p38)); narrative variant -/-/-/- would double count; table row kept as primary
+853837f4abdf,drop,1,"same engagement as narrative row 222e4a812a5f (Affair on Neuces River, near Fort Clarke Aug. 10 2/18/2/22 (DYER2:p881)); table figures 2/18/-/20 fail sum check/printed-total, narrative components sum to total; keep narrative"
+70b313c42d4a,drop,1,same engagement as state-table row 764c3ebc003c (Bull Run July 21 470/1071/1793/3334 (DYER2:p39)); narrative variant 470/1071/1792/3334 would double count; table row kept as primary
+c1e21068bd72,drop,1,same engagement as state-table row c1e576acabc1 (Little River Turnpike Oct. 15 1/2/-/3 (DYER2:p40)); narrative variant 1/-/2/3 would double count; table row kept as primary
+7cd81b1683d2,drop,1,same engagement as state-table row a224c5673c24 (Strasburg and Stanton Road June 1-2 2/11/-/13 (DYER2:p41)); narrative variant -/2/11/13 would double count; table row kept as primary
+baacdc598250,drop,1,same engagement as state-table row c9406bf7390c (Malvern Hill July 1 397/2092/725/3214 (DYER2:p41)); narrative variant 397/2092/725/3274 would double count; table row kept as primary
+e95c83dec77c,drop,1,same engagement as state-table row f97046bf33dd (Haymarket Oct. 18 1/6/16/23 (DYER2:p41)); narrative variant 1/6/23/30 would double count; table row kept as primary
+c7f3f1d9f893,drop,1,same engagement as state-table row 3acbfc92f960 (Lovettsville Oct. 21 1/2/-/3 (DYER2:p41)); narrative variant 1/4/-/5 would double count; table row kept as primary
+342ea9c68c4e,drop,1,same engagement as state-table row 63c6078aa35f (Snicker's Gap Nov. 2 6/25/-/31 (DYER2:p42)); narrative variant -/16/-/16 would double count; table row kept as primary
+6a61668fec86,drop,1,same engagement as state-table row 9ba572783cee (Fredericksburg Dec. 12-15 1284/9600/1769/12653 (DYER2:p42)); narrative variant 1284/9600/7769/12653 would double count; table row kept as primary
+d4e994c2aa58,drop,1,same engagement as state-table row db64fb36fffb (Fairfax Court House Mch. 9 -/-/-/82 (DYER2:p42)); narrative variant -/-/-/32 would double count; table row kept as primary
+2a907cdd3732,drop,1,same engagement as state-table row 6c3583af4fad (Maryes Heights and Salem Heights May 3-4 493/2710/1497/4700 (DYER2:p43)); narrative variant -/-/-/- would double count; table row kept as primary
+6641212b84bb,drop,1,same engagement as state-table row a5ad52cda057 (Snicker's Gap July 17 4/-/-/4 (DYER2:p43)); narrative variant -/-/4/4 would double count; table row kept as primary
+423c24d03fad,drop,1,same engagement as state-table row de25cfc7cdee (Morton's Ford Nov. 26 -/1/-/1 (DYER2:p45)); narrative variant 1/-/-/- would double count; table row kept as primary
+7651f61b1518,drop,1,same engagement as state-table row e4d13f5f3794 (Tunstall Station Mch. 3 -/-/-/30 (DYER2:p45)); narrative variant -/-/30/- would double count; table row kept as primary
+4fd10b67c91e,drop,1,same engagement as state-table row 24c36174168d (Totopotomoy May 28-31 101/578/52/731 (DYER2:p46)); narrative variant 101/578/52/671 would double count; table row kept as primary
+6869e5812ad5,drop,1,same engagement as state-table row e79bb3ed24be (Cold Harbor June 1-12 1905/10570/2456/14931 (DYER2:p46)); narrative variant 1905/10570/2466/14931 would double count; table row kept as primary
+a0125d2e1e63,drop,1,same engagement as state-table row 451d00a7a722 (Lee's Mills July 30 2/11/13/26 (DYER2:p47)); narrative variant 2/11/-/13 would double count; table row kept as primary
+f44d20724530,drop,1,"same engagement as narrative row 8f883c0221dd (of Opequan, Winchester Sept. 19 697/3983/338/5018 (DYER2:p1053)); table figures 697/3982/338/5017 fail sum check/printed-total, narrative components sum to total; keep narrative"
+76cd92b1de8a,drop,1,same engagement as state-table row b00ad4a5db47 (Marion Dec. 16 -/-/-/58 (DYER2:p48)); narrative variant -/58/-/- would double count; table row kept as primary
+774804d00a25,drop,1,same engagement as state-table row b0836584872f (Hawk's Nest Aug. 20 3/-/-/3 (DYER2:p50)); narrative variant -/3/-/3 would double count; table row kept as primary
+de094b14869d,drop,1,same engagement as state-table row a0cf014c2583 (Charlestown Oct. 16-17 1/3/-/4 (DYER2:p50)); narrative variant 1/8/-/9 would double count; table row kept as primary
+5dda049fa2e6,drop,1,same engagement as state-table row f58deff51929 (Fayetteville June 3 1/-/3/4 (DYER2:p51)); narrative variant -/1/3/4 would double count; table row kept as primary
+e9639c2b1429,drop,1,same engagement as state-table row 39d1723bd00e (Moorefield Sept. 11 -/15/125/140 (DYER2:p51)); narrative variant -/15/135/150 would double count; table row kept as primary
+bc0466ed865e,drop,1,same engagement as state-table row da5d7c961c68 (Charlestown and Kablestown Mch. 10 4/5/4/13 (DYER2:p51)); narrative variant 4/15/4/23 would double count; table row kept as primary
+49782d52ca41,drop,1,same engagement as state-table row 3146bac1dc7c (Panther Gap June 4 -/-/-/28 (DYER2:p51)); narrative variant -/-/-/25 would double count; table row kept as primary
+a851c0ca251f,drop,1,same engagement as state-table row 0057b4aa3270 (Charlestown and Duffield Station June 29 -/-/-/38 (DYER2:p51)); narrative variant -/-/-/58 would double count; table row kept as primary
+2e7e2e6de5c1,drop,1,same engagement as state-table row 376133027b58 (Darkesville Sept. 2 -/-/-/60 (DYER2:p52)); narrative variant -/-/-/50 would double count; table row kept as primary
+6d033e221b9d,drop,1,"same engagement as state-table row 6aa8aa830fe7 (Old Fort Wayne, I. T Oct. 22 5/14/-/19 (DYER2:p52)); narrative variant 5/9/-/14 would double count; table row kept as primary"
+aca5dda78edc,drop,1,"same engagement as state-table row ce4af671c515 (Pueblo Colorado, N.M Aug. 18 2/3/-/5 (DYER2:p53)); narrative variant 2/2/-/5 would double count; table row kept as primary"
+1fd7686d7ec3,drop,1,"same engagement as state-table row 08265a62e216 (Orleans, Ind June 17 3/12/-/15 (DYER2:p53)); narrative variant -/3/12/15 would double count; table row kept as primary"
+de82fdae6f6d,event_id,E4ab5b77060,"narrative ""At Fort Blakely, April 9, 116/655/4/775"" (DYER2:p365) is Fort Blakely, not Siege Spanish Fort; relink to Fort Blakely event"
+fbf2a90b7279,drop,1,Fort Blakely table row 116/685/4 agg 775 fails sum (OCR 685); duplicate of relinked narrative de82fdae6f6d 116/655/4/775 which sums (DYER2:p365)
+7786bd1c606a,event_id,,"MO table/narrative ""Clear Creek, Aug. 19"" (DYER2:p27,p702) is Clear Creek, Mo. (index lists separate Mo. skirmish Aug. 19, 1862); wrongly linked to Clear Creek, Ark.; no Mo. event exists"
+62d8fe5dc979,event_id,E30b249ecd1,"GA table ""Cassville May 18-19"" (DYER2:p15,p465) linked to Harris Farm, Va.; relink to Pursuit to Cassville GA 1864-05-18/19"
+0a6c3f0fcf30,drop,1,"MD table ""Crampton's Pass Sept. 14"" 113/418/2/533 (DYER2:p21) wrongly on South Mountain; identical figures already on Crampton's Gap event E6b5f5645e8 (row 60cd78232826)"
+d0d56f6aa264,drop,1,"MD table ""Sharpsburg Sept. 19"" 71/161/131/363 (DYER2:p21) is Shepherdstown Ford; identical figures already on Shepherdstown Ford event Ec2e4c7bed8 (row 67812243edc4, DYER2:p50); wrongly linked to Williamsport"
+194899b4f38e,drop,1,"narrative ""Action, Shepherdstown Ford"" 71/161/131/363 (DYER2:p1103) duplicates Shepherdstown Ford Sept. 19 row 67812243edc4 (Ec2e4c7bed8); Sept. 20 entry says loss included in Sept. 19"
+ebfdebec8970,drop,1,"cross-reference note ""Union loss included in Catoctin Creek, June 17"" (no figures)"
+aa97301303f8,event_id,E6a480d07dc,"MS table ""Port Gibson May 1"" 131/719/25/875 (DYER2:p22) linked to Chancellorsville; relink to Battle of Port Gibson event"
+e1c97fb8586a,drop,1,narrative Port Gibson 181/719/25/875 (DYER2:p631) fails sum (OCR 181 for 131); duplicate of table row aa97301303f8 (relinked to Port Gibson); also wrongly linked to Chancellorsville
+a49783fb9300,drop,1,"combined narrative ""Union loss May 19 ... 502/2550/147 Total 3199"" (DYER2:p635-636) mis-parsed onto May 19 assault; May 19 (340b8a892b13) and May 22 (340ca3583396) table rows already carry the figures"
+704308f41838,drop,1,"table ""Munfordsville Sept. 14-17"" 15/57/4076/4148 (DYER2:p17) belongs to siege; identical figures already on Siege at Munfordsville Eae8142c0a0 (row 56cc6138f4bb); wrongly on Sept. 22 event"
+bbc80cfec0b8,drop,1,"narrative ""Union loss, wounded."" with no figures; table row 52267c17d030 carries Fox Creek loss"
+509c729ee14b,event_id,E949a2912e5,"table ""Tunnel Hill, Buzzard's Roost Gap and Rocky Faced Ridge Feb. 23-27"" 43/267/35/345 (DYER2:p15) relinked from Feb. 23 Tunnel Hill skirmish to the combined Feb. 23-25 operations event"
+cb7bfff0b2d4,drop,1,"table sub-line ""North Anna River May 22-27"" 186/942/165/1293 (DYER2:p46) duplicates row 5ff51ac6f38d on Operations at North Anna River Ed5221a6a61; not the combined North Anna-Totopotomoy total"
+8803ea57d66c,drop,1,"narrative Totopotomoy line ""(Hanover C.H. and Ashland included) 101/518/52/671"" (DYER2:p1030) mis-linked to Old Church; Totopotomoy event E2619c2f45b already holds these figures"
+9b2931ecbb59,drop,1,"cross-reference note ""Loss included in Fort Gibson, May 25"" (no figures)"
+2528fa149280,drop,1,"cross-reference note ""Union loss included in Ninevah, Nov. 12"" (no figures)"
+d60eae55f397,drop,1,"cross-reference note ""Union losses included in Glorietta, March 28"" (no figures)"
+a69d9294907a,drop,1,"""Total union loss from the Rapidan to the James..."" 105792 (DYER2:p1037) duplicates Rapidan campaign event_losses row 0807bd8ecb14 (DYER2:p46)"
+9c30d7c54a5f,drop,1,"fragment ""5 pieces captured after 27 Officers and men ... killed and disabled"" with no loss figures (DYER3:p795)"
+c316fde56167,drop,1,"page-break fragment of 51st Indiana loss sentence (DYER3:p408 ""1 Officer and 55 Enlisted men killed and mortally""); completed in f9e7ceb887bf"
+f9e7ceb887bf,killed,56,51st Indiana sentence continued from p408: 1 Officer and 55 Enlisted killed (56) + 208 disease = Total 264
+55f7119c0863,drop,1,page-break fragment of 4th Maryland loss sentence (DYER3:p679); complete row b5934919569f has 35/73/108
+2b665b2c83b9,drop,1,"""Lost River Gap May 10."" is a service clause, not a loss statement (DYER3:p1605)"
+fb3a43734f84,drop,1,"sentence 2/35 killed, 4/111 disease, Total 152 (DYER3:p860) is the 9th Minnesota (follows 8th header text, precedes 11th); duplicate of 9th Minnesota row 97bea224d2ae"
+6af710ae88be,unit_id,U6a4d131db1,"loss sentence 3/90 killed, Total 162 (DYER3:p1183) closes the regiment transferred to 82nd NY (34th NY); matches 34th NY units.losses killed 93; not 13th NY Cav placeholder"
+fe452e1aa9c1,unit_id,Uc20511d39d,"loss sentence 11/140 killed, Total 333 (DYER3:p1281) closes the 120th NY (precedes 121st header); matches 120th NY killed 151"
+d4d19d67f181,unit_id,Ue7ae622a78,"loss sentence 15/112 killed, Total 240 (DYER3:p1283) closes regiment preceding 126th header (vets to 4th NY HA = 125th NY); matches 125th NY killed 127"
+1b391b62c2b1,drop,1,"'other' row is a cross-reference/note with no figures: ""Captured at Shiloh, Tenn"""
+7a0384520c2e,drop,1,"'other' row is a cross-reference/note with no figures: ""To Captured at Shiloh, Tenn"""
+8e2fbfc76447,drop,1,"'other' row is a cross-reference/note with no figures: ""Losses included in operations against Kenesaw Mountain, June 10-July 2"""
+a979a8f3bf80,drop,1,"'other' row is a cross-reference/note with no figures: ""Losses included in battle of Atlanta, July 22"""
+3615f1c0a5fe,drop,1,"'other' row is a cross-reference/note with no figures: ""Union loss included in raid Aug. 16-22"""
+daa63a2383f1,drop,1,"'other' row is a cross-reference/note with no figures: ""Union loss included in raid Aug. 16-22"""
+288e822201e5,drop,1,"'other' row is a cross-reference/note with no figures: ""Union loss included in raid Aug 16-22"""
+76f15d761ba6,drop,1,"'other' row is a cross-reference/note with no figures: ""Union loss included in raid Aug 16-22"""
+e7f357d2b0b6,drop,1,"'other' row is a cross-reference/note with no figures: ""Union loss included in raid Aug. 16-22"""
+71f73c5f765e,drop,1,"'other' row is a cross-reference/note with no figures: ""Union loss included in Cow Creek, Nov. 14"""
+a359e36e789b,drop,1,"'other' row is a cross-reference/note with no figures: ""Loss included in Oct. 21-23."""
+c08c69a07798,drop,1,"'other' row is a cross-reference/note with no figures: ""Losses included in Oct. 21-23."""
+a90499a9e173,drop,1,"'other' row is a cross-reference/note with no figures: ""Union loss included in Newport Barracks, Feb. 2."""
+60fe20b17718,drop,1,"'other' row is a cross-reference/note with no figures: ""Union loss included in Newport Barracks, Feb. 2."""
+1d031fef5638,drop,1,"'other' row is a cross-reference/note with no figures: ""Union loss included in June 18."""
+777cbe3f9280,drop,1,"'other' row is a cross-reference/note with no figures: ""Union loss included in Orange C. H. Sept. 22."""
+7e8090c34047,drop,1,"'other' row is a cross-reference/note with no figures: ""Losses included in White Oak Road, March 31."""
+364233e5150d,drop,1,"'other' row is a cross-reference/note with no figures: ""Losses included in White Oak Road, March 31."""
+3cb92b06cb05,drop,1,"'other' row is a cross-reference/note with no figures: ""See engagement White Oak Road, March 31."""
+f0c21fcacc8e,drop,1,"'other' row is a cross-reference/note with no figures: ""Union loss Ineluded in Fayetteville, Sept. 10."""
+7944b085db4b,drop,1,"'other' row is a cross-reference/note with no figures: ""Loss included in Shepherdstown Ford, Sept. 19."""
+3f5748038aa3,drop,1,"Tunnel Hill, Buzzard's Roost Gap and Rocky Faced Ridge Feb. 23-25 1864 43/267/35/345 (DYER2:p457) was linked to the Feb. 23 skirmish Eea7b744466; same loss statement as 509c729ee14b (Feb. 23-27, 345, DYER2:p15) already on the right event E949a2912e5; would double count"
+add91ca8c0e4,drop,1,"'Sharpsburg, Shepherdstown and Blackford's Ford' Sept. 19 1862 71/161/131/363 (DYER2:p590) was linked to Williamsport skirmish Ed517e0ccde; same figures as 67812243edc4 (Shepherdstown Ford Sept. 19, 363, DYER2:p50) already on Ec2e4c7bed8; would double count"
+a32e1a6e6046,drop,1,"Campaign from the Rapidan to the James: narrative copy (DYER2:p1013) of the same statement as table row 4d1b345d739a (DYER2:p46); carries Dyer's misprinted 38,339 wounded / 54,926 total where the editor's actual total is 34,926; table row kept"
+cc96005707cd,drop,1,"Great Falls July 7 1861: narrative variant 'Loss, 2 killed' (DYER2:p587) of the state-table row 7cbf802da689 (2 wounded, total 2, DYER2:p21); table row kept as primary; would double count"
+52a7cc465c7d,drop,1,"Green River Bridge July 4 1863 (DYER3:p838): '50 killed and 200 wounded' is the loss inflicted on Morgan's command, not a Union loss (Union loss 6/23/29 is row 6fee5b928903, DYER2:p17)"
+f5ad800b7370,event_id,,"'Skirmish, Clear Creek' Aug. 19 1862, 2nd Illinois Cavalry, 2 wounded is in the Missouri list (DYER2:p702), not the Arkansas Clear Creek E1ab9b33c1c (row df18fa2126b1); no Missouri Clear Creek event of Aug. 19 exists (Ee414125ff1 is Aug. 2), so unlinked"
+52763b2d7b8c,event_id,,"Skirmish near Middleburg June 17-18 1863 (Union loss incl. June 17: 4/29/237/270, DYER2:p988) was linked to the June 19 Middleburg event Ebd253855b2, which has its own row f1604ab44de8 (99); no June 17-18 Middleburg event exists, so unlinked"
+f32a4f16fc63,wounded,,"Annandale Church Dec. 2 1861: raw joins two Union loss statements (1st Pa. Cav. '2 wounded' + 1st N.Y. Cav./45th N.Y. '1 killed, 14 missing. Total, 15'); the table (DYER2:p40) gives 1/-/14/15, so the row keeps that statement and the sum matches"
+aee99608024d,aggregate,6110,Kenesaw Mountain June 10-July 2: [Actual total--Ed.] 6110 (DYER2:p15) = 1068+3484+1558; printed 5300 is Dyer's misprint
+1912d7cf9361,aggregate,1599,Peach Tree Creek July 19-20: [Actual total--Ed.] 1599 (DYER2:p15) = 310+1110+179; printed 2200 is Dyer's misprint
+18c062338f0d,aggregate,1275,Stoneman's Raid July 27-31: [Actual total--Ed.] 1275 (DYER2:p15) = 10+26+1239
+0d7f4356dcf7,aggregate,1910,Assault on Port Hudson May 27: [Actual total--Ed.] 1910 (DYER2:p19) = 208+1545+157
+6396e5caf5b2,aggregate,985,Murfreesboro July 13 1862: [Actual total--Ed.] 985 (DYER2:p34) = 19+120+846
+3c8f407c18da,drop,1,second unit_total_losses row on the wrong unit: belongs to 3rd Michigan Infantry (Reorganized) (DYER3:p814 statement follows 3rd REGIMENT INFANTRY (REORGANIZED) header (DYER3_025 l.54)); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created
+445e872b3b6e,drop,1,second unit_total_losses row on the wrong unit: belongs to 4th Michigan Infantry (Reorganized) (DYER3:p816 statement follows 4th REGIMENT INFANTRY (REORGANIZED) header (DYER3_025 l.122)); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created
+6aac01f4bb71,drop,1,second unit_total_losses row on the wrong unit: belongs to 11th Michigan Infantry (Reorganized) (DYER3:p825 statement follows 11th REGIMENT INFANTRY (REORGANIZED) header (DYER3_025 l.569)); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created
+eef866129014,drop,1,second unit_total_losses row on the wrong unit: belongs to 3rd Missouri State Militia Cavalry (New) (DYER3:p871-872 statement follows 3rd REGIMENT STATE MILITIA CAVALRY (NEW) header; unit is the (Old) regiment); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created
+a0c3265f7c28,drop,1,second unit_total_losses row on the wrong unit: belongs to 5th Missouri State Militia Cavalry (New) (DYER3:p876 statement follows 5th REGIMENT STATE MILITIA CAVALRY.--(NEW.) header; (Old) row f8c81257d157 kept); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created
+7675b95d8c26,drop,1,"second unit_total_losses row on the wrong unit: belongs to 27th Missouri Mounted Infantry (1861) (DYER3:p951 statement follows 27th REGIMENT MOUNTED INFANTRY header (1861 organization), not the 27th Infantry); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created"
+d8a2b66f17d4,drop,1,second unit_total_losses row on the wrong unit: belongs to 1st New York Veteran Cavalry (DYER3:p1052 statement follows 1st REGIMENT VETERAN CAVALRY header); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created
+b34797493d8a,drop,1,second unit_total_losses row on the wrong unit: belongs to 2nd New York Veteran Cavalry (DYER3:p1060 statement follows 2nd REGIMENT VETERAN CAVALRY header); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created
+e35d0bdbcf4b,drop,1,second unit_total_losses row on the wrong unit: belongs to 5th New York Veteran Infantry (DYER3:p1160 statement follows 5th REGIMENT VETERAN INFANTRY header); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created
+622a398319b7,drop,1,second unit_total_losses row on the wrong unit: belongs to 7th New York Veteran Infantry (DYER3:p1162 statement follows 7th REGIMENT VETERAN INFANTRY header); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created
+733203f7052d,drop,1,second unit_total_losses row on the wrong unit: belongs to 17th New York Veteran Infantry (DYER3:p1172 statement follows 17th REGIMENT VETERAN INFANTRY header); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created
+870fe2c79a3f,drop,1,second unit_total_losses row on the wrong unit: belongs to 18th Ohio Veteran Infantry (DYER3:p1424 statement follows 18th REGIMENT VETERAN INFANTRY header); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created
+ccd4fcb8a26f,drop,1,second unit_total_losses row on the wrong unit: belongs to 60th Ohio Infantry (Reorganized) (DYER3:p1481 statement follows 60th REGIMENT INFANTRY REORGANIZED header; unit is the 1862 one-year regiment (row 532cd2a1ee1c kept)); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created
+885ec38c0c82,drop,1,second unit_total_losses row on the wrong unit: belongs to 2nd Tennessee Mounted Infantry (DYER3:p1809 statement follows 2nd REGIMENT MOUNTED INFANTRY header (organized 1863); 640 row is the 2nd Infantry); no such unit exists yet - dropped so the original regiment keeps only its own total; restore once the unit is created
+0ff00af04ac9,event_id,Ee377b797da,"orphan chunk-boundary tail (DYER2_022 end / DYER2_023 start, p852): 'Union loss, 6 killed, 55 wounded, 59 missing. Total, 120' completes Nov. 15 1863 Actions, Lenoir Station; was linked to dropped E657b39ebd6"
+043fc547688f,event_id,E30b249ecd1,"DYER2:p465 Georgia narrative 'Combats near Cassville' May 18-19 1864 (10 k, 46 w) wrongly on Harris' Farm, Va.; belongs to Pursuit to Cassville GA 1864-05-18/19"
+20c017a49cc1,event_id,E648204c058,"DYER2:p1106 separate entry 'Skirmishes, Purgetsville and Going's Ford' Union loss 3 killed; same action as table row Purgitsville and Going's Ford (DYER2:p51, 3 killed), not the Burlington skirmish"
+49c6c971a814,drop,1,"Part III anecdote (DYER3:p795: 27 men and 50 horses killed/disabled, one battery) mixed with Chickamauga Part II total"
+863451e5857d,drop,1,"Part III anecdote (DYER3:p823 ""over 60 men"") mixed with Part II Dalton total"
+ea2b5233d3ff,drop,1,"Part III single-battery loss (28 men, 65 horses, DYER3:p710) mixed with Gettysburg Part II total"
+1ad6eb5d4a3e,drop,1,"Part III single-regiment first-day loss (316, DYER3:p837) mixed with Gettysburg Part II total"
+fdf9d91abeec,drop,1,"Part III anecdote with no figures (""Most of Regiment captured"", DYER3:p1543)"
+ff90d95bae9a,drop,1,"Atlanta Campaign monthly sub-period line (DYER2:p460); the five months sum exactly to the kept campaign total 9593823bef01 (31687), double count"
+0846f2d60e5e,drop,1,Atlanta Campaign monthly sub-period line; included in campaign total 9593823bef01
+f66b91932319,drop,1,Atlanta Campaign monthly sub-period line; included in campaign total 9593823bef01
+c78d7f691752,drop,1,Atlanta Campaign monthly sub-period line; included in campaign total 9593823bef01
+f53e3caba229,drop,1,Atlanta Campaign monthly sub-period line; included in campaign total 9593823bef01
+267a5e3b58c3,drop,1,"narrative duplicate (DYER2:p470, printed total 5300) of state-table row aee99608024d (1068/3484/1558, Ed. actual total 6110); table row kept"
+e0b5e51c4b32,drop,1,"narrative duplicate (DYER2:p480, printed 2200) of state-table row 1912d7cf9361 (310/1110/179); table row kept"
+d41b3d404bc0,drop,1,narrative duplicate (DYER2:p574) of state-table row ec681ba2def3 Yellow Bayou; table row kept
+f3dc3df9adf7,drop,1,narrative duplicate (DYER2:p631) of table row 2f8f96aae4a9 Port Gibson; narrative 181 killed is an OCR misread (131+719+25=875)
+27cdbfc67c5d,drop,1,narrative duplicate (DYER2:p818) of table row 6396e5caf5b2 Murfreesboro; table row kept
+f5ad800b7370,drop,1,"narrative duplicate (DYER2:p702 ""Union loss, 2 wounded"") of table row 7786bd1c606a Clear Creek, Mo. Aug 19 1862"
+e8479dbb3b1c,drop,1,narrative June 17-18 Middleburg loss (DYER2:p988) wrongly linked to the June 19 event; duplicate of table row 52763b2d7b8c (June 17-18 4/29/237/270)
+cfc12d0c8b34,killed,0,"DYER3:p1005 raw: 5 Officers and 216 Enlisted men by disease, Total 221; no killed figure, disease total was copied into killed"
+b3713f495275,killed,93,"DYER3:p1989 raw ""Officers and 87 Enlisted men killed"": officer digit dropped by OCR; total 216 - disease 123 = 93 killed (inferred_from_total)"
+335caffc73ef,killed,16,"DYER3:p1107 raw: 16 Enlisted men killed and mortally wounded and 10 by disease, Total 26; killed blank and 16 stored as disease"
+ecf339055f7e,killed,0,"DYER3:p2005 raw: 2 Officers and 18 Enlisted men by disease, Total 20; no killed (the 2 officers are disease deaths)"
+335caffc73ef,disease,10,DYER3:p1107: 10 Enlisted men by disease
+ecf339055f7e,disease,20,DYER3:p2005: 2 Officers and 18 Enlisted men by disease
+ecf339055f7e,officers_killed,,"DYER3:p2005: the 2 officers died of disease, not killed"
+c24ff561aab2,disease,12,"DYER3:p304: lost 12 by disease, Total 12"
+25d073a6f658,disease,22,DYER3:p608: lost 22 by disease
+f5d8b359721b,disease,2,"DYER3:p1357: 1 killed and 2 Enlisted men by disease, Total 3"
+64806dea163f,disease,49,"DYER3:p1357: 1 killed and 49 by disease, Total 50"
+eec545b9b203,disease,45,"DYER3:p1376: 2 killed and 45 by disease, Total 47"
+e4a3d6f38c25,disease,57,"DYER3:p1377: 1 killed and 57 by disease, Total 58"
+37591cf4de99,disease,32,"DYER3:p1382: 1 killed and 1 Officer and 31 Enlisted men by disease, Total 33"
+ebccb6a2294a,disease,22,"DYER3:p1382: 1 killed and 22 by disease, Total 23"
+cfc12d0c8b34,officers_killed,0,DYER3:p1005: the 5 officers died of disease
+cfc12d0c8b34,enlisted_killed,0,DYER3:p1005: the 216 enlisted died of disease
+1315b84918da,disease,203,"DYER3:p267 ""and Officers and 200 Enlisted men by disease"": officer digit dropped; total 233 - killed 30 = 203 (inferred_from_total)"
+85429e98dab3,disease,154,"DYER3:p285 ""and Officer and 153 Enlisted"": 1 officer dropped; total 234 - killed 80 = 154 (inferred_from_total)"

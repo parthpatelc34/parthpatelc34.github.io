@@ -1,0 +1,476 @@
+unit_id,field,value,reason
+U1bab26ad0e,designation,173rd New York Infantry,plain designation; origin note moved to type_detail
+U1bab26ad0e,type_detail,4th National Guard,origin note from designation
+U3c71fad641,designation,83rd New York Infantry,plain designation; origin note moved to type_detail
+U3c71fad641,type_detail,9th N.Y. State Militia,origin note from designation
+Ub0ac446e9a,designation,168th New York Infantry,plain designation; origin note moved to type_detail
+Ub0ac446e9a,type_detail,19th Militia,origin note from designation
+Uc6b7767deb,designation,177th New York Infantry,plain designation; origin note moved to type_detail
+Uc6b7767deb,type_detail,10th National Guard,origin note from designation
+Ub48e70e5f2,designation,182nd New York Infantry,plain designation; origin note moved to type_detail
+Ub48e70e5f2,type_detail,69th New York National Guard Artillery,origin note from designation
+U0954d9c08c,designation,57th New York Infantry,plain designation; origin note moved to type_detail
+U0954d9c08c,type_detail,National Guard Rifles,origin note from designation
+U18b4d8eccc,designation,10th New York Infantry,plain designation; origin note moved to type_detail
+U18b4d8eccc,type_detail,National Guard Zouaves,origin note from designation
+U126ff61ea1,drop,1,"civilians, not a military unit"
+Ubbea9266d2,drop,1,"civilians, not a military unit"
+U5c24404fb4,drop,1,"civilians, not a military unit"
+Uf5a7df5a50,drop,1,"civilians, not a military unit"
+U65ed89a747,drop,1,"civilians, not a military unit"
+U5397d48813,drop,1,"civilians, not a military unit"
+U4c1e5f692f,drop,1,"civilians, not a military unit"
+U81574f98a2,arm,colored_cavalry,colored unit with arm cavalry
+U1a00f32c33,arm,colored_artillery,colored unit with arm heavy_artillery
+Ufced37beab,arm,colored_artillery,colored unit with arm heavy_artillery
+Udbb0e5e750,arm,colored_infantry,colored unit with arm infantry
+U0712c7aef6,arm,colored_infantry,colored unit with arm infantry
+U4f4d9d602f,arm,colored_infantry,colored unit with arm infantry
+U832e9c372e,arm,colored_infantry,colored unit with arm infantry
+Ube230edda0,arm,colored_infantry,colored unit with arm infantry
+Uf13d231e81,arm,colored_infantry,colored unit with arm infantry
+U5c7e1d43e9,arm,colored_artillery,colored unit with arm heavy_artillery
+Ud0bbf1aed9,arm,colored_infantry,colored unit with arm infantry
+U243795b9c4,arm,colored_infantry,colored unit with arm infantry
+U5d19bb7e0a,arm,colored_infantry,colored unit with arm infantry
+Uf668afd16c,arm,colored_artillery,colored unit with arm heavy_artillery
+U37a2075237,arm,colored_infantry,colored unit with arm infantry
+Ua412951951,arm,colored_infantry,colored unit with arm infantry
+U5dedf78b51,arm,colored_infantry,colored unit with arm infantry
+U4c577ba8d6,arm,colored_infantry,colored unit with arm infantry
+U98355498da,arm,colored_infantry,colored unit with arm infantry
+U1ada35be3b,arm,colored_artillery,colored unit with arm heavy_artillery
+U6a6f15f2d1,arm,colored_artillery,colored unit with arm heavy_artillery
+Ua59887e2aa,arm,colored_artillery,colored unit with arm light_artillery
+U6a8c164cea,arm,colored_infantry,colored unit with arm infantry
+U5e62f5ae05,arm,colored_infantry,colored unit with arm infantry
+U1b7915c76f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U1b7915c76f,arm,colored_cavalry,colored unit with arm cavalry
+U188c1fd14e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U188c1fd14e,arm,colored_artillery,colored unit with arm heavy_artillery
+Ue6df1e198e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U184a422ff3,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U0f1e6eb6e0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U78ad453591,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U95d187ca9f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U8a4337e787,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U8a4337e787,arm,colored_infantry,colored unit with arm infantry
+U3d43e2aad0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U3d43e2aad0,arm,colored_infantry,colored unit with arm infantry
+U2a84c1066c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U2a84c1066c,arm,colored_infantry,colored unit with arm infantry
+Ue2171a7a5d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue2171a7a5d,arm,colored_infantry,colored unit with arm infantry
+U46d4779180,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U46d4779180,arm,colored_infantry,colored unit with arm infantry
+U181507cbef,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U181507cbef,arm,colored_infantry,colored unit with arm infantry
+Ue99531b692,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue99531b692,arm,colored_infantry,colored unit with arm infantry
+Ued9583cad9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ued9583cad9,arm,colored_infantry,colored unit with arm infantry
+U37e8057e71,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U37e8057e71,arm,colored_infantry,colored unit with arm infantry
+U9fb47f8e6e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9fb47f8e6e,arm,colored_infantry,colored unit with arm infantry
+Ue8b7412fc2,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue8b7412fc2,arm,colored_infantry,colored unit with arm infantry
+U7e4189cc00,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U7e4189cc00,arm,colored_infantry,colored unit with arm infantry
+Ub2b476aa79,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub2b476aa79,arm,colored_infantry,colored unit with arm infantry
+U70c787c7aa,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U70c787c7aa,arm,colored_infantry,colored unit with arm infantry
+Ubc5d489e8a,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ubc5d489e8a,arm,colored_infantry,colored unit with arm infantry
+U2b213742e4,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U2b213742e4,arm,colored_infantry,colored unit with arm infantry
+Uf8aa9bb249,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf8aa9bb249,arm,colored_infantry,colored unit with arm infantry
+Uc0ca54482c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uc0ca54482c,arm,colored_infantry,colored unit with arm infantry
+U399ec3253d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U399ec3253d,arm,colored_infantry,colored unit with arm infantry
+U0751ad694a,arm,colored_infantry,colored unit with arm infantry
+U169bb1fe5c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U169bb1fe5c,arm,colored_infantry,colored unit with arm infantry
+Ue263f56fb8,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue263f56fb8,arm,colored_infantry,colored unit with arm infantry
+U31cab44805,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U31cab44805,arm,colored_infantry,colored unit with arm infantry
+Ue608f228ff,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ufe4cb23d58,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uc1b7074787,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9b4c3123de,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Udddc50ae15,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uae2cf08e8e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U651ed79dc1,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U154e576255,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U5492faa46d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U641bfaa630,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U33d567bef0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub34f84809b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua65c367ed6,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U616e09dc17,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U5d782be016,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U320c8a9548,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U57acaaf403,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U3a9d6827ed,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U20f6cef64d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9fb9526cc8,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U8c4d8943cb,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U24dc8af1e0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud31f817862,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub77b233ae7,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U49966c3e27,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U7dce5c3135,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U2fe36b30da,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U4078ca2df8,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9e99c4bcc9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6c0b8cad3b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U255b6729ca,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub31c518d1b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U66c4511365,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U42a01386f5,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U0d97a41af3,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf81b49cfd1,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U88ce7c86d2,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ubb9c596959,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U5a549f769d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud9c1a355b7,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U66fa34c94d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U7673c7cb23,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua042a4b6a3,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uc69ea56b88,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U7b61e9b8da,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U385a64801e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ufc7b0c2a66,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uc1e6c2eb83,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uadddb1bc5e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U46cd6218b5,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U4f91396cf1,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U0df5c095b4,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uac6fb7c27f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U42af6b7c33,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U41ff4379f0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ucbfe5bc544,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud1e080d030,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U0e74a7a02d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud44228204e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U22a0dc561e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uc076b8a65b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf598fa95a9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U2396738f46,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9e9a4c8764,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ufd1e27bb17,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ufea6b73748,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uff3e418374,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U0f961056af,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9ddc4276e1,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uc614497d10,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U98e4b01918,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U094e28c045,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub457753809,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U8e953707c8,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U1407d91b9d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U2e951ec1e0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U15aa5b3c39,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud16f8ba447,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ucda82d3e0b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U345cbddde5,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Udcb75c5372,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U203bcbd1de,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud66e86fe81,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U3861372b6b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U81787eb9cb,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6bc39e4768,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U16c8b690db,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U15406902f6,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U0d2b290a10,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U105fbab830,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U220ca0fd88,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uc1bf7ef1db,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U779f0f54a5,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U5e086ebf39,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U145e66f1ba,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U7f8eecf13b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua3291fc66c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U3644df0dfb,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf63c7707b1,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud4fdc68565,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub2a4ce2bd5,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U0e91bbbf40,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U05dbf4a24a,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U95e9979840,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U006d1855bd,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U658d387244,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U2c68bb8129,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub5d62564c5,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub2292e0ea0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6ff6d4bead,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub58ac1ad81,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6dc6f2d645,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue2a6af05b9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U57268035b4,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U075e214ea9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uc031c0996f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf2a92df13c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U05d22d6880,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub934681cda,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U538e721b4c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U291ec2ddd2,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf1a5d4fcd9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Udc463bae65,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U56e9ec6953,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf31ddadf9b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U72da352b1e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ufad755e562,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uba6f785f1b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U69174099e9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U00e4cf82a1,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U198ccd0b74,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U8fd3addf4a,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U229697562b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U420d0b1d7c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U11450830f3,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U111b718309,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U5fa6766269,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uc3753cc930,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uccb1e0b68c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ufdc206fec9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uea71adb451,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U89ed409faf,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U8a25203f7f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U83e79b705b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U1ac2c33e43,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U786df6b629,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U135f809947,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf5f7245eac,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U68b5e58da6,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U935e0de969,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U3c480f7f96,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U1301dfe523,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ubd754ed644,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U8f7cef97a4,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U92d4432d5e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua6b0d52bda,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ufc59bbb9c0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U52aad5cabb,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uec51e06ee8,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U4d48495ee4,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U2316a7a5e6,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U0f3c608013,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U295ec3907b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ufb91114799,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U49da69cccf,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue0584e2d62,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9294bcd2af,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uaa8467c9df,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6ee131bc40,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua007dc50b5,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud48272944d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U3a7f5c3875,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U590a70bdbe,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U961a879bae,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U71cc69d028,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf6daab7c07,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf67b26f1f0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uc9e85d0aee,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf0e3c52909,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud41e313269,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U66041e71c4,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U1161c51892,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U876e5fd14c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue736840414,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua5384060bb,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U23da141c7e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U34de57bddc,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U09ebf75fbc,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U0ea34406d9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua1b5ad885d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U4806d8cba0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ubffc123d27,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U16f2487cf5,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue0b9ee777f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U55bb8241ec,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U7012678c79,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U18ca67c8b0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U76144bf888,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U741349a9be,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U1493c5044f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U37701953bf,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ubb981de00f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud4a0f1f4b6,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6b1122ced0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf443acbd18,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf6a6cb4d96,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U94b4ab2df8,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U3a6c1b6004,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9a3fd57510,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U8cb0323976,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub526057682,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U3fa5527267,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U16d55b840d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9cc563bfac,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6020c21b60,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U75520ec960,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U204e64a3f6,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U4dda88d198,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue141262ad7,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U08ba64d13d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U70b7ec1522,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U1a4173ab69,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ufbe55dd42c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6c2bcbc92d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U462a725bf9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U7e2218078c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ufae7aabd2e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua7a3332dfe,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6ec86868db,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf37f96ea92,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ube751f5225,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U4646cac2dd,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U0a73b7af8a,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf4605ba206,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ufcf8fdcd7a,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U8da322ffdd,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U181b7cf871,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U968b798a50,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U41831ecf81,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub8f5b7c181,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6cb1829b2a,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U859f35ba43,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U87c49d7056,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua355a9b4e9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ubdd1cc9e04,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ueab8e025f2,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uca9af46220,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf9fb1d08b3,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U8427b52051,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua2b43e2d51,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uba157515eb,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U0d52b50378,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U5af49d893d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6ea3de73bc,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf904ec9480,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uaf21f32fd7,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue10e251285,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U5bed8adc7b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uee89b3109e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U13f708846a,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uecbde6364f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ueef76f2622,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U18b6b2dfb9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U400f5df9ae,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U2cb0de79aa,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U41391e975f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U407360929e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub0088260bf,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ubb2328ffb5,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U5b7facebc7,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U4d23a3a2a6,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud70939ad90,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uc1e6efc0de,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ufcd05680b7,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6e677c6fdc,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua195f90d53,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U97ed836c5d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U64277543f8,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U94f51d5804,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ucc84b50e3e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ude95dbdfeb,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6ee44527ae,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ucd9a6b2184,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Udd49682699,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U56fcc74af6,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ufeef47407b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue7c2682d08,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U5f98bbd8df,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U11a5d74a4e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U5429cc6ddd,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U98d9404bc3,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ucf51a0f64c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub37a88b1e5,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U5346514c71,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U7719277d53,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U59fc3ea2b9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9315fd4b28,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6e852f95af,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9129a05a4c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U8b0f8811f9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9e2874cac5,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U42b556c5ae,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U2d42c1acf1,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6e54407c40,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U76650d2f5b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U8b5d6f0e45,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua0be29b66a,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue191f38ecd,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf8c4a18086,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U98838b0d37,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9e69aee689,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U016abb964b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud2a99f7ffc,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9fa240b2dc,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U3b0b032ffe,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U2641e2168a,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U41566d3197,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6c301f3b7f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U137a42fe6f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uc1691a5c0a,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U134ac76cea,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U27a38f06dd,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U181c9a6b4c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U6556db87d9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U1e40e98d66,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U4ed177fcd9,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf9a2e20481,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9598dbdbbc,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U71dc0dd7cb,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub1f540f7f6,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9d603794f0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue642ae132b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U4bb860b7ff,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U3a83f609b1,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U29ce7f0202,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ubbbdcd9daa,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U463c23659a,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U4914574d0f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uad9581e337,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud5d4f6de7d,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U27ecca2125,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub1892bc1ae,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ucf604ee964,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U9723626fde,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uf868f9b133,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uaecc03d157,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua2951095ae,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U761bec9d63,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uedd7176416,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U7c307a648f,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U67556aa398,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U925771c70b,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U480591c9d5,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U58a7442ff0,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U713a9453fb,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue7566efb6e,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U0e92c81e59,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ub97b1486a4,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U218b11ced8,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uad2e73fc77,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U461a055a44,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ue3e47a5891,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U0cf4292d1a,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Udc840155b3,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uecc35d62f4,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U747e3e6118,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U379613657c,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Uda990e2604,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ud78c08d943,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U621d0286d6,arm,colored_infantry,colored unit with arm infantry
+U0abebd1575,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+U201fcc8980,state,US,federal unit (USCT/VRC/Corps d'Afrique): state US
+Ua824cd7a3d,state,DT,"Dakota Territory unit, state blank"
+U0a5c5befa6,state,MS,"2nd Mississippi Artillery (African Descent): Mississippi state AD unit, state blank"
+Uf5e358d7b7,drop,1,"text-gap fragment of DYER3:p716 1st Battalion Massachusetts Infantry component company; no references, no information"
+U5a307eb602,drop,1,"phantom unit from passing mention ""with 15th Kansas"" at DYER3:p533; no references"

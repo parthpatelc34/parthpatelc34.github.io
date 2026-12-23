@@ -1,14 +1,13 @@
 vessel_id,name,side,service,vessel_type,sources
 Va1d421aa91,Judah,CSA,CSN,privateer,DYER2:p14;DYER2:p432
-V526558ae0b,Clara Bell,USA,US_Army,steamer,DYER2:p108;DYER2:p20;DYER2:p575
-V01f069ec09,Sir William Wallace,USA,US_Army,steamer,DYER2:p24;DYER2:p294;DYER2:p615;DYER2:p645
+V526558ae0b,Clara Bell,USA,US_Army,steamer,DYER2:p108;DYER2:p20;DYER2:p575;DYER3:p2033
+V01f069ec09,Sir William Wallace,USA,US_Army,steamer,DYER2:p24;DYER2:p294;DYER2:p615;DYER2:p645;DYER3:p944
 Vfb6d443dcd,Royal Yacht,CSA,other,schooner (type not stated in text),DYER2:p281;DYER2:p39;DYER2:p881
 Vc3ae74009a,Sultana,USA,merchant,steamer,DYER2:p306;DYER2:p39;DYER2:p809;DYER2:p877;DYER3:p327
 V3f0af17ca1,Boston,USA,US_Army,transport,DYER2:p770;DYER2:p83
 V48ddf2d407,City Belle,USA,US_Army,transport,DYER2:p108;DYER2:p571;DYER2:p574;DYER3:p1543;DYER3:p79
 Vf09fbfc98c,Albemarle,CSA,CSN,ironclad ram,DYER2:p270;DYER2:p734;DYER2:p747
-Ve4e61a0ea4,Atlanta,CSA,CSN,ironclad ram,DYER2:p270
-V18077fdbb6,Levi W.,,other,steamer,DYER2:p302
+Ve4e61a0ea4,Atlanta,CSA,CSN,ironclad ram,DYER2:p270;DYER2:p453
 Vb4ff241d74,Conestoga,USA,USN,gunboat,DYER2:p352;DYER2:p517;DYER2:p566;DYER2:p814
 Va60fc131ef,Lexington,USA,USN,gunboat,DYER2:p352;DYER2:p400;DYER2:p410;DYER2:p517;DYER2:p566;DYER2:p567;DYER2:p570;DYER2:p691;DYER2:p814;DYER3:p186
 V6efc48770d,Tyler,USA,USN,gunboat,DYER2:p352;DYER2:p517;DYER2:p619;DYER2:p622;DYER2:p631;DYER2:p691;DYER2:p814;DYER3:p181
@@ -49,9 +48,9 @@ V07cc62aafa,Sumpter,CSA,CSN,steamer,DYER2:p434
 V1249f3af8d,Columbus,USA,USN,gunboat,DYER2:p434
 Vc44124b6e0,Ottawa,USA,USN,gunboat,DYER2:p452;DYER2:p765
 V3ae9aecdc3,Seneca,USA,USN,gunboat,DYER2:p452;DYER2:p765
-Vce787472b9,Potomski,USA,USN,gunboat,DYER2:p452
+Vce787472b9,Potomski,USA,USN,gunboat,DYER2:p452;DYER3:p1198
 V31c1098119,Ellen,USA,USN,gunboat,DYER2:p452
-V2ad94c35c4,Isaac H. Smith,USA,USN,gunboat,DYER2:p452
+V2ad94c35c4,Isaac H. Smith,USA,USN,gunboat,DYER2:p452;DYER2:p765
 V30d902e376,Western World,USA,USN,gunboat,DYER2:p452
 V7273a94e1e,Wabash,USA,USN,,DYER2:p452;DYER2:p453;DYER2:p765
 V2433840df7,Passaic,USA,USN,monitor,DYER2:p453;DYER2:p768
@@ -60,7 +59,6 @@ Va5b962df00,Montauk,USA,USN,monitor,DYER2:p453;DYER2:p768
 V76b36a2e3d,Nahant,USA,USN,monitor,DYER2:p453;DYER2:p768
 Vbaca129e99,Peoria,USA,USN,mortar schooner,DYER2:p453
 V37982afe0f,Wissahickon,USA,USN,gunboat,DYER2:p453;DYER2:p768
-V910b395ff5,Fingal,CSA,CSN,ram,DYER2:p453
 Vc9ad61dc02,Weehawken,USA,USN,monitor,DYER2:p453;DYER2:p768
 Vebe9f42972,Water Witch,USA,USN,gunboat,DYER2:p469;DYER2:p767
 V16b8aea33b,Monarch,USA,US_Army,ram,DYER2:p529;DYER2:p814;DYER2:p836
@@ -75,7 +73,7 @@ Vefd1584840,Estelle,USA,USN,gunboat,DYER2:p554
 V27428a7be3,St. Mary,USA,USN,gunboat,DYER2:p554
 Vaffc58f107,Calhoun,USA,USN,gunboat,DYER2:p554;DYER2:p558
 Vaeec2eb4be,Katahdin,USA,USN,gunboat,DYER2:p554
-V3f171ff94e,Cotton,CSA,CSN,steamer,DYER2:p554;DYER3:p1313;DYER3:p1833;DYER3:p331;DYER3:p50;DYER3:p761;DYER3:p818
+V3f171ff94e,Cotton,CSA,CSN,steamer,DYER2:p554;DYER3:p1229;DYER3:p1230;DYER3:p1313;DYER3:p1833;DYER3:p1951;DYER3:p331;DYER3:p50;DYER3:p616;DYER3:p627;DYER3:p708;DYER3:p761;DYER3:p818;DYER3:p998
 V2cab411ed0,Queen of the West,USA,US_Army,ram,DYER2:p555;DYER2:p622;DYER2:p624;DYER2:p627;DYER2:p628;DYER2:p817
 Vf561756446,Essex,USA,USN,warship,DYER2:p555;DYER2:p567;DYER2:p622;DYER2:p814
 V04c229aa2e,Albatross,USA,USN,warship,DYER2:p555;DYER2:p629
@@ -103,7 +101,6 @@ V6363a31f7a,Carondelet,USA,USN,gunboat,DYER2:p567;DYER2:p622;DYER2:p630;DYER2:p8
 V0a61719bfd,Eastport,USA,USN,gunboat,DYER2:p567;DYER2:p571
 Vf83553f280,Pittsburg,USA,USN,gunboat,DYER2:p567;DYER2:p627;DYER2:p630
 V5ea36c7ce2,Neosho,USA,USN,gunboat,DYER2:p567;DYER2:p574
-V9e73c7ec8d,Price,USA,USN,gunboat,DYER2:p567
 V19a4107ed1,Black Hawk,USA,USN,gunboat,DYER2:p567;DYER2:p631
 V67d32c58ee,Juliet,USA,USN,gunboat,DYER2:p571
 Vfb0a78b52f,Champion,USA,USN,gunboat,DYER2:p571
@@ -124,7 +121,7 @@ V6a5c58421e,Cairo,USA,USN,gunboat,DYER2:p627;DYER2:p817
 Va8e82fef4e,A. W. Baker,CSA,other,steamer,DYER2:p628
 Vf9ce4a8a55,Moro,CSA,other,steamer,DYER2:p628
 Vbc978dc5c2,Berwick Bay,CSA,other,steamer,DYER2:p628
-V3561771f21,General Price,USA,USN,gunboat,DYER2:p630
+V3561771f21,General Price,USA,USN,gunboat,DYER2:p567;DYER2:p630
 Veb1e586c20,Tigress,USA,US_Army,transport,DYER2:p630
 Vc77acc7faf,Cheeseman,USA,US_Army,transport,DYER2:p630
 Vae67ec23c8,Anglo Saxon,USA,US_Army,transport,DYER2:p630
@@ -189,7 +186,6 @@ Va40f6c48cb,Unadilla,USA,USN,,DYER2:p765;DYER2:p768
 Va5259d8d72,Pembina,USA,USN,,DYER2:p765
 Vf6ff87113d,Augusta,USA,USN,,DYER2:p765;DYER2:p768
 V5945c9ee5e,Curlew,USA,USN,,DYER2:p765
-V58d25008e7,Isaac Smith,USA,USN,,DYER2:p765
 Vc0d5f43ab4,R. B. Forbes,USA,USN,,DYER2:p765
 Vc428016c07,Star of the West,USA,US_Army,chartered merchant steamer,DYER2:p765
 Ve59993c4e9,Crusader,USA,USN,steamer,DYER2:p766
@@ -233,7 +229,7 @@ Vb9b285c0dd,Freeborn,USA,USN,gunboat,DYER2:p941
 V5f0fbcecd1,Cumberland,USA,USN,frigate/sloop,DYER2:p945;DYER3:p1259;DYER3:p374;DYER3:p747
 V14666f6392,Congress,USA,USN,frigate/sloop,DYER2:p945;DYER3:p1259;DYER3:p374;DYER3:p747
 V98d8e77408,Monitor,USA,USN,ironclad,DYER2:p945;DYER2:p950;DYER3:p1053;DYER3:p1155;DYER3:p1166;DYER3:p1886;DYER3:p1988;DYER3:p374;DYER3:p65;DYER3:p747
-V0223a3b9de,Merrimac,CSA,CSN,ironclad,DYER2:p945;DYER2:p950
+V0223a3b9de,Merrimac,CSA,CSN,ironclad,DYER2:p945;DYER2:p950;DYER3:p1053;DYER3:p1155;DYER3:p1166;DYER3:p1886;DYER3:p1988;DYER3:p374;DYER3:p65;DYER3:p747
 V06ec37f134,Anacostia,USA,USN,gunboat,DYER2:p945;DYER2:p963;DYER2:p973
 Va838d90bf0,Naugatuck,USA,USN,gunboat,DYER2:p950
 V4fed79c9f3,Aroostook,USA,USN,gunboat,DYER2:p950
@@ -260,23 +256,19 @@ Ve6f4a01e79,Commodore Morris,USA,USN,gunboat,DYER2:p1008
 V5cb4c9c742,Reno,USA,US_Army,gunboat,DYER2:p1012
 V94e9c2a2d7,Dawn,USA,USN,gunboat,DYER2:p1026
 V9494119c5d,Parke,USA,USN,gunboat,DYER2:p1044
-Vaaca784cad,Levi,USA,other,steamer,DYER2:p1112
+Vaaca784cad,Levi,USA,other,steamer,DYER2:p1112;DYER2:p302
 V772caddcb7,J. R. Williams,USA,other,steamer,DYER2:p1137
 Ve7b7250ad0,USS Kearsarge,USA,USN,sloop-of-war,DYER2:p1147
 V23e90f0ce3,CSS Alabama,CSA,CSN,commerce raider,DYER2:p1147
-Vdbde111a00,Constitution (steamer),USA,US_Army,steamer (transport),DYER3:p1881;DYER3:p45
-Va928127a28,C.S.S. Virginia (Merrimac),CSA,CSN,ironclad (C.S.S. Virginia),DYER3:p65
 V308568ae74,C. E. Hillman,OTHER,merchant,steamer,DYER3:p116
 V9155f10370,J. D. Perry,OTHER,merchant,steamer,DYER3:p116
 V7e0b82c8b2,Horizon,USA,US_Army,transport,DYER3:p135
 Vf2fe5e1286,U.S.S. Rattler,USA,USN,gunboat,DYER3:p272
 V1bc8bd936c,U.S.S. General Bragg,USA,USN,gunboat,DYER3:p272
 Vf4aa9f514a,Baltic,USA,US_Army,steamer,DYER3:p255;DYER3:p757
-V97cd7578b9,Constitution,USA,US_Army,steamer (transport),DYER3:p331;DYER3:p646;DYER3:p705;DYER3:p742;DYER3:p748;DYER3:p764;DYER3:p817
+V97cd7578b9,Constitution,USA,US_Army,steamer (transport),DYER3:p1881;DYER3:p331;DYER3:p45;DYER3:p646;DYER3:p705;DYER3:p742;DYER3:p748;DYER3:p764;DYER3:p817
 Vd85d454fa5,Eclipse,USA,US_Army,steamer (transport),DYER3:p338
 Vd6f0e90f18,Stone River,USA,US_Army,gunboat,DYER3:p339
-V7bf8b2d912,CSS Virginia (ex-Merrimack),CSA,CSN,ram (ironclad),DYER3:p1053;DYER3:p1155;DYER3:p1166;DYER3:p374
-V0947e4a48b,J. A. Cotton,CSA,other,gunboat (river steamer),DYER3:p616;DYER3:p627;DYER3:p708
 V5b5128df13,Idaho,USA,US_Army,steamer (transport),DYER3:p1824;DYER3:p627;DYER3:p707
 Ve007f5fead,Mississippi,USA,US_Army,steamer (transport),DYER3:p647;DYER3:p719;DYER3:p721;DYER3:p749;DYER3:p763;DYER3:p764
 Vd49d816ca5,Fulton,USA,US_Army,steamer (transport),DYER3:p647
@@ -291,7 +283,6 @@ V07001ee7b2,S. R. Spaulding,USA,US_Army,steamer (transport),DYER3:p719
 V07d3d59d3a,Merrimac,USA,US_Army,steamer (transport),DYER3:p719
 V0e51cc88f3,State of Maine,USA,US_Army,steamer (transport),DYER3:p720
 V60308243a6,Erickson,USA,US_Army,steamer (transport),DYER3:p745
-V16143bade3,Merrimac (CSS Virginia),CSA,CSN,ironclad,DYER3:p747
 Ve99d490a60,North Star,USA,US_Army,steamer (transport),DYER3:p760
 V74022339f6,Quincy,USA,US_Army,steamer (transport),DYER3:p761
 Vf379d7fd83,Shetucket,USA,US_Army,steamer (transport),DYER3:p761
@@ -304,11 +295,8 @@ V75877217b8,New Brunswick,USA,US_Army,steamer (transport),DYER3:p765
 V17edb24cdf,Niagara,USA,US_Army,steamer (transport),DYER3:p765
 Vd112450b76,Continental,USA,US_Army,steamer (transport),DYER3:p767
 V6daeb2ff0f,De Molay,USA,US_Army,steamer (transport),DYER3:p767
-V6b5458c91d,William Wallace,USA,US_Army,steamer (transport),DYER3:p944
-V1b46f9674e,Cotton (J. A. Cotton),CSA,CSN,steamer (gunboat),DYER3:p1229;DYER3:p1230;DYER3:p998
 V86a83ff076,Sparkling Sea,USA,US_Army,transport,DYER3:p1144
 Va874185b7e,Star of the South (transport),USA,US_Army,transport,DYER3:p1180
-Vc6b7dcbb36,Potomska,USA,USN,steamer,DYER3:p1198
 Vf15977ac4a,Darlington,USA,USN,steamer,DYER3:p1198
 V636c248673,Atlantic,USA,US_Army,steamer (transport),DYER3:p1276
 V4231d94ec1,Bombshell,USA,USN,gunboat,DYER3:p1611
@@ -318,7 +306,4 @@ Vfa569e9002,Winfield Scott,USA,US_Army,steamer (transport),DYER3:p1665
 V3117c81406,Wallace,USA,US_Army,steamer (transport),DYER3:p1823
 Vbcb4a2951d,Premier,USA,US_Army,steamer (transport),DYER3:p1832
 Vc534712971,Tamerlaine,USA,US_Army,steamer (transport),DYER3:p1832
-V020a0d2269,CSS Virginia (ex-USS Merrimack),CSA,CSN,ironclad,DYER3:p1886;DYER3:p1988
-V31fe6fd32e,J. A. Cotton (C.S. gunboat),CSA,CSN,steamer (gunboat),DYER3:p1951
 Vd75d7ed36d,"Steamer ""Suwahnee",USA,US_Army,steamer (transport),DYER3:p2050
-V0d2339edd9,"Steamer ""Clara Bell",USA,other,steamer,DYER3:p2033

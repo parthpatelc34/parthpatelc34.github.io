@@ -1,0 +1,17 @@
+opp_force_id,field,value,reason
+Oe0cfa73b3d,drop,1,"single-letter 'S' conflates Shelby, S. D. Lee and place names (Shelby Depot, Shelby County, Shelbyville); cannot be mapped to one force"
+Oea90b20a8d,drop,1,single-letter 'M' conflates Morgan's Raid (Ky.) and Marmaduke (Mo.); cannot be mapped to one force
+O4d0400f868,drop,1,"single-letter 'M', no events (DYER3:p93)"
+O001207d979,drop,1,"single-letter 'B', no events (DYER3:p93)"
+O1186956d4d,drop,1,"single-letter 'T', no events (DYER3:p108)"
+O4acf612341,drop,1,"generic phrase 'Confederate Forces', not an identifiable force"
+O9a99653534,drop,1,generic phrase 'Confederates'
+Oc43a9041d3,drop,1,generic phrase 'By Confederates'
+O5941b43eb4,drop,1,"descriptive placeholder '(unnamed in text)', no events"
+O03fe05babc,drop,1,"generic 'Rebel Cavalry and guerrillas', no events"
+O7e637b27c4,drop,1,"'Confederate prisoners' are guarded prisoners, not an opposing force; no events"
+Of6c018d712,drop,1,"'Rebel prisoners at Fort Delaware' = prison guard duty, not an opposing force; no events"
+O77039b017b,drop,1,"'rebel prisoners' = guard duty, not an opposing force; no events"
+O439a390150,drop,1,"rebel prisoners (guard duty), not an opposing force; no events"
+Ob290de79e2,drop,1,"rebel prisoners (guard duty), not an opposing force; no events"
+O1af0d3af55,name,Confederate James River Squadron,strip parenthetical gloss
