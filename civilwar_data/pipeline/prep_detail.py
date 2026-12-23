@@ -49,6 +49,42 @@ def drop_jumps(pts, t, ll, limit=150, days=3):
 def trim(l):
     while l and l[-1] in (None, '', []): l.pop()
     return l
+# r-dedupe: Part I / Part III repeat the same designation change, consolidation, role or command in different spellings.
+_NK_ABBR = {'arty': 'artillery', 'art': 'artillery', 'artil': 'artillery', 'cav': 'cavalry', 'inf': 'infantry', 'infy': 'infantry', 'infty': 'infantry',
+            'regt': 'regiment', 'reg': 'regiment', 'regts': 'regiments', 'vols': 'volunteers', 'vol': 'volunteers', 'hvy': 'heavy', 'lt': 'light',
+            'bn': 'battalion', 'batt': 'battalion', 'battn': 'battalion', 'btry': 'battery', 'bty': 'battery', 'batty': 'battery', 'co': 'company',
+            'cos': 'companies', 'mtd': 'mounted', 'usct': 'uscoloredtroops', 'indpt': 'independent', 'ind': 'independent', 'vet': 'veteran',
+            'engrs': 'engineers', 'mil': 'militia', 'div': 'division', 'brig': 'brigade', 'dept': 'department', 'dist': 'district', 'prov': 'provisional'}
+def nk(s):
+    """Comparison key: case, punctuation and spacing dropped, abbreviations expanded, spaced initials (U. S. C. T.) joined."""
+    t = [x for x in re.findall(r'[a-z0-9]+', (s or '').lower()) if x not in ('of', 'the', 'and')]
+    out, run = [], ''
+    for x in t:
+        if len(x) == 1 and x.isalpha(): run += x; continue
+        if run: out.append(_NK_ABBR.get(run, run)); run = ''
+        out.append(_NK_ABBR.get(x, x))
+    if run: out.append(_NK_ABBR.get(run, run))
+    return ''.join(out).replace('uscoloredtroops', 'usct')
+def abbr_score(s):
+    """Lower is better: prefer expanded spellings (fewer abbreviation dots), then mixed case over ALL CAPS, then longer."""
+    return (len(re.findall(r'[A-Za-z]\.', s or '')), 1 if (s or '').isupper() else 0, -len(s or ''))
+def dedupe_changes(js, name_keys):
+    """JSON list of {date, <name>} dicts -> deduped JSON string on (date, nk(name)); undated twins of a dated row are dropped."""
+    try: lst = json.loads(js) if js else []
+    except Exception: return js
+    if not isinstance(lst, list) or not lst: return js
+    def nm(d): return next((d.get(k) for k in name_keys if isinstance(d, dict) and d.get(k)), None) if isinstance(d, dict) else None
+    best = collections.OrderedDict()
+    for d in lst:
+        n = nm(d)
+        if n is None: best[('raw', json.dumps(d, sort_keys=True))] = d; continue
+        k = (d.get('date'), nk(n))
+        if k not in best or abbr_score(n) < abbr_score(nm(best[k])): best[k] = d
+    dated = {k[1] for k in best if k[0] and k[0] != 'raw'}
+    out = [d for k, d in best.items() if k[0] == 'raw' or k[0] or k[1] not in dated]
+    DEDUP['changes'] += len(lst) - len(out)
+    return json.dumps(out, ensure_ascii=False)
+DEDUP = collections.Counter()
 
 L = R('locations'); U = R('units'); E = R('events'); CP = R('campaigns'); CE = R('campaign_events'); CU = R('campaign_units')
 EP = R('event_participants'); S = R('unit_service'); A = R('unit_attachments'); MV = R('movements'); LR = R('loss_records')
@@ -151,7 +187,7 @@ for u in U:
     if isinstance(lo_, dict): lo_.pop('raw', None)
     ush[sh(u['unit_id'])][u['unit_id']] = {k: v for k, v in dict(
         n=u['designation'], s=u['state'], a=u['arm'], ec=u['echelon'], td=u['type_detail'], tm=u['term'], op=norm_place(u['organized_place'], u['state']), od=u['organized_date'],
-        mi=u['mustered_in'], mo=u['mustered_out'], mop=norm_place(u['mustered_out_place']), f=norm_fate(u['fate'])[:600], dc=u['designation_changes'][:600] if u['designation_changes'] not in ('[]', '') else '', cw=u['consolidated_with'][:300] if u['consolidated_with'] not in ('[]', '') else '', lt=lo_, src=pages(u['sources'], 6),
+        mi=u['mustered_in'], mo=u['mustered_out'], mop=norm_place(u['mustered_out_place']), f=norm_fate(u['fate'])[:600], dc=dedupe_changes(u['designation_changes'], ('new_designation_raw', 'designation', 'name'))[:600] if u['designation_changes'] not in ('[]', '') else '', cw=dedupe_changes(u['consolidated_with'], ('unit_raw', 'with', 'with_raw', 'name', 'unit'))[:300] if u['consolidated_with'] not in ('[]', '') else '', lt=lo_, src=pages(u['sources'], 6),
         sv=[], at=[], ls=[], ev=[], cp=sorted(ucamp.get(u['unit_id'], [])), tk=[]).items() if v not in (None, '')}
 def ud(i): return ush[sh(i)].get(i) if i else None
 # r-site2: same-name places matched to the unit's theater (same StationMatcher as prep_site.py)
@@ -270,6 +306,15 @@ P = [p for p in P if not front_matter(p['sources'])]   # r-site2: the compiler (
 for p in P:
     try: ro = [[r.get('role', ''), r.get('command_or_unit_raw', ''), r.get('date_from'), r.get('date_to')] for r in json.loads(p['roles'] or '[]')][:40]
     except Exception: ro = []
+    _ro, _rk = [], {}
+    for r in ro:   # r-dedupe: same role, same command (spelling aside), same dates -> one row, expanded spelling kept
+        k = (r[0], nk(r[1]), r[2], r[3])
+        if k in _rk:
+            DEDUP['roles'] += 1
+            if abbr_score(r[1]) < abbr_score(_ro[_rk[k]][1]): _ro[_rk[k]] = r
+            continue
+        _rk[k] = len(_ro); _ro.append(r)
+    ro = _ro
     psh[sh(p['person_id'])][p['person_id']] = {k: v for k, v in dict(n=p['name'], sd=p['side'], b=p['branch'], rk=p['ranks'][:200], f=p['fate'][:300], va=p['variants'][:300],
         src=pages(p['sources'], 6), cmd=[], ro=[trim(r) for r in ro]).items() if v not in (None, '')}
 for r in sorted(CC, key=lambda r: (r['date_from'] or '9')):
@@ -277,6 +322,27 @@ for r in sorted(CC, key=lambda r: (r['date_from'] or '9')):
     if d is None: continue
     n, t = cmdn.get(r['command_id'], (r['command_raw'], ''))
     d['cmd'].append(trim([r['command_id'], n, t, r['rank'], r['date_from'], r['date_to'], pages(r['sources'], 3), 1 if r['inferred'] == 'True' else 0]))
+# r-dedupe: Part I and Part III list the same tenure twice (one inferred); undated rows repeating a dated tenure of the same command are dropped
+for v in psh.values():
+    for d in v.values():
+        c = d.get('cmd')
+        if not c: continue
+        pad = lambda r: (r + [''] * 8)[:8]
+        dated = {(r[0] or nk(r[1])) for r in map(pad, c) if r[4] or r[5]}
+        out, at = [], {}
+        for r in map(pad, c):
+            key = r[0] or nk(r[1])
+            if not (r[4] or r[5]) and key in dated: DEDUP['cmd'] += 1; continue
+            k = (key, r[4], r[5])
+            if k in at:
+                DEDUP['cmd'] += 1; o = out[at[k]]
+                if o[7] and not r[7]: o[7] = 0
+                if not o[3] and r[3]: o[3] = r[3]
+                if r[6] and r[6] not in o[6]: o[6] = ';'.join(x for x in (o[6], r[6]) if x)
+                continue
+            at[k] = len(out); out.append(r)
+        d['cmd'] = [trim(r) for r in out]
+print('dedupe removed', dict(DEDUP), file=sys.stderr)
 pcmds = collections.defaultdict(list)
 for k, v in psh.items():
     for pid, d in v.items():
