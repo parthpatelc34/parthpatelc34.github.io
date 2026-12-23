@@ -101,11 +101,13 @@ function buildMap(){
   cv.addEventListener('mousemove',ev=>{if(LPT!=='mouse')return;const h=hit(ev),tp=document.getElementById('mvtip');if(!h){tp.hidden=true;return}tp.hidden=false;tp.innerHTML=(typeof h.html==='function'?h.html():h.html)??`<b>${esc(h.m.name)}</b><br>${esc(moveNote(h.m,h.t))}`;const r=cv.getBoundingClientRect();tp.style.left=Math.min(ev.clientX-r.left+12,r.width-290)+'px';tp.style.top=(ev.clientY-r.top+12)+'px'});
   cv.addEventListener('mouseleave',()=>document.getElementById('mvtip').hidden=true);
   cv.addEventListener('click',ev=>{const h=hit(ev);if(!h)return;if(h.onClick)h.onClick(ev,h);else if(h.ev)pickEv(h.ev.i);else if(h.m)openRec('unit',UN(h.m.u)[7]);else if(h.camp!=null)openRec('camp',D.camps[h.camp][0])});
-  const zq=new URLSearchParams(location.hash.slice(1)).get('zoom');if(zq&&ZOOMS[zq]){$('#zoom').value=zq;setTimeout(()=>setVB(ZOOMS[zq]),0)}
+  const zq=new URLSearchParams(location.hash.slice(1)).get('zoom');if(zq&&ZOOMS[zq]){$('#zoom').value=zq;setTimeout(()=>setVB(ZOOMS[zq]),0)}else syncZoom()
   update();
 }
 function size(force){const r=document.getElementById('mapbox').getBoundingClientRect();if(!r.width||!cv)return;const dpr=devicePixelRatio||1,cw=Math.round(r.width*dpr),ch=Math.round(r.height*dpr);DPR=dpr;const asp=W&&H?W/H:0;W=r.width;H=r.height;if(!VBA){VB=fitA(LVB);document.getElementById('base').setAttribute('viewBox',VB.join(' '))}K=W/VB[2];if(Math.abs(asp-W/H)>1e-3)force=true;if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;force=true}if(force)paintNet();draw()}
-function setVB(v){LVB=v.slice();VB=fitA(v);if(!VBA){const z=document.getElementById('zoom');if(z&&z.value&&ZOOMS[z.value]&&!ZOOMS[z.value].every((x,i)=>Math.abs(x-LVB[i])<.5))z.value=''}document.getElementById('base').setAttribute('viewBox',VB.join(' '));K=W?W/VB[2]:K;paintNet();draw()}
+/* keep the theater select in step with the view: the current choice if it still matches, else the first theater option whose bounds match, else '' (Custom view) */
+function syncZoom(){const z=document.getElementById('zoom');if(!z)return;const m=k=>ZOOMS[k]&&ZOOMS[k].every((x,i)=>Math.abs(x-LVB[i])<.5);if(z.value&&m(z.value))return;const o=[...z.options].find(o=>o.value&&m(o.value));z.value=o?o.value:''}
+function setVB(v){LVB=v.slice();VB=fitA(v);if(!VBA)syncZoom();document.getElementById('base').setAttribute('viewBox',VB.join(' '));K=W?W/VB[2]:K;paintNet();draw()}
 /* during a tween only the main canvas redraws; the rail canvas and SVG base move by a compositor-only transform */
 function setView(v,from,K0){VB=v.slice();K=W/VB[2];const s=K/K0,tx=(from[0]-VB[0])*K,ty=(from[1]-VB[1])*K,tf=`translate(${tx}px,${ty}px) scale(${s})`;for(const id of['ncv','base']){const el=document.getElementById(id);el.style.transformOrigin='0 0';el.style.transform=tf}draw()}
 function clearViewTf(){for(const id of['ncv','base']){const el=document.getElementById(id);if(el)el.style.transform=''}}
