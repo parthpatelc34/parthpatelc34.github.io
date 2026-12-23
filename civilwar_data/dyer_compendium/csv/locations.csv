@@ -1336,7 +1336,7 @@ La3d3524e01,Black River,black river,MO,,river,False,4,"Black River;Black River, 
 L0455c44bbb,Blue Mills Landing,blue mills landing,MO,,landing,False,4,"Blue Mills Landing;Blue Mills Landing, Mo.",DYER2:p25;DYER2:p655;DYER2:p691;DYER2:p80,39.2115370,-94.4052550,nominatim,high,"Blue Mills Landing, Missouri, USA"
 L3e3c97ad79,Morristown,morristown,MO,,town,False,5,"Morristown;Morristown, Mo;Morristown, Mo.;Merristown",DYER2:p231;DYER2:p25;DYER2:p674;DYER2:p680;DYER2:p691;DYER2:p694;DYER3:p536,38.6492826,-90.5134775,nominatim,high,"Morristown, Missouri, USA"
 L60ec60e943,Osceola,osceola,MO,,town,False,3,"Osceola;Osceola, Mo.",DYER2:p25;DYER2:p250;DYER2:p691;DYER2:p698,38.0469778,-93.7035287,nominatim,high,"Osceola, Missouri, USA"
-Ld1cbb15870,Elliott's Mills,elliotts mills,MO,,other,False,3,"Elliott's Mills;Elliott's Mill;Elliott's Mill, Mo.",DYER2:p136;DYER2:p25;DYER2:p691,38.5726731,-90.3996513,nominatim,medium,"Elliott's, Missouri, USA"
+Ld1cbb15870,Elliott's Mills,elliotts mills,MO,,other,False,6,"Elliott's Mills;Elliott's Mill;Elliott's Mill, Mo.",DYER2:p136;DYER2:p25;DYER2:p691;DYER3:p1579;DYER3:p489;DYER3:p624,38.5726731,-90.3996513,nominatim,medium,"Elliott's, Missouri, USA"
 L083ef9cafd,Beckwith Farm,beckwith farm,MO,,other,False,4,"Beckwith Farm;Beckwith Farm, Mo.;Beckwith's Farm",DYER2:p25;DYER2:p656;DYER2:p692;DYER2:p71,36.96,-89.13,curated,high,
 L3395e16e25,Big River Bridge,big river bridge,MO,,river,False,4,"Big River Bridge;Big River Bridge, Mo.",DYER2:p25;DYER2:p692;DYER2:p76;DYER3:p187,38.0911782,-90.6515247,nominatim,medium,"Big River, Missouri, USA"
 L1da75af9b5,Big Hurricane Creek,big hurricane creek,MO,,creek,False,3,"Big Hurricane Creek;Big Hurricane Creek, Mo.",DYER2:p25;DYER2:p692;DYER2:p76,,,not_found,,
@@ -4139,7 +4139,7 @@ L1fc2a56586,Little Missouri River,little missouri river,AR,,river,False,11,"Litt
 Lc3d2c0741b,Little Mo. River,little mo river dak t,,,river,False,1,"Little Mo. River, Dak. T;Little Mo. River, Dak. T.",DYER2:p207,,,no_state,,
 Ldfa24079c1,Little Niangua,little niangua,MO,,town,False,2,"Little Niangua;Little Niangua, Mo.",DYER2:p207;DYER2:p671;DYER2:p697,37.9753547,-93.0977316,nominatim,high,"Little Niangua, Missouri, USA"
 L738514a7c2,Little Ogeechee River,little ogeechee river,GA,,river,False,9,"Little Ogeechee River;Little Ogeechee River, Ga.",DYER2:p207;DYER2:p445;DYER2:p494;DYER2:p495;DYER3:p216;DYER3:p421;DYER3:p482;DYER3:p490;DYER3:p6;DYER3:p953;DYER3:p99,31.9868220,-81.1854770,nominatim,high,"Little Ogeechee River, Georgia, USA"
-Leaf1887f50,Little Osage River,little osage river,KS,,river,False,3,"Engagement. Mine Creek. Little Osage River, Marias des Cygnes;Little Osage River;Little Osage River, Kan.",DYER2:p207;DYER2:p501;DYER3:p469,38.0121321,-94.7906576,nominatim,high,"Little Osage River, Kansas, USA"
+Leaf1887f50,Little Osage River,little osage river,KS,,river,False,6,"Engagement. Mine Creek. Little Osage River, Marias des Cygnes;Little Osage River;Little Osage River, Kan.",DYER2:p207;DYER2:p501;DYER3:p1880;DYER3:p1891;DYER3:p469;DYER3:p884,38.0121321,-94.7906576,nominatim,high,"Little Osage River, Kansas, USA"
 Lbae47ae3af,Little Piney,little piney,MO,,town,False,3,"Little Piney;Little Piney, Mo.",DYER2:p207;DYER2:p673;DYER2:p726,37.7914898,-91.8288430,nominatim,high,"Little Piney, Missouri, USA"
 L5c58566c7e,Little Pond,little pond,TN,,town,False,5,"Little Pond;Little Pond, Tenn.",DYER2:p207;DYER2:p820;DYER3:p337;DYER3:p370;DYER3:p414,36.3015066,-82.0551226,nominatim,high,"Little Pond, Tennessee, USA"
 L3e42102642,Little River,little river,AL,,river,False,11,"Little River;Little River, Ala.",DYER2:p207;DYER2:p347;DYER2:p362;DYER3:p1342;DYER3:p142;DYER3:p1504;DYER3:p1585;DYER3:p269;DYER3:p559;DYER3:p562;DYER3:p563;DYER3:p783;DYER3:pNone,34.3521544,-85.6715471,nominatim,high,"Little River, Alabama, USA"
@@ -4277,7 +4277,7 @@ Le1af2f7ec7,Manning's Neck,mannings neck,NC,,town,False,3,"Manning's Neck;Mannin
 Lfa188087b3,Manscoe Creek,manscoe creek,TN,,creek,False,2,"Manscoe Creek;Manscoe Creek, Tenn.",DYER2:p217;DYER2:p820,36.35,-86.70,curated,high,
 L9ed840efdb,Man's Creek,mans creek,MO,,creek,False,4,"Man's Creek;Man's Creek, Mo.",DYER2:p217;DYER2:p675;DYER2:p712;DYER3:p875,37.25,-91.55,curated,high,
 Ld15b27ae87,Mansfield,mansfield,LA,,town,False,4,"Mansfield;Mansfield, La.",DYER2:p217;DYER2:p545;DYER2:p569;DYER3:p1081,32.0218301,-93.7143492,nominatim,high,"Mansfield, Louisiana, USA"
-L227843f5a1,Mansura,mansura,LA,,town,False,45,"Mansura;Mansura May 16;Mansura, La.",DYER2:p217;DYER2:p545;DYER2:p572;DYER2:p573;DYER2:p575;DYER3:p1060;DYER3:p1144;DYER3:p1231;DYER3:p1274;DYER3:p1286;DYER3:p1318;DYER3:p1420;DYER3:p1510;DYER3:p1521;DYER3:p1662;DYER3:p1765;DYER3:p1824;DYER3:p1904;DYER3:p1912;DYER3:p1923;DYER3:p200;DYER3:p2070;DYER3:p209;DYER3:p212;DYER3:p243;DYER3:p290;DYER3:p334;DYER3:p402;DYER3:p409;DYER3:p442;DYER3:p484;DYER3:p491;DYER3:p499;DYER3:p51;DYER3:p510;DYER3:p515;DYER3:p520;DYER3:p575;DYER3:p596;DYER3:p617;DYER3:p648;DYER3:p692;DYER3:p750;DYER3:p79;DYER3:p857;DYER3:p905;DYER3:p944;DYER3:p947;DYER3:p958;DYER3:p987,31.0579664,-92.0490120,nominatim,high,"Mansura, Louisiana, USA"
+L227843f5a1,Mansura,mansura,LA,,town,False,45,"Mansura;Mansura, La.;Mansura May 16",DYER2:p217;DYER2:p545;DYER2:p572;DYER2:p573;DYER2:p575;DYER3:p1060;DYER3:p1144;DYER3:p1231;DYER3:p1274;DYER3:p1286;DYER3:p1318;DYER3:p1420;DYER3:p1510;DYER3:p1521;DYER3:p1662;DYER3:p1765;DYER3:p1824;DYER3:p1904;DYER3:p1912;DYER3:p1923;DYER3:p200;DYER3:p2070;DYER3:p209;DYER3:p212;DYER3:p243;DYER3:p290;DYER3:p334;DYER3:p402;DYER3:p409;DYER3:p442;DYER3:p484;DYER3:p491;DYER3:p499;DYER3:p51;DYER3:p510;DYER3:p515;DYER3:p520;DYER3:p575;DYER3:p596;DYER3:p617;DYER3:p648;DYER3:p692;DYER3:p750;DYER3:p79;DYER3:p857;DYER3:p905;DYER3:p944;DYER3:p947;DYER3:p958;DYER3:p987,31.0579664,-92.0490120,nominatim,high,"Mansura, Louisiana, USA"
 Lbcbd8b2b3d,Maplesville,maplesville,AL,,town,False,4,"Maplesville;Maplesville, Ala.",DYER2:p217;DYER2:p348;DYER2:p366;DYER3:p469,32.7884608,-86.8716549,nominatim,high,"Maplesville, Alabama, USA"
 Ld751e5194d,Marias des Cygnes,marias des cygnes,KS,,town,curated,3,"Marias des Cygnes;Marias des Cygnes, Mo.",DYER2:p217;DYER2:p697;DYER3:p463;DYER3:p464,38.15,-94.65,curated,high,
 Lc37a2b687a,Marietta,marietta,MS,,town,False,2,"Marietta;Marietta, Miss.",DYER2:p217;DYER2:p623,34.5020433,-88.4689382,nominatim,high,"Marietta, Mississippi, USA"
@@ -4380,10 +4380,10 @@ Lff8eb0fe72,Millwood Road,millwood road,VA,,road,False,3,Millwood Road;Millwood 
 Lc70165e8bc,Milton,milton,TN,,town,False,5,"Milton;Milton, Tenn.",DYER2:p226;DYER2:p797;DYER2:p831;DYER3:p1531;DYER3:p778,35.9300698,-86.1812677,nominatim,high,"Milton, Tennessee, USA"
 L7f88316b46,Mimm's Mills,mimms mills,GA,,other,False,3,"Mimm's Mills;Mimm's Mills, Ga.",DYER2:p226;DYER2:p446;DYER3:p371,32.80,-83.75,curated,high,
 L358098dc33,"Mine, The",mine,VA,,town,False,1,"Mine, The;Mine, The, Va.",DYER2:p226,39.0852075,-77.4892053,nominatim,high,"Mine, The, Virginia, USA"
-Lea02b1cc3b,Mine Creek,mine creek,KS,,creek,False,9,"Engagement. Mine Creek. Little Osage River, Marias des Cygnes;Mine Creek;Mine Creek. Kansas;Mine Creek, Little Osage River, Marias des Cygnes;Mine Creek, Little Osage River, Mafias des Cygnes",DYER2:p226;DYER2:p501;DYER3:p10;DYER3:p108;DYER3:p30;DYER3:p469;DYER3:p472;DYER3:p545;DYER3:p546;DYER3:p549;DYER3:p865;DYER3:p867;DYER3:p868;DYER3:p873;DYER3:p874;DYER3:p876;DYER3:p879,38.13,-94.74,curated,high,
+Lea02b1cc3b,Mine Creek,mine creek,KS,,creek,False,12,"Engagement. Mine Creek. Little Osage River, Marias des Cygnes;Mine Creek;Mine Creek. Kansas;Mine Creek, Little Osage River, Marias des Cygnes;Mine Creek, Little Osage River, Mafias des Cygnes",DYER2:p226;DYER2:p501;DYER3:p10;DYER3:p108;DYER3:p30;DYER3:p324;DYER3:p469;DYER3:p472;DYER3:p532;DYER3:p545;DYER3:p546;DYER3:p549;DYER3:p865;DYER3:p867;DYER3:p868;DYER3:p873;DYER3:p874;DYER3:p876;DYER3:p879;DYER3:p881;DYER3:p884;DYER3:p889;DYER3:p891;DYER3:p909;DYER3:p911,38.13,-94.74,curated,high,
 L0e3297314c,Mine Run,mine run,VA,,creek,False,25,"Mine Run;Mine Run November 28-30;Mine Run, Va.",DYER2:p1004;DYER2:p1006;DYER2:p226;DYER2:p916;DYER3:p1032;DYER3:p1034;DYER3:p1065;DYER3:p1108;DYER3:p1136;DYER3:p1188;DYER3:p1239;DYER3:p1280;DYER3:p1305;DYER3:p1402;DYER3:p1403;DYER3:p1593;DYER3:p1629;DYER3:p1669;DYER3:p1694;DYER3:p1865;DYER3:p632;DYER3:p652;DYER3:p66;DYER3:p850,38.3508537,-77.8528766,nominatim,high,"Mine Run, Virginia, USA"
 L5c367f08ea,Mineral Point,mineral point,MO,,town,False,4,Mineral Point;Mineral Point. Mo.,DYER2:p226;DYER2:p675;DYER2:p721;DYER3:p947,37.9447722,-90.7242964,nominatim,high,"Mineral Point, Missouri, USA"
-L9ef364bef9,Mingo Creek,mingo creek,MO,,creek,False,3,"Mingo Creek;Mingo Creek, Mo.",DYER2:p226;DYER2:p695;DYER3:p930,36.9185536,-90.2216258,nominatim,high,"Mingo Creek, Missouri, USA"
+L9ef364bef9,Mingo Creek,mingo creek,MO,,creek,False,4,"Mingo Creek;Mingo Creek, Mo.",DYER2:p226;DYER2:p695;DYER3:p311;DYER3:p930,36.9185536,-90.2216258,nominatim,high,"Mingo Creek, Missouri, USA"
 L762f9abb78,Mingo Creek,mingo creek,NC,,creek,False,3,Mingo Creek;Mingo Creek. N. C.,DYER2:p226;DYER2:p731;DYER2:p751,35.7735471,-78.5326061,nominatim,high,"Mingo Creek, North Carolina, USA"
 L7924c53c3b,Mingo Swamp,mingo swamp,MO,,other,False,4,"Mingo Swamp;Mingo Swamp, Mo.",DYER2:p226;DYER2:p675;DYER2:p706;DYER3:p889,36.9973105,-90.1702538,nominatim,high,"Mingo Swamp, Missouri, USA"
 L3d0f0cc79b,Minor's Ford,minors ford,VA,,ford,False,3,"Minor's Ford;Minor's Ford, Va.",DYER2:p226;DYER2:p915;DYER2:p973,37.3051135,-76.7707405,nominatim,high,"Minor's Ford, Virginia, USA"
@@ -6030,7 +6030,7 @@ Lec5232f81b,Camp Grant,camp grant,CA,,camp,False,2,Camp Grant,DYER2:p426;DYER3:p
 L18afe3d119,N. Fork Eel River,n fork eel river,CA,,river,False,2,"N. Fork Eel River;North Fork Eel River, Cali;North Fork Eel River, Cali.",DYER2:p247;DYER2:p426,,,not_found,,
 L4a18b8d44a,Trinity River Valley,trinity river valley,CA,,river,False,2,"Trinity River Valley;Trinity River Valley, Cali",DYER2:p314;DYER2:p426,,,not_found,,
 Laadc5f943a,Appalachicola Arsenal,appalachicola arsenal,FL,,town,False,1,Appalachicola Arsenal,DYER2:p426,30.700,-84.850,curated,high,
-Lb31927dc23,Black Creek,black creek,FL,,creek,False,9,"Black Creek;Black Creek,;Black Creek, or Tunstall Station, and White House, or St. Peter's Church",DYER2:p426;DYER2:p435;DYER3:p1348;DYER3:p1573;DYER3:p1949;DYER3:p1958;DYER3:p1959;DYER3:p1963;DYER3:p1966;DYER3:p1972;DYER3:p624;DYER3:p688;DYER3:p776,30.0825668,-81.7849071,nominatim,high,"Black Creek, Florida, USA"
+Lb31927dc23,Black Creek,black creek,FL,,creek,False,2,Black Creek,DYER2:p426;DYER2:p435,30.0825668,-81.7849071,nominatim,high,"Black Creek, Florida, USA"
 La29369e576,Baldwin's Plantation,baldwins plantation,FL,,plantation,False,1,Baldwin's Plantation,DYER2:p427,,,not_found,,
 L627796810c,McRae,mcrae,FL,,town,False,1,McRae,DYER2:p427,30.32,-87.32,curated,high,
 L2b5b619252,Newton,newton,AR,,town,False,1,Newton,DYER2:p399,35.9184680,-93.2273047,nominatim,high,"Newton, Arkansas, USA"
@@ -7687,7 +7687,7 @@ Ld0e8807580,"Ezra's Chapel, Hood's second sortie",ezras chapel hoods second sort
 Ldc1c9c3df3,"Metamora, or Hatchie River",metamora or hatchie river,TN,,river,from_events,2,"Metamora or Hatchie River;Metamora, or Hatchie River",DYER3:p1388;DYER3:p1389;DYER3:p186,35.066,-88.783,curated,high,
 L3e21cf3122,"Hebron's Plantation, near Vicksburg",hebrons plantation vicksburg,,,plantation,False,1,"Hebron's Plantation, near Vicksburg",DYER3:p186,,,no_state,,
 L4e4278f44b,Plains,plains,,,other,False,1,Plains,DYER3:p187,,,no_state,,
-Lec4759e1df,"Big River Bridge, near Potosi",big river bridge potosi,,,river,False,1,"Big River Bridge, near Potosi",DYER3:p187,38.00,-90.75,curated,high,
+Lec4759e1df,"Big River Bridge, near Potosi",big river bridge potosi,MO,,river,from_events,1,"Big River Bridge, near Potosi",DYER3:p187,38.00,-90.75,curated,high,
 L251691c608,"Carrollton, Brashear City",carrollton brashear city,,,town,False,1,"Carrollton, Brashear City",DYER3:p187,,,no_state,,
 Lbf6812f3cd,"Mustang Island, Matagorda Bay",mustang island matagorda bay,TX,,island,curated,1,"Mustang Island, Matagorda Bay",DYER3:p188,27.80,-97.10,curated,high,
 L1dae45fe14,Mobile and its defences,mobile and its defences,AL,,other,curated,1,Mobile and its defences,DYER3:p188,30.69,-88.04,curated,high,
@@ -7802,7 +7802,7 @@ Ldee5e4e9df,Nance's Creek,nances creek,GA,,creek,curated,1,Nance's Creek,DYER3:p
 L01e95e8a09,Juniper Creek near Cheraw,juniper creek cheraw,SC,,creek,from_events,3,"Juniper Creek near Cheraw;Juniper Creek, near Cheraw",DYER3:p1436;DYER3:p1453;DYER3:p232,34.70,-79.89,curated,high,
 L58146b17df,Paroled,paroled,,,town,False,1,Paroled,DYER3:p232,,,curated_none,,
 L15ef09c3af,Olley's Farm,olleys farm,GA,,town,True,6,Olley's Farm,DYER3:p1366;DYER3:p1528;DYER3:p1813;DYER3:p233;DYER3:p343;DYER3:p418,33.930,-84.620,curated,high,
-L08b6d3e104,On line of Nickajack Creek,line nickajack creek,GA,,creek,from_events,4,Line of Nickajack Creek;On line of Nickajack Creek,DYER3:p1585;DYER3:p233;DYER3:p284;DYER3:p566,33.830,-84.530,curated,high,
+L08b6d3e104,On line of Nickajack Creek,line nickajack creek,,,creek,False,4,Line of Nickajack Creek;On line of Nickajack Creek,DYER3:p1585;DYER3:p233;DYER3:p284;DYER3:p566,33.830,-84.530,curated,high,
 L037598da62,Cape Fear Intrenchments,cape fear intrenchments,NC,,town,curated,9,Cape Fear Intrenchments;Cape Fear Intrenchments February 11-13;Cape Fear intrenchments,DYER3:p1104;DYER3:p1140;DYER3:p1199;DYER3:p1275;DYER3:p1277;DYER3:p1297;DYER3:p1320;DYER3:p233;DYER3:p643,34.06,-77.91,curated,high,
 L487dfd99dc,Operating against Bushwhackers of Price's Army,operating against bushwhackers prices army,,,town,False,1,Operating against Bushwhackers of Price's Army,DYER3:p234,,,curated_none,,
 L57193416c5,Mt. Zion Church,mount zion church,,,church,False,6,"Mount Zion Church;Mt. Zion Church;Mt. Zion Church, near Aldie",DYER3:p1592;DYER3:p234;DYER3:p322;DYER3:p566;DYER3:p568;DYER3:p690;DYER3:p869,,,no_state,,
@@ -7957,7 +7957,6 @@ L9d123e369d,Creelsbore,creelsbore,KY,,town,curated,1,Creelsbore,DYER3:p301,36.88
 L8041bd8ab8,Hadix Ferry,hadix ferry,,,ferry,False,1,Hadix Ferry,DYER3:p304,,,no_state,,
 La032442edf,Georgetown,georgetown,,,town,False,6,At Georgetown;Duty at Georgetown;Georgetown,DYER3:p1533;DYER3:p2079;DYER3:p283;DYER3:p768;DYER3:p983,,,no_state,,
 Ld7231c2045,R.R. crossing at Fork Deer River,r r crossing fork deer river,,,river,False,1,R.R. crossing at Fork Deer River,DYER3:p299,,,pending,,
-L806b473817,Mingo Creek,mingo creek,,,creek,False,1,Mingo Creek,DYER3:p311,,,pending,,
 Le9462e326c,Fulton County,fulton county,MO,,county,False,1,Fulton County,DYER3:p311,,,not_found,,
 L1761bd619b,Mitchell's Cross Roads,mitchells crossroads,,,road,False,5,Mitchell's Cross Roads,DYER3:p312;DYER3:p361;DYER3:p379;DYER3:p478;DYER3:p517,,,no_state,,
 L62f9ed12f8,Languelle Creek,languelle creek,MS,,creek,curated,1,Languelle Creek,DYER3:p312,,,pending,,
@@ -7988,7 +7987,6 @@ L69ab8d135a,Bristol,bristol,VA,,town,False,3,"Bristol;Briston, Va.",DYER3:p321;D
 Le9d8981f0f,Hillsbore,hillsbore,GA,,other,curated,2,Hillsbore,DYER3:p1083;DYER3:p322,33.18,-83.64,curated,high,
 L029cc7efea,Been's Station,beens station,TN,,station,curated,1,Been's Station,DYER3:p322,36.34,-83.35,curated,high,
 L5452e43f61,Hillsborough Sunshine Church,hillsborough sunshine church,TN,,other,from_events,1,Hillsborough Sunshine Church,DYER3:p323,,,not_found,,
-L2919990520,Mine Creek,mine creek,,,creek,False,3,Mine Creek,DYER3:p324;DYER3:p532;DYER3:p881;DYER3:p884;DYER3:p889;DYER3:p891;DYER3:p909;DYER3:p911,,,pending,,
 L6db18469c1,Marias des Cygnes,marias des cygnes,KS,,town,curated,3,Marias des Cygnes,DYER3:p1879;DYER3:p324;DYER3:p929,38.25,-94.66,curated,high,
 L9adb409229,Marion,marion,,,town,False,10,Engagement near Marion;Marion,DYER3:p1355;DYER3:p1798;DYER3:p1799;DYER3:p1932;DYER3:p2032;DYER3:p324;DYER3:p499;DYER3:p513;DYER3:p566;DYER3:p568;DYER3:p573;DYER3:p947,,,no_state,,
 L31bcbb1963,Nolin Creek,nolin creek,,,creek,False,1,Nolin Creek,DYER3:p324,,,no_state,,
@@ -8015,7 +8013,7 @@ L17ca58e9ba,Morgan through Indiana,morgan through indiana,,,town,False,1,Morgan 
 L981a75e34f,Capital Hill,capital hill,DC,,mountain,True,4,"At Capital Hill;Camp on Capital Hill;Capital Hill;Capital Hill, Defences of Washington, D.C",DYER3:p1038;DYER3:p344;DYER3:p706;DYER3:p751,38.89,-77.00,curated,high,
 L07c5ce3cca,Fords of the Rappahannock,fords rappahannock,VA,,ford,True,32,Fords of the Rappahannock;Fords of the Rappahannock August 20-23;Fords of the Rappahannock August 21-23,DYER3:p1007;DYER3:p1057;DYER3:p1114;DYER3:p1128;DYER3:p1148;DYER3:p1163;DYER3:p1181;DYER3:p1189;DYER3:p1231;DYER3:p1252;DYER3:p1253;DYER3:p1347;DYER3:p1372;DYER3:p1386;DYER3:p1387;DYER3:p1508;DYER3:p1572;DYER3:p1618;DYER3:p1622;DYER3:p1685;DYER3:p1697;DYER3:p1701;DYER3:p1702;DYER3:p1720;DYER3:p1763;DYER3:p1820;DYER3:p1859;DYER3:p1897;DYER3:p1901;DYER3:p1902;DYER3:p1983;DYER3:p2005;DYER3:p344;DYER3:p623;DYER3:p662;DYER3:p686;DYER3:p718;DYER3:p775;DYER3:p988,38.59,-77.86,curated,high,
 Le506fe1735,Bragg in Kentucky,bragg kentucky,,,town,False,1,Bragg in Kentucky,DYER3:p345,,,curated_none,,
-L7c6302efbd,Leet's Tan Yard or Rock Springs,leets tan yard or rock springs,GA,,town,curated,1,Leet's Tan Yard or Rock Springs,DYER3:p346,34.80,-85.20,curated,high,
+L7c6302efbd,Leet's Tan Yard or Rock Springs,leets tan yard or rock springs,GA,,town,from_events,1,Leet's Tan Yard or Rock Springs,DYER3:p346,34.80,-85.20,curated,high,
 L48e179d5f6,Alexander's,alexanders,GA,,town,curated,1,Alexander's,DYER3:p346,34.90,-85.15,curated,high,
 L78f381f950,Bend of Chucky River,bend chucky river,TN,,river,curated,1,Bend of Chucky River,DYER3:p346,36.02,-83.40,curated,high,
 L069c9d151d,Lyons from Paris,lyons from paris,KY,,town,False,1,Lyons from Paris,DYER3:p346,,,not_found,,
@@ -8056,7 +8054,7 @@ Le4ac60990e,James at Deep Bottom,james deep bottom,VA,,town,from_events,3,James 
 Lfe400bf64a,New York City,new york city,NY,,town,curated,16,First organized at New York City as a Squadron of two Companies;New York City;New York City February 17;New York City March 7;New York City during Election of 1864;New York City during draft disturbances;On detached duty at New York City;New York City and Kingston,DYER3:p1048;DYER3:p1052;DYER3:p1140;DYER3:p1158;DYER3:p1251;DYER3:p1259;DYER3:p1306;DYER3:p1402;DYER3:p1403;DYER3:p1545;DYER3:p1549;DYER3:p1823;DYER3:p1827;DYER3:p1830;DYER3:p1835;DYER3:p2003;DYER3:p364;DYER3:p655;DYER3:p839,40.71,-74.01,curated,high,
 Ld33fc14b1a,Cheat Mountain Summit,cheat mountain summit,WV,,mountain,True,4,"Cheat Mountain Summit;West Virginia July 26, reaching Cheat Mountain Summit",DYER3:p1386;DYER3:p1387;DYER3:p1396;DYER3:p1401;DYER3:p1431;DYER3:p1432;DYER3:p1442;DYER3:p365,38.62,-79.88,curated,high,
 L00388dacad,Saxall's,saxalls,VA,,town,curated,2,"Saxall's;Saxall's, Herring Creek, Harrison's Landing",DYER3:p365,37.32,-77.19,curated,high,
-Leb7029920e,Robertson's Tavern or Locust Grove,robertsons tavern or locust grove,VA,,town,from_events,4,"Robertson's Tavern or Locust Grove;Robertson's Tavern, or Locust Grove",DYER3:p1402;DYER3:p1403;DYER3:p1408;DYER3:p1409;DYER3:p366;DYER3:p730;DYER3:p734,38.34,-77.78,curated,high,
+Leb7029920e,Robertson's Tavern or Locust Grove,robertsons tavern or locust grove,VA,,town,curated,4,"Robertson's Tavern or Locust Grove;Robertson's Tavern, or Locust Grove",DYER3:p1402;DYER3:p1403;DYER3:p1408;DYER3:p1409;DYER3:p366;DYER3:p730;DYER3:p734,38.34,-77.78,curated,high,
 L8a55df3539,"Salient ""Bloody Angle""",salient bloody angle,VA,,town,from_events,10,"Salient ""Bloody Angle"";Salient (""Bloody Angle"");Salient, ""Bloody Angle,"";the Salient ""Bloody Angle"";the Salient, ""Bloody Angle,"";Salient (or ""Bloody Angle"");the Salient or ""Bloody Angle""",DYER3:p1110;DYER3:p1116;DYER3:p1127;DYER3:p1149;DYER3:p1187;DYER3:p1218;DYER3:p1251;DYER3:p1283;DYER3:p1284;DYER3:p1294;DYER3:p366;DYER3:p813;DYER3:p817;DYER3:p839,37.2312418,-77.3731337,nominatim,medium,"Salient, Virginia, USA"
 L653fe97cb8,Elkwater Valley,elkwater valley,WV,,region,False,1,Elkwater Valley,DYER3:p366,38.63,-79.98,curated,high,
 L55cf2f54bd,United States service,united states service,,,town,False,1,United States service,DYER3:p367,,,curated_none,,
@@ -8313,7 +8311,6 @@ L22a7b64515,Macon City,macon city,MO,,town,True,4,Duty at Macon City;Macon City,
 L65742bf1d5,Jenks' Station,jenks station,GA,,station,curated,1,Jenks' Station,DYER3:p482,,,pending,,
 L91795bc354,Hagar's Woods,hagars woods,MO,,town,curated,1,Hagar's Woods,DYER3:p483,,,pending,,
 Lad16d5901f,Blackburn's Mills,blackburns mills,AR,,other,curated,1,Blackburn's Mills,DYER3:p485,,,pending,,
-Lb9a82e2bc0,Elliott's Mills,elliotts mills,,,other,False,3,Elliott's Mills,DYER3:p1579;DYER3:p489;DYER3:p624,,,no_state,,
 Laf6c8f4c3d,Boneyard,boneyard,,,town,False,1,Boneyard,DYER3:p489,,,no_state,,
 L41efe3de0d,Bushy Mountain,bushy mountain,GA,,mountain,True,5,Bushy Mountain,DYER3:p1378;DYER3:p495;DYER3:p498;DYER3:p501;DYER3:p502;DYER3:p511;DYER3:p512;DYER3:p517;DYER3:p518;DYER3:p928;DYER3:p932;DYER3:p938;DYER3:p956;DYER3:p957,34.8475827,-84.4079797,nominatim,high,"Bushy Mountain, Georgia, USA"
 Ld4722f955f,Fort Hill Bastion,fort hill bastion,MS,,fort,curated,1,Fort Hill Bastion,DYER3:p503,32.35,-90.86,curated,high,
@@ -8445,7 +8442,7 @@ L523ab8cc07,Newton and Jasper Counties,newton and jasper counties,,,county,False
 L40691b9c0f,Cabbel,cabbel,,,town,False,1,Cabbel,DYER3:p530,,,curated_none,,
 L2e8fda1492,Oldtown and Trenton,oldtown and trenton,,,town,False,1,Oldtown and Trenton,DYER3:p531,,,no_state,,
 L13720af747,Johnsonville and Marianna,johnsonville and marianna,AR,,town,curated,1,Johnsonville and Marianna,DYER3:p531,,,pending,,
-L5a5f8dab06,Big and Little Creeks,big and little creeks,MO,,creek,curated,1,Big and Little Creeks,DYER3:p532,,,pending,,
+L5a5f8dab06,Big and Little Creeks,big and little creeks,AR,,creek,curated,1,Big and Little Creeks,DYER3:p532,,,pending,,
 Leb80bbcf20,Mount Elba and Longview,mount elba and longview,AR,,town,curated,1,Mount Elba and Longview,DYER3:p532,33.84,-92.18,curated,high,
 L4bc577d652,Paoli,paoli,,,town,False,1,Paoli,DYER3:p533,,,pending,,
 L4dd4e3555e,Jacinto and Bay Springs,jacinto and bay springs,MS,,town,curated,1,Jacinto and Bay Springs,DYER3:p534,34.77,-88.40,curated,high,
@@ -8532,7 +8529,7 @@ L49fe2ac732,"Warfield's, near Columbia",warfields columbia,TN,,town,from_events,
 L7003d64299,"Franklin Pike, near Nashville",franklin pike nashville,TN,,road,curated,1,"Franklin Pike, near Nashville",DYER3:p572,36.05,-86.80,curated,high,
 Lff7fbc1a75,Tyler Mountain,tyler mountain,WV,,mountain,curated,1,Tyler Mountain,DYER3:p573,38.40,-81.75,curated,high,
 L2c33272f6b,Greenup on the Ohio River,greenup ohio river,KY,,river,curated,1,Greenup on the Ohio River,DYER3:p574,38.57,-82.83,curated,high,
-L14561dba81,Logan's Cross Roads on Fishing Creek,logans crossroads fishing creek,KY,,creek,curated,1,Logan's Cross Roads on Fishing Creek,DYER3:p576,37.08,-84.80,curated,high,
+L14561dba81,Logan's Cross Roads on Fishing Creek,logans crossroads fishing creek,KY,,creek,from_events,1,Logan's Cross Roads on Fishing Creek,DYER3:p576,37.08,-84.80,curated,high,
 L7d5443f235,"Fort Gibson, C. N",fort gibson c n,OK,,fort,from_name,2,"Fort Gibson, C. N;Fort Gibson, C. N.",DYER3:p1879;DYER3:p544,,,pending,,
 L7dbfa44473,"Locust Grove, C. N",locust grove c n,OK,,town,from_name,1,"Locust Grove, C. N;Locust Grove, C. N.",DYER3:p548,,,pending,,
 L7f878355ef,"Scullyville, C. N",scullyville c n,OK,,town,from_name,1,"Scullyville, C. N;Scullyville, C. N.",DYER3:p551,,,pending,,
@@ -8604,7 +8601,7 @@ Lb96222a74d,Creelsboro,creelsboro,KY,,town,curated,1,Creelsboro,DYER3:p597,36.88
 Lf313cd2ab0,"Round Mountain, near Woodbury",round mountain woodbury,TN,,mountain,False,1,"Round Mountain, near Woodbury",DYER3:p600,35.83,-86.07,curated,high,
 L22a4a4faf2,Watauga,watauga,TN,,town,curated,1,Watauga,DYER3:p602,,,pending,,
 La321e4d40d,Armstrong's Hill,armstrongs hill,TN,,mountain,curated,1,Armstrong's Hill,DYER3:p602,,,pending,,
-La1286b19f8,"Isham's Ford, Chattahoochie River",ishams ford chattahoochie river,GA,,river,from_events,1,"Isham's Ford, Chattahoochie River",DYER3:p602,,,pending,,
+La1286b19f8,"Isham's Ford, Chattahoochie River",ishams ford chattahoochie river,GA,,river,curated,1,"Isham's Ford, Chattahoochie River",DYER3:p602,,,pending,,
 L4bca05ec0b,South Carrollton,south carrollton,,,town,False,1,South Carrollton,DYER3:p603,,,no_state,,
 La81857912e,Stock Creek and Holston River,stock creek and holston river,TN,,creek,curated,1,Stock Creek and Holston River,DYER3:p605,35.88,-83.92,curated,high,
 L50510f8e12,Buckhead or Nancy's Creek,buckhead or nancys creek,GA,,creek,curated,1,Buckhead or Nancy's Creek,DYER3:p606,33.85,-84.38,curated,high,
@@ -8651,6 +8648,7 @@ L8d79acb694,McWilliams' Plantations,mcwilliams plantations,LA,,plantation,curate
 L78dd9a6ad6,Bayou Boeuf and Thibodeaux,bayou boeuf and thibodeaux,,,bayou,False,1,Bayou Boeuf and Thibodeaux,DYER3:p617,,,no_state,,
 L7b7db33331,"Lake Veret, Grand Bayou and the Park",lake veret grand bayou and park,,,bayou,False,1,"Lake Veret, Grand Bayou and the Park",DYER3:p617,,,no_state,,
 L11b1400868,Monett's Bluff,monetts bluff,LA,,town,True,6,"Monett's Bluff;Monett's Bluff, Cane River Crossing",DYER3:p1322;DYER3:p1521;DYER3:p619;DYER3:p692;DYER3:p750;DYER3:p987,31.27,-92.93,curated,high,
+L67ca8b3b74,Black Creek,black creek,FL,,creek,curated,7,"Black Creek;Black Creek,;Black Creek, or Tunstall Station, and White House, or St. Peter's Church",DYER3:p1348;DYER3:p1573;DYER3:p1949;DYER3:p1958;DYER3:p1959;DYER3:p1963;DYER3:p1966;DYER3:p1972;DYER3:p624;DYER3:p688;DYER3:p776,,,pending,,
 Lfbdefd6b45,Fame's Cross Roads,fames crossroads,VA,,crossroads,curated,2,Fame's Cross Roads;Fame's Cross Roads and Amelia Springs,DYER3:p625,37.33,-78.03,curated,high,
 L95fe4689d4,Deatonville Road,deatonville road,VA,,road,True,4,Deatonville Road;Deatonville Road and Sailor's Creek,DYER3:p1061;DYER3:p1077;DYER3:p1090;DYER3:p1587;DYER3:p625,37.30,-78.23,curated,high,
 L3641e70196,Briery Creek,briery creek,VA,,creek,curated,2,Briery Creek;Briery Creek and Farmville,DYER3:p625,37.30,-78.39,curated,high,
@@ -8686,7 +8684,7 @@ L2c6791c399,"Salem, New Baltimore and near Warrenton",salem new baltimore and wa
 L9530fa9960,Halltown and Charlestown,halltown and charlestown,WV,,town,curated,1,Halltown and Charlestown,DYER3:p624,39.31,-77.81,curated,high,
 L7098239b94,Ground Squirrel Church and Yellow Tavern,ground squirrel church and yellow tavern,VA,,church,curated,5,Ground Squirrel Church and Yellow Tavern,DYER3:p1132;DYER3:p1821;DYER3:p1941;DYER3:p1964;DYER3:p1966;DYER3:p1971;DYER3:p1972;DYER3:p1979;DYER3:p1981;DYER3:p1983;DYER3:p624,37.65,-77.45,curated,high,
 L6a1b39f1b4,Brook Church or Fortifications of Richmond,brook church or fortifications richmond,VA,,church,from_events,4,"Brook Church or Fortifications of Richmond;Brook Church, Fortifications of Richmond;Brooks' Church or fortifications of Richmond",DYER3:p1058;DYER3:p1587;DYER3:p1598;DYER3:p624,37.60,-77.45,curated,high,
-L32f6bc88ae,"Black Creek, Tunstall Station",black creek tunstall station,,,creek,False,1,"Black Creek, Tunstall Station",DYER3:p624,37.56,-77.07,curated,high,
+L32f6bc88ae,"Black Creek, Tunstall Station",black creek tunstall station,VA,,creek,from_events,1,"Black Creek, Tunstall Station",DYER3:p624,37.56,-77.07,curated,high,
 L055e5befb4,Namozine Church and Jettersville,namozine church and jettersville,VA,,church,curated,1,Namozine Church and Jettersville,DYER3:p625,37.29,-77.85,curated,high,
 Le11bebad0d,Marksville or Avoyelle's Prairie,marksville or avoyelles prairie,LA,,other,curated,1,Marksville or Avoyelle's Prairie,DYER3:p625,31.13,-92.07,curated,high,
 L292059d906,"Harris' Farm, Fredericksburg Road",harris farm fredericksburg road,VA,,road,from_events,4,"Harris Farm, Fredericksburg Road;Harris' Farm, Fredericksburg Road",DYER3:p1023;DYER3:p1025;DYER3:p1031;DYER3:p626;DYER3:p636;DYER3:p652;DYER3:p727;DYER3:p731,38.23,-77.57,curated,high,
@@ -8802,7 +8800,7 @@ L827e61098e,Davis' Farm,davis farm,VA,,other,curated,1,Davis' Farm,DYER3:p688,,,
 L8346b193af,Brockville,brockville,MD,,town,curated,1,Brockville,DYER3:p690,,,pending,,
 L195b8e6b66,Warrenton Pike,warrenton pike,VA,,road,curated,1,Warrenton Pike,DYER3:p690,,,pending,,
 L58d2a4c269,Frederick Pike,frederick pike,VA,,road,curated,1,Frederick Pike,DYER3:p690,39.20,-78.15,curated,high,
-Le4e7e053cc,Toll Gate,toll gate,,,town,False,2,"Toll Gate;Toll Gate, near Front Royal",DYER3:p1583;DYER3:p691,39.05,-78.12,curated,high,
+Le4e7e053cc,Toll Gate,toll gate,VA,,town,from_events,2,"Toll Gate;Toll Gate, near Front Royal",DYER3:p1583;DYER3:p691,39.05,-78.12,curated,high,
 Leb1b823754,Cottonwood Springs,cottonwood springs,CO,,town,False,1,"Cottonwood Springs;Cottonwood Springs, Colo",DYER3:p693,,,not_found,,
 Lbe0f99813f,South Fork,south fork,FL,,town,from_events,1,"South Fork;South Fork, Black Creek",DYER3:p694,26.1010497,-80.1663821,nominatim,high,"South Fork, Florida, USA"
 L5f7eff0637,Gum Swamp,gum swamp,,,other,False,5,Gum Swamp,DYER3:p1123;DYER3:p1675;DYER3:p694;DYER3:p721;DYER3:p764,,,no_state,,
@@ -9322,13 +9320,13 @@ L09ff0a063e,Fremont's advance on Springfield,fremonts advance springfield,MO,,to
 L85d19c7556,"Lotspeach Farm, near Wadesburg",lotspeach farm wadesburg,MO,,town,curated,2,"Lotspeach Farm, near Wadesburg",DYER3:p861;DYER3:p880,,,pending,,
 L7c9efb0f07,Carter's Creek,carters creek,,,creek,False,1,Carter's Creek,DYER3:p861;DYER3:p862,,,no_state,,
 L3cc786876c,"Shawnee Mound, Milford, Blackwater River",shawnee mound milford blackwater river,MO,,river,curated,1,"Shawnee Mound, Milford, Blackwater River",DYER3:p862,38.84,-93.65,curated,high,
-L0f95dfa6c7,"Roan's Tan Yard, Silver Creek",roans tan yard silver creek,MO,,creek,from_events,2,"Roan's Tan Yard, Silver Creek",DYER3:p1360;DYER3:p862;DYER3:p866,39.38,-92.43,curated,high,
+L0f95dfa6c7,"Roan's Tan Yard, Silver Creek",roans tan yard silver creek,MO,,creek,curated,2,"Roan's Tan Yard, Silver Creek",DYER3:p1360;DYER3:p862;DYER3:p866,39.38,-92.43,curated,high,
 Lb5837cba00,"Newtonia, Battle of Prairie Grove",newtonia battle prairie grove,AR,,town,False,1,"Newtonia, Battle of Prairie Grove;Newtonia, Battle of Prairie Grove, Ark",DYER3:p862,,,not_found,,
 Ld78538998f,"Stein's Creek, LaClede County",steins creek laclede county,MO,,creek,curated,1,"Stein's Creek, LaClede County",DYER3:p862,,,pending,,
 L8f54c111a6,"Big Indian Creek, White County",big indian creek white county,AR,,creek,curated,1,"Big Indian Creek, White County",DYER3:p863,,,pending,,
 Lc4fc39ba47,"Searcy, White County",searcy white county,AR,,county,curated,1,"Searcy, White County",DYER3:p863;DYER3:p872,35.25,-91.74,curated,high,
 Laf6b658c23,Panther Creek and Walnut Creek,panther creek and walnut creek,MO,,creek,curated,1,Panther Creek and Walnut Creek,DYER3:p864,,,pending,,
-Lc726cc919a,"Sear's Ford, Chariton River",sears ford chariton river,MO,,river,from_events,1,"Sear's Ford, Chariton River",DYER3:p864,39.70,-92.80,curated,high,
+Lc726cc919a,"Sear's Ford, Chariton River",sears ford chariton river,,,river,False,1,"Sear's Ford, Chariton River",DYER3:p864,39.70,-92.80,curated,high,
 L7c085a733f,"Blue Springs, near Independence",blue springs independence,MO,,town,from_events,1,"Blue Springs, near Independence",DYER3:p864;DYER3:p875,39.02,-94.28,curated,high,
 L49c0be4c5d,"Marshall, Arrow Rock Blackwater",marshall arrow rock blackwater,MO,,town,from_events,1,"Marshall, Arrow Rock Blackwater",DYER3:p864;DYER3:p874,39.12,-93.20,curated,high,
 Lecd740a00e,"Greenton Valley, near Hopewell",greenton valley hopewell,MO,,town,curated,1,"Greenton Valley, near Hopewell",DYER3:p864;DYER3:p865,39.00,-93.95,curated,high,
@@ -9451,7 +9449,7 @@ Lf988cf15a5,"Blackwater, near Columbus",blackwater columbus,MO,,other,curated,1,
 L137761b9ca,over Boston Mountains,over boston mountains,AR,,other,from_events,1,Expedition over Boston Mountains;over Boston Mountains,DYER3:p880,,,not_found,,
 L174c84f83f,[text missing],text missing,,,other,False,2,Scout from [text missing];[text missing],DYER3:p880;DYER3:p883,,,curated_none,,
 L51014b724c,Little Rock toward Monticello,little rock toward monticello,AR,,other,curated,2,Little Rock toward Monticello;Little Rock toward Monticello and Mt. Elba,DYER3:p1945;DYER3:p880;DYER3:p907,34.75,-92.29,curated,high,
-Lf381dd0eb0,"Post Oak Creek, near mouth of Briar",post oak creek mouth briar,,,creek,False,1,"Post Oak Creek, near mouth of Briar",DYER3:p880,,,not_found,,
+Lf381dd0eb0,"Post Oak Creek, near mouth of Briar",post oak creek mouth briar,MO,,creek,from_events,1,"Post Oak Creek, near mouth of Briar",DYER3:p880,,,not_found,,
 L269957c40d,"Kansas, to Independence",kansas to independence,MO,,other,from_events,1,"Kansas, to Independence",DYER3:p881,39.0908220,-94.4085850,nominatim,high,"Kansas, to Independence, Missouri, USA"
 L3b98c706ba,Newtonia to French Point,newtonia to french point,MO,,other,curated,1,Newtonia to French Point;Scout from Newtonia to French Point,DYER3:p881,36.88,-94.19,curated,high,
 L5926310574,"Dug Ford, near Jonesborough",dug ford jonesborough,MO,,ford,from_events,2,"Dug Ford, near Jonesborough",DYER3:p881;DYER3:p927,,,not_found,,
@@ -9459,7 +9457,7 @@ L34d97254a4,Warrensburg to Chapel Hill,warrensburg to chapel hill,MO,,other,cura
 L9ca1026855,"Merrick's Creek, near Holden",merricks creek holden,MO,,creek,curated,1,"Merrick's Creek, near Holden",DYER3:p881,38.75,-94.00,curated,high,
 Le81b6c671d,Crisp's Mills on Big Creek,crisps mills big creek,MO,,creek,curated,1,Crisp's Mills on Big Creek;Scout from Crisp's Mills on Big Creek,DYER3:p881,,,pending,,
 L27d8bde367,Sedalia to Scott's Ford on Blackwater,sedalia to scotts ford blackwater,MO,,ford,curated,1,Sedalia to Scott's Ford on Blackwater,DYER3:p881,38.70,-93.23,curated,high,
-L0d97597796,Marais des Cygnes,marais des cygnes,KS,,other,False,5,"Marais des Cygnes;Marias des Cygnes;Marias des Cygnes, Kan.",DYER2:p217;DYER2:p497;DYER2:p500;DYER2:p501;DYER3:p108;DYER3:p30;DYER3:p881,38.25,-94.66,curated,high,
+L0d97597796,Marais des Cygnes,marais des cygnes,KS,,other,from_events,5,"Marais des Cygnes;Marias des Cygnes;Marias des Cygnes, Kan.",DYER2:p217;DYER2:p497;DYER2:p500;DYER2:p501;DYER3:p108;DYER3:p30;DYER3:p881,38.25,-94.66,curated,high,
 L3571a48c1f,Warrensburg to Greenton Valley,warrensburg to greenton valley,MO,,other,curated,1,Scout from Warrensburg to Greenton Valley;Warrensburg to Greenton Valley,DYER3:p881,38.76,-93.74,curated,high,
 L02ec2c5746,Warrensburg to Miami,warrensburg to miami,MO,,other,curated,1,Scout from Warrensburg to Miami;Warrensburg to Miami,DYER3:p881,38.76,-93.74,curated,high,
 L0cac9c2515,Warrensburg to Snibar Hills,warrensburg to snibar hills,MO,,other,curated,1,Scout from Warrensburg to Snibar Hills;Warrensburg to Snibar Hills,DYER3:p881,38.76,-93.74,curated,high,
@@ -9477,13 +9475,11 @@ L9588f60ded,Turkey Creeks,turkey creeks,MO,,other,curated,1,Turkey Creeks,DYER3:
 Lc569692017,"DeGreen's Farm, near Lawrenceville",degreens farm lawrenceville,AR,,other,False,1,"DeGreen's Farm, near Lawrenceville",DYER3:p883,34.70,-91.35,curated,high,
 Ldd67ec265c,Springfield to Howell,springfield to howell,MO,,other,curated,1,Scout from Springfield to Howell;Springfield to Howell,DYER3:p883,37.21,-93.29,curated,high,
 Laf9331e6b4,Oregon Counties,oregon counties,MO,,other,curated,1,Oregon Counties,DYER3:p883,,,pending,,
-Lf3951786f7,Lebanon into North Alabama,lebanon into north alabama,,,other,False,1,Lebanon into North Alabama;Scout from Lebanon into North Alabama,DYER3:p883,,,no_state,,
 L4a24bc8c0a,Springfield toward Fayetteville,springfield toward fayetteville,AR,,other,False,1,Scout from Springfield toward Fayetteville;Springfield toward Fayetteville,DYER3:p883,,,not_found,,
 Lbbc7505d81,Honey Creeks,honey creeks,,,other,False,1,Honey Creeks,DYER3:p883,,,no_state,,
 La3bbe61643,Forsyth through Ozark,forsyth through ozark,MO,,other,curated,1,Forsyth through Ozark;Scout from Forsyth through Ozark,DYER3:p883,36.69,-93.12,curated,high,
 L5f147f432b,Douglass Counties,douglass counties,MO,,other,curated,1,Douglass Counties,DYER3:p883,,,pending,,
 L0af0b5a904,Buffalo Creek,buffalo creek,FL,,creek,curated,1,Buffalo Creek,DYER3:p883,,,pending,,
-L8c852e1400,Little Osage River,little osage river,,,river,False,3,Little Osage River,DYER3:p1880;DYER3:p1891;DYER3:p884,,,pending,,
 L3a2203915e,Springfield to Fort Smith,springfield to fort smith,AR,,fort,False,1,Springfield to Fort Smith,DYER3:p884;DYER3:p900,,,curated_none,,
 Lb146918741,In Scotland,scotland,MO,,other,curated,2,In Scotland;Scotland,DYER3:p884;DYER3:p953,,,pending,,
 Ld1cf7121c0,Boone Counties,boone counties,MO,,other,curated,1,Boone Counties,DYER3:p884,,,pending,,
@@ -9498,7 +9494,7 @@ Lbd132c8854,Corinth to Florence,corinth to florence,AL,,other,False,1,Corinth to
 La9caf4bedb,Big Black River to Yazoo City,big black river to yazoo city,MS,,river,curated,1,Big Black River to Yazoo City,DYER3:p886,,,pending,,
 Laf30e9d17f,Moore's Ford near Benton,moores ford benton,MS,,ford,from_events,1,Moore's Ford near Benton,DYER3:p886,32.80,-90.25,curated,high,
 L2c521f4b5b,Treadwell's Plantation near Clinton,treadwells plantation clinton,MS,,plantation,curated,1,Treadwell's Plantation near Clinton,DYER3:p886,32.34,-90.32,curated,high,
-L30b8f204c0,Osage Mine Creek,osage mine creek,,,creek,False,1,Osage Mine Creek,DYER3:p886,38.13,-94.74,curated,high,
+L30b8f204c0,Osage Mine Creek,osage mine creek,KS,,creek,from_events,1,Osage Mine Creek,DYER3:p886,38.13,-94.74,curated,high,
 L61b0578b19,"Ala., to Macon",ala to macon,GA,,other,False,1,"Ala., to Macon",DYER3:p886,,,curated_none,,
 Lb943ed74f0,Ebenezer Church near Maplesville,ebenezer church maplesville,AL,,church,from_events,1,Ebenezer Church near Maplesville,DYER3:p887,32.840,-86.880,curated,high,
 Lfe878c02bf,Headquarters at Louisiana,headquarters louisiana,MO,,other,curated,1,Headquarters at Louisiana,DYER3:p887,39.45,-91.05,curated,high,
@@ -9517,7 +9513,7 @@ L389b3c2677,College Hill,college hill,MS,,other,curated,2,College Hill,DYER3:p13
 L1a84bbf21f,Campbellville,campbellville,,,town,False,1,Campbellville,DYER3:p889,,,no_state,,
 Le8569c570e,Fort Laramie,fort laramie,,,fort,False,2,Fort Laramie,DYER3:p1354;DYER3:p889,42.21,-104.56,curated,high,
 Lcf3e081cc6,Fort Connor,fort connor,,,fort,False,1,Fort Connor,DYER3:p889,43.90,-106.20,curated,high,
-L2fe8c57ac4,"Mingo Creek, near St. Francisville",mingo creek saint francisville,,,creek,False,1,"Mingo Creek, near St. Francisville",DYER3:p889,,,not_found,,
+L2fe8c57ac4,"Mingo Creek, near St. Francisville",mingo creek saint francisville,MO,,creek,from_events,1,"Mingo Creek, near St. Francisville",DYER3:p889,,,not_found,,
 L98ec6875e8,"Crooked Creek, near Dallas",crooked creek dallas,MO,,creek,curated,1,"Crooked Creek, near Dallas",DYER3:p889,,,pending,,
 Laf89425f8d,Miller,miller,TX,,town,False,1,Miller,DYER3:p890,29.7548197,-98.7005940,nominatim,high,"Miller, Texas, USA"
 L92fb26cf2a,LaClede Counties,laclede counties,,,other,False,1,LaClede Counties,DYER3:p890,,,no_state,,
@@ -9898,7 +9894,7 @@ L1f4c0e3c35,Falling Water,falling water,MD,,town,curated,4,Falling Water,DYER3:p
 Leec585e993,"Woodstock, Luray Gap",woodstock luray gap,VA,,gap,curated,1,"Woodstock, Luray Gap",DYER3:p1050,38.88,-78.51,curated,high,
 L31fc497a3c,Big Sewell Mountain,big sewell mountain,WV,,mountain,curated,2,Big Sewell Mountain,DYER3:p1050;DYER3:p1413;DYER3:p1414,38.00,-80.95,curated,high,
 L63a1d5ea40,"Darkesville, near Bunker Hill",darkesville bunker hill,WV,,other,from_events,1,"Darkesville, near Bunker Hill",DYER3:p1050,39.36,-78.00,curated,high,
-Lb84042784e,Forest Hill or Timberville,forest hill or timberville,VA,,other,from_events,4,Forest Hill or Timberville,DYER3:p1051;DYER3:p1351;DYER3:p1595;DYER3:p1997,38.63,-78.77,curated,high,
+Lb84042784e,Forest Hill or Timberville,forest hill or timberville,,,other,False,4,Forest Hill or Timberville,DYER3:p1051;DYER3:p1351;DYER3:p1595;DYER3:p1997,38.63,-78.77,curated,high,
 Ldab52954b0,Geneva,geneva,NY,,town,curated,1,"Geneva;Geneva, N.Y",DYER3:p1051,42.87,-76.98,curated,high,
 Ldcf59db707,"Rude's Hill, near Mt. Jackson",rudes hill mount jackson,VA,,other,from_events,5,"Rude's Hill near Mt. Jackson;Rude's Hill, near Mt. Jackson",DYER3:p1052;DYER3:p1091;DYER3:p1351;DYER3:p1601;DYER3:p1821;DYER3:p1846;DYER3:p1848,38.71,-78.67,curated,high,
 L19f25714e0,Newburg,newburg,NY,,town,curated,1,"Newburg;Newburg, N.Y",DYER3:p1052,41.50,-74.01,curated,high,
@@ -9999,12 +9995,12 @@ L778d1afdd4,Fort Magruder,fort magruder,VA,,fort,False,2,Fort Magruder,DYER3:p10
 Lcc2d7b0505,Germanis,germanis,VA,,town,False,1,Germanis,DYER3:p1070,38.37,-77.78,curated,high,
 Le6c7bfcf6c,Warwick River,warwick river,VA,,river,False,4,Warwick River,DYER3:p1070;DYER3:p1649;DYER3:p1826;DYER3:p1899,37.1347315,-76.5820220,nominatim,high,"Warwick River, Virginia, USA"
 L4b76c1026a,Crump's or Baltimore Cross Roads,crumps or baltimore crossroads,VA,,crossroads,False,1,Crump's or Baltimore Cross Roads,DYER3:p1070,37.53,-77.03,curated,high,
-L3e989bb9cc,Benevola or Beaver Creek,benevola or beaver creek,MD,,creek,False,4,Benevola or Beaver Creek,DYER3:p1070;DYER3:p1599;DYER3:p1941,39.53,-77.67,curated,high,
+L3e989bb9cc,Benevola or Beaver Creek,benevola or beaver creek,MD,,creek,False,1,Benevola or Beaver Creek,DYER3:p1070,39.53,-77.67,curated,high,
 L733df3fcb4,Winchester into Faquier,winchester into faquier,VA,,town,False,3,Winchester into Faquier;Winchester into Faquier and Loudoun Counties;Winchester into Fauquier,DYER3:p1056;DYER3:p1071;DYER3:p1981,,,not_found,,
 L79e8dd1f5f,Corbin's Cross Roads near Amissville,corbins crossroads amissville,VA,,crossroads,False,4,"Corbin's Cross Roads near Amissville;Corbin's Cross Roads, near Amissville",DYER3:p1072;DYER3:p1662;DYER3:p1950;DYER3:p1972,38.68,-77.99,curated,high,
 L6094b78dd1,Uniontown,uniontown,VA,,town,False,1,Uniontown,DYER3:p1072,38.8209470,-77.4516552,nominatim,high,"Uniontown, Virginia, USA"
 L210ab6b3e6,Rapidan Bridge,rapidan bridge,VA,,bridge,False,1,Rapidan Bridge,DYER3:p1072,38.31,-78.07,curated,high,
-L04830448d4,Benevola or Beaver Creek,benevola or beaver creek,MD,,creek,curated,1,Benevola or Beaver Creek,DYER3:p1072,39.53,-77.67,curated,high,
+L04830448d4,Benevola or Beaver Creek,benevola or beaver creek,MD,,creek,curated,4,Benevola or Beaver Creek,DYER3:p1070;DYER3:p1072;DYER3:p1599;DYER3:p1941,39.53,-77.67,curated,high,
 L58eb63e8b8,Germania,germania,VA,,town,False,1,Germania,DYER3:p1070;DYER3:p1072,38.3139836,-77.4712641,nominatim,high,"Germania, Virginia, USA"
 L2c994ccbad,Hunter's Ford,hunters ford,VA,,ford,False,1,Hunter's Ford,DYER3:p1073,36.8380691,-76.4307417,nominatim,medium,"Hunter's, Virginia, USA"
 L7711fee5a4,Little Creek,little creek,VA,,creek,False,1,Little Creek,DYER3:p1073,36.9744983,-76.6391091,nominatim,high,"Little Creek, Virginia, USA"
@@ -10090,7 +10086,6 @@ Ld6d313be36,Newtown and Woodstock,newtown and woodstock,VA,,town,curated,1,Newto
 L31e959a45a,"Bushy Ridge, Charlestown",bushy ridge charlestown,WV,,town,curated,1,"Bushy Ridge, Charlestown",DYER3:p1087,39.29,-77.86,curated,high,
 L6ad2561a1c,Snicker's Gap and Snicker's Ferry,snickers gap and snickers ferry,VA,,ferry,curated,1,Snicker's Gap and Snicker's Ferry,DYER3:p1087,39.12,-77.88,curated,high,
 Lfc15ed1b21,Ashby's Gap and Berry's Ford,ashbys gap and berrys ford,VA,,ford,curated,1,Ashby's Gap and Berry's Ford,DYER3:p1087,39.02,-77.97,curated,high,
-L0e71b5a1f6,Bunker Hill and Martinsburg,bunker hill and martinsburg,VA,,other,from_events,3,Bunker Hill and Martinsburg,DYER3:p1087;DYER3:p1146;DYER3:p1852,,,not_found,,
 Lc40845b3db,Nineyah,nineyah,VA,,town,curated,1,Nineyah,DYER3:p1087,38.99,-78.23,curated,high,
 Ld5a00f492e,"Stony Creek, Hawkinsville",stony creek hawkinsville,VA,,creek,curated,1,"Stony Creek, Hawkinsville;Stony Creek, Hawkinsville, and Rude's Hill, near Front Royal",DYER3:p1087,,,pending,,
 L023c02b908,Brucetown and near Winchester,brucetown and winchester,VA,,town,curated,2,Brucetown and Winchester;Brucetown and near Winchester,DYER3:p1088;DYER3:p1821,39.24,-78.09,curated,high,
@@ -10173,7 +10168,7 @@ L130a327808,Jarrett's Station and Nottaway River,jarretts station and nottaway r
 L628b09de42,Flat Creek Bridge near Chula Depot,flat creek bridge chula depot,VA,,creek,from_events,2,"Flat Creek Bridge near Chula Depot;Flat Creek Bridge, near Chula Depot",DYER3:p1134;DYER3:p1590,37.41,-77.83,curated,high,
 L833d840ca7,Bernard's Mills,bernards mills,,,other,False,1,Bernard's Mills,DYER3:p1134,,,no_state,,
 Lbc985e9c53,Murfree's,murfrees,NC,,town,False,1,"Murfree's;Murfree's, N. C.",DYER3:p1134,,,not_found,,
-L3a740f7100,"Strawberry Plains, New Market Heights",strawberry plains new market heights,,,other,False,1,"Strawberry Plains, New Market Heights",DYER3:p1136,,,not_found,,
+L3a740f7100,"Strawberry Plains, New Market Heights",strawberry plains new market heights,VA,,other,from_events,1,"Strawberry Plains, New Market Heights",DYER3:p1136,,,not_found,,
 L3fc3c93ff1,Rochester,rochester,,,town,False,1,Rochester,DYER3:p1140,,,no_state,,
 L6c5e257658,Comite Bridge,comite bridge,LA,,bridge,curated,1,Comite Bridge,DYER3:p1141,,,pending,,
 Ld2a3344ba3,Tarborg,tarborg,NC,,town,curated,1,Tarborg,DYER3:p1143,35.90,-77.54,curated,high,
@@ -10447,7 +10442,7 @@ L7f8dd8349e,Altamaha Bridge,altamaha bridge,GA,,bridge,curated,1,Altamaha Bridge
 Lac8df88e81,Warren,warren,OH,,town,curated,1,Warren,DYER3:p1347,41.24,-80.82,curated,high,
 L751d1987fc,Jones' Cross Roads near Williamsport,jones crossroads williamsport,MD,,crossroads,True,3,"Jones' Cross Roads near Williamsport;Jones' Cross Roads, near Williamsport",DYER3:p1348;DYER3:p1586;DYER3:p1596;DYER3:p1973,39.56,-77.78,curated,high,
 L1c83a4823b,Auburn Bristoe,auburn bristoe,,,town,False,1,Auburn Bristoe,DYER3:p1348,,,no_state,,
-L329e2b1a39,Tunstill Station,tunstill station,,,station,False,1,Tunstill Station,DYER3:p1348,37.56,-77.07,curated,high,
+L329e2b1a39,Tunstill Station,tunstill station,VA,,station,from_events,1,Tunstill Station,DYER3:p1348,37.56,-77.07,curated,high,
 L1715a0cd40,Zollicoffer Station,zollicoffer station,TN,,station,curated,1,Zollicoffer Station,DYER3:p1349,36.47,-82.26,curated,high,
 L64f481ae8c,Franklin . nd Franklin,franklin nd franklin,TN,,town,from_events,1,Franklin . nd Franklin,DYER3:p1350,35.9215272,-86.9079141,nominatim,high,"Franklin . nd Franklin, Tennessee, USA"
 Lcfc0c9c0ac,Ebenezer Creek near Mapleville,ebenezer creek mapleville,AL,,creek,curated,1,Ebenezer Creek near Mapleville,DYER3:p1350,32.73,-86.85,curated,high,
@@ -10455,7 +10450,7 @@ L8eb27485ea,"Dept. of the South, arriving at Folly Island",dept south arriving f
 L853e96749f,Shenandoah and Dept. of West Virginia,shenandoah and dept west virginia,,,town,False,1,Shenandoah and Dept. of West Virginia,DYER3:p1331,,,no_state,,
 L94d637647c,Courtland and Trinity,courtland and trinity,AL,,town,curated,1,Courtland and Trinity;Courtland and Trinity July 25,DYER3:p1336,34.67,-87.31,curated,high,
 L97e3173d30,Columbus and West Point,columbus and west point,GA,,town,curated,1,Columbus and West Point;Columbus and West Point April 16,DYER3:p1338,32.46,-84.99,curated,high,
-L508f90ce1d,Newtown and Cedar Creek,newtown and cedar creek,,,creek,False,2,Newtown and Cedar Creek;Newtown and Cedar Creek November 12,DYER3:p1340;DYER3:p1821,39.03,-78.26,curated,high,
+L508f90ce1d,Newtown and Cedar Creek,newtown and cedar creek,VA,,creek,from_events,2,Newtown and Cedar Creek;Newtown and Cedar Creek November 12,DYER3:p1340;DYER3:p1821,39.03,-78.26,curated,high,
 L5e19ae63ca,Conduct trains to Nashville and return,conduct trains to nashville and return,,,town,False,1,Conduct trains to Nashville and return,DYER3:p1341,,,no_state,,
 L31897517fe,"King's Hill, near Gadsden",kings hill gadsden,AL,,other,False,1,"King's Hill, near Gadsden;King's Hill, near Gadsden, Ala., October 23",DYER3:p1342,,,not_found,,
 L2b3bed84e0,Bardstown and Pittman's Cross Roads,bardstown and pittmans crossroads,KY,,crossroads,from_events,1,Bardstown and Pittman's Cross Roads;Bardstown and Pittman's Cross Roads October 19,DYER3:p1343,,,not_found,,
@@ -10910,7 +10905,7 @@ Lb0c10b1cea,McDowell's advance on Falmouth,mcdowells advance falmouth,VA,,town,c
 Lb40d777ba2,Beaver Dam Creek or Mechanicsville,beaver dam creek or mechanicsville,VA,,creek,curated,1,Beaver Dam Creek or Mechanicsville,DYER3:p1614,37.59,-77.36,curated,high,
 L7b2850911d,Battles of Gainesville,battles gainesville,VA,,town,from_events,1,Battles of Gainesville,DYER3:p1614,38.80,-77.60,curated,high,
 L40f7991cbe,Chantilly (Reserve),chantilly reserve,VA,,town,from_events,1,Chantilly (Reserve),DYER3:p1615,38.8852190,-77.4486772,nominatim,medium,"Chantilly, Virginia, USA"
-L98ca08a184,Battles of Groveton,battles groveton,,,town,False,1,Battles of Groveton,DYER3:p1618,38.81,-77.56,curated,high,
+L98ca08a184,Battles of Groveton,battles groveton,VA,,town,from_events,1,Battles of Groveton,DYER3:p1618,38.81,-77.56,curated,high,
 Leae5b6e978,Purgetsville and Going's Ford,purgetsville and goings ford,WV,,town,False,2,Purgetsville and Going's Ford,DYER3:p1606;DYER3:p1670,,,not_found,,
 Lf79aacb849,Coosaville,coosaville,TN,,town,curated,1,Coosaville,DYER3:p1588,,,pending,,
 L19c7bd77a4,Stuart,stuart,,,town,False,1,Stuart,DYER3:p1589,,,no_state,,
@@ -11546,11 +11541,11 @@ Lbdac22075a,Pines,pines,VA,,town,from_events,1,Pines,DYER3:p1955,38.1593008,-78.
 L404e4258ef,Sharp's Farm,sharps farm,VA,,plantation,curated,1,Sharp's Farm,DYER3:p1955;DYER3:p1957,37.60,-77.30,curated,high,
 L08bf54f385,Forts Willard and Strong,forts willard and strong,DC,,fort,False,1,Forts Willard and Strong,DYER3:p1955,,,not_found,,
 L632ee54435,Jeannette,jeannette,LA,,town,curated,1,Jeannette,DYER3:p1956,29.91,-91.66,curated,high,
-Le1b6bc44da,"Avoyelle's Prairie, Mansura",avoyelles prairie mansura,LA,,other,from_events,1,"Avoyelle's Prairie, Mansura",DYER3:p1956;DYER3:p1961,31.06,-92.05,curated,high,
+Le1b6bc44da,"Avoyelle's Prairie, Mansura",avoyelles prairie mansura,LA,,other,curated,1,"Avoyelle's Prairie, Mansura",DYER3:p1956;DYER3:p1961,31.06,-92.05,curated,high,
 Lb98efddc0e,"Alexandria on Fairfax, Richmond",alexandria fairfax richmond,VA,,other,curated,1,"Alexandria on Fairfax, Richmond;Alexandria on Fairfax, Richmond and Mt. Vernon Roads",DYER3:p1956,38.80,-77.05,curated,high,
 Lc5b3a8810f,Machump's Creek,machumps creek,VA,,creek,curated,1,Machump's Creek,DYER3:p1957,37.75,-77.38,curated,high,
 L0c27cb98c4,Wyatt's Road,wyatts road,VA,,road,curated,1,Wyatt's Road,DYER3:p1958,37.13,-77.43,curated,high,
-Lce161e25ec,"Gaines' Mill, Salem Church",gaines mill salem church,,,church,False,1,"Gaines' Mill, Salem Church;Gaines' Mill, Salem Church and Haw's Shop",DYER3:p1959;DYER3:p1962;DYER3:p1963;DYER3:p1977;DYER3:p1978,,,not_found,,
+Lce161e25ec,"Gaines' Mill, Salem Church",gaines mill salem church,VA,,church,from_events,1,"Gaines' Mill, Salem Church;Gaines' Mill, Salem Church and Haw's Shop",DYER3:p1959;DYER3:p1962;DYER3:p1963;DYER3:p1977;DYER3:p1978,,,not_found,,
 L0e1e57b259,"Williamsburg and Hagerstown, Md",williamsburg and hagerstown md,MD,,other,False,1,"Williamsburg and Hagerstown, Md",DYER3:p1959,,,not_found,,
 Lfc1ce988e3,"Smithfield Crossing, Opequan Creek",smithfield crossing opequan creek,WV,,creek,from_events,1,"Smithfield Crossing, Opequan Creek",DYER3:p1960;DYER3:p1961;DYER3:p1966,39.31,-78.00,curated,high,
 L86d8f4a54f,Breux Bridge and Opelousas,breux bridge and opelousas,LA,,bridge,from_events,1,Breux Bridge and Opelousas,DYER3:p1956;DYER3:p1960,30.27,-91.90,curated,high,
@@ -11576,7 +11571,7 @@ L9a56d18ce2,Glendale and Brackett's,glendale and bracketts,VA,,other,curated,1,G
 L3ba4103b2a,Strong,strong,VA,,town,curated,1,Strong,DYER3:p1955,38.89,-77.08,curated,high,
 Lec650a650c,McWilliams' Plantation at Indian Bend,mcwilliams plantation indian bend,LA,,plantation,curated,1,McWilliams' Plantation at Indian Bend,DYER3:p1960,,,pending,,
 L6098455ea7,Clark,clark,NC,,town,False,1,Clark,DYER3:p1964,35.3251632,-77.4602422,nominatim,high,"Clark, North Carolina, USA"
-Lf515f863ed,White Horse,white horse,,,town,False,1,White Horse,DYER3:p1966,37.57,-77.02,curated,high,
+Lf515f863ed,White Horse,white horse,VA,,town,from_events,1,White Horse,DYER3:p1966,37.57,-77.02,curated,high,
 Ld9f4797c88,Loudoun Counties,loudoun counties,VA,,county,from_events,1,Loudoun Counties,DYER3:p1981;DYER3:p1984,38.95,-77.75,curated,high,
 L8cfedf2938,Dams,dams,MD,,town,from_events,1,Dams;Dams 4,DYER3:p1984,39.55,-77.86,curated,high,
 L20217cd4a6,Bridge Creek near Corinth,bridge creek corinth,MS,,creek,curated,1,Bridge Creek near Corinth,DYER3:p1989,34.93,-88.52,curated,high,

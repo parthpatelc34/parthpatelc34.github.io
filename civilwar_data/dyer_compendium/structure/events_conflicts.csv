@@ -1,6 +1,5 @@
 conflict_id,kind,event_id,other_id,detail
 X02c4f6d09f,part_of_dates_outside,Eda4d6b08e6,E76811c005e,child 1865-04-26..1865-04-26 outside parent 1865-03-20..1865-04-23; demoted to medium
-X048831eda6,casualty_children_exceed_parent,Eec6924b559,E10452ee7e0;E17860cf15a;E5e37eaf40c;E70a9f18bef;E70d5245355;E760312d8a5;E9d444faa76;Ecc5f47341f;Edc0641f14a;Ee9518b4028,USA: children sum 406 > parent 341 x1.1; inclusive flag withheld
 X0775c3dbba,ambiguous_container,E0584186f62,E3e73c2f952;Ed765fb6d49,name+date match to several unrelated containers; demoted to medium
 X08d16842a9,loss_total_multiple,E072dd19a04,1e2677c265ab;6948cc96badb,"several event_losses totals ['27', '124']"
 X090bfc06aa,part_of_dates_outside,Eb28d79f5fb,Ec5e87f5648,child 1864-06-14..1864-06-14 outside parent 1864-05-04..1864-06-12; demoted to medium
@@ -50,6 +49,8 @@ X32cb332457,part_of_dates_outside,E5131106ed3,Ecd4ad676eb,child 1864-12-29..1864
 X3417467145,part_of_dates_outside,E41a8daa598,Eb9a8047db5,child 1864-11-05..1864-11-06 outside parent 1864-09-29..1864-11-03; demoted to medium
 X35eecc8bfa,part_of_dates_outside,Eff10be6778,E9552b42956,child 1865-04-22..1865-05-02 outside parent 1865-03-22..1865-04-24; demoted to medium
 X367c54e404,part_of_dates_outside,E52f961086f,Ed012b67485,child 1862-09..1862-11 outside parent 1862-10-03..1862-10-26; demoted to medium
+X36f372f440,loss_total_multiple,Ea0527a169c,2e971c23e80e;e50f8344edd0,"several event_losses totals ['1813', '533']"
+X37270d0bf3,casualty_children_exceed_parent,Eec6924b559,E10452ee7e0;E17860cf15a;E5e37eaf40c;E70a9f18bef;E70d5245355;E760312d8a5;E9d444faa76;Eb0dbafed3c;Ecc5f47341f;Edc0641f14a;Ee9518b4028,USA: children sum 411 > parent 341 x1.1; inclusive flag withheld
 X37ae26112a,part_of_dates_outside,Ee6e2dcb94b,Ecd4ad676eb,child 1864-12-15..1864-12-21 outside parent 1864-11-15..1864-12-10; demoted to medium
 X3b52dab109,part_of_dates_outside,Ea8294bda02,Ecd4ad676eb,child 1864-12-09..1865-01-19 outside parent 1864-11-15..1864-12-10; demoted to medium
 X3c2125bd6a,part_of_dates_outside,E8333c2309b,E1dd7f5e68e,child 1864-05-17..1864-06-20 outside parent 1864-05-04..1864-05-28; demoted to medium
@@ -90,6 +91,7 @@ X6aaa5c7bab,part_of_dates_outside,Eef386cd601,Eefbf916c20,child 1863-07-07..1864
 X6c1fa87079,part_of_dates_outside,E21990d8241,Eefbf916c20,child 1863-07-14..1863-07-28 outside parent 1863-06-11..1863-07-24; demoted to medium
 X6c31c7b0d6,part_of_dates_outside,Ed02dd49bcd,Ec29605705a,child 1864-08-18..1864-09-02 outside parent 1864-08-02..1864-08-23; demoted to medium
 X6e58d18135,part_of_dates_outside,E7271d26723,Ec26b6a0dfb,child 1864-09-16..1864-11-03 outside parent 1864-09-16..1864-10-10; demoted to medium
+X6f1b10a496,part_of_dates_outside,Eef6f540d21,E78de3e0813,child 1863-05..1863-05 outside parent 1863-04-27..1863-05-06; demoted to medium
 X7079b0755b,loss_total_disagree,E7057412088,fbb699caaec8,events.union_aggregate=3 vs loss_records ['']
 X70bf61ca42,part_of_dates_outside,E075efc88da,Eefbf916c20,child 1863-07-21..1863-07-31 outside parent 1863-06-11..1863-07-24; demoted to medium
 X734b67279b,part_of_dates_outside,E079e0caa86,Eb0f914b2da,child 1862-02-25..1862-04-08 outside parent 1862-02-28..1862-04-08; demoted to medium
@@ -98,7 +100,6 @@ X762122c6a9,part_of_dates_outside,Ee6b92a6844,E65a5b9c04c,child 1862-10..1862-11
 X768b2221f2,part_of_dates_outside,Ede01248d53,Ed012b67485,child 1862-09-22..1862-09-22 outside parent 1862-10-03..1862-10-26; demoted to medium
 X78c253a1f1,part_of_dates_outside,E8fd3812528,E1dd7f5e68e,child 1864-05-04..1864-06-12 outside parent 1864-05-04..1864-05-28; demoted to medium
 X796a8d1c6d,part_of_dates_outside,E2d4994c22e,Ecd4ad676eb,child 1864-12-13..1864-12-13 outside parent 1864-11-15..1864-12-10; demoted to medium
-X7a4a6995ba,casualty_children_exceed_parent,E677bf2a87a,E24acedb24b;E2741a2f7e9;E29fe577c5b;E30b249ecd1;E445290781a;E4eadccc65d;E5030043599;E5a4552084c;E629f566e51;E6cbbd188b3;E7a6edc7df8;E7adbe033d8;E94207c36cb;E95310fae14;Ea6c9cce10d;Eb135f6e19f;Eb91b81c1f7;Ebd57d1e8e0;Ec3fcb94438;Ed32c8687a3;Edea4da37ca;Ee3ce38e67e;Ee4a272d39e;Ef9b88cd492;Efa085171cf,USA: children sum 35937 > parent 31687 x1.1; inclusive flag withheld
 X7db0eec756,part_of_dates_outside,E307a9c63f0,Ee0724d7cd2,child 1862-09-03..1862-09-03 outside parent 1862-09-06..1862-09-22; demoted to medium
 X804abdc08c,part_of_dates_outside,E6633dc4f2d,Eefbf916c20,child 1863-06-09..1863-06-09 outside parent 1863-06-11..1863-07-24; demoted to medium
 X82544fb6f8,part_of_dates_outside,E90b622735c,Ef3af27ae2f,child 1863-10-20..1863-10-20 outside parent 1863-08-16..1863-10-17; demoted to medium
@@ -126,10 +127,12 @@ Xa137b7e03c,part_of_dates_outside,Eac8f467b8a,E224aba7a07,child 1865-01-16..1865
 Xa2d3aae3d9,part_of_dates_outside,E81d5ec8881,Eeaf62e2d61,child 1863-03-24..1863-03-25 outside parent 1863-03-29..1863-07-04; demoted to medium
 Xa2fb27f131,loss_total_disagree,E9506866bf8,f7061de9ea37,events.union_aggregate=236 vs loss_records ['196']
 Xa46bf17cad,loss_total_multiple,E876e3a3bd2,77d4fd14bef8;a25f63765713,"several event_losses totals ['6', '7']"
+Xa6b2f1091f,part_of_dates_outside,Eec26493ceb,E6e801bc596,child 1862-12..1862-12 outside parent 1862-09-17..1862-12-10; demoted to medium
 Xa763cb913a,loss_total_disagree,E5c4da874f8,7154d02109bd,events.union_aggregate=3 vs loss_records ['']
 Xa7aff2d408,part_of_dates_outside,Ec8f66ad5db,Ed012b67485,child 1862-10-01..1862-10-22 outside parent 1862-10-03..1862-10-26; demoted to medium
 Xa8c707537b,part_of_dates_outside,Ed075f36407,Ecd4ad676eb,child 1864-12-19..1864-12-19 outside parent 1864-11-15..1864-12-10; demoted to medium
 Xae0dc854da,part_of_dates_outside,E9b42fbc30d,Ecd4ad676eb,child 1864-12-10..1864-12-21 outside parent 1864-11-15..1864-12-10; demoted to medium
+Xaea43c2e04,part_of_dates_outside,Ed545b53c48,E4455ae98b3,child 1861-10-16..1861-10-16 outside parent 1861-10-21..1861-11-08; demoted to medium
 Xaec3107b79,part_of_dates_outside,E74e1a9575d,E224aba7a07,child 1865-01-16..1865-01-17 outside parent 1864-12-07..1865-01-15; demoted to medium
 Xb0423cc40a,part_of_dates_outside,E403c4afb83,E76811c005e,child 1865-03-21..1865-04-25 outside parent 1865-03-20..1865-04-23; demoted to medium
 Xb2b34f1a8f,loss_total_disagree,E1997f5adf5,a2aa150d5cd8,events.union_aggregate=104 vs loss_records ['84']
@@ -154,6 +157,7 @@ Xcb10449e45,part_of_dates_outside,E90c0b94cd5,Ea0b4b53d73,child 1863-09-11..1863
 Xcc03df1def,part_of_dates_outside,E6976cf3c28,E65a5b9c04c,child 1862-11-05..1862-11-05 outside parent 1862-11-07..1862-12-15; demoted to medium
 Xcc649bb04b,part_of_dates_outside,E38aa50d391,Ed012b67485,child 1862-10-01..1862-10-15 outside parent 1862-10-03..1862-10-26; demoted to medium
 Xcdb169ae90,part_of_dates_outside,E5f81da55a7,E2d2bd23bd8,child 1863-09-26..1863-10-30 outside parent 1863-09-30..1863-10-17; demoted to medium
+Xcea7a9e0d2,part_of_dates_outside,E99a29fee73,E4455ae98b3,child 1861-10-14..1861-10-14 outside parent 1861-10-21..1861-11-08; demoted to medium
 Xd18a0c1374,part_of_dates_outside,Eadeeb043e5,E182ff16085,child 1862-08-17..1862-08-23 outside parent 1862-08-20..1862-11-14; demoted to medium
 Xd1df7b2478,ambiguous_container,E41d82a7e99,E5b5ae5d7e8;Ec9b5282820,name+date match to several unrelated containers; demoted to medium
 Xd2380fb53d,part_of_dates_outside,Ed221c64e40,Ee0724d7cd2,child 1862-09-04..1862-09-05 outside parent 1862-09-06..1862-09-22; demoted to medium
@@ -165,6 +169,7 @@ Xd6831ff369,loss_total_disagree,Ef68d100ecf,707293179048,events.union_aggregate=
 Xd7bb64bbbb,part_of_dates_outside,Ef95abaa616,Ee0724d7cd2,child 1862-09-03..1862-09-03 outside parent 1862-09-06..1862-09-22; demoted to medium
 Xd91be7aafe,loss_total_multiple,E719137f969,8017f3d1ade3;dc7128cfbb08,"several event_losses totals ['1', '']"
 Xda384b6738,part_of_dates_outside,E3b47313765,E677bf2a87a,child 1864-05..1864-09 outside parent 1864-05-01..1864-09-08; demoted to medium
+Xda50ead17a,casualty_children_exceed_parent,E677bf2a87a,E076d783898;E24acedb24b;E2741a2f7e9;E29fe577c5b;E445290781a;E4eadccc65d;E5030043599;E5a4552084c;E629f566e51;E6cbbd188b3;E7a6edc7df8;E7adbe033d8;E94207c36cb;E95310fae14;Ea6c9cce10d;Eb135f6e19f;Eb91b81c1f7;Ebd57d1e8e0;Ec3fcb94438;Ed32c8687a3;Edea4da37ca;Ee3ce38e67e;Ee4a272d39e;Ef9b88cd492;Efa085171cf,USA: children sum 35937 > parent 31687 x1.1; inclusive flag withheld
 Xdba738e6b1,part_of_dates_outside,Eef23170f01,E8f5d165331,child 1862-05-29..1862-06-21 outside parent 1862-03-01..1862-06-09; demoted to medium
 Xdd528e05f4,part_of_dates_outside,Ee4e7b2a83d,E1f61623b39,child 1863-05-18..1863-05-24 outside parent 1863-05-21..1863-07-09; demoted to medium
 Xdeaa9f5d75,part_of_dates_outside,E1fe706a639,E78de3e0813,child 1863-04-27..1863-05-08 outside parent 1863-04-27..1863-05-06; demoted to medium

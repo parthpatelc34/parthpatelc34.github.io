@@ -9590,7 +9590,7 @@ U48b92726c5,,,XVI Corps,,Dept. Tenn,Dist. Corinth,,"Dist. Corinth, 16 Corps, Dep
 U48b92726c5,2nd Brigade,I Cav. Div.,XVI Corps,,,,,"2 Brig., I Cav. Div., 16 Corps",1863-03,1863-05,month,regimental_index,1st and 2nd Battns.,DYER1:p496,DYER1_013,DYER1
 U48b92726c5,Cavalry Brigade,2nd Division,XVI Corps,,,,Tenn,"Cav. Brig., 2 Div., 16 Corps, Tenn.",1863-03,1863-05,month,regimental_index,3rd Battn.,DYER1:p496,DYER1_013,DYER1
 U48b92726c5,3rd Brigade,5th Division,XVI Corps,,,Dist. Memphis,Tenn,"3 Brig., 5 Div., Dist. Memphis, 16 Corps, Tenn.",1863-03,1863-05,month,regimental_index,1st and 2nd Battns.,DYER1:p496,DYER1_013,DYER1
-U48b92726c5,4th Brigade,5th Division,XVI Corps,,,Dist. Memphis,Tenn,"4 Brig., 5 Div., Dist. Memphis, 16 Corps, Tenn.",1863-05,1863-06,month,regimental_index,1st and 2nd Battns.,DYER1:p496,DYER1_013,DYER1
+U48b92726c5,4th Brigade,5th Division,XVI Corps,,,Dist. Memphis,Tenn,"4 Brig., 5 Div., Dist. Memphis, 16 Corps, Tenn.",1863-05,1863-08,month,regimental_index,1st and 2nd Battns.,DYER1:p496,DYER1_013,DYER1
 U48b92726c5,3rd Brigade,1st Cavalry Division,XVI Corps,,,,Tenn,"3 Brig., 1 Cav. Div., 16 Corps, Tenn.",1863-06,1863-08,month,regimental_index,3rd Battn.,DYER1:p496,DYER1_013,DYER1
 U48b92726c5,1st Brigade,1st Division,XVI Corps,,,,Tenn,"1 Brig., 1 Div., 16 Corps, Tenn.",1863-08,1863-10,month,regimental_index,Regt.,DYER1:p496,DYER1_013,DYER1
 U48b92726c5,,,XV Corps,,,,Unatt.; Tenn,"Unatt., 15 Corps, Tenn",1863-10,1864-04,month,regimental_index,,DYER1:p496,DYER1_013,DYER1
@@ -16368,7 +16368,7 @@ U00d22c9cc8,,3rd Division,I Corps,Army of the Potomac,,,Artillery,"Artillery, 3d
 Ud3ed648a48,,3rd Division,I Corps,Army of the Potomac,,,Artillery,"Artillery, 3d Division, First Army Corps, Army of the Potomac (March-April 1862)",1862-03,1862-04,month,troop_table,,DYER1:p721,DYER1_020,DYER1
 U3a16358920,,3rd Division,I Corps,Army of the Potomac,,,Cavalry,"Cavalry, 3d Division, First Army Corps, Army of the Potomac (March-April 1862)",1862-03,1862-04,month,troop_table,,DYER1:p721,DYER1_020,DYER1
 U6f2b1e9ae9,1st Brigade,1st Division,I Corps,Army of the Potomac,,,,"1st Brigade, 1st Division, First Army Corps, Army of the Potomac",1862-09,1863-06,month,regimental_history;troop_table,,DYER1:p722;DYER3:p1175,DYER1_020;DYER3_035,DYER1;DYER3
-U083d09781a,1st Brigade,1st Division,I Corps,Army of the Potomac,,,,"1st Brigade, 1st Division, First Army Corps, Army of the Potomac",1862-09,,month,troop_table,,DYER1:p723,DYER1_020,DYER1
+U083d09781a,1st Brigade,1st Division,I Corps,Army of the Potomac,,,,"1st Brigade, 1st Division, First Army Corps, Army of the Potomac",1862-09,1863-05,month,troop_table,,DYER1:p723,DYER1_020,DYER1
 U6d3189d4f1,1st Brigade,1st Division,I Corps,Army of the Potomac,,,,"1st Brigade, 1st Division, First Army Corps, Army of the Potomac",1862-09,1863-06,month,regimental_history;troop_table,,DYER1:p723;DYER3:p1182,DYER1_020;DYER3_035,DYER1;DYER3
 Ue9432a23e0,1st Brigade,1st Division,I Corps,Army of the Potomac,,,,"1st Brigade, 1st Division, First Army Corps, Army of the Potomac",1862-09,1862-11,month,troop_table,,DYER1:p723,DYER1_020,DYER1
 U2a157b269d,1st Brigade,1st Division,I Corps,Army of the Potomac,,,,"1st Brigade, 1st Division, First Army Corps, Army of the Potomac",1862-09,1863-11,month,troop_table,,DYER1:p723,DYER1_020,DYER1
@@ -19008,7 +19008,7 @@ U39c9097e20,3rd Brigade,2nd Division,"II Corps, Army of Virginia",Army of Virgin
 Uff5b0aabcd,3rd Brigade,2nd Division,"II Corps, Army of Virginia",Army of Virginia,,,,"3rd Brigade, 2nd Division, II Corps, Army of Virginia",1862-08,1862-09,month,troop_table,,DYER1:p945,DYER1_026,DYER1
 U00324e68a1,3rd Brigade,2nd Division,"II Corps, Army of Virginia",Army of Virginia,,,,"3rd Brigade, 2nd Division, II Corps, Army of Virginia",1862-08,1862-09,month,troop_table,,DYER1:p945,DYER1_026,DYER1
 Ufbf81cef6f,3rd Brigade,2nd Division,"II Corps, Army of Virginia",Army of Virginia,,,,"3rd Brigade, 2nd Division, II Corps, Army of Virginia",1862-08,1862-09,month,troop_table,,DYER1:p945,DYER1_026,DYER1
-Uf6a4341e25,,,"II Corps, Army of Virginia",Army of Virginia,,,Artillery,"Artillery, II Corps, Army of Virginia",1862-06,1862-09,month,troop_table,,DYER1:p945,DYER1_026,DYER1
+Uf6a4341e25,,2nd Division,"II Corps, Army of Virginia",Army of Virginia,,,Artillery,"Artillery, II Corps, Army of Virginia",1862-06,1862-09,month,troop_table,,DYER1:p945,DYER1_026,DYER1
 Ub76816fc7e,,,"II Corps, Army of Virginia",Army of Virginia,,,Artillery,"Artillery, II Corps, Army of Virginia",1862-06,1862-09,month,troop_table,,DYER1:p945,DYER1_026,DYER1
 U5cb2e6771d,,,"II Corps, Army of Virginia",Army of Virginia,,,Artillery,"Artillery, II Corps, Army of Virginia",1862-06,1862-09,month,troop_table,,DYER1:p945,DYER1_026,DYER1
 Uee30bff591,,,"II Corps, Army of Virginia",Army of Virginia,,,Artillery,"Artillery, II Corps, Army of Virginia",1862-06,1862-06,month,troop_table,,DYER1:p945,DYER1_026,DYER1

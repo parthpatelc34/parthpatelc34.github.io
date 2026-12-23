@@ -4,21 +4,21 @@
 
 | table | rows |
 |---|---|
-| campaign_events | 4,515 |
-| campaign_units | 13,662 |
+| campaign_events | 4,512 |
+| campaign_units | 13,799 |
 | campaigns | 117 |
-| citations | 255,389 |
-| command_commanders | 9,583 |
+| citations | 255,383 |
+| command_commanders | 9,582 |
 | command_troops | 14,825 |
 | commands | 4,065 |
 | conflicts | 26,521 |
 | crosswalk | 169,015 |
 | dropped_events | 304 |
-| event_participants | 71,701 |
-| events | 13,701 |
+| event_participants | 71,584 |
+| events | 13,698 |
 | issues | 4,269 |
-| locations | 11,693 |
-| loss_records | 4,857 |
+| locations | 11,688 |
+| loss_records | 4,856 |
 | movements | 17,400 |
 | naval_events | 219 |
 | opposing_forces | 389 |
@@ -26,7 +26,7 @@
 | sources | 3 |
 | statistics | 10,428 |
 | unit_attachments | 40,169 |
-| unit_service | 110,973 |
+| unit_service | 110,857 |
 | units | 3,966 |
 | vessels | 306 |
 
@@ -57,19 +57,19 @@
 
 | child.column | parent | non-empty | missing | unlinked (empty) |
 |---|---|---|---|---|
-| event_participants.event_id | events | 71,701 | 0 | 0 |
-| event_participants.unit_id | units | 71,701 | 0 | 0 |
-| unit_service.unit_id | units | 110,973 | 0 | 0 |
-| unit_service.event_id | events | 73,324 | 0 | 37,649 |
+| event_participants.event_id | events | 71,584 | 0 | 0 |
+| event_participants.unit_id | units | 71,584 | 0 | 0 |
+| unit_service.unit_id | units | 110,857 | 0 | 0 |
+| unit_service.event_id | events | 73,207 | 0 | 37,650 |
 | unit_attachments.unit_id | units | 40,169 | 0 | 0 |
-| command_commanders.command_id | commands | 8,767 | 0 | 816 |
-| command_commanders.person_id | persons | 9,581 | 0 | 2 |
+| command_commanders.command_id | commands | 8,766 | 0 | 816 |
+| command_commanders.person_id | persons | 9,580 | 0 | 2 |
 | command_troops.command_id | commands | 14,825 | 0 | 0 |
 | command_troops.unit_id | units | 14,820 | 0 | 5 |
-| loss_records.event_id | events | 2,003 | 0 | 2,854 |
-| loss_records.unit_id | units | 2,739 | 0 | 2,118 |
-| events.locations | locations | 21,068 | 0 | |
-| unit_service.location_ids | locations | 121,628 | 0 | |
+| loss_records.event_id | events | 2,002 | 0 | 2,854 |
+| loss_records.unit_id | units | 2,739 | 0 | 2,117 |
+| events.locations | locations | 21,060 | 0 | |
+| unit_service.location_ids | locations | 121,593 | 0 | |
 
 ## Cross-check: Part I (regimental index) vs Part III (regimental histories), corps by unit-month
 
@@ -78,37 +78,32 @@
 
 ## Cross-check: Part II (chronology, troops engaged) vs Part III (regimental service), unit-event links
 
-- links: 71,701; supported by Part II: 52,343; by Part III: 60,845; by both: 41,538
-- events found in both Part II and Part III: 7,610 of 13,701
+- links: 71,584; supported by Part II: 52,343; by Part III: 60,838; by both: 41,648
+- events found in both Part II and Part III: 7,606 of 13,698
 
 ## Geocoding
 
 - nominatim: 4,974
 - curated: 3,911
-- not_found: 1,144
-- no_state: 759
-- pending: 668
+- not_found: 1,143
+- no_state: 757
+- pending: 666
 - curated_none: 237
-- events with ≥1 geocoded location: 12,473 of 13,701
+- events with ≥1 geocoded location: 12,467 of 13,698
 
 ## Event classes and campaigns
 
-- combat: 10,004 · operation: 3,046 · movement: 487 · administrative: 85 · campaign: 79
+- combat: 9,997 · operation: 3,049 · movement: 488 · administrative: 85 · campaign: 79
 - dropped as not events (fragments, unit names, OCR junk): 304 (dropped_events.csv)
-- campaigns: 117; combat events assigned to a campaign: 3,743 of 10,004
-- events classified by keyword rule only (new or re-merged ids awaiting agent review): 32
+- campaigns: 117; combat events assigned to a campaign: 3,738 of 9,997
+- events classified by keyword rule only (new or re-merged ids awaiting agent review): 33
 
 ## Independent spot check against the page text
 
 - 240 random records (service entries, events, assignments, unit-event links, commanders), checked by agents that did not extract them
-- correct 213 (88.8%) · minor error 20 (8.3%) · wrong 6 (2.5%) · not found 1
-  - wrong: commander — Command was the 37th Brigade, 11th Division, Army of the Ohio. 'Eleventh' is the division, not XI Corps
-  - wrong: commander — Text gives Fifth Brigade, Second Division and a separate 'Sixth' (division) Army Ohio; no 6th Brigade, 2nd Division
-  - wrong: commander — Command is 3d Brigade, 3d Division, XXIII Corps (Dept. Ohio), not XII Corps, Army of the Cumberland
-  - wrong: participation — 'Near Atlanta October 2' is in the 21st Ohio record on p1428. The 29th Ohio record, which ends on p1439, has 'Near Atlanta November 9' and no Oct 2 action.
-  - wrong: participation — Unit not in Feb. 23 Skirmish, Tunnel Hill list; 2d Minn. Battery (Section) is listed in the Feb. 23-25 Actions, Tunnel Hill, Buzzard's Roost Gap and Rocky Faced Ridge
-  - not_found: participation — Could not confirm a 65th Ohio Pumpkin Vine Creek entry in the pages checked (the source list was cut off)
-  - wrong: unit_service — Not a skirmish. The source says 'Moved to Gloucester Point, Va., April' (a movement), and the claim drops the place
+- correct 214 (89.2%) · minor error 24 (10.0%) · wrong 2 (0.8%) · not found 0
+  - wrong: participation — 3rd Wisconsin is not in the Vining's Station troops list, and its service record has Ruff's Station on July 4, not Vining Station
+  - wrong: commander — N.M. Curtis's entries are brigade/division commands in Va. and N.C.; the Missouri line goes with S.R. Curtis
 - The two unit-merge errors found here (Potomac Home Brigade, New Orleans regiments) were fixed in resolve.py before this build.
 
 ## Known limitations
@@ -120,4 +115,4 @@
 
 ## ID stability vs previous build
 
-- canonical ids that changed (merged into or split from another record): 73 — see id_changes.csv
+- canonical ids that changed (merged into or split from another record): 52 — see id_changes.csv

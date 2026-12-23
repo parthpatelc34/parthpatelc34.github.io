@@ -9121,7 +9121,7 @@ L38b0e9ecf3,state,ND,"geo8: Powder River, Dak. T.; state from referencing events
 Lec681a806d,state,AR,"geo8: St. Francis and Little Rivers, Ark.; state from referencing events/units"
 L40691b9c0f,coords,,"geo8: not a geographic place; 'Cabbel' = Gen. Cabell, a person"
 L13720af747,state,AR,"geo8: Johnsonville and Marianna, Ark.; state from referencing events/units"
-L5a5f8dab06,state,MO,"geo8: Big and Little Creeks, Mo.; state from referencing events/units"
+L5a5f8dab06,state,AR,"spot 83: Big and Little Creeks, expedition from Helena, Ark. (DYER2 p398, index p75 'Big Creek, Ark.'); overrides geo8 MO"
 L4dd4e3555e,state,MS,geo8: Jacinto (and Bay Springs): first place; state from referencing events/units
 L4dd4e3555e,coords,34.77;-88.40,geo8: Nominatim no_state; Jacinto and Bay Springs = Jacinto (and Bay Springs): first place
 L9e9f90c410,state,MO,"geo8: Bates and Cass Counties, Mo.; regional centroid; state from referencing events/units"
@@ -10797,3 +10797,5 @@ Le8c94f89cd,coords,,too broad: Upper Potomac region
 L32dac70b58,coords,,too broad: Upper Potomac region
 Lbf05d3aca0,coords,,too broad: Cumberland Mountains
 L811015d490,coords,,too broad: Ozark Mountains
+L0e71b5a1f6,drop,,"spot 187: 'Bunker Hill and Martinsburg' is two places (L7a8854451a, Lc9bfdc2a73), DYER3 p1087, p1146, p1852"
+Lf3951786f7,drop,,"spot 15: 'Lebanon into North Alabama' is a text fragment, not a place (DYER3 p883)"
