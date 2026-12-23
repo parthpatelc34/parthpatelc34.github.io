@@ -332,6 +332,8 @@
         return;
       }
       if (ev.target.closest('.cwt-clear')) { clearAll(); return; }
+      const da = ev.target.closest('a[href="#"]'), dtr = da && da.closest('tr[data-vi]');
+      if (dtr) { ev.preventDefault(); openRow(+dtr.dataset.vi); return; }
       if (ev.target.closest('a,button,input,select,label')) return;
       const tr = ev.target.closest('tr[data-vi]'); if (!tr) return;
       if (getSelection && String(getSelection()).length > 2) return;
