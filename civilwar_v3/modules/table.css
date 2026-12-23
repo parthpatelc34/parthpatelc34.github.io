@@ -155,3 +155,5 @@ th[aria-sort=ascending] .cwt-sort,th[aria-sort=descending] .cwt-sort{color:var(-
 .view>.v-title{margin:4px 0 2px}
 .view>.v-title+.note{margin-top:0}
 .cwt-az .cwt-az-all{padding:0 8px;margin-right:4px}
+.cwt-az-hint{margin:0 0 2px;color:var(--ink-3,var(--mute));font:var(--fw-ui,400) var(--fs-xs,var(--fs-s))/1.3 var(--ff-ui)}
+.cwt-az-hint[hidden]{display:none}

@@ -9,7 +9,7 @@ Shard of an id = '%02x' % (int(id[1:3], 16) % 64)  (ids are a letter + hex).
 import csv, json, os, re, sys, math, bisect, collections, datetime
 csv.field_size_limit(10**9)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from site_norm import norm_place, norm_fate, cname, same_state_variants, front_matter, fix_brackets, attach_key, StationMatcher
+from site_norm import _AT_ABBR, norm_place, norm_fate, cname, same_state_variants, front_matter, fix_brackets, attach_key, StationMatcher
 M, SITE = sys.argv[1], sys.argv[2]
 X = os.path.join(SITE, 'x')
 for d in ('unit', 'event', 'person'): os.makedirs(os.path.join(X, d), exist_ok=True)
@@ -265,23 +265,131 @@ for u, t in trk.items():
     ud(u)['tk'] = drop_jumps(out, lambda x: day(x[0]) or 0, lambda x: x[1:3])
 for v_ in ush.values():
     for d in v_.values(): d['sv'] = [trim(x) for x in d['sv']]
-seen_at = {}
-for a in sorted(A, key=lambda a: (a['unit_id'], a['date_from'] or a['date_to'], 0 if a['part'] == 'DYER1' else 1)):
-    d = ud(a['unit_id'])
-    if d is None: continue
-    # r-site2: bracketed OCR insertions repaired; Part I / Part III twins (same month + same command once abbreviations are expanded) listed once
-    k = (a['unit_id'], (a['date_from'] or a['date_to'])[:7], attach_key(a['command_path_raw']), a['detachment'])
-    k2 = (a['unit_id'], 'to', a['date_to'][:7], attach_key(a['command_path_raw']), a['detachment'])
-    if k not in seen_at and k2 in seen_at: k = k2   # a twin with no start date but the same end
-    if k in seen_at:
-        row = seen_at[k]
-        pg = pages(a['sources'], 2)
-        if pg and pg not in row[10]: row[10] = ';'.join(x for x in (row[10], pg) if x)
-        if not row[0] and a['date_from']: row[0] = a['date_from']
-        continue
-    row = [a['date_from'], a['date_to']] + [fix_brackets(a[f]) for f in ('brigade', 'division', 'corps', 'army', 'department', 'district_or_post', 'other_command')] + [a['part'][-1:], pages(a['sources'], 2), a['detachment'][:60]]
-    seen_at[k] = row; d['at'].append(row)
-    if a['date_to']: seen_at.setdefault((a['unit_id'], 'to', a['date_to'][:7], attach_key(a['command_path_raw']), a['detachment']), row)
+# r-site3: condense "Attachments as printed". One attachment is often printed three times (DYER1 regimental index with
+# abbreviations, DYER1 organization tables with a [parent < parent] gloss, DYER3 regiment history in full words). Rows of a unit
+# and detachment are clustered when they cover the same period (same start and end month, or one side missing and the other
+# equal) and their command paths agree (attach_key equal, or no conflicting corps/division/brigade numbers). One entry per
+# cluster: DYER3 wording preferred, widest dates, sources unioned, parts unioned.
+def _nums(s, w):
+    k = attach_key(s); return set(re.findall(r'(\d+|[ivx]+)' + w, k))
+_ROM = {'i': '1', 'ii': '2', 'iii': '3', 'iv': '4', 'v': '5', 'vi': '6', 'vii': '7', 'viii': '8', 'ix': '9', 'x': '10', 'xi': '11', 'xii': '12', 'xiii': '13', 'xiv': '14', 'xv': '15', 'xvi': '16', 'xvii': '17', 'xviii': '18', 'xix': '19', 'xx': '20', 'xxi': '21', 'xxii': '22', 'xxiii': '23', 'xxiv': '24', 'xxv': '25'}
+def _sig(s):
+    k = re.sub(r'\[[^\]]*\]', '', fix_brackets(s)); k = attach_key(k)
+    out = {}
+    for w in ('corps', 'division', 'brigade'):
+        v = {_ROM.get(re.sub(r'(st|nd|rd|th|d)$', '', x), re.sub(r'(st|nd|rd|th|d)$', '', x)) for x in re.findall(r'(\d+(?:st|nd|rd|th|d)?|[ivx]+)(?:army|cavalry|cav|infantry|infy|colored|provisional|prov|reserve|res)?' + w, k)}
+        if v: out[w] = v
+    return out
+_ARMY = [('potomac', r'potomac'), ('cumberland', r"cumb'?d|cumberland"), ('tennessee', r'army (of )?(the )?tenn|, tenn\.?$'), ('ohio', r'army (of )?(the )?ohio|, ohio\.?$'),
+         ('james', r'army (of )?(the )?james'), ('gulf', r'gulf'), ('shenandoah', r'shenandoah'), ('virginia', r'army (of )?va\b|army of virginia'), ('frontier', r'frontier'),
+         ('mississippi', r'army (of )?(the )?miss'), ('swmo', r's\.? ?w\.? mo|southwest missouri')]
+def _armies(s):
+    t = re.sub(r'\[[^\]]*\]', '', s).lower().strip(' .')
+    return {n for n, rx in _ARMY if re.search(rx, t)}
+def _kind(s):
+    t = re.sub(r'\[[^\]]*\]', '', s).lower().lstrip()
+    return 'arty' if re.match(r'(arty|artillery)\b', t) and not re.match(r'(arty|artillery)\.? (brig|reserve|res)', t) else 'cav' if re.match(r'(cav|cavalry)\b\.?,', t) else ''
+def _compat(x, y):
+    if attach_key(x) == attach_key(y): return True
+    ax, ay = _armies(x), _armies(y)
+    if ax and ay and not (ax & ay): return False
+    if _kind(x) != _kind(y) and (_sig(x).get('brigade') or _sig(y).get('brigade') or not (_kind(x) and _kind(y))): return False
+    sx, sy = _sig(x), _sig(y)
+    return not any(w in sx and w in sy and not (sx[w] & sy[w]) for w in ('corps', 'division', 'brigade'))
+def _names(s):
+    return {m.lower() for m in re.findall(r"\b([A-Z][A-Za-z]{2,})(?:'[sS]|[sS]')", re.sub(r'\[[^\]]*\]', '', s))} - {'army', 'corps', 'division', 'brigade'}
+def _strong(x, y):
+    """Positive evidence that two printings name the same command: same key, a shared commander's name, or at least two
+    numbered levels (corps/division/brigade) that all agree."""
+    if attach_key(re.sub(r'\[[^\]]*\]', '', x)) == attach_key(re.sub(r'\[[^\]]*\]', '', y)): return True
+    if not _compat(x, y): return False
+    if _names(x) & _names(y): return True
+    sx, sy = _sig(x), _sig(y); common = [w for w in sx if w in sy]
+    return len(common) >= 2 and all(sx[w] & sy[w] for w in common)
+def _detkey(s):
+    """Canonical detachment: battalion number, else company letters, else the text squeezed ('Co. "A"' = 'Co. A')."""
+    t = s.lower().replace('"', '')
+    m = re.search(r'\b(\d)(?:st|nd|rd|d|th)?\s*(?:battalion|battn|batt|bn|b\'n)\b', t)
+    if m: return 'bn' + m.group(1)
+    t2 = re.sub(r"\b(co'?s?\.?|cos\.?|companies|company|and)\b", ' ', t)
+    if re.fullmatch(r'[\s,.]*([a-m](?![a-z])[\s,.]*)+', t2): return 'co' + ''.join(sorted(set(re.findall(r'\b[a-m]\b', t2))))
+    return re.sub(r"co'?s\b|cos\b|companies|company", 'co', re.sub(r'[^a-z0-9\']+', '', t)).replace("'", '')
+def _mon(s): return int(s[:4]) * 12 + int(s[5:7]) if len(s) >= 7 and s[:4].isdigit() and s[5:7].isdigit() else None
+_ATLOG = open(os.environ['ATLOG'], 'w') if os.environ.get('ATLOG') else None
+_GEN = set('brigade division corps army department district defences military command post artillery arty cavalry cav reserve res unattached unatt forces united states u s and of the at in to'.split())
+_XW = {'cumbd': 'cumberland', 'pot': 'potomac', 'w': 'west', 'e': 'east', 'n': 'north', 's': 'south', 'r': 'rail', 'rr': 'railroad', 'railroad': 'railroad', 'vol': 'volunteer', 'prov': 'provisional', 'sep': 'separate', 'indpt': 'independent', 'det': 'detachment'}
+def _words(x):
+    t = re.sub(r'\[[^\]]*\]', '', fix_brackets(x))
+    for a_, b_ in _AT_ABBR: t = re.sub(a_, b_, t)
+    w = [_XW.get(z, z) for z in re.findall(r"[a-z]+", t.lower().replace("'", ''))]
+    return {z for z in w if z not in _GEN and len(z) > 1 and not re.fullmatch(r'[ivx]+|st|nd|rd|th|d', z)}
+def _same_words(x, y):
+    wx, wy = _words(x), _words(y)
+    return not wx or not wy or bool(wx & wy)
+_clusters = collections.defaultdict(list)
+for a in A:
+    if ud(a['unit_id']) is None: continue
+    _clusters[a['unit_id']].append(a)
+AT_BEFORE = AT_AFTER = 0
+_bk = lambda r: attach_key(re.sub(r'\[[^\]]*\]', '', r))
+def _fits(a, g, f, t, m0, m1, dk):
+    if m0 is None or g['m0'] is None: return False
+    near = lambda x, y: not x or not y or (_mon(x) is not None and _mon(y) is not None and abs(_mon(x) - _mon(y)) <= 1)
+    exact = bool((f and f == g['f'] and (t == g['t'] or not t or not g['t'])) or ((not f or not g['f']) and t and t == g['t']) or
+                 (f and g['f'] and t and g['t'] and near(f, g['f']) and near(t, g['t'])))   # org tables are often a month off
+    raw = a['command_path_raw']
+    gen = lambda k: not k or k in ('bn', 'sqdn', 'det', 'squadron', 'detachment') or re.fullmatch(r'\d+co', k)
+    if dk != g['dk'] and (gen(dk) or gen(g['dk'])) and exact and all(_strong(raw, b['command_path_raw']) for b in g['rows']):
+        return 'weak'   # a size word ('Sqdn', '8 Cos', 'Det', none) is not a different group: join only one candidate
+    if dk != g['dk']:   # a whole-regiment printing joins one detachment's twin only on the same period and same command
+        return 'weak' if (not dk or not g['dk']) and exact and all(_strong(raw, b['command_path_raw']) for b in g['rows']) else False
+    ov = min(m1, g['m1']) - max(m0, g['m0'])   # >0 months of overlap, 0 = a shared boundary month
+    full = bool(f and t and g['f'] and g['t'])   # a printing with one date only must also name the same command
+    if exact and all(_strong(raw, b['command_path_raw']) or (full and _compat(raw, b['command_path_raw']) and _same_words(raw, b['command_path_raw'])) for b in g['rows']): return True
+    if ov > 0: return all(_strong(raw, b['command_path_raw']) for b in g['rows'])
+    return ov == 0 and all(_bk(raw) == _bk(b['command_path_raw']) for b in g['rows'])   # contiguous: only the very same command
+for u, rows in _clusters.items():
+    d = ud(u); groups = []
+    rows.sort(key=lambda a: (a['date_from'] or a['date_to'], a['date_to'] or '9', 0 if a['detachment'] else 1, '0' if 'DYER3' in a['part'] else '1'))
+    for a in rows:
+        AT_BEFORE += 1
+        f, t = a['date_from'][:7], a['date_to'][:7]
+        m0, m1 = _mon(f) or _mon(t), _mon(t) or _mon(f); dk = _detkey(a['detachment'])
+        res = [(g, _fits(a, g, f, t, m0, m1, dk)) for g in groups]
+        hit = [g for g, r in res if r is True]
+        weak = [g for g, r in res if r == 'weak']
+        g = hit[-1] if hit else weak[0] if len(weak) == 1 else None
+        if g is not None:
+            g['rows'].append(a); g['f'] = g['f'] or f; g['t'] = g['t'] or t; g['dk'] = g['dk'] if g['dk'] and not re.fullmatch(r'bn|sqdn|det|\d+co', g['dk']) else (dk or g['dk'])
+            g['m0'], g['m1'] = min(g['m0'], m0), max(g['m1'], m1)
+        else: groups.append({'f': f, 't': t, 'm0': m0, 'm1': m1, 'dk': dk, 'rows': [a]})
+    for g in groups:
+        AT_AFTER += 1
+        if _ATLOG and len({_bk(a['command_path_raw']) for a in g['rows']}) > 1:
+            _ATLOG.write(u + '\t' + ' || '.join(f"{a['date_from']}-{a['date_to']} [{a['part']}|{a['detachment'][:25]}] {a['command_path_raw']}" for a in g['rows']) + '\n')
+        def rank(a):
+            raw = a['command_path_raw']
+            return (0 if a['part'] == 'DYER3' else 1 if '[' not in raw and not re.search(r'\b(Brig|Div|Dept|Dist)\.,', raw) else 2, -len(raw))
+        best = min(g['rows'], key=rank)
+        df = min((a['date_from'] for a in g['rows'] if a['date_from']), default='')
+        dt = max((a['date_to'] for a in g['rows'] if a['date_to']), default='')
+        pg = []
+        for a in g['rows']:
+            for x in (pages(a['sources'], 2) or '').split(';'):
+                if x and x not in pg: pg.append(x)
+        parts = sorted({p[-1:] for a in g['rows'] for p in a['part'].split(';') if p})
+        fl = [fix_brackets(best[f_]).strip() for f_ in ('brigade', 'division', 'corps', 'army', 'department', 'district_or_post', 'other_command')]
+        fl[4] = re.sub(r'^(Dept\.?|Department)\s+(of\s+)?', '', fl[4])   # the page prints 'Dept. of ' itself
+        seen_f = set()
+        for i_, x_ in enumerate(fl):   # the same name printed in two fields is shown once
+            k_ = attach_key(x_)
+            fl[i_] = x_ = re.sub(r'^and\s+', '', x_); k_ = attach_key(x_)
+            if k_ and (k_ in seen_f or any(k_ in z for z in seen_f if len(k_) > 5) or (i_ == 4 and attach_key('Department ' + x_) in seen_f)): fl[i_] = ''
+            seen_f.add(k_); seen_f.add(attach_key('Department ' + x_) if i_ == 4 else k_)
+        row = [df, dt] + fl + [best['part'][-1:] if len(parts) < 2 else ';'.join(parts), ';'.join(pg[:4]), max((a['detachment'] for a in g['rows']), key=len)[:60]]
+        d['at'].append(row)
+    d['at'].sort(key=lambda r: (r[0] or r[1] or '9', r[1] or '9'))
+print('attachments condensed:', AT_BEFORE, '->', AT_AFTER)
 for v_ in ush.values():
     for d in v_.values():
         if d.get('at'): d['at'] = [trim(x) for x in d['at']]

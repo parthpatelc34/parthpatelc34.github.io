@@ -295,7 +295,7 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
         `${num(tk.length)} stops, ${esc(fmt(tk[0][0]))} to ${esc(fmt(tk[tk.length - 1][0]))}. Positions are drawn from the service record.`, hasTrack ? openBtn('follow', id, '', 'Follow on main map') : '');
       if (m) S.push(m);
     }
-    const at = (u.at || []).slice().sort((a, b) => String(a[0] || '').localeCompare(String(b[0] || '')));
+    const at = (u.at || []).slice().sort((a, b) => String(a[0] || a[1] || '').localeCompare(String(b[0] || b[1] || '')));
     if (at.length) {
       const items = at.map(r => {
         const chain = [r[2], r[3], r[4], r[5]].filter(Boolean).map(esc).join(' <span class="dt-sep">›</span> ');

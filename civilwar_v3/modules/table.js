@@ -80,6 +80,8 @@
     /* hidden select keeps the page in the URL (router: <selectId>=value) */
     const pgSel = urlPg ? Object.assign(document.createElement('select'), { id: 'pg-' + id, hidden: true, tabIndex: -1, className: 'cwt-pgsel' }) : null;
     if (pgSel) { pgSel.setAttribute('aria-hidden', 'true'); root.appendChild(pgSel); }
+    /* o.azBy(row) -> the string whose first letter files the row (e.g. a unit's state), independent of the sort */
+    const AZB = o.azBy ? { value: o.azBy, by: true } : null;
     /* A–Z letter filter, kept in the hash as az-<id> (same mechanism as the page select) */
     const AZ = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
     const azSel = urlPg ? Object.assign(document.createElement('select'), { id: 'az-' + id, hidden: true, tabIndex: -1, className: 'cwt-pgsel', innerHTML: '<option value=""></option>' + AZ.map(L => `<option>${L}</option>`).join('') }) : null;
@@ -183,7 +185,7 @@
         for (const f of af) if (!(f.test ? f.test(r, st.fv[f.key]) : String(r[f.key]) === st.fv[f.key])) { ok = false; break; }
         if (ok) idx.push(i);
       }
-      const ac = paged && !compact ? alphaCol() : null;
+      const ac = paged && !compact ? (AZB || alphaCol()) : null;
       st.have = {}; st.preN = idx.length;
       if (ac) {
         for (const i of idx) st.have[letterOf(ac.value(rows[i]))] = 1;
@@ -298,12 +300,13 @@
       pgEl.hidden = !n || (P === 1 && (compact || (st.size !== 0 && n <= 25)));
       if (!pgEl.hidden) pgEl.innerHTML = CW.table.pagerHtml({ page: st.page, pages: P, total: n, size: st.size, sizes: compact ? null : SIZES, noun: o.noun });
       /* A–Z jump on name sorts */
-      const ac = !compact && (st.letter || (st.preN || n) > (st.size || 1e9)) ? alphaCol() : null;
+      const ac = !compact && (st.letter || (st.preN || n) > (st.size || 1e9)) ? (AZB || alphaCol()) : null;
       az.hidden = !ac;
+      if (o.azHint) azHint(az, ac && ac.by ? o.azHint : '');
       if (azSel) azSel.value = st.letter || '';
       if (ac) {
-        const desc = st.sort[0].d < 0, cur = st.letter || '';
-        az.innerHTML = `<span class="cwt-az-l">Show</span><button type="button" data-l=""${!cur ? ' aria-current="true"' : ''} class="cwt-az-all">All</button>` + (desc ? AZ.slice().reverse() : AZ).map(L => L in st.have ? `<button type="button" data-l="${L}"${L === cur ? ' aria-current="true"' : ''} title="${L === '#' ? 'Numbers and other' : 'Only entries starting with ' + L}">${L}</button>` : `<span class="cwt-az-off" aria-hidden="true">${L}</span>`).join('');
+        const desc = !ac.by && st.sort[0].d < 0, cur = st.letter || '';
+        az.innerHTML = `<span class="cwt-az-l">${ac.by && o.azLabel ? o.azLabel : 'Show'}</span><button type="button" data-l=""${!cur ? ' aria-current="true"' : ''} class="cwt-az-all">All</button>` + (desc ? AZ.slice().reverse() : AZ).map(L => L in st.have ? `<button type="button" data-l="${L}"${L === cur ? ' aria-current="true"' : ''} title="${L === '#' ? 'Numbers and other' : (ac.by && o.azTitle ? o.azTitle(L) : 'Only entries starting with ' + L)}">${L}</button>` : `<span class="cwt-az-off" aria-hidden="true">${L}</span>`).join('');
       }
     }
     function goPage(p, opts = {}) {
@@ -490,6 +493,21 @@
   }
   if (CW.util) { CW.util.label = label; CW.util.theater = theater; }
 
-  CW.table = { mount, setDensity, get density() { return DENS; }, counts, all: () => [...all], pagerHtml };
+  /* letter under which a unit is filed: its state name, or for stateless units (U.S. forces etc.) its service name, skipping leading numbers/companies */
+  /* one-line note above an A–Z bar (kept outside the bar so it does not scroll away on phones) */
+  function azHint(az, txt) {
+    let h = az.previousElementSibling;
+    if (!h || !h.classList.contains('cwt-az-hint')) { if (!txt) return; h = document.createElement('p'); h.className = 'cwt-az-hint'; az.before(h); }
+    h.textContent = txt || ''; h.hidden = !txt || az.hidden;
+  }
+  function unitLetter(name, stateName) {
+    const n = String(name || ''), s = String(stateName || '');
+    if (s) return s;
+    if (/\bU\.\s?S\.|United States/.test(n)) return 'U';
+    if (/Veteran Reserve|Invalid Corps/i.test(n)) return 'V';
+    if (/Corps d'Afrique/i.test(n)) return 'C';
+    return n.replace(/^(?:(?:\d+(?:st|nd|rd|th|d)?|Battery [A-Z]|Company [A-Z]|\d+\w* (?:Company|Battalion|Regiment))[,\s]+)+/i, '');
+  }
+  CW.table = { mount, unitLetter, azHint, setDensity, get density() { return DENS; }, counts, all: () => [...all], pagerHtml };
   if (CW._tq) CW._tq.splice(0).forEach(f => { try { f(CW.table); } catch (e) { console.error('table', e); } });
 })();

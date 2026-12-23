@@ -369,6 +369,7 @@ function buildTables(){
         {key:'mo',label:'Mustered out',align:'date',width:'118px',value:r=>r.u[5],render:r=>esc(fmt(r.u[5])),priority:3},
         {key:'eng',label:'Engagements',align:'num',width:'112px',value:r=>r.ne||null,text:r=>r.ne?r.ne+' eng.':'',priority:2},
         {key:'deaths',label:'Deaths',align:'num',width:'90px',value:r=>r.u[6]||null,text:r=>r.u[6]?nfmt(r.u[6])+' died':'',priority:2}],
+      azBy:r=>TBL.unitLetter(r.u[0],r.u[1]&&r.u[1]!=='US'?(STN[r.u[1]]||r.u[1]):''),azLabel:'State',azHint:'Letters filter units by state; U.S. units by name.',azTitle:L=>L==='#'?'Other':'Units from states starting with '+L,
       onRow:r=>openRec('unit',r.u[7])})})}
   /* navy lists (the Navy tab body belongs to fleet.js; these keep its two lists on the shared component) */
   {const vt=document.getElementById('tw-vessels'),nt=document.getElementById('tw-naval');

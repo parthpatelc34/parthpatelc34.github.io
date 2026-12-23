@@ -180,9 +180,39 @@
     let total, rows, alphaFirst = null;
     const fv = F.length === 1 ? m.facets.find(f => f.key === F[0][0]).values.find(v => v.v === F[0][1]) : null;
     const client = !!ST.q || F.length > 1 || (F.length === 1 && (sort !== defSort || (fv && fv.pages <= 10)));
+    const UB = e === 'units' && m.cols.includes('state') && m.facets.some(f => f.key === 'state');
     try {
-      if (!F.length && !ST.q) {
+      if (UB) {
+        /* units: letters filter by STATE name; units with no state (U.S. forces, unknown) by their own name */
+        const si = m.cols.indexOf('state'), ni = m.cols.indexOf('name'), sf = m.facets.find(f => f.key === 'state');
+        const nost = v => !v || v === 'US';
+        const uL = r => nost(r[si]) ? nameL(r[ni]) : letter(stN(r[si]));
+        const loadF = v => all(e, v.path, v.pages);
+        const extra = sf.values.filter(v => nost(v.v));
+        const exRows = (await Promise.all(extra.map(loadF))).flat();
+        if (t !== tok) return;
+        alphaFirst = {}; sf.values.forEach(v => { if (!nost(v.v)) alphaFirst[letter(stN(v.v))] = 1; }); exRows.forEach(r => { alphaFirst[uL(r)] = 1; });
+        if (ST.l && !(ST.l in alphaFirst)) ST.l = '';
+      }
+      if (UB && ST.l) {
+        const si = m.cols.indexOf('state'), ni = m.cols.indexOf('name'), sf = m.facets.find(f => f.key === 'state');
+        const nost = v => !v || v === 'US';
+        const uL = r => nost(r[si]) ? nameL(r[ni]) : letter(stN(r[si]));
+        const vs = sf.values.filter(v => nost(v.v) || letter(stN(v.v)) === ST.l);
+        let all_ = (await Promise.all(vs.map(v => all(e, v.path, v.pages)))).flat();
+        if (t !== tok) return;
+        const tests = F.map(([k, v]) => [facetTest(e, m, k), v]);
+        const qs = ST.q.toLowerCase().split(/\s+/).filter(Boolean);
+        const strCols = m.cols.map((c, i) => [c, i]).filter(([c]) => !['id', 'sh', 'dt', 'der', 'lat', 'lon'].includes(c)).map(x => x[1]);
+        all_ = all_.filter(r => uL(r) === ST.l && tests.every(([f, v]) => f(r, v)) && (!qs.length || (() => { const s = strCols.map(i => r[i] ?? '').join(' ').toLowerCase() + ' ' + stN(r[si] || '').toLowerCase(); return qs.every(q => s.includes(q)); })()));
+        const sc = sort === defSort ? null : SORTC[sort.key], i = sc ? m.cols.indexOf(sc[0]) : -1;
+        const key = r => nost(r[si]) ? '\uffff' + (r[si] || '~') : stN(r[si]);
+        all_.sort((a, b) => { if (i >= 0) { const x = a[i], y = b[i]; if (x !== y) { if (x == null) return 1; if (y == null) return -1; return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * sc[1]; } return 0; } return key(a).localeCompare(key(b)); });
+        total = all_.length; const P = Math.max(1, Math.ceil(total / z)); ST.p = Math.min(ST.p, P);
+        rows = all_.slice((ST.p - 1) * z, ST.p * z);
+      } else if (!F.length && !ST.q) {
         let a0 = 0, a1 = m.total;
+        if (UB) {} else
         if (sort.alpha) {
           alphaFirst = 'server';
           if (ST.l && ST.l in sort.alpha) {
@@ -209,7 +239,7 @@
         const strCols = m.cols.map((c, i) => [c, i]).filter(([c]) => !['id', 'sh', 'dt', 'der', 'lat', 'lon'].includes(c)).map(x => x[1]);
         all_ = all_.filter(r => tests.every(([f, v]) => f(r, v)) && (!qs.length || (() => { const s = strCols.map(i => r[i] ?? '').join(' ').toLowerCase() + ' ' + stN(r[m.cols.indexOf('state')] || '').toLowerCase(); return qs.every(q => s.includes(q)); })()));
         if (!base.sorted) { const sc = SORTC[sort.key], i = sc ? m.cols.indexOf(sc[0]) : -1; if (i >= 0) all_.sort((a, b) => { const x = a[i], y = b[i]; if (x === y) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * sc[1]; }); }
-        if (sort.key === 'name') { const ni = m.cols.indexOf('name'); alphaFirst = {}; all_.forEach((r, i) => { const L = letter(r[ni]); if (!(L in alphaFirst)) alphaFirst[L] = i; }); if (ST.l) all_ = all_.filter(r => letter(r[ni]) === ST.l); }
+        if (sort.key === 'name' && !UB) { const ni = m.cols.indexOf('name'); alphaFirst = {}; all_.forEach((r, i) => { const L = letter(r[ni]); if (!(L in alphaFirst)) alphaFirst[L] = i; }); if (ST.l) all_ = all_.filter(r => letter(r[ni]) === ST.l); }
         total = all_.length; const P = Math.max(1, Math.ceil(total / z)); ST.p = Math.min(ST.p, P);
         rows = all_.slice((ST.p - 1) * z, ST.p * z);
       }
@@ -229,11 +259,14 @@
     if (alphaFirst === 'server') { have = {}; Object.entries(sort.alpha).forEach(([L, p]) => { have[L] = p; }); }
     else if (alphaFirst) have = alphaFirst;
     az.hidden = !have || (P < 2 && !ST.l);
+    if (CW.table.azHint) CW.table.azHint(az, UB ? 'Letters filter units by state; U.S. units by name.' : '');
     if (!az.hidden) {
       const cur = ST.l || '';
-      az.innerHTML = `<span class="cwt-az-l">Show</span><button type="button" data-l=""${!cur ? ' aria-current="true"' : ''} class="cwt-az-all">All</button>` + letters.map(L => L in have ? `<button type="button" data-l="${L}"${L === cur ? ' aria-current="true"' : ''} title="${L === '#' ? 'Numbers and other' : 'Only entries starting with ' + L}">${L}</button>` : `<span class="cwt-az-off" aria-hidden="true">${L}</span>`).join('');
+      az.innerHTML = `<span class="cwt-az-l">${UB ? 'State' : 'Show'}</span><button type="button" data-l=""${!cur ? ' aria-current="true"' : ''} class="cwt-az-all">All</button>` + letters.map(L => L in have ? `<button type="button" data-l="${L}"${L === cur ? ' aria-current="true"' : ''} title="${L === '#' ? 'Numbers and other' : UB ? 'Units from states starting with ' + L : 'Only entries starting with ' + L}">${L}</button>` : `<span class="cwt-az-off" aria-hidden="true">${L}</span>`).join('');
     }
   }
+  /* stateless units (U.S. forces etc.): filed under the service name (see CW.table.unitLetter) */
+  const nameL = v => letter(CW.table && CW.table.unitLetter ? CW.table.unitLetter(v, '') : v);
   const letter = v => { const ch = String(v == null ? '' : v).replace(/^[^A-Za-z0-9]+/, '').charAt(0).toUpperCase(); return /[A-Z]/.test(ch) ? ch : '#'; };
 
   function openRow(e, m, r, ci) {
