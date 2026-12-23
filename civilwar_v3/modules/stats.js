@@ -238,10 +238,12 @@
     const out = document.createElement('div'); out.className = 'st-cmp-grid'; el.appendChild(out);
     const mode = ctl.querySelector('#st-cmp-mode'), selBox = ctl.querySelector('#st-cmp-sel');
     const unitCount = {}; Object.entries(S.units_by_state_arm.rows).forEach(([k, v]) => { unitCount[k] = d3.sum(Object.values(v)); });
-    const defaults = { state: ['NY', 'PA', 'OH'], reg: regs.slice(0, 3).map(r => r && r[0]).filter(Boolean) };
+    const uregs = [...new Map(regs.map(r => [r[0], r])).values()];
+    const defaults = { state: ['NY', 'PA', 'OH'], reg: uregs.slice(0, 3).map(r => r && r[0]).filter(Boolean) };
+    if (mode.value !== 'state' && mode.value !== 'reg') mode.value = 'state';
     function buildSelects() {
       const m = mode.value;
-      const opts = (m === 'state' ? stOpts.filter(k => k && S.losses_by_state[k]).map(k => [k, stateName(k)]) : regs.map(r => [r[0], r[1]])).filter(o => o && o[0] != null);
+      const opts = (m === 'state' ? stOpts.filter(k => k && S.losses_by_state[k]).map(k => [k, stateName(k)]) : uregs.map(r => [r[0], r[1]])).filter(o => o && o[0] != null);
       selBox.innerHTML = [0, 1, 2].map(i => `<select aria-label="Item ${i + 1}" data-i="${i}">${i === 2 ? '<option value="">(none)</option>' : ''}${opts.map(o => `<option value="${esc(o[0])}"${(defaults[m] || [])[i] === o[0] ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`).join(' ');
       selBox.querySelectorAll('select').forEach(s => s.onchange = draw);
       draw();
@@ -261,7 +263,7 @@
       }
       out.innerHTML = '';
       const leg = document.createElement('div'); leg.className = 'st-legend'; leg.style.gridColumn = '1/-1';
-      leg.innerHTML = items.map((it, i) => `<span><i style="background:${C([1, 2, 3][i])}"></i>${m === 'reg' ? cw.util.link('unit', it.id, esc(it.label)) : esc(it.label)} <small>${cite(it.src)}</small></span>`).join('');
+      leg.innerHTML = items.map((it, i) => `<span><i style="background:${C([3, 4, 6][i])}"></i>${m === 'reg' ? cw.util.link('unit', it.id, esc(it.label)) : esc(it.label)} <small>${cite(it.src)}</small></span>`).join('');
       out.appendChild(leg);
       metrics.forEach((mt, j) => {
         const box = document.createElement('div'); box.id = `st-cmp-${j}`;
@@ -274,7 +276,7 @@
         svg.append('line').attr('x1', ml).attr('x2', W - 8).attr('y1', H - mb).attr('y2', H - mb).style('stroke', 'var(--line)');
         const g = svg.append('g').selectAll('g').data(items).join('g');
         wire(g.append('rect').attr('x', it => x(it.id)).attr('width', x.bandwidth()).attr('y', it => y(mt[1](it))).attr('height', it => H - mb - y(mt[1](it)))
-          .style('fill', (it, i) => C([1, 2, 3][i])),
+          .style('fill', (it, i) => C([3, 4, 6][i])),
         it => `<b>${esc(it.label)}</b><br>${esc(mt[0])}: ${nf(mt[1](it))}`,
         it => m === 'state' ? openDrill(`Units of ${esc(it.label)}`, 'Sorted by recorded deaths.', UN_COLS, unitsWhere(r => r[1] === it.id), it.src) : cw.openDetail('unit', it.id));
         g.append('text').attr('x', it => x(it.id) + x.bandwidth() / 2).attr('y', it => y(mt[1](it)) - 3).attr('text-anchor', 'middle').text(it => nf(mt[1](it)));

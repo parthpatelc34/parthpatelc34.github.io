@@ -287,11 +287,16 @@
   // Follow button on unit records
   let btnEl = null;
   function onDetail(d) {
-    if (btnEl) { btnEl.remove(); btnEl = null; }
+    if (btnEl) { const ob = btnEl.querySelector && btnEl.querySelector('button'); btnEl.remove(); btnEl = null; document.querySelectorAll('#dbody .dt-actions > button:not([data-act])').forEach(x => x.remove()); }
     if (!d || d.type !== 'unit') return;
     const id = d.id;
-    btnEl = cw.ui.add('drawer-top', `<div class="fw-dbtn"><button class="btn">◉ Follow on the map${F.length ? ' (compare)' : ''}</button> <small>route, battles and camera, up to ${MAX} regiments</small></div>`, { id: 'fw-dbtn' });
-    btnEl.querySelector('button').onclick = () => { cw.closeDetail(); add(id); };
+    const ICON = '<svg class="dt-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></svg>';
+    btnEl = cw.ui.add('drawer-top', `<div class="fw-dbtn"><button class="btn" title="Route, battles and camera, up to ${MAX} regiments">${ICON}Follow on the map${F.length ? ' (compare)' : ''}</button></div>`, { id: 'fw-dbtn' });
+    const b = btnEl.querySelector('button'); b.onclick = () => { cw.closeDetail(); add(id); };
+    // place the action in the row with 'Copy link' below the title once the record has rendered
+    const body = document.getElementById('dbody'), mine = btnEl;
+    const dock = () => { const row = body && body.querySelector('.dt-actions'); if (row && mine === btnEl) { row.prepend(b); mine.hidden = true; return true; } return false; };
+    if (!dock() && body) { const mo = new MutationObserver(() => { if (dock() || mine !== btnEl) mo.disconnect(); }); mo.observe(body, { childList: true, subtree: true }); setTimeout(() => mo.disconnect(), 5000); }
   }
 
   CW.on('follow', id => (cw ? add(id) : CW.onReady(() => add(id))));
@@ -305,7 +310,7 @@
     cw.map.onDateChange(onDate);
     cw.on('play', updSpeed);
     cw.on('detail', onDetail);
-    cw.on('detailclose', () => { if (btnEl) { btnEl.remove(); btnEl = null; } });
+    cw.on('detailclose', () => { if (btnEl) { const ob = btnEl.querySelector && btnEl.querySelector('button'); btnEl.remove(); btnEl = null; document.querySelectorAll('#dbody .dt-actions > button:not([data-act])').forEach(x => x.remove()); } });
     const d = cw.route.current().detail; if (d) onDetail(d);
     const fw = cw.route.get('fw');
     if (fw) (async () => { for (const id of fw.split(',').slice(0, MAX)) await add(id); })();

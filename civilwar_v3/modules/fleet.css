@@ -4,7 +4,7 @@
 .fl-gap{font-size:var(--fs-s);color:var(--mute);line-height:1.45;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--hl);border-radius:var(--r-sm);padding:6px 10px;margin:0 0 10px;max-width:72em}
 .fl-gap b{color:var(--ink)}
 .fl-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--ctl-r);overflow:hidden;margin:0 0 12px;background:var(--ctl-bg)}
-.fl-seg button{font:500 var(--ctl-fs) var(--ff-ui);padding:var(--ctl-pad);border:0;border-right:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:background var(--dur-1) var(--ease-out)}
+.fl-seg button{font:500 var(--ctl-fs)/1 var(--ff-ui);height:calc(var(--ctl-h) - 2px);box-sizing:border-box;padding:var(--ctl-pad);border:0;border-right:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:background var(--dur-1) var(--ease-out)}
 .fl-seg button:last-child{border-right:0}
 .fl-seg button:hover{background:var(--hover)}
 .fl-seg button[aria-selected=true]{background:var(--selected);font-weight:700}
@@ -30,7 +30,7 @@
 .fl-sq-x{padding:2px 8px 10px;font-size:var(--fs-sm)}
 .fl-q{color:var(--mute);font-style:italic;quotes:"\201C" "\201D"}
 .fl-tw{max-height:70vh}
-.fl-tw .badge{font-size:10px}
+.fl-tw .badge{font-size:var(--fs-xs)}
 .fl-vs{font-size:var(--fs-s);margin-top:1px}
 .fl-role{font:600 var(--fs-xs) var(--ff-ui);color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .fl-fate{background:var(--red);color:var(--on-hl)}

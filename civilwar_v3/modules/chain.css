@@ -23,3 +23,6 @@
 .ch-basis{color:var(--mute);white-space:nowrap}
 .ch-rk{margin:0 0 6px}.ch-ranks{display:inline-flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0 0 0 8px;padding:0}
 .ch-wait{margin:8px 0}
+/* bars narrower than ~40px drop their label; the full name stays in the title tooltip */
+.ch-band{container-type:inline-size}.ch-band span{font:var(--fs-xs)/1.27 var(--ff-ui)}
+@container (max-width:40px){.ch-band span{visibility:hidden}}

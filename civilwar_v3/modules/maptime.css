@@ -1,6 +1,6 @@
 .mt-nav{margin:10px 0 4px;border-top:1px solid var(--line);padding-top:8px}
-.mt-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:600 13px "Libre Franklin",sans-serif;color:var(--ink)}
-.mt-row input[type=date],.mt-row select{font-size:var(--fs-s);padding:3px 8px}
+.mt-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:600 var(--fs-sm) var(--ff-ui);color:var(--ink)}
+.mt-row input[type=date],.mt-row select{font-size:var(--fs-s);height:var(--ctl-h-s);padding:0 8px}
 .mt-title{font-weight:800}
 .mt-chk{display:inline-flex;gap:4px;align-items:center;color:var(--mute)}
 .mt-metric{color:var(--mute);margin-left:auto}
@@ -10,16 +10,16 @@
 .mt-strip-wrap{position:relative}
 #mt-strip{display:block;width:100%;height:58px;cursor:ew-resize;touch-action:none}
 #mt-strip:focus-visible{outline-offset:-3px}
-.mt-tip{position:absolute;top:-24px;width:200px;font:600 11px "Libre Franklin",sans-serif;background:var(--tip-bg);color:var(--tip-ink);padding:2px 6px;border-radius:var(--r-sm);pointer-events:none;white-space:nowrap}
+.mt-tip{position:absolute;top:-24px;width:200px;font:600 var(--fs-xs) var(--ff-ui);background:var(--tip-bg);color:var(--tip-ink);padding:2px 6px;border-radius:var(--r-sm);pointer-events:none;white-space:nowrap}
 .mt-note{margin:2px 0 0;color:var(--mute)}
-.mt-week .mt-wk-h{font:700 14px "Libre Franklin",sans-serif;margin:0 0 4px;color:var(--ink)}
-.mt-week ol,.mt-week ul{margin:4px 0 6px;padding-left:18px;font-size:13px}
+.mt-week .mt-wk-h{font:700 var(--fs-m) var(--ff-ui);margin:0 0 4px;color:var(--ink)}
+.mt-week ol,.mt-week ul{margin:4px 0 6px;padding-left:18px;font-size:var(--fs-sm)}
 .mt-week li{margin:2px 0}
-.mt-mute{color:var(--mute);font-size:12px}
-.mt-sub{font:700 12px "Libre Franklin",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:6px 0 0}
-.mt-cite{font-size:11px;color:var(--mute)}
+.mt-sub{font:700 var(--fs-s) var(--ff-ui);text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:6px 0 0}
 .mt-week .mt-cite{display:none}
 .mt-week{contain:layout style}
 .warside .cw-slot[data-slot=side-top]{display:block;min-height:420px}
 #weekp{display:none}
-.mt-week li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt-week li .mt-mute{display:block}
+@media (max-width:760px){.mt-nav{padding-inline:12px}.mt-row{flex-wrap:wrap}}
+@media (max-width:420px){.mt-title{flex-basis:100%}}

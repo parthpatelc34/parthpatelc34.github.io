@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every Union regiment, every fight: Dyer's Compendium mapped (1861–1865)</title>
-<meta name="description" content="All 4,660 Union regiments, batteries and companies and the 24,700 battles, skirmishes, expeditions and sieges in Frederick Dyer's Compendium of the War of the Rebellion, on a day-by-day map with each unit's service record, cited to the page.">
+<meta name="description" content="Nearly 4,000 Union regiments, batteries and companies and some 14,000 battles, skirmishes, expeditions and sieges in Frederick Dyer's Compendium of the War of the Rebellion, on a day-by-day map with each unit's service record, cited to the page.">
 <meta property="og:title" content="Every Union regiment, every fight: Dyer's Compendium mapped">
 <meta property="og:description" content="Dyer's Compendium (1908) extracted into a map and open data: regiments, battles, commands and losses, 1861–1865.">
 <meta property="og:url" content="https://parthpatelc34.github.io/civilwar_v3/">
@@ -30,8 +30,8 @@
 --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;
 --r-xs:3px;--r-sm:6px;--r-md:8px;--r-pill:999px;--r-sheet:14px;
 --sh-1:0 2px 8px var(--shadow);--sh-2:0 8px 24px var(--shadow);--sh-3:0 12px 40px var(--shadow);
---dur-1:120ms;--dur-2:200ms;--dur-3:240ms;--ease-out:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.4,0,1,1);
---ctl-r:var(--r-sm);--ctl-pad:6px 10px;--ctl-bg:var(--card);--ctl-fs:var(--fs-m);
+--dur-1:120ms;--dur-2:200ms;--dur-3:240ms;--dur-4:180ms;--fs-3xl:30px;--fs-h1:clamp(26px,4vw,42px);--ease-out:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.4,0,1,1);
+--ctl-r:var(--r-sm);--ctl-pad:0 10px;--ctl-h:34px;--ctl-h-s:28px;--ff-mono-cite:var(--ff-mono);--hdr-h:56px;--tabs-h:46px;--map-chrome:250px;--ctl-bg:var(--card);--ctl-fs:var(--fs-m);
 --hover:var(--card);--selected:var(--blue2);--on-hl:#141821;--hdr-bg:light-dark(#1d3557,#1a2a4a);}
 /* theme scaffold: every color above is light-dark(light,dark), resolved by color-scheme. <html data-theme="light|dark"> forces one; no attribute follows the OS. Override variables per theme in :root[data-theme=dark]{...} */
 :root[data-theme=light]{color-scheme:light}
@@ -41,18 +41,18 @@
 .cw-slot[data-slot=map-controls]{display:contents}
 .cw-slot[data-slot=map-overlay]{position:absolute;inset:0;pointer-events:none;z-index:2}.cw-slot[data-slot=map-overlay]>*{pointer-events:auto}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Serif 4",Georgia,serif}
-h1,h2,h3,.ui,button,select,input,th,.tabs,.stat b{font-family:"Libre Franklin",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ff-text)}
+h1,h2,h3,.ui,button,select,input,th,.tabs,.stat b{font-family:var(--ff-ui)}
 a{color:var(--lnk);text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
 header{background:var(--hdr-bg);color:var(--hdr-ink);padding:16px 24px 12px}
 header>*,nav.tabs>*{box-sizing:border-box}
 header>*{max-width:1500px;margin-inline:auto}
-header .kick{font:700 12px "Libre Franklin";letter-spacing:.12em;text-transform:uppercase;opacity:.75}
-header h1{margin:4px 0 6px;font-size:clamp(26px,4vw,42px);font-weight:800;line-height:1.1}
+header .kick{font:700 var(--fs-s) var(--ff-ui);letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+header h1{margin:4px 0 6px;font-size:var(--fs-h1);font-weight:800;line-height:1.1}
 header p{margin:0 auto 0 0;max-width:820px;opacity:.9;font-size:var(--fs-l)}
 body.on-map header p{display:none}
-.stats{display:flex;flex-wrap:nowrap;gap:18px;margin-top:10px;overflow:hidden;min-height:51px}
-.stat b{display:block;font-size:18px;font-weight:800}.stat span{font:500 10.5px var(--ff-ui);white-space:nowrap;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
+.stats{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;min-height:51px}
+.stat b{display:block;font-size:var(--fs-xl);font-weight:800}.stat span{font:500 var(--fs-s) var(--ff-ui);white-space:nowrap;opacity:.75;text-transform:uppercase;letter-spacing:.06em}.stat .short{display:none}
 .tabs{position:sticky;top:0;z-index:5;display:flex;gap:2px;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(16px,calc((100% - 1500px)/2 + 16px));overflow-x:auto;scrollbar-width:none;min-height:46px}
 .tabs button{flex:0 0 auto;border:0;background:none;color:var(--mute);padding:12px 10px;font-weight:700;font-size:var(--fs-m);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--hl)}
@@ -65,56 +65,56 @@ main{padding:16px 20px 40px;max-width:1500px;margin:0 auto}
 .ev.old{opacity:.35}.ev.sel{stroke:var(--hl);stroke-width:3}
 .mv{fill:none;stroke-width:1.6;opacity:.75;stroke-linecap:round}
 .mv.u{stroke:var(--u)}.mv.c{stroke:var(--c)}.mv.o{stroke:var(--neu)}
-.lbl{font:600 11px "Libre Franklin";fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3;pointer-events:none}
+.lbl{font:600 var(--fs-xs) var(--ff-ui);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3;pointer-events:none}
 .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}
 .ctrl input[type=range]{flex:1;min-width:220px;accent-color:var(--hl)}
-.date{font:800 22px "Libre Franklin";min-width:200px}
-button.btn,select,input[type=search],input[type=date]{font:var(--ctl-fs) var(--ff-ui);padding:var(--ctl-pad);border:1px solid var(--line);background:var(--ctl-bg);color:var(--ink);border-radius:var(--ctl-r);cursor:pointer}
-.ctl-sm,.ctl-sm select,.ctl-sm button,.ctl-sm input{font-size:var(--fs-s)!important;padding:3px 8px!important;border-radius:var(--ctl-r)}
+.date{font:800 var(--fs-2xl) var(--ff-ui);min-width:200px}
+button.btn,a.btn,select,input[type=search],input[type=date]{height:var(--ctl-h);box-sizing:border-box;line-height:1;font:var(--ctl-fs)/1 var(--ff-ui);padding:var(--ctl-pad);border:1px solid var(--line);background:var(--ctl-bg);color:var(--ink);border-radius:var(--ctl-r);cursor:pointer}
+.ctl-sm select,.ctl-sm button,.ctl-sm input{height:var(--ctl-h-s);font-size:var(--fs-s)!important;padding:0 8px!important;border-radius:var(--ctl-r)}
 input[type=search]{cursor:text;min-width:240px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 12px "Libre Franklin";color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 var(--fs-s) var(--ff-ui);color:var(--mute)}
 .legend label{display:flex;align-items:center;gap:5px;cursor:pointer}
 .sw{width:11px;height:11px;border-radius:50%;display:inline-block}
-.ln{width:18px;height:3px;display:inline-block;border-radius:2px}
+.ln{width:18px;height:3px;display:inline-block;border-radius:var(--r-xs)}
 #panel h2{margin:0 0 4px;font-size:var(--fs-2xl);line-height:1.2}
-.meta{font:500 13px "Libre Franklin";color:var(--mute)}
-.badge,.pill,.dt-tag{display:inline-block;font:700 10.5px/1.6 var(--ff-ui);text-transform:uppercase;letter-spacing:.05em;padding:0 7px;border-radius:var(--r-pill);background:var(--blue2);color:var(--ink);white-space:nowrap}
+.meta{font:500 var(--fs-sm) var(--ff-ui);color:var(--mute)}
+.badge,.pill,.dt-tag{display:inline-block;font:700 var(--fs-xs)/1.6 var(--ff-ui);text-transform:uppercase;letter-spacing:.05em;padding:0 7px;border-radius:var(--r-pill);background:var(--blue2);color:var(--ink);white-space:nowrap}
 .pill{margin:0 4px 4px 0}
 .pill.u,.badge.u{background:var(--pill-u)}.pill.c,.badge.c{background:var(--pill-c)}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:10px 0}.kv dt,.dt-kv dt{font:600 var(--fs-xs)/1.6 var(--ff-ui);color:var(--mute);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}.kv dd{margin:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:var(--fs-m);margin:10px 0}.kv dt,.dt-kv dt{font:600 var(--fs-xs)/1.6 var(--ff-ui);color:var(--mute);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}.kv dd{margin:0}
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.sides>div{padding:8px;border-radius:var(--r-md);font-size:var(--fs-m)}
 .sides .u{background:var(--side-u)}.sides .c{background:var(--side-c)}
-.sides h4{margin:0 0 4px;font:800 12px "Libre Franklin";text-transform:uppercase;letter-spacing:.06em}
-ol.phases{padding-left:18px;font-size:14px}ol.phases li{margin-bottom:6px}
+.sides h4{margin:0 0 4px;font:800 var(--fs-s) var(--ff-ui);text-transform:uppercase;letter-spacing:.06em}
+ol.phases{padding-left:18px;font-size:var(--fs-m)}ol.phases li{margin-bottom:6px}
 .cite{font:500 var(--fs-s) var(--ff-ui);color:var(--mute)}
-.cite-chip,.dt-cite{display:inline-block;font:500 10.5px/1.5 var(--ff-mono);color:var(--mute);border:1px solid var(--line);border-radius:var(--r-xs);padding:0 4px;background:var(--card);white-space:nowrap;vertical-align:1px;text-decoration:none}
+.cite-chip,.dt-cite{display:inline-block;font:500 var(--fs-xs)/1.5 var(--ff-mono);color:var(--mute);border:1px solid var(--line);border-radius:var(--r-xs);padding:0 4px;background:var(--card);white-space:nowrap;vertical-align:1px;text-decoration:none}
 a.cite-chip:hover{color:var(--lnk);border-color:var(--lnk);text-decoration:none}
 .fs-m{font-size:var(--fs-m)}.sec-h{font:700 var(--fs-m) var(--ff-ui);margin:14px 0 6px}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th{position:sticky;top:46px;background:var(--bg);text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px 6px;border-bottom:2px solid var(--line);cursor:pointer;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-m)}
+th{position:sticky;top:var(--tabs-h);background:var(--bg);text-align:left;font-size:var(--fs-s);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px 6px;border-bottom:2px solid var(--line);cursor:pointer;white-space:nowrap}
 td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:hover td{background:var(--hover)}
 .tbl-compact td:first-child{white-space:nowrap}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.n,th.n,td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--ff-ui)}td.dt{white-space:nowrap;font-family:var(--ff-ui);font-variant-numeric:tabular-nums}
 .view table tbody tr{content-visibility:auto;contain-intrinsic-size:auto 36px}
 .tblbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
-.count{font:500 13px "Libre Franklin";color:var(--mute)}
+.count{font:500 var(--fs-sm) var(--ff-ui);color:var(--mute)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:1000px){.two{grid-template-columns:1fr}}
-.oob div{padding:3px 0;font-size:14px;border-bottom:1px dotted var(--line)}
-.oob .ech{font:700 10px "Libre Franklin";text-transform:uppercase;color:var(--mute);margin-left:6px}
-.note{font-size:14px;color:var(--mute);max-width:900px}
+.oob div{padding:3px 0;font-size:var(--fs-m);border-bottom:1px dotted var(--line)}
+.oob .ech{font:700 var(--fs-xs) var(--ff-ui);text-transform:uppercase;color:var(--mute);margin-left:6px}
+.note,.dt-sub,.dt-note,.st-note,.st-sub,.mt-mute{font:var(--fs-sm)/1.45 var(--ff-text);color:var(--mute)}.view>.note{max-width:900px}
 .dl a{display:inline-block;margin:4px 10px 4px 0}
-#drawer{position:fixed;inset:0 0 0 auto;width:min(460px,100%);background:var(--bg);border-left:1px solid var(--line);box-shadow:-8px 0 30px var(--shadow);transform:translateX(105%);visibility:hidden;transition:transform .18s var(--ease-in),visibility 0s linear .18s;will-change:transform;contain:layout paint;z-index:20;overflow:auto;padding:18px}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(460px,100%);background:var(--bg);border-left:1px solid var(--line);box-shadow:-8px 0 30px var(--shadow);transform:translateX(105%);visibility:hidden;transition:transform var(--dur-4) var(--ease-in),visibility 0s linear var(--dur-4);will-change:transform;contain:layout;z-index:20;overflow:auto;padding:18px}
 #drawer.on{transform:none;visibility:visible;transition:transform var(--dur-3) var(--ease-out),visibility 0s}
 #dbody{transition:opacity var(--dur-1) var(--ease-out)}#dbody.swap{opacity:0}
 @media (prefers-reduced-motion:reduce){#drawer,#drawer.on,#dbody{transition:none}}#drawer .x{float:right}
-footer{padding:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
-#tip{position:fixed;pointer-events:none;background:var(--tip-bg);color:var(--tip-ink);font:500 12px "Libre Franklin";padding:5px 8px;border-radius:var(--r-sm);display:none;z-index:30;max-width:280px}
+footer{padding:20px;border-top:1px solid var(--line);font-size:var(--fs-sm);color:var(--mute)}
+#tip{position:fixed;pointer-events:none;background:var(--tip-bg);color:var(--tip-ink);font:500 var(--fs-s) var(--ff-ui);padding:5px 8px;border-radius:var(--r-sm);display:none;z-index:30;max-width:280px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px}@media(max-width:1000px){.stage{grid-template-columns:1fr}}
 .dhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:8px}
 .dhead .bigdate{flex:0 0 300px}.dhead .ctl{flex:1 1 0;min-width:0;align-items:center}.dhead .ctl select{max-width:200px}.dhead .ctl select:last-child{flex:1 1 200px;max-width:320px}
-.bigdate{font:800 30px/1 "Libre Franklin",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bigdate small{display:block;font-size:15px;font-weight:600;color:var(--mute);margin-top:6px}
+.bigdate{font:800 var(--fs-3xl)/1 var(--ff-ui);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bigdate small{display:block;font-size:var(--fs-l);font-weight:600;color:var(--mute);margin-top:6px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px}
 .mapbox{position:relative;width:100%;aspect-ratio:975/610}
 .mapbox svg,.mapbox canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -122,26 +122,58 @@ footer{padding:20px;border-top:1px solid var(--line);font-size:13px;color:var(--
 .mapbox .st{fill:var(--land);stroke:var(--line);stroke-width:.8;vector-effect:non-scaling-stroke}
 .mapbox .st.sec{fill:var(--sec-land)}
 #cv{cursor:pointer;outline:none}
-.tipb{position:absolute;pointer-events:none;background:var(--tip-bg);color:var(--tip-ink);font:500 12px "Libre Franklin";padding:5px 8px;border-radius:var(--r-sm);max-width:280px;z-index:6}
+.tipb{position:absolute;pointer-events:none;background:var(--tip-bg);color:var(--tip-ink);font:500 var(--fs-s) var(--ff-ui);padding:5px 8px;border-radius:var(--r-sm);max-width:280px;z-index:6}
 #hist{width:100%;height:70px;display:block;cursor:pointer;touch-action:none;margin-top:10px}
-.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 14px "Libre Franklin";color:var(--mute);align-items:center;margin-top:8px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 var(--fs-m) var(--ff-ui);color:var(--mute);align-items:center;margin-top:8px}
 .keys label{display:flex;align-items:center;gap:2px;cursor:pointer}
 .keys i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .keys i.ring{background:none;border:2px solid}.ring-ink{border-color:var(--ink)!important}.ring-sk{border-color:var(--sk)!important}
-.keys .full{flex-basis:100%;font-size:13px}
+.keys .full{flex-basis:100%;font-size:var(--fs-sm)}
 .keys.mt{margin-top:4px}
-.note{color:var(--mute)}.fs-s{font-size:13px;margin:4px 0}
+.fs-s{margin:4px 0}
 .warside .panel{border-top:4px solid var(--hl);padding-top:10px;margin-bottom:22px}
 .warside .panel h3{font:700 var(--fs-l) var(--ff-ui);margin:0 0 6px}
 #panel{max-height:none}
 .ticker{list-style:none;margin:8px 0 0;padding:0}
-.ticker li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;contain:layout style;gap:8px;align-items:baseline;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.ticker li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;contain:layout style;gap:8px;align-items:baseline;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:var(--fs-l)}
 .ticker li:hover{background:var(--hover)}
 .ticker i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.ticker b{font:600 13px "Libre Franklin",sans-serif;color:var(--mute);white-space:nowrap}
-.svc{font-size:14px;list-style:none;padding:0;margin:0}.svc li{padding:3px 0;border-bottom:1px dotted var(--line);display:grid;grid-template-columns:150px 1fr;gap:8px}
-.svc li b{font:600 12px "Libre Franklin";color:var(--mute)}
-.raw{font-size:13px;white-space:pre-wrap;background:var(--card);padding:8px;border-radius:var(--r-sm);max-height:240px;overflow:auto}
+.ticker b{font:600 var(--fs-sm) var(--ff-ui);color:var(--mute);white-space:nowrap}
+.svc{font-size:var(--fs-m);list-style:none;padding:0;margin:0}.svc li{padding:3px 0;border-bottom:1px dotted var(--line);display:grid;grid-template-columns:150px 1fr;gap:8px}
+.svc li b{font:600 var(--fs-s) var(--ff-ui);color:var(--mute)}
+.raw{font-size:var(--fs-sm);white-space:pre-wrap;background:var(--card);padding:8px;border-radius:var(--r-sm);max-height:240px;overflow:auto}
+/* ---------- round 2: tab row, compact map header, viewport-fit map ---------- */
+.pl-skip{position:absolute;top:-60px;left:8px}
+.tabs{scroll-padding-inline:24px}
+.tabs::before{content:"";position:sticky;left:0;flex:0 0 16px;margin-right:-16px;align-self:stretch;background:linear-gradient(90deg,var(--bg),transparent);z-index:1;pointer-events:none}
+.tabs .cw-slot[data-slot=tabs-end]{position:sticky;right:0;background:var(--bg);padding-left:8px;z-index:2}
+.tabs .cw-slot[data-slot=tabs-end]::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:24px;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none}
+body.on-map header{padding:8px 24px;display:flex;align-items:baseline;gap:16px}
+body.on-map header>*{margin-inline:0}
+body.on-map header .kick,body.on-map #stats{display:none}
+body.on-map header h1{font-size:var(--fs-2xl);margin:0;max-width:none}
+body.on-map main{max-width:1800px}
+@media (min-width:761px){
+body.on-map .dhead{flex-wrap:nowrap;align-items:center}
+body.on-map .dhead .bigdate{flex:0 0 auto;font-size:var(--fs-2xl)}
+body.on-map .dhead .bigdate small{font-size:var(--fs-sm);margin-top:4px}
+body.on-map .dhead .ctl{flex-wrap:nowrap;justify-content:flex-end}
+body.on-map .dhead .ctl select{min-width:0;flex:0 1 170px;max-width:200px}
+.mapbox{max-width:calc((100svh - var(--map-chrome)) * 975 / 610);margin-inline:auto}
+body.on-map #hist{height:56px;margin-top:6px}
+}
+.dt-ic{width:14px;height:14px;vertical-align:-2px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.btn .dt-ic{margin-right:6px}.btn.x .dt-ic{margin:0}.btn.x{display:inline-flex;align-items:center;justify-content:center;width:var(--ctl-h);padding:0}
+body::after{content:"";position:fixed;inset:0;background:rgba(10,14,22,.28);opacity:0;pointer-events:none;transition:opacity var(--dur-3) var(--ease-out);z-index:19}
+body.pl-sheet::after{opacity:1}
+@media (prefers-reduced-motion:reduce){body::after{transition:none}}
+@media (max-width:1024px) and (min-width:761px){
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.stat:nth-child(n+5){display:none}.stat span{white-space:normal}
+  body.on-map .dhead{display:grid;grid-template-columns:auto 1fr;align-items:end}
+  body.on-map .dhead .ctl{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));grid-column:1/-1}
+  body.on-map .dhead .ctl select{max-width:none}
+}
+@media (max-width:1000px){.mapbox{max-width:none}}
 </style>
 </head>
 <body class="on-map">
@@ -226,7 +258,7 @@ footer{padding:20px;border-top:1px solid var(--line);font-size:13px;color:var(--
   </ul>
 </section>
 </main>
-<div id="drawer"><button class="btn x" onclick="closeDrawer()">✕</button><div class="cw-slot" data-slot="drawer-top"></div><div id="dbody"></div></div>
+<div id="drawer"><button class="btn x" onclick="closeDrawer()" aria-label="Close"><svg class="dt-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><div class="cw-slot" data-slot="drawer-top"></div><div id="dbody"></div></div>
 <div id="tip"></div>
 <footer><div class="cw-slot" data-slot="footer"></div>Source: Frederick H. Dyer, <i>A Compendium of the War of the Rebellion</i> (1908). Extraction, map and data by Parth Patel. Also: <a href="../civilwar_data/official_records_s1v1/">Official Records, Vol. I dataset</a> · earlier versions <a href="../civilwar_v2/">v2</a> · <a href="../civilwar/">v1</a>.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>

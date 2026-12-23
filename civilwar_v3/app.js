@@ -3,8 +3,10 @@ let _stp;const STP=()=>_stp||(_stp=fetch('states.json').then(r=>r.json()));
 const DATA='../civilwar_data/dyer_compendium/';
 let D,ORG=null;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=d=>{if(!d)return'';const t=new Date(d+(d.length===7?'-01':d.length===4?'-07-01':'')+'T12:00');return isNaN(t)?d:t.toLocaleDateString('en-US',d.length===7?{month:'short',year:'numeric'}:{month:'short',day:'numeric',year:'numeric'})};
+const FMT_M=new Intl.DateTimeFormat('en-US',{month:'short',year:'numeric'}),FMT_D=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric'}),FMTC=new Map();
+const fmt=d=>{if(!d)return'';let r=FMTC.get(d);if(r!==undefined)return r;const t=new Date(d+(d.length===7?'-01':d.length===4?'-07-01':'')+'T12:00');r=isNaN(t)?d:(d.length===7?FMT_M:FMT_D).format(t);if(FMTC.size<50000)FMTC.set(d,r);return r};
 const range=(a,b)=>a&&b&&a!==b?fmt(a)+' – '+fmt(b):fmt(a||b);
+const rangeC=(a,b)=>{if(!(a&&b&&a!==b)||a.length!==10||b.length!==10)return range(a,b);const fa=fmt(a),fb=fmt(b);if(a.slice(0,4)!==b.slice(0,4))return fa+' – '+fb;const ya=', '+a.slice(0,4),da=fa.replace(ya,'');return a.slice(0,7)===b.slice(0,7)?da+'–'+(+b.slice(8))+ya:da+' – '+fb};
 const PART={1:'I',2:'II',3:'III'};
 const pages=(p,max=4)=>{if(!p)return'';const L=[];String(p).split(';').forEach(x=>{const[k,v]=x.split(':');(v||'').split(',').forEach(n=>{n=n.trim();if(n)L.push([`DYER${k}:p${n}`,`Dyer Pt. ${PART[k]||k}, PDF p. ${n}`])})});if(!L.length)return'';const sh=L.slice(0,max).map(([a,t])=>`<span class="cite-chip" title="${t}">${a}</span>`).join(' ');return`<span class="cite cites">${sh}${L.length>max?` <span class="cite-chip" title="${L.slice(max).map(x=>x[1]).join('; ')}">+${L.length-max}</span>`:''}</span>`};
 const STN={AL:'Alabama',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'Dakota Territory',OH:'Ohio',OK:'Indian Territory',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington Territory',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',US:'U.S. (Regulars / national)'};
@@ -21,14 +23,14 @@ const grpE=e=>e[14]===0?(/skirmish|affair/.test(e[2]||'')?1:0):e[14]===1?2:e[14]
 const grpT=t=>/skirmish|affair/.test(t||'')?1:0;
 const loss=e=>e[10]||((e[7]||0)+(e[8]||0)+(e[9]||0));
 
-Promise.all([fetch('core.json').then(r=>r.json()),fetch('tracks.json').then(r=>r.json())]).then(([d,tr])=>{D=d;D.tracks=tr;init()}).catch(err=>{console.error(err);CW._fail(err)});
+Promise.all([fetch('core.json',{cache:'no-cache'}).then(r=>r.json()),fetch('tracks.json').then(r=>r.json())]).then(([d,tr])=>{D=d;D.tracks=tr;init()}).catch(err=>{console.error(err);CW._fail(err)});
 
 function init(){
   D.byEv={};D.events.forEach((e,i)=>D.byEv[e[0]]=i);D.byUn={};D.units.forEach((u,i)=>D.byUn[u[7]]=i);D.byLoc={};D.locs.forEach((l,i)=>D.byLoc[l[4]]=i);
   D.unitEv=D.units.map(()=>[]);D.parts.forEach((ps,ei)=>ps.forEach(u=>D.unitEv[u].push(ei)));
   D.locEv={};D.events.forEach((e,i)=>e[6].forEach(l=>(D.locEv[l]??=[]).push(i)));
   const big=D.events.filter(e=>e[14]===0).length;D.camps.forEach(c=>c.pts=null);
-  $('#stats').innerHTML=[[D.units.length,'regiments, batteries, companies'],[big,'battles, engagements, skirmishes'],[D.camps.length,'campaigns'],[D.events.filter(e=>e[14]===1).length,'expeditions, scouts, raids'],[D.stats.service,'service-record entries'],[D.stats.attachments,'brigade/division/corps assignments'],[D.stats.commands,'commands']].map(([n,l])=>`<div class="stat"><b>${n.toLocaleString()}</b><span>${l}</span></div>`).join('');
+  $('#stats').innerHTML=[[D.units.length,'regiments, batteries, companies','regiments'],[big,'battles, engagements, skirmishes','fights',`Fighting only: ${big.toLocaleString()} of ${D.events.length.toLocaleString()} recorded events. The rest are expeditions, scouts, raids and troop movements.`],[D.camps.length,'campaigns','campaigns'],[D.events.filter(e=>e[14]===1).length,'expeditions, scouts, raids','expeditions'],[D.stats.service,'service-record entries','service entries'],[D.stats.attachments,'brigade/division/corps assignments','assignments'],[D.stats.commands,'commands','commands']].map(([n,l,sh,tt])=>`<div class="stat"${tt?` title="${esc(tt)}"`:''}><b>${n.toLocaleString()}</b><span class="long">${l}</span><span class="short">${sh}</span></div>`).join('');
   document.querySelectorAll('#tabs button[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
   buildMap();buildTables();buildDL();
   CW._init();
@@ -94,10 +96,13 @@ function buildMap(){
   const zq=new URLSearchParams(location.hash.slice(1)).get('zoom');if(zq&&ZOOMS[zq]){$('#zoom').value=zq;setTimeout(()=>setVB(ZOOMS[zq]),0)}
   update();
 }
-function size(){const r=document.getElementById('mapbox').getBoundingClientRect();if(!r.width||!cv)return;DPR=devicePixelRatio||1;W=r.width;H=r.height;K=W/VB[2];cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);paintNet();draw()}
-function setVB(v){VB=v.slice();document.getElementById('base').setAttribute('viewBox',VB.join(' '));size()}
-function tweenVB(to,ms=750){cancelAnimationFrame(VBA);const from=VB.slice();if(!ms||matchMedia('(prefers-reduced-motion: reduce)').matches){setVB(to);CW._mapStateChanged();return}const t0=performance.now();
-  const f=now=>{const k=Math.min(1,(now-t0)/ms),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;setVB(from.map((v,i)=>v+(to[i]-v)*e));if(k<1)VBA=requestAnimationFrame(f);else CW._mapStateChanged()};VBA=requestAnimationFrame(f)}
+function size(force){const r=document.getElementById('mapbox').getBoundingClientRect();if(!r.width||!cv)return;const dpr=devicePixelRatio||1,cw=Math.round(r.width*dpr),ch=Math.round(r.height*dpr);DPR=dpr;W=r.width;H=r.height;K=W/VB[2];if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;force=true}if(force)paintNet();draw()}
+function setVB(v){VB=v.slice();document.getElementById('base').setAttribute('viewBox',VB.join(' '));K=W?W/VB[2]:K;paintNet();draw()}
+/* during a tween only the main canvas redraws; the rail canvas and SVG base move by a compositor-only transform */
+function setView(v,from,K0){VB=v.slice();K=W/VB[2];const s=K/K0,tx=(from[0]-VB[0])*K,ty=(from[1]-VB[1])*K,tf=`translate(${tx}px,${ty}px) scale(${s})`;for(const id of['ncv','base']){const el=document.getElementById(id);el.style.transformOrigin='0 0';el.style.transform=tf}draw()}
+function clearViewTf(){for(const id of['ncv','base']){const el=document.getElementById(id);if(el)el.style.transform=''}}
+function tweenVB(to,ms=750){if(VBA){cancelAnimationFrame(VBA);VBA=0;clearViewTf();setVB(VB)}const from=VB.slice();if(!ms||matchMedia('(prefers-reduced-motion: reduce)').matches){setVB(to);CW._mapStateChanged();return}const t0=performance.now();
+  const K0=K;const f=now=>{const k=Math.min(1,(now-t0)/ms),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;if(k<1){setView(from.map((v,i)=>v+(to[i]-v)*e),from,K0);VBA=requestAnimationFrame(f)}else{VBA=0;clearViewTf();setVB(to);CW._mapStateChanged()}};VBA=requestAnimationFrame(f)}
 function paintNet(){const c=document.getElementById('ncv');if(!c||!W)return;c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);const g=c.getContext('2d');g.setTransform(DPR*K,0,0,DPR*K,-VB[0]*K*DPR,-VB[1]*K*DPR);
   if(S.rr&&NETP){g.lineCap='round';g.strokeStyle=COL.u;g.globalAlpha=.45;g.lineWidth=1.1/K;for(const p of NETP.rv)g.stroke(p);g.strokeStyle=COL.mute;g.globalAlpha=.4;g.lineWidth=.7/K;g.setLineDash([3/K,2/K]);for(const p of NETP.rr)g.stroke(p);g.setLineDash([]);g.globalAlpha=1}}
 function nearNode(lat,lon){const N=NET.g.n,gx=Math.round(lon*4),gy=Math.round(lat*4);let best=-1,bd=25;for(let x=gx-1;x<=gx+1;x++)for(let y=gy-1;y<=gy+1;y++)for(const i of NGRID.get(x+','+y)||[]){const d=hav([lat,lon],[N[i][1],N[i][0]]);if(d<bd){bd=d;best=i}}return best}
@@ -159,7 +164,7 @@ function drawWar(){const vis=visible(),t=S.t;vis.sort((a,b)=>b.size-a.size);RZ=M
   for(const o of vis){const p=proj([o.lon,o.lat]);if(!p)continue;const on=t<=o.end+1,a=on?1:Math.max(0,1-(t-o.end)/S.fade);
     ctx.globalAlpha=.15+.65*a;ctx.fillStyle=cols[o.g];ctx.beginPath();ctx.arc(X(p),Y(p),rad(o),0,7);ctx.fill();
     if(o.key){ctx.globalAlpha=.35+.65*a;ctx.lineWidth=on?2:1.2;ctx.strokeStyle=COL.ink;ctx.stroke()}
-    HITS.push({x:X(p),y:Y(p),r:Math.max(5,rad(o)+2),ev:o,html:`<b>${esc(o.e[1])}</b><br>${range(o.e[3],o.e[4])}${o.loss?` · ${o.loss.toLocaleString()} Union losses`:''}`})}
+    HITS.push({x:X(p),y:Y(p),r:Math.max(5,rad(o)+2),ev:o,html:()=>`<b>${esc(o.e[1])}</b><br>${range(o.e[3],o.e[4])}${o.loss?` · ${o.loss.toLocaleString()} Union losses`:''}`})}
   ctx.globalAlpha=1;
   if(S.pick!=null){const o=EVM.find(x=>x.i===S.pick);const p=o&&o.s<=t&&proj([o.lon,o.lat]);if(p){ctx.lineWidth=3;ctx.strokeStyle=COL.hl;ctx.beginPath();ctx.arc(X(p),Y(p),rad(o)+6,0,7);ctx.stroke()}}
   const fs=Math.round(Math.max(12,Math.min(15,13*W/975)));let n=0;
@@ -176,10 +181,11 @@ function campPts(i){const c=D.camps[i];if(c.pts)return c.pts;const sts=(c[6]||''
 function campHull(pts,t){const P=[],r=Math.max(9,11*RZ);for(const o of pts){if(t!=null&&o.s>t)continue;const p=proj([o.lon,o.lat]);if(!p)continue;const x=X(p),y=Y(p);for(let a=0;a<12;a++)P.push([x+r*Math.cos(a*Math.PI/6),y+r*Math.sin(a*Math.PI/6)])}return P.length>2?d3.polygonHull(P):null}
 function hullPath(h){ctx.beginPath();h.forEach((q,k)=>k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath()}
 function campFull(i){const c=D.camps[i],k=VB.join()+K+RZ;if(c.hk!==k){c.hk=k;c.hull=campHull(campPts(i))}return c.hull}
-function campArea(i,sel){const pts=campPts(i),col=COL.cat[i%6],full=campFull(i),now=campHull(pts,S.t);if(!full)return;
+function campNow(i,pts){const c=D.camps[i],k=c.hk+'|'+Math.floor(S.t);if(c.nk!==k){c.nk=k;c.now=campHull(pts,S.t)}return c.now}
+function campArea(i,sel){const pts=campPts(i),col=COL.cat[i%6],full=campFull(i),now=campNow(i,pts);if(!full)return;
   ctx.lineJoin='round';hullPath(full);ctx.globalAlpha=sel?.06:.04;ctx.fillStyle=col;ctx.fill();ctx.globalAlpha=sel?.75:.45;ctx.setLineDash([6,5]);ctx.lineWidth=sel?2:1.3;ctx.strokeStyle=col;ctx.stroke();ctx.setLineDash([]);
   if(now){hullPath(now);ctx.globalAlpha=sel?.16:.1;ctx.fill();ctx.globalAlpha=sel?.9:.55;ctx.lineWidth=sel?2:1.3;ctx.stroke()}ctx.globalAlpha=1;
-  HITS.push({poly:full,camp:i,html:`<b>${esc(D.camps[i][1])}</b><br>${range(D.camps[i][4],D.camps[i][5])}`})}
+  HITS.push({poly:full,camp:i,html:()=>`<b>${esc(D.camps[i][1])}</b><br>${range(D.camps[i][4],D.camps[i][5])}`})}
 function campLabel(i,sel){const c=D.camps[i],h=campFull(i);if(!h)return;let top=h[0],bot=h[0];for(const q of h){if(q[1]<top[1])top=q;if(q[1]>bot[1])bot=q}
   const t=S.t,st=t<c.t0?'begins in '+Math.ceil(c.t0-t)+' days':t>c.t1+1?'ended '+dshort(c.t1):'day '+(Math.floor(t-c.t0)+1)+' of '+(Math.round(c.t1-c.t0)+1);
   const fs=Math.round(Math.max(12,Math.min(15,14*W/975))),nm=c[1].replace(/^(Operations|Campaign) (in|against|on|of) /,'');
@@ -209,25 +215,34 @@ function tick(ts){if(!S.playing)return;const dt=lastTs?Math.min(100,ts-lastTs):1
 function update(quiet){const t=Math.floor(S.t);const d=document.getElementById('date');d.firstChild.nodeValue=dstr(t);draw();cursor();if(t!==shownDay||!quiet){const ch=t!==shownDay;shownDay=t;ticker();if(ch)CW._dayChanged(t)}if(!quiet)CW._mapStateChanged()}
 function ticker(){const t=S.t,act=[];let wk=0;for(const o of EVM){if(o.s>t)break;if(!S.filt[o.g]||(S.chap&&o.e[5]!==S.chap))continue;if(o.end>=t-6){act.push(o);wk++}}
   if(S.camp!=null)for(let k=act.length-1;k>=0;k--)if(act[k].e[15]!==S.camp)act.splice(k,1);
-  act.sort((a,b)=>(b.key-a.key)||(a.g-b.g)||(b.loss-a.loss)||(b.e[12]-a.e[12]));{const dn=`${wk.toLocaleString()} engagements under way this week`+(S.camp!=null?` · ${D.camps[S.camp][1]}`:'');if(dn!==DNOTE){DNOTE=dn;document.getElementById('dnote').textContent=dn}}const cols=GROUPC();
+  act.sort((a,b)=>(b.key-a.key)||(a.g-b.g)||(b.loss-a.loss)||(b.e[12]-a.e[12]));{const dn=`${wk.toLocaleString()} engagements in the 7 days to ${dshort(Math.floor(t))}`+(S.camp!=null?` · ${D.camps[S.camp][1]}`:'');if(dn!==DNOTE){DNOTE=dn;document.getElementById('dnote').textContent=dn}}const cols=GROUPC();
   document.getElementById('ticker').innerHTML=act.slice(0,14).map(o=>`<li data-e="${o.i}"><i style="background:${cols[o.g]}"></i><span>${esc(o.e[1])}<span class="note"> · ${esc(o.e[5]||'')}</span></span><b>${o.loss?o.loss.toLocaleString()+' lost':esc(dshort(o.s))}</b></li>`).join('')||'<li class="note" style="cursor:default;display:block">No fighting recorded this week.</li>';
   document.querySelectorAll('#ticker li[data-e]').forEach(li=>li.onclick=()=>pickEv(+li.dataset.e))}
-function pickEv(i){const e=EV(i);if(!e)return;S.pick=i;const p=$('#panel');p.hidden=false;showEvent(i,p,true);if(matchMedia('(max-width:760px)').matches)$('#mapbox').scrollIntoView({block:'start'});const o=EVM.find(x=>x.i===i);if(o&&(S.t<o.s||S.t>o.end+S.fade))S.t=o.s;update();setHash('event',e[0]);CW.emit('pick',{type:'event',id:e[0]})}
+function pickEv(i){const e=EV(i);if(!e)return;S.pick=i;const p=$('#panel');p.hidden=false;showEvent(i,p,true);const o=EVM.find(x=>x.i===i);if(o&&(S.t<o.s||S.t>o.end+S.fade))S.t=o.s;else if(!o&&e[3]){const t=d2t(e[3]);if(t!=null&&!isNaN(t))S.t=Math.max(START,Math.min(END,t))}update();setHash('event',e[0]);CW.emit('pick',{type:'event',id:e[0]})}
 function unpick(){S.pick=null;$('#panel').hidden=true;draw();CW._detailClosed('event')}
 
 /* ---------- records ---------- */
 function openRec(kind,id){
-  const box=$('#dbody');if($('#drawer').classList.contains('on')){box.classList.add('swap');requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.remove('swap')))}const mapEv=kind==='event'&&$('#v-map').classList.contains('on')&&!$('#drawer').classList.contains('on');
-  {const ov=CW._ovr&&CW._ovr[kind];if(ov&&!mapEv&&ov(box,id)!==false){$('#drawer').classList.add('on');$('#drawer').scrollTop=0;setHash(kind,id);CW.emit('detail',{type:kind==='camp'?'campaign':kind,id:String(id)});return}}
-  if(kind==='event'){const i=D.byEv[id];if(i==null)return;if(mapEv){pickEv(i);return}showEvent(i,box)}
-  else if(kind==='unit'){const i=D.byUn[id];if(i==null)return;showUnit(i,box)}
-  else if(kind==='loc'){const i=D.byLoc[id];if(i==null)return;showLoc(i,box)}
-  else if(kind==='camp'){const i=D.camps.findIndex(c=>c[0]===id);if(i<0)return;showCamp(i,box)}
-  else if(kind==='vessel')showVessel(+id,box);else if(kind==='naval')showNaval(+id,box);else if(kind==='cmd'){if(!ORG){loadOrg().then(()=>openRec(kind,id));return}showCmd(id,box)}
-  else if(kind==='person'){if(!ORG){loadOrg().then(()=>openRec(kind,id));return}if(!showPerson(id,box))return}
-  else if(CW._details[kind]){CW._details[kind](box,id)}else return;
-  $('#drawer').classList.add('on');$('#drawer').scrollTop=0;setHash(kind,id);CW.emit('detail',{type:kind==='camp'?'campaign':kind,id:String(id)});
+  const box=$('#dbody'),dr=$('#drawer'),wasOpen=dr.classList.contains('on'),mapEv=kind==='event'&&$('#v-map').classList.contains('on')&&!wasOpen;
+  const done=()=>{dr.classList.add('on');dr.scrollTop=0;setHash(kind,id);CW.emit('detail',{type:kind==='camp'?'campaign':kind,id:String(id)});
+    if(wasOpen&&box.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)box.animate([{opacity:0},{opacity:1}],{duration:150,easing:'cubic-bezier(.2,.7,.2,1)'})};
+  const render=()=>{
+    {const ov=CW._ovr&&CW._ovr[kind];if(ov&&!mapEv&&ov(box,id)!==false){done();return true}}
+    if(kind==='event'){const i=D.byEv[id];if(i==null)return false;if(mapEv){pickEv(i);return 'map'}showEvent(i,box)}
+    else if(kind==='unit'){const i=D.byUn[id];if(i==null)return false;showUnit(i,box)}
+    else if(kind==='loc'){const i=D.byLoc[id];if(i==null)return false;showLoc(i,box)}
+    else if(kind==='camp'){const i=D.camps.findIndex(c=>c[0]===id);if(i<0)return false;showCamp(i,box)}
+    else if(kind==='vessel')showVessel(+id,box);else if(kind==='naval')showNaval(+id,box);else if(kind==='cmd'){if(!ORG){loadOrg().then(()=>openRec(kind,id));return 'wait'}showCmd(id,box)}
+    else if(kind==='person'){if(!ORG){loadOrg().then(()=>openRec(kind,id));return 'wait'}if(!showPerson(id,box))return false}
+    else if(CW._details[kind]){CW._details[kind](box,id)}else return false;
+    done();return true};
+  /* slide the panel in first with a light skeleton, then fill it on a later task so the transition keeps its first frames */
+  if(!wasOpen&&!mapEv&&(DETAILS_SET.has(kind)||(CW._ovr&&CW._ovr[kind])||CW._details[kind])){
+    box.innerHTML='<p class="meta">Loading…</p>';dr.scrollTop=0;dr.classList.add('on');
+    requestAnimationFrame(()=>setTimeout(()=>{const r=render();if(r===false||r==='map')dr.classList.remove('on')},0));return}
+  render();
 }
+const DETAILS_SET=new Set(['event','unit','loc','camp','vessel','naval','cmd','person']);
 function setHash(k,id){CW._detailOpened(k,id)}
 function closeDrawer(){const was=$('#drawer').classList.contains('on');$('#drawer').classList.remove('on');if(was)CW._detailClosed('drawer')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#drawer').classList.contains('on'))closeDrawer();else if(S.pick!=null)unpick()}});
@@ -235,7 +250,7 @@ const kv=rows=>'<dl class="kv">'+rows.filter(r=>r[1]!=null&&r[1]!=='').map(([k,v
 const H3=s=>`<h3 class="sec-h">${s}</h3>`;
 const TYPEN={0:'Battle / engagement',1:'Skirmish',2:'Operation',3:'Campaign'};
 function showEvent(i,box,inPanel){
-  const e=EV(i),ps=D.parts[i]||[];const close=inPanel?'<button class="btn x" style="float:right" aria-label="Close" onclick="unpick()">✕</button>':'';
+  const e=EV(i),ps=D.parts[i]||[];const close=inPanel?'<button class="btn x" style="float:right" aria-label="Close" onclick="unpick()"><svg class="dt-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>':'';
   const head=`${close}<span class="pill">${esc((e[2]||'event').replace(/_/g,' '))}</span>${e[5]?`<span class="pill">${esc(STN[e[5]]||e[5])}</span>`:''}<h2>${esc(e[1])}</h2><div class="meta">${range(e[3],e[4])} · ${e[6].slice(0,4).map(ll).join(', ')}${e[6].length>4?` +${e[6].length-4} more`:''}</div>`;
   const lossU=e[7]||e[8]||e[9]?`Killed ${(e[7]||0).toLocaleString()} · wounded ${(e[8]||0).toLocaleString()} · missing/captured ${(e[9]||0).toLocaleString()}`+(e[10]?` · total ${e[10].toLocaleString()}`:''):e[10]?`Total ${e[10].toLocaleString()}`:'';
   box.innerHTML=head+'<p class="meta">Loading…</p>';
@@ -294,11 +309,12 @@ function table(key,sel,cols,rows,filter){
   T[key]={sel,cols,rows,filter,sort:null,dir:1,q:''};render(key);
   document.querySelectorAll(`input[data-t="${key}"]`).forEach(i=>i.oninput=()=>{T[key].q=i.value.toLowerCase();render(key)});
 }
+const colCls=c=>{if(c._cl==null)c._cl=c.cls||(/^(Dates?|Organized|Mustered out)$/.test(c.h)?' class="dt"':/^(Union losses|Units|Records|Engagements|All events|Total deaths|Regiments|Commanders)$/.test(c.h)&&c.h!=='Commanders'?' class="num"':'');return c._cl};
 function render(key){
   const t=T[key];const qs=t.q.split(/\s+/).filter(Boolean);let rows=t.rows.filter(r=>(!qs.length||qs.every(q=>r._s.includes(q)))&&(!t.filter||t.filter(r)));
   if(t.sort!=null){const c=t.cols[t.sort];rows=rows.slice().sort((a,b)=>{const x=c.v(a),y=c.v(b);return(typeof x==='number'&&typeof y==='number'?x-y:String(x??'').localeCompare(String(y??'')))*t.dir})}
   const wrap=document.querySelector(t.sel);wrap.closest('section, div.two>div').querySelector('.count').textContent=`${rows.length.toLocaleString()} of ${t.rows.length.toLocaleString()}`;
-  wrap.innerHTML=`<table><thead><tr>${t.cols.map((c,i)=>`<th data-i="${i}">${c.h}${t.sort===i?(t.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,500).map(r=>`<tr>${t.cols.map(c=>`<td>${c.f?c.f(r):esc(c.v(r))}</td>`).join('')}</tr>`).join('')}</tbody></table>${rows.length>500?'<p class="meta">Showing the first 500 rows — search to narrow, or download the full table.</p>':''}`;
+  wrap.innerHTML=`<table><thead><tr>${t.cols.map((c,i)=>`<th data-i="${i}"${colCls(c)}>${c.h}${t.sort===i?(t.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,500).map(r=>`<tr>${t.cols.map(c=>`<td${colCls(c)}>${c.f?c.f(r):esc(c.v(r))}</td>`).join('')}</tr>`).join('')}</tbody></table>${rows.length>500?'<p class="meta">Showing the first 500 rows — search to narrow, or download the full table.</p>':''}`;
   wrap.querySelectorAll('th').forEach(th=>th.onclick=()=>{const i=+th.dataset.i;t.dir=t.sort===i?-t.dir:1;t.sort=i;render(key)});
 }
 function opts(sel,counter,label){$(sel).innerHTML+=Object.entries(counter).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<option value="${esc(k)}">${esc(label?label(k):k)} (${n.toLocaleString()})</option>`).join('')}
@@ -307,7 +323,7 @@ function buildTables(){
   const stc={};D.events.forEach(e=>{if(e[5])stc[e[5]]=(stc[e[5]]||0)+1});opts('#evst',stc,k=>STN[k]||k);
   const evAll=ev;const ev0=ev.filter(r=>r.e[14]===0);
   table('events','#v-events .tw',[
-    {h:'Dates',v:r=>r.e[3],f:r=>`<span class="meta">${range(r.e[3],r.e[4])}</span>`},
+    {h:'Dates',v:r=>r.e[3],f:r=>`<span class="meta">${rangeC(r.e[3],r.e[4])}</span>`},
     {h:'Engagement',v:r=>r.e[1],f:r=>evl(r.i)},
     {h:'Kind',v:r=>r.e[2]},{h:'State',v:r=>r.e[5]},
     {h:'Union losses',v:r=>loss(r.e),f:r=>loss(r.e)?loss(r.e).toLocaleString():''},
@@ -315,14 +331,14 @@ function buildTables(){
     {h:'Campaign',v:r=>r.e[15]>=0?D.camps[r.e[15]][1]:'',f:r=>r.e[15]>=0?lk('camp',D.camps[r.e[15]][0],D.camps[r.e[15]][1]):''},
     {h:'Records',v:r=>r.e[12]}],ev0,r=>(!$('#evcat').value||r.g===+$('#evcat').value)&&(!$('#evst').value||r.e[5]===$('#evst').value));
   const ops=evAll.filter(r=>r.e[14]===1);const osc={};ops.forEach(r=>{if(r.e[5])osc[r.e[5]]=(osc[r.e[5]]||0)+1});opts('#opst',osc,k=>STN[k]||k);
-  table('ops','#v-ops .tw',[{h:'Dates',v:r=>r.e[3],f:r=>`<span class="meta">${range(r.e[3],r.e[4])}</span>`},{h:'Operation',v:r=>r.e[1],f:r=>evl(r.i)},{h:'Kind',v:r=>r.e[2]},{h:'State',v:r=>r.e[5]},
+  table('ops','#v-ops .tw',[{h:'Dates',v:r=>r.e[3],f:r=>`<span class="meta">${rangeC(r.e[3],r.e[4])}</span>`},{h:'Operation',v:r=>r.e[1],f:r=>evl(r.i)},{h:'Kind',v:r=>r.e[2]},{h:'State',v:r=>r.e[5]},
     {h:'Units',v:r=>(D.parts[r.i]||[]).length,f:r=>(D.parts[r.i]||[]).length||''},{h:'Campaign',v:r=>r.e[15]>=0?D.camps[r.e[15]][1]:'',f:r=>r.e[15]>=0?lk('camp',D.camps[r.e[15]][0],D.camps[r.e[15]][1]):''}],ops,r=>!$('#opst').value||r.e[5]===$('#opst').value);
   T.ops.sort=0;render('ops');$('#opst').onchange=()=>render('ops');
-  table('moves','#v-moves .tw',[{h:'Dates',v:r=>r.e[3],f:r=>`<span class="meta">${range(r.e[3],r.e[4])}</span>`},{h:'Movement',v:r=>r.e[1],f:r=>evl(r.i)},{h:'Kind',v:r=>r.e[2]},{h:'State',v:r=>r.e[5]},
+  table('moves','#v-moves .tw',[{h:'Dates',v:r=>r.e[3],f:r=>`<span class="meta">${rangeC(r.e[3],r.e[4])}</span>`},{h:'Movement',v:r=>r.e[1],f:r=>evl(r.i)},{h:'Kind',v:r=>r.e[2]},{h:'State',v:r=>r.e[5]},
     {h:'Units',v:r=>(D.parts[r.i]||[]).length,f:r=>(D.parts[r.i]||[]).length||''},{h:'Campaign',v:r=>r.e[15]>=0?D.camps[r.e[15]][1]:'',f:r=>r.e[15]>=0?lk('camp',D.camps[r.e[15]][0],D.camps[r.e[15]][1]):''}],evAll.filter(r=>r.e[14]===2));
   T.moves.sort=0;render('moves');
   const cps=D.camps.map((c,i)=>({i,c,_s:(c[1]+' '+c[2]+' '+c[6]+' '+c[4].slice(0,4)).toLowerCase()}));const thc={};D.camps.forEach(c=>{if(c[2])thc[c[2]]=(thc[c[2]]||0)+1});opts('#cth',thc);
-  table('camps','#v-camps .tw',[{h:'Dates',v:r=>r.c[4],f:r=>`<span class="meta">${range(r.c[4],r.c[5])}</span>`},{h:'Campaign',v:r=>r.c[1],f:r=>lk('camp',r.c[0],r.c[1])},{h:'Theater',v:r=>r.c[2]},{h:'Kind',v:r=>r.c[3]},
+  table('camps','#v-camps .tw',[{h:'Dates',v:r=>r.c[4],f:r=>`<span class="meta">${rangeC(r.c[4],r.c[5])}</span>`},{h:'Campaign',v:r=>r.c[1],f:r=>lk('camp',r.c[0],r.c[1])},{h:'Theater',v:r=>r.c[2]},{h:'Kind',v:r=>r.c[3]},
     {h:'States',v:r=>r.c[6],f:r=>esc((r.c[6]||'').split(';').join(', '))},{h:'Engagements',v:r=>r.c[9]},{h:'All events',v:r=>r.c[8]},{h:'Units',v:r=>r.c[10]},{h:'Map',v:r=>0,f:r=>`<a onclick="showCampOnMap(${r.i})">show</a>`}],cps,r=>!$('#cth').value||r.c[2]===$('#cth').value);
   T.camps.sort=0;render('camps');$('#cth').onchange=()=>render('camps');
   T.events.sort=4;T.events.dir=-1;render('events');$('#evcat').onchange=$('#evst').onchange=()=>render('events');

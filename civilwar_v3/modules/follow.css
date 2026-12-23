@@ -1,7 +1,7 @@
 .fw-panel{position:absolute;top:8px;left:8px;z-index:4;width:280px;max-width:calc(100% - 16px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);font-size:var(--fs-s);padding:6px}
 .fw-panel:not(:focus-within):not(.fw-active){width:190px}
 .fw-row{position:relative}
-.fw-in{width:100%;box-sizing:border-box;padding:5px 8px;border:1px solid var(--line);border-radius:var(--ctl-r);background:var(--ctl-bg);color:var(--ink);font:var(--fs-s) var(--ff-ui)}
+.fw-row .fw-in{min-width:0;width:100%;box-sizing:border-box;height:var(--ctl-h-s);line-height:1;padding:0 8px;border:1px solid var(--line);border-radius:var(--ctl-r);background:var(--ctl-bg);color:var(--ink);font:var(--fs-s) var(--ff-ui)}
 .fw-list{position:absolute;z-index:5;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);max-height:260px;overflow:auto;box-shadow:var(--sh-1)}
 .fw-list li{padding:4px 6px;cursor:pointer}
 .fw-list li:hover{background:var(--hover)}.fw-list li.on{background:var(--selected);color:var(--ink)}
@@ -11,9 +11,9 @@
 .fw-legend li{display:flex;align-items:center;gap:5px;padding:2px 0}
 .fw-legend a{flex:1;color:var(--ink);text-decoration:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fw-legend a:hover{text-decoration:underline}
-.fw-sw{flex:none;width:16px;height:16px;border-radius:50%;background:var(--fw-c);color:var(--bg);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-.fw-n{color:var(--mute);font-size:11px;white-space:nowrap}
-.fw-panel button{font:var(--fs-s) var(--ff-ui);background:var(--ctl-bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--ctl-r);padding:3px 8px;cursor:pointer}
+.fw-sw{flex:none;width:16px;height:16px;border-radius:50%;background:var(--fw-c);color:var(--bg);font-size:var(--fs-xs);font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.fw-n{color:var(--mute);font-size:var(--fs-xs);white-space:nowrap}
+.fw-panel button{font:var(--fs-s) var(--ff-ui);background:var(--ctl-bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--ctl-r);height:var(--ctl-h-s);box-sizing:border-box;line-height:1;padding:0 8px;cursor:pointer}
 .fw-panel button:hover{border-color:var(--ink)}
 .fw-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px;padding-top:5px;border-top:1px solid var(--line)}
 .fw-sp{display:inline-flex}
@@ -23,14 +23,20 @@
 .fw-card{position:absolute;z-index:4;left:50%;bottom:14px;transform:translateX(-50%);max-width:min(520px,calc(100% - 20px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--fw-c,var(--hl));border-radius:var(--r-md);box-shadow:var(--sh-1);padding:8px 28px 8px 12px}
 .fw-card.fw-in{animation:fw-pop var(--dur-3) var(--ease-out)}
 @keyframes fw-pop{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
-.fw-cd{font-size:15px;font-weight:600}
+.fw-cd{font-size:var(--fs-l);font-weight:600}
 .fw-cd a{color:var(--lnk)}
-.fw-cu{font-size:11px;color:var(--mute);margin-top:2px}
+.fw-cu{font-size:var(--fs-xs);color:var(--mute);margin-top:2px}
 .fw-x{position:absolute;top:4px;right:4px;border:0;background:none;color:var(--mute);cursor:pointer}
 .fw-dbtn{margin:0 0 8px}
 .fw-dbtn small{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.fw-card.fw-in{animation:none}}
 /* integration: consistent UI font; compact on small screens */
-.fw-panel,.fw-card{font-family:'Libre Franklin',system-ui,-apple-system,sans-serif}
+.fw-panel,.fw-card{font-family:var(--ff-ui)}
+/* empty state: one outlined control floats on the map, not a card around an input */
+.fw-panel:not(.fw-active){background:none;border-color:transparent;box-shadow:none;padding:0}
+.fw-panel:not(.fw-active) .fw-row .fw-in{box-shadow:var(--sh-1)}
+/* with regiments followed: a compact chip (first regiment) that expands on hover or focus, capped in height */
+.fw-panel.fw-active{max-height:40%;overflow:auto}
+.fw-panel.fw-active:not(:hover):not(:focus-within) .fw-legend li:nth-child(n+2),.fw-panel.fw-active:not(:hover):not(:focus-within) .fw-ctl,.fw-panel.fw-active:not(:hover):not(:focus-within) .fw-row{display:none}
 .fw-panel:not(.fw-active) .fw-ctl{display:none}
-@media (max-width:760px){.fw-panel{width:200px;padding:4px}.fw-panel .fw-in{min-height:var(--tap,44px)}}
+@media (max-width:760px){.fw-panel{width:170px}.fw-panel.fw-active{padding:4px}.fw-panel .fw-row .fw-in{min-height:var(--tap,44px)}}

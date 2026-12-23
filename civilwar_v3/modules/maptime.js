@@ -196,7 +196,7 @@
       wkEl.innerHTML = `<p class="mt-wk-h">${U.dateShort(ws)} – ${U.dateShort(we)}</p>` +
         (n ? `<p class="fs-s">${n} engagement${n > 1 ? 's' : ''} under way${loss ? `; ${loss.toLocaleString()} Union losses in those that began this week` : ''}.</p>` : '<p class="fs-s">No engagements recorded on the map this week.</p>') +
         (top.length ? `<ol class="mt-top">${top.map(o => `<li>${U.link('event', o.e[0], o.e[1])} <span class="mt-mute">${U.range(o.e[3], o.e[4])}${o.loss ? ' · ' + o.loss.toLocaleString() + ' losses' : ''}</span> <span class="mt-cite" data-ev="${esc(o.e[0])}"></span></li>`).join('')}</ol>` : '') +
-        (cs.length ? `<p class="mt-sub">Campaigns active</p><ul class="mt-camps">${cs.slice(0, 5).map(i => { const c = camps[i]; const rec = (c[11] || []).find(j => events[j] && events[j][14] === 3); return `<li>${U.link('campaign', c[0], c[1])} <span class="mt-mute">${U.range(c[4], c[5])}</span> <span class="mt-cite"${rec != null ? ` data-ev="${esc(events[rec][0])}"` : ''}></span></li>`; }).join('')}${cs.length > 5 ? `<li class="mt-mute">and ${cs.length - 5} more</li>` : ''}</ul>` : '');
+        (cs.length ? `<p class="mt-sub">Campaigns active</p><ul class="mt-camps">${cs.slice(0, 12).map(i => { const c = camps[i]; const rec = (c[11] || []).find(j => events[j] && events[j][14] === 3); return `<li>${U.link('campaign', c[0], c[1])} <span class="mt-mute">${U.range(c[4], c[5])}</span> <span class="mt-cite"${rec != null ? ` data-ev="${esc(events[rec][0])}"` : ''}></span></li>`; }).join('')}${cs.length > 12 ? `<li class="mt-mute">and ${cs.length - 12} more</li>` : ''}</ul>` : '');
       clearTimeout(citeTimer);
       citeTimer = setTimeout(loadCites, cw.map.isPlaying() ? 900 : 50);
     }

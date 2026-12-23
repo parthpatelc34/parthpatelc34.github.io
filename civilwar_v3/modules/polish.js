@@ -67,8 +67,27 @@
   new MutationObserver(syncDrawer).observe(drawer, { attributes: true, attributeFilter: ['class'] });
   syncDrawer();
   // map side panel becomes a bottom sheet on phones (CSS); the app's own close button stays
-  const syncPanel = () => document.body.classList.toggle('pl-psheet', !panel.hidden);
+  const syncPanel = () => { if (!panel.hidden && !panel.innerHTML.trim()) panel.hidden = true; document.body.classList.toggle('pl-psheet', !panel.hidden); if (panel.hidden) panel.classList.remove('pl-tall'); };
   new MutationObserver(syncPanel).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+  // bottom sheet handle (top 24px): tap toggles tall, drag down >80px or flick closes, drag up makes it tall
+  let drag = null;
+  panel.addEventListener('pointerdown', e => {
+    if (!mq.matches || panel.hidden) return;
+    const r = panel.getBoundingClientRect(); if (e.clientY - r.top > 24) return;
+    drag = { y: e.clientY, t: performance.now(), id: e.pointerId }; panel.setPointerCapture(e.pointerId);
+  });
+  panel.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return; const dy = Math.max(0, e.clientY - drag.y);
+    panel.style.transform = dy ? `translateY(${dy}px)` : '';
+  });
+  const endDrag = e => {
+    if (!drag || e.pointerId !== drag.id) return; const dy = e.clientY - drag.y, v = dy / Math.max(1, performance.now() - drag.t);
+    drag = null; panel.style.transform = '';
+    if (dy > 80 || v > 0.6) { const x = panel.querySelector('button.x'); if (x) x.click(); else { panel.hidden = true; syncPanel(); } }
+    else if (dy < -30) panel.classList.add('pl-tall');
+    else if (Math.abs(dy) < 6) panel.classList.toggle('pl-tall');
+  };
+  panel.addEventListener('pointerup', endDrag); panel.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) { drag = null; panel.style.transform = ''; } });
 
   /* ---------- theme toggle ---------- */
   const tbtn = document.createElement('button');

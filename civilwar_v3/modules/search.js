@@ -274,12 +274,12 @@
   function mount() {
     box = document.createElement('div');
     box.className = 'srch';
-    box.innerHTML = `<input type="search" class="srch-i" placeholder="Search units, battles, campaigns, people, places…  ( / )" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="srch-l" autocomplete="off" spellcheck="false"><div class="srch-l" id="srch-l" role="listbox" hidden></div>`;
+    box.innerHTML = `<input type="search" class="srch-i" placeholder="Search  ( / )" title="Search units, battles, campaigns, people, places" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="srch-l" autocomplete="off" spellcheck="false"><div class="srch-l" id="srch-l" role="listbox" hidden></div>`;
     CW.ui.add('tabs-end', box, { order: -10, id: 'cw-search' });
     window.addEventListener('hashchange', () => close(true));
     inp = box.querySelector('input'); list = box.querySelector('.srch-l');
     inp.addEventListener('focus', () => { load().catch(() => {}); if (inp.value) run(); });
-    inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, IX ? 0 : 30); });
+    inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => requestAnimationFrame(run), 80); });
     inp.addEventListener('keydown', e => {
       if (e.key === 'ArrowDown') { e.preventDefault(); move(sel + 1); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); move(sel - 1); }
@@ -289,7 +289,10 @@
     });
     list.addEventListener('mousedown', e => { const it = e.target.closest('.srch-it'); if (it) { e.preventDefault(); choose(items[+it.dataset.k]); } });
     list.addEventListener('mousemove', e => { const it = e.target.closest('.srch-it'); if (it && +it.dataset.k !== sel) move(+it.dataset.k); });
-    new MutationObserver(() => inp.setAttribute('aria-expanded', String(!list.hidden))).observe(list, { attributes: true, attributeFilter: ['hidden'] });
+    // the list is position:fixed so the scrolling tab row cannot clip it; place it under the input when it opens
+    const place = () => { const r = inp.getBoundingClientRect(); list.style.top = Math.round(r.bottom + 4) + 'px'; list.style.right = Math.max(8, Math.round(innerWidth - r.right)) + 'px'; };
+    new MutationObserver(() => { inp.setAttribute('aria-expanded', String(!list.hidden)); if (!list.hidden) place(); }).observe(list, { attributes: true, attributeFilter: ['hidden'] });
+    addEventListener('resize', () => { if (!list.hidden) place(); }); addEventListener('scroll', () => { if (!list.hidden) place(); }, { passive: true });
     document.addEventListener('mousedown', e => { if (!box.contains(e.target)) list.hidden = true; });
     document.addEventListener('keydown', e => {
       const tgt = e.target, typing = tgt && (tgt.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tgt.tagName));
