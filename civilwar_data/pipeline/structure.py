@@ -137,10 +137,24 @@ def apply_edge_overrides(edges, nodes, ic):
                            'origin': 'curated'}); continue
             n = nodes[c]
             vf, vt = o.get('from') or n.get('valid_from', ''), o.get('to') or n.get('valid_to', '')
-            if match:
+            # round 13: an add with explicit from AND to that no existing child->parent edge covers
+            # (e.g. Part III attachment months outside the Part I troop-line dates) gets its own
+            # dated edge instead of being absorbed; date-less adds keep the fill-only behaviour.
+            of, ot = mi(o.get('from', '')), mi(o.get('to', ''))
+            extend = match and of is not None and ot is not None and not any(
+                mi(e['valid_from']) is not None and mi(e['valid_from']) <= of
+                and ot <= (mi(e['valid_to']) if mi(e['valid_to']) is not None else mi(e['valid_from']))
+                for e in match)
+            if match and not extend:
                 for e in match:
                     e['valid_from'] = e['valid_from'] or vf
                     e['valid_to'] = e['valid_to'] or vt
+            elif extend:
+                edges.append({'edge_id': h('G', 'curated|' + c + '|' + par + '|' + o['from'] + '|' + o['to']),
+                              'child_id': c, 'parent_id': par, 'valid_from': o['from'], 'valid_to': o['to'],
+                              'precision': 'month', 'basis': 'curated', 'confidence': '1.0', 'detachment': '',
+                              'sources': o.get('source_page', '') or n.get('sources', ''), 'superseded_by': '',
+                              'origin': 'curated'})
             else:
                 edges.append({'edge_id': h('G', 'curated|' + c + '|' + par), 'child_id': c, 'parent_id': par,
                               'valid_from': vf, 'valid_to': vt, 'precision': 'month' if vf else '',
