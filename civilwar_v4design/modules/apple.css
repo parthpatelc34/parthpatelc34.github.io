@@ -138,3 +138,16 @@ th{background:var(--paper)}
 .tabs,.dt-snav,.dt-mbar{background:var(--paper)}
 .mt-legend{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 body::after{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* map control bar, >=1024: one row with nothing clipped. The note under the date wraps to two short lines
+   instead of ellipsizing, selects size to their current value (field-sizing) and the filter group may only
+   shrink, never overflow leftwards over the speed pill. */
+@media (min-width:1024px){
+  #v-map .mt-bar .bigdate{flex:0 0 auto;min-width:0}
+  #v-map .mt-bar .bigdate small,body.on-map .dhead .bigdate small{display:block;max-width:9.75rem;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+  #v-map .dhead .ctl{gap:6px}
+  #v-map .mt-filters{flex:1 1 auto;min-width:0;gap:6px}
+  #v-map .mt-filters select.mt-sel{field-sizing:content;flex:0 1 auto;min-width:0;max-width:16rem}
+  #v-map .mt-filters select#campsel{flex-shrink:3}
+}
+@media (min-width:1440px){#v-map .mt-bar .bigdate small,body.on-map .dhead .bigdate small{max-width:14.5rem}}

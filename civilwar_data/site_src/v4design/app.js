@@ -230,10 +230,10 @@ function tick(ts){if(!S.playing)return;const dt=lastTs?Math.min(100,ts-lastTs):1
 function update(quiet){const t=Math.floor(S.t);const d=document.getElementById('date');d.firstChild.nodeValue=dstr(t);draw();cursor();if(t!==shownDay||!quiet){const ch=t!==shownDay;shownDay=t;ticker();if(ch)CW._dayChanged(t)}if(!quiet)CW._mapStateChanged()}
 function ticker(){const t=S.t,act=[];let wk=0;for(const o of EVM){if(o.s>t)break;if(!S.filt[o.g]||(S.chap&&o.e[5]!==S.chap))continue;if(o.end>=t-6){act.push(o);wk++}}
   if(S.camp!=null)for(let k=act.length-1;k>=0;k--)if(act[k].e[15]!==S.camp)act.splice(k,1);
-  act.sort((a,b)=>(b.key-a.key)||(a.g-b.g)||(b.loss-a.loss)||(b.e[12]-a.e[12]));{const dn=`${wk.toLocaleString()} engagements in the 7 days to ${dshort(Math.floor(t))}`+(S.camp!=null?` · ${D.camps[S.camp][1]}`:'');if(dn!==DNOTE){DNOTE=dn;document.getElementById('dnote').textContent=dn}}const cols=GROUPC();
+  act.sort((a,b)=>(b.key-a.key)||(a.g-b.g)||(b.loss-a.loss)||(b.e[12]-a.e[12]));{const dn=`${wk.toLocaleString()} engagements in the last 7 days`+(S.camp!=null?` · ${D.camps[S.camp][1]}`:'');if(dn!==DNOTE){DNOTE=dn;document.getElementById('dnote').textContent=dn}}const cols=GROUPC();
   document.getElementById('ticker').innerHTML=act.slice(0,14).map(o=>`<li data-e="${o.i}"><i style="background:${cols[o.g]}"></i><span>${esc(o.e[1])}<span class="note"> · ${esc(o.e[5]||'')}</span></span><b>${o.loss?o.loss.toLocaleString()+' lost':esc(dshort(o.s))}</b></li>`).join('')||'<li class="note" style="cursor:default;display:block">No fighting recorded this week.</li>';
   document.querySelectorAll('#ticker li[data-e]').forEach(li=>li.onclick=()=>pickEv(+li.dataset.e))}
-function pickEv(i){const e=EV(i);if(!e)return;S.pick=i;const p=$('#panel');p.hidden=false;showEvent(i,p,true);const o=EVM.find(x=>x.i===i);if(o&&(S.t<o.s||S.t>o.end+S.fade))S.t=o.s;else if(!o&&e[3]){const t=d2t(e[3]);if(t!=null&&!isNaN(t))S.t=Math.max(START,Math.min(END,t))}update();setHash('event',e[0]);CW.emit('pick',{type:'event',id:e[0]})}
+function pickEv(i){const e=EV(i);if(!e)return;S.pick=i;const p=$('#panel');p.hidden=false;{const ws=p.parentElement;if(ws&&ws.scrollTop)ws.scrollTop=0}showEvent(i,p,true);const o=EVM.find(x=>x.i===i);if(o&&(S.t<o.s||S.t>o.end+S.fade))S.t=o.s;else if(!o&&e[3]){const t=d2t(e[3]);if(t!=null&&!isNaN(t))S.t=Math.max(START,Math.min(END,t))}update();setHash('event',e[0]);CW.emit('pick',{type:'event',id:e[0]})}
 function unpick(){S.pick=null;$('#panel').hidden=true;draw();CW._detailClosed('event')}
 
 /* ---------- records ---------- */
@@ -273,7 +273,7 @@ function showEvent(i,box,inPanel){
     const us=ps.map(u=>[u,UN(u)]).sort((a,b)=>(a[1][1]+a[1][0]).localeCompare(b[1][1]+b[1][0]));
     box.innerHTML=head+`
     ${x.sm?`<p>${esc(x.sm.split(';')[0])}</p>`:''}
-    ${kv([['Campaign',e[15]>=0?lk('camp',D.camps[e[15]][0],D.camps[e[15]][1]):esc(e[13])],['Class',esc(['Combat','Expedition / operation','Troop movement','Campaign record','Administrative'][e[14]]||'')],['Result',esc(x.r)],['Also called',esc((x.nv||'').split(';').filter(v=>v&&v!==e[1]).slice(0,6).join('; '))],['In Dyer',esc((x.pr||'').replace(/DYER/g,'Part ').replace('Part 1','Part I').replace('Part 2','Part II').replace('Part 3','Part III'))]])}
+    ${kv([['Campaign',e[15]>=0?lk('camp',D.camps[e[15]][0],D.camps[e[15]][1]):esc(e[13])],['Class',esc(['Combat','Expedition / operation','Troop movement','Campaign record','Administrative'][e[14]]||'')],['Result',esc(x.r)],['Also called',esc((x.nv||'').split(';').filter(v=>v&&v!==e[1]).slice(0,6).join('; '))],['In Dyer',esc((x.pr||'').split(/[;,]/).map(t=>t.trim()).filter(Boolean).map(t=>t.replace(/^DYER/,'Part ').replace(/^Part 1$/,'Part I').replace(/^Part 2$/,'Part II').replace(/^Part 3$/,'Part III')).join(', '))]])}
     <div class="sides"><div class="u"><h4>Union</h4>${esc((x.uc||'').split(';').slice(0,6).join('; '))||'<span class="meta">No commander recorded</span>'}${lossU?`<div><b>Losses:</b> ${lossU}</div>`:''}${x.lr?`<div class="meta">${esc(x.lr.split(';')[0])}</div>`:''}</div>
     <div class="c"><h4>Opposing forces</h4>${esc((x.oc||'').split(';').slice(0,6).join('; '))||''}${x.ou?`<div class="meta">${esc(x.ou.slice(0,400))}</div>`:'<span class="meta">Not recorded by Dyer</span>'}${e[11]?`<div><b>Losses:</b> ${e[11].toLocaleString()}</div>`:''}</div></div>
     ${us.length?H3(`Union units engaged (${us.length.toLocaleString()})`)+`<p class="fs-m">${us.slice(0,250).map(([u])=>ul(u)).join(' · ')}${us.length>250?` <span class="meta">+${us.length-250} more</span>`:''}</p>`:''}
@@ -307,7 +307,7 @@ function showLoc(i,box){const l=LO(i),evs=(D.locEv[i]||[]).slice().sort((a,b)=>(
   box.innerHTML=`<span class="pill">${esc(STN[l[1]]||l[1]||'')}</span><h2>${esc(l[0])}</h2>${kv([['Coordinates',l[2]!=null?`${l[2]}, ${l[3]} <span class="meta">(OpenStreetMap Nominatim)</span>`:'Not geocoded']])}
   ${evs.length?H3(`Engagements here (${evs.length})`)+`<ul class="fs-m">${evs.map(e=>`<li>${evl(e)} <span class="meta">${range(EV(e)[3],EV(e)[4])}</span></li>`).join('')}</ul>`:''}`}
 function showVessel(i,box){const v=D.vessels[i];if(!v)return;const ne=D.naval.map((n,j)=>[n,j]).filter(([n])=>n[4].includes(i));
-  box.innerHTML=`<span class="pill">${esc(v[1]||'')}</span><span class="pill">${esc((v[2]||'').replace(/_/g,' '))}</span><h2>${esc(v[0])}</h2>${kv([['Service',esc(v[3])]])}${ne.length?H3('Naval actions')+`<ul class="fs-m">${ne.map(([n,j])=>`<li>${lk('naval',j,n[0])} <span class="meta">${range(n[1],n[2])}</span></li>`).join('')}</ul>`:''}`}
+  box.innerHTML=`<span class="pill">${esc(v[1]||'')}</span><span class="pill">${esc((v[2]||'').replace(/_/g,' '))}</span><h2>${esc(v[0])}</h2>${kv([['Service',esc(armL(v[3]))]])}${ne.length?H3('Naval actions')+`<ul class="fs-m">${ne.map(([n,j])=>`<li>${lk('naval',j,n[0])} <span class="meta">${range(n[1],n[2])}</span></li>`).join('')}</ul>`:''}`}
 function showNaval(i,box){const n=D.naval[i];if(!n)return;
   box.innerHTML=`<span class="pill">${esc((n[3]||'').replace(/_/g,' '))}</span><h2>${esc(n[0])}</h2><div class="meta">${range(n[1],n[2])}</div><p>${esc(n[6])}</p>${kv([['Ships',n[4].map(v=>lk('vessel',v,D.vessels[v][0])).join(', ')],['Engagement',n[5]!=null?evl(n[5]):'']])}<p>${pages(n[7])}</p>`}
 /* person ids are "P" + index into orgs.json persons */
@@ -383,7 +383,7 @@ function buildTables(){
       if(strip(vt))TB.vessels=TBL.mount(vt,{id:'vessels',noun:['ship','ships'],rows:vs,defaultSort:'name',search:{placeholder:'Search ships…',text:r=>r._s},
         filters:[{key:'side',id:'vside',label:'Side',all:'Both sides',options:TBL.counts(vs,r=>r.v[1]),test:(r,v)=>r.v[1]===v}],
         columns:[{key:'name',label:'Ship',primary:true,value:r=>r.v[0],render:r=>lk('vessel',r.i,r.v[0])},{key:'side',label:'Side',width:'90px',value:r=>r.v[1],priority:2},
-          {key:'type',label:'Type',width:'26%',value:r=>armL(r.v[2]),priority:2},{key:'svc',label:'Service',width:'34%',value:r=>r.v[3],priority:3}],onRow:r=>openRec('vessel',r.i)});
+          {key:'type',label:'Type',width:'26%',value:r=>armL(r.v[2]),priority:2},{key:'svc',label:'Service',width:'34%',value:r=>armL(r.v[3]),priority:3}],onRow:r=>openRec('vessel',r.i)});
       if(strip(nt))TB.naval=TBL.mount(nt,{id:'naval',noun:['action','actions'],rows:ne,defaultSort:'date',search:{placeholder:'Search naval actions…',text:r=>r._s},
         columns:[{key:'date',label:'Date',align:'date',width:'170px',value:r=>r.n[1],render:r=>esc(rangeC(r.n[1],r.n[2])),priority:2},{key:'name',label:'Action',primary:true,value:r=>r.n[0],render:r=>lk('naval',r.i,r.n[0])},
           {key:'kind',label:'Kind',width:'140px',value:r=>armL(r.n[3]),priority:2}],onRow:r=>openRec('naval',r.i)})})}

@@ -96,7 +96,7 @@
       tw.classList.add('oob-busy');
       let o; try { o = await orgShard(st.root); } catch (e) { o = null; }
       if (my !== rendering) return;
-      if (!o || !o.nodes[st.root]) { tw.innerHTML = `<p class="oob-note">No organization record for ${esc(st.root)}.</p>`; tw.classList.remove('oob-busy'); return; }
+      if (!o || !o.nodes[st.root]) { tw.innerHTML = `<p class="oob-note">This command is not in the current data; the link may be from an older version of the site. Pick another root above, or <a href="#browse?e=commands">browse all commands</a>.</p>`; tw.classList.remove('oob-busy'); return; }
       const t0 = performance.now();
       st.tree = buildTree(o, st.root, M, st.undated); st.M = M; lastKey = key;
       if (!st.open.size || !st._openFor || st._openFor !== st.root) { st.open = new Set([st.root, ...st.tree.ch.map(c => c.id)]); st._openFor = st.root; }
@@ -245,7 +245,7 @@
     if (id[0] === 'U') { CW.openDetail('unit', id); return; }
     let f, node, o;
     try { [f, o] = await Promise.all([form(id), orgShard(id)]); node = o && o.nodes[id]; } catch (e) { }
-    if (!f && !node) { box.innerHTML = `<div class="dt-wrap"><p class="dt-note">No formation record for ${esc(id)}.</p></div>`; return; }
+    if (!f && !node) { box.innerHTML = `<div class="dt-wrap"><h2>Formation not found</h2><p class="dt-note">This formation is not in the current data; the link may be from an older version of the site. <a href="#browse?e=commands">Browse all commands</a> or open the <a href="#oob">order of battle</a>.</p></div>`; return; }
     f = f || { n: node[3], sn: node[4], ec: IX.echelons[node[1]], sd: node[2], vf: node[5], vt: node[6], src: node[7], nm: o.names[id], par: (edgeIdx(o)[id] || []).map(e => [e[1], '', e[2], e[3], e[4], e[6], e[7]]), comp: o.edges.filter(e => e[1] === id).map(e => [e[0], (o.nodes[e[0]] || [])[3] || e[0], (o.nodes[e[0]] || [])[1], e[2], e[3], e[4], e[6], e[7]]) };
     const S = []; const X = (g, title, html, n) => { if (html) S.push({ g, title, html, n }); };
     const echelon = (f.ec || 'formation').replace(/_/g, ' ');

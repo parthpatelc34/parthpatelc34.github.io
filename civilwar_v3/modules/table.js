@@ -227,7 +227,9 @@
         }
         const f = F[c.align] || F.text;
         const w = Math.max(0, ...top.map(([, h]) => measurer(plain(h), f)));
-        if (w) mins.set(c.key, Math.min(300, Math.ceil(w + 24 + (dot ? 14 : 0))));
+        /* header labels are small caps: never let a sortable heading truncate on wide screens */
+        const hw = mqNarrow.matches || !c.label ? 0 : Math.ceil(measurer(String(c.label).toUpperCase(), `600 ${px('--fs-s')}px ${v('--ff-ui')}`) * 0.84 + String(c.label).length * 0.6 + 22 + (c.sort ? 14 : 0));
+        if (w || hw) mins.set(c.key, Math.max(hw, Math.min(300, Math.ceil(w + 24 + (dot ? 14 : 0)))));
       });
     }
     function colgroup() {

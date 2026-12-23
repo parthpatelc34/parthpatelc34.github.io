@@ -53,3 +53,5 @@
 .oob-steps,.oob-xs{display:inline-flex;gap:var(--sp-1)}
 .oob-xs{margin-left:auto}
 
+/* touch: expand/collapse toggles and the focus button get a 40px hit area without changing the tree layout */
+@media (pointer:coarse),(max-width:767px){.oob-tg{position:relative}.oob-tg::after{content:"";position:absolute;inset:-12px}.oob-fo{opacity:1;min-height:32px}}

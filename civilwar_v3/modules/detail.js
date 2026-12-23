@@ -10,6 +10,7 @@
    Data: x/unit, x/event, x/person shards, x/campaigns.json (see DETAIL_DATA.md). */
 (() => {
   const CW = window.CW;
+  const cap1 = t => { t = String(t || ''); return t ? t[0].toUpperCase() + t.slice(1) : t; };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = d => (CW.util && CW.util.fmt ? CW.util.fmt(d) : d) || '';
   const TAGS = { GARRISON_ACTION: 'Garrison', MUSTERED_OUT: 'Mustered out', DISCHARGED: 'Discharged', MUSTERED_IN: 'Mustered in', ORGANIZING: 'Organizing', ORGANIZED: 'Organized' };
@@ -456,9 +457,9 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
       const p = m.orgRow, org = CW.data.orgsLoaded(), sur = p[0];
       const cmds = org ? Object.entries(org.cmd).filter(([, c]) => (c.cc || []).some(r => r[0] === sur)) : [];
       return {
-        kind: 'Commander', title: p[0], sub: esc([p[1], p[2]].filter(Boolean).join(' · ')),
+        kind: 'Commander', title: p[0], sub: esc([String(p[1] || '').split(';').map(t => t.trim()).filter(Boolean).join(', '), p[2]].filter(Boolean).join(' · ')),
         facts: [['Rank', esc(String(p[1] || '—').split(/[;,]/).pop().trim())], ['Commands held', num(cmds.length) || '0']],
-        sections: [{ g: 'overview', title: 'Overview', html: kv([['Ranks', esc(p[1] || ''), p[3]], ['Fate', esc(p[2] || ''), p[2] ? p[3] : null]]) },
+        sections: [{ g: 'overview', title: 'Overview', html: kv([['Ranks', esc(String(p[1] || '').split(';').map(t => t.trim()).filter(Boolean).join(', ')), p[3]], ['Fate', esc(p[2] || ''), p[2] ? p[3] : null]]) },
           { g: 'command', title: 'Commands', n: cmds.length, html: cmds.length ? `<ol class="dt-tl">${cmds.map(([cid, c]) => { const r = c.cc.find(r => r[0] === sur); return `<li><span class="dt-d">${esc(rng(r[2], r[3]) || 'date unknown')}</span> ${L('cmd', cid, c.n)} <span class="dt-note">${esc(r[1] || '')}</span> ${cite(c.src, 2)}</li>`; }).join('')}</ol>` : '' }],
         src: p[3], srcLabel: 'Person record'
       };
@@ -467,13 +468,13 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
     if (!x) return notFound('Commander', id);
     const cmd = x.cmd || [];
     const dts = cmd.flatMap(r => [r[4], r[5]]).filter(Boolean).sort();
-    const S = [{ g: 'overview', title: 'Overview', html: kv([['Side', esc(x.sd || '')], ['Branch', esc(x.b || '')], ['Ranks', esc(x.rk || ''), x.src], ['Fate', esc(x.f || ''), x.f ? x.src : null], ['Also written', esc((x.va || '').split(';').filter(v => v && v !== x.n).join('; '))]]) }];
+    const S = [{ g: 'overview', title: 'Overview', html: kv([['Side', esc(x.sd || '')], ['Branch', esc(cap1(x.b || ''))], ['Ranks', esc(String(x.rk || '').split(';').map(t => t.trim()).filter(Boolean).join(', ')), x.src], ['Fate', esc(x.f || ''), x.f ? x.src : null], ['Also written', esc((x.va || '').split(';').filter(v => v && v !== x.n).join('; '))]]) }];
     if (cmd.length) S.push({ g: 'command', title: 'Commands', n: cmd.length, cls: 'dt-cmds', html: `<ol class="dt-tl">${cmd.map(r => `<li><span class="dt-d">${esc(rng(r[4], r[5]) || 'date unknown')}</span> ${r[0] ? L('cmd', r[0], r[1]) : esc(r[1])}${r[2] ? ` <span class="dt-tag">${esc(r[2])}</span>` : ''}${r[3] ? ` <span class="dt-note">${esc(r[3])}</span>` : ''}${r[7] ? ' <span class="dt-tag" title="Dates inferred from the command table">inferred</span>' : ''} ${cite(r[6], 3)}</li>`).join('')}</ol>` });
     const ro = x.ro || [];
     if (ro.length) S.push({ g: 'related', title: 'Roles as printed', n: ro.length, html: `<ul class="dt-list">${more(ro.map(r => `<li>${esc(r[0] || '')} ${esc(r[1] || '')} <span class="dt-note">${esc(rng(r[2], r[3]))}</span></li>`), 30)}</ul>` });
     const rk = String(x.rk || '').split(/[;,]/).map(s => s.trim()).filter(Boolean);
     return {
-      kind: 'Commander', title: x.n, sub: [esc(x.sd || ''), esc(x.b || '')].filter(Boolean).join(' · '),
+      kind: 'Commander', title: x.n, sub: [esc(x.sd || ''), esc(cap1(x.b || ''))].filter(Boolean).join(' · '),
       badges: [sideBadge(/union|usa|federal/i.test(x.sd || '') ? 'USA' : x.sd ? 'CSA' : '')],
       facts: [['Rank', esc(rk[rk.length - 1] || '—')], ['Commands held', num(cmd.length) || '0'], ['Years', esc(dts.length ? yrs(dts[0], dts[dts.length - 1]) : '—')]],
       sections: S, src: x.src, srcLabel: 'Person record'

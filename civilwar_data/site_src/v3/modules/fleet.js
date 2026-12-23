@@ -157,7 +157,7 @@
           { key: 'name', label: 'Ship', primary: true, value: r => r.v.n, render: r => L('vessel', r.id, r.v.n) },
           { key: 'side', label: 'Side', width: '150px', value: r => (SIDE[r.v.sd] || [r.v.sd])[0], render: r => sideBadge(r.v.sd), text: r => esc((SIDE[r.v.sd] || [r.v.sd || ''])[0]), priority: 2 },
           { key: 'type', label: 'Type', width: '140px', value: r => r.v.t || r.v.tr || null, render: r => esc(cap(r.v.t || r.v.tr || '')), text: r => esc(cap(r.v.t || '')), priority: 2 },
-          { key: 'sv', label: 'Service', value: r => r.v.sv || null, render: r => esc(r.v.sv || ''), priority: 3 },
+          { key: 'sv', label: 'Service', value: r => r.v.sv || null, render: r => esc(cap(r.v.sv)), priority: 3 },
           { key: 'fate', label: 'Fate', width: '180px', value: r => r.v.f || null, render: r => r.v.f ? `${esc(FATE[r.v.f] || cap(r.v.f))}${r.v.fd ? ` <span class="dt-d">${esc(fmt(r.v.fd))}</span>` : ''}` : '', text: r => r.v.f ? esc(FATE[r.v.f] || cap(r.v.f)) : '', priority: 2 },
           { key: 'ev', label: 'Events', align: 'num', width: '80px', value: r => (r.v.ev || []).length || null, priority: 3 },
           { key: 'src', label: 'Source', width: '170px', sort: false, render: r => cite(r.v.src, 1), priority: 3 }],
@@ -181,7 +181,7 @@
       const t = q.value.trim().toLowerCase();
       const out = rows.filter(r => (!t || r.s.includes(t)) && (!fs.value || r.v.sd === fs.value) && (!ft.value || r.v.t === ft.value) && (!ff.value || (ff.value === '*' ? r.v.f : r.v.f === ff.value)));
       cnt.textContent = `${nf(out.length)} of ${nf(rows.length)} ships`;
-      tb.innerHTML = out.map(({ id, v }) => `<tr><td>${L('vessel', id, v.n)}</td><td>${sideBadge(v.sd)}</td><td>${esc(cap(v.t || v.tr || '—'))}</td><td>${esc(v.sv || '')}</td>
+      tb.innerHTML = out.map(({ id, v }) => `<tr><td>${L('vessel', id, v.n)}</td><td>${sideBadge(v.sd)}</td><td>${esc(cap(v.t || v.tr || '—'))}</td><td>${esc(cap(v.sv))}</td>
         <td>${v.f ? `${esc(FATE[v.f] || cap(v.f))}${v.fd ? ` <span class="dt-d">${esc(fmt(v.fd))}</span>` : ''}` : '<span class="dt-note">—</span>'}</td>
         <td class="n">${(v.ev || []).length || ''}</td><td>${cite(v.src, 2)}</td></tr>`).join('') || '<tr><td colspan="7" class="dt-note">No ships match.</td></tr>';
     };
@@ -248,7 +248,7 @@
       const as = I.asByV[vid] || [];
       const evs = (v.ev || []).map(x => ({ x, e: ev(x[0]) })).sort((a, b) => ((a.e && a.e.start) || '9').localeCompare((b.e && b.e.start) || '9'));
       const D = CW.detail, S = [];
-      S.push({ g: 'overview', title: 'Overview', html: kv([['Service', esc(v.sv || '')], ['Type as written', v.tr && v.tr !== v.t ? esc(cap(v.tr)) : ''], ['Guns', esc(v.g || '')], ['Tonnage', esc(v.tn || '')], ['Commander as named', esc(v.cm || '')],
+      S.push({ g: 'overview', title: 'Overview', html: kv([['Service', esc(cap(v.sv))], ['Type as written', v.tr && v.tr !== v.t ? esc(cap(v.tr)) : ''], ['Guns', esc(v.g || '')], ['Tonnage', esc(v.tn || '')], ['Commander as named', esc(v.cm || '')],
           ['Fate', v.f ? `${esc(FATE[v.f] || cap(v.f))}${v.fd ? ', ' + esc(fmt(v.fd)) : ''}` : '']]) });
       if ((v.al || []).length) S.push({ g: 'overview', title: 'Names', n: v.al.length, html: `<ul class="dt-list">${v.al.map(a => `<li>${esc(a[0])} <span class="dt-d">${esc(cap(a[1]))}${a[2] || a[3] ? ', ' + esc(range(a[2], a[3])) : ''}</span> ${cite(a[4])}</li>`).join('')}</ul>` });
       if (evs.length) S.push({ g: 'timeline', title: 'Events', n: evs.length, html: `<ol class="dt-tl">${evs.map(({ x, e }) => `<li${e && e.cls === 0 ? ' class="dt-cls0"' : ''}><span class="dt-d">${esc(e ? CW.util.range(e.start, e.end) : '')}</span>${evLink(x[0])}${x[2] ? ` <span class="fl-role">${esc(cap(x[2]))}</span>` : ''} ${cite(x[3])}</li>`).join('')}</ol>` });
@@ -257,7 +257,7 @@
       if ((v.co || []).length) S.push({ g: 'command', title: 'Commanders', n: v.co.length, html: `<ul class="dt-list">${v.co.map(c => `<li><span data-fl-p="${esc(c[0])}">${esc(c[1])}</span>${c[2] ? ` <span class="dt-d">${esc(c[2])}</span>` : ''} <span class="dt-d">${esc(range(c[3], c[4]))}</span> ${cite(c[5])}</li>`).join('')}</ul>` });
       S.push({ g: 'command', title: 'Squadron assignments', n: as.length, html: as.length ? `<ul class="dt-list">${as.map(a => `<li>${esc((I.n.sq[a[1]] || [a[1]])[0])} <span class="dt-d">${esc(range(a[2], a[3]))}</span> <q class="fl-q">${esc(a[6])}</q> ${cite(a[5])}</li>`).join('')}</ul>` : '<p class="dt-note">None recorded. Dyer rarely names a ship\'s squadron.</p>' });
       S.push({ g: 'sources', title: 'Sources', html: `<p class="dt-src-l">Vessel record</p>${cite(v.src, 16)}` });
-      box.innerHTML = D.shell({ type: 'vessel', kind: 'Vessel' + (v.t ? ' · ' + esc(cap(v.t)) : ''), title: v.n, sub: esc(v.sv || ''),
+      box.innerHTML = D.shell({ type: 'vessel', kind: 'Vessel' + (v.t ? ' · ' + esc(cap(v.t)) : ''), title: v.n, sub: esc(cap(v.sv)),
         badges: [sideBadge(v.sd), v.f ? `<span class="badge fl-fate">${esc(FATE[v.f] || cap(v.f))}</span>` : ''],
         facts: [['Class', esc(cap(v.t || '') || '—')], ['Tonnage', esc(v.tn || '—')], ['Guns', esc(v.g || '—')], ['Squadron', as.length ? esc(String((I.n.sq[as[0][1]] || [as[0][1]])[0]).replace(/ Blockading Squadron$/, ' Blockading')) : '—'], ['Events', String(evs.length)]],
         sections: S });

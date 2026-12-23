@@ -24,7 +24,7 @@
   const th = s => (U().theater ? U().theater(s) : lab(s));
   const fmt = s => (s ? U().fmt(s) : '');
   const rng = (a, b) => (a || b ? (a && b && a !== b ? U().range(a, b) : fmt(a || b)) : '');
-  const sideL = s => (s === 'USA' ? 'Union' : s === 'CSA' ? 'Confederate' : lab(s));
+  const sideL = s => (s === 'USA' ? 'Union' : s === 'CSA' ? 'Confederate' : s === 'OTHER' ? 'Other' : lab(s));
   const campName = id => { if (!id) return ''; const c = CW.data.campaign && CW.data.campaign(id); return c ? c.name : id; };
 
   const DESC = {
@@ -64,7 +64,7 @@
       case 'commands': return [name('Formation'), T('ech', 'Echelon', r => lab(g(r, 'echelon')), { width: '140px', priority: 2 }), side(),
         T('period', 'Period', r => rng(g(r, 'd0'), g(r, 'd1')), { align: 'date', width: '190px', render: r => der(r, 'd0', esc(rng(g(r, 'd0'), g(r, 'd1')))), priority: 3 }),
         T('th', 'Theater', r => th(g(r, 'theater')), { width: '170px', priority: 2 }), N('comp', 'Parts', 'comp', { width: '76px', priority: 3 }), N('cmdrs', 'Commanders', 'cmdrs', { width: '110px', priority: 3 })];
-      case 'vessels': return [name('Ship'), side(), T('svc', 'Service', r => g(r, 'service') || '', { width: '100px', priority: 2 }), T('type', 'Type', r => lab(g(r, 'type')), { width: '150px', priority: 2 }),
+      case 'vessels': return [name('Ship'), side(), T('svc', 'Service', r => lab(g(r, 'service') || ''), { width: '100px', priority: 2 }), T('type', 'Type', r => lab(g(r, 'type')), { width: '150px', priority: 2 }),
         T('guns', 'Guns', r => g(r, 'guns') || '', { width: '70px', align: 'num', priority: 3 }), T('tons', 'Tons', r => g(r, 'tons') || '', { width: '80px', align: 'num', priority: 3 }),
         T('fate', 'Fate', r => lab(g(r, 'fate')), { width: '120px', priority: 3 }), N('ev', 'Events', 'ev', { width: '80px' })];
       case 'locations': return [T('name', 'Place', r => g(r, 'name'), { primary: true, render: r => `<a href="#" class="bw-a">${esc(g(r, 'name'))}</a>` }),

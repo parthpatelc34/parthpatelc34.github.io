@@ -180,3 +180,5 @@ button.dt-cotag:focus-visible{outline:2px solid var(--accent);outline-offset:1px
 .dt-col{font:inherit;line-height:1}
 .dt-coc{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--paper-3);color:var(--ink-2);font:600 var(--fs-xs)/1 var(--ff-ui);font-variant-numeric:tabular-nums lining-nums}
 .dt-cobtn[aria-selected="true"] .dt-coc{background:var(--paper-2);color:var(--ink)}
+/* long text facts (ranks, places) wrap to two lines instead of ellipsizing; numbers stay on one line */
+.dt-fact dd{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}

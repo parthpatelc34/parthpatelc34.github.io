@@ -164,6 +164,7 @@
   new MutationObserver(() => { subFor = null; sync(); if (menuOpen) renderMenu(); }).observe($('#tabs'), { childList: true });
   CW.on('tab', () => { sync(); queueTitle(); });
   CW.on('route', () => { sync(); queueTitle(); });
+  addEventListener('hashchange', () => closeMenu());
   CW.on('detail', queueTitle); CW.on('detailclose', queueTitle); CW.on('pick', queueTitle);
   addEventListener('resize', () => requestAnimationFrame(moveInd), { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); moveInd(); });

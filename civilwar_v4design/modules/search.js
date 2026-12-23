@@ -290,7 +290,7 @@
     list.addEventListener('mousedown', e => { const it = e.target.closest('.srch-it'); if (it) { e.preventDefault(); choose(items[+it.dataset.k]); } });
     list.addEventListener('mousemove', e => { const it = e.target.closest('.srch-it'); if (it && +it.dataset.k !== sel) move(+it.dataset.k); });
     // the list is position:fixed so the scrolling tab row cannot clip it; place it under the input when it opens
-    const place = () => { const r = inp.getBoundingClientRect(); list.style.top = Math.round(r.bottom + 4) + 'px'; list.style.right = Math.max(8, Math.round(innerWidth - r.right)) + 'px'; };
+    const place = () => { const r = inp.getBoundingClientRect(); list.style.top = Math.round(r.bottom + 4) + 'px'; if (innerWidth < 600) { list.style.left = '8px'; list.style.right = '8px'; list.style.width = 'auto'; } else { list.style.left = 'auto'; list.style.width = ''; list.style.right = Math.max(8, Math.round(innerWidth - r.right)) + 'px'; } };
     new MutationObserver(() => { inp.setAttribute('aria-expanded', String(!list.hidden)); if (!list.hidden) place(); }).observe(list, { attributes: true, attributeFilter: ['hidden'] });
     addEventListener('resize', () => { if (!list.hidden) place(); }); addEventListener('scroll', () => { if (!list.hidden) place(); }, { passive: true });
     document.addEventListener('mousedown', e => { if (!box.contains(e.target)) list.hidden = true; });

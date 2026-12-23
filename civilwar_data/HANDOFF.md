@@ -127,3 +127,37 @@ bash ../v4design/sync_data.sh                # copy v3 data -> civilwar_v4design
   - Row 75fbe6eeff65 keeps date_end 1865-10-23 (the discharge date).
   - Commander spelling variants beyond the three listed (e.g. Guppey/Guppy) are not handled.
   - Named-vs-numbered duplicates that the commander tables don't cover remain.
+
+### 2026-12-23 — UI polish round 1 (both sites)
+Fixed (15):
+- **v4 map controls.** One row from 1024 up; the selects size to their value with `field-sizing`, which Safari ignores.
+- **Map wording.** "All campaigns" label. The note now reads "N engagements in the last 7 days".
+- **Battle card.** Opens at the top of the side panel.
+- **Mobile.**
+  - The menu closes on navigation.
+  - Search results span the full width.
+  - v4 header search is an icon that expands.
+  - Detail stat tiles wrap.
+- **Table headers.** No longer truncated.
+- **Text cleanup.**
+  - Raw IDs on missing formations now show "Formation not found".
+  - Person rank and branch separators fixed.
+  - Battle card "Part II, Part III".
+  - Vessel service labels.
+- **Navy A–Z strip.** Wrapping fixed.
+- **OOB tree.** Bigger touch targets.
+
+Open UI:
+- The followed-regiment map label overlaps battle labels, and long labels are clipped at the start.
+- v3 map controls wrap to two rows at 1280.
+- v3 table cells are truncated: "Lower Seaboard & Gulf", "Military Division of the West Mississippi".
+- The Statistics page is left-heavy at 1440.
+- Odd gap on the Data page after the Official Records link.
+- Search throws an error (`D.camps` undefined) if the data fails to load; needs a guard.
+
+Open data, found by UI:
+- The battle card Union box shows raw loss text, e.g. "July 1-3 -- Gettysburg 3070 14497 5434 23001".
+- The Browse → Units Deaths column is mostly empty.
+- Vessel types are lowercase.
+
+Source for both sites: `civilwar_data/site_src/`. The audit harness was pol3/audit.mjs (in scratchpad, not in the repo).
