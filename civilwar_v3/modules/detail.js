@@ -456,13 +456,23 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
   }
 
   /* ---------------- command (orgs.json) ---------------- */
+  const RANK_S = { 'Major General': 'Maj. Gen.', 'Brigadier General': 'Brig. Gen.', 'Lieutenant General': 'Lt. Gen.', 'Lieutenant Colonel': 'Lt. Col.', 'Colonel': 'Col.', 'Major': 'Maj.', 'Captain': 'Capt.', 'General': 'Gen.' };
+  let PIDX = null;
   async function cmdPage(id) {
-    await CW.data.orgs();
+    const org = await CW.data.orgs();
     const c = CW.data.command(id); if (!c) return notFound('Command', id);
+    if (!PIDX && org && org.persons) { PIDX = new Map(); org.persons.forEach((p, i) => { if (!PIDX.has(p[0])) PIDX.set(p[0], i); }); }
     const cc = c.cc || [];
-    const S = [{ g: 'overview', title: 'Overview', html: kv([['Type', esc(c.t || '')], ['Part of', esc(c.p || '')], ['Created', esc(c.cr || '')], ['Discontinued', esc(c.dc || '')], ['Area', esc(c.b || '')], ['Regiments assigned', esc(c.tr || '')]]) }];
-    if (cc.length) S.push({ g: 'command', title: 'Commanders', n: cc.length, html: `<ol class="dt-tl">${cc.map(x => `<li><span class="dt-d">${esc(rng(x[2], x[3]) || 'date unknown')}</span> ${esc(x[1] ? x[1] + ' ' : '')}${esc(x[0])}</li>`).join('')}</ol>` });
-    return { kind: esc(tag(c.t || 'Command')), title: c.n, sub: esc([c.p, c.b].filter(Boolean).join(' · ')), facts: [['Created', esc(c.cr || '—')], ['Discontinued', esc(c.dc || '—')], ['Commanders', num(cc.length) || '0'], c.tr ? ['Regiments', esc(c.tr)] : null], sections: S, src: c.src, srcLabel: 'Command record' };
+    const who = x => { const i = PIDX && PIDX.get(x[0]); const r = x[1] ? `<span class="dt-note">${esc(RANK_S[x[1]] || x[1])}</span> ` : ''; return r + (i != null ? L('person', 'P' + i, x[0]) : esc(x[0])); };
+    const ds = cc.flatMap(x => [x[2], x[3]]).filter(v => /^1[86]\d\d/.test(v || '')).sort();
+    const y0 = ds.length ? ds[0].slice(0, 4) : '', y1 = ds.length ? ds[ds.length - 1].slice(0, 4) : '';
+    const period = y0 ? (y0 === y1 ? y0 : y0 + '–' + y1.slice(2)) : '';
+    let inTree = false; try { const ix = await fetch('x/s/org/index.json').then(r => r.json()); inTree = !!(ix && ix.node && ix.node[id]); } catch (e) { }
+    const S = [{ g: 'overview', title: 'Overview', html: kv([['Type', esc(tag(c.t || ''))], ['Part of', esc(c.p || '')], ['Created', esc(c.cr || '')], ['Discontinued', esc(c.dc || '')], ['Area', esc(c.b || '')], ['Commanded', esc(ds.length ? rng(ds[0], ds[ds.length - 1]) : '')], ['Regiments assigned', esc(c.tr || '')]]) }];
+    if (cc.length) S.push({ g: 'command', title: 'Commanders', n: cc.length, html: `<ol class="dt-tl">${cc.map(x => `<li><span class="dt-d">${esc(rng(x[2], x[3]) || 'date unknown')}</span> ${who(x)}</li>`).join('')}</ol>` });
+    const actions = inTree ? [`<a class="btn btn-s btn-primary dt-btn" href="#formation/${esc(id)}" data-dt="formation" data-id="${esc(id)}">${icon('tree')}<span>Formation &amp; order of battle</span></a>`] : undefined;
+    const facts = [c.cr ? ['Created', esc(c.cr)] : null, c.dc ? ['Discontinued', esc(c.dc)] : null, !c.cr && !c.dc && period ? ['Period', esc(period)] : null, ['Commanders', num(cc.length) || '0'], c.tr ? ['Regiments', esc(c.tr)] : null].filter(Boolean);
+    return { kind: esc(tag(c.t || 'Command')), title: c.n, sub: esc([c.p, c.b].filter(Boolean).join(' · ')), badges: [sideBadge ? sideBadge('USA') : ''], facts, actions, sections: S, src: c.src, srcLabel: 'Command record' };
   }
 
   /* ---------------- presentation ---------------- */

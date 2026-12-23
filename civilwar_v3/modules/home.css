@@ -21,6 +21,7 @@
 .hm-stat:hover{background:var(--hover);text-decoration:none}
 .hm-stat dd{margin:0;font:400 var(--fs-3xl)/1.1 var(--ff-display,var(--ff-text));font-variant-numeric:oldstyle-nums proportional-nums}
 .hm-stat dt{margin-top:4px;font:var(--fw-ui,500) var(--fs-s)/1.3 var(--ff-ui);color:var(--ink-2,var(--mute));text-align:center;font-variant-caps:all-small-caps;letter-spacing:var(--smallcaps-ls,.04em);font-size:var(--fs-sm)}
+.hm-stat .hm-sub{display:block;font-variant-caps:normal;letter-spacing:0;font-size:var(--fs-xs,var(--fs-s));color:var(--mute)}
 
 .hm-sec{margin:0 0 var(--sp-6,32px)}
 .hm-sh{display:flex;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap;border-bottom:1px solid var(--rule,var(--line));padding-bottom:var(--sp-2);margin-bottom:var(--sp-4);background:none;color:inherit}

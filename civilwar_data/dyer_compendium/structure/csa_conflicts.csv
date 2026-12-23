@@ -68,27 +68,29 @@ CSA0066,suspect_event_link,Reae8338be5,O228d4c6944,E6a8ad6300d,,,Floyd [Floyd] 1
 CSA0067,suspect_event_link,Rec69de401d,O0ae8478476,E28a700cb4f,,,Forrest [Forrest] 1862-12-21 TN: no_evidence surname not found in event text
 CSA0068,suspect_event_link,Rf528ced197,Oe7c11201e4,Ec851be6520,,,Shelby [Shelby] 1863-06-04 TN: no_evidence surname not found in event text
 CSA0069,suspect_event_link,Rfa78144eb4,O11b0af7172,E5df38c8e57,,,Morgan [Morgan] 1861-10-31 KY: no_evidence surname not found in event text
-CSA0070,unresolved_commander,R1b5a0f43ab,O72f710829b,E4156762610,,,Lee [Lee] 1863-09-16 GA: no_rule 
-CSA0071,unresolved_commander,R20082941e4,O89c77a7916,Ed8fa857b89,,,Hood [Hood] 1863-02-24 KY: no_rule 
-CSA0072,unresolved_commander,R21df476df0,O1645204343,E7970735f4a,,,against Jackson [Jackson] 1863-07-10 MS: no_rule 
-CSA0073,unresolved_commander,R2f0ea05412,Oc95e818d30,,,,Buckner [Buckner]  :  no linked event
-CSA0074,unresolved_commander,R615b78269f,O72f710829b,Ed1b8964f50,,,Lee [Lee] 1863-09-11 GA: no_rule 
-CSA0075,unresolved_commander,R672e8cd9bb,O11b0af7172,E97e22923aa,,,Morgan [Morgan] 1864-08-09 AL: no_rule 
-CSA0076,unresolved_commander,R88fc47bb0b,O72f710829b,E2d9c36585f,,,Lee [Lee] 1861-06-29 VA: no_rule 
-CSA0077,unresolved_commander,R8f5b5e6ab3,O72f710829b,E6b02beae92,,,Lee [Lee] 1863-04-04 SC: no_rule 
-CSA0078,unresolved_commander,R97a3e0d0b6,O4128d0a00c,E62324b612b,,,against Freeman [Freeman] 1861-11-01 MO: no_rule 
-CSA0079,unresolved_commander,R984721e933,Oaa805f9d9b,E7970735f4a,,,Jackson [Jackson] 1863-07-10 MS: no_rule 
-CSA0080,unresolved_commander,R9af1b615bd,O58f8578b91,E2078be338e,,,Loring [Loring] 1863-07-05 WV: no_rule 
-CSA0081,unresolved_commander,Ra6d29e21d5,O11b0af7172,Ebb6d1a27d4,,,Morgan [Morgan] 1864-10-30 KY: no_rule 
-CSA0082,unresolved_commander,Ra89e4f59da,O11b0af7172,E8b39e002c0,,,Morgan [Morgan] 1864-08-02 AL: no_rule 
-CSA0083,unresolved_commander,Ra96f45c11e,O11b0af7172,Eb0f361e6f1,,,Morgan [Morgan] 1864-08-23 AL: no_rule 
-CSA0084,unresolved_commander,Rabf4597d11,O89c77a7916,Ec8f66ad5db,,,Hood [Hood] 1862-10-01 KY: no_rule 
-CSA0085,unresolved_commander,Rb7d760cb51,O72f710829b,E58eb40b746,,,Lee [Lee] 1862-04-16 VA: no_rule 
-CSA0086,unresolved_commander,Rb7ddf6a309,Oe764aa7dfe,,,,General Lee [Lee]  :  no linked event
-CSA0087,unresolved_commander,Rc1e7ffa10d,O1c893d2ede,E588e1225c6,,,Price [Price] 1865-03-17 AL: no_rule 
-CSA0088,unresolved_commander,Rc580f7cbaf,Ofa6747c678,,,,rear of Wise [Wise]  :  no linked event
-CSA0089,unresolved_commander,Rc62043c3a8,Oc500f84cc2,,,,"Stuart (raid into Pennsylvania, Oct. 1862) [Stuart]  :  no linked event"
-CSA0090,unresolved_commander,Rcdc80f69d0,O58f8578b91,Ee08ed49179,,,Loring [Loring] 1863-07-02 KY: no_rule 
-CSA0091,unresolved_commander,Rd919fab53c,Od72d99920f,E5d22fb40d7,,,Johnston [Johnston] 1864-07-03 SC: no_rule 
-CSA0092,unresolved_commander,Rdab6c42661,O8a37410b56,E5e20b38ed3,,,Green's [Green] 1864-05-24 AR: no_rule 
-CSA0093,unresolved_commander,Re40c793d40,Oaa805f9d9b,Ec500b1b32c,,,Jackson [Jackson] 1864-09-23 VA: no_rule 
+CSA0070,unresolved_commander,R174a5128cf,O6bf9471468,E904b4d147f,,,Capt. Roberts' Command [Roberts] 1861-05-27 WV:  full name Roberts (Capt.) not unique in master
+CSA0071,unresolved_commander,R1b5a0f43ab,O72f710829b,E4156762610,,,Lee [Lee] 1863-09-16 GA: no_rule 
+CSA0072,unresolved_commander,R20082941e4,O89c77a7916,Ed8fa857b89,,,Hood [Hood] 1863-02-24 KY: no_rule 
+CSA0073,unresolved_commander,R21df476df0,O1645204343,E7970735f4a,,,against Jackson [Jackson] 1863-07-10 MS: no_rule 
+CSA0074,unresolved_commander,R2f0ea05412,Oc95e818d30,,,,Buckner [Buckner]  :  no linked event
+CSA0075,unresolved_commander,R615b78269f,O72f710829b,Ed1b8964f50,,,Lee [Lee] 1863-09-11 GA: no_rule 
+CSA0076,unresolved_commander,R672e8cd9bb,O11b0af7172,E97e22923aa,,,Morgan [Morgan] 1864-08-09 AL: no_rule 
+CSA0077,unresolved_commander,R88fc47bb0b,O72f710829b,E2d9c36585f,,,Lee [Lee] 1861-06-29 VA: no_rule 
+CSA0078,unresolved_commander,R8f5b5e6ab3,O72f710829b,E6b02beae92,,,Lee [Lee] 1863-04-04 SC: no_rule 
+CSA0079,unresolved_commander,R97a3e0d0b6,O4128d0a00c,E62324b612b,,,against Freeman [Freeman] 1861-11-01 MO: no_rule 
+CSA0080,unresolved_commander,R984721e933,Oaa805f9d9b,E7970735f4a,,,Jackson [Jackson] 1863-07-10 MS: no_rule 
+CSA0081,unresolved_commander,R9af1b615bd,O58f8578b91,E2078be338e,,,Loring [Loring] 1863-07-05 WV: no_rule 
+CSA0082,unresolved_commander,Ra6d29e21d5,O11b0af7172,Ebb6d1a27d4,,,Morgan [Morgan] 1864-10-30 KY: no_rule 
+CSA0083,unresolved_commander,Ra89e4f59da,O11b0af7172,E8b39e002c0,,,Morgan [Morgan] 1864-08-02 AL: no_rule 
+CSA0084,unresolved_commander,Ra96f45c11e,O11b0af7172,Eb0f361e6f1,,,Morgan [Morgan] 1864-08-23 AL: no_rule 
+CSA0085,unresolved_commander,Rabf4597d11,O89c77a7916,Ec8f66ad5db,,,Hood [Hood] 1862-10-01 KY: no_rule 
+CSA0086,unresolved_commander,Rb66dc5de6e,O873f8ca727,E4dc4b88e80,,,Lieutenant Washington [Lieutenant Washington] 1864-01-04 WV:  full name Washington (Lieutenant) not unique in master
+CSA0087,unresolved_commander,Rb7d760cb51,O72f710829b,E58eb40b746,,,Lee [Lee] 1862-04-16 VA: no_rule 
+CSA0088,unresolved_commander,Rb7ddf6a309,Oe764aa7dfe,,,,General Lee [Lee]  :  no linked event
+CSA0089,unresolved_commander,Rc1e7ffa10d,O1c893d2ede,E588e1225c6,,,Price [Price] 1865-03-17 AL: no_rule 
+CSA0090,unresolved_commander,Rc580f7cbaf,Ofa6747c678,,,,rear of Wise [Wise]  :  no linked event
+CSA0091,unresolved_commander,Rc62043c3a8,Oc500f84cc2,,,,"Stuart (raid into Pennsylvania, Oct. 1862) [Stuart]  :  no linked event"
+CSA0092,unresolved_commander,Rcdc80f69d0,O58f8578b91,Ee08ed49179,,,Loring [Loring] 1863-07-02 KY: no_rule 
+CSA0093,unresolved_commander,Rd919fab53c,Od72d99920f,E5d22fb40d7,,,Johnston [Johnston] 1864-07-03 SC: no_rule 
+CSA0094,unresolved_commander,Rdab6c42661,O8a37410b56,E5e20b38ed3,,,Green's [Green] 1864-05-24 AR: no_rule 
+CSA0095,unresolved_commander,Re40c793d40,Oaa805f9d9b,Ec500b1b32c,,,Jackson [Jackson] 1864-09-23 VA: no_rule 

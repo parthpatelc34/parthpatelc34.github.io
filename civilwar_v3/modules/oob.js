@@ -254,6 +254,9 @@
     const nm = (f.nm || []).filter(r => r[0] !== f.n);
     if (nm.length) X('overview', 'Names over time', `<ul class="dt-list">${nm.map(r => `<li>${esc(r[0])} ${r[1] ? `<span class="dt-tag">${esc(String(r[1]).replace(/_/g, ' '))}</span>` : ''} <span class="dt-note">${esc(rng(r[2], r[3]))}</span> ${cite(r[4], 2)}</li>`).join('')}</ul>`, nm.length);
     // parents
+    // fact strip and Command section share one source: fall back to the org-tree edges and orgs.json commanders
+    if (!(f.par && f.par.length) && o && o.nodes) f.par = (edgeIdx(o)[id] || []).map(e => [e[1], (o.nodes[e[1]] || [])[3] || '', e[2], e[3], e[4], e[6], e[7]]);
+    if (!(f.cmd && f.cmd.length) && CW.data.orgs) { try { const og = await CW.data.orgs(); const c = og && og.cmd && og.cmd[id]; if (c && c.cc && c.cc.length) f.cmd = c.cc.map(r => ['', r[0], 'commanding', r[1] || '', r[2] || '', r[3] || '', 0, c.src || '', 0]); } catch (e) { } }
     const par = (f.par || []).slice().sort((a, b) => (a[2] || '9').localeCompare(b[2] || '9'));
     if (par.length) {
       X('command', 'Parent chain over time', `<ul class="dt-chainlist oob-par">${par.map((r, i) => `<li><span class="dt-d">${esc(rng(r[2], r[3]) || 'undated')}</span> <span class="oob-pc" data-i="${i}">${L(r[0], r[1] || r[0])}</span>${r[5] ? ` <span class="dt-tag">${esc(r[5])}</span>` : ''} ${cite(r[6], 2)}</li>`).join('')}</ul>`, par.length);
@@ -301,7 +304,7 @@
     S.unshift({ g: 'overview', title: 'Overview', html: pre + CW.detail.kv([['Echelon', esc(echelon.replace(/^./, c => c.toUpperCase()))], ['Side', f.sd === 'USA' ? 'Union' : f.sd ? 'Confederate' : ''], ['Period', esc(rng(f.vf, f.vt))], ['Theater', esc(CW.util.theater(f.th))], ['Latest parent', lastPar ? L(lastPar[0], lastPar[1] || lastPar[0]) : '']]) });
     box.innerHTML = CW.detail.shell({ type: 'formation', kind: esc(echelon.replace(/^./, c => c.toUpperCase())), title: f.n,
       sub: [esc(rng(f.vf, f.vt)), esc(CW.util.theater(f.th))].filter(Boolean).join(' · '), badges: [CW.detail.sideBadge(f.sd)],
-      facts: [['Parent', lastPar ? esc(String(lastPar[1] || lastPar[0]).split(',')[0]) : '—', lastPar ? String(lastPar[1] || '') : ''], ['Sub-units', nKids ? nKids.toLocaleString() : '—'], ['Period', esc(f.vf ? (String(f.vf).slice(0, 4) + (f.vt && String(f.vt).slice(0, 4) !== String(f.vf).slice(0, 4) ? '–' + String(f.vt).slice(2, 4) : '')) : '—'), rng(f.vf, f.vt)], ['Commanders', cmd.length ? String(cmd.length) : '—'], evs.size ? ['Battles', evs.size.toLocaleString()] : null],
+      facts: [['Parent', lastPar ? esc(String(lastPar[1] || lastPar[0]).split(',')[0]) : (/^(army|military_division|department|nation)$/.test(f.ec || '') ? 'Top level' : 'Not recorded'), lastPar ? String(lastPar[1] || '') : ''], ['Sub-units', nKids ? nKids.toLocaleString() : '—'], ['Period', esc(f.vf ? (String(f.vf).slice(0, 4) + (f.vt && String(f.vt).slice(0, 4) !== String(f.vf).slice(0, 4) ? '–' + String(f.vt).slice(2, 4) : '')) : '—'), rng(f.vf, f.vt)], ['Commanders', cmd.length ? String(cmd.length) : 'Not recorded'], evs.size ? ['Battles', evs.size.toLocaleString()] : null],
       actions: acts, sections: S, src: f.src, srcLabel: 'Formation record' });
     // fill the full chain above each parent at that link's start month
     box.querySelectorAll('.oob-pc').forEach(async s => {

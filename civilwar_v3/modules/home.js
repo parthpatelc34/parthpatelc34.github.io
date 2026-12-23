@@ -57,6 +57,7 @@
   function build() {
     if (built || !CW.data || !CW.data.events) return; built = true;
     const ev = CW.data.events(), camps = CW.data.camps(), st = CW.data.stats() || {};
+    const nUnits = CW.data.isPlaceholder ? CW.data.units().filter(u => !CW.data.isPlaceholder(u)).length : CW.data.units().length;
     const nFight = ev.reduce((a, e) => a + (e[14] === 0), 0), nExp = ev.reduce((a, e) => a + (e[14] === 1), 0);
     const now = new Date(), mm = now.getMonth() + 1, dd = now.getDate();
     const md = (m, d) => `${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -86,8 +87,8 @@
         <label class="hm-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5l3.5 3.5"/></svg><input type="search" placeholder="Find a regiment, battle, commander or place…" aria-label="Search the compendium" autocomplete="off"><kbd>/</kbd></label>
       </section>
       <dl class="hm-stats">
-        ${[[CW.data.units().length, 'regiments, batteries & companies', 'units'], [nFight, 'battles, engagements & skirmishes', 'events'], [camps.length, 'campaigns', 'camps'], [nExp, 'expeditions, scouts & raids', 'ops'], [st.commands, 'commands', 'cmds']]
-          .map(([n, l, v]) => `<a class="hm-stat" href="#${v}"><dt>${esc(l)}</dt><dd>${nf(n)}</dd></a>`).join('')}
+        ${[[nUnits, 'regiments, batteries & companies', 'units'], [nFight, 'battles, engagements & skirmishes', 'events'], [camps.length, 'campaigns', 'camps'], [nExp, 'expeditions, scouts & raids', 'ops'], [null, 'commands', 'browse?e=commands']]
+          .map(([n, l, v]) => `<a class="hm-stat" href="#${v}" data-k="${v.split('?')[0]}"><dt>${esc(l)}</dt><dd>${nf(n)}</dd></a>`).join('')}
       </dl>
       <section class="hm-sec" aria-labelledby="hm-otd-h">
         <div class="hm-sh"><h2 id="hm-otd-h">On this day</h2><span class="hm-sub">${widened ? 'The week of ' : ''}${MON[mm - 1]} ${dd}, 1861–1865</span></div>
@@ -113,7 +114,7 @@
           </article>`).join('')}</div>
       </section>
       <section class="hm-sec" aria-labelledby="hm-reg-h">
-        <div class="hm-sh"><h2 id="hm-reg-h">Famous regiments</h2><a class="hm-more" href="#units">All ${nf(CW.data.units().length)} units →</a></div>
+        <div class="hm-sh"><h2 id="hm-reg-h">Famous regiments</h2><a class="hm-more" href="#units">All ${nf(nUnits)} units →</a></div>
         <div class="hm-grid hm-grid-reg">${regs.map(({ u, blurb }) => `
           <article class="card hm-card hm-reg">
             <h3><a href="#unit/${encodeURIComponent(u.id)}?tab=units">${esc(u.name)}</a></h3>
@@ -122,10 +123,15 @@
           </article>`).join('')}</div>
       </section>
       <section class="hm-foot">
-        <div><h2>How this was built</h2><p>The three volumes of Dyer’s <i>Compendium</i> (4,945 pages) were read by AI agents, cross-checked, merged and curated into ${nf(st.events || ev.length)} events, ${nf(st.units || CW.data.units().length)} units and ${nf(st.service)} service records, each cited to its page.</p></div>
+        <div><h2>How this was built</h2><p>The three volumes of Dyer’s <i>Compendium</i> (4,945 pages) were read by AI agents, cross-checked, merged and curated into <span data-stat="events">${nf(st.events || ev.length)}</span> events, <span data-stat="units">${nf(nUnits)}</span> units and ${nf(st.service)} service records, each cited to its page.</p></div>
         <a class="btn" href="#data">Data &amp; method</a>
       </section>
     </div>`;
+    if (CW.data.counts) CW.data.counts().then(c => {
+      const a = el.querySelector('.hm-stat[data-k="browse"]');
+      if (a && c.commands != null) { a.querySelector('dd').textContent = nf(c.commands); if (c.commandsCSA) a.querySelector('dt').innerHTML = `commands <small class="hm-sub">incl. ${nf(c.commandsCSA)} Confederate</small>`; }
+      if (c.events != null) el.querySelectorAll('[data-stat="events"]').forEach(x => { x.textContent = nf(c.events); });
+    });
 
     /* mini maps, lazily as they scroll in */
     const draw = a => { const i = +a.dataset.camp, c = camps[i]; const pts = [];

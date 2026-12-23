@@ -9071,7 +9071,7 @@ E06706acf13,E84ee5fb81a,"DYER3 p124 'Mission Ridge November 25. Pursuit November
 E912e8adc39,E5d426b1cad,"DYER3 p2015/2016 'Graysville November 26; Pea Vine Creek November 27' vs p2011/2012 'Graysville November 26. Pea Vine Valley November 27' - same brigade, same day, same place; not a battle"
 Ea755609552,E2923ae7b23,"DYER3 p392 'Tunnel Hill June 6-7' listed before 'Rocky Faced Ridge May 8-13' - misprint for Tunnel Hill May 6-7, 1864"
 E31d8e1b03d,E349fef2911,"Index-only 'Mill Creek Gap, Combat May 8-9, 1864' (DYER2 p225) = Part II 'Combat, Buzzard's Roost Gap or Mill Creek' May 8-9"
-Eb861cab127,Eb97758146d,"existing curation merge targets Ee190460935, which no longer exists; DYER3:p1279 119th NY 'Mill Creek or Dug Gap May 8' = Combat at Dug Gap, Ga. May 8"
+Eb861cab127,Ee190460935,'Mill Creek or Dug Gap May 8' is same fight as 'Dug Gap or Mill Creek' May 8 1864
 E2ea3e19e99,Ecfa719fbfd,"DYER3 p568 'Vernell Station May 11' (unit arrived Dalton May 11) = Action at Varnell Station May 12, 1864; spelling variant, date off by one"
 Eaa5918955b,Ec89f67d7bb,"'Snake Creek Gap and Sugar Valley, near Resaca, May 9-10' (DYER3 p526/1507) = Combat at Sugar Valley May 9, 1864 (McPherson's advance through Snake Creek Gap)"
 Ebb905377da,Ef9b88cd492,"DYER3 p227 'Ruff's or Vining Station July 4. Chattahoochie River May 5-17. Peach Tree Creek July 19-20' - month misprint for operations on line of the Chattahoochee July 5-17, 1864"
@@ -9982,3 +9982,18 @@ Ef532b5d54d,E9b207c7b4e,"wrong-year duplicate of Waterloo, Ala. Oct. 3: d2 state
 E05789235e7,Ecb7b79e1bc,"wrong-year duplicate of Yazoo Pass, Miss. Feb. 16: d2 state chronology lists it only under 1863 (other year is an index/Part III year slip)"
 E3f6eb0217f,E6a9511ac22,"wrong-year duplicate of Yazoo Pass, Miss. Feb. 19: d2 state chronology lists it only under 1863 (other year is an index/Part III year slip)"
 Ee2db978b10,E90de0877e8,"wrong-year duplicate of Shelter Cove, Cal. May 9: d2 state chronology lists it only under 1863 (other year is an index/Part III year slip)"
+Ef2a73d26fb,E246bb1ec81,"same battle Oct 8 1862, Ky.: Dyer prints 'Perryville, Chaplin Hills' (Ky. table) and service records 'Chaplin Hills, Perryville October 8'; 'Battle of Chaplin Hills' is the alternate name of Perryville"
+Ebbbd7ce9fe,Eb9a0a872b0,"same engagement July 4 1863, Ky.: Dyer chronology 'July 4 Engagement, Green River Bridge, Tebb's Bend' (25th Michigan); index 'Tebb's Bend, Ky. -- Engmt July 4, 1863' is the same fight"
+E590c5cc4a3,Ebeaa5c1564,"same engagement Apr. 29 1863, Miss.: Miss. chronology DYER2_016 'April 29 Engagement, Grand Gulf Batteries' is the index 'Grand Gulf, Miss. -- Engmt Apr. 29, 1863' / loss table 'Apr. 29 -- Grand Gulf 26 54 80'"
+E5faf6520dd,E2c37a76c6a,"same actions Oct. 27-28 1862, Ark.: Ark. chronology DYER2_011 'Oct. 27-28 Actions, Oxford Bend, near Fayetteville, White River and McGuire's'; index 'White River, Ark. -- Actions Oct. 27-28, 1862' is an alias of 'Fayetteville, Ark. -- Actions Oct. 27-28, 1862'"
+E867e7dcd77,Ed9e8a67495,"Taylor's Hole Creek Mch 16 1865 is alternate name: Dyer Part II 'Battle of Averysborough, or Taylor's Hole Creek' Mch 16"
+E8c5901ca8e,Ec98f44c4b3,"Saline River Engm't Apr 30 1864 = Jenkins' Ferry (unit histories 'Jenkins' Ferry, Saline River, April 30'); index alternate-name entry only"
+Efa975195dd,E0b2b66ee78,Fredericksburg Road = Harris' Farm: Part II 'Engagement. Harris Farm or Fredericksburg Road' May 19; loss table Fredericksburg Road May 19; index May 18 is same fight
+Eea637866d9,E8105052d00,Fort Harrison Engm't Sept 29-30 1864 = Chaffin's Farm Sept 29-30 ('Battle of Chaffin's Farm and Fort Harrison'); loss table lists only Chaffin's Farm
+E49f2907ac9,Ec2c4917cfd,"Loss-table 'Davis' House Sept 1' (1k 3w 8m=12) is the Aug 31 'Affair near Davis' House', Part II gives same loss 1 killed 3 wounded 8"
+E9bc7ef1c02,E21ea822e8b,"Part II: 'April 20 Skirmish, Mimm's Bridge, Tobesofkee Creek and Rocky Creek Bridge near Macon' one fight (17th Ind Mtd Inf)"
+Ecd7b6c9d7b,E21ea822e8b,"Part III 'Spring Hill, Mimm's Mills, Tobasofkee Creek, Montpelier Springs and Rocky Creek Bridge, near Macon, April 20' = Mimm's Mills skirmish Apr 20 1865"
+E46ca217d7d,E163e88f268,"Part II: 'June 3 Skirmish, Platte River Bridge, Dry Creek' (11th Kansas Cav) - Dry Creek is same skirmish"
+Ec522198a77,E4d4f38251b,"Red River, La. Engmt Apr 26 1864 = Deloach's Bluff engagement Apr 26 (gunboats at junction of Cane and Red Rivers); no separate unit-list entry"
+Ea52a54fd67,Eb4fe2eba2a,"'Eutaw River May 20' (12th Ky Cav, Part III) = Etowah River skir May 20 1864, already folded into Cartersville action May 20"
+E0ea2abd60c,E4ef779162d,"Part II state list 'Nov. 8 Skirmish near Atlanta' gives same units (33d NJ, 66th Ohio, 28th/29th/73d Pa, Battery E Pa) as index skir near Atlanta Nov 9 (Whitehall Road)"

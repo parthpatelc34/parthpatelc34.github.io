@@ -4367,7 +4367,7 @@ U006d1855bd,unit,regiment,USA,79,79th U.S. Colored Infantry (Old),79th U.S. Colo
 U007375fe10,unit,other,USA,,Kentucky Militia (unspecified),Kentucky Militia (unspecified),,,,,U007375fe10,,DYER2:p531;DYER2:p532,U007375fe10,unit_muster,units
 U007e916fdd,unit,regiment,USA,11,11th Missouri Enrolled Militia Infantry,11th Missouri Enrolled Militia Infantry,,1864-10-31,,,U007e916fdd,,DYER1:p420;DYER1:p62;DYER3:p936;DYER3:p937,U007e916fdd,unit_muster,units
 U0081af40ab,unit,regiment,USA,108,108th Indiana Infantry,108th Indiana Infantry,,1863-07-16,,,U0081af40ab,,DYER1:p337;DYER1:p43;DYER3:p450;DYER3:p451,U0081af40ab,unit_muster,units
-U009dca977e,unit,regiment,USA,82,82nd New York Infantry,82nd New York Infantry,1861-05-28,1865-05,day,,U009dca977e,,,U009dca977e,unit_muster,army
+U009dca977e,unit,regiment,USA,82,82nd New York Infantry,82nd New York Infantry,1861-05-28,1864-06-25,day,,U009dca977e,,,U009dca977e,unit_muster,army
 U00b612484f,unit,independent_company,USA,,"Houghtailing's Ottawa Company (Illinois, 1861)","Houghtailing's Ottawa Company (Illinois, 1861)",,,,,U00b612484f,,DYER1:p314;DYER1:p39;DYER3:p309,U00b612484f,unit_muster,units
 U00cedbe838,unit,regiment,USA,61,61st Pennsylvania Infantry,61st Pennsylvania Infantry,1861-09-07,1865-06-28,day,,U00cedbe838,,,U00cedbe838,unit_muster,army
 U00cf324964,unit,regiment,USA,41,41st Iowa Infantry,41st Iowa Infantry,,,,,U00cf324964,,DYER1:p350;DYER1:p45;DYER3:p475;DYER3:p498;DYER3:p527,U00cf324964,unit_muster,units
@@ -4407,7 +4407,7 @@ U034fea74c6,unit,regiment,USA,49,49th Massachusetts Infantry,49th Massachusetts 
 U035c54efa1,unit,regiment,USA,42,42nd Illinois Infantry,42nd Illinois Infantry,1861-07-22,1865-12-16,day,,U035c54efa1,,,U035c54efa1,unit_muster,army
 U035dbb0978,unit,regiment,USA,47,47th Iowa Infantry,47th Iowa Infantry,1864-06-04,1864-09-28,day,,U035dbb0978,,,U035dbb0978,unit_muster,army
 U036a513ce9,unit,regiment,USA,3,3rd New Jersey Infantry (3 months),3rd New Jersey Infantry (3 months),1861-04-27,1861-07-31,day,,U036a513ce9,,,U036a513ce9,unit_muster,army
-U0370295a11,unit,regiment,USA,20,20th Pennsylvania Cavalry (3 years),20th Pennsylvania Cavalry (3 years),1864-02,1864-01,month,,U0370295a11,,,U0370295a11,unit_muster,army
+U0370295a11,unit,regiment,USA,20,20th Pennsylvania Cavalry (3 years),20th Pennsylvania Cavalry (3 years),1864-02,,month,,U0370295a11,,,U0370295a11,unit_muster,army
 U0372329c66,unit,regiment,USA,130,130th New York Infantry,130th New York Infantry,1862-09-02,,day,,U0372329c66,,,U0372329c66,unit_muster,army
 U0390f3e39b,unit,battery,USA,,"Laws' Battery, Kentucky Light Artillery","Laws' Battery, Kentucky Light Artillery",,,,,U0390f3e39b,,DYER2:p852,U0390f3e39b,unit_muster,units
 U0391e0288c,unit,regiment,USA,2,2nd Missouri Northeast Infantry,2nd Missouri Northeast Infantry,,,,,U0391e0288c,,DYER1:p417;DYER1:p61;DYER3:p922,U0391e0288c,unit_muster,units
@@ -4476,7 +4476,7 @@ U08522ea76b,unit,battalion,USA,,"Cavalry Battalion, XIII Corps","Cavalry Battali
 U086db60f39,unit,battery,USA,6,"6th Independent Battery, Ohio Light Artillery","6th Independent Battery, Ohio Light Artillery",1861-12-10,1865-09-01,day,,U086db60f39,,,U086db60f39,unit_muster,army
 U0891494345,unit,regiment,USA,5,5th Minnesota Infantry,5th Minnesota Infantry,1862-03-15,1865-09-06,day,,U0891494345,,,U0891494345,unit_muster,army
 U08ba64d13d,unit,company,USA,32,"32nd Company, 2nd Battalion, Veteran Reserve Corps","32nd Company, 2nd Battalion, Veteran Reserve Corps",,1865-09-28,,,U08ba64d13d,,DYER1:p113;DYER3:p2095,U08ba64d13d,unit_muster,units
-U08d34be4d7,unit,regiment,USA,12,12th New York Infantry (National Guard),12th New York Infantry (National Guard),1862-05-31,1862-10-12,day,,U08d34be4d7,,,U08d34be4d7,unit_muster,army
+U08d34be4d7,unit,regiment,USA,12,12th New York Infantry (National Guard),12th New York Infantry (National Guard),1862-05-31,1863-07-20,day,,U08d34be4d7,,,U08d34be4d7,unit_muster,army
 U08df29ed7d,unit,company,USA,8,"8th Company, Ohio Sharpshooters","8th Company, Ohio Sharpshooters",,1865-07-19,,,U08df29ed7d,,DYER1:p507;DYER1:p82;DYER3:p1398,U08df29ed7d,unit_muster,units
 U08e6afce82,unit,other,USA,1,1st U.S. Lancers (Michigan),1st U.S. Lancers (Michigan),,1862-03-20,,,U08e6afce82,,DYER1:p395;DYER1:p56;DYER3:p794,U08e6afce82,unit_muster,units
 U0937fc6452,unit,regiment,USA,13,13th Indiana Cavalry (131st Regiment),13th Indiana Cavalry (131st Regiment),1863-12-23,1865-11-18,day,,U0937fc6452,,,U0937fc6452,unit_muster,army
@@ -4518,7 +4518,7 @@ U0b9d161fd3,unit,regiment,USA,2,2nd District of Columbia Infantry,2nd District o
 U0bb91ebeff,unit,regiment,USA,12,12th Wisconsin Infantry,12th Wisconsin Infantry,1861-10-18,1865-07-20,day,,U0bb91ebeff,,,U0bb91ebeff,unit_muster,army
 U0bfa60f438,unit,regiment,USA,98,98th New York Infantry (National Guard),98th New York Infantry (National Guard),,1864-12-22,,,U0bfa60f438,,DYER1:p78;DYER3:p1258,U0bfa60f438,unit_muster,units
 U0bff4d2eaf,unit,company,USA,10,"10th Company, Ohio Sharpshooters","10th Company, Ohio Sharpshooters",,,,,U0bff4d2eaf,,DYER1:p507;DYER1:p82;DYER2:p1013;DYER2:p1016;DYER2:p1046;DYER3:p1398;DYER3:p1480,U0bff4d2eaf,unit_muster,units
-U0c107fbedc,unit,regiment,USA,158,158th Pennsylvania Infantry,158th Pennsylvania Infantry,1862-11-01,1865-08-12,day,,U0c107fbedc,,,U0c107fbedc,unit_muster,army
+U0c107fbedc,unit,regiment,USA,158,158th Pennsylvania Infantry,158th Pennsylvania Infantry,1862-11-01,1863-08-12,day,,U0c107fbedc,,,U0c107fbedc,unit_muster,army
 U0c26c73dc3,unit,regiment,USA,13,13th Kentucky Infantry,13th Kentucky Infantry,1861-12-10,1865-01-12,day,,U0c26c73dc3,,,U0c26c73dc3,unit_muster,army
 U0c28776f6a,unit,regiment,USA,196,196th Ohio Infantry,196th Ohio Infantry,1865-03-25,1865-09-11,day,,U0c28776f6a,,,U0c28776f6a,unit_muster,army
 U0c2a80fd06,unit,regiment,USA,2,2nd Ohio Heavy Artillery,2nd Ohio Heavy Artillery,1863-06,1865-08-23,month,,U0c2a80fd06,,,U0c2a80fd06,unit_muster,army
@@ -4556,7 +4556,7 @@ U0e27c8e954,unit,battery,USA,2,2nd Kansas Cavalry Battery Light Artillery,2nd Ka
 U0e334ecede,unit,regiment,USA,12,12th New Jersey Infantry,12th New Jersey Infantry,1862-09-04,1865-07-15,day,,U0e334ecede,,,U0e334ecede,unit_muster,army
 U0e3a2de401,unit,regiment,USA,54,54th Illinois Infantry,54th Illinois Infantry,1862-02-18,1865-10-18,day,,U0e3a2de401,,,U0e3a2de401,unit_muster,army
 U0e3ed95957,unit,battery,USA,1,"Battery M, 1st U.S. Artillery","Battery M, 1st U.S. Artillery",,,,,U0e3ed95957,,,U0e3ed95957,unit_muster,army
-U0e47a245a1,unit,battery,USA,3,"Battery D, 3rd New York Light Artillery","Battery D, 3rd New York Light Artillery",1864-02,1863-06-02,month,,U0e47a245a1,,,U0e47a245a1,unit_muster,army
+U0e47a245a1,unit,battery,USA,3,"Battery D, 3rd New York Light Artillery","Battery D, 3rd New York Light Artillery",1864-02,1865-07-05,month,,U0e47a245a1,,,U0e47a245a1,unit_muster,army
 U0e70ffded8,unit,regiment,USA,59,59th New York Infantry,59th New York Infantry,1861-07-01,1865-06-30,day,,U0e70ffded8,,,U0e70ffded8,unit_muster,army
 U0e74a7a02d,unit,regiment,USA,30,30th U.S. Colored Infantry,30th U.S. Colored Infantry,1864-02-12,1865-12-10,day,,U0e74a7a02d,,,U0e74a7a02d,unit_muster,army
 U0e7df6648c,unit,regiment,USA,83,83rd U.S. Colored Infantry (New),83rd U.S. Colored Infantry (New),,1865-10-09,,,U0e7df6648c,,DYER1:p110;DYER1:p632;DYER1:p633;DYER3:p2074;DYER3:p545,U0e7df6648c,unit_muster,units
@@ -4569,7 +4569,7 @@ U0ea34406d9,unit,company,USA,1,"1st Company, 2nd Battalion, Veteran Reserve Corp
 U0ed0d4b8e3,unit,battalion,USA,1,"1st Battalion, Nevada Infantry","1st Battalion, Nevada Infantry",,1865-12-23,,,U0ed0d4b8e3,,DYER1:p434;DYER1:p68;DYER2:p1139;DYER3:p985,U0ed0d4b8e3,unit_muster,units
 U0ed705b08b,unit,regiment,USA,15,15th New York Engineers,15th New York Engineers,1861-10-25,1865-06-13,day,,U0ed705b08b,,,U0ed705b08b,unit_muster,army
 U0ed9186a83,unit,regiment,USA,33,33rd Iowa Infantry,33rd Iowa Infantry,1862-10-04,1865-07-17,day,,U0ed9186a83,,,U0ed9186a83,unit_muster,army
-U0ee4ef89a9,unit,battery,USA,3,"Battery G, 3rd New York Light Artillery","Battery G, 3rd New York Light Artillery",1861-12-11,1863-06-02,day,,U0ee4ef89a9,,,U0ee4ef89a9,unit_muster,army
+U0ee4ef89a9,unit,battery,USA,3,"Battery G, 3rd New York Light Artillery","Battery G, 3rd New York Light Artillery",1861-12-11,1865-07-07,day,,U0ee4ef89a9,,,U0ee4ef89a9,unit_muster,army
 U0ef216e705,unit,regiment,USA,4,4th Arkansas Infantry,4th Arkansas Infantry,1864-01,,month,,U0ef216e705,,,U0ef216e705,unit_muster,army
 U0efe674297,unit,regiment,USA,4,4th Ohio Infantry (3 months),4th Ohio Infantry (3 months),,1861-07-24,,,U0efe674297,,DYER1:p507;DYER1:p508;DYER1:p83;DYER3:p1402,U0efe674297,unit_muster,units
 U0f0b24d5ed,unit,company,USA,,Griffith's Company Infantry (Pennsylvania),Griffith's Company Infantry (Pennsylvania),,1863-08,,,U0f0b24d5ed,,DYER1:p568;DYER1:p97;DYER3:p1762,U0f0b24d5ed,unit_muster,units
@@ -4615,7 +4615,7 @@ U1161c51892,unit,company,USA,187,"187th Company, 1st Battalion, Veteran Reserve 
 U11869ab375,unit,battery,USA,9,"9th Independent Battery, Wisconsin Light Artillery","9th Independent Battery, Wisconsin Light Artillery",1862-01-27,1865-09-30,day,,U11869ab375,,,U11869ab375,unit_muster,army
 U11a5d1867c,unit,regiment,USA,13,13th Missouri Infantry,13th Missouri Infantry,1861-08-09,,day,,U11a5d1867c,,,U11a5d1867c,unit_muster,army
 U11a5d74a4e,unit,company,USA,101,"101st Company, 2nd Battalion, Veteran Reserve Corps","101st Company, 2nd Battalion, Veteran Reserve Corps",,,,,U11a5d74a4e,,DYER1:p114;DYER3:p2102,U11a5d74a4e,unit_muster,units
-U11a79c267d,unit,regiment,USA,27,27th Illinois Infantry,27th Illinois Infantry,1861-08-10,1864-08,day,,U11a79c267d,,,U11a79c267d,unit_muster,army
+U11a79c267d,unit,regiment,USA,27,27th Illinois Infantry,27th Illinois Infantry,1861-08-10,1864-09-20,day,,U11a79c267d,,,U11a79c267d,unit_muster,army
 U11ae82ff46,unit,regiment,USA,92,92nd Illinois Infantry,92nd Illinois Infantry,1862-09-04,1865-06-21,day,,U11ae82ff46,,,U11ae82ff46,unit_muster,army
 U11cc2aa67c,unit,other,USA,,2 Companies Regular Infantry (U.S.),2 Companies Regular Infantry (U.S.),,,,,U11cc2aa67c,,DYER2:p689,U11cc2aa67c,unit_muster,units
 U11d7297308,unit,regiment,USA,6,6th Missouri Infantry,6th Missouri Infantry,1861-06-15,1865-08-17,day,,U11d7297308,,,U11d7297308,unit_muster,army
@@ -4656,7 +4656,7 @@ U13db9e2ca6,unit,regiment,USA,13,13th Maryland Infantry,13th Maryland Infantry,1
 U13e69d4a47,unit,regiment,USA,4,4th Indiana Cavalry (77th Regiment),4th Indiana Cavalry (77th Regiment),1862-08-22,1865-06-29,day,,U13e69d4a47,,,U13e69d4a47,unit_muster,army
 U13f708846a,unit,company,USA,72,"72nd Company, 2nd Battalion, Veteran Reserve Corps","72nd Company, 2nd Battalion, Veteran Reserve Corps",,1865-10-31,,,U13f708846a,,DYER1:p114;DYER3:p2099,U13f708846a,unit_muster,units
 U13ff31eacb,unit,regiment,USA,40,40th Wisconsin Infantry,40th Wisconsin Infantry,1864-06-14,1864-09-22,day,,U13ff31eacb,,,U13ff31eacb,unit_muster,army
-U140686b843,unit,battery,USA,3,"Battery E, 3rd New York Light Artillery","Battery E, 3rd New York Light Artillery",1861-12-11,1865-06,day,,U140686b843,,,U140686b843,unit_muster,army
+U140686b843,unit,battery,USA,3,"Battery E, 3rd New York Light Artillery","Battery E, 3rd New York Light Artillery",1861-12-11,1865-06-23,day,,U140686b843,,,U140686b843,unit_muster,army
 U1407418e7f,unit,battery,USA,2,"Battery F, 2nd Missouri Light Artillery","Battery F, 2nd Missouri Light Artillery",1862-01,1865-08-25,month,,U1407418e7f,,,U1407418e7f,unit_muster,army
 U1407d91b9d,unit,regiment,USA,48,48th U.S. Colored Infantry,48th U.S. Colored Infantry,1864-03-11,1866-01-04,day,,U1407d91b9d,,,U1407d91b9d,unit_muster,army
 U140b96ed71,unit,regiment,USA,2,2nd New Mexico Infantry (Militia),2nd New Mexico Infantry (Militia),,,,,U140b96ed71,,DYER1:p71,U140b96ed71,unit_muster,units
@@ -4852,7 +4852,7 @@ U2082acbdc1,unit,regiment,USA,53,53rd Illinois Infantry,53rd Illinois Infantry,1
 U209a689791,unit,regiment,USA,85,85th Missouri Enrolled Militia Infantry,85th Missouri Enrolled Militia Infantry,1864-09-25,1864-10-31,,,U209a689791,,DYER1:p427;DYER1:p65;DYER3:p969,U209a689791,unit_muster,units
 U20a70209e9,unit,battalion,USA,,Cape Girardeau Battalion Home Guard (Missouri),Cape Girardeau Battalion Home Guard (Missouri),,1861-09,,,U20a70209e9,,DYER1:p428;DYER1:p65;DYER3:p972,U20a70209e9,unit_muster,units
 U20bbe8f3a8,unit,regiment,USA,3,3rd Kentucky Cavalry,3rd Kentucky Cavalry,1861-12-13,1865-07-15,day,,U20bbe8f3a8,,,U20bbe8f3a8,unit_muster,army
-U20cd30184e,unit,regiment,USA,7,7th New York State Militia Infantry,7th New York State Militia Infantry,1862-05-25,1861-06-03,day,,U20cd30184e,,,U20cd30184e,unit_muster,army
+U20cd30184e,unit,regiment,USA,7,7th New York State Militia Infantry,7th New York State Militia Infantry,1862-05-25,1863-07,day,,U20cd30184e,,,U20cd30184e,unit_muster,army
 U20cf9afa1c,unit,regiment,USA,77,77th Pennsylvania Infantry,77th Pennsylvania Infantry,1861-10-15,1865-12-06,day,,U20cf9afa1c,,,U20cf9afa1c,unit_muster,army
 U20f6cef64d,unit,regiment,USA,14,14th U.S. Colored Heavy Artillery,14th U.S. Colored Heavy Artillery,1864-03-17,1865-12-11,day,,U20f6cef64d,,,U20f6cef64d,unit_muster,army
 U20f84745a2,unit,regiment,USA,10,10th Illinois Cavalry,10th Illinois Cavalry,1861-11-25,1865-11-22,day,,U20f84745a2,,,U20f84745a2,unit_muster,army
@@ -4945,7 +4945,7 @@ U269d297058,unit,battalion,USA,8,"8th Battalion, District of Columbia Infantry",
 U26a4abcc98,unit,regiment,USA,11,11th Tennessee Cavalry,11th Tennessee Cavalry,1863-05,1865-01-09,month,,U26a4abcc98,,,U26a4abcc98,unit_muster,army
 U26ba19a2ee,unit,regiment,USA,19,19th New Jersey Infantry,19th New Jersey Infantry,,,,,U26ba19a2ee,,DYER1:p441;DYER1:p70;DYER3:p1035,U26ba19a2ee,unit_muster,units
 U26e672d63d,unit,battery,USA,,Welfley's Battery Light Artillery (Missouri),Welfley's Battery Light Artillery (Missouri),1861-09-25,,day,,U26e672d63d,,,U26e672d63d,unit_muster,army
-U26ed8e7d0b,unit,regiment,USA,4,4th Michigan Infantry,4th Michigan Infantry,1861-06-20,1864-07,day,,U26ed8e7d0b,,,U26ed8e7d0b,unit_muster,army
+U26ed8e7d0b,unit,regiment,USA,4,4th Michigan Infantry,4th Michigan Infantry,1861-06-20,1864-06-30,day,,U26ed8e7d0b,,,U26ed8e7d0b,unit_muster,army
 U26f4ff4971,unit,regiment,USA,68,68th Pennsylvania Infantry,68th Pennsylvania Infantry,1862-09,1865-06-09,month,,U26f4ff4971,,,U26f4ff4971,unit_muster,army
 U26f886bedb,unit,regiment,USA,168,168th Ohio Infantry,168th Ohio Infantry,1864-05-19,1864-09-08,,,U26f886bedb,,DYER1:p530;DYER1:p87;DYER2:p531;DYER2:p532;DYER3:p1559,U26f886bedb,unit_muster,units
 U26fb89af5d,unit,regiment,USA,28,28th New Jersey Infantry,28th New Jersey Infantry,1862-09-15,1863-07-06,day,,U26fb89af5d,,,U26fb89af5d,unit_muster,army
@@ -5084,7 +5084,7 @@ U2fbcbe466c,unit,regiment,USA,15,15th Pennsylvania Infantry (Militia),15th Penns
 U2fd4d3e42e,unit,regiment,USA,118,118th Indiana Infantry,118th Indiana Infantry,1863-07,1864-03-01,month,,U2fd4d3e42e,,,U2fd4d3e42e,unit_muster,army
 U2fdd1b5bb3,unit,regiment,USA,134,134th Indiana Infantry,134th Indiana Infantry,1864-05-25,1864-09-02,day,,U2fdd1b5bb3,,,U2fdd1b5bb3,unit_muster,army
 U2fe36b30da,unit,battery,USA,2,"Battery H, 2nd U.S. Colored Light Artillery","Battery H, 2nd U.S. Colored Light Artillery",,1865-09-15,,,U2fe36b30da,,DYER1:p108;DYER1:p264;DYER1:p622;DYER3:p12;DYER3:p2037,U2fe36b30da,unit_muster,units
-U2ff0c73457,unit,regiment,USA,11,11th Maryland Infantry (1 year),11th Maryland Infantry (1 year),,1864-06-15,,,U2ff0c73457,,DYER1:p378,U2ff0c73457,unit_muster,units
+U2ff0c73457,unit,regiment,USA,11,11th Maryland Infantry (1 year),11th Maryland Infantry (1 year),,1865-06-15,,,U2ff0c73457,,DYER1:p378,U2ff0c73457,unit_muster,units
 U2ff10f1dcd,unit,regiment,USA,16,16th Michigan Infantry,16th Michigan Infantry,1861-07,1865-07-18,month,,U2ff10f1dcd,,,U2ff10f1dcd,unit_muster,army
 U2ff22d59c4,unit,regiment,USA,81,81st Missouri Provisional Enrolled Militia Infantry,81st Missouri Provisional Enrolled Militia Infantry,,,,,U2ff22d59c4,,DYER1:p427;DYER1:p65;DYER3:p969,U2ff22d59c4,unit_muster,units
 U3026961c12,unit,regiment,USA,190,190th Ohio Infantry,190th Ohio Infantry,,,,,U3026961c12,,DYER1:p532;DYER1:p87;DYER3:p1566,U3026961c12,unit_muster,units
@@ -5122,7 +5122,7 @@ U3270dca527,unit,independent_company,USA,5,"5th Company, New Hampshire Heavy Art
 U3280f8413f,unit,company,USA,,"Co. E, Maine Coast Guard Infantry","Co. E, Maine Coast Guard Infantry",1865-01-07,1865-07-07,,,U3280f8413f,,DYER1:p375,U3280f8413f,unit_muster,units
 U32ae961c4d,unit,battery,USA,,Lindsay's Battery Light Artillery (Missouri),Lindsay's Battery Light Artillery (Missouri),,,,,U32ae961c4d,,DYER1:p415;DYER1:p60;DYER3:p913,U32ae961c4d,unit_muster,units
 U32bce7c96a,unit,regiment,USA,11,11th Ohio Infantry (3 years),11th Ohio Infantry (3 years),1861-06-20,1865-06-11,day,,U32bce7c96a,,,U32bce7c96a,unit_muster,army
-U32bd4c2c3d,unit,regiment,USA,1,1st New Mexico Infantry,1st New Mexico Infantry,,1866-11-07,,,U32bd4c2c3d,,DYER1:p443;DYER1:p71;DYER3:p1046,U32bd4c2c3d,unit_muster,units
+U32bd4c2c3d,unit,regiment,USA,1,1st New Mexico Infantry,1st New Mexico Infantry,,1862-05-31,,,U32bd4c2c3d,,DYER1:p443;DYER1:p71;DYER3:p1046,U32bd4c2c3d,unit_muster,units
 U32bfc6d0b0,unit,battalion,USA,,Osage County Home Guard Battalion Infantry (Missouri),Osage County Home Guard Battalion Infantry (Missouri),,1861-07-21,,,U32bfc6d0b0,,DYER1:p430;DYER1:p66;DYER3:p974,U32bfc6d0b0,unit_muster,units
 U32cf568009,unit,independent_company,USA,17,"17th Company, Massachusetts Infantry","17th Company, Massachusetts Infantry",1864-08-05,1865-06-30,,,U32cf568009,,DYER1:p55;DYER3:p773;DYER3:p774,U32cf568009,unit_muster,units
 U32fdf59de2,unit,regiment,USA,4,4th New York Infantry,4th New York Infantry,1861-05-02,1863-05-25,day,,U32fdf59de2,,,U32fdf59de2,unit_muster,army
@@ -5271,7 +5271,7 @@ U3cb6b6fb93,unit,regiment,USA,5,5th Delaware Infantry,5th Delaware Infantry,1862
 U3cd00845cc,unit,regiment,USA,20,20th New Jersey Infantry,20th New Jersey Infantry,,,,,U3cd00845cc,,DYER1:p441;DYER1:p70;DYER3:p1035,U3cd00845cc,unit_muster,units
 U3ce397f828,unit,battalion,USA,,James' Battalion State Militia Infantry (Missouri),James' Battalion State Militia Infantry (Missouri),1861-10-02,1862-03-13,,,U3ce397f828,,DYER1:p428;DYER1:p65;DYER3:p971,U3ce397f828,unit_muster,units
 U3cfd442921,unit,other,USA,,Cooper and Moniteau County Militia (Missouri),Cooper and Moniteau County Militia (Missouri),,,,,U3cfd442921,,DYER1:p431;DYER1:p67;DYER3:p977,U3cfd442921,unit_muster,units
-U3d039d56fd,unit,regiment,USA,195,195th Pennsylvania Infantry,195th Pennsylvania Infantry,1864-07,1866-01-31,month,,U3d039d56fd,,,U3d039d56fd,unit_muster,army
+U3d039d56fd,unit,regiment,USA,195,195th Pennsylvania Infantry,195th Pennsylvania Infantry,1864-07,1864-11-04,month,,U3d039d56fd,,,U3d039d56fd,unit_muster,army
 U3d415ddaef,unit,regiment,USA,38,38th New York Veteran Infantry,38th New York Veteran Infantry,,,,,U3d415ddaef,,DYER1:p468;DYER1:p76;DYER3:p1186,U3d415ddaef,unit_muster,units
 U3d43e2aad0,unit,regiment,USA,2,2nd Corps d'Afrique Infantry,2nd Corps d'Afrique Infantry,1863-06-06,,day,,U3d43e2aad0,,,U3d43e2aad0,unit_muster,army
 U3d6f723019,unit,regiment,USA,12,12th Kansas Cavalry,12th Kansas Cavalry,,,,,U3d6f723019,,DYER2:p705,U3d6f723019,unit_muster,units
@@ -5459,7 +5459,7 @@ U48b9220f14,unit,company,USA,,Baldwin's Company Militia Infantry (Pennsylvania),
 U48b92726c5,unit,regiment,USA,5,5th Ohio Cavalry,5th Ohio Cavalry,1861-10-23,1865-10-30,day,,U48b92726c5,,,U48b92726c5,unit_muster,army
 U48c4ea435f,unit,regiment,USA,4,4th Tennessee Infantry (Enrolled Militia),4th Tennessee Infantry (Enrolled Militia),,,,,U48c4ea435f,,DYER1:p580;DYER1:p99;DYER3:p1812,U48c4ea435f,unit_muster,units
 U48c6a78627,unit,company,USA,,McKnight's Company Militia Infantry (Pennsylvania),McKnight's Company Militia Infantry (Pennsylvania),,1863-08,,,U48c6a78627,,DYER1:p569;DYER1:p97;DYER3:p1762,U48c6a78627,unit_muster,units
-U48d32a3f23,unit,regiment,USA,42,42nd Wisconsin Infantry,42nd Wisconsin Infantry,1864-09-07,1864-06-20,,,U48d32a3f23,,DYER1:p104;DYER1:p601;DYER3:p1937,U48d32a3f23,unit_muster,units
+U48d32a3f23,unit,regiment,USA,42,42nd Wisconsin Infantry,42nd Wisconsin Infantry,1864-09-07,1865-06-20,,,U48d32a3f23,,DYER1:p104;DYER1:p601;DYER3:p1937,U48d32a3f23,unit_muster,units
 U48de918b30,unit,regiment,USA,2,2nd Texas Cavalry,2nd Texas Cavalry,1863-10-15,,day,,U48de918b30,,,U48de918b30,unit_muster,army
 U48eebbd86a,unit,other,USA,,Clay County Militia (Missouri),Clay County Militia (Missouri),,,,,U48eebbd86a,,DYER1:p431;DYER1:p67;DYER3:p977,U48eebbd86a,unit_muster,units
 U4901d0ea5b,unit,regiment,USA,30,30th Wisconsin Infantry,30th Wisconsin Infantry,1862-10-21,1865-09-20,day,,U4901d0ea5b,,,U4901d0ea5b,unit_muster,army
@@ -5870,7 +5870,7 @@ U61eee17ec0,unit,company,USA,,Ward's Company State Militia Infantry (Missouri),W
 U6209a9d2bf,unit,regiment,USA,3,3rd U.S. Veteran Volunteer Infantry,3rd U.S. Veteran Volunteer Infantry,1865-02,1866-07-20,month,,U6209a9d2bf,,,U6209a9d2bf,unit_muster,army
 U621a81f507,unit,regiment,USA,93,93rd Pennsylvania Infantry,93rd Pennsylvania Infantry,1861-09-21,1865-06-27,day,,U621a81f507,,,U621a81f507,unit_muster,army
 U621d0286d6,unit,regiment,USA,7,7th Louisiana Infantry (African Descent) [Memphis/Vicksburg organization],7th Louisiana Infantry (African Descent) [Memphis/Vicksburg organization],1863-12-01,,day,,U621d0286d6,,,U621d0286d6,unit_muster,army
-U621ee17728,unit,regiment,USA,88,88th Ohio Infantry,88th Ohio Infantry,1862-10-27,1862-09-26,,,U621ee17728,,DYER1:p523;DYER1:p85;DYER3:p1512,U621ee17728,unit_muster,units
+U621ee17728,unit,regiment,USA,88,88th Ohio Infantry,88th Ohio Infantry,1862-10-27,1865-07-03,,,U621ee17728,,DYER1:p523;DYER1:p85;DYER3:p1512,U621ee17728,unit_muster,units
 U6221ad7069,unit,regiment,USA,5,5th Kentucky Cavalry,5th Kentucky Cavalry,1862-03-31,1865-05-03,day,,U6221ad7069,,,U6221ad7069,unit_muster,army
 U622a33a975,unit,regiment,USA,132,132nd Indiana Infantry,132nd Indiana Infantry,1864-05-18,1864-09-07,day,,U622a33a975,,,U622a33a975,unit_muster,army
 U622e0fe3d3,unit,independent_company,USA,,"Harrison's Company, West Virginia Cavalry","Harrison's Company, West Virginia Cavalry",,,,,U622e0fe3d3,,,U622e0fe3d3,unit_muster,army
@@ -5995,7 +5995,7 @@ U6abc1eeca5,unit,independent_company,USA,,Marx's Cavalry Company (Illinois),Marx
 U6ac5acf2f7,unit,regiment,USA,72,72nd Ohio Infantry,72nd Ohio Infantry,1861-10,1865-09-11,month,,U6ac5acf2f7,,,U6ac5acf2f7,unit_muster,army
 U6ac68bcb11,unit,independent_company,USA,23,"23rd Unassigned Company, Maine Infantry","23rd Unassigned Company, Maine Infantry",,,,,U6ac68bcb11,,DYER1:p376,U6ac68bcb11,unit_muster,units
 U6adcc0bf78,unit,regiment,USA,2,2nd New York Engineers,2nd New York Engineers,,,,,U6adcc0bf78,,DYER1:p460;DYER1:p74;DYER3:p1151,U6adcc0bf78,unit_muster,units
-U6ae01664bb,unit,battery,USA,3,"Battery A, 3rd New York Light Artillery","Battery A, 3rd New York Light Artillery",1864-09-23,1863-06-02,day,,U6ae01664bb,,,U6ae01664bb,unit_muster,army
+U6ae01664bb,unit,battery,USA,3,"Battery A, 3rd New York Light Artillery","Battery A, 3rd New York Light Artillery",1864-09-23,1865-07-03,day,,U6ae01664bb,,,U6ae01664bb,unit_muster,army
 U6af3bd69d2,unit,squadron,USA,,"U.S. Regular Cavalry (unspecified, 2 squadrons)","U.S. Regular Cavalry (unspecified, 2 squadrons)",,,,,U6af3bd69d2,,DYER2:p587;DYER2:p594,U6af3bd69d2,unit_muster,units
 U6afe27c6cf,unit,battery,USA,,Barnett's Ohio Battery,Barnett's Ohio Battery,,1861-08,,,U6afe27c6cf,,,U6afe27c6cf,unit_muster,army
 U6b0c94bf81,unit,regiment,USA,2,2nd Nebraska Cavalry,2nd Nebraska Cavalry,1862-10-23,1863-12-23,day,,U6b0c94bf81,,,U6b0c94bf81,unit_muster,army
@@ -6167,7 +6167,7 @@ U751e04621a,unit,independent_company,USA,5,"5th Independent Company, Ohio Cavalr
 U751eecb9b3,unit,regiment,USA,152,152nd New York Infantry,152nd New York Infantry,1862-10-14,1865-06,day,,U751eecb9b3,,,U751eecb9b3,unit_muster,army
 U752310cab5,unit,battery,USA,16,"16th Independent Battery, Ohio Light Artillery","16th Independent Battery, Ohio Light Artillery",1861-09-06,1865-08-02,day,,U752310cab5,,,U752310cab5,unit_muster,army
 U75318bc0f3,unit,regiment,USA,54,54th New York Infantry (National Guard),54th New York Infantry (National Guard),,1864-11-10,,,U75318bc0f3,,DYER1:p77;DYER3:p1204,U75318bc0f3,unit_muster,units
-U753f3ba4e7,unit,regiment,USA,22,22nd Pennsylvania Cavalry (3 years),22nd Pennsylvania Cavalry (3 years),1864-02,1864-02,month,,U753f3ba4e7,,,U753f3ba4e7,unit_muster,army
+U753f3ba4e7,unit,regiment,USA,22,22nd Pennsylvania Cavalry (3 years),22nd Pennsylvania Cavalry (3 years),1864-02,,month,,U753f3ba4e7,,,U753f3ba4e7,unit_muster,army
 U75520ec960,unit,company,USA,28,"28th Company, 2nd Battalion, Veteran Reserve Corps","28th Company, 2nd Battalion, Veteran Reserve Corps",,1865-11-28,,,U75520ec960,,DYER1:p113;DYER3:p2095,U75520ec960,unit_muster,units
 U756ea1d7e1,unit,company,USA,29,"29th Unassigned Company, Massachusetts Heavy Artillery","29th Unassigned Company, Massachusetts Heavy Artillery",1864-09-20,1865-06-16,day,,U756ea1d7e1,,,U756ea1d7e1,unit_muster,army
 U7574bdf8bf,unit,independent_company,USA,25,"25th Company, Massachusetts Infantry","25th Company, Massachusetts Infantry",1864-12-09,1865-06-29,,,U7574bdf8bf,,DYER1:p55;DYER3:p774,U7574bdf8bf,unit_muster,units
@@ -6228,7 +6228,7 @@ U78ad453591,unit,regiment,USA,4,4th Corps d'Afrique Engineers,4th Corps d'Afriqu
 U78fa34f233,unit,battery,USA,4,"Battery D, 4th U.S. Artillery","Battery D, 4th U.S. Artillery",,,,,U78fa34f233,,,U78fa34f233,unit_muster,army
 U78ffbae85d,unit,regiment,USA,3,3rd Massachusetts Heavy Artillery,3rd Massachusetts Heavy Artillery,1864-08,1865-09-18,month,,U78ffbae85d,,,U78ffbae85d,unit_muster,army
 U791f926ffe,unit,regiment,USA,193,193rd Ohio Infantry,193rd Ohio Infantry,1865-03,1865-08-04,month,,U791f926ffe,,,U791f926ffe,unit_muster,army
-U7923fd4e52,unit,regiment,USA,69,69th New York State Militia,69th New York State Militia,1861-05-09,1863-08,day,,U7923fd4e52,,,U7923fd4e52,unit_muster,army
+U7923fd4e52,unit,regiment,USA,69,69th New York State Militia,69th New York State Militia,1861-05-09,1861-08-03,day,,U7923fd4e52,,,U7923fd4e52,unit_muster,army
 U7954539351,unit,regiment,USA,104,104th Pennsylvania Infantry,104th Pennsylvania Infantry,1861-09-20,1865-08-25,day,,U7954539351,,,U7954539351,unit_muster,army
 U797a1f8507,unit,regiment,USA,3,3rd Iowa Infantry,3rd Iowa Infantry,1861-06-08,,day,,U797a1f8507,,,U797a1f8507,unit_muster,army
 U79811ee178,unit,regiment,USA,7,7th West Virginia Infantry,7th West Virginia Infantry,1861-07-16,1865-07-01,day,,U79811ee178,,,U79811ee178,unit_muster,army
@@ -6790,7 +6790,7 @@ U9dc787a17b,unit,battery,USA,3,"3rd Battery, Massachusetts Light Artillery","3rd
 U9ddc4276e1,unit,regiment,USA,41,41st U.S. Colored Infantry,41st U.S. Colored Infantry,1864-09-30,1865-12-10,day,,U9ddc4276e1,,,U9ddc4276e1,unit_muster,army
 U9de7e083e9,unit,regiment,USA,66,66th Ohio Infantry,66th Ohio Infantry,1861-12-17,1865-07-15,day,,U9de7e083e9,,,U9de7e083e9,unit_muster,army
 U9df7eff4db,unit,regiment,USA,49,49th Kentucky Infantry,49th Kentucky Infantry,1863-09-19,1864-12-26,day,,U9df7eff4db,,,U9df7eff4db,unit_muster,army
-U9e1a2fc293,unit,battery,USA,3,"Battery C, 3rd New York Light Artillery","Battery C, 3rd New York Light Artillery",1863-08-31,1863-05,day,,U9e1a2fc293,,,U9e1a2fc293,unit_muster,army
+U9e1a2fc293,unit,battery,USA,3,"Battery C, 3rd New York Light Artillery","Battery C, 3rd New York Light Artillery",1863-08-31,1865-07-14,day,,U9e1a2fc293,,,U9e1a2fc293,unit_muster,army
 U9e2874cac5,unit,company,USA,113,"113th Company, 2nd Battalion, Veteran Reserve Corps","113th Company, 2nd Battalion, Veteran Reserve Corps",,,,,U9e2874cac5,,DYER1:p115;DYER3:p2102,U9e2874cac5,unit_muster,units
 U9e315e7901,unit,regiment,USA,2,2nd New Hampshire Cavalry,2nd New Hampshire Cavalry,1863-12,1865-10-29,month,,U9e315e7901,,,U9e315e7901,unit_muster,army
 U9e40f82ab2,unit,company,USA,,"Co. C, Maine Coast Guard Infantry","Co. C, Maine Coast Guard Infantry",1864-05-16,1865-09-06,,,U9e40f82ab2,,DYER1:p375,U9e40f82ab2,unit_muster,units
@@ -6942,7 +6942,7 @@ Ua72687f9cc,unit,battery,USA,,Knap's Militia Battery Light Artillery (Pennsylvan
 Ua74830b194,unit,company,USA,5,"5th Company, Ohio Sharpshooters","5th Company, Ohio Sharpshooters",1863-02-25,1865-07-19,,,Ua74830b194,,DYER1:p506;DYER1:p507;DYER1:p82;DYER2:p359;DYER3:p1398,Ua74830b194,unit_muster,units
 Ua7502ff695,unit,regiment,USA,93,93rd Ohio Infantry,93rd Ohio Infantry,1862-08-20,1865-06-06,day,,Ua7502ff695,,,Ua7502ff695,unit_muster,army
 Ua751a821d8,unit,independent_company,USA,15,"15th Company, Massachusetts Infantry","15th Company, Massachusetts Infantry",1864-07-29,1864-11-15,,,Ua751a821d8,,DYER1:p55;DYER3:p773,Ua751a821d8,unit_muster,units
-Ua7554cd24a,unit,battery,USA,3,"Battery H, 3rd New York Light Artillery","Battery H, 3rd New York Light Artillery",1862-02-22,1865-06,day,,Ua7554cd24a,,,Ua7554cd24a,unit_muster,army
+Ua7554cd24a,unit,battery,USA,3,"Battery H, 3rd New York Light Artillery","Battery H, 3rd New York Light Artillery",1862-02-22,1865-06-24,day,,Ua7554cd24a,,,Ua7554cd24a,unit_muster,army
 Ua756de7ad4,unit,regiment,USA,2,2nd Kansas Colored Infantry,2nd Kansas Colored Infantry,1863-08-11,,day,,Ua756de7ad4,,,Ua756de7ad4,unit_muster,army
 Ua7a3332dfe,unit,company,USA,40,"40th Company, 2nd Battalion, Veteran Reserve Corps","40th Company, 2nd Battalion, Veteran Reserve Corps",,1865-09-02,,,Ua7a3332dfe,,DYER1:p113;DYER3:p2096,Ua7a3332dfe,unit_muster,units
 Ua7c56107af,unit,battery,USA,1,"1st Battery, Arkansas Light Artillery","1st Battery, Arkansas Light Artillery",1863-08-31,1865-08-10,day,,Ua7c56107af,,,Ua7c56107af,unit_muster,army
@@ -7018,12 +7018,12 @@ Uac5acba173,unit,independent_company,USA,,O'Harnett's Cavalry Company (Illinois)
 Uac6016429f,unit,independent_company,USA,,"Callan's Company, District of Columbia Militia Infantry","Callan's Company, District of Columbia Militia Infantry",,1861-07-22,,,Uac6016429f,,DYER1:p276;DYER1:p33,Uac6016429f,unit_muster,units
 Uac6fb7c27f,unit,regiment,USA,25,25th U.S. Colored Infantry,25th U.S. Colored Infantry,1864-01-03,1865-12-06,day,,Uac6fb7c27f,,,Uac6fb7c27f,unit_muster,army
 Uac720796b4,unit,battery,USA,,"Varian's State Militia Battery Light Artillery, New York (1st Troop Washington Grays)","Varian's State Militia Battery Light Artillery, New York (1st Troop Washington Grays)",1861-04-19,1861-07-20,day,,Uac720796b4,,,Uac720796b4,unit_muster,army
-Uac72b57878,unit,regiment,USA,1,1st Minnesota Cavalry,1st Minnesota Cavalry,,1865-12-07,,,Uac72b57878,,DYER1:p403;DYER1:p57;DYER2:p1133;DYER3:p843,Uac72b57878,unit_muster,units
+Uac72b57878,unit,regiment,USA,1,1st Minnesota Cavalry,1st Minnesota Cavalry,,1863-12-07,,,Uac72b57878,,DYER1:p403;DYER1:p57;DYER2:p1133;DYER3:p843,Uac72b57878,unit_muster,units
 Uac84858d1a,unit,regiment,USA,24,24th Maine Infantry,24th Maine Infantry,1862-10-16,1863-08-25,day,,Uac84858d1a,,,Uac84858d1a,unit_muster,army
 Uac8b77000c,unit,battery,USA,1,"Battery B, 1st U.S. Artillery","Battery B, 1st U.S. Artillery",,,,,Uac8b77000c,,,Uac8b77000c,unit_muster,army
 Uac8e1dc075,unit,other,USA,,Nebraska Militia (unspecified),Nebraska Militia (unspecified),,,,,Uac8e1dc075,,DYER2:p721,Uac8e1dc075,unit_muster,units
 Uac94fb4280,unit,regiment,USA,69,69th Ohio Infantry,69th Ohio Infantry,1861-11,1865-07-17,month,,Uac94fb4280,,,Uac94fb4280,unit_muster,army
-Uacafb5af4e,unit,regiment,USA,5,5th New Mexico Infantry,5th New Mexico Infantry,,1861-05-31,,,Uacafb5af4e,,DYER1:p443;DYER2:p1140;DYER3:p1047,Uacafb5af4e,unit_muster,units
+Uacafb5af4e,unit,regiment,USA,5,5th New Mexico Infantry,5th New Mexico Infantry,,1862-05-31,,,Uacafb5af4e,,DYER1:p443;DYER2:p1140;DYER3:p1047,Uacafb5af4e,unit_muster,units
 Uacc2799f6a,unit,regiment,USA,5,5th Maryland Infantry,5th Maryland Infantry,1861-09,1865-09-01,month,,Uacc2799f6a,,,Uacc2799f6a,unit_muster,army
 Uad2594224d,unit,battalion,USA,,Devins' Battalion Mounted Rifles (Massachusetts),Devins' Battalion Mounted Rifles (Massachusetts),,1861-08-03,,,Uad2594224d,,DYER1:p380;DYER1:p52;DYER3:p695;DYER3:p696,Uad2594224d,unit_muster,units
 Uad2a19d536,unit,battery,USA,26,"26th Independent Battery, Indiana Light Artillery","26th Independent Battery, Indiana Light Artillery",1861-06-12,1865-07-19,day,,Uad2a19d536,,,Uad2a19d536,unit_muster,army
@@ -7466,7 +7466,7 @@ Uc8c7de7e4a,unit,regiment,USA,13,13th New Hampshire Infantry,13th New Hampshire 
 Uc8fc59223d,unit,regiment,USA,15,15th Illinois Cavalry,15th Illinois Cavalry,1862-12-25,,day,,Uc8fc59223d,,,Uc8fc59223d,unit_muster,army
 Uc8fc6d50ac,unit,regiment,USA,8,8th Pennsylvania Infantry (Militia),8th Pennsylvania Infantry (Militia),,1862-09-24,,,Uc8fc6d50ac,,DYER1:p90;DYER3:p1638,Uc8fc6d50ac,unit_muster,units
 Uc90334e91e,unit,regiment,USA,45,45th Massachusetts Infantry,45th Massachusetts Infantry,1862-09-26,1863-07-08,day,,Uc90334e91e,,,Uc90334e91e,unit_muster,army
-Uc913f9dcb3,unit,regiment,USA,25,25th Connecticut Infantry,25th Connecticut Infantry,1862-11-11,1865-08-26,day,,Uc913f9dcb3,,,Uc913f9dcb3,unit_muster,army
+Uc913f9dcb3,unit,regiment,USA,25,25th Connecticut Infantry,25th Connecticut Infantry,1862-11-11,1863-08-26,day,,Uc913f9dcb3,,,Uc913f9dcb3,unit_muster,army
 Uc92e3b30a1,unit,regiment,USA,27,27th Wisconsin Infantry,27th Wisconsin Infantry,1863-03-07,1865-08-29,day,,Uc92e3b30a1,,,Uc92e3b30a1,unit_muster,army
 Uc95d8ab2e2,unit,regiment,USA,3,3rd Michigan Cavalry,3rd Michigan Cavalry,1861-08-24,1866-02-16,day,,Uc95d8ab2e2,,,Uc95d8ab2e2,unit_muster,army
 Uc96b20286b,unit,regiment,USA,137,137th Pennsylvania Infantry,137th Pennsylvania Infantry,1862-08-25,1863-06-01,day,,Uc96b20286b,,,Uc96b20286b,unit_muster,army
@@ -7801,7 +7801,7 @@ Udee7b5e497,unit,regiment,USA,6,6th Missouri State Militia Cavalry,6th Missouri 
 Udef4949ac6,unit,regiment,USA,14,14th Kansas State Militia Infantry,14th Kansas State Militia Infantry,1864-10-09,1864-10-29,,,Udef4949ac6,,DYER1:p355;DYER1:p47;DYER2:p501;DYER3:p551,Udef4949ac6,unit_muster,units
 Udef4b1c94f,unit,regiment,USA,136,136th Ohio Infantry,136th Ohio Infantry,1864-05-18,1864-08-31,day,,Udef4b1c94f,,,Udef4b1c94f,unit_muster,army
 Udef708d5fe,unit,regiment,USA,12,12th Kansas Infantry,12th Kansas Infantry,1862-09,1865-06-03,month,,Udef708d5fe,,,Udef708d5fe,unit_muster,army
-Udef86d3467,unit,battery,USA,3,"Battery M, 3rd New York Light Artillery","Battery M, 3rd New York Light Artillery",1862-01-24,1865-06,day,,Udef86d3467,,,Udef86d3467,unit_muster,army
+Udef86d3467,unit,battery,USA,3,"Battery M, 3rd New York Light Artillery","Battery M, 3rd New York Light Artillery",1862-01-24,1865-06-26,day,,Udef86d3467,,,Udef86d3467,unit_muster,army
 Udf192c7d53,unit,regiment,USA,183,183rd Pennsylvania Infantry,183rd Pennsylvania Infantry,1863-12-24,1865-07-13,day,,Udf192c7d53,,,Udf192c7d53,unit_muster,army
 Udf1a8486e2,unit,regiment,USA,119,119th Pennsylvania Infantry,119th Pennsylvania Infantry,1862-08-15,1865-06-19,day,,Udf1a8486e2,,,Udf1a8486e2,unit_muster,army
 Udf2d4e26c2,unit,regiment,USA,2,2nd Pennsylvania Provisional Cavalry,2nd Pennsylvania Provisional Cavalry,,1866-08-07,,,Udf2d4e26c2,,DYER1:p533;DYER1:p88;DYER3:p1575;DYER3:p1600,Udf2d4e26c2,unit_muster,units
@@ -7815,7 +7815,7 @@ Udff27634ef,unit,battalion,USA,,Anthon's Battalion Light Artillery (New York),An
 Udff96aee45,unit,regiment,USA,25,25th Missouri Enrolled Militia Infantry,25th Missouri Enrolled Militia Infantry,,,,,Udff96aee45,,DYER1:p422;DYER1:p62;DYER3:p949,Udff96aee45,unit_muster,units
 Udffa3a2c4e,unit,regiment,USA,31,31st Missouri Enrolled Militia Infantry,31st Missouri Enrolled Militia Infantry,,,,,Udffa3a2c4e,,DYER1:p423;DYER1:p63;DYER3:p956,Udffa3a2c4e,unit_muster,units
 Ue036136157,unit,company,USA,,Houghton's Militia Company (New Hampshire),Houghton's Militia Company (New Hampshire),,1864-09-16,,,Ue036136157,,DYER1:p69;DYER3:p1006;DYER3:p1007,Ue036136157,unit_muster,units
-Ue0548c1bac,unit,regiment,USA,1,1st West Virginia Infantry (3 years),1st West Virginia Infantry (3 years),1861-09-25,1861-08,day,,Ue0548c1bac,,,Ue0548c1bac,unit_muster,army
+Ue0548c1bac,unit,regiment,USA,1,1st West Virginia Infantry (3 years),1st West Virginia Infantry (3 years),1861-09-25,,day,,Ue0548c1bac,,,Ue0548c1bac,unit_muster,army
 Ue0584e2d62,unit,regiment,USA,9,"9th Regiment, Veteran Reserve Corps","9th Regiment, Veteran Reserve Corps",1863-10-10,1865-11-16,day,,Ue0584e2d62,,,Ue0584e2d62,unit_muster,army
 Ue05d3ca747,unit,regiment,USA,12,12th U.S. Infantry,12th U.S. Infantry,1861-05-04,,day,,Ue05d3ca747,,,Ue05d3ca747,unit_muster,army
 Ue069229ed4,unit,other,USA,,Calloway County Militia (Missouri),Calloway County Militia (Missouri),,,,,Ue069229ed4,,DYER1:p431;DYER1:p67;DYER3:p976,Ue069229ed4,unit_muster,units
@@ -8306,7 +8306,7 @@ Uff03e585bc,unit,regiment,USA,2,2nd Pennsylvania Provisional Heavy Artillery,2nd
 Uff269dbbff,unit,regiment,USA,3,3rd Tennessee Mounted Infantry,3rd Tennessee Mounted Infantry,,1864-11-30,,,Uff269dbbff,,DYER1:p580;DYER1:p99;DYER2:p869;DYER2:p870;DYER2:p873;DYER3:p1811,Uff269dbbff,unit_muster,units
 Uff2d9b46d9,unit,regiment,USA,82,82nd Indiana Infantry,82nd Indiana Infantry,1862-08-30,1865-06-09,day,,Uff2d9b46d9,,,Uff2d9b46d9,unit_muster,army
 Uff31d7d1b8,unit,battery,USA,15,"15th Battery, Massachusetts Light Artillery","15th Battery, Massachusetts Light Artillery",1863-02-17,1865-08-04,day,,Uff31d7d1b8,,,Uff31d7d1b8,unit_muster,army
-Uff3b5797f6,unit,battery,USA,3,"Battery K, 3rd New York Light Artillery","Battery K, 3rd New York Light Artillery",1861-12-20,1865-06,day,,Uff3b5797f6,,,Uff3b5797f6,unit_muster,army
+Uff3b5797f6,unit,battery,USA,3,"Battery K, 3rd New York Light Artillery","Battery K, 3rd New York Light Artillery",1861-12-20,1865-06-30,day,,Uff3b5797f6,,,Uff3b5797f6,unit_muster,army
 Uff3c21af02,unit,regiment,USA,2,2nd North Carolina Mounted Infantry,2nd North Carolina Mounted Infantry,1863-10,1865-08-16,month,,Uff3c21af02,,,Uff3c21af02,unit_muster,army
 Uff3e418374,unit,regiment,USA,39,39th U.S. Colored Infantry,39th U.S. Colored Infantry,1864-03-22,1865-12-04,day,,Uff3e418374,,,Uff3e418374,unit_muster,army
 Uff3f5a6afd,unit,independent_company,USA,12,"12th Company, Massachusetts Infantry","12th Company, Massachusetts Infantry",,1864-08-15,,,Uff3f5a6afd,,DYER1:p55;DYER3:p773,Uff3f5a6afd,unit_muster,units

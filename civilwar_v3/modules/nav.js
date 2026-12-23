@@ -159,8 +159,8 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); moveInd(); });
   /* compact search placeholder on narrow screens */
   const mqS = matchMedia('(max-width: 767px)');
-  const ph = () => { const i = document.querySelector('.cw-top .srch-i'); if (!i) return; i.dataset.ph ??= i.placeholder; i.placeholder = mqS.matches ? 'Search' : i.dataset.ph; };
-  mqS.addEventListener('change', ph); CW.onReady(ph); setTimeout(ph, 0);
+  const ph = () => { const i = document.querySelector('.cw-top .srch-i'); if (!i) return; i.dataset.ph ??= i.placeholder; i.placeholder = mqS.matches ? (i.clientWidth && i.clientWidth < 96 ? '' : 'Search') : i.dataset.ph; };
+  mqS.addEventListener('change', ph); CW.onReady(ph); setTimeout(ph, 0); addEventListener('resize', () => { if (mqS.matches) ph(); }, { passive: true });
   sync(); title();
   CW.nav = { GROUPS, open: openMenu, close: closeMenu, sync };
 })();

@@ -28,6 +28,6 @@
 .fl-tw{max-height:70vh}
 .fl-tw .badge{font-size:var(--fs-xs)}
 .fl-vs{font-size:var(--fs-s);margin-top:1px}
-.fl-role{font:600 var(--fs-xs) var(--ff-ui);color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.fl-role{font:600 var(--fs-s) var(--ff-ui);color:var(--mute);font-variant-caps:all-small-caps;letter-spacing:var(--smallcaps-ls)}
 .fl-fate{background:var(--red);color:var(--on-hl)}
 @media(max-width:700px){.fl-sq-btn,.fl-axis{grid-template-columns:1fr}.fl-axis .fl-ticks{display:block}.fl-axis>span:first-child{display:none}.fl-sr{white-space:normal}}

@@ -30,7 +30,11 @@ function init(){
   D.unitEv=D.units.map(()=>[]);D.parts.forEach((ps,ei)=>ps.forEach(u=>D.unitEv[u].push(ei)));
   D.locEv={};D.events.forEach((e,i)=>e[6].forEach(l=>(D.locEv[l]??=[]).push(i)));
   const big=D.events.filter(e=>e[14]===0).length;D.camps.forEach(c=>c.pts=null);
-  {const st=$('#stats');if(st)st.innerHTML=[[D.units.length,'regiments, batteries, companies','regiments'],[big,'battles, engagements, skirmishes','fights',`Fighting only: ${big.toLocaleString()} of ${D.events.length.toLocaleString()} recorded events. The rest are expeditions, scouts, raids and troop movements.`],[D.camps.length,'campaigns','campaigns'],[D.events.filter(e=>e[14]===1).length,'expeditions, scouts, raids','expeditions'],[D.stats.service,'service-record entries','service entries'],[D.stats.attachments,'brigade/division/corps assignments','assignments'],[D.stats.commands,'commands','commands']].map(([n,l,sh,tt])=>`<div class="stat"${tt?` title="${esc(tt)}"`:''}><b>${n.toLocaleString()}</b><span class="long">${l}</span><span class="short">${sh}</span></div>`).join('');}
+  D.isPH=u=>/^Unidentified\b|\(as printed/i.test(u[0]);D.nUnits=D.units.reduce((a,u)=>a+!D.isPH(u),0);
+  /* one definition of the headline counts, shared with Browse (placeholders excluded; commands include Confederate) */
+  D.counts=Promise.all([fetch('x/b/index.json').then(r=>r.json()),fetch('x/b/commands/meta.json').then(r=>r.json())]).then(([ix,cm])=>{const t={};ix.entities.forEach(e=>t[e.key]=e.total);const sd={};((cm.facets||[]).find(f=>f.key==='side')||{values:[]}).values.forEach(v=>sd[v.v]=v.n);return{units:t.units??D.nUnits,events:t.events,commands:t.commands??D.stats.commands,commandsCSA:sd.CSA||0,commandsUSA:sd.USA||0,persons:t.persons,vessels:t.vessels,service:D.stats.service}}).catch(()=>({units:D.nUnits,commands:D.stats.commands,commandsCSA:0,service:D.stats.service}));
+  D.counts.then(c=>{document.querySelectorAll('[data-stat]').forEach(el=>{const v=c[el.dataset.stat];if(v!=null)el.textContent=v.toLocaleString()});const b=document.querySelector('#stats [data-k="commands"] b');if(b&&c.commands){b.textContent=c.commands.toLocaleString();if(c.commandsCSA)b.parentNode.title=`incl. ${c.commandsCSA.toLocaleString()} Confederate`}});
+  {const st=$('#stats');if(st)st.innerHTML=[[D.nUnits,'regiments, batteries, companies','regiments'],[big,'battles, engagements, skirmishes','fights',`Fighting only: ${big.toLocaleString()} of ${D.events.length.toLocaleString()} recorded events. The rest are expeditions, scouts, raids and troop movements.`],[D.camps.length,'campaigns','campaigns'],[D.events.filter(e=>e[14]===1).length,'expeditions, scouts, raids','expeditions'],[D.stats.service,'service-record entries','service entries'],[D.stats.attachments,'brigade/division/corps assignments','assignments'],[D.stats.commands,'commands','commands']].map(([n,l,sh,tt])=>`<div class="stat" data-k="${sh}"${tt?` title="${esc(tt)}"`:''}><b>${n.toLocaleString()}</b><span class="long">${l}</span><span class="short">${sh}</span></div>`).join('');}
   document.querySelectorAll('#tabs button[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
   buildMap();buildTables();buildDL();
   CW._init();
@@ -350,7 +354,7 @@ function buildTables(){
         {key:'map',label:'',width:'64px',sort:false,value:()=>'',render:r=>`<a class="cwt-maplink" onclick="showCampOnMap(${r.i})" title="Show ${esc(r.c[1])} on the map">Map</a>`,priority:3}],
       onRow:r=>openRec('camp',r.c[0])})})}
   /* regiments */
-  {const{tw,intro}=tabShell('v-units');const un=D.units.map((u,i)=>({i,u,ne:(D.unitEv[i]||[]).length,_s:(u[0]+' '+(STN[u[1]]||'')+' '+u[1]+' '+armL(u[2])).toLowerCase()}));
+  {const{tw,intro}=tabShell('v-units');const un=D.units.map((u,i)=>D.isPH(u)?null:({i,u,ne:(D.unitEv[i]||[]).length,_s:(u[0]+' '+(STN[u[1]]||'')+' '+u[1]+' '+armL(u[2])).toLowerCase()})).filter(Boolean);
     if(tw)whenTable(TBL=>{TB.units=TBL.mount(tw,{id:'units',noun:['unit','units'],empty:'No units match these filters.',rows:un,defaultSort:'-deaths',description:intro||'Every Union regiment, battery and company in Dyer\u2019s Compendium, with its service dates and recorded engagements. Sort any column; pick one to read its record.',search:{placeholder:'Search regiments, e.g. 20th Maine…',text:r=>r._s},
       filters:[{key:'st',id:'ust',label:'State',all:'All states',options:TBL.counts(un,r=>r.u[1]||'—',k=>STN[k]||k),test:(r,v)=>(r.u[1]||'—')===v},{key:'arm',id:'uarm',label:'Arm',all:'All arms',options:TBL.counts(un,r=>r.u[2],armL),test:(r,v)=>r.u[2]===v}],
       columns:[{key:'name',label:'Unit',primary:true,value:r=>r.u[0],render:r=>ul(r.i)},
@@ -380,7 +384,7 @@ const LEVEL={army:1,military_division:1,department:2,wing:3,corps:3,cavalry_corp
 const LVL_N={army:'Army',military_division:'Military division',department:'Department',wing:'Wing',corps:'Corps',cavalry_corps:'Cavalry corps',district:'District',sub_district:'Sub-district',division:'Division',defenses:'Defenses',artillery_reserve:'Artillery reserve',separate_brigade:'Separate brigade',brigade:'Brigade',post:'Post',other:'Other'};
 const yr=s=>{const m=String(s||'').match(/1[86]\d\d/);return m?+m[0]:null};
 function orgSpec(k,intro,TBL,rows){
-  if(k==='cmds')return{id:'cmds',noun:['command','commands'],rows,loading:!rows.length,defaultSort:'level',description:intro||'Armies, departments, corps, divisions and brigades from Part I of the Compendium.',search:{placeholder:'Search commands or commanders…',text:r=>r._s},
+  if(k==='cmds')return{id:'cmds',noun:['Union command','Union commands'],rows,loading:!rows.length,defaultSort:'level',description:(intro||'Armies, departments, corps, divisions and brigades from Part I of the Compendium.')+' Union only; <a href="#browse?e=commands">Browse all data</a> also lists the Confederate commands.',search:{placeholder:'Search commands or commanders…',text:r=>r._s},
     filters:[{key:'t',id:'ctype',label:'Level',all:'All levels',options:TBL.counts(rows,r=>r.c.t,t=>LVL_N[t]||t).sort((a,b)=>(LEVEL[a[0]]||9)-(LEVEL[b[0]]||9)),test:(r,v)=>r.c.t===v}],
     columns:[{key:'name',label:'Formation',primary:true,value:r=>r.c.n,render:r=>lk('cmd',r.id,r.c.n)},
       {key:'level',label:'Level',width:'140px',value:r=>(LEVEL[r.c.t]||9)*1e5-(r.c.tr||0)-r.c.cc.length/100,sort:true,render:r=>`<span class="badge">${esc(LVL_N[r.c.t]||r.c.t||'')}</span>`,text:r=>esc(LVL_N[r.c.t]||r.c.t||''),priority:2},
@@ -439,7 +443,7 @@ const CW=window.CW=(()=>{
   const EVF=['id','name','type','start','end','state','locs','killed','wounded','missing','unionLoss','opposingLoss','records','campaignName','cls','campaign'];
   const obj=(row,names)=>{if(!row)return null;const o={};names.forEach((k,j)=>o[k]=row[j]);return o};
   const idx=(map,x)=>typeof x==='number'?x:map[x];
-  CW.data={
+  CW.data={counts:()=>D.counts,isPlaceholder:u=>D.isPH(u),
     get core(){return D},
     events:()=>D.events,units:()=>D.units,locs:()=>D.locs,camps:()=>D.camps,vessels:()=>D.vessels,naval:()=>D.naval,parts:()=>D.parts,tracks:()=>D.tracks,stats:()=>D.stats,
     eventIndex:id=>D.byEv[id],unitIndex:id=>D.byUn[id],locIndex:id=>D.byLoc[id],campaignIndex:id=>{const i=D.camps.findIndex(c=>c[0]===id);return i<0?undefined:i},
