@@ -1,0 +1,64 @@
+.fw-panel{position:absolute;top:8px;left:8px;z-index:4;width:280px;max-width:calc(100% - 16px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);font-size:var(--fs-s);padding:6px}
+.fw-panel:not(:focus-within):not(.fw-active){width:190px}
+.fw-row{position:relative}
+.fw-row .fw-in{min-width:0;width:100%;box-sizing:border-box;height:var(--ctl-h-s);line-height:1;padding:0 8px;border:1px solid var(--line);border-radius:var(--ctl-r);background:var(--ctl-bg);color:var(--ink);font:var(--fs-s) var(--ff-ui)}
+.fw-list{position:absolute;z-index:5;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);max-height:260px;overflow:auto;box-shadow:var(--sh-1)}
+.fw-list li{padding:4px 6px;cursor:pointer}
+.fw-list li:hover{background:var(--hover)}.fw-list li.on{background:var(--selected);color:var(--ink)}
+.fw-list .fw-none{color:var(--mute);cursor:default}
+.fw-msg{color:var(--red);margin-top:4px}
+.fw-legend{list-style:none;margin:4px 0 0;padding:0}
+.fw-legend li{display:flex;align-items:center;gap:5px;padding:2px 0}
+.fw-legend a{flex:1;color:var(--ink);text-decoration:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fw-legend a:hover{text-decoration:underline}
+.fw-sw{flex:none;width:16px;height:16px;border-radius:50%;background:var(--fw-c);color:var(--bg);font-size:var(--fs-xs);font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.fw-n{color:var(--mute);font-size:var(--fs-xs);white-space:nowrap}
+.fw-panel button{font:var(--fs-s) var(--ff-ui);background:var(--ctl-bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--ctl-r);height:var(--ctl-h-s);box-sizing:border-box;line-height:1;padding:0 8px;cursor:pointer}
+.fw-panel button:hover{border-color:var(--ink)}
+.fw-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px;padding-top:5px;border-top:1px solid var(--line)}
+.fw-sp{display:inline-flex}
+.fw-sp button{border-radius:0;margin-left:-1px}.fw-sp button:first-child{border-radius:var(--ctl-r) 0 0 var(--ctl-r)}.fw-sp button:last-child{border-radius:0 var(--ctl-r) var(--ctl-r) 0}
+.fw-sp button.on{background:var(--ink);color:var(--bg)}
+.fw-ctl label{display:inline-flex;align-items:center;gap:2px;color:var(--mute)}
+.fw-card.fw-pop-in{animation:fw-pop var(--dur-3) var(--ease-out)}
+.fw-dbtn{margin:0 0 8px}
+.fw-dbtn small{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.fw-card.fw-pop-in{animation:none}}
+/* integration: consistent UI font; compact on small screens */
+.fw-panel,.fw-card{font-family:var(--ff-ui)}
+/* empty state: one outlined control floats on the map, not a card around an input */
+.fw-panel:not(.fw-active){background:none;border-color:transparent;box-shadow:none;padding:0}
+.fw-panel:not(.fw-active) .fw-row .fw-in{box-shadow:var(--sh-1)}
+/* with regiments followed: a compact chip (first regiment) that expands on hover or focus, capped in height */
+.fw-panel.fw-active{max-height:40%;overflow:auto}
+.fw-panel.fw-active:not(:hover):not(:focus-within) .fw-legend li:nth-child(n+2),.fw-panel.fw-active:not(:hover):not(:focus-within) .fw-ctl,.fw-panel.fw-active:not(:hover):not(:focus-within) .fw-row{display:none}
+.fw-panel:not(.fw-active) .fw-ctl{display:none}
+@media (max-width:760px){.fw-panel{width:170px}.fw-panel.fw-active{padding:4px}.fw-panel .fw-row .fw-in{min-height:var(--tap,44px)}}
+/* spec §6: Follow pill (search icon + "Follow a regiment", 240px) that expands into a floating card */
+.fw-panel{top:10px;left:10px}
+.fw-panel:not(.fw-active),.fw-panel:not(:focus-within):not(.fw-active){width:240px}
+.fw-panel:not(.fw-active) .fw-row .fw-in{height:32px;border-radius:var(--r-pill);padding-left:32px;border-color:var(--rule-strong);background:var(--paper-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a8274' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='m10.5 10.5 3 3'/%3E%3C/svg%3E") no-repeat 11px 50%/15px;font:500 var(--fs-s) var(--ff-ui);color:var(--ink)}
+.fw-panel:not(.fw-active) .fw-row .fw-in::placeholder{color:var(--ink-2)}
+.fw-panel.fw-active{background:color-mix(in srgb,var(--paper-2) 96%,transparent);border:var(--float-border);box-shadow:var(--sh-1);backdrop-filter:blur(4px)}
+.fw-panel button{background:var(--paper-2);border-color:var(--rule-strong)}
+.fw-sp button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media (max-width:767px){.fw-panel:not(.fw-active),.fw-panel:not(:focus-within):not(.fw-active){width:min(220px,calc(100% - 20px))}}
+/* battle card: sizes to content, always inside the map box (never over the date strip or the controls) */
+.fw-card{position:absolute;z-index:6;top:var(--sp-3);right:var(--sp-3);width:min(340px,calc(100% - 2 * var(--sp-3)));max-height:calc(100% - 2 * var(--sp-3));overflow:auto;overscroll-behavior:contain;box-sizing:border-box;
+  padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);background:var(--paper-2);color:var(--ink);border:var(--float-border);border-radius:var(--r-md);box-shadow:var(--sh-1);
+  background-image:linear-gradient(var(--fw-c,var(--accent)),var(--fw-c,var(--accent)));background-size:4px 100%;background-repeat:no-repeat}
+@keyframes fw-pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.fw-card .fw-x{position:absolute;top:var(--sp-1);right:var(--sp-1);width:28px;height:28px;padding:0;border-color:transparent;background:none;color:var(--ink-3)}.fw-card .fw-x:hover{background:var(--paper-3);color:var(--ink)}
+.fw-cd{margin:0 var(--ctl-h) var(--sp-1) 0;font:600 var(--fs-xs)/1.3 var(--ff-ui);color:var(--ink-2);font-variant-numeric:lining-nums}
+.fw-ct{margin:0 var(--ctl-h) var(--sp-2) 0;font:600 var(--fs-l)/1.25 var(--ff-text);text-wrap:balance}
+.fw-ct a{color:var(--ink);text-decoration:none}.fw-ct a:hover{color:var(--accent);text-decoration:underline}
+.fw-cl{list-style:none;margin:0;padding:var(--sp-2) 0 0;border-top:1px solid var(--rule);display:grid;gap:var(--sp-1)}
+.fw-cl li{display:grid;grid-template-columns:auto 1fr;column-gap:var(--sp-2);align-items:baseline;font:500 var(--fs-s)/1.35 var(--ff-ui);color:var(--ink)}
+.fw-cl .fw-sw{align-self:center}
+.fw-cs{grid-column:2;font-size:var(--fs-xs);color:var(--ink-3)}
+.fw-cm{margin-top:var(--sp-1);font:500 var(--fs-xs) var(--ff-ui);color:var(--ink-3)}
+@media (max-width:600px){
+  .fw-card{top:auto;right:0;left:0;bottom:0;width:auto;max-height:55%;border-radius:var(--r-md) var(--r-md) 0 0;border-bottom:0;padding-bottom:calc(var(--sp-3) + env(safe-area-inset-bottom));background-size:100% 3px}
+  @keyframes fw-pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+@media (max-width:600px){.cw-slot[data-slot=map-overlay]:has(.fw-card:not([hidden])) .mt-legend{display:none}}
