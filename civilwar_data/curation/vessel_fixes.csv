@@ -1,0 +1,7 @@
+vessel_id,field,value,reason
+Vd75d7ed36d,name,Suwahnee,"stray quote/prefix 'Steamer ""Suwahnee' (DYER3:p2050)"
+Va874185b7e,name,Star of the South,qualifier '(transport)' in name (DYER3:p1180)
+V1bc8bd936c,name,General Bragg,'U.S.S.' prefix; other USN vessels are stored without one (DYER3:p272)
+Vf2fe5e1286,name,Rattler,'U.S.S.' prefix (DYER3:p272)
+Ve7b7250ad0,name,Kearsarge,'USS' prefix (DYER2:p1147)
+V23e90f0ce3,name,Alabama,'CSS' prefix (DYER2:p1147); side CSA already stored

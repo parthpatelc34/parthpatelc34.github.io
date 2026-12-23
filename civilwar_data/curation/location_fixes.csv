@@ -932,7 +932,7 @@ Lbcd6cb392f,rename,Light House Point,"""On picket duty at"" prefix: ""On picket 
 L3c6517246c,merge,L5f5310e629,"duty phrase: ""Joined 2nd Army Corps at Petersburg"" = Petersburg VA"
 Le0fd116456,rename,Fort Jericho,"""Picket at"" prefix: ""Picket at Fort Jericho near Dismal Swamp"""
 L333f38ace3,merge,L4bbb0faedc,"company note: ""Company ""M"" at Jackson's Bridge"" = Jackson's Bridge FL"
-Lb121fccf8b,rename,Annapolis,"""On duty at"" prefix: ""On duty at Annapolis"""
+Lb121fccf8b,merge,Ld06e34b370,stray DC copy of Annapolis = MD
 Ldccc8b8b15,rename,Fort Runyon,"""Garrison at"" prefix: ""Garrison at Fort Runyon"""
 Ld192da8a5a,merge,L077b3cd1f0,"garrison phrase: ""Garrison, Fort Ellsworth, Defences of Washington"" = Fort Ellsworth"
 L852e2fcfa6,rename,Aquia Creek,"""Provost duty at"" prefix: ""Provost duty at Aquia Creek"""
@@ -2682,7 +2682,7 @@ Lc3d2c0741b,rename,Little Mo. River,"normalize 'Little Mo. River, Dak. T' -> 'Li
 L9adf59b8be,rename,Little River,"normalize 'Little River, Ind. T' -> 'Little River' (territory suffix / C. H. abbreviation / inverted index form)"
 L0056edfe37,rename,Martin's House,"normalize 'Martin's House, Ind. T' -> 'Martin's House' (territory suffix / C. H. abbreviation / inverted index form)"
 L58d807f387,rename,Maysville,"normalize 'Maysville, Ind. T' -> 'Maysville' (territory suffix / C. H. abbreviation / inverted index form)"
-L8c920d09f6,rename,"Meadows, The","normalize 'Meadows, The, Idaho T' -> 'Meadows, The' (territory suffix / C. H. abbreviation / inverted index form)"
+L8c920d09f6,merge,L1c19b27de0,"'Meadows, The, Idaho T.' Aug. 22-Sept. 20 1863 expedition (DYER2:p221) = 'Expedition from Fort Lapwai to the Meadows' same dates (DYER2:p1135)"
 Le12f34dd44,rename,Mud Springs,"normalize 'Mud Springs, Neb. T' -> 'Mud Springs' (territory suffix / C. H. abbreviation / inverted index form)"
 L2875bffe6e,rename,Overland Stage Station,"normalize 'Overland Stage Station, Colo. T' -> 'Overland Stage Station' (territory suffix / C. H. abbreviation / inverted index form)"
 L4b2a1739ff,rename,Park Hill,"normalize 'Park Hill, Ind. T' -> 'Park Hill' (territory suffix / C. H. abbreviation / inverted index form)"
@@ -3649,7 +3649,7 @@ L783ae07c4a,merge,L1a9e1ebcf8,narrative fragment 'the Marmiton or battle of Char
 Lc6bda68475,drop,,"junk place string 'Indians on Powder River' (event/action/unit words, no resolvable place)"
 L9daf0ca4e9,drop,,"junk place string 'Reserve Artillery i Light Artillery' (event/action/unit words, no resolvable place)"
 Lfb3146c4d8,drop,,"junk place string 'Atlanta ra Chapel' (event/action/unit words, no resolvable place)"
-La89600b90a,rename,Charlott,narrative fragment 'the Marmiton or Battle of Charlott' -> place name 'Charlott'
+La89600b90a,merge,Led08b1fa1d,"'the Marmiton or Battle of Charlott' Oct. 25 1864 (DYER3:p909) = Charlot, Mo."
 Lb122e3e14f,drop,,"junk place string 'Transferred to 1st Missouri Light Artillery as Battery ""E""' (event/action/unit words, no resolvable place)"
 L0b5c7d4104,merge,L7150e1470c,"narrative fragment 'Co. ""F"" near Sedalia' names one place: 'Sedalia' MO (21 mentions)"
 Labd8d00ebb,rename,Mt. Pleasant,fragment 'Engaged near Mr. Pleasant': strip leading narrative words
@@ -3657,7 +3657,7 @@ L621bb0811a,drop,,"junk place string 'Engaged in opening Memphis' (event/action/
 L08b1c4e7be,drop,,"junk place string 'Called into service' (event/action/unit words, no resolvable place)"
 La60a36985a,drop,,"junk place string 'Engaged in scouting' (event/action/unit words, no resolvable place)"
 Laec7ceda26,drop,,"junk place string 'At Warrent on' (event/action/unit words, no resolvable place)"
-L9f380eba65,rename,Royd's Station,fragment 'At Royd's Station': strip leading narrative words
+L9f380eba65,merge,L6fbcee1230,"OCR 'Royd's Station' (DYER3:p934, Brownsboro area on Memphis & Charleston RR) = Boyd's Station AL"
 L3ebd90c596,rename,Renick,narrative fragment 'Scouting about Renick' -> place name 'Renick'
 Ldd3a13dd1d,rename,Alton,fragment 'To Alton': strip leading narrative words
 L31745b299d,rename,Pilot Knob,fragment 'To Pilot Knob': strip leading narrative words
@@ -4250,3 +4250,402 @@ L14f2511555,merge,L109e2c1d09,r6 qualified name 'Front of Forts Morton and Sedgw
 L67192dd63f,merge,L68b31663a1,r6 qualified name 'Front of Forts Hascall and Morton'  means the locality Fort Hascall VA (L68b31663a1)
 L8669911e44,merge,Ld2a137f39c,"r6 qualified name 'Near Sprigg's Ford (Co. ""L"")' VA means the locality Sprigg's Ford VA (Ld2a137f39c)"
 L18e02aac38,merge,L4380995335,r6 qualified name 'Near Warrenton supporting Buford's Cavalry'  means the locality Warrenton VA (L4380995335)
+L8d42975a93,merge,L4f64d2da21,"'Hagens' Farm' Nov. 2 (DYER2:p378) = Hazen's Farm, Ark. Nov. 2 1864 (DYER2:p174 index)"
+L937355a1ff,merge,Lbb352e218e,"'Hitcher's Ferry' scouts June 17 1862 (DYER2:p393) = Hilcher's Ferry, Ark. June 16-17 1862 (DYER2:p177)"
+Lb0d32f6fe2,merge,L8eceb6ca43,"'Alber's Ranch' (DYER3:p22, 2d Cal. Inf.) = Albee's Ranch, Cal. (DYER2:p419/p424, same unit)"
+L8a73240c6b,merge,L6e7f187506,"Southerland's Farm, Ky. Sept. 19 1862 (DYER2:p298) = Sutherland Farm Sept. 19 (DYER2:p521, DYER3:p567)"
+Lb7ef72188e,merge,L094a7f93d8,"OCR 'Now Orleans, La.' (DYER3:p202) = New Orleans"
+Le14e0cc7a1,merge,L2feb7ac419,"OCR 'Advance on Jacksoon, Miss., July 4-10' then 'Siege of Jackson' (DYER3:p832) = Jackson MS"
+L957e410f56,merge,L19a259e02a,OCR 'Montevalle' Apr. 14 (DYER2:p26 Missouri table) = Montevallo MO
+L1a9e1ebcf8,merge,Led08b1fa1d,"OCR 'Chariot' = 'Engagement on the Marmiton or Battle of Charlot' Oct. 25 1864 (DYER3:p1880,p884; DYER2:p662); not near St. Louis where it is geocoded"
+La3924d9b3b,merge,Led08b1fa1d,"AR copy of 'Battles of Chariot (=Charlot), Marias des Cygnes, Mine Creek' Oct. 25 1864 (DYER3:p469), Price's raid in MO/KS"
+L501d7cc3ae,merge,Led08b1fa1d,"KS copy of 'Mine Creek, Marias des Cygnes, Charlot, October 25' (DYER3:p30); Battle of Charlot/Marmiton is in Missouri"
+L5a7dc12c7a,merge,L4015f34354,"Crompton's Ferry, Mo. Aug. 1862 (DYER2:p119,p659) = Compton's Ferry, Grand River Aug. 11 1862 (DYER2:p115,p701)"
+Lae3919377c,merge,L5bba6c74d9,'Davis Cross Roads or Dug Gap' Sept. 11 1863 = Davis Cross Roads GA
+L72cb15eb89,merge,L5bba6c74d9,"'Davis Cross Roads, near Dug Gap' Sept. 11 1863 = Davis Cross Roads GA"
+Lced7f73332,merge,L19161fc562,"'Greeneville' Dec. 3 skirmish in the Kentucky chronology, 35th Ky. Inf. (DYER2:p530) = Greenville KY"
+L8f25f32d70,merge,L7149e5dae4,"spelling variant 'Mussel Shoals' = Muscle Shoals AL (Oct. 30 1864, DYER2:p348,p363)"
+Ld29db1f5f3,merge,Lfbbeefdd0a,'Pine Mount' June 5/10 1864 near Ackworth (DYER2:p469-470) = Pine Mountain GA
+L3c58094715,merge,L3ddbf2555d,abbreviation 'Boston Mts' = Boston Mountains AR
+L7240258f8d,merge,L811015d490,abbreviation 'Ozark Mts' = Ozark Mountains MO
+Leadcc06f8f,merge,Lbd1711475e,abbreviation 'Sugar Loaf Mt' = Sugar Loaf Mountain MD
+L006613e895,merge,Lff3330d499,"'Camp Butler, Ills' = Camp Butler IL (state suffix left in name)"
+Le52acc466b,merge,L37adf4ea5e,"'Alton, Ills' = Alton IL (state suffix left in name)"
+La932909d22,merge,L2f87c514d7,"'Prairie du Rocher, Ills' = Prairie de Rocher IL (same place, suffix left in name)"
+L9ce721605f,merge,L3b9733489e,inverted 'Collin's Fort' = Fort Collins CO
+L653bf3709b,merge,La6dd643f44,'Station No. 4' Feb. 13 1865 near Cedar Key (DYER3:p2038) = Station Four FL
+Lb0741a3ea0,merge,La6dd643f44,"'Station 4, Cedar Keys' (DYER2:p14) = Station Four FL"
+Lc55561b9b1,merge,La6dd643f44,"'Station Four, near Cedar Keys' = Station Four FL"
+L43e793003b,merge,L47ec0d66c5,"truncated 'Station No'/'Station 5' Dec. 4 1864 (DYER2:p450) = Station No. 5, Georgia Central R. R.; geocoded to downtown Atlanta"
+Lbf1c1b5d84,merge,L47ec0d66c5,"'Ga. Central R. R. Station No. 5' = Station No. 5, Georgia Central R. R."
+L259978f56b,merge,L4402fc5f11,OCR 'Arcate' = Arcata CA
+L24b7c66a17,merge,L534e51534e,"'Keysville, Cali' = Keyesville CA"
+Lcb9cf9b134,merge,Lb52ea98ab3,"'Santa Anna Canyon, Cali' = Santa Ana Canon CA"
+Lfbe2b4f311,merge,L7cb5d3515a,"'Temecula Ranch, Cali' = Temicula Ranch CA"
+Lbe24f840cd,merge,L51346b2231,OCR 'Ueatuck Creek' = Keatuck Creek CA
+L18ffab16ee,merge,Lc97375ef01,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L56f7142b6f,merge,Lcd0e47ad4e,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Ldd03a4efd8,merge,L3e9c88cc04,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Lf1298d61b3,merge,L99e0e2d8ae,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L376d6f0bd5,merge,L5ec6aba1d6,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L9d0f75539a,merge,L5275407ca9,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L99942b3612,merge,L09c5fc2e78,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Ld5b19c9c01,merge,L608f123390,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L011423ed3c,merge,L0f259c396b,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L9dd2ebee5a,merge,L2fdd24ae08,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L3049779043,merge,L2fdd24ae08,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Lfaff8c3b72,merge,L263fe513d0,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Lfd0cd371f0,merge,L263fe513d0,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L8556335df0,merge,L0277bff313,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+La7ebdbfcd8,merge,L0277bff313,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L7648e07865,merge,L455468ea1e,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Lc5275ac4a7,merge,Laf66d50e46,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L421b29d5bd,merge,Le9343b9f0a,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L67c34d9b05,merge,Ld8b751d518,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L70fe8f8eb5,merge,Lea2fd7c9e5,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L50217d55b7,merge,Lbcc05e360e,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Ldfd7e2e3d3,merge,L5968614b10,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L0f8519db9e,merge,L30cf232ce4,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L5f494a00ba,merge,L382448a0b0,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L7e60222935,merge,L4ccb15619b,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L7ad404626e,merge,L182b977fa9,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L55161a0d59,merge,L7aa0c55a51,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L40933f5c4f,merge,Leb61bff528,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Le9f6c63c25,merge,Lc701e2b9d4,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L502057761b,merge,L18afe3d119,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L6bbb619c33,merge,Lc8793b271f,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L9a3aa2cfef,merge,Ld86913f7db,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L2422b22060,merge,L1573c906f2,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L458a1bc809,merge,Ld2b58127f0,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L982aad9a58,merge,L476cc03a3f,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Ld49077aedc,merge,L002520dc5c,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Lcc21e695a1,merge,Le95a7cb420,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Lf7e52c4d4d,merge,L0ac9d5d3ec,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L2b223aef62,merge,La3694e3e1a,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L4f6261fc9c,merge,L0917909ecd,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Lf634499550,merge,Le633951452,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L8df264df35,merge,Le633951452,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L28a546d09f,merge,L75e49daece,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L1e44ec5b6f,merge,L87c98db772,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Ldbd3b5bc05,merge,L409c250bb0,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L3603918d74,merge,L0cd359fe0c,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L2eb384009f,merge,L4d54d11904,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L4a4f73a838,merge,L7afa589e2d,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Lcd4f9ebfae,merge,L28c0f2926f,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L20d989fb93,merge,Lb8bf42c918,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+L3adade7395,merge,L1138aded35,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+La1b8f44e03,merge,La41bb26460,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Lb79c9cc95b,merge,L3af7c4c3f5,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+Lcdf56796ed,merge,L35886fb2f4,"|CA same-name duplicate: ', Cali' state suffix / spelling variant left in name (same place, same state)"
+La94f4a994a,merge,Ld3d45b870b,truncated region 'Northern' (variant 'Northern Ark.') = Northern Arkansas
+L4781baf5c4,merge,Ld3d45b870b,abbreviation 'Northern Ark' = Northern Arkansas
+L2e228115a3,merge,L444b90c329,truncated region 'Northern' (MS) = Northern Mississippi
+Ldeac0e20f3,merge,L444b90c329,abbreviation 'Northern Miss' = Northern Mississippi
+L8c1a25d62c,merge,L7213940203,truncated region 'Northeastern' (MS) = Northeastern Mississippi
+Le0ba1b48b0,merge,L7213940203,abbreviation 'Northeastern Miss' = Northeastern Mississippi
+Lc5f458f0fc,merge,L576a478472,truncated region 'Northwestern' (variant 'Northwestern Miss.') = Northwestern Mississippi
+Lb83687ea06,merge,L576a478472,abbreviation 'Northwestern Miss' = Northwestern Mississippi
+Led7fddc7fe,merge,L906bcf588b,abbreviation 'Northeast Ark' = Northeast Arkansas
+L20cea65cbc,merge,L1b5a00dc1e,abbreviation 'Northwest Ark' = Northwest Arkansas
+Lfa6b529f70,merge,L1b5a00dc1e,"truncated 'Northwestern' (variant 'Northwestern Ark.', DYER2:p247) = Northwest Arkansas"
+L3253dcab53,merge,L29dadfaa23,"truncated 'Northern' (variant 'Northern Ala.', DYER2:p246) = Northern Alabama"
+L663053351b,merge,L7ca03ef7ae,truncated 'Northern' (variant 'Northern Georgia') = Northern Georgia
+L541ccba638,merge,L499c9880fa,truncated 'Northeastern' (variant 'Northeastern Missouri') = Northeastern Missouri
+Ld389ba8dbb,merge,L64fdca3679,"truncated 'Central' (variant 'Central Arizona.', DYER2:p101) = Central Arizona"
+Le960982367,merge,L25b217080a,event phrase 'Storming of Fort Blakely' = Fort Blakely AL
+L2215d47c4d,merge,L077d251fae,event phrase 'Defence of Decatur' (Oct. 1864) = Decatur AL
+L3d2e880976,merge,L08c891c356,event phrase 'Burning of Hopewell' = Hopewell AR
+Lca7587e381,merge,L22e7d0df32,event phrase 'Combat at New Hope Church' = New Hope Church GA
+Lb2f4a73c82,merge,Lf08666a5ae,event phrase 'Seige of Savannah' = Savannah GA
+L23aa9e8a51,merge,L3335d47d90,"event phrase 'Flank movement on Jonesboro' (Atlanta campaign, Aug. 1864) = Jonesboro GA"
+Lc1962acbb1,merge,L3c086ee8ca,event phrase 'battles about Dallas' (May-June 1864) = Dallas GA
+L713f20531b,merge,L8187f09122,"'Ezra Chapel, Hood's second sortie' = Ezra Chapel GA"
+L152fee3f3e,merge,L69c0b21ed8,"event phrase 'Riot at Charleston' (Ill., March 1864) = Charleston IL"
+L697b007e68,merge,L3e6fea9a0f,"stray KS copy: 'Affair near Fort Lyon, Colo., August 7' (DYER3:p28)"
+La319746641,merge,L1506a0db67,"stray AL copy: 'Moved to New Orleans, thence to New Haven, Conn.' (DYER3:p38); AL geocode wrong"
+L1a5182cf14,merge,L6aae734686,"stray MO copy: 'Moved to Caseyville, Ill., June 16' (DYER3:p158)"
+L7d04f4ea31,merge,L64b07614bd,"stray MS copy: 'Moved to Prospect, Tenn.' (DYER3:p797)"
+Le95db914e0,merge,L9169008a9d,"stray AR copy: 'Young's Point, La., to Greenville, Miss., and Cypress Bend, Ark.' (DYER3:p877)"
+Le69b3af46e,merge,L1f709a5cec,"stray DC copy: 'Moved to Dover, Del., and duty at Camp Harrington' (DYER3:p1567)"
+L67a87fa434,merge,L8b68a05921,"stray DC copy: 'Left State for Fort Hamilton, N.Y. Harbor' (DYER3:p1783)"
+L4f0e611eaf,merge,Ld847f99593,"stray LA copy: 'Ordered to Napoleon, Ark., thence to Young's Point, La.' (DYER3:p1861)"
+L84f4edb037,merge,L3c26b77194,"stray MD copy of Falls Church (Sept. 3-4 1862, DYER2:p21); place is in Virginia"
+Lf1230124c8,merge,Lb45f49c2fa,"stray MO copy of New Iberia (Aug. 29, DYER2:p27); place is in Louisiana"
+L9ff903148a,merge,L155b84dc4d,"stray AR copy: 'Expedition from Helena to Yazoo Pass, by Moon Lake' (DYER2:p398); Yazoo Pass is in Mississippi"
+La54e0a8bd7,merge,L6df843e651,stray FL copy: 'Occupation of Canoe Station March 27' 1865 on the march to Fort Blakely (DYER3:p38); Canoe Station is in Alabama; FL copy geocoded to Miami
+L623ff355a9,merge,L3bbe28ac7c,stray MD copy: 'Exp. from Point Lookout to Westmoreland County' (DYER2:p594) = Westmoreland County VA
+Le938e2ae15,merge,L766a66d49f,stray MD copy: 'Exp. from Point Lookout to the Rappahannock River' (DYER2:p594) = VA
+L315fe44334,merge,Ldb988f548e,stray MS copy: skirmishes 'near Port Hudson' (DYER2:p612-613); Port Hudson is in Louisiana
+L137566041e,merge,L5536bf8954,stray MS copy: 'Expedition to Waterproof' (DYER2:p617); Waterproof is in Louisiana
+L51075e15b9,merge,Lbdd18b4d26,"stray MO copy: 'Scout to Arkansas River' (DYER2:p655; DYER3:p8 from Fayetteville, Ark.)"
+Labc05fa78a,merge,Lbc11cf5c0d,stray AL copy: Atlanta campaign 'Snake Creek Gap May 10-12' (DYER3:p5) = GA
+Ld438581809,merge,L40cef45729,stray AL copy: Atlanta campaign 'Rome Cross Roads' (DYER3:p5) = GA
+Lf6d5b34474,merge,L3f38cd7a52,stray AL copy: 'Chattahoochee River July 6-17. Cove Springs July 8' (DYER3:p5) = GA
+L8ce17b0ced,merge,L7794f1f8ec,stray AL copy: 'Buchanan August 15. Coreysville August 20' 1864 (DYER3:p6) = Buchanan GA
+Lbf2d2faa43,merge,L39c63526e4,stray AL copy: 'Coreysville August 20' 1864 (DYER3:p6) = GA
+L54f5505f28,merge,L9a3d7a4f57,"stray AL copy: 'March to the sea ... Ball's Ferry, Oconee River, November 24-25' (DYER3:p6) = GA"
+L3963bbee7d,merge,Lfecb959c6d,"stray AL copy: 'Ball's Ferry, Oconee River' on the March to the sea (DYER3:p6) = GA"
+L6c321d9cac,merge,L738514a7c2,"stray AL copy: 'Little Ogeechee River December 4' 1864, March to the sea (DYER3:p6) = GA"
+Ldface1800b,merge,L6697e16dcd,"stray AL copy: 'Jones' Bridge, Ogeechee River, December 7' March to the sea (DYER3:p796) = GA"
+Lc980ce045f,merge,La5ba4f2ce0,stray MO copy: 'Illinois Creek December 7. Battle of Prairie Grove' (DYER3:p7) = AR
+L485e133e36,merge,Lad7bdafaf3,"stray MO copy: 'Middletown December 9' 1862 after Prairie Grove, before 'Expedition from Fayetteville' (DYER3:p7) = Middletown AR"
+Lc3e21cf72b,merge,L45cfb3b898,"stray MO copy: 'Pope County January 25. Skirmishes at Vine Prairie, on White Oak River' (DYER3:p8) = AR"
+Lf9ebda8aaf,merge,Lfa19c453da,"stray MO copy: 'Vine Prairie, on White Oak River, and near mouth of Mulberry River' (DYER3:p8) = AR"
+Lb52aa7213c,merge,Ld6dd35af0a,"stray MO copy: 'on White Oak River, and near mouth of Mulberry River' (DYER3:p8) = White Oak River AR"
+L845cfc845c,merge,L090688c478,stray MO copy: 'Threlkeld's Ferry February 6. Near Van Buren' (DYER3:p8) = AR
+L986712a0c7,merge,Lff14b3f843,stray MO copy: 'Arkadelphia February 15' (DYER3:p8) = AR
+L67d1a0071c,merge,Ld6e0c0dfb5,stray MO copy: 'Scouts from Fayetteville ... Cross Hollows March 30' (DYER3:p8) = AR
+Lb38abf9a6f,merge,L5db38cc054,stray MO copy: 'Elm Springs April 26' (DYER3:p8) = AR
+L5cf104725a,merge,L0b5a44b317,stray MO copy: 'Skirmishes at Fayetteville June 4 and 15. Madison June 25. Near Cross Hollows' (DYER3:p8) = AR
+L4d6dadb1e8,merge,L641ffc6b7c,stray MO copy: 'Near Elm Springs ... Near Maysville September 5' (DYER3:p8) = Maysville AR
+Lbf5ce7bdef,merge,L50f7439b81,"stray MO copy: 'Buffalo Mountain ... Johnson County, Ark.' (DYER3:p8) = AR"
+L3a7b92d735,merge,Lb830c96658,"stray AR copy: 'Skirmishes, Barry County, October 8 and 18' (DYER3:p8) = Barry County MO"
+Lc26038aed9,merge,Ldf4a2ef59d,stray AR copy: 'Jefferson City ... California October 9. Near Booneville October 11-12' 1863 (DYER3:p10) = Booneville MO
+L69c6c7fb7a,merge,L466d901bc8,"stray AR copy: 'Independence, Big Blue and State Line October 22' 1864 (DYER3:p10,p469) = MO"
+Lc2c55f4932,merge,L466d901bc8,stray KS copy: 'Little Blue October 21. Big Blue October 22. Westport' (DYER3:p30) = MO
+Lcfd8c00869,merge,L0bb42e75a8,"stray AR copy: 'Independence, Big Blue and State Line October 22' 1864 (DYER3:p10,p469) = MO"
+L599c3366d2,merge,Lea02b1cc3b,"stray AR copy: 'Little Osage, Mine Creek, Marias des Cygnes, October 25' 1864 (DYER3:p10,p469) = KS"
+L0b9abb475e,merge,Leaf1887f50,"stray AR copy: 'Mine Creek, Little Osage River October 25' 1864 (DYER3:p469) = KS"
+L0bfde107c5,merge,L7b731e5ef7,"stray AR copy: 'Engagement on the Marmiton, or Battle of Charlot' (DYER3:p10) = MO"
+Le753875545,merge,L15979fdace,stray AR copy: 'Newtonia October 28. Upshaw's Farm October 29' 1864 (DYER3:p10) = MO
+L3e0c8239b2,merge,L18e8b21093,"stray AZ copy: 'reoccupation of Mesilla, Fort Fillmore and Fort Bliss' (DYER3:p15) = NM"
+L712e31d1f2,merge,Le38379ebe4,stray AZ copy: 'Fort Fillmore and Fort Bliss ... Expedition to Fort Bliss and Fort Quitman' (DYER3:p15) = TX
+Ld47fcab1fe,merge,L8da3edef69,"stray AZ copy: 'Expedition to Fort Bliss and Fort Quitman ... At Camp Johnson, Texas' (DYER3:p15) = Fort Quitman TX"
+Lbcef20ca40,merge,Lc562f613d3,stray AZ copy of Mesilla (DYER3:p15); place is in modern New Mexico
+Lf62c9319fe,merge,Lc562f613d3,'La Mesilla' AZ copy = Mesilla NM (modern state)
+L356be5c81d,merge,L23d657cd0a,stray AZ copy: 'At Las Cruces till August 16' (DYER3:p15) = NM
+Lb5a05e7a33,merge,L5acb3f47c5,stray AZ copy of San Andreas Mountains; range is in New Mexico
+L3bcb139511,merge,L4e8c3d57af,"stray AZ copy: 'St. Vrain's Old Fort, Canadian River, November 25, 1864' (DYER3:p16) = NM"
+L10f9666669,merge,L8547a740f3,"stray AZ copy: 'St. Vrain's Old Fort, Canadian River' (DYER3:p16) = NM"
+L267e17d4a5,merge,L263fe513d0,"stray AZ copy: 'Company ""E""--Ordered to Fort Humboldt ... Humboldt District' (DYER3:p18) = CA"
+L124ec8a5c1,merge,L28c0f2926f,"stray AZ copy: 'Cutterback's House, on Van Dusen Creek, July 2' (DYER3:p18, Humboldt District) = CA"
+L14be4eb1e3,merge,L4f17845f1a,"stray AZ copy: 'Ordered to San Francisco September, 1862' (DYER3:p18) = CA"
+L5731767158,merge,Le2f0a1dbea,"stray AZ copy: 'Moved to Camp Union, Sacramento, thence to San Francisco' (DYER3:p24) = CA"
+Le048691697,merge,Le2f0a1dbea,"stray ID copy: 'At Camp Union, Sacramento, and in District of California' (DYER3:p19) = CA"
+L284c8ea8b2,merge,L5dfb7cd8d5,"stray AZ copy: 'Camp Sigel, near Auburn' then Camp Union, Sacramento (DYER3:p24) = Auburn CA"
+L3681617fdc,merge,L7aa0c55a51,stray AZ copy of Mad River (Humboldt District operations) = CA
+L9359b1e20a,merge,L43cc1379d7,"stray AZ copy: 'At Fort Stanton June, 1863. Crook's Canon, N. Mex.' (DYER3:p25) = NM"
+L79826d7f19,merge,L1538191e51,"stray CA copy: 'Company ""E""--At Fort Vancouver till May, 1862' (DYER3:p22) = WA"
+L7e8fdb2eec,merge,L10521d3ca2,"Fort Churchill (Nevada Volunteers organized there, DYER3:p985 misprints 'California') = NV"
+L1f124ce1ec,merge,Lcbd4601bfb,stray CA copy: 'Expedition from Fort Churchill to Pyramid Lake and Walker's Lake' (DYER3:p985) = NV; CA geocode is a different Pyramid Lake in LA County
+L68f680b3d4,merge,L86d9c9efe1,"stray CA copy: 'Camp Douglass, near Salt Lake City, Utah' (DYER3:p985) = UT"
+L1bdc1d0ce4,merge,L23f3a4a712,"stray CO copy: 'Point of Rocks or Nine-Mile Ridge, near Fort Larned' (DYER3:p28) = KS"
+L9b0a87fc59,merge,L4590550496,"stray CO copy: 'about Fort Riley, Fort Zarah, Fort Ellsworth and Fort Larned' (DYER3:p30) = KS"
+L2fedb1e5bb,merge,L79ff0388db,stray CO copy: 'Pawnee Rock May 20' near Fort Zarah/Fort Larned (DYER3:p30) = KS
+Lab0597a2a7,merge,L8cfe9b2e60,"stray CO copy: 'Cow Creek Station, Plum Butte and Pawnee Rock June 12' (DYER3:p30) = KS"
+Lf9112a0fd9,merge,Lfcfebb0463,"stray CO copy: 'Cow Creek Station, Plum Butte and Pawnee Rock June 12' (DYER3:p30) = KS"
+L189657457e,merge,Le875e60b3f,stray CO copy: 'Peralta April 15. At Fort Craig till July' (DYER3:p31) = NM
+Lac2ca049f6,merge,L868f95ece8,"stray KS copy: 'Operations in Western Missouri ... Near the Little Blue, Jackson County' (DYER3:p29) = MO"
+L46cbd4ff6a,merge,L19ea3b0d45,stray KS copy: 'Operations in Western Missouri ... Camden Point July 13' (DYER3:p29) = MO
+L6442681f6d,merge,L19ea3b0d45,stray CO copy: 'Camden Point July 13/22' in Operations in Western Missouri (DYER3:p29) = MO
+L8dbc47df16,merge,L948846b438,"stray KS copy: 'Fayette Road, near Helmsville, July 16' in Operations in Western Missouri (DYER3:p29) = MO"
+L7f9fe2a512,merge,Le7a6a9c544,stray CO copy: 'Camden Point July 22. Union Mills July 22. Pleasant Hill July 25' western Missouri (DYER3:p29) = MO
+L3256c0508c,merge,L6c6ada65d8,"stray CO copy: 'Operating from Kansas City, Independence, Westport, Hickman's Mills, Pleasant Hill' (DYER3:p29) = Pleasant Hill MO"
+Lf2dc84bfbf,merge,Ldf013fc642,stray CO copy: 'Scout on Independence Road to Gunter's Mills' (DYER3:p29) = MO
+L086c541078,merge,Le01aa893cc,stray CO copy: 'Scout from Independence to Lafayette County' (DYER3:p29) = MO
+Le697c4d914,merge,Le01aa893cc,CO fragment 'Lafayette' of 'Scout from Independence to Lafayette County' (DYER3:p29) = Lafayette County MO
+L7a549cb14a,merge,Lebfff8ef06,"stray DC copy: 'Battle of Opequan, Winchester, September 19' (DYER3:p36,p785) = VA"
+L67d9f4a795,merge,Lc524ee4896,stray DC copy: Sheridan's campaign 'New Market September 23-24' (DYER3:p36) = VA
+Le390544691,merge,Ld9dc9bdb0c,"stray DC copy: 'Battle of Cedar Creek October 19' (DYER3:p36,p785) = VA"
+L77ad957f9b,merge,Ld9dc9bdb0c,stray MD copy: 'Battle of Cedar Creek October 19' (DYER3:p786) = VA
+L32cb32a9f3,merge,L5266945453,"stray DC copy: 'At Frederick, Md. ... Moved to Darnestown September 5' (DYER3:p39) = MD"
+Lcb3c3eb4ff,merge,Lf5860021f8,"stray DC copy: 'Smithfield Crossing, Opequan, August 29' (DYER3:p785) = WV"
+Lb58c49fcb2,merge,Lf5860021f8,"stray MD copy: 'Smithfield Crossing, Opequan, August 29' (DYER3:p786) = WV"
+L9cc775f180,merge,Lfdc2f399fb,"stray DC copy: 'Locke's Ford, Opequan Creek, September 13' (DYER3:p785) = VA"
+L09885ba786,merge,Lfdc2f399fb,"stray MD copy: 'Locke's Ford, Opequan Creek, September 13' (DYER3:p786) = VA"
+Ld885500a39,merge,L6c0a489f10,stray DC copy: 'Opequan Creek' (DYER3:p785) = VA
+Ld80b96f1d0,merge,L6c0a489f10,stray MD copy: 'Opequan Creek' (DYER3:p786) = VA
+L2ef60d2d30,merge,Lebfff8ef06,"stray MD copy: 'Smithfield Crossing, Opequan' (DYER3:p786) = VA"
+Leab8c09201,merge,L6f39b65873,"stray MD copy: 'Sevier's Ford, Opequan Creek, September 15' (DYER3:p786) = VA"
+L86a400e6c0,merge,L6f39b65873,"OCR 'Se vier's Ford' DC copy = Sevier's Ford, Opequan Creek VA"
+La242bc9c99,merge,L4cddc2c298,stray DC copy: 'Action at Arlington Mills June 1' 1861 (DYER3:p809) = VA
+Lda73c86e45,merge,Ldfae538dde,stray DC copy: 'Camp at Hall's Hill' (DYER3:p830) = Hall's Hill VA
+Lcb28077604,merge,Ldcfd249c51,stray DC copy of 'Fall of Petersburg' = VA
+L1e71e055c6,merge,L57f3578c9c,"stray KY copy: 'Poplar Springs Church, Pegram's Farm, September 29-October 2' 1864 (DYER3:p812) = VA"
+L52cbfd2705,merge,L5932a9f336,stray DC copy: 'Appomattox ... March to Danville April 23-27' (DYER3:p1900) = VA
+L659f0f6c5f,merge,Lc14a32a38b,"stray DC copy: 'March to Washington, D.C., via Richmond' (DYER3:p1538,p1781) = VA"
+L44fe1b74a9,merge,L65fad5e052,stray DC copy of Shephardstown = Shepherdstown WV
+L41700c06b2,merge,L7206a21ff1,stray DC copy of Fairfax Seminary = VA
+L2ef656ea67,merge,L9f7c556960,"stray MD copy: 'moved to Washington, D.C. ... At Meridian Hill till May 24' (DYER3:p1019) = DC"
+L0c5c7d29f9,merge,La8952862f0,"stray MD copy of Camp Stoneman (Giesboro, DC)"
+Lb6f16ffc19,merge,L2d9c5b330d,stray MD copy: 'Battle of Fredericksburg ... Bowling Green Road December 11' (DYER3:p1036) = VA
+L9b034ed50c,merge,Lb703bcdc1c,stray MD copy: 'Moved to Fort Delaware August 17' (DYER3:p1761) = DE
+L7b39fb20d5,merge,L71c89ff115,stray MD copy: 'duty there and at Patterson's Creek' (DYER3:p1849) = WV
+L9fd504e66b,merge,L10fe42d89b,"stray MD copy: 'at Bulltown, Braxton County, W. Va.' (DYER3:p1859) = WV"
+L89438fbb6f,merge,L47d8d8c9fc,stray KY copy: 'Knoxville Campaign ... Moved to Kingston' (DYER3:p146) = Kingston TN
+Lc8210bc01b,merge,L875abd7475,stray KY copy: 'Knoxville Campaign ... Actions at Huff's Ferry November 14. Lenoir Station' (DYER3:p146) = TN
+L8647c18890,merge,L35ac206e71,stray KY copy: 'Advance on Murfreesboro ... Action at Jefferson December 30' 1862 (DYER3:p174) = Jefferson TN
+Ld2bf1466d5,merge,L266fb32242,"stray KY copy: 'Duty at Tazewell, Maynardsville and in East Tennessee' (DYER3:p451) = TN"
+L7a3ec21abd,merge,L336f4e4998,"stray KY copy: 'Expedition from Fort Heiman ... Waverly January 16, 1863' (DYER3:p474) = TN"
+L0506ef2795,merge,Lb8b492b70b,stray KY copy: 'Expedition to Riley's Landing ... Near Island No. 10' (DYER3:p1041) = TN
+L0757d295e7,merge,Lbcafa553d5,"stray KY copy: 'At Cumberland Gap ... Wyerman's Mills February 22, 1864' (DYER3:p443) = VA"
+Ld9be1d4ecb,merge,L1acd5fadb4,stray MS copy: 'Dodge's Expedition to Northern Alabama ... Dickson and Lundy's Lane April 17' (DYER3:p151) = AL
+L2a391e8bea,merge,L2623939147,stray AL copy: 'Mission Ridge November 25. Chickamauga Station November 26' (DYER3:p154) = TN
+L5c5abea1a9,merge,Le20829c19f,stray AL copy: 'Moved to Ooltewah January 26' 1864 (DYER3:p170) = TN
+L54b503f74e,merge,L31114581d0,stray AL copy: 'Winchester June 16' between Chattanooga and Huntsville-area duty (DYER3:p167) = Winchester TN
+Lbc99159f6f,merge,L62c88f152c,"stray MS copy: 'Moved to Bethel June 4-6, thence to Jackson' 1862 (DYER3:p150) = TN"
+L8201761c6c,merge,L55efd7b778,stray MS copy: Nashville campaign 'Butler Creek November 22. Campbellsville and Lynnville' (DYER3:p467) = TN
+L3e6133bc46,merge,L45fa27d3f7,stray MS copy: Nashville campaign 'Campbellsville and Lynnville November 24' (DYER3:p467) = TN
+L13b65669ef,merge,L45fa27d3f7,stray AL copy: 'Campbellsville November 24. Front of Columbia' (DYER3:p476) = TN
+L4bc3970d89,merge,Lb4f74f7c24,stray AL copy: 'Lynnville December 24-25. Pulaski December 25-26' (DYER3:p476) = TN
+L3df4bc63c8,merge,L6c8280d644,stray AL copy: 'Fouche Springs November 23. Campbellsville November 24' (DYER3:p476) = TN
+Le056b0a6af,merge,L05682ca379,stray MS copy: 'Lawrenceburg November 27. Mt. Carmel November 29. Battles of Franklin' (DYER3:p467) = TN
+L67e598368a,merge,Lb28682552e,stray MS copy: 'Pursuit of Hood ... Spring Hill December 18' (DYER3:p467) = TN
+Ldd2b283870,merge,L6ce0d3ff3a,stray MS copy: 'Rutherford Creek and Curtis Creek December 19' (DYER3:p467) = TN
+L28f262d2c0,merge,L2d76b521b0,"stray MS copy: 'Wolf Bridge, near Moscow, December 3-4' (DYER3:p466) = TN"
+L99dda1da50,merge,L5f7c241f23,stray MS copy: 'Trenton April 19. Cotton Grove April 25. Forked Deer Creek' (DYER3:p780) = TN
+L4a9e610734,merge,L77c365782c,stray GA copy: 'Raid on East Tennessee & Georgia Railroad ... Charleston and Cleveland November 26' (DYER3:p782) = Charleston TN
+L9024b89dee,merge,L08f7eac64f,stray GA copy: 'Missionary Ridge and Shallow Ford Gap September 22' 1863 (DYER3:p313) = TN
+Lf73b1d261a,merge,Le8f2d2550e,stray GA copy: Nashville campaign 'Centreville November 27. Battle of Franklin' (DYER3:p457) = Centreville TN
+Lebf8f0b218,merge,Ld89748612d,"stray AL copy of 'Dallas, New Hope Church' (Atlanta campaign) = GA"
+Lcec5d62817,merge,Ld3483bf4f3,stray AL copy of 'Kennesaw' = Kenesaw GA
+Lfd692311bc,merge,Lea0c2ab5d5,"stray AL copy of 'Dechard' (Decherd, Tenn.) = TN"
+Ldf5e213330,merge,L2d97962834,"IN copy: 'Line of the Chattahoochie July 6-17' (DYER3:p1585,p560) = Chattahoochie River GA"
+L5c12f5315b,merge,Le34878c1ac,stray GA copy: 'Wilson's Raid to Macon ... Montevallo March 31' (DYER3:p469) = AL
+L8f49d4b58c,merge,L786341f1ee,stray GA copy: Wilson's Raid 'Six-Mile Creek March 31' (DYER3:p469) = AL
+La3263464f7,merge,Lbcbd8b2b3d,stray GA copy: Wilson's Raid 'Maplesville April 1' (DYER3:p469) = AL
+L38088640bc,merge,Lb3803198ec,"stray GA copy: Wilson's Raid 'Fike's Ferry, Cahawba River, April 7' (DYER3:p469) = AL"
+Lef9d013f84,merge,Le1f4b30ec9,"stray GA copy: Wilson's Raid 'Fike's Ferry, Cahawba River' (DYER3:p469) = AL"
+L2fe8a85e9b,merge,L607e8f2aeb,stray GA copy: Wilson's Raid 'Near Elyton March 28' (DYER3:p475) = AL
+L9ceb9948ae,merge,Lc3fb88654c,stray GA copy: 'Northport near Tuscaloosa April 3. Occupation of Tuscaloosa April 4' (DYER3:p476) = AL
+Lbadd74dfd0,merge,L7c600a4791,stray GA copy of 'Northport near Tuscaloosa' = Northport AL
+L074ced6829,merge,L246b47ce1e,stray GA copy: 'Occupation of Talladeega April 22' (DYER3:p476) = Talladega AL
+L6ede9a9d05,merge,L287c784371,stray GA copy: 'Talladeega April 22. Munford's Station April 23' (DYER3:p476) = AL
+L27a0cf9d7b,merge,La4ea9dfab5,"Wetumpka (Dyer prints 'Wetumpka, Ga.', DYER2:p329) is Wetumpka AL: Wilson's Raid 'Montgomery April 12. Wetumpka April 13' (DYER3:p472,p559)"
+Ld98a5e3452,merge,L6c4d4cca22,stray GA copy: 'Blue Pond and Leesburg October 21' 1864 (DYER3:p783; Blue Pond is AL) = Leesburg AL
+L83845f77e7,merge,L08311413f5,stray AL copy: Wilson's Raid 'Pleasant Hill and Double Bridges April 18. Capture of Macon April 20' (DYER3:p783) = GA
+L95b7cfde18,merge,L98a4fa35e8,"stray AL copy: 'College Hill, Fla. ... Canoe Creek or Bluff Springs March 25. Bluff Springs' (DYER3:p1060) = FL"
+L3269e467a1,merge,La15aed5d59,"stray GA copy: 'Near Bluffton August 29, 1862' from Fort Pulaski garrison (DYER3:p1770) = SC"
+L399cf246da,merge,Ld0702cf428,"stray GA copy: 'Affair on Skull Creek September 24, 1862' (DYER3:p1770) = SC"
+L8cd97b214a,merge,L58c9c42a60,stray GA copy: 'District of LaFourche ... Expedition to Bayou Teche' (DYER3:p998) = LA
+Lc45ee8824f,merge,Ld1b132cc26,stray GA copy: 'Operations on Bayou Plaquemine and the Black and Atchafalaya Rivers' (DYER3:p1005) = LA
+L7db20eda7b,merge,L76272c7c79,stray GA copy: 'Expedition from Opelousas to Chicotsville and Bayou Boeuff' (DYER3:p999) = LA
+L05819aad24,merge,L42d463a7f1,stray GA copy: 'Opelousas to Chicotsville and Bayou Boeuff May 1' (DYER3:p999) = Bayou Boeuf LA
+L085861c8ef,merge,L83b3050716,"stray GA copy of Georgia Landing (near Labadieville, La.) = LA; GA copy geocoded near Atlanta"
+L74a271a8f7,merge,L83b3050716,"stray GA copy of 'Georgia Landing, near Labadieville' = Georgia Landing LA"
+Lb8b37ad9b2,merge,L7f732a247d,stray GA copy of 'Alexandria on Red River' = Alexandria LA
+Lb4b937aee4,merge,L7f732a247d,'Alexandria on Red River' = Alexandria LA
+Le3e0bbeed1,merge,L74c733c23b,stray GA copy of 'Nibletts Bluff' = Niblett's Bluff LA
+L9f085a0ca2,merge,L60786b52e9,stray LA copy: 'Fourteen-Mile Creek ... Hall's Ferry May 13' 1863 (DYER3:p471) = MS
+Ld3fd9a197c,merge,L8f97352901,stray LA copy: 'Baldwyn's Ferry May 13 ... Jackson May 14' 1863 (DYER3:p471) = MS
+Lc2e56be2ce,merge,La8b0a2667e,stray LA copy: 'Meridian February 13-14. Chunky Station February 14' (DYER3:p169) = MS
+Lb92d97447e,merge,Lb4a4073f5b,stray LA copy: 'Davidson's Expedition ... against Mobile & Ohio Railroad ... Franklin Creek December 22' (DYER3:p1082) = MS
+Ld21cc205c4,merge,Le33626ba76,"stray MS copy of Vidalia (DYER3:p1818 'Vidalia, District of Natchez'); Vidalia is in Louisiana"
+L315163c56c,merge,L7263a643b4,stray MS copy: Red River campaign 'Henderson's Hill March 21. Battle of Pleasant Hill April 9' (DYER3:p442) = LA
+Lb970389e13,merge,L5c499d2753,"stray MS copy of Goodrich Landing (Post of Goodrich Landing; expeditions to Bayou Macon, DYER3:p2031,p2068) = LA"
+L68f45d4529,merge,L62a1f87e89,"stray MS copy: 'Expedition to Big Lake, Mississippi County' 1863 from Cape Girardeau/Pilot Knob (DYER3:p933) = AR"
+Le151a849c3,merge,L00d9f5557f,"stray MO copy: 'Action at Kickapoo Bottom, near Sylamore, May 29' (DYER3:p468) = AR"
+L3c05081974,merge,Lf7ed134805,"stray MO copy: 'Waddell's Farm, Village Creek, June 12' (DYER3:p468) = AR"
+L833479bbc5,merge,L197388c1d0,"stray MO copy: 'Waddell's Farm, Village Creek, June 12' (DYER3:p468) = AR"
+L60537b792a,merge,Lfd5c7ee452,"stray MO copy: 'Stewart's Plantation, Village Creek, June 27' (DYER3:p468) = AR"
+Lac185332db,merge,Lc51b07f156,stray MO copy: 'Expedition from Clarendon ... Marianna and LaGrange November 8' (DYER3:p468) = Marianna AR
+L6d8e2d369d,merge,Lee80212d4e,"stray MO copy: 'Moved to Doniphan ... and to Pocahontas April 17. Litchfield, Ark.' (DYER3:p311) = AR"
+L426c4c7424,merge,L36431ca47e,"stray MO copy: 'Oxford Bend, near Fayetteville, October 27-28' (DYER3:p464) = AR"
+L48c9d38708,merge,Lece9850268,stray LA copy: Camden expedition 'Marks Mills April 25. Moro Bottom April 25-26. Jenkins' Ferry' (DYER3:p464) = AR
+La3485474b6,merge,L652d58055c,"stray AR copy of Lake Springs (DYER3:p464, Marmaduke operations from Missouri) = MO"
+Ld6290ae217,merge,L9dd8e26ef9,"stray AR copy: 'Massacre at Centralia, North Missouri Railroad, September 27' (DYER3:p464) = MO"
+L76e8bc985d,merge,Lf247bba340,stray AR copy: 'To Pilot Knob and Ironton ... Moved to St. Genevieve and to Cape Girardeau' (DYER3:p946) = MO
+Lc7f82ab20d,merge,L46c4a7c799,"stray MO copy: 'Bird's Point, Mo. ... Moved to Mound City August 26' 1861 (DYER3:p165) = Mound City IL"
+L4ec7a6ada9,merge,Ld21079e90f,stray KS copy: 'Operations against Indians in Nebraska ... Fort Cottonwood August 28' (DYER3:p475) = NE
+Le7dd5c6169,merge,L7e3ecf7df4,stray KS copy: 'March to Fort Kearney July 1-14' (DYER3:p161) = NE
+L674e51d765,merge,L3e49afd8bf,"stray KS copy: 'Regiment moved to Omaha, Neb.' (DYER3:p475) = NE"
+Ld9eacb572e,merge,Lee65c379a8,stray LA copy: Maine '12th REGIMENT INFANTRY. Organized at Portland' (DYER3:p646) = Portland ME
+L80f781c0ea,drop,,not a place: commander name 'Gen. Dick Taylor'
+Lb80d4ea1e1,drop,,not a place: campaign phrase 'Hood in North Georgia' (pursuit of Hood); region already covered by campaign
+L117d73a225,drop,,not a place: campaign phrase 'Hood in North Georgia and North Alabama'
+L61fcf5ee4c,drop,,not a place: campaign phrase 'Pursuit of Hood into Alabama'
+L4669d92512,drop,,not a place: 'Dismounted' (unit status word)
+L3449b09416,drop,,not a place: 'Mounted' (unit status word)
+L838cc2fa22,drop,,not a place: 'Battalion'
+L747e82eb9b,drop,,"not a place: person 'Bragg' from 'Pursuit of Bragg into Kentucky' (DYER3:p240,p357,p846); geocoded to a Louisville suburb"
+L59b310cac7,drop,,not a place: campaign phrase 'Pursuit of Bragg into Kentucky'
+L34f1edadf6,drop,,not a place: person 'Humphrey Marshall'
+L9679d2d745,drop,,"not a place: person 'Price' from 'in pursuit of Price' / 'Surrendered to Price' (DYER3:p224,p264,p286); geocoded to a random AR point"
+L625f13b204,drop,,not a place: campaign phrase 'Price into Arkansas'
+L5f6385d676,drop,,not a place: person 'Quantrell' ('Operations against Quantrell')
+L8e07e02309,drop,,not a place: phrase 'Everett in Eastern Kentucky' (operations against Everett)
+L53abd7c68d,drop,,not a place: 'Confederate works'
+L31a3a1d0f8,drop,,not a place: duty phrase 'Join Army in the field'
+L7c16b166fd,drop,,not a place as named: duty phrase 'Join Sherman's Army near Big Shanty'
+L336033615d,drop,,not a place as named: duty phrase 'Join army near Dalton'
+L531685dbf1,drop,,"not a place as named: 'March to Join army in rear of Vicksburg, via Richmond and Grand Gulf' (DYER3:p932)"
+L0c1dc5a1ef,drop,,not a place as named: duty phrase 'Join army in rear of Vicksburg'
+La5ca8f605b,drop,,not a place: 'In charge of Pontoons'
+L7124ddfd14,drop,,not a place: duty phrase 'Guard working party Memphis to LaGrange' (and not in AR)
+L095610cca2,drop,,not a place: duty phrase 'Guard stores to Washington'
+Lc879a3e52d,drop,,not a place: duty phrase 'Escort stores from Harper's Ferry to Washington'
+Lb3cb474d2e,drop,,not a place: 'Returned to Dearborn' (county/duty phrase)
+L9654eae42a,drop,,not a place: OCR 'Loft State for Lexington' (= Left State for Lexington)
+Ld227d61089,drop,,"fragment, not a place: 'Cape' (from 'Cape Girardeau')"
+Lda6b09b830,drop,,"not a place: event phrase 'Hood's second sortie' (= Ezra Chapel, July 28 1864)"
+L58dc9bcaea,drop,,"not a place: vessel 'Steamer ""Cotton""' (DYER3:p998)"
+Lef60148c9d,drop,,not a place: unit name 'California Column'
+L3d4809875b,drop,,"fragment, not a place: '(Co. ""C"" at Council Grove'"
+L8433e4ff22,drop,,not a place: state name 'W. Va' with MD state
+L74c805622b,drop,,"fragment, not a place: 'Whites, bore'"
+L0cfc370b1f,rename,Fort Ellsworth,"truncated: 'Garrison duty at Forts Worth, Williams and Ellsworth, defences of Washington' (DYER3:p36)"
+L772ac8d3b9,rename,Fort Williams,"truncated: 'Garrison duty at Forts Worth, Williams and Ellsworth, defences of Washington' (DYER3:p36)"
+L3ba4103b2a,rename,Fort Strong,"truncated: 'Garrison duty at Forts Willard and Strong, Defences of Washington' (DYER3:p1955)"
+L566a0787d0,state,VA,"Brooks' Station (Brooke's Station) is on the Richmond, Fredericksburg & Potomac RR in Stafford County VA, not DC; DC geocode wrong"
+L1efe977cbf,state,NM,"'Fort Thorne, Arizona, on the Rio Grande River' (DYER3:p15): Confederate/1862 Arizona, modern New Mexico (Doña Ana/Sierra Co.)"
+L96b6efbb88,state,NM,"'At Fort West, Dept. of New Mexico' (DYER3:p15): Fort West, Grant County, modern New Mexico"
+Ldcf9b9b0ba,state,NM,"Pinos Altos (Dyer gives both 'Ariz. T.' and 'Pinos Altos Mines, N. Mex.', DYER2:p260): modern New Mexico"
+L14cb71184b,state,TN,"'Columbia, Duck River' (Nashville campaign, Nov. 1864) is Columbia TN"
+L29617fa5f0,state,TN,"'Richland Creek, near Pulaski' (Dec. 1864 pursuit of Hood) is in Tennessee"
+Lc1d3f1c33e,state,TN,"'Lynnville and Richland Creek December 24' 1864 pursuit of Hood (DYER3:p467) is Tennessee, not MS"
+Lf5572e7f80,state,GA,"'Waynesboro November 27-29. Briar Creek December 4' 1864, March to the sea (DYER3:p6): Briar Creek GA"
+L35811a4d10,state,MO,"'Operations in Western Missouri ... Near Fredericksburg July 14' (DYER3:p29): Fredericksburg, Ray County MO, not KS (VA twin is a different place)"
+L30d93efa1a,state,MO,"'Fayette Road, near Helmsville, July 16' in Operations in Western Missouri (DYER3:p29)"
+Lb1dac26e35,state,VA,"'March to Danville ... Moved to Manchester May 18, thence marched to Washington' (DYER3:p1828): Manchester VA (opposite Richmond)"
+L08eb9ef977,coords,31.27;-92.93,"needs_loc1: wrong same-name/feature-stripped geocode; Monett's Ferry, Cane River"
+Lcad68e21d7,coords,31.43;-92.60,"needs_loc1: wrong same-name/feature-stripped geocode; Henderson's Hill, Rapides Parish"
+L2f094cee70,coords,31.96;-93.64,needs_loc1: wrong same-name/feature-stripped geocode; Sabine Cross Roads near Mansfield
+L5c499d2753,coords,32.6;-91.15,"needs_loc1: wrong same-name/feature-stripped geocode; Goodrich Landing, Mississippi R. near Lake Providence"
+Lbf92d216ec,coords,33.97;-91.07,needs_loc1: wrong same-name/feature-stripped geocode; Mouth of White River
+Le82240dc0b,coords,33.93;-93.20,"needs_loc1: wrong same-name/feature-stripped geocode; Elkins' Ferry, Little Missouri R."
+La0fab74e60,coords,37.15;-82.63,needs_loc1: wrong same-name/feature-stripped geocode; Pound Gap
+La2303e4cb5,coords,37.08;-84.74,needs_loc1: wrong same-name/feature-stripped geocode; Logan's Cross Roads (Mill Springs)
+Lebcfb203f6,coords,34.80;-85.02,"needs_loc1: wrong same-name/feature-stripped geocode; Buzzard's Roost Gap (Mill Creek Gap, Dalton)"
+L5bba6c74d9,coords,34.68;-85.43,"needs_loc1: wrong same-name/feature-stripped geocode; Davis Cross Roads, McLemore's Cove"
+Lbd768d810b,coords,39.38;-77.70,"needs_loc1: wrong same-name/feature-stripped geocode; Solomon's Gap, Elk Ridge"
+L28cde164b7,coords,39.41;-77.64,needs_loc1: wrong same-name/feature-stripped geocode; Crampton's Gap
+L3a60b4ed5b,coords,39.43;-77.77,needs_loc1: wrong same-name/feature-stripped geocode; Boteler's Ford
+L98f6895816,coords,39.20;-77.45,needs_loc1: wrong same-name/feature-stripped geocode; Conrad's Ferry
+L2d9574149a,coords,39.25;-77.48,needs_loc1: wrong same-name/feature-stripped geocode; Noland's Ferry
+L9755d88881,coords,37.2;-94.4,"needs_loc1: wrong same-name/feature-stripped geocode; Shirley's Ford, Spring River"
+L2dbb95e2c2,coords,37.00;-93.45,"needs_loc1: wrong same-name/feature-stripped geocode; Dug Springs, Christian Co."
+Lfbbeefdd0a,coords,33.99;-84.69,"needs_loc1: wrong same-name/feature-stripped geocode; Pine Mountain, Cobb Co. (Atlanta campaign)"
+L120665c0e2,coords,38.2;-86.35,"needs_loc1: wrong same-name/feature-stripped geocode; Blue Island, Ohio R. near Leavenworth (Morgan's raid)"
+Lee80212d4e,coords,36.26;-90.97,"needs_loc1: wrong same-name/feature-stripped geocode; Pocahontas, Randolph Co."
+L83b3050716,coords,29.83;-90.95,needs_loc1: wrong same-name/feature-stripped geocode; Georgia Landing near Labadieville
+L35ac206e71,coords,35.95;-86.47,"needs_loc1: wrong same-name/feature-stripped geocode; Jefferson, Rutherford Co. (Dec. 30 1862)"
+L5c6a1f0889,coords,,"needs_loc1: current geocode is wrong, correct point not known; Liverpool Heights (Yazoo R.)"
+L7710030cd5,coords,,"needs_loc1: current geocode is wrong, correct point not known; Coldwater R. R. Bridge (north Miss.)"
+Lf4f94a508f,coords,,"needs_loc1: current geocode is wrong, correct point not known; Dunbar's Plantation (Tensas Parish), geocoded to New Orleans"
+L82d810d8e7,coords,,"needs_loc1: current geocode is wrong, correct point not known; Honey Springs is in Indian Territory, not Kansas"
+L05682ca379,coords,,"needs_loc1: current geocode is wrong, correct point not known; Mount Carmel TN of Nov. 29 1864 is between Columbia and Franklin, not east Tenn."
+L28c0f2926f,coords,,"needs_loc1: current geocode is wrong, correct point not known; Humboldt-district place geocoded in southern/central Calif."
+L455468ea1e,coords,,"needs_loc1: current geocode is wrong, correct point not known; Humboldt-district place geocoded in southern/central Calif."
+L5275407ca9,coords,,"needs_loc1: current geocode is wrong, correct point not known; Humboldt-district place geocoded in southern/central Calif."
+L75e49daece,coords,,"needs_loc1: current geocode is wrong, correct point not known; Humboldt-district place geocoded in southern/central Calif."
+La3694e3e1a,coords,,"needs_loc1: current geocode is wrong, correct point not known; Humboldt-district place geocoded in southern/central Calif."
+L4d54d11904,coords,,"needs_loc1: current geocode is wrong, correct point not known; Humboldt-district place geocoded in southern/central Calif."
+Lc8793b271f,coords,,"needs_loc1: current geocode is wrong, correct point not known; Humboldt-district place geocoded in southern/central Calif."
+L182b977fa9,coords,,"needs_loc1: current geocode is wrong, correct point not known; Humboldt-district place geocoded in southern/central Calif."
+L1138aded35,coords,,"needs_loc1: current geocode is wrong, correct point not known; Humboldt-district place geocoded in southern/central Calif."
+Lf829a7db1b,state,MS,"Robinson's Mills near Livingston, Oct. 17 1863: DYER2:p643 lists it in the Mississippi chronology with Brownsville, Canton Road, Satartia (Canton expedition); not TN. TN copy is geocoded in east TN, so the route jumps"
+L76124e5459,state,MS,"Quinn and Jackson's Mill(s), Coldwater/Tallahatchie River, Oct.-Nov. 1863 (DYER2:p642, p644; DYER3:p87,p152): Mississippi; TN geocode near Bristol makes the route jump"
+L15a3e80916,state,MS,"Louisville Road near Clinton and Brownsville, Oct. 18 1863 (DYER3:p471, Canton expedition from Vicksburg): Mississippi, not TN"
+La04eef6cf6,state,MS,"Raymond Road with Edwards Ferry, Champion's Hill, Bolton's Depot, Feb. 4 1864 (DYER3:p471, Meridian campaign): Mississippi, not TN"
+Lc94595f205,state,IA,"Sioux City (DYER3:p475, 6th Iowa Cavalry; Dyer writes 'Sioux City, Dakota'): the city is in Iowa; coordinates already at Sioux City, IA"
+La3759149d9,coords,35.757;-83.971,"needs_loc2: geocode is a different same-name place; Maryville, Blount Co. (Knoxville campaign)"
+L88c83ac79e,coords,36.70;-76.92,needs_loc2: geocode is a different same-name place; Blackwater River near Franklin/Zuni
+L8a701d7c58,coords,37.32;-77.22,"needs_loc2: geocode is a different same-name place; Harrison's Landing, James River"
+Le0974dbff3,coords,35.087;-84.035,"needs_loc2: geocode is a different same-name place; Murphy, Cherokee Co."
+L093b2a8650,coords,38.84;-77.75,"needs_loc2: geocode is a different same-name place; White Plains, Fauquier Co."
+Lbf7390efef,coords,38.68;-78.68,"needs_loc2: geocode is a different same-name place; Rude's Hill, Shenandoah Co."
+Lb4dc07985e,coords,38.25;-77.40,"needs_loc2: geocode is a different same-name place; Bernard House, Fredericksburg"
+L82e782d138,coords,37.0;-76.6,"needs_loc2: geocode is a different same-name place; Day's Point, James River (geocode was in the Ohio panhandle)"
+Le2ab52d8b2,coords,,"needs_loc2: current geocode is outside the state, correct point not known; Independence Hill, Prince William Co.; geocode is in W. Va."
+L14b32b9f2a,coords,,"needs_loc2: current geocode is outside the state, correct point not known; Limestone Ridge; geocode is outside Va."
+L53624e744d,coords,,"needs_loc2: current geocode is outside the state, correct point not known; Hagans', near Hanover C.H. (DYER2:p905); geocode is in W. Va."

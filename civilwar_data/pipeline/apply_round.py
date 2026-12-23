@@ -15,7 +15,9 @@ KEYS = {'record_splits': ['local_id'], 'event_merges': ['event_id'], 'event_fixe
         'person_merges': ['person_id'], 'command_merges': ['command_id'], 'vessel_merges': ['vessel_id'], 'opp_merges': ['opp_force_id'],
         'service_fixes': ['row_id', 'field'], 'loss_fixes': ['row_id', 'field'], 'naval_fixes': ['naval_event_id', 'field'],
         'cc_fixes': ['person_id', 'date_from', 'date_to', 'raw_command'], 'event_splits': ['event_id'], 'unit_fixes': ['unit_id', 'field'], 'opp_fixes': ['opp_force_id', 'field'],
-        'participant_fixes': ['event_id', 'unit_id', 'field'], 'attachment_fixes': ['unit_id', 'command_path_raw', 'date_from', 'date_to', 'field']}
+        'participant_fixes': ['event_id', 'unit_id', 'field'], 'attachment_fixes': ['unit_id', 'command_path_raw', 'date_from', 'date_to', 'field'],
+        'person_fixes': ['person_id', 'field'], 'person_splits': ['person_id', 'match'], 'vessel_fixes': ['vessel_id', 'field'],
+        'commander_fixes': ['person_id', 'command_id', 'date_from', 'date_to', 'field']}
 for kind, key in KEYS.items():
     files = sorted(glob.glob(os.path.join(RD, kind + '*.csv')))
     if not files: continue

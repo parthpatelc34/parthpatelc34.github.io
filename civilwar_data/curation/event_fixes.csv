@@ -3512,3 +3512,7 @@ E9b571b7df9,name,"Skirmish in Southwestern Missouri, Mo.","index p299 'Southwest
 E9b571b7df9,state,MO,Missouri
 Ee0574a1cf9,date_start,1865-03-29,"index p269 says 'May 29, 1865' but the Part II chronology reads 'March 29 Skirmish, Quaker Road'"
 Ee0574a1cf9,date_end,1865-03-29,same as date_start
+E20be1b75ec,union_killed,,"union figures 28/85/228/341 are the Meridian expedition's (DYER2:p645-646, loss row fcb4a0ae3531, relinked to Eec6924b559 by loss_fixes_loss2); the Grand Gulf entry has no loss line"
+E20be1b75ec,union_wounded,,"union figures 28/85/228/341 are the Meridian expedition's (DYER2:p645-646, loss row fcb4a0ae3531, relinked to Eec6924b559 by loss_fixes_loss2); the Grand Gulf entry has no loss line"
+E20be1b75ec,union_captured_missing,,"union figures 28/85/228/341 are the Meridian expedition's (DYER2:p645-646, loss row fcb4a0ae3531, relinked to Eec6924b559 by loss_fixes_loss2); the Grand Gulf entry has no loss line"
+E20be1b75ec,union_aggregate,,"union figures 28/85/228/341 are the Meridian expedition's (DYER2:p645-646, loss row fcb4a0ae3531, relinked to Eec6924b559 by loss_fixes_loss2); the Grand Gulf entry has no loss line"

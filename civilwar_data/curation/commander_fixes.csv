@@ -1,0 +1,9 @@
+person_id,command_id,date_from,date_to,field,value,reason
+P3de3156c7d,,1863-07,1863-08,drop,1,"'2nd Brigade, Kimball's Division, District of Eastern Arkansas' (DYER3:p1429): Kimball led the division (already held as C749f595ab0 1863-07..08), not the 2nd Brigade"
+P31422990b1,,1863-02,1863-06,drop,1,"'Crook's Brigade, Baird's Division, Army of Kentucky' (DYER3:p1447): Baird led the division (already held as C745495542a 1863-02..06), not Crook's Brigade"
+Pae053dd772,,1864-12,1865-06,date_from,1862-12,"Sherman's Yazoo Exp (DYER1:p348) ran Dec 1862-Jan 1863, not 1864-65"
+Pae053dd772,,1864-12,1865-06,date_to,1863-01,Sherman's Yazoo Exp ran Dec 1862-Jan 1863
+Pae053dd772,,1864-12,1865-06,command_id,C5c519593c5,Sherman's Yazoo Expedition command
+Pae053dd772,,1864-12,1865-02,date_from,1862-12,"Sherman's Yazoo Exp (DYER1:p349) ran Dec 1862-Jan 1863, not 1864-65"
+Pae053dd772,,1864-12,1865-02,date_to,1863-01,Sherman's Yazoo Exp ran Dec 1862-Jan 1863
+Pae053dd772,,1864-12,1865-02,command_id,C5c519593c5,Sherman's Yazoo Expedition command

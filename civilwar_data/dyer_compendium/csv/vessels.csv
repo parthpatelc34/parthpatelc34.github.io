@@ -32,7 +32,7 @@ V6c5dce9ff0,Sebago,USA,USN,steamer,DYER2:p362
 V7a2659e4db,DeKalb,USA,USN,gunboat,DYER2:p397;DYER2:p398;DYER2:p629;DYER2:p631;DYER2:p640
 V8a4d04af33,Chillicothe,USA,USN,gunboat,DYER2:p398;DYER2:p567;DYER2:p574;DYER2:p629
 V333f9c3034,Cricket,USA,USN,gunboat,DYER2:p400;DYER2:p566;DYER2:p567;DYER2:p571;DYER3:p272
-V10de0b80f6,Marmora,USA,USN,gunboat,DYER2:p400
+V10de0b80f6,Marmora,USA,USN,gunboat,DYER2:p400;DYER2:p627
 V2d088e1f1e,Queen City,USA,USN,steamer,DYER2:p410
 V099d17f439,Miller,USA,other,steamer,DYER2:p412
 V661c734fd2,J. D. Perry,USA,other,steamer,DYER2:p414
@@ -116,7 +116,6 @@ V7deae81ccb,Victory,CSA,merchant,sloop,DYER2:p587;DYER3:p314
 V7d4683787c,Arkansas,CSA,CSN,ironclad ram,DYER2:p622
 V1b036d308b,Mist,USA,merchant,steamer,DYER2:p610;DYER2:p643
 V1478720a42,Half Moon,USA,merchant,steamer,DYER2:p626
-Vddb710167e,Marmosa,USA,USN,gunboat,DYER2:p627
 V6a5c58421e,Cairo,USA,USN,gunboat,DYER2:p627;DYER2:p817
 Va8e82fef4e,A. W. Baker,CSA,other,steamer,DYER2:p628
 Vf9ce4a8a55,Moro,CSA,other,steamer,DYER2:p628
@@ -238,7 +237,6 @@ V73e42ef0c1,Coeur de Lion,USA,USN,gunboat,DYER2:p973
 V2c91ca9704,Currituck,USA,USN,gunboat,DYER2:p973
 V66014e7093,Jacob Bell,USA,USN,gunboat,DYER2:p973
 V597c182bbe,Mahaska,USA,USN,gunboat,DYER2:p976
-Ve7650fd359,Morris,USA,USN,gunboat,DYER2:p978
 V56752b9b35,West End,USA,USN,gunboat,DYER2:p979;DYER3:p1259
 Ve5499d21fd,Mount Washington,USA,USN,gunboat,DYER2:p979
 Vc7146e9518,Stepping Stones,USA,USN,gunboat,DYER2:p979
@@ -252,19 +250,19 @@ V22222e9b3d,General Jessup,USA,US_Army,gunboat,DYER2:p1008;DYER2:p1012
 Vcdf14bc631,Smith Briggs,USA,US_Army,gunboat,DYER2:p1008;DYER2:p1009;DYER3:p1259
 Vc2ed94bcbc,Flora Temple,USA,US_Army,gunboat,DYER2:p1008
 Vef8a34ab1d,S. L. Brewster,USA,US_Army,gunboat,DYER2:p1008;DYER2:p1012
-Ve6f4a01e79,Commodore Morris,USA,USN,gunboat,DYER2:p1008
+Ve6f4a01e79,Commodore Morris,USA,USN,gunboat,DYER2:p1008;DYER2:p978
 V5cb4c9c742,Reno,USA,US_Army,gunboat,DYER2:p1012
 V94e9c2a2d7,Dawn,USA,USN,gunboat,DYER2:p1026
 V9494119c5d,Parke,USA,USN,gunboat,DYER2:p1044
 Vaaca784cad,Levi,USA,other,steamer,DYER2:p1112;DYER2:p302
 V772caddcb7,J. R. Williams,USA,other,steamer,DYER2:p1137
-Ve7b7250ad0,USS Kearsarge,USA,USN,sloop-of-war,DYER2:p1147
-V23e90f0ce3,CSS Alabama,CSA,CSN,commerce raider,DYER2:p1147
+Ve7b7250ad0,Kearsarge,USA,USN,sloop-of-war,DYER2:p1147
+V23e90f0ce3,Alabama,CSA,CSN,commerce raider,DYER2:p1147
 V308568ae74,C. E. Hillman,OTHER,merchant,steamer,DYER3:p116
 V9155f10370,J. D. Perry,OTHER,merchant,steamer,DYER3:p116
 V7e0b82c8b2,Horizon,USA,US_Army,transport,DYER3:p135
-Vf2fe5e1286,U.S.S. Rattler,USA,USN,gunboat,DYER3:p272
-V1bc8bd936c,U.S.S. General Bragg,USA,USN,gunboat,DYER3:p272
+Vf2fe5e1286,Rattler,USA,USN,gunboat,DYER3:p272
+V1bc8bd936c,General Bragg,USA,USN,gunboat,DYER3:p272
 Vf4aa9f514a,Baltic,USA,US_Army,steamer,DYER3:p255;DYER3:p757
 V97cd7578b9,Constitution,USA,US_Army,steamer (transport),DYER3:p1881;DYER3:p331;DYER3:p45;DYER3:p646;DYER3:p705;DYER3:p742;DYER3:p748;DYER3:p764;DYER3:p817
 Vd85d454fa5,Eclipse,USA,US_Army,steamer (transport),DYER3:p338
@@ -296,7 +294,7 @@ V17edb24cdf,Niagara,USA,US_Army,steamer (transport),DYER3:p765
 Vd112450b76,Continental,USA,US_Army,steamer (transport),DYER3:p767
 V6daeb2ff0f,De Molay,USA,US_Army,steamer (transport),DYER3:p767
 V86a83ff076,Sparkling Sea,USA,US_Army,transport,DYER3:p1144
-Va874185b7e,Star of the South (transport),USA,US_Army,transport,DYER3:p1180
+Va874185b7e,Star of the South,USA,US_Army,transport,DYER3:p1180
 Vf15977ac4a,Darlington,USA,USN,steamer,DYER3:p1198
 V636c248673,Atlantic,USA,US_Army,steamer (transport),DYER3:p1276
 V4231d94ec1,Bombshell,USA,USN,gunboat,DYER3:p1611
@@ -306,4 +304,4 @@ Vfa569e9002,Winfield Scott,USA,US_Army,steamer (transport),DYER3:p1665
 V3117c81406,Wallace,USA,US_Army,steamer (transport),DYER3:p1823
 Vbcb4a2951d,Premier,USA,US_Army,steamer (transport),DYER3:p1832
 Vc534712971,Tamerlaine,USA,US_Army,steamer (transport),DYER3:p1832
-Vd75d7ed36d,"Steamer ""Suwahnee",USA,US_Army,steamer (transport),DYER3:p2050
+Vd75d7ed36d,Suwahnee,USA,US_Army,steamer (transport),DYER3:p2050

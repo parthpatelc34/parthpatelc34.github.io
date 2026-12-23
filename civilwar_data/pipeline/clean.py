@@ -115,6 +115,16 @@ Order of operations
     of the same type with an equal date_start (or, a date missing, equal normalized text); sources merged, Part III text kept.
     units.term / organized_* / mustered_* are not derived here: resolve.py fills them per run from the unit's own local records (first
     non-empty), so a record_split remainder loses the split-off values on the next resolve.py run.
+ Round 9 (see PIPELINE.md 5d):
+    location_fixes action coords (value 'lat;lon', or '' = known wrong, leave unmapped: method curated / curated_none), applied last
+    (R9); a location merge no longer carries the merged-away copy's geocode (B1).
+    person_fixes.csv (person_id,field,value,reason; name/side/branch/fate/ranks/variants) (B2c) and person_splits.csv
+    (person_id,match,into_person_id,new_name,reason; match role:<text> | cc:<command_id>|<date_from>|<date_to>) (B2d, after the
+    person and command merges).
+    commander_fixes.csv (person_id,command_id,date_from,date_to,field,value,reason; drop/command_id/person_id/date_from/date_to),
+    after cc_fixes; rows made identical merge.
+    naval_fixes fields date_start/date_end; vessel_fixes.csv (vessel_id,field,value,reason; name/side/service/vessel_type/drop) (B5);
+    event_fixes fields union_killed/union_wounded/union_captured_missing/union_aggregate, applied after D4b (R9).
 """
 import csv, json, os, re, sys, collections
 
@@ -333,6 +343,7 @@ LOC = {l['location_id']: l for l in T['locations']}
 lf = CR('location_fixes') or []
 lmap = build_uf([r for r in lf if r.get('action') == 'merge'], 'location_id', 'value', LOC, 'location_merge')
 ldrop = set()
+LCOORDS = {}   # round 9: location_id -> ('coords', 'lat;lon' or '')
 state_changed = set()
 for a, b in lmap.items():
     A, B = LOC[a], LOC[b]
@@ -356,6 +367,11 @@ for r in lf:
             L['variants'] = ujoin(L['variants'], L['name']); L['name'] = v; log('B.location_renamed')
     elif act == 'drop':
         ldrop.add(a); log('B.location_dropped')
+    elif act == 'coords':   # round 9: applied last (R9), after the C4 state-change geocode removal
+        if v and not re.fullmatch(r'-?\d{1,3}(\.\d+)?;-?\d{1,3}(\.\d+)?', v):
+            log('B.location_coords.bad_value'); sample('B.location_coords.bad_value', [a, v]); continue
+        LCOORDS[a] = (act, v)
+    else: log('B.location_fix.bad_action'); sample('B.location_fix.bad_action', [a, act])
 def lres(x):
     x = lmap.get(x, x)
     return '' if x in ldrop else x
@@ -374,9 +390,8 @@ if lmap or ldrop:
     for g in T['geocodes']:
         lid = g['location_id']
         if lid in ldrop: continue
-        if lid in lmap:
-            g = dict(g, location_id=lmap[lid])
-            if g['location_id'] in geo: continue
+        if lid in lmap:   # round 9: a merged-away copy's geocode is never carried over (the target keeps its own or stays pending)
+            log('B.location_merge.source_geocode_dropped'); continue
         geo.setdefault(g['location_id'], g)
     T['geocodes'] = list(geo.values())
     T['locations'] = [l for l in T['locations'] if l['location_id'] not in lmap and l['location_id'] not in ldrop]
@@ -471,6 +486,34 @@ if pmap:
     for r in T['crosswalk']:
         if r['table'] == 'person': r['canonical_id'] = pmap.get(r['canonical_id'], r['canonical_id'])
 
+# ---- B2c (round 9) person_fixes.csv: person_id,field,value,reason  field: name (old name -> variants) | side | branch | fate |
+# ranks | variants (full ';'-joined list). Applied after person_merges; an id merged away is followed to its survivor.
+PERSON_FIELDS = {'name', 'side', 'branch', 'fate', 'ranks', 'variants'}
+for fx in CR('person_fixes') or []:
+    pid, f, v = (fx.get('person_id') or '').strip(), (fx.get('field') or '').strip(), (fx.get('value') or '').strip()
+    pid = pmap.get(pid, pid)
+    if pid not in PE or pid in pmap: log('B.person_fix.skipped_missing'); sample('B.person_fix.missing', pid); continue
+    if f not in PERSON_FIELDS: log('B.person_fix.bad_field'); sample('B.person_fix.bad_field', [pid, f]); continue
+    if f == 'name' and not v: log('B.person_fix.bad_value'); continue
+    P_ = PE[pid]
+    if P_.get(f, '') != v:
+        if f == 'name': P_['variants'] = ujoin(P_['variants'], P_['name'])
+        P_[f] = v; log(f'B.person_fix.{f}')
+
+# ---- B2d (round 9) person_splits.csv: person_id,match,into_person_id,new_name,reason ----
+# Moves some roles of a wrongly merged person to another person. match:
+#   role:<text>                          every persons.roles entry whose command_or_unit_raw is exactly <text>, and every
+#                                        command_commanders row of the person whose command_raw is exactly <text>;
+#   cc:<command_id>|<date_from>|<date_to> command_commanders rows of the person with that command_id (followed through command
+#                                        merges, '' allowed) and those dates ('*' = any).
+# into_person_id: an existing person (followed through person merges); or empty with new_name set: a new person
+# 'P' + sha1('split|<person_id>|<new_name>')[:10] (side/branch copied from the source), created once and reused.
+# Applied after person_merges (and command_merges, run just below, for the cc: form) and before the commander dedupes.
+# Idempotent: on a re-run nothing matches on the source any more; that is logged as already_applied.
+def _cc_match(r, cid, df, dt):
+    return cmap_get(r['command_id']) == cid and (df == '*' or r['date_from'] == df) and (dt == '*' or r['date_to'] == dt)
+PSPLITS = CR('person_splits') or []
+
 CO = {c['command_id']: c for c in T['commands']}
 cmap = build_uf(CR('command_merges'), 'command_id', 'into_command_id', CO, 'command_merge')
 for a, b in cmap.items():
@@ -482,10 +525,50 @@ if cmap:
     for r in T['crosswalk']:
         if r['table'] == 'command': r['canonical_id'] = cmap.get(r['canonical_id'], r['canonical_id'])
 
+def cmap_get(x): return cmap.get(x, x)
+for fx in PSPLITS:
+    pid, m = (fx.get('person_id') or '').strip(), (fx.get('match') or '').strip()
+    into, nn = (fx.get('into_person_id') or '').strip(), (fx.get('new_name') or '').strip()
+    pid = pmap.get(pid, pid)
+    if pid not in PE: log('B.person_split.skipped_missing'); sample('B.person_split.missing', [pid, m]); continue
+    if into:
+        into = pmap.get(into, into)
+        if into not in PE or into == pid: log('B.person_split.bad_target'); sample('B.person_split.bad_target', [pid, m, into]); continue
+    elif nn:
+        into = 'P' + _sha('split|' + pid + '|' + nn)[:10]
+        if into not in PE:
+            src = PE[pid]; np_ = {c: '' for c in HEAD['persons']}
+            np_.update(person_id=into, name=nn, side=src.get('side', ''), branch=src.get('branch', ''), roles='[]', variants=nn)
+            T['persons'].append(np_); PE[into] = np_; log('B.person_split.person_created')
+    else: log('B.person_split.bad_target'); continue
+    src, dst = PE[pid], PE[into]
+    if m.startswith('role:'):
+        txt = m[5:].strip()
+        try: roles = json.loads(src.get('roles') or '[]')
+        except Exception: roles = []
+        mv = [x for x in roles if isinstance(x, dict) and (x.get('command_or_unit_raw') or '').strip() == txt]
+        ccs = [r for r in T['command_commanders'] if r['person_id'] == pid and r['command_raw'].strip() == txt]
+    elif m.startswith('cc:') and m.count('|') == 2:
+        cid, df, dt = [y.strip() for y in m[3:].split('|')]
+        cid = cmap_get(cid); mv = []
+        ccs = [r for r in T['command_commanders'] if r['person_id'] == pid and _cc_match(r, cid, df, dt)]
+    else: log('B.person_split.bad_match'); sample('B.person_split.bad_match', [pid, m]); continue
+    if not mv and not ccs: log('B.person_split.already_applied_or_missing'); sample('B.person_split.nothing_matched', [pid, m]); continue
+    if mv:
+        src['roles'] = json.dumps([x for x in roles if x not in mv])
+        try: droles = json.loads(dst.get('roles') or '[]')
+        except Exception: droles = []
+        dst['roles'] = json.dumps(droles + [x for x in mv if x not in droles]); log('B.person_split.roles_moved', len(mv))
+    for r in ccs: r['person_id'] = into
+    if ccs: log('B.person_split.cc_rows_moved', len(ccs))
+    srcs = {x for r in ccs for x in split(r.get('sources'))}
+    if srcs: dst['sources'] = srcjoin(dst['sources'], ';'.join(sorted(srcs)))
+
 # ---- B3 event fixes ----
 CLASSES = {'combat', 'operation', 'movement', 'campaign', 'administrative'}
 CAMPS = {c['campaign_id'] for c in T['campaigns']}
 ISO = re.compile(r'^\d{4}(-\d{2}(-\d{2})?)?$')
+EV_LOSS_F = {'union_killed', 'union_wounded', 'union_captured_missing', 'union_aggregate'}; EV_LOSS_CUR = {}
 ef_drop = set(); camp_override = {}; CURATED_NAME = set(); CURATED_TYPE = set(); CUR_LOCS = {}
 if HEAD.get('events') is not None and 'state_inferred' not in HEAD['events']: HEAD['events'].append('state_inferred')
 for r in CR('event_fixes') or []:
@@ -512,6 +595,9 @@ for r in CR('event_fixes') or []:
         CUR_LOCS[eid] = ';'.join(dict.fromkeys(ls))
         if e['locations'] != CUR_LOCS[eid]: e['locations'] = CUR_LOCS[eid]; log('B.event_fix.locations')
         continue
+    if f in EV_LOSS_F:   # round 9: curated union loss figures, applied after D4b (R9) so the record-derived tuple does not replace them
+        if v and not re.fullmatch(r'\d+', v): log('B.event_fix.bad_value'); sample('B.event_fix.bad_value', [eid, f, v]); continue
+        EV_LOSS_CUR[(eid, f)] = v; continue
     if f not in ('name', 'event_type', 'event_class', 'state', 'date_start', 'date_end', 'union_units_raw'):   # round 8: union_units_raw
         log('B.event_fix.bad_field'); continue
     if f == 'name': CURATED_NAME.add(eid)
@@ -696,6 +782,26 @@ if vmap:
     for r in T['crosswalk']:
         if r['table'] == 'vessel' and r['canonical_id'] in vmap: r['canonical_id'] = vmap[r['canonical_id']]; log('B5.crosswalk_vessel_remapped')
 
+# round 9: vessel_fixes.csv: vessel_id,field,value,reason  field: name (old name kept nowhere: vessels have no variants column) |
+# side (CSA, USA, or another value already present) | service | vessel_type | drop (1 = row removed, naval_events lose the id).
+# Applied after vessel_merges; a merged-away id is followed to its survivor.
+vdrop = set()
+for fx in CR('vessel_fixes') or []:
+    vid, f, v = (fx.get('vessel_id') or '').strip(), (fx.get('field') or '').strip(), (fx.get('value') or '').strip()
+    vid = vmap.get(vid, vid)
+    if vid not in VE or vid in vmap: log('B5.vessel_fix.skipped_missing'); sample('B5.vessel_fix.missing', vid); continue
+    if f == 'drop':
+        if v in ('1', 'true', 'True', 'yes'): vdrop.add(vid); log('B5.vessel_fix.drop')
+        continue
+    if f not in ('name', 'side', 'service', 'vessel_type'): log('B5.vessel_fix.bad_field'); continue
+    if f == 'name' and not v: log('B5.vessel_fix.bad_value'); continue
+    if VE[vid].get(f, '') != v: VE[vid][f] = v; log(f'B5.vessel_fix.{f}')
+if vdrop:
+    T['vessels'] = [v for v in T['vessels'] if v['vessel_id'] not in vdrop]
+    for r in T['naval_events']:
+        nv = ';'.join(x for x in split(r['vessel_ids']) if x not in vdrop)
+        if nv != r['vessel_ids']: r['vessel_ids'] = nv; log('B5.vessel_drop.naval_vessel_removed')
+
 OPP = {o['opp_force_id']: o for o in T['opposing_forces']}
 omap = build_uf(CR('opp_merges'), 'opp_force_id', 'into_opp_force_id', OPP, 'opp_merge')
 for a, b in omap.items():
@@ -727,7 +833,8 @@ if ofx:
         if o.get(f, '') != v: o[f] = v; log(f'B5.opp_fixes.{f}')
     if odrop: T['opposing_forces'] = [o for o in T['opposing_forces'] if o['opp_force_id'] not in odrop]
 
-# naval_fixes.csv: naval_event_id,field,value,reason  field: drop | merge_into (value = naval_event_id) | event_id | action_type
+# naval_fixes.csv: naval_event_id,field,value,reason  field: drop | merge_into (value = naval_event_id) | event_id | action_type |
+# date_start / date_end (round 9; ISO or '')
 # A fix reaches every row carrying the id (one id was emitted for two rows).
 nf = CR('naval_fixes') or []
 if nf:
@@ -774,6 +881,10 @@ if nf:
             v = naval_type(v)
             for r in rs:
                 if r['action_type'] != v: r['action_type'] = v; log('B5.naval_fixes.action_type')
+        elif f in ('date_start', 'date_end'):   # round 9
+            if v and not ISO.match(v): log('B5.naval_fixes.bad_value'); sample('B5.naval_fixes.bad_value', [nid, f, v]); continue
+            for r in rs:
+                if r[f] != v: r[f] = v; log(f'B5.naval_fixes.{f}')
         else: log('B5.naval_fixes.bad_field')
     if ngone: T['naval_events'] = [r for r in T['naval_events'] if id(r) not in ngone]
 
@@ -2364,6 +2475,28 @@ for fx in CR('attachment_fixes') or []:
     for r in rs:
         if r.get(f, '') != v: r[f] = v; log(f'R8.attachment_fix.{f}')
 
+# ---- R9 (round 9), applied last ----
+# event_fixes union_* (kept through D4b): the event id followed through every later merge.
+for (eid, f), v in EV_LOSS_CUR.items():
+    y = eres(eid, persist=False)
+    if y in EV and EV[y].get(f, '') != v: EV[y][f] = v; log(f'R9.event_fix.{f}')
+# location_fixes coords / regeocode: 'coords' with 'lat;lon' writes a geocode row (method curated, confidence high); with an empty
+# value it writes an empty row (method curated_none) that geocode.py keeps, so the place stays unmapped instead of being re-guessed
+# (a plain re-geocode would repeat the same query and hit). After the C4 state-change removal, so it survives it.
+if LCOORDS:
+    GEO = {g['location_id']: g for g in T['geocodes']}
+    GH = HEAD.get('geocodes') or ['location_id', 'lat', 'lon', 'method', 'query', 'osm_display', 'confidence']
+    for a, (act, v) in LCOORDS.items():
+        a = lres(a)
+        if a not in LOC: log(f'R9.location_{act}.skipped_missing'); continue
+        lat, lon = v.split(';') if v else ('', '')
+        g = {c: '' for c in GH}; g.update(location_id=a, lat=lat, lon=lon, method='curated' if v else 'curated_none', confidence='high' if v else '')
+        if a in GEO:
+            if all(GEO[a].get(c, '') == g[c] for c in ('lat', 'lon', 'method')): continue
+            GEO[a].clear(); GEO[a].update(g)
+        else: T['geocodes'].append(g); GEO[a] = g
+        log('R9.location_coords_set' if v else 'R9.location_coords_cleared')
+
 ids = {'event': set(EV), 'dropped': set(DROP), 'unit': {u['unit_id'] for u in T['units']}, 'location': {l['location_id'] for l in T['locations']},
        'person': {p['person_id'] for p in T['persons']}, 'command': {c['command_id'] for c in T['commands']},
        'campaign': {c['campaign_id'] for c in T['campaigns']}}
@@ -2384,6 +2517,55 @@ for r in T['command_commanders']:
         k = (r.get('person_id', ''), r.get('date_from', ''), r.get('date_to', ''), r.get('command_raw', ''))
         if k in ccf and ccf[k] in ids['command']: r['command_id'] = ccf[k]; n_cc += 1
 LOG['cc_fixes_applied'] = n_cc
+# round 9: commander_fixes.csv  person_id,command_id,date_from,date_to,field,value,reason
+#   key = the row's values after every merge/split above (person and command ids followed through merges; command_id '' for an
+#   unlinked row); field: drop (=1) | command_id (re-target; '' unlinks) | person_id (re-target to an existing person) |
+#   date_from | date_to (ISO 18xx or ''). All fixes sharing one key are applied together to every row carrying it, so a row can
+#   get new dates and a command in one step. Afterwards rows that became identical (command, person, dates, and command_raw when
+#   unlinked) merge, sources/chunk joined. Idempotent: on a re-run the original key no longer matches; if a row carries the fixed
+#   values the group is logged as already applied.
+CCF = collections.OrderedDict()
+for fx in CR('commander_fixes') or []:
+    k = tuple((fx.get(c) or '').strip() for c in ('person_id', 'command_id', 'date_from', 'date_to'))
+    k = (pmap.get(k[0], k[0]), cmap.get(k[1], k[1]), k[2], k[3])
+    f, v = (fx.get('field') or '').strip(), (fx.get('value') or '').strip()
+    if f not in ('drop', 'command_id', 'person_id', 'date_from', 'date_to'): log('R9.commander_fix.bad_field'); continue
+    if f == 'command_id': v = cmap.get(v, v)
+    if f == 'person_id': v = pmap.get(v, v)
+    if (f == 'command_id' and v and v not in ids['command']) or (f == 'person_id' and v not in ids['person']) \
+            or (f in ('date_from', 'date_to') and v and not re.fullmatch(r'18\d\d(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?', v)):
+        log('R9.commander_fix.bad_value'); sample('R9.commander_fix.bad_value', [list(k), f, v]); continue
+    CCF.setdefault(k, {})[f] = v
+cc_touched = []
+for k, ch in CCF.items():
+    rs = [r for r in T['command_commanders'] if (r['person_id'], r['command_id'], r['date_from'], r['date_to']) == k]
+    if not rs:
+        if ch.get('drop') in ('1', 'true', 'True', 'yes'): log('R9.commander_fix.already_applied_or_missing'); continue
+        k2 = (ch.get('person_id', k[0]), ch.get('command_id', k[1]), ch.get('date_from', k[2]), ch.get('date_to', k[3]))
+        done = k2 != k and any((r['person_id'], r['command_id'], r['date_from'], r['date_to']) == k2 for r in T['command_commanders'])
+        log('R9.commander_fix.already_applied' if done else 'R9.commander_fix.skipped_missing')
+        if not done: sample('R9.commander_fix.missing', list(k))
+        continue
+    if ch.get('drop') in ('1', 'true', 'True', 'yes'):
+        gone_ = {id(r) for r in rs}; T['command_commanders'] = [r for r in T['command_commanders'] if id(r) not in gone_]
+        log('R9.commander_fix.drop', len(rs)); continue
+    for r in rs:
+        for f, v in ch.items():
+            if f != 'drop' and r[f] != v: r[f] = v; log(f'R9.commander_fix.{f}')
+        cc_touched.append(r)
+if cc_touched:
+    def _cck(r): return (r['command_id'], r['person_id'], r['date_from'], r['date_to'], '' if r['command_id'] else ckey(r['command_raw']))
+    hot = {_cck(r) for r in cc_touched}; seen_ = {}; dead_ = set()
+    for r in T['command_commanders']:
+        kk = _cck(r)
+        if kk not in hot: continue
+        q = seen_.get(kk)
+        if q is None: seen_[kk] = r; continue
+        q['sources'] = srcjoin(q['sources'], r['sources']); q['chunk'] = srcjoin(q['chunk'], r['chunk'])
+        for c in ('rank', 'command_raw', 'name_raw'):
+            if not q.get(c) and r.get(c): q[c] = r[c]
+        dead_.add(id(r)); log('R9.commander_fix.identical_rows_merged')
+    T['command_commanders'] = [r for r in T['command_commanders'] if id(r) not in dead_]
 fkr = {}
 for t, c, p, multi in FK:
     vals = [x for r in T[t] for x in (split(r.get(c)) if multi else [r.get(c, '')]) if x]
