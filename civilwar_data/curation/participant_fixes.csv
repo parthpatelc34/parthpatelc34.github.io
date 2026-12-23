@@ -1,2 +1,31 @@
 event_id,unit_id,field,value,reason
 E80471e7061,U73fa2c43f0,drop,1,"spot 225: 1st NY Cav records Lexington June 13 (DYER3 p1050), not the June 11 action; DYER2 June 11 entry lists no New York unit"
+Ec9b5282820,U6c0b8cad3b,drop,1,"Siege of Vicksburg: Part II (DYER2 p634-35 roster) lists COLORED TROOPS 1st Arkansas, 8th-13th Louisiana and 1st/3d Miss. (African Descent) regiments, not the U.S.C.T. of the same number; 1st USCT was raised in D.C. June 1863"
+Ec9b5282820,Ub31c518d1b,drop,1,"Siege of Vicksburg: Part II roster names 3d Mississippi (A.D.) Infantry (later 53rd USCT), not 3rd USCT (Pa.-raised Aug 1863, DYER3 p2039)"
+Ec9b5282820,U88ce7c86d2,drop,1,Siege of Vicksburg: Part II roster names 8th Louisiana (A.D.) Infantry (later 47th USCT); 8th USCT organized at Camp William Penn Sept 1863
+Ec9b5282820,Ubb9c596959,drop,1,Siege of Vicksburg: Part II roster names 9th Louisiana (A.D.) Infantry; 9th USCT organized in Maryland Nov 1863
+Ec9b5282820,U5a549f769d,drop,1,Siege of Vicksburg: Part II roster names 10th Louisiana (A.D.) Infantry; 10th USCT organized in Virginia Nov 1863
+Ec9b5282820,Ud9c1a355b7,drop,1,Siege of Vicksburg: Part II roster names 11th Louisiana (A.D.) Infantry; 11th USCT (Old) organized at Fort Smith Dec 1863
+Ec9b5282820,U7673c7cb23,drop,1,Siege of Vicksburg: Part II roster names 13th Louisiana (A.D.) Infantry; 13th USCT organized at Nashville Nov 1863
+Edfe9eb7f90,Ue608f228ff,drop,1,"DYER2 p644: MISSISSIPPI--1st Colored Cavalry (1st Miss. Cav. A.D., later 3rd USCC), not 1st USCC (raised in Virginia Dec 1863)"
+Ea0a7d35233,Ue608f228ff,drop,1,"DYER2: MISSISSIPPI--1st Colored Cavalry (later 3rd USCC), not 1st USCC (Va.)"
+E159b172538,Ue608f228ff,drop,1,"DYER2: MISSISSIPPI--1st Colored Cavalry (later 3rd USCC), not 1st USCC (Va.)"
+E0fae91303a,Ue608f228ff,drop,1,"DYER2: MISSISSIPPI--1st Colored Cavalry (later 3rd USCC), not 1st USCC (Va.)"
+E70a9f18bef,Ue608f228ff,drop,1,"DYER2: MISSISSIPPI--1st Colored Cavalry (later 3rd USCC), not 1st USCC (Va.)"
+Ea342f6c1ce,Ue608f228ff,drop,1,"DYER2: MISSISSIPPI--1st Colored Cavalry (later 3rd USCC), not 1st USCC (Va.)"
+E438e80a949,U651ed79dc1,drop,1,"DYER2 p641: MISSISSIPPI--1st Colored Heavy Arty. (later 5th USCHA), not 1st USCHA (Knoxville, Tenn.)"
+E52a11accf9,U255b6729ca,drop,1,"DYER2 p629 (chunk DYER2_017 l.227): LOUISIANA--2d Colored Infantry (2nd Native Guard), not 2nd USCT (organized at Arlington June 1863)"
+Eabe0284451,U255b6729ca,drop,1,"DYER2 p636 (DYER2_017 l.540): ARKANSAS--2d Colored Infantry, not 2nd USCT"
+Ece85b3a2c4,U255b6729ca,drop,1,"DYER2: MISSISSIPPI--2d Colored Infantry (later 52nd USCT), not 2nd USCT (in Florida Feb 1864)"
+E024d44ff4e,Ub31c518d1b,drop,1,"DYER2: MISSISSIPPI--3d Colored Infantry (3rd Miss. A.D., later 53rd USCT), not 3rd USCT (Pa.-raised, in Florida)"
+E4bca0fe3a5,U0d97a41af3,drop,1,"DYER2 (DYER2_017 l.916): MISSISSIPPI--6th Colored Infantry (later 58th USCT), not 6th USCT (Pa.-raised, in Virginia)"
+Ef5b337d2f5,U88ce7c86d2,drop,1,"DYER2: LOUISIANA--8th Colored Infantry (8th La. A.D., later 47th USCT), not 8th USCT (Pa.-raised, Olustee Fla. Feb 1864)"
+Ea0a7d35233,U88ce7c86d2,drop,1,"DYER2: LOUISIANA--8th Colored Infantry (later 47th USCT), not 8th USCT"
+Eb0dbafed3c,U88ce7c86d2,drop,1,"DYER2: LOUISIANA--8th Colored Infantry (later 47th USCT), not 8th USCT"
+E159b172538,U88ce7c86d2,drop,1,"DYER2: LOUISIANA--8th Colored Infantry (later 47th USCT), not 8th USCT"
+E0fae91303a,U88ce7c86d2,drop,1,"DYER2: LOUISIANA--8th Colored Infantry (later 47th USCT), not 8th USCT"
+Ea342f6c1ce,U88ce7c86d2,drop,1,"DYER2: LOUISIANA--8th Colored Infantry (later 47th USCT), not 8th USCT"
+E20be1b75ec,Ud9c1a355b7,drop,1,"Grand Gulf exp. Feb 1864: Part II roster names LOUISIANA--11th Colored Infantry (later 49th USCT), not 11th USCT (Old) at Fort Smith, Ark. (DYER3 p2045)"
+E20be1b75ec,U66fa34c94d,drop,1,"Grand Gulf exp. Feb 1864: Part II roster names LOUISIANA--12th Colored Infantry, not 12th USCT (Tennessee)"
+E6efa55a65e,U144d7c95fc,drop,1,"Antietam DYER2 ""UNITED STATES--1st Engineers"" is the regular Engineer Battalion (U2a6dd09311 has Antietam from DYER3 p1998); 1st U.S. Veteran Volunteer Engineers organized July 8 1864 (DYER3 p2022)"
+Ef2172cfa29,U6af3bd69d2,drop,1,"April 1864 ""UNITED STATES--Cavalry (Detachment)"" row also on Uf147848f66 (same event, same page p594); it does not belong to the Nov 1861 ""2 Squadrons Cavalry"" record"

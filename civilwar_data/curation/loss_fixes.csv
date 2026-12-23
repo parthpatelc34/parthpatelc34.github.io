@@ -289,3 +289,8 @@ cfc12d0c8b34,officers_killed,0,DYER3:p1005: the 5 officers died of disease
 cfc12d0c8b34,enlisted_killed,0,DYER3:p1005: the 216 enlisted died of disease
 1315b84918da,disease,203,"DYER3:p267 ""and Officers and 200 Enlisted men by disease"": officer digit dropped; total 233 - killed 30 = 203 (inferred_from_total)"
 85429e98dab3,disease,154,"DYER3:p285 ""and Officer and 153 Enlisted"": 1 officer dropped; total 234 - killed 80 = 154 (inferred_from_total)"
+ff473bd5abe4,drop,1,"Bridges' Battery record repeats the 19th Ill. Infantry history; 'killing and wounding 129 of the Regiment' (Beaver Creek bridge accident Sept 17 1861, DYER3 p140) is the 19th Infantry's loss, already held as 960ce63cc124 (DYER3 p167)"
+e84e23df3a16,unit_id,U58814c46cb,50-killed list line printed '30th Iowa 1 64 65' between 33rd and 39th Iowa (DYER1:p129); the real 30th Iowa line (8/65/73) is separate; 1 officer + 64 men = 36th Iowa total (DYER3 loss 15c98c2cf7f1)
+c08409307fea,drop,1,"duplicate of event_losses 5ca65c4a8227: same raw text 'out of 70 Officers and men but 10 escaped unhurt' (Sultana, DYER3:p338) and same event, filed as kind 'other'"
+5e742225785c,unit_id,Ufbff15cd2b,"'17th New York 2 51 53' (DYER1:p135) matches the 17th Veteran's Part III losses exactly (2 officers, 51 enlisted killed; DYER3:p1172), not the original 17th (5+32=37, DYER3:p1171)"
+f356a93495c7,drop,1,"120th NY Part III loss sentence (DYER3:p1280) attached to the Unidentified unit; duplicate of fe452e1aa9c1 already on 120th NY (same 11+140, total 333). Row id changes if record_splits_ny moves DYER3_038-U33: re-target"

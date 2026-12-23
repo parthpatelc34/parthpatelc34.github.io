@@ -474,3 +474,35 @@ Ua824cd7a3d,state,DT,"Dakota Territory unit, state blank"
 U0a5c5befa6,state,MS,"2nd Mississippi Artillery (African Descent): Mississippi state AD unit, state blank"
 Uf5e358d7b7,drop,1,"text-gap fragment of DYER3:p716 1st Battalion Massachusetts Infantry component company; no references, no information"
 U5a307eb602,drop,1,"phantom unit from passing mention ""with 15th Kansas"" at DYER3:p533; no references"
+Ud92bbc4bac,designation,8th Indiana Cavalry (39th Regiment),"DYER3:p324: '8th REGIMENT CAVALRY. Organized at Indianapolis, Ind., as 39th Regiment Infantry'; the 69th Indiana is a separate infantry regiment (U5f2608223a)"
+Ue5c5e73d28,drop,1,"placeholder 'Unidentified' unit; its only record (loss e84e23df3a16, '30th Iowa 1 64 65', DYER1:p129) is the 36th Iowa (1 officer + 64 men killed per DYER3 total) and is re-targeted in loss_fixes"
+U5b1f171b75,drop,1,not a unit: '1st Regiment Light Artillery' only appears in the note that the 64th Indiana was intended for it but never completed (DYER3:p419); Indiana batteries were independent; no records
+Ub5065ebb3d,drop,1,"no 28th Indiana Infantry existed (28th Regiment = 1st Indiana Cavalry, in Arkansas June 1864); only record is a Part II misprint 'INDIANA--28th Infantry' at Burnt Hickory June 13 1864 (DYER2:p471)"
+Ud17dda1f26,drop,1,"no 45th Indiana Infantry existed (45th Regiment = 3rd Indiana Cavalry, listed separately in the same troop line); only record is the March to the Sea list misprint (DYER2:p492)"
+U0c4d312793,drop,1,"no 3rd Indiana Infantry in the Civil War; only record is 'INDIANA--3d and 8th Infantry' at Sweetwater/Noyes Creek Oct 2-3 1864 (DYER2:p490), a misprint (8th Ind. Infy was in the Shenandoah then; 3rd/8th Indiana Cavalry were in Georgia)"
+Ub4eae8186d,drop,1,"no 121st Indiana Infantry (121st Regiment = 9th Indiana Cavalry, org. Dec 1863, in Tennessee); only record is 'INDIANA--6th Cavalry; 121st and 128th Infantry' at Allatoona Pass June 1-2 1864 (DYER2:p468), a misprint"
+U8ae8b50094,drop,1,"'Section Arty.' with no parent named (DYER2 p562 Jackson's Cross Roads June 20 1863, after 'RHODE ISLAND--2d Cavalry (Detachment);'); unidentifiable artillery section, not a unit; its only link is that one participation"
+Ue225e0e9a7,type_detail,,"type_detail 'Number assigned to a cavalry regiment (cross-reference only)' is a leftover from the merged 16th-Volunteers cross-reference stub, not a property of the regiment"
+Ua71fc9ac8e,type_detail,,same leftover from the merged 32nd-Volunteers cross-reference stub
+Uf8c9575a3f,drop,1,"phantom: Michigan had no 31st Infantry; DYER2 p832 Murfreesboro-Columbia expedition list lost its OHIO-- heading ('MICHIGAN--4th Cavalry; Battery D...; , 14th, 17th, 31st, 35th and 38th Infantry' = Ohio regiments of the 14th Corps)"
+U3fcf57d505,drop,1,phantom: Michigan had no 35th Infantry; same DYER2 p832 lost OHIO heading
+U17f10e50ce,drop,1,phantom: Michigan had no 38th Infantry; same DYER2 p832 lost OHIO heading
+U6d405f1098,designation,Bishop's Cavalry Battalion (Missouri),stray comma; DYER1:p409 BISHOP'S CAVALRY BATTALION
+U53622af642,designation,Phelps' Independent Regiment Infantry (Missouri),apostrophe misplaced; Col. Phelps (DYER1:p1566 'Phelps' Mo. Regt')
+U31263f4d69,designation,Greene County Home Guard Company Infantry (Missouri),DYER1:p429 GREENE COUNTY COMPANY HOME GUARD INFANTRY
+U51a26948b8,type_detail,Home Guard,"Home Guard battalion (DYER3:p973), type_detail missing"
+Ub6f60b2afa,type_detail,Home Guard,"Gentry County Home Guard Regiment (DYER1:p429), type_detail missing"
+Uc872af9f4f,type_detail,Home Guard,"Caldwell County Home Guard Company (DYER3:p972), type_detail missing"
+U118157a170,drop,1,"'Furloughed Soldiers' at Centralia massacre (DYER2:p721) - individuals on furlough, not an organization"
+Ub6c943e8be,drop,1,"'Train Guard' (DYER2:p723) - unidentified guard detail, no parent unit"
+Ua691107a0f,drop,1,'Detachment of Recruits' (DYER2:p696) - no parent unit
+U9953309023,drop,1,"'KENTUCKY--Recruits' at Barboursville (DYER2:p517) - unorganized recruits, not a unit"
+U38def03a35,drop,1,"'Unidentified (probably 13th NY Cavalry)' is a fusion of lost-heading fragments; after record_splits_ny moves the 34th, 120th, 125th NY and 13th Cav records, only DYER1:p703 '3gth New York Infy.' and DYER2:p982 'Battery 1st Light Arty.' remain, neither identifiable"
+U49ab6fe688,arm,cavalry,"Union Light Guard (Lincoln's mounted body guard) is listed among Ohio cavalry, DYER1:p498"
+U82fd763511,drop,1,"'Exchanged prisoners' in Holmes County troop line (DYER2:p1146) is a description, not an organization"
+Ub50d05c83d,drop,1,"'Militia, convalescents and miscellaneous Detachments' at Camp Dennison (DYER2:p1146) is a grab-bag description, not a unit; Ohio Militia U361c2cf7a1 kept"
+U97b8794bff,drop,1,"'Pennsylvania Reserve Corps' is a division-level command (passing mention in 190th/191st headings, DYER3:p1753), not a unit; no service, attachments or losses"
+U1cf580592b,arm,infantry,"86th REGIMENT INFANTRY (DYER1:p556, DYER3:p1699), failed to complete organization; arm was 'other'"
+U724b053c2a,drop,1,"a command, not a unit: Kilpatrick's Dismounted Cavalry Brigade at Monroe's Cross Roads (DYER2:p774); only 1 service row"
+U31f243a851,arm,colored_infantry,"7th Louisiana Infantry (African Descent), New Orleans Jul 10-Aug 6 1863 (DYER1:p368): colored unit with arm infantry"
+U6e812601bc,drop,1,"not a unit: ""Unidentified (probably Battery D, 1st U.S. Artillery)"" aggregates a state 1st Light Arty. battery list (DYER2 p622), 1864 Va. rows (p1036-61) and a VRC consolidation note (DYER3 p2092); no single organization"

@@ -1068,6 +1068,223 @@ a37872d6bd26,location_ids,L2d7e2fda6b,"spot 181: ""Occupation of Middle Tennesse
 b3029d82e735,event_id,,"spot 225: 1st NY Cav ""Lexington June 13"" (DYER3 p1050) is not the June 11 Lexington action, which does not list the regiment"
 d0b360680858,date_start,1861-12-17,"spot 239: the Dec. 17-20, 1861 operations (Part II lists PENNSYLVANIA--29th Infantry); the printed date is lost in an OCR gap"
 d0b360680858,date_end,1861-12-20,spot 239: see date_start
-718d0da5b02c,event_id,E4079937f95,"Aug 16-Sept 22 Passage of Cumberland Mountains and Chickamauga Campaign (text OCR-garbled with McMinnville duty); DYER3 p430"
+718d0da5b02c,event_id,E4079937f95,Aug 16-Sept 22 Passage of Cumberland Mountains and Chickamauga Campaign (text OCR-garbled with McMinnville duty); DYER3 p430
 d1664f3b9589,event_id,E4079937f95,"Chickamauga (Ga.) Campaign Aug 16-Sept 22 is the campaign, not the Sept 19-20 battle; DYER3 p1946"
 bbae3ee6c6cc,drop,1,"undated duplicate of f136cb4015cc (same text, Occupation of Chattanooga Sept 9); DYER3 p397"
+33bd89ed8a28,drop,1,"Barker's Dragoons m/o Sept 1861; DYER2 p949 'Barker's Dragoons' near Williamsburg May 4 1862 is McClellan's Dragoons (Capt. Barker), which already has this event (678b790b4215)"
+357d5c7626e4,drop,1,"Barker's Dragoons m/o Sept 1861; DYER2 p952 'Chicago Dragoons' Hanover C.H. May 26 1862 = McClellan's Dragoons, already has row 945c5471a5ea"
+1f0c770b5f26,drop,1,"Barker's Dragoons m/o Sept 1861; DYER2 p960 Malvern Hill July 1 1862 = McClellan's Dragoons, already has row 3810b129b6b1"
+86ca55ebe36e,drop,1,"DYER1 p707 'McClellan, Ills. Dragoons ... Transferred to 12th Ills. Cav Feb 1864' belongs to McClellan's Dragoons, not Barker's (m/o Sept 1861)"
+68bd112b9d57,drop,1,67th Ill. was a 3-months regiment m/o Oct 6 1862; DYER2 p567 '67th (Mounted)' is OCR for 87th (Mounted) (cf. p572 '87th (Mounted)'); 87th already has Red River row 2701e921fea4
+eb08bd30d6a9,drop,1,71st Ill. 3-months m/o Oct 29 1862; DYER2 p572 '71st' in Retreat to Morganza is OCR for 81st (p567 Red River list reads 81st)
+889b4b5ee7ed,drop,1,"Battery M, 2nd Ill. L.A. m/o Apr 11 1864 (DYER3 p139); cannot be at Demonstrations against Dalton May 9-13 1864 (DYER2 p462 '\A\"" and \""M\"" 2d Arty.')"""
+efb1aa9a2f74,drop,1,"Battery M, 1st Ill. L.A. organized Chicago Aug 12 1862 (DYER3 p128); cannot be at Siege of Corinth Apr 29-May 30 1862 (DYER2 p619 list)"
+504583f1b4a0,drop,1,duplicate of 30bcce61cf04 (Burnside's Campaign in East Tennessee Aug 16-Oct 17); phrase occurs once on DYER3 p279
+974d8549adce,drop,1,duplicate of 8f18a7273b77 (Burnside's Campaign in East Tennessee Aug 16-Oct 16); occurs once on DYER3 p283
+b2ede9de82c3,drop,1,duplicate of d77cd71b22ac (Leet's Tan Yard Sept 12-13); occurs once on DYER3 p296
+42d04b7870a5,drop,1,'[text missing] gainst Mobile' duplicate of 77ed2c7094bb; occurs once on DYER3 p303
+0ef2a0ed8e69,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 6th Indiana Infantry (3 months) U2159bfbf27, whose Part III record already covers it"
+e3ee06d5b3f6,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 6th Indiana Infantry (3 months) U2159bfbf27, whose Part III record already covers it"
+9e85a5825677,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 7th Indiana Infantry (3 months) U21bd5b9fbf, whose Part III record already covers it"
+e34c0d7bc697,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 7th Indiana Infantry (3 months) U21bd5b9fbf, whose Part III record already covers it"
+c98c99b8981e,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 7th Indiana Infantry (3 months) U21bd5b9fbf, whose Part III record already covers it"
+b9f218319fa2,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 7th Indiana Infantry (3 months) U21bd5b9fbf, whose Part III record already covers it"
+9c1ad1c20575,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 7th Indiana Infantry (3 months) U21bd5b9fbf, whose Part III record already covers it"
+3aa70fadfe22,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 7th Indiana Infantry (3 months) U21bd5b9fbf, whose Part III record already covers it"
+c9c2e27374a4,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 8th Indiana Infantry (3 months) U9889297911, whose Part III record already covers it"
+2019e31dba65,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 8th Indiana Infantry (3 months) U9889297911, whose Part III record already covers it"
+a2e9661fe976,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 8th Indiana Infantry (3 months) U9889297911, whose Part III record already covers it"
+2f5b222e969d,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 8th Indiana Infantry (3 months) U9889297911, whose Part III record already covers it"
+9815787356d6,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 9th Indiana Infantry (3 months) U0488c58f70, whose Part III record already covers it"
+bbdc6504a091,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 9th Indiana Infantry (3 months) U0488c58f70, whose Part III record already covers it"
+1df8925cab9e,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 9th Indiana Infantry (3 months) U0488c58f70, whose Part III record already covers it"
+693246e5f885,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 9th Indiana Infantry (3 months) U0488c58f70, whose Part III record already covers it"
+073b2062ded9,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 9th Indiana Infantry (3 months) U0488c58f70, whose Part III record already covers it"
+21392459c646,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 9th Indiana Infantry (3 months) U0488c58f70, whose Part III record already covers it"
+a30a49f5e5c0,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 10th Indiana Infantry (3 months) U80a57b14c6, whose Part III record already covers it"
+845db2838d79,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 10th Indiana Infantry (3 months) U80a57b14c6, whose Part III record already covers it"
+340703bca212,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 10th Indiana Infantry (3 months) U80a57b14c6, whose Part III record already covers it"
+2497ab7f6206,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 10th Indiana Infantry (3 months) U80a57b14c6, whose Part III record already covers it"
+befe1696f494,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 11th Indiana Infantry (3 months) Ue2608976b4, whose Part III record already covers it"
+53a70273ba29,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 11th Indiana Infantry (3 months) Ue2608976b4, whose Part III record already covers it"
+b71d1e5eb615,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 11th Indiana Infantry (3 months) Ue2608976b4, whose Part III record already covers it"
+f1235df96b0d,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 11th Indiana Infantry (3 months) Ue2608976b4, whose Part III record already covers it"
+2424ddb0c8c4,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 12th Indiana Infantry (1 year) U2b4019fa36, whose Part III record already covers it"
+890e653ad16e,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 12th Indiana Infantry (1 year) U2b4019fa36, whose Part III record already covers it"
+890e653ad16e-2,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 12th Indiana Infantry (1 year) U2b4019fa36, whose Part III record already covers it"
+eebbdb21c579,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 12th Indiana Infantry (1 year) U2b4019fa36, whose Part III record already covers it"
+a8391209abdd,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 16th Indiana Infantry (1 year) Uddfdf81b74, whose Part III record already covers it"
+76148551307a,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 16th Indiana Infantry (1 year) Uddfdf81b74, whose Part III record already covers it"
+76148551307a-2,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 16th Indiana Infantry (1 year) Uddfdf81b74, whose Part III record already covers it"
+c83fb12aec1f,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 16th Indiana Infantry (1 year) Uddfdf81b74, whose Part III record already covers it"
+eeef079a1c7d,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 16th Indiana Infantry (1 year) Uddfdf81b74, whose Part III record already covers it"
+d7d7b33be07e,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 16th Indiana Infantry (1 year) Uddfdf81b74, whose Part III record already covers it"
+ca1b1176ebbf,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 1st Wisconsin Infantry (3 months) U44f0aace33, whose Part III record already covers it"
+c82c2a17245c,drop,1,"short-term service row (DYER2 1861/early-1862 Part II line or DYER1 index line ending with 'Muster Out' 1861/May 1862) folded onto the later 3-year regiment, which was not yet organized; belongs to 1st Wisconsin Infantry (3 months) U44f0aace33, whose Part III record already covers it"
+7ac37f6fba1b,drop,1,"Part II misprint 'INDIANA--3d and 8th Infantry' at Sweetwater Oct 2-3 1864 (DYER2:p490); 8th Indiana Infantry was in the Shenandoah (Fisher's Hill Sept 22, Cedar Creek Oct 19, its own record DYER3:p356)"
+309f04ed57b1,drop,1,"Rocky Creek Church Dec 2 1864 (DYER2:p494) is after 7th Indiana (3 years) was mustered out Sept 20 1864; troop line (3d Ky Cav, 5th Ohio Cav, McLaughlin's Sqdn) is Kilpatrick's 2d Brigade, where the Indiana regiment was the 8th Cavalry: misprint"
+1e1f10f3e623,drop,1,"Fort Fisher expedition Jan 1865 (DYER2:p1066) is after 14th Indiana was mustered out June 1864 (veterans to 20th Indiana); misprint for 13th Indiana, which already has the Fort Fisher rows (DYER3:p365)"
+a87d9abd014c,drop,1,"56th Indiana never completed organization and merged into 52nd Indiana Jan 20 1862 (DYER3:p412); 'INDIANA--56th...' at Ruff's Mills July 1864 (DYER2:p476) is a misprint for the 66th Indiana, which already carries the event"
+6bc4235b0ae9,drop,1,"64th Indiana never completed organization (DYER1:p333, DYER3:p419); its listing in the Perryville-London pursuit Oct 1862 (DYER2:p523) is a misprint and cannot be a service of this regiment"
+0ec9bc5bf252,date_start,1865-06-20,"DYER1:p601 prints 'Mustered out June 20, 1864' but the regiment was organized Sept 7 1864; DYER3:p1937 gives June 20, 1865"
+17d8d63e9987,date_start,1864-09-29,"100-days regiment org. June 5 1864; DYER3:p459 misprints 'September 29, 1865'; unit mustered_out is 1864-09-29"
+2d3eef20031c,date_start,1864-06,"DYER1:p743 index line 'No change to Muster Out June, 1865' for 14th Indiana, which was mustered out June 1864 (unit mustered_out 1864-06-16)"
+2d3eef20031c,date_end,1864-06,same as date_start
+e3034ef82780,date_end,1864-07-30,"single-day 'Mine Explosion, Petersburg, July 30' (DYER3 p989); date_end a year too late"
+387a6eb63675,date_end,1864-07-30,single-day 'Mine Explosion July 30' 1864 (DYER3 p994); date_end a year too late
+26d1830a7222,date_end,1864-07-30,"single-day 'Mine Explosion, Petersburg, July 30' 1864 (DYER3 p995); date_end a year too late"
+fc126e62d0d0,date_end,1864-08-25,single-day 'Ream's Station August 25' 1864 (DYER3 p995); date_end a year too late
+e97079455ed0,date_end,1864-10-07,single-day 'Darbytown and New Market Roads October 7' 1864 (DYER3 p998); date_end a year too late
+2d07be6b1f8b,date_end,1864-10-13,single-day 'Darbytown and Charles City Cross Roads October 13' 1864 (DYER3 p998); date_end a year too late
+8f1a50695613,date_end,1863-04-27,10th Maine 'Ordered to rear for muster out April 27' (DYER3 p644) is 1863 (regiment m.o. May 8 1863); date_end 1864 is wrong
+73ff5c85bdf7,date_end,1863-01-06,"18th Maine 'Designation changed to 1st Maine Heavy Artillery January 6, 1865' is a DYER3 p653 misprint; DYER1 p374 'Designation changed to 1st Heavy Arty., Jany. 6, 1863' and 1st Me. H.A. organized 1863-01-06"
+44da2723b6cd,date_start,1864-01-31,"29th Maine 'Left State for New Orleans, La., January 31, arriving February 16, 1864' (DYER3 p657): regiment mustered in Dec 17 1863, so January 31 is 1864"
+44da2723b6cd,date_end,1864-01-31,"29th Maine left State January 31, 1864 (DYER3 p657)"
+c3595332a45f,date_end,1866-03,"29th Maine 'Duty ... headquarters at Darlington till March, 1865' (DYER3 p658) follows June 1865 moves and precedes m.o. June 21 1866; Dyer misprint for March 1866"
+b23ca4e35b22,date_start,1866-03-27,"29th Maine 'Moved to Hilton Head, S.C., March 27, and duty there till June 21' (DYER3 p658) comes after Darlington till March 1866 and ends at m.o. June 21 1866"
+b23ca4e35b22,date_end,1866-03-27,"as date_start: March 27, 1866 (DYER3 p658)"
+3e6a96ab2838,date_start,1866-03-27,"29th Maine Hilton Head duty March 27-June 21, 1866 (DYER3 p658; m.o. June 21 1866)"
+3e6a96ab2838,date_end,1866-06-21,"29th Maine Hilton Head duty till June 21, 1866 (m.o. date, DYER3 p658)"
+f8c2a6b5efd2,drop,1,"'Regiment June 21, 1866.' typed as a skirmish with event_name 'Regiment' is a split fragment of the muster-out sentence already held by rows d90f023bb1ad / 5566aabd1d88 (DYER3 p658)"
+f5448c3b139b,date_start,1865-06,"4th Maine Battery 'No change to Muster Out June, 1866' (DYER1 p711) is a misprint; battery mustered out June 17, 1865 (DYER1/DYER3 unit record)"
+f5448c3b139b,date_end,1865-06,as date_start (DYER1 p711 misprint 1866 for 1865)
+aff7f9da861d,event_id,,13th Mass. 'Operations in the Shenandoah Valley March and April' 1862 (DYER3 p729) is linked to an event dated May 15-June 17 1862; no matching March-April event
+e17302211ee6,drop,1,"undated copy of row e790a846b0d0 (same sentence 'Moved to Fortress Monroe, Va., May 10-13 ... Mustered in for three years May 14, 1861', DYER3 p716)"
+c91cbe5e802c,date_start,1863-07-08,"Nields' Battery DYER3 p64: 'Dix's Peninsula Campaign June 23-July 8. Ordered to Washington, D.C., July 8' = 1863 (battery organized Aug 1862)"
+c91cbe5e802c,date_end,1863-07-08,"same, 1862 -> 1863"
+968c3c22f873,date_start,1863-07-08,Nields' Battery DYER3 p64 'duty in the defences of that city till August' follows July 8 1863
+968c3c22f873,date_end,1863-08,"same, 1862 -> 1863"
+b62754501c8e,date_start,1863-08,"Nields' Battery DYER3 p64 'At New York City, Dept. of the East, till September 12' = 1863 (attachment Dept. of the East Aug-Oct 1863)"
+b62754501c8e,date_end,1863-09-12,"same, 1862 -> 1863"
+a8e30eab4d7a,date_start,1863-09-12,"Nields' Battery DYER3 p64 'at Light Artillery Camp of Instruction ... till February, 1864' starts Sept 12 1863, not 1862"
+c0b9145ace79,date_start,1865-06-15,"11th Md. Infy (1 year) reorganized Sept-Dec 1864; DYER1 p378 'Mustered out June 15, 1864' is a misprint for 1865 (DYER3 p685 regiment m.o. June 1865)"
+f02a8594baee,date_start,1866-06-05,"28th Mich. Infy DYER1 p402 'Mustered out June 5, 1868' misprint; last attachment Jan 1866 and unit mustered_out 1866-06-05 (DYER3)"
+ac290fb0477f,date_start,1865-03,"2nd NJ Cav DYER3 p1010: after Natchez till March 4 1865, 'Moved to New Orleans... camp at Carrollton till April 5' (1865, not 1866; regiment m.o. Nov 1 1865)"
+ac290fb0477f,date_end,1865-04-05,same
+2a5c59275217,date_end,1865-04-05,"2nd NJ Cav 'Moved to Mobile, Ala., April 5' 1865; end year 1866 impossible"
+f138fc3e30db,date_end,1865-04-08,2nd NJ Cav 'Spanish Fort April 8' 1865; end year 1866 impossible
+9900a9ea954a,date_end,1865-04,2nd NJ Cav 'Fort Blakely April' 1865; end year 1866 impossible
+807a229c6baf,date_start,1865-05,"2nd NJ Cav 'Moved to Columbus, Miss., and duty there till June 7' follows Apr 17-30 1865 expedition; 1866 impossible"
+807a229c6baf,date_end,1865-06-07,same
+6dba82a21d15,date_end,1865-06-07,2nd NJ Cav 'Moved to Vicksburg June 7' 1865; end year 1866 impossible
+411c5733ed6b,drop,1,"17th Michigan was in Kentucky with the 9th Corps, not at Murfreesboro, in March 1863; DYER2 p832 '14th, 17th, 31st, 35th and 38th Infantry' belong to a lost OHIO-- heading"
+ab1d0738cd99,date_start,1861-10-15,"DYER3:p945 misprint 'October 15, 1881'; regiment org. Sept 1861, moved to Macon City Oct 15 1861"
+ab1d0738cd99,date_end,1861-11-01,thence to Chillicothe November 1 (1861)
+b2f56fd5a756,date_start,1862-01-23,"DYER1:p429 misprint 'Jany. 23, 1861' (org. Sept 1861); DYER3:p974 mustered out January 23, 1862"
+b2f56fd5a756,date_end,1862-01-23,see date_start
+32ccba783258,drop,1,DYER1:p430 second Philips Co. company (Bennight's) fused into Marias Co. company; already on U8bd8ac939f (829f059e984f)
+5adb78e8d0cf,drop,1,Bennight's company m.o. Sept 20 1861 fused into Marias Co. company; already on U8bd8ac939f (3e018ce10f65)
+93acdfc8dfe2,drop,1,12th NY: 'Battle of Gaines Mill July 27' is Dyer's misprint (DYER3:p1167); same event as row 92e777c02471 June 27
+9f3c04e2d634,drop,1,"12th NY (3 months): same sentence as 4b92e99da9bd (DYER3:p1166), duplicated with the arrival date"
+138786ca9d9c,drop,1,"12th NY (3 months): garbled duplicate 'Advance into Virginia ts, Va., May 24' of ab9989994369"
+acfdd11abd35,drop,1,"3rd Bn German H.A.: duplicate of 025277cef890 (same consolidation sentence, DYER3:p1093)"
+989eefce3860,drop,1,Brickel's 1st Bn L.A.: undated duplicate of b190baad59cb 'At Harrison's Landing till August 16' (DYER3:p1105)
+4b2e2e09e07a,drop,1,Brickel's 1st Bn L.A.: duplicate of 39a40a80eff4 'Mud March' (DYER3:p1105)
+f79cdf51c25a,drop,1,"Brickel's 1st Bn L.A.: undated duplicate of be95cf0db9a5 (Cos. C, D designated 31st/32nd Batteries)"
+aaa88ea0c094,drop,1,"1st Bn Sharpshooters: duplicate fragment of 66a3533e5f82 'Ordered to Washington, D.C., July 8' (DYER3:p1154)"
+16ba83e33ab6,drop,1,7th NYSM: same sentence also split into fb24051e63ce and 1af7d044fe1d (DYER3:p1162)
+2e08a50ea4c6,date_start,1863-01-24,Woodbury Jan 24 is 1863 (linked event Ebcd7d9cbfa 1863-01-24; between Stone's River and Tullahoma in DYER3:p1406)
+2e08a50ea4c6-2,date_start,1863-04-04,Woodbury Apr 4 is 1863 (event Ed3d1d2a26a 1863-04-04; DYER3:p1406); 6th Ohio mustered out June 1864
+a5654c338d02,date_start,1863-07-07,"At Manchester till Aug 16 follows Tullahoma Campaign (ends July 7 1863), DYER3:p1406; dated 1864 after muster-out"
+a5654c338d02,date_end,1863-08-16,same as above
+43ca42088b47,date_start,1863-10-26,Reopening Tennessee River Oct 26-29 1863 (DYER3:p1406); dated 1864 after muster-out June 1864
+43ca42088b47,date_end,1863-10-29,same
+43ca42088b47,event_id,E21b02b2ead,link to Re-opening of the Tennessee River 1863-10-26 instead of the 1864 phantom E02ec8de78d
+52c90ef7e2c4,date_start,1863-11-25,Mission Ridge Nov 25 1863 (linked event E6d1d0fadc5 1863-11-25; DYER2:p855)
+7dedd0691f50,date_start,1863-11-28,March to relief of Knoxville Nov 28-Dec 8 1863 (DYER3:p1406); dated 1864 after muster-out
+7dedd0691f50,date_end,1863-12-08,same
+7dedd0691f50,event_id,E36c6c47056,"March to relief of Knoxville, Tenn. 1863-11-28"
+5d7ac735dc08,date_start,1864-01-28,"Affair, Lee's House, Cornersville Pike Jan 28 1864, OHIO--81st Infantry (Detachment), DYER2:p862; linked event E649d7c1b60 is 1864-01-28"
+e8671c14b4ff,date_start,1862-02-03,"Battery I left Cincinnati Jan 26 1862, thence to New Creek February 3 [1862] (DYER3:p1371)"
+13918b5b8319,date_end,1865-03,"'duty there till March, 1865' (DYER3:p1486); 1866 is wrong"
+a274f175dfc9,drop,1,"8th Ohio Battery 'Tallahatchie March' Nov 26-Dec 12 dated 1863 (phantom event E49f6bbb3eb); duplicate of 55be7850db02/3b51d39f71e0 (1862, DYER3:p1383)"
+61a5acdba57c,drop,1,"duplicate of 9c5e79874dd6 'Advance on Jackson July 5-10' (OCR 'May 5-10'), DYER3:p1383"
+43c64a611212,drop,1,"duplicate of 2aef174ed8be (Guard duty at Johnson's Island till December), DYER3:p1377"
+17d473f89a6f,drop,1,"same text and start date as 6c1aea0007ca (which carries the end date), DYER3:p1420; double copy of one sentence"
+da55265565c6,drop,1,"same text and start date as 2c439b0930a9 (which carries the end date), DYER3:p1421; double copy of one sentence"
+58fcb8a2e77b,drop,1,"same text and start date as 01e2d4995510 (which carries the end date), DYER3:p1422; double copy of one sentence"
+56ba1ce4ecc0,drop,1,"same text and start date as 075954d35e0c (which carries the end date), DYER3:p1427; double copy of one sentence"
+6981a223a9fb,drop,1,"same text and start date as f0e77c751518 (which carries the end date), DYER3:p1428; double copy of one sentence"
+47f2daa01877,drop,1,"same text and start date as 3d57e41e588c (which carries the end date), DYER3:p1429; double copy of one sentence"
+5acdc14bd406,drop,1,"same text and start date as d2ff1f4dbf19 (which carries the end date), DYER3:p1431; double copy of one sentence"
+16dc2eda5660,drop,1,"same text and start date as 8a48ed575e38 (which carries the end date), DYER3:p1436; double copy of one sentence"
+29b140775287,drop,1,"same text and start date as e9ce8f37f12d (which carries the end date), DYER3:p1435; double copy of one sentence"
+16c7fb6c162c,drop,1,"same text and start date as b57188c65a47 (which carries the end date), DYER3:p1437; double copy of one sentence"
+0820e732fd29,drop,1,"same text and start date as 77d7d634d1e5 (which carries the end date), DYER3:p1438; double copy of one sentence"
+ca78c5ec6600,drop,1,"same text and start date as f3a07cd8f0c0 (which carries the end date), DYER3:p1439; double copy of one sentence"
+9036cd6ae86d,drop,1,"same text and start date as ff7e8b8c7b7f (which carries the end date), DYER3:p1439; double copy of one sentence"
+bca3596a81d0,drop,1,"same text and start date as ff97207bb408 (which carries the end date), DYER3:p1442; double copy of one sentence"
+744626d6278e,drop,1,"same text and start date as 585736fa0028 (which carries the end date), DYER3:p1445; double copy of one sentence"
+105225079e64,drop,1,"same text and start date as 345286076ae9 (which carries the end date), DYER3:p1446; double copy of one sentence"
+bc10a1307732,drop,1,"same text and start date as d9b48e00d42f (which carries the end date), DYER3:p1446; double copy of one sentence"
+615c97b572bf,drop,1,"same text and start date as c04301b1c72f (which carries the end date), DYER3:p1447; double copy of one sentence"
+f9f1f45df430,drop,1,"same text and start date as f9d7e694df01 (which carries the end date), DYER3:p1449; double copy of one sentence"
+f9d7e694df01,location_ids,L4efeae4366,Young's Point location carried over from dropped twin f9f1f45df430 (DYER3:p1449)
+62390911516b,drop,1,"Ringgold Battalion was formed Sept. 1862; DYER2 1861-62 'Ringgold Cavalry' rows belong to Ringgold Cavalry Company U50e2aa9517, which already has this event (DYER3:p1608)"
+909c2031b4c4,drop,1,Ringgold Battalion formed Sept. 1862; event already on Ringgold Cavalry Company U50e2aa9517 (DYER3:p1608)
+9e116c315bf5,drop,1,Ringgold Battalion formed Sept. 1862; event already on Ringgold Cavalry Company U50e2aa9517 (DYER3:p1608)
+10c72e5cfdf8,drop,1,Ringgold Battalion formed Sept. 1862; event already on Ringgold Cavalry Company U50e2aa9517 (DYER3:p1608)
+58553d5b1ac5,drop,1,Ringgold Battalion formed Sept. 1862; event already on Ringgold Cavalry Company U50e2aa9517 (DYER3:p1608)
+bd656fedbd19,drop,1,Ringgold Battalion formed Sept. 1862; event already on Ringgold Cavalry Company U50e2aa9517 (DYER3:p1608)
+e9fa1976ceac,drop,1,Ringgold Battalion formed Sept. 1862; event already on Ringgold Cavalry Company U50e2aa9517 (DYER3:p1608)
+7d670e15de00,drop,1,Ringgold Battalion formed Sept. 1862; event already on Ringgold Cavalry Company U50e2aa9517 (DYER3:p1608)
+600a1949e874,drop,1,Ringgold Battalion formed Sept. 1862; event already on Ringgold Cavalry Company U50e2aa9517 (DYER3:p1608)
+f95012147bd9,drop,1,"Ringgold Battalion formed Sept. 1862; Huttonsville Aug 18, 1862 already on Ringgold Cavalry Company U50e2aa9517 (DYER3:p1609)"
+5f9c322b425b,drop,1,"Falling Water July 2, 1861 (DYER2:p1095) is the 3-months 11th PA (Udbd902516f, which has it from DYER3:p1641); 3-years 11th org. Nov. 27, 1861"
+1747134b4fc2,drop,1,"Falling Water July 2, 1861 is the 3-months 23rd PA (Ud126d21225 has it, DYER3:p1648); 3-years 23rd org. Aug. 31, 1861"
+eb1af1f3af08,drop,1,"Bunker Hill July 15, 1861 is the 3-months 23rd PA (Patterson's army; DYER3:p1648 'Advance on Bunker Hill July 15'); 3-years 23rd org. Aug. 31, 1861"
+c07cab931e3c,drop,1,DYER1:p1058 Dec. 1863 'No change to Muster Out' line is the 6-months 20th Cav (mustered out Jan. 1864); it gives the 3-years 20th Cav (org. Feb. 1864) a muster-out of 1864-01
+fddbe0fcc6bf,drop,1,"DYER1:p1058 Dec. 1863 'No change to Muster Out' line is the 6-months 22nd Cav (mustered out Feb. 5, 1864); it gives the 3-years 22nd Cav a muster-out of 1864-02"
+1b112384ab50,date_start,1863-05-20,"126th PA (9 months): DYER3:p1731 prints 'Mustered out May 20, 1865' after Chancellorsville; misprint for 1863 (unit mustered_out 1863-05-20)"
+1b112384ab50,date_end,1863-05-20,"same misprint, see date_start"
+46541bcd753c,drop,1,"DYER2:p1057 prints '131st' among PA infantry at Poplar Springs Church Sept. 29-Oct. 2, 1864, but 131st PA (9 months) mustered out May 23, 1863; misprint, true unit unknown"
+c50471ae01fb-2,drop,1,"duplicate of c50471ae01fb (same text 'Mustered out June 30, 1865', DYER3:p1616)"
+8ecb5aacceed,drop,1,"unlinked duplicate of 8ecb5aacceed-2 (McDowell's advance on Falmouth April 9-19, DYER3:p1645), which carries the event"
+d9bd19c73e18,drop,1,"duplicate of d9bd19c73e18-2 (Veterans and Recruits transferred to 190th Pa. June 1, DYER3:p1646)"
+fbad877c1fe4,date_start,1862-02-22,"1st Colorado Inf left Camp Weld Feb 22 1862 (DYER3:p31; org. Aug-Dec 1861, Apache Canon Mar 26 1862 follows); year 1861 wrong"
+95c1e2c3d91b,date_start,1862-03-10,"At Fort Union March 10-22, 1862 (DYER3:p31)"
+95c1e2c3d91b,date_end,1862-03-22,"At Fort Union March 10-22, 1862 (DYER3:p31)"
+2311a548d92e,date_start,1862-04-15,At Fort Craig (after Peralta Apr 15 1862) till July 1862 (DYER3:p31)
+2311a548d92e,date_end,1862-07,At Fort Craig till July 1862 (DYER3:p31)
+87ab90ffd54b,date_start,1862-07,"garrison duty Jul-Nov 1862, before designation change to 1st Colo. Cav. Nov 1 1862 (DYER3:p31)"
+87ab90ffd54b,date_end,1862-11,garrison duty till November 1862 (DYER3:p31)
+ff4169ed6ae5,date_start,1863-03-05,3rd Colorado Inf org. Sep 1862-Jan 1863; march to Fort Leavenworth Mar 5-Apr 24 is 1863 (DYER3:p31-32)
+ff4169ed6ae5,date_end,1863-04-24,see date_start (DYER3:p32)
+8c919c215859,date_start,1863-04-24,"duty at Pilot Knob after the 1863 march, till Oct 1863 (DYER3:p32)"
+b486a62b2160,date_start,1865-05,"McLane's Battery: 'At Paola till May, 1865. Ordered to Fort Scott and Fort Gibson ... District of North Kansas till August' (DYER3:p30)"
+b486a62b2160,date_end,1865-08,"till August 1865, before muster out Aug 31 1865 (DYER3:p30); 1864-08 wrong"
+395aaa7624d2,date_start,1862-05-31,5th New Mexico Inf org. Nov 1861; m.o. May 31 1862 (DYER3:p1047); DYER1:p443 misprint 1861 puts muster-out before organization
+e11f11eef250,event_id,,"'Skirmishes at and near Union City, Sept 2' 1863 (DYER3:p1797, between Grand Junction Jun 1863 and Toone Station Sep 1863) linked to the Sept 2 1864 Union City skirmish Ef12a168986; the 1864 one is row bb956d32ff40"
+4d5f07d46344,drop,1,Occupation of Grafton May 30 1861 (DYER2:p1095) is 3-months service: 1st W.Va. Infantry (3 months) Ud4f4074405 already has the same event (DYER3:p1855); the 3-years regiment was org. Sep-Nov 1861
+ed81fdb42d16,drop,1,Philippi Jun 3 1861 (DYER2:p1095) is 3-months service: 1st W.Va. Infantry (3 months) Ud4f4074405 already has the same event (DYER3:p1855); the 3-years regiment was org. Sep-Nov 1861
+bd8799f2b6ba,drop,1,Bowman's Place Jun 29 1861 (DYER2:p1095) is 3-months service: 1st W.Va. Infantry (3 months) Ud4f4074405 already has the same event (DYER3:p1855); the 3-years regiment was org. Sep-Nov 1861
+99533f44c36f,drop,1,"Siege of Vicksburg: Part II (DYER2 p634-35 roster) lists COLORED TROOPS 1st Arkansas, 8th-13th Louisiana and 1st/3d Miss. (African Descent) regiments, not the U.S.C.T. of the same number; 1st USCT was raised in D.C. June 1863"
+850afb1c0ded,drop,1,"Siege of Vicksburg: Part II roster names 3d Mississippi (A.D.) Infantry (later 53rd USCT), not 3rd USCT (Pa.-raised Aug 1863, DYER3 p2039)"
+131d58c2b4d8,drop,1,Siege of Vicksburg: Part II roster names 8th Louisiana (A.D.) Infantry (later 47th USCT); 8th USCT organized at Camp William Penn Sept 1863
+755c0957918f,drop,1,Siege of Vicksburg: Part II roster names 9th Louisiana (A.D.) Infantry; 9th USCT organized in Maryland Nov 1863
+d2433bcca258,drop,1,Siege of Vicksburg: Part II roster names 10th Louisiana (A.D.) Infantry; 10th USCT organized in Virginia Nov 1863
+8c241f84d33f,drop,1,Siege of Vicksburg: Part II roster names 11th Louisiana (A.D.) Infantry; 11th USCT (Old) organized at Fort Smith Dec 1863
+9fdaca8bc4ee,drop,1,Siege of Vicksburg: Part II roster names 13th Louisiana (A.D.) Infantry; 13th USCT organized at Nashville Nov 1863
+709a7f422f00,drop,1,"DYER2 p644: MISSISSIPPI--1st Colored Cavalry (1st Miss. Cav. A.D., later 3rd USCC), not 1st USCC (raised in Virginia Dec 1863)"
+fad808e72fe0,drop,1,"DYER2: MISSISSIPPI--1st Colored Cavalry (later 3rd USCC), not 1st USCC (Va.)"
+42a34d7d912c,drop,1,"DYER2: MISSISSIPPI--1st Colored Cavalry (later 3rd USCC), not 1st USCC (Va.)"
+1dc9c8d969d2,drop,1,"DYER2: MISSISSIPPI--1st Colored Cavalry (later 3rd USCC), not 1st USCC (Va.)"
+1a37b3b83e96,drop,1,"DYER2: MISSISSIPPI--1st Colored Cavalry (later 3rd USCC), not 1st USCC (Va.)"
+120e516dbb50,drop,1,"DYER2: MISSISSIPPI--1st Colored Cavalry (later 3rd USCC), not 1st USCC (Va.)"
+c85b791404ee,drop,1,"DYER2 p641: MISSISSIPPI--1st Colored Heavy Arty. (later 5th USCHA), not 1st USCHA (Knoxville, Tenn.)"
+cb7377892414,drop,1,"DYER2 p629 (chunk DYER2_017 l.227): LOUISIANA--2d Colored Infantry (2nd Native Guard), not 2nd USCT (organized at Arlington June 1863)"
+fb1cb0925f3b,drop,1,"DYER2 p636 (DYER2_017 l.540): ARKANSAS--2d Colored Infantry, not 2nd USCT"
+7d5fbb9bc7c1,drop,1,"DYER2: MISSISSIPPI--2d Colored Infantry (later 52nd USCT), not 2nd USCT (in Florida Feb 1864)"
+5da83878cc02,drop,1,"DYER2: MISSISSIPPI--3d Colored Infantry (3rd Miss. A.D., later 53rd USCT), not 3rd USCT (Pa.-raised, in Florida)"
+065276aba399,drop,1,"DYER2 (DYER2_017 l.916): MISSISSIPPI--6th Colored Infantry (later 58th USCT), not 6th USCT (Pa.-raised, in Virginia)"
+892b92f5c30f,drop,1,"DYER2: LOUISIANA--8th Colored Infantry (8th La. A.D., later 47th USCT), not 8th USCT (Pa.-raised, Olustee Fla. Feb 1864)"
+d723c77b4e18,drop,1,"DYER2: LOUISIANA--8th Colored Infantry (later 47th USCT), not 8th USCT"
+bd63e7e6aef1,drop,1,"DYER2: LOUISIANA--8th Colored Infantry (later 47th USCT), not 8th USCT"
+3365760fc335,drop,1,"DYER2: LOUISIANA--8th Colored Infantry (later 47th USCT), not 8th USCT"
+e97f443493ae,drop,1,"DYER2: LOUISIANA--8th Colored Infantry (later 47th USCT), not 8th USCT"
+d77a2182692b,drop,1,"DYER2: LOUISIANA--8th Colored Infantry (later 47th USCT), not 8th USCT"
+d22cf85a7101,drop,1,"Grand Gulf exp. Feb 1864: Part II roster names LOUISIANA--11th Colored Infantry (later 49th USCT), not 11th USCT (Old) at Fort Smith, Ark. (DYER3 p2045)"
+34e88c5abde3,drop,1,"Grand Gulf exp. Feb 1864: Part II roster names LOUISIANA--12th Colored Infantry, not 12th USCT (Tennessee)"
+491fc1b3f4fd,drop,1,"Antietam DYER2 ""UNITED STATES--1st Engineers"" is the regular Engineer Battalion (U2a6dd09311 has Antietam from DYER3 p1998); 1st U.S. Veteran Volunteer Engineers organized July 8 1864 (DYER3 p2022)"
+553d59f6cf3d,drop,1,"April 1864 ""UNITED STATES--Cavalry (Detachment)"" row also on Uf147848f66 (same event, same page p594); it does not belong to the Nov 1861 ""2 Squadrons Cavalry"" record"
+2257e5f0f57b,drop,1,"undated duplicate of 2257e5f0f57b-2 (same text ""Moved to Folly Island, and duty there till November 26"", same page DYER3 p1952); the -2 row has the date and location"

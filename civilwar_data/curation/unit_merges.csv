@@ -573,3 +573,205 @@ Ue9a3705a44,U3e1d684a7e,"Louisville Legion = 5th Kentucky Infantry (heading ""5t
 Ub75907ea1e,U1bc6ab0654,1st Alabama and Tennessee Vidette Cavalry = 1st Tennessee and Alabama Vidette Cavalry (word order)
 U3f94294af3,Udf3061eeb1,"heading lost at DYER3:p1361-1362: body (Green River Dec 1861, Shiloh, Stone River, ... mustered out July 31, 1865) is Battery A, 1st Ohio Light Artillery, followed by Battery B heading; Battery A has no other Part III record"
 U555cdc2e32,U393516f17a,"heading lost at DYER3:p1752: tail (5th Corps 1864, Camp Cadwalader, Lincoln guard of honor, mustered out Aug 3, 1865, 66 killed) is 187th Pennsylvania Infantry, which has no other Part III record. NOTE the single DYER1:p1045 ""Penna. Battn, 2 Co's"" row is a different unit"
+Ufccf1ab427,Ud27c12f872,"Cogswell's 1st Indpt. Battery (DYER1 p289) = Cogswell's Independent Battery (DYER3); same org Ottawa Nov 12 1861, m/o Aug 14 1865"
+Ucfc96bd5e0,U7e31d912ab,Colvin's 7th Indpt. Battery (DYER1 p289) = Colvin's Independent Battery; same org Oct 6 1863
+U40029b640f,Uaa68cf16da,DYER1 p289: COOLEY'S 4th INDPT. BATTERY - See Chicago Mercantile Battery
+U04a7ab3238,U47d4ad3436,"Henshaw's 6th Indpt. Battery (DYER1 p289) = Henshaw's Battery; same org Ottawa Dec 3 1862, m/o July 18 1865"
+U172e3b8ecf,U22443d7b24,DYER1 p290: STOKES' 2nd INDPT. BATTERY - See Chicago Board of Trade Battery
+U7a2fd43803,U2528839b55,DYER1 p290: VAUGHAN'S 3rd INDPT. BATTERY - See Springfield Battery (cf. existing merge U9d00edebe9)
+Ua910688787,U3a7890391d,"DYER1 p36 index 'Smith's Indpt. Batty. L. A.' (empty stub) = Smith's Battery Chicago Light Artillery (DYER1 p289, DYER3 p147), the only Smith's IL battery"
+U14bc2fa346,U9dbc896dbb,DYER1 p35 index 'Chapman's Indpt. Batty. L. A.' (empty stub) = Chapman's Peoria Indpt. Battery (DYER1 p288)
+U0deac0b2f7,U00b612484f,"DYER1 p39 index 'Houghtaling's Ottawa Co.' (empty stub) = Houghtailing's Ottawa Company (DYER1 p314), Co. F 10th Ill. 3 months"
+Ud60ffddf7f,U55eeb677a6,"DYER3 p104 (15th Cav. composition) 'Ford's Cavalry Company, 53rd Illinois, organized at Ottawa Jan 1 1862' = Ford's Cavalry Company"
+U1b8dd46a1a,U043c0b51c7,"DYER3 p104 'Jenks' Company Dragoons, 36th Illinois, organized Sept 23 1861' = Jenk's Cavalry Company (same date)"
+U374261a92d,U043c0b51c7,"Jencks' Company Cavalry (DYER2 p625, Hatchie Oct 1862) = Jenk's Cavalry Company (spelling)"
+U32e4ef5e92,Uea515d7854,"DYER3 p104 'Sherer's Company Dragoons, 36th Illinois, organized Sept 23 1861' = Sherer's Cavalry Company (same date)"
+U451024b0be,U662b3ffa5a,"Kane County Cavalry Company = Dodson's Kane County Indpt. Cavalry Company (DYER1 p282); same org Sept 1 1861, both to 15th Ill. Cav. Co. H"
+Uce61a94828,U6abc1eeca5,"Mark's Indpt. Cavalry Company (DYER1 p282 spelling) = Marx's Cavalry Company (DYER3, index); same org Dec 9 1861, Co. B Thielman's Battalion"
+U442c2294ed,U67ae34125a,DYER1 p35 index 'Naughton's Dragoons' (empty stub) = Naughton's Irish Dragoons
+Ua495f0caea,U65b718d6be,"Schambeck's Chicago Dragoons at Carnifex Ferry Sept 10 1861 (DYER2 p1097) = Schambeck's Cavalry Company, whose DYER3 record has the same Carnifex Ferry service in W. Va."
+Udc9b1515ff,U5214459c9b,"DYER3 p106 'McClellan's Body Guard, organized Jan 21-Apr 16 1863, assigned as Cos. I, K, L' (16th Cav.) is McClernand's Body Guard (DYER3 p113: same dates, same companies of 16th Ill. Cav.)"
+U46f546f9b2,Ua7fd615908,"Barker's Ill. Squad. Cav., Unattached / HQ Army of the Potomac July-Sept 1862 (DYER1 p845) = McClellan's Dragoons (Capt. Barker), HQ guard Army of the Potomac"
+Ucd33d43167,U77d275f5f6,"'Thielman's Illinois' cavalry, Mar 1862 from Paducah to 5th Div. Dist. Memphis (DYER1 p1370) = Thielman's Cavalry Battalion (Paducah 1861-62, Sherman's 5th Div.)"
+U4261a041df,U00cf324964,"index stub '41st Iowa Battalion' (DYER3:p475) = 41st Iowa Infantry entry, which Dyer describes as Cos. A-C 14th Iowa designated 41st Iowa Battalion Infy (DYER1:p350; DYER3:p527)"
+U005e3a5daa,Uc0ce0ebcf1,"'64th REGIMENT VOLUNTEERS' (DYER3:p419) and '64th Regt. Infy.' (DYER1:p333) are the same never-completed 64th Indiana, intended as 1st Regt. Light Artillery"
+U1b9294adb2,Uf5827318ac,'6th Massachusetts Cavalry' is the 31st Mass. Infantry: DYER3 p750 (31st Mass. record) 'converted into a Cavalry Regiment known as 6th Massachusetts Cavalry'; no service rows of its own
+U12edffdff5,Uad2594224d,'Devens' Cav. Batt'n.' in the DYER1 p52 Mass. list sits where DYER3 p695 has DEVINS' BATTALION MOUNTED RIFLES (between 5th Cav. and Independent Battalion Cavalry); same organization
+U25a30c3385,Ud739e8fd03,"Part II 'MASSACHUSETTS--Battery A Light Arty.' at Marye's Heights May 3 and Banks' Ford May 4, 1863 (DYER2 p984-985) is the 1st Mass. Battery (Battery A), whose DYER3 p702 record has Maryes Heights May 3 and Salem Heights May 3-4"
+Uf5ebc9f35c,Ufe0363706b,"'(?-Co. Mass. S.S. attached)' to 15th Mass. in Lander's Brigade, Stone's Div. (DYER1 p693) is the 1st Co. Mass. Sharpshooters, attached to 15th Mass. from Sept. 1861 (DYER3 p715)"
+U30e11a8427,Ue3c88230a9,"'36th Me. Infy' Oct 1862 From New Organization To Dept. of the Gulf Dec 1862 (DYER1 p868) is a misprint for the 26th Maine (9 months, sent to the Gulf); Maine raised no 36th regiment and p868 has no separate 26th Me. line"
+U3f8d2efcb8,Ua1358248a1,"'Litchfield's Militia Co.' (DYER1 p69 NH list, beside Chandler's and Houghton's) = LITTLEFIELD'S COMPANY MILITIA INFANTRY (DYER3 p1006, with Chandler's and Houghton's); spelling variant"
+U7e0830e7fc,U438ea3050e,"'Co. A, Me. Coast Guard' Mch 1864, Fort Washington (DYER1 p1051) = CO. A COAST GUARD INFANTRY, mustered in March 18, 1864, Fort Washington, 22 Corps (DYER1 p375); same pattern as the existing Co. B merge"
+U28335907d6,U032dc96f79,"'1st R. I. Batty. Arty' 3 months, Patterson's Army 1861 (DYER1 p673/p680) = 1st BATTERY LIGHT ARTILLERY (three months, Thomas' Brigade, Patterson's Army, DYER3 p1782); term-qualified vs bare copy of one battery"
+U3de03eda09,U7493fc90ca,"'Battery C, 3d R.I. Arty.' with 10th/25th Corps, Army of the James 1864-65 (DYER1 p1092-1126) is Battery C, 3rd R.I. Heavy Artillery, whose DYER1 p570 / DYER3 p1767 record has the same attachments; 'Light' is an extraction artifact"
+Ud0e8f1ebd3,Uba92fb0b21,"'Batty. Arty. with 2d R.I.' June 1861, 2-2 Dept. NE Va (DYER1 p677) is Battery A, 1st R.I. Light Artillery (org. June 6 1861 as the 2nd R.I. Battery; Burnside's Brigade, Hunter's Division, McDowell's Army, DYER3 p1782ff)"
+U37c93ad6e2,Uff911b7fab,"Mulligan's Cav. Co. (DYER1 p32 Delaware list, only cavalry company of the state's 15 orgs) = Milligan's Independent Cavalry Company (DYER3 p63); OCR/spelling variant"
+U8d58f3c0f7,U7dfea0ec61,1st Delaware Battery = Nields' Independent Battery (Delaware's only battery; DYER3 p64 Nields' attachments Camp Barry-7th Corps-Dept East-Gulf-19th Corps-7th Corps Ark. match every '1st Del. Batty' row DYER1 p862-1676 and its Red River/Cane River rows)
+U29fcf2f56d,U257abfe3ae,"Cole's Potomac Home Brigade Cavalry Battalion (DYER2 Part II) = 1st Md. P.H.B. Cavalry, org. as Cole's Battalion (DYER1 p376); nickname already merged (Ue6091eade9)"
+U0085816891,U257abfe3ae,"'1st Battalion Potomac Home Brigade Cavalry (Co. B)' at Winchester June 13-15 1863 (DYER2 p988) = 1st Md. P.H.B. Cav, whose DYER3 record lists 'Winchester June 15 (Co. B)'"
+Ub9634c2f3d,U257abfe3ae,"'Cole's Cavalry Company' near Winchester March 7 1862 (DYER2 p945) = 1st Md. P.H.B. Cav (Cole's), whose record already has 'Between Bunker Hill and Winchester March 7' on the same event Efe828d5091"
+Ue062f81b15,U257abfe3ae,"'MARYLAND--1st Battalion Cavalry' Berryville Dec 1 1862 (DYER2 p973) = 1st Md. P.H.B. Cav (Cole's Battalion), whose record has 'Berryville December 1' on the same event E94efe09deb"
+U8deec18540,U257abfe3ae,"'MARYLAND--Battalion Cavalry' Mount Jackson Nov 16 1863 (DYER2 p1004) = 1st Md. P.H.B. Cav, whose record has 'Mt. Jackson November 16' on the same event Ed138f1aa3e"
+U588abd09ef,U5e1ad203c7,'Balto. Light Guard' (DYER1 p52 list) = Baltimore (or Dix) Light Guard Infantry (DYER3 p686)
+U57a1a9955b,U5e1ad203c7,"Baltimore Light Infantry (DYER1 p379: org. Balto. Nov-Dec 1861, consolidated with 3rd Md. Infy May 24 1862) = Baltimore (or Dix) Light Guard Infantry (DYER3 p686: same dates, transferred to 3rd Md. May 24 1862)"
+Uc8b5c83747,U4bfebfd801,"M'Gowan's Independent Company (Patapsco Guards) DYER1 p379, org. Ellicott's Mills Sept 25 1861, m.o. Aug 17 1865 = Patapsco Guard (DYER3 p686), identical dates"
+Uf77c9f6870,U4bfebfd801,McGowan's Company Maryland Infantry (DYER2 p757) = M'Gowan's Company = Patapsco Guard
+Ua23af77d55,Ua9a9bc3e09,"'heading lost' fragment DYER1 p377 (between Purnell Legion Cav and 4th P.H.B.) is the tail of the 4th Md. Infy entry (headings for 1st-4th Md. Infy missing on that page; 5th-8th complete); its 3 attachments (Dec 63/Mar 64/Jun 64, m.o. May 31 1865) equal 4th Md. Infy's"
+Ua8bbdff558,U564ec46c73,"'Batty. A, 1st Md. Arty.' (DYER1 p715/731, Army of the Potomac 1862) = Battery A Maryland Light Artillery (Rigby's); Maryland had no 1st Light Artillery regiment (cf. NJ battery merges)"
+Uec6c651528,Uba0b06899c,"'Batty. B, 1st Md. Arty.' (DYER1 p716) = Battery B Maryland Light Artillery (Snow's); Maryland had no 1st Light Artillery regiment"
+U0ccf1722f1,Ua1fd8214df,'1st Mich. Heavy Arty' June-Aug 1864 Port Hudson -> Bailey's Engr Brig/Mobile Bay (DYER1 p1641) = 6th Michigan Heavy Artillery (DYER1 p395 same attachment); Michigan had no 1st HA
+U27fad7af64,U4daefe1a7e,"'32d Mich. Infy' Sept 1863 1 Brig 1 Div Reserve Corps (DYER1 p1266) = 22nd Michigan (DYER1 p401 same brigade, same month); Michigan had no 32nd Infantry"
+U6e002417c5,U237cb7c48b,'33d Mich. Infy' Feb 1865 2 Brig 2 Div 23 Corps (DYER1 p976) = 23rd Michigan (DYER1 p402 same brigade Feb-June 1865); Michigan had no 33rd Infantry
+Ud3f05ea3b5,Ua3a36c61a4,"'10th Mich. Batty' Apr-June 1863 1st Brig Defences South of Potomac 22 Corps (DYER1 p1044) = Battery K 1st Mich LA (10th letter; DYER1 p397 '1 Brig., DeRussy's Div., 22 Corps' Apr-June 1863)"
+Ua0f3b2c442,U014612c526,"'MICHIGAN-12th Indpt. Battery Light Arty. (\M\"")' Walker's Ford Dec 2 1863 (DYER2 p857) = Battery M 1st Mich LA (Willcox's Div"
+U5e8c876e1a,Ubf6fed4454,'1st N.J. Vet'n' Dec 1864 new organization (DYER1 p800) = 1st Veteran Battalion Infantry org. Dec 1864 (DYER1 p439); NJ had no separate 1st Veteran regiment
+U0ad17f8217,U323643a6da,'3d N.J. Vet'n Infy' Dec 1864 new organization (DYER1 p801) = 3rd Veteran Battalion Infantry org. Dec 17 1864 (DYER1 p439)
+U5a1f407e2a,U742e882fab,'36th Regt. Infy.' in DYER1 p71 list is the 36th NJ Volunteers = 3rd NJ Cavalry (DYER3 p1042-1043 '36th REGIMENT VOLUNTEERS. See 3rd Cavalry.'); no 36th infantry heading exists; the list's '37th--(3rd Cav.)' is a transposition (37th is the 100-days infantry)
+U2e61a8d6f3,Uf47ab5794e,"after record_splits move DYER3_025-U18 (19th Mich.) and DYER1_010-U249/250/251 out, the remainder is only DYER1_010-U248 'COMPANY SHARPSHOOTERS.-Org. Aug. 21, 1861. Attached to 1st U.S. S.S. as Co. C' (DYER1 p398) = Company C, 1st U.S. Sharpshooters (Michigan); APPLY ONLY TOGETHER WITH THOSE SPLITS"
+U5f92142304,U1989cbbc9a,"Batty. A, 1st Ky. Arty. (DYER1:p1244) = Battery A, Kentucky Light Artillery; Dyer's KY batteries are lettered, no 1st regiment"
+Ue5fdf82574,U1fb743feb8,"Batty. C, Ky. Arty (DYER1:p1528ff) = Battery C, Kentucky Light Artillery"
+U839a5cd3bb,U413b19673d,"Batty. E, (1st) Ky. Arty. (DYER1:p1530ff) = Battery E, Kentucky Light Artillery"
+U00102c81f6,U8a60dc5b7d,"Simmons' Ky. Battery (DYER1:p506) = Simmonds' Battery (DYER1:p359, DYER3:p573); spelling variant"
+Ufceeca45e9,Uef0a1b761a,index DYER1:p59 'Cass Co. H. G. Cav. Batt'n' = Cass County Home Guard Cavalry Battalion (DYER1:p409); 'Company' is misread of Co.
+Ub8988e0cd0,U6965058449,index DYER1:p59 'Irish Dragoons Cav. Co.' = Irish Dragoons (Naughton's) DYER1:p410
+U3aac7b3aa5,U6965058449,"Naughton's Cavalry Company (Irish Dragoons) = Irish Dragoons (Naughton's); same org date 1861-09-11, DYER3:p894"
+Ua74f2ce253,Udc71c967bc,index DYER1:p59 'Mountain Rangers Cav. Co.' = Mountain Rangers DYER1:p410
+U18214117b7,Ud559ae3dc0,index DYER1:p59 'Soboleski's Cav. Co.' = Soboleski's Independent Company Rangers DYER1:p410
+U55b76d2812,U35ba14774c,"index DYER1:p59 'Hollan Horse Cav. Batt'n' / DYER3 heading = Hollan Horse, U.S. Reserve Corps DYER1:p410"
+Udde776c856,U6d405f1098,DYER1:p409: 'BLACK HAWK CAVALRY BATTALION.-(See BISHOP'S CAVALRY BATTALION.)'; Bishop's is titled 'Black Hawk Cavalry'
+Ua0945146ac,U02cba34f6d,"Knipsel's (DYER1:p60,p414) = Knispel's (DYER3:p912 'See Knispel's Battery'); both attached to 4th Mo. Cav."
+U89a812aeed,U4a4defa0e4,index DYER1:p63 '28th Regt. E. M. Infy.' = 28th Missouri Enrolled Militia
+U43e7198ceb,Uf250c3e92d,index DYER1:p64 '52nd Regt. E. M. Infy.' = 52nd Missouri Enrolled Militia
+U5519e1891f,U0e89265a1b,index DYER1:p66 'Stonas H. G. Co. Infy.' = Stonas' Indpt. Company Ozark County Home Guard (DYER1:p430)
+U4068f76e81,U27d60858c2,Bridges' North Missouri R. R. Militia (DYER1:p431) = Bridges' North Missouri Railroad Militia (DYER3:p976)
+U582b987f2d,U0057cfad09,DYER1:p431 'Buchanan County Militia' = index DYER1:p67 'Buchanan Co. E. M.' = DYER3:p976 Buchanan County Enrolled Militia (the only Buchanan Co. militia in index and DYER3)
+Ue4c148af37,Uc23ec06408,Newman's Prov'l Enrolled Militia (DYER1:p431) = Newman's Provisional Enrolled Militia (DYER3:p977)
+U58bc84f6a9,U6e21b01aba,Pacific R. R. Militia (DYER1:p431) = Pacific Railroad Militia (DYER3:p977)
+U2be3fb6974,U1a9b531c33,index DYER1:p67 'Merias Co. Militia' = DYER1:p431/DYER3:p977 Maries County Militia
+U98ba1cc153,U70a1663502,"King's Company E. R. Guard (DYER1:p429, 'R. R.' misprint; index p66 'King's Co. R. R. Guard') = King's Company Railroad Guard (DYER3:p974), same org Sept-Oct 1861, m.o. Jan 23"
+U0899412f37,U1f7fd8d217,"Adair County Home Guard Company Infantry, Mounted (DYER1:p428) = same (DYER3:p971), formed May 1861, m.o. Oct 1861"
+U852a907217,U798ebaeda0,"Osage County Regiment and Hickory Battalion Home Guard (DYER1:p430) = DYER3:p974 heading; org June-July, m.o. Dec 1861"
+Ufdc2586892,U512c4f0e0d,DYER1:p430 'Philips County Company Home Guard Infantry (Marias Co. Indpt. Company)' = Phelps County Company (Maries Co. Indpt. Company) DYER3:p975; the fused Bennight's rows dropped in service_fixes
+Ub601c18d5f,U51a26948b8,"Gasconade County Battalion, 2nd Home Guard (DYER1:p429, org June m.o. Sept 1861) = index p66 'Gasconade Co. H. G. Batt'n Infy.' = DYER3:p973 heading"
+U99e3bdce0b,U8c50869b62,Dietrich's Independent Company Reserve Corps Infantry (DYER1:p427) = Dietrich's Independent Company Infantry (DYER3:p969); Manchester Aug 15 1861 - Feb 3 1862
+U3144d6d447,Uc5409f6b02,4th Missouri U.S. Reserve Corps (3 months) DYER1:p418 = DYER3:p925 heading; differ only by 'Infantry'
+U5246c844d5,Ue8255baf82,4th Missouri U.S. Reserve Corps (3 years) DYER1:p418 = DYER3:p925; same dates
+U10c8d3397e,U1a5a990beb,3rd Missouri U.S. Reserve Corps (3 months) DYER1:p417 = DYER3:p924; same dates
+U799a01efc8,U318eb56fba,3rd Missouri U.S. Reserve Corps (3 years) DYER1:p417 = DYER3:p924
+U8bc03a6729,Ub926b484e8,"index DYER1:p46 'Updyke's Militia Batty.' = Opdyke's Battery (DYER1:p353, DYER3:p542)"
+U318fde673b,U8e459cdecd,"index DYER1:p46 'Stever's Batty. L. A.' = Stover's Battery (DYER1:p353, DYER3:p542)"
+Ue33afcd875,U5f110bc43b,"Part I heading '3rd REGIMENT HEAVY ARTILLERY.-Org. from 19th N.Y. Infy., Dec. 11, 1861' (DYER1:p452) = Part III '3rd Regiment Light Artillery' org. from 19th Infantry Dec. 11, 1861 (DYER3:p1118); one regiment"
+Uc4fa9c5106,U6ae01664bb,"Battery A, 3rd NY 'Heavy' Artillery (DYER1:p452-453, batteries org. from Co. A 19th Infy.) = Battery A, 3rd NY Light Artillery (DYER3:p1118-1121); Part I mislabels the 3rd NY Artillery as heavy"
+Ud3e5f2d37d,U89a90caa19,"Battery B, 3rd NY 'Heavy' Artillery (DYER1:p452-453, batteries org. from Co. B 19th Infy.) = Battery B, 3rd NY Light Artillery (DYER3:p1118-1121); Part I mislabels the 3rd NY Artillery as heavy"
+U000cc666eb,U9e1a2fc293,"Battery C, 3rd NY 'Heavy' Artillery (DYER1:p452-453, batteries org. from Co. C 19th Infy.) = Battery C, 3rd NY Light Artillery (DYER3:p1118-1121); Part I mislabels the 3rd NY Artillery as heavy"
+Ua4966145f5,U0e47a245a1,"Battery D, 3rd NY 'Heavy' Artillery (DYER1:p452-453, batteries org. from Co. D 19th Infy.) = Battery D, 3rd NY Light Artillery (DYER3:p1118-1121); Part I mislabels the 3rd NY Artillery as heavy"
+U11524960ea,U140686b843,"Battery E, 3rd NY 'Heavy' Artillery (DYER1:p452-453, batteries org. from Co. E 19th Infy.) = Battery E, 3rd NY Light Artillery (DYER3:p1118-1121); Part I mislabels the 3rd NY Artillery as heavy"
+Ube2279c482,U65dea23b1c,"Battery F, 3rd NY 'Heavy' Artillery (DYER1:p452-453, batteries org. from Co. F 19th Infy.) = Battery F, 3rd NY Light Artillery (DYER3:p1118-1121); Part I mislabels the 3rd NY Artillery as heavy"
+Ufd64f990f4,U0ee4ef89a9,"Battery G, 3rd NY 'Heavy' Artillery (DYER1:p452-453, batteries org. from Co. G 19th Infy.) = Battery G, 3rd NY Light Artillery (DYER3:p1118-1121); Part I mislabels the 3rd NY Artillery as heavy"
+Ude2dcabdce,Ua7554cd24a,"Battery H, 3rd NY 'Heavy' Artillery (DYER1:p452-453, batteries org. from Co. H 19th Infy.) = Battery H, 3rd NY Light Artillery (DYER3:p1118-1121); Part I mislabels the 3rd NY Artillery as heavy"
+Ueaf59fac36,U3b99979912,"Battery I, 3rd NY 'Heavy' Artillery (DYER1:p452-453, batteries org. from Co. I 19th Infy.) = Battery I, 3rd NY Light Artillery (DYER3:p1118-1121); Part I mislabels the 3rd NY Artillery as heavy"
+Ub3f95978b6,Uff3b5797f6,"Battery K, 3rd NY 'Heavy' Artillery (DYER1:p452-453, batteries org. from Co. K 19th Infy.) = Battery K, 3rd NY Light Artillery (DYER3:p1118-1121); Part I mislabels the 3rd NY Artillery as heavy"
+U04bc2a356a,Uecbe40d581,"Battery L, 3rd NY 'Heavy' Artillery (DYER1:p452-453, batteries org. from Co. L 19th Infy.) = Battery L, 3rd NY Light Artillery (DYER3:p1118-1121); Part I mislabels the 3rd NY Artillery as heavy"
+Uad00fdc17b,Udef86d3467,"Battery M, 3rd NY 'Heavy' Artillery (DYER1:p452-453, batteries org. from Co. M 19th Infy.) = Battery M, 3rd NY Light Artillery (DYER3:p1118-1121); Part I mislabels the 3rd NY Artillery as heavy"
+U732fa11d3c,U323cd30bb8,"1st Battalion NY Light Artillery (DYER1:p73 list, p449) = Brickel's 1st Battalion German Light Artillery (DYER3:p1104), Batteries A-D; only one 1st Battalion"
+U66b7f53906,Uc39b27eefd,"Devin's Company, 1st Cavalry NYSM: DYER1:p445 (mustered in July 14, out Oct. 23, 1861) = DYER3:p1091 Jackson Horse Guard, same dates"
+U90939bc88e,Uc39b27eefd,"'Devens' Cav. Co.' in NY index (DYER1:p72, beside Oneida and Sauers' companies) = Devin's Company, 1st Cavalry NY Militia"
+U320ebc38e0,Ue45d2e6b49,"'Sauers' Cav. Co.' (DYER1:p72 list) = Sauers' Company C Hussars, 3rd NYSM Cavalry"
+U70aa1a73c1,U956933f84a,"'Allis' 3d Cavalry Howitzer Battery' (DYER2:p744) = Allee's Howitzer Battery, attached to 3rd NY Cavalry (DYER3:p1149)"
+U9835731cd6,U956933f84a,'Allee's Indpt. Batty. L. A.' (DYER1:p74 list) = Allee's Howitzer Battery (DYER3:p1149)
+U7ef256a81e,Ubf2aad4168,"'Fish's Batty. L. A.' (DYER1:p74 list) = Fish's Howitzer Battery, attached to 12th NY Cavalry (DYER3:p1149)"
+Ua1e27bff14,U7175b7c62c,"'Rockwood's Battery (8th S. M.)' at Bull Run (DYER2:p942) = Bookwood's Battery, org. June 1861 from detachments of 8th and 29th NY, Bull Run July 21 (DYER1:p454, DYER3:p1149); OCR variant"
+U540ac9a0f6,Ued18dc3c96,"'N.Y. Marine Arty. Det', Arty. Brig. 18 Corps Dept. N.C., broken up March 1863 (DYER1:p997) = 1st NY Marine Artillery, Dept. of N.C., disbanded March 1863 (DYER1:p449, DYER3:p1105)"
+Uad62d04f18,Ued18dc3c96,'1st Batt'n Marine Arty.' in NY index (DYER1:p73) = 1st Marine Artillery (Naval Brigade); only NY marine artillery organization
+U7ea5f51227,U5dd2ff612e,"'3d Battn. N.Y. H. Arty.' in Defences South of Potomac, to 15th NY H.A. (DYER1:p1047, p860-870) = 3rd Battalion German Heavy Artillery, Def. south of Potomac, to 15th H.A. Sept. 30 1863 (DYER1:p448, DYER3:p1092)"
+U9e86c18314,U7a6b5ba924,"'Battery L, 2d N.Y. Arty' (Cedar Mountain, Vicksburg, Blue Springs, Knoxville; DYER2) = 34th NY Independent Battery, org. as Battery L 2nd NY H.A., same itinerary (DYER1:p460, DYER3:p1148)"
+Ua6dc033eee,Ubf1e551cd5,"NY '1st Sharpshooters' at Appomattox (DYER2:p1077) = 1st NY Battalion Sharpshooters (5th Corps, Appomattox Court House April 9, DYER3:p1154); NY had no 1st Sharpshooter regiment"
+U3aeca89ba9,U2c99ab3bfb,'1st New York Arty' in regiments-losing-50-killed table (DYER1:p134) = 1st NY Light Artillery regiment
+U3391738772,U2a3e489462,"13th NYSM 'Heavy Artillery' org. at Suffolk May 28, out Sept. 28, 1862 (DYER1:p448, DYER3:p1101) = 13th NG Infantry 1862 term, May 30-Sept. 28, 1862 at Suffolk (DYER1:p464, DYER3:p1169); same regiment and term"
+U29ea8cee7e,Ua8111bb0e6,"25th NYSM Infantry (Camp Hamilton/7th Corps Sept. 1862, DYER1:p876; 1861 list DYER2:p940) = 25th NG Infantry (Suffolk, 7th Corps 1862, DYER3:p1178); same practice as other NG/militia merges"
+U480897f6e9,Ue4534e1eb9,28th NYSM Infantry (DYER2:p940 1861 list) = 28th NG Infantry (DYER3:p1181); same practice as other NG/militia merges
+Ub49f56a63a,U430f614266,"Burdsall's Cavalry Company = Burdsell's Independent Company Ohio Cavalry: same org. Carthage/Cincinnati June 5 1861, mustered out Aug 23 1861 (DYER1:p498, DYER3:p1358)"
+U3560090fe8,U430f614266,"Burdsall's Dragoons (DYER2:p1096, Rich Mountain/Scarry Creek 1861) = Burdsell's Independent Co. Ohio Cavalry; DYER3:p1358 lists the same actions"
+U34075701de,Ueb7beddab2,"Paulson's Batty. L. A. (DYER1:p81 index of Ohio units) = Paulsen's Indpt. Battery L. A. (DYER1:p506); spelling variant, only one such battery"
+U53a0f3bb26,Uab4713f217,"Heftman's Batt'n Infy. (DYER1:p87 index, OCR) = Hoffman's Battalion Infantry (DYER1:p532, DYER3:p1567); no Heftman's battalion exists in the text"
+U857c7d6810,U50332f2b04,"48th Ohio Veteran Battalion (mention at DYER3:p1539) = 48th Ohio Battalion Infantry org. July 24 1865 (DYER1:p517, DYER3:p1465)"
+U9a5a1ffb16,Ub9fa8c6ca8,"127th Ohio Infantry '(See 5th U.S.C.T.)' (DYER1:p528) is the same regiment as 127th Ohio Infantry (Colored), designated 5th USCT (DYER3:p1549)"
+Ud77ee911a0,Ubf47ddbb90,"1st Troop Philadelphia Cavalry (DYER2:p1095 Falling Water July 2, 1861) = Philadelphia City Troop (DYER1:p538/DYER3:p1608)"
+U1dd2abcdb2,Ubf47ddbb90,"Part I table 'Phila. Pa. City Troop' muster-out Aug. 1861 (DYER1:p680) = Philadelphia City Troop, mustered out Aug. 17, 1861"
+Uc2e9ba95e8,Ud33b120d08,"HAMMELL'S (DYER1:p539) = HAMMILL'S Independent Company Militia Cavalry (DYER3:p1607): both org. Phila. July 2, 1863, mustered out Sept. 16 (Part I prints 1864, Part III 1863)"
+U59337c7ba0,U02d6c8f9af,"HIBBLE'S (DYER1:p538) = HEBBLE'S Independent Company Cavalry (DYER3:p1607): org. Lancaster July 19, 1864, mustered out Oct. 29, 1864"
+U775b1e8756,U50e2aa9517,"Key's Ringgold Cavalry Company (DYER1:p537) org. Washington, Pa., June 29, 1861, to Ringgold Battalion Sept. 1862 = Ringgold Cavalry Company (DYER3:p1608)"
+U641f659772,U50e2aa9517,"Keys' Washington (Pa.) Cavalry Company, org. Washington, Pa., June 29, 1861 (DYER3:p1606 Ringgold Battalion heading) = Ringgold Cavalry Company"
+Ubbe848ad8f,U30d8603173,"Lafayette County Cavalry Company (DYER2 Moorefield Apr 6 1863, Burlington Oct 13 1863) = Lafayette Company Cavalry, same events in DYER3:p1607"
+U5a0a75a1a6,U30d8603173,"Smith's Lafayette Cavalry Company (DYER1:p538) org. Wheeling Nov. 6, 1862, to Ringgold Battalion Feb. 9, 1864 = Lafayette Company Cavalry (DYER3:p1607)"
+U4b7f9ee385,Ufce67ed6c2,"Greenfield's Washington Cavalry Company (DYER1:p538) org. Wheeling Aug. 19, 1861, to Ringgold Battalion Feb. 9, 1864 = Washington County Cavalry Company (DYER3:p1609)"
+Udc1e9da8ef,Ufce67ed6c2,Part I table 'Washington Pa. Cav' to 22d Pa. Cav. Feb. 1864 (DYER1:p1060) = Washington County Cavalry Company
+U942d961c20,Ufce67ed6c2,"'Washington Cavalry Company' Winchester Mar 23 and Columbia Furnace Apr 16, 1862 (DYER2:p945/947) = Washington County Cavalry Company (DYER3:p1609 has both)"
+Uf854b5e62b,U6c2604f93f,"Collis' Independent Company (DYER3:p1761) org. Phila. Aug. 17, 1861, to 114th Pa. as Co. A = Collis' Zouaves d'Afrique"
+U492bbd0747,U6c2604f93f,'Collis' Penna. Zouaves' Part I table (DYER1:p928) = Collis' Zouaves d'Afrique
+Ud375537950,U3aca5fc2f7,"Part I list 'Helmbolt's Co. Mil. Infy.' (DYER1:p97) = HELMBOLD'S Independent Company Militia Infantry (DYER1:p568, DYER3:p1762)"
+Uc8f1266826,U8cbf47d02a,"Independent Battalion Light Artillery (DYER1:p543) org. Pittsburg May-June 1864, mustered out Sept. 6, 1864 = KNAP'S INDEPENDENT BATTALION (DYER3:p1627), same dates"
+U76ba481848,U8cbf47d02a,Part I list 'Knap's 1st Batt'n L. A.' (DYER1:p90) = Knap's Independent Battalion Light Artillery (DYER3:p1627)
+U0d2640a3f6,U8cbf47d02a,"'1st Penna. Arty. Battn.' June 1864 to Def. North of Potomac, 22nd Corps, muster-out Sept. 1864 (DYER1:p1041) = Knap's Independent Battalion (Defences of Washington north of the Potomac, mustered out Sept. 6, 1864)"
+U9b86bea550,U290e216cc9,Part I list 'Keystone Batty. L. A. 2nd.' (DYER1:p90) = KEYSTONE INDEPENDENT MILITIA BATTERY NO. 2 (DYER3:p1627)
+U9dc862040e,Udbd9dda551,"Part I list 'Landis' Phila. Batty. L. A.' (DYER1:p90) = LANDIS' INDEPENDENT MILITIA BATTERY, org. Philadelphia (DYER3:p1627)"
+U85b3e51334,Udbd9dda551,"'Philadelphia Battery Light Arty.' at Oyster Point June 28-29, 1863 (DYER2:p755) = Landis' Philadelphia militia battery (Carlisle 1863; earlier merge U7599740f08 from the same pages)"
+Ub9506dfd9a,Ucef6719aff,"Part I list 'Millin's Militia Batty. L. A.' (DYER1:p90) has no Part III heading; the only militia battery of that name is MILLER'S INDEPENDENT MILITIA BATTERY (DYER1:p543, DYER3:p1627)"
+Ue9ea54b0e8,U049faefe78,"Part I list '1st Marine Batt'n H. A.' (DYER1:p89) = SEGEBARTH'S BATTALION MARINE ARTILLERY (DYER3:p1612), the only PA marine artillery battalion"
+U59bbfa77b9,U3d039d56fd,"195th REGIMENT INFANTRY 100 days, org. July 24, 1864, mustered out Nov. 4, 1864 (DYER1:p566) = DYER3:p1754 195th Regiment (100 days), same dates"
+U949f900dc4,U3eaac77c7e,"McLain's Battery (CO index DYER1:p31) = McLane's Independent Battery, Colorado; spelling variant"
+U335407a49a,U3eaac77c7e,"McLean's Colo. Battery (DYER1:p1689-90, muster out Aug 1865) = McLane's Independent Battery (mustered out Aug 31 1865, DYER3:p30)"
+U850e83a5a8,U3eaac77c7e,"Colorado raised only one battery (McLane's/McLain's Independent Battery, DYER3:p30); its Part III record includes Mine Creek/Charlot Oct 25 and Newtonia Oct 28 1864, the actions credited to '1st Colo. Batty' in DYER2:p501/p723"
+U3b7e9699b4,U9aec866d31,"Dodd's Company at Valverde (DYER2:p1140) = Todd's (Dodd's) Independent Company, Co. B 2nd Colorado Inf; DYER3:p31 'Dodd's Company ... joined Canby ... Valverde February 21 (Co. B)'"
+U78d683a5f7,U3201fbb7ea,"Battery A of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery A, 1st Tenn. Arty' / 'Battery A, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+U5471a3a4b8,U3201fbb7ea,"Battery A of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery A, 1st Tenn. Arty' / 'Battery A, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+U6ae1eb15e4,U4964d58e0a,"Battery B of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery B, 1st Tenn. Arty' / 'Battery B, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+Ub8aa91a67b,U4964d58e0a,"Battery B of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery B, 1st Tenn. Arty' / 'Battery B, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+U53dce14a93,Ua0d995463c,"Battery C of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery C, 1st Tenn. Arty' / 'Battery C, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+U9ceb489b66,Ua0d995463c,"Battery C of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery C, 1st Tenn. Arty' / 'Battery C, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+U0240eeca73,Udc5407b92b,"Battery D of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery D, 1st Tenn. Arty' / 'Battery D, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+U7940617155,Udc5407b92b,"Battery D of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery D, 1st Tenn. Arty' / 'Battery D, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+Uf43dae3bf6,U84395a46a0,"Battery E of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery E, 1st Tenn. Arty' / 'Battery E, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+U03822bbdcb,U84395a46a0,"Battery E of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery E, 1st Tenn. Arty' / 'Battery E, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+Udd1ef70104,Uf35df4e504,"Battery F of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery F, 1st Tenn. Arty' / 'Battery F, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+U5df2850206,Uf35df4e504,"Battery F of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery F, 1st Tenn. Arty' / 'Battery F, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+Ua8b09fb1f1,Uf78ab601d9,"Battery G of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery G, 1st Tenn. Arty' / 'Battery G, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+U47ba41da02,Uf78ab601d9,"Battery G of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery G, 1st Tenn. Arty' / 'Battery G, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+U37b3685837,Ude1f82ae65,"Battery K of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery K, 1st Tenn. Arty' / 'Battery K, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+U3c1d5ff8ef,Ude1f82ae65,"Battery K of the Tennessee (Union) light artillery: Dyer has one set of lettered batteries, the '1st BATTALION LIGHT ARTILLERY' Batteries A-G,K (DYER1:p578, DYER3:p1803-05); 'Battery K, 1st Tenn. Arty' / 'Battery K, Tenn. Light Arty' are the same battery (matching services, same muster-out July 1865)"
+U1d247c5339,U4f925b87fa,"Battery A, West Virginia Light Artillery (Part II 'Battery ""A"" Light Arty', WV index DYER1:p101-102) = Battery A, 1st West Virginia Light Artillery; WV had one light artillery regiment (DYER3:p1851-55)"
+U4cb5f70819,U0c9a0510e0,"Battery B, West Virginia Light Artillery (Part II 'Battery ""B"" Light Arty', WV index DYER1:p101-102) = Battery B, 1st West Virginia Light Artillery; WV had one light artillery regiment (DYER3:p1851-55)"
+U0c1aa36c8d,U010aac3919,"Battery C, West Virginia Light Artillery (Part II 'Battery ""C"" Light Arty', WV index DYER1:p101-102) = Battery C, 1st West Virginia Light Artillery; WV had one light artillery regiment (DYER3:p1851-55)"
+Uf2f09614aa,Ub44113c347,"Battery D, West Virginia Light Artillery (Part II 'Battery ""D"" Light Arty', WV index DYER1:p101-102) = Battery D, 1st West Virginia Light Artillery; WV had one light artillery regiment (DYER3:p1851-55)"
+U44d72cd2c8,U152b114fac,"Battery E, West Virginia Light Artillery (Part II 'Battery ""E"" Light Arty', WV index DYER1:p101-102) = Battery E, 1st West Virginia Light Artillery; WV had one light artillery regiment (DYER3:p1851-55)"
+Uaf434f9738,U0f16f14519,"Battery F, West Virginia Light Artillery (Part II 'Battery ""F"" Light Arty', WV index DYER1:p101-102) = Battery F, 1st West Virginia Light Artillery; WV had one light artillery regiment (DYER3:p1851-55)"
+U795f826eaa,Udcba71cbac,"Battery G, West Virginia Light Artillery (Part II 'Battery ""G"" Light Arty', WV index DYER1:p101-102) = Battery G, 1st West Virginia Light Artillery; WV had one light artillery regiment (DYER3:p1851-55)"
+Ud1243a3f9c,Uf034f9ea08,"Battery H, West Virginia Light Artillery (Part II 'Battery ""H"" Light Arty', WV index DYER1:p101-102) = Battery H, 1st West Virginia Light Artillery; WV had one light artillery regiment (DYER3:p1851-55)"
+U485a179d7a,U88ab6fe49b,"Loudoun Rangers (Samuel Means' Independent Rangers), Co. A Jun 20 1862, Co. B Jan 26 1864, mustered out Bolivar May 31 1865 (DYER3:p1840; DYER1:p585 VA index; DYER1:p587 WV index); Part II calls it Means' (Indpt.) Cavalry Company / Loudoun County Rangers"
+U0992f362b6,U88ab6fe49b,"Loudoun Rangers (Samuel Means' Independent Rangers), Co. A Jun 20 1862, Co. B Jan 26 1864, mustered out Bolivar May 31 1865 (DYER3:p1840; DYER1:p585 VA index; DYER1:p587 WV index); Part II calls it Means' (Indpt.) Cavalry Company / Loudoun County Rangers"
+Ub2efd20517,U88ab6fe49b,"Loudoun Rangers (Samuel Means' Independent Rangers), Co. A Jun 20 1862, Co. B Jan 26 1864, mustered out Bolivar May 31 1865 (DYER3:p1840; DYER1:p585 VA index; DYER1:p587 WV index); Part II calls it Means' (Indpt.) Cavalry Company / Loudoun County Rangers"
+U9a9437100a,U88ab6fe49b,"Loudoun Rangers (Samuel Means' Independent Rangers), Co. A Jun 20 1862, Co. B Jan 26 1864, mustered out Bolivar May 31 1865 (DYER3:p1840; DYER1:p585 VA index; DYER1:p587 WV index); Part II calls it Means' (Indpt.) Cavalry Company / Loudoun County Rangers"
+Ud84b6b88eb,U88ab6fe49b,"Loudoun Rangers (Samuel Means' Independent Rangers), Co. A Jun 20 1862, Co. B Jan 26 1864, mustered out Bolivar May 31 1865 (DYER3:p1840; DYER1:p585 VA index; DYER1:p587 WV index); Part II calls it Means' (Indpt.) Cavalry Company / Loudoun County Rangers"
+Uc6433de99e,U439b352054,"Vilal's = Vidal's Cavalry Company, New Mexico: same org Santa Fe Jul 12 1861 / m.o. Oct 12 1861 (DYER1:p443 vs DYER3:p1046); OCR/spelling variant"
+U4775677201,U3fbba9a20b,"Taffola's = Tafolla's Militia Company Infantry, New Mexico: same org Fort Craig Nov 20 1861, m.o. Feb 1862 (DYER1:p443, DYER3:p1047)"
+U335d5516da,Ue1e4de3a1d,NM index DYER1:p71 '1st Batt'n Cav. and Infy.' = 1st New Mexico Battalion Cavalry and Infantry
+Uf35f84f3f5,U1bc6ab0654,"TN index DYER1:p99 'Tennessee and Alabama Vidette Cavalry' = 1st Tennessee and Alabama Vidette Cavalry (the only such regiment, DYER1:p577)"
+U055a59fbec,Uf8053d9841,TN index stub '9th Regt. Infy.' : DYER1:p581 '9th REGIMENT.-(See 6th Regt. Cav.)' -- the 9th was completed as the 6th Tennessee Cavalry
+U815ddffcb2,Ubf206c1036,"'1st Virginia Union Cavalry' (DYER3:p661, p1608: Pa. companies attached Aug 1861-Jan 1862) is the Union 1st (West) Virginia Cavalry, org. Jul 1861"
+Ud00ba35e0c,U2a6dd09311,"1st U.S. Engineer Battalion (DYER2 rows ""1st Engineer Battalion"") = the regular battalion whose history is DYER3 p1998 (1st U.S. Battalion Engineers)"
+U6762350d04,U2a6dd09311,"""U.S. Engineer Battalion"" (DYER2 rows read ""1st Engineer Battalion""/""1st Battalion Engineers"", AoP 1862-64) = regular battalion, DYER3 p1998"
+U04cec9fe30,U2a6dd09311,"""Batt. U.S. Engineers."" in Engineer Brigade, Army of the Potomac 1862-65 (DYER1 p716 troop table) = the regular Engineer Battalion, DYER3 p1998"
+U2cb0783f5e,U9901ad7c14,"1st Company Pontooners, U.S. Vols (DYER1 p616: org New Orleans Feb 28 1865) = 1st Company U.S. Pontoneers (DYER3 p2021, same org place/date)"
+Ud93709fbcb,U9901ad7c14,"DYER1 p106 index ""1st Co. Pontoneers."" = 1st Company U.S. Pontoneers (DYER3 p2021)"
+U232ff2b70a,Uaebb6f4b34,"1st Independent Company, U.S. Vols (DYER1 p616: org Baltimore as Co. G 1st Conn. Cav., mustered out Nov 16 1865) = same company in DYER3 p2020-21"
+U19e45d4e63,U7b167775ef,"Fry's Provisional Cavalry Regiment (DYER2 p595 Md. skirmishes July 9-14 1864) = Fry's Provisional Regiment Cavalry, U.S. (DYER2 p1145 Fort Stevens July 11-12 1864); stateless copy"
+Ufff3266fa8,U0549bb48b4,"DYER1 p583 Vermont section ""COMPANY F, FIRST UNITED STATES SHARPSHOOTERS.-Org. at West Randolph"" = Vermont company record"
+Ucb48cda746,U4d3bd1033f,DYER1 p583 Vermont section Company E 2nd U.S.S.S. = Vermont company record
+Ua662a3dee1,Uc22f52513b,DYER1 p583 Vermont section Company H 2nd U.S.S.S. = Vermont company record
+Uc1f7491892,Ud6daf3a2b5,"DYER1 p595 Wisconsin section ""COMPANY G 1st BERDAN SHARPSHOOTERS.-Org. at Camp Randall, Wis."" = Wisconsin company record"
+U2ecfd5f214,Uf47ab5794e,"DYER3 p809 Michigan section Company ""C"" 1st U.S.S.S. = Michigan company record"
+Ud17cb4b280,U55bdb60bb2,"DYER3 p809 Michigan section Company ""I"" 1st U.S.S.S. = Michigan company record"
+U2e0fb21654,Uc3fd726b96,"DYER3 p809 Michigan section Company ""K"" 1st U.S.S.S. = Michigan company record"
+Ua0a29ea062,Uc88554c9dc,"DYER3 p809 Michigan section Company ""B"" 2nd U.S.S.S. = Michigan company record"
+U0c48981f22,Uef45479e74,"""Battery G 6th Arty."" at Port Hudson ops Mar 1863 (DYER2 p555) is a misprint: there was no 6th U.S. Artillery; Dyer's Port Hudson siege roster (DYER2 p560) lists Battery ""G"" 5th Arty."
+Ud653435ccb,Ub30f3356f9,"""Battery H 6th Arty."" at Lawrenceburg Ky. Oct 8 1862 (DYER2 p523) is a misprint: no 6th U.S. Artillery existed; Battery H 5th U.S. history (DYER3 p1995, chunk DYER3_060 l.333) lists Lawrenceburg Oct 8"
