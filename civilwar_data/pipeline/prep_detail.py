@@ -218,6 +218,7 @@ for r in sorted(S, key=lambda r: (r['unit_id'], r['date_start'] or '9', 0 if r['
     if not txt.strip() and not e_: continue  # nothing to show
     c = next((xy[l] for l in ids(r['location_ids']) if l in xy), None)
     row = [r['date_start'], r['date_end'], '' if e_ and txt == ev[e_]['name'] else txt[:240], e_, c, pages(r['sources'], 2), ('DISCHARGED' if txt.lstrip().lower().startswith('discharged') else r['service_type']), r['detachment'][:60]]
+    if r['date_precision'] == 'inferred': row.append(1)  # [8] estimated date (shown as c. Mon YYYY)
     d['sv'].append(row); svk[k] = row
     if p3 and r['service_type']: twin.setdefault(k2, row)
     if r['unit_id'] not in skip_u and r['date_start'] and not (e_ and ev[e_]['event_class'] == 'campaign'):  # a campaign's place list is not a station

@@ -86,10 +86,16 @@ bash ../v4design/sync_data.sh                # copy v3 data -> civilwar_v4design
 
 ## In progress at time of writing
 
-- Showing estimated (inferred) dates as "c. Mar 1862" and fading guessed map positions.
-- Giving veterans and recruits transferred after muster-out the muster-out date.
-- Then two rounds of UI polish and data cleanup. Each round appends to the log below.
+- Two rounds of UI polish and data cleanup. Each round appends to the log below.
 
 ## Round log
 
 <!-- Append one entry per round: date, what was done, counts, verification, what is left. -->
+
+### 2026-12-23: estimated dates and post-muster-out rows
+- **Estimated dates.** Inferred dates now show as "c. Mon YYYY", with the tooltip "Estimated from neighbouring entries". The flag is element [8] of the service row (prep_detail.py) and is rendered by detail.js. 1,371 entries across 960 units carry it. Map tracks already treat inferred points as guessed (the tracks.json flag).
+- **Post-muster-out rows.** Step U gives "transferred to / consolidated with / Recruits transferred" rows the unit's muster-out date, marked inferred. 87 rows. Verification: 14 of 15 correct.
+- **Undated rows** now total 1,068.
+- **Left:**
+  - Row 4af4419de39e (U90313677e0): its muster-out row took the July 10, 1865 discharge date, but the regiment was mustered out June 26, 1863. Needs a curation fix.
+  - The unit mini-map track (`trk`) has no guessed flag.

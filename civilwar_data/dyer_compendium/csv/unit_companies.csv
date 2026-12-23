@@ -435,7 +435,7 @@ U07b0921c37,E,event,1862-12-07,,Hartsville,L88742c256d,E8c8ed3601b,"Hartsville, 
 U07b0921c37,F,organized,1862-07,,,,,"Companies ""A,"" ""C,"" ""D"" and ""F"" organized at Harrodsburg, Ky., July, 1862.",c00d2b1c8ab6,DYER3:p565,service_text
 U07b0921c37,F,service,1862-07-22,,,,,"Companies ""A,"" ""C,"" ""D"" and ""F"" moved to Frankfort, Ky., July 22, 1862",64a57e4b2445,DYER3:p565,service_detachment
 U07b0921c37,detachment,event,1863-07-26,1863-07-26,,,E68b7907576,"Skirmish at New Lisbon, Ohio",ep:E68b7907576:U07b0921c37,DYER2:p1147;DYER3:p564;DYER3:p566;DYER3:p567,participant
-U07b7740e0f,recruits,transferred,,,,,,Recruits transferred to 51st Pennsylvania.,2008f3d7ac76,DYER3:p1756,service_detachment
+U07b7740e0f,recruits,transferred,1865-05-30,,,,,Recruits transferred to 51st Pennsylvania.,2008f3d7ac76,DYER3:p1756,service_detachment
 U082b40cb9a,detachment,event,1861-10-13,,Beckwith Farm,L083ef9cafd,Ecca80de246,"Skirmish, Beckwith Farm, near Bird's Point Detachment of Cavalry under Lieut. Tufts. Union loss, 2 killed, 5 wounded. Total, 7.",1bfe27afda7c,DYER2:p656,service_detachment
 U082c5fa96d,B,event,1864-08-14,1864-08-15,Dalton,Le72aeb8c38,E249f2190bc,"Dalton August 14-15 (Co. ""B"").",14fec4d5ad57,DYER2:p484;DYER3:p563,service_detachment
 U082c5fa96d,B,event,1864-10-13,1864-10-13,Dalton,Le72aeb8c38,E627aefc477,"Surrender of Dalton October 13 (Co. ""B"").",425bd5d90f2c,DYER2:p491;DYER3:p563,service_detachment
@@ -3316,8 +3316,8 @@ U18f10705dd,I,mustered_out,1865-04-12,,,,,"Companies ""I"" and ""K"" April 12, 1
 U18f10705dd,K,mustered_out,1865-04-12,,,,,"Companies ""I"" and ""K"" April 12, 1865",e247eb28ff2e,DYER3:p612,service_text
 U19367fcc8c,B,attached,1862-03,1863-02,,,,Attached to Military District of Washington,att:183326509f50,DYER1:p859,attachment
 U19367fcc8c,detachment,event,1861-04-19,,Baltimore,L83fb748fca,E85428f5326,"(a detachment attacked in streets of Baltimore April 19, 1861)",7a2e3e453cf5,DYER2:p581;DYER2:p587;DYER3:p1650,service_detachment
-U19367fcc8c,recruits,transferred,,,,,,Veterans and Recruits transferred to 99th Pennsylvania.,aaf99b108177,DYER3:p1651,service_detachment
-U19367fcc8c,veterans,transferred,,,,,,Veterans and Recruits transferred to 99th Pennsylvania.,aaf99b108177,DYER3:p1651,service_detachment
+U19367fcc8c,recruits,transferred,1864-06-18,,,,,Veterans and Recruits transferred to 99th Pennsylvania.,aaf99b108177,DYER3:p1651,service_detachment
+U19367fcc8c,veterans,transferred,1864-06-18,,,,,Veterans and Recruits transferred to 99th Pennsylvania.,aaf99b108177,DYER3:p1651,service_detachment
 U194ba41a60,veterans,service,1864-03,1864-04,,,,Veterans on furlough March and April.,30e1cbfddd9d-2,DYER3:p502,service_detachment
 U194ba41a60,veterans,service,1864-04,,,,,Veterans on furlough March and April.,30e1cbfddd9d,DYER3:p502,service_detachment
 U1957ff48f6,A,event,1862-03-26,1862-03-26,,,Ed5cbb32835,"Skirmish at Apache Canon, near Santa Fe, N. Mex.",ep:Ed5cbb32835:U1957ff48f6,DYER2:p1127;DYER2:p1129;DYER2:p1140;DYER3:p31,participant
@@ -4033,7 +4033,7 @@ U257abfe3ae,B,event,1861-10-26,1861-10-26,South Branch Bridge,Leb123c230e,Ed6560
 U257abfe3ae,B,attached,1862-03,1862-08,,,,"Attached to Unattached, West Virginia",att:e3500e87bc5e,DYER3:p663,attachment
 U257abfe3ae,B,event,1862-04-23,1862-04-23,Grass Lick,L307c2d3e58,Ed464875059,"Grass Lick, W. Va., April 23 (Co. ""B"").",547c45e99e3b,DYER2:p1100;DYER3:p663,service_detachment
 U257abfe3ae,B,event,1862-05-07,1862-05-07,Wardensville,L3a18cbc998,Ec5fc4c7e4c,"Wardensville, W. Va., May 7 (Co. ""B"").",64631b9c1b8b,DYER3:p663,service_detachment
-U257abfe3ae,B,event,1863-06-15,1863-06-15,Winchester,L7382039095,E2ba954cacb,"Winchester June 15 (Co. ""B"").",c2221fdb8549,DYER2:p988;DYER3:p664,service_detachment
+U257abfe3ae,B,event,1863-06-15,1863-06-15,Winchester,L7382039095,E5c38b7671b,"Winchester June 15 (Co. ""B"").",c2221fdb8549,DYER2:p988;DYER3:p664,service_detachment
 U257abfe3ae,B,attached,1863-08,1863-12,,,,"Attached to Department of West Virginia, MARTINSBURG, W. VA.",att:8906b81e8f6d,DYER1:p1056,attachment
 U257abfe3ae,B,event,1863-10-07,1863-10-07,Charleston,L316117dd5f,Ef351661702,"Charleston October 7 (Co. ""B"").",f2fbab91e4a9,DYER3:p664,service_detachment
 U257abfe3ae,B,organized,,,,,,"Co. ""B""), Horner's (",6f822a43aa2d,DYER3:p663,service_text
@@ -4081,7 +4081,7 @@ U25f372e281,F,service,1864-10,1864-11,,,,"Companies ""A,"" ""B,"" ""C,"" ""D"" a
 U25f372e281,F,service,1864-11,,,,,"Companies ""A,"" ""B,"" ""C,"" ""D"" and ""F"" reached Nashville during October and November.",e2b9ca3ee1c3,DYER3:p1938,service_detachment
 U26a4abcc98,battalion 1,event,1864-02-22,1864-02-22,,,Efe603d6c71,"Skirmish at Gibson's and Wyerman's Mills, Va.",ep:Efe603d6c71:U26a4abcc98,DYER2:p1010;DYER3:p1800,participant
 U26a4abcc98,detachment,event,1863-09-07,1863-09-10,Cumberland Gap,Ldb6539ce39,E5737b2f762,Sept. 7-10 Operations about and Capture of Cumberland Gap,a3db21cea08e,DYER2:p845,service_detachment
-U26ed8e7d0b,veterans,transferred,,,,,,Veterans and Recruits transferred to 1st Michigan Infantry.,4925411899a3,DYER3:p815,service_detachment
+U26ed8e7d0b,veterans,transferred,1864-06-30,,,,,Veterans and Recruits transferred to 1st Michigan Infantry.,4925411899a3,DYER3:p815,service_detachment
 U26f886bedb,detachment,event,1864-06-09,,Cynthiana,La92f4ffc5c,Efcdae231ab,Action at Cynthiana June 9 (Detachment captured).,f74287cbbcfa,DYER2:p532;DYER3:p1559,service_detachment
 U2739a8d98c,detachment,event,1863-08-28,,Narrows,L5c240154aa,Ed40c8e86d5,"Narrows, near Shellmound, August 28 (Detachment).",732b948af737,DYER2:p844;DYER3:p449,service_detachment
 U274d9333a8,K,event,1862-09-14,1862-09-17,Munfordsville,Lf0bfbe4901,Eae8142c0a0,"Company ""K"" at siege of Munfordsville, Ky., September 14-17.",c3afe50ebd92,DYER2:p521;DYER3:p431,service_detachment
@@ -4346,8 +4346,8 @@ U2bd32c95f9,F,event,1864-10-26,1864-10-27,Pilot Knob,L9a89a50541,E714e645a25,"(C
 U2bd32c95f9,detachment,event,1864-09-26,,Fort Davidson,L8ee8ebed88,E6bec7bc2e6,"Sept. 26 Engagement, Fort Davidson, Pilot Knob.",a9da223e3d14,DYER2:p721,service_detachment
 U2bd32c95f9,detachment,event,1864-10-01,,Leesburg,L41ee24823a,E38ed9c4360,"Oct. 1 Skirmish, Leesburg or Harrison",e6a7350f01e6,DYER2:p721,service_detachment
 U2c4df490fa,detachment,event,1863-05-03,1863-05-03,Hill's Point,L34c77090b7,Eb28c110610,"May 3 Skirmish, Hill's Point",92d488b18814,DYER2:p984,service_detachment
-U2c4df490fa,recruits,transferred,,,,,,Veterans and Recruits transferred to 48th New York Infantry,a8a5deb8271c,DYER3:p1277,service_detachment
-U2c4df490fa,veterans,transferred,,,,,,Veterans and Recruits transferred to 48th New York Infantry,a8a5deb8271c,DYER3:p1277,service_detachment
+U2c4df490fa,recruits,transferred,1865-06-08,,,,,Veterans and Recruits transferred to 48th New York Infantry,a8a5deb8271c,DYER3:p1277,service_detachment
+U2c4df490fa,veterans,transferred,1865-06-08,,,,,Veterans and Recruits transferred to 48th New York Infantry,a8a5deb8271c,DYER3:p1277,service_detachment
 U2c532063d7,A,event,1862-02-28,1862-04-08,,,Eb84a3f84c7,"Operations at New Madrid, Mo.",ep:Eb84a3f84c7:U2c532063d7,DYER2:p668;DYER2:p676;DYER2:p695;DYER3:p214;DYER3:p231,participant
 U2c532063d7,B,event,1862-02-28,1862-04-08,,,Eb84a3f84c7,"Operations at New Madrid, Mo.",ep:Eb84a3f84c7:U2c532063d7,DYER2:p668;DYER2:p676;DYER2:p695;DYER3:p214;DYER3:p231,participant
 U2c532063d7,C,event,1862-02-28,1862-04-08,,,Eb84a3f84c7,"Operations at New Madrid, Mo.",ep:Eb84a3f84c7:U2c532063d7,DYER2:p668;DYER2:p676;DYER2:p695;DYER3:p214;DYER3:p231,participant
@@ -4417,7 +4417,7 @@ U2caf059bf1,I,attached,1863-06,1863-07,,,,"Attached to Independent Brigade, Fren
 U2caf059bf1,I,attached,1863-06,1863-07,,,,"Attached to Maryland Brigade, French's Command (Division), VIII Corps, Middle Department",att:cad1d8402ba2,DYER1:p925,attachment
 U2caf059bf1,I,attached,1863-06,1863-07,,,,"Attached to Maryland Brigade, VIII Corps, French's Command",att:a7a4474c082b,DYER3:p696,attachment
 U2caf059bf1,I,service,1863-06-10,,Winchester,L7382039095,,"Co. ""I"" moved to Winchester June 10, 1863, and participated in the Battle of Winchester June 13-15, and retreat to Harper's Ferry.",e833921d2f46,DYER3:p696,service_detachment
-U2caf059bf1,I,event,1863-06-13,1863-06-15,Winchester,L7382039095,E2ba954cacb,"June 13-15 Actions and Battle, Winchester.",d9bc6e98e0c1,DYER2:p988,service_detachment
+U2caf059bf1,I,event,1863-06-13,1863-06-15,Winchester,L7382039095,E5c38b7671b,"June 13-15 Actions and Battle, Winchester.",d9bc6e98e0c1,DYER2:p988,service_detachment
 U2caf059bf1,I,event,1863-06-16,1863-07-01,Harper's Ferry,Lc10988ec70,Eaef527ed34,Defence of Harper's Ferry June 16-July 1.,0eca0e5010f6,DYER3:p696,service_detachment
 U2caf059bf1,I,attached,1863-07,1863-08,,,,"Attached to Army of the Potomac, Arty. Reserve",att:3d91ddfdfba4,DYER1:p380,attachment
 U2caf059bf1,I,attached,1863-07,1863-08,,,,"Attached to Army of the Potomac, Artillery Reserve",att:3eacbd570847,DYER3:p696,attachment
@@ -4604,7 +4604,7 @@ U37646c45d4,H,service,1864-06-11,,Covington,L49db51da24,,"Companies ""B,"" ""D,"
 U37646c45d4,I,service,1864-06-11,,Covington,L49db51da24,,"Companies ""B,"" ""D,"" ""E,"" ""G,"" ""H"" and ""I"" moved to Covington, Ky., June 11.",b3132ba776e9,DYER3:p1557,service_detachment
 U37646c45d4,K,service,1864-05-20,1864-09-04,"Tod Barracks, Columbus",L376e11e3dd,,"Companies ""A,"" ""C,"" ""F"" and ""K"" on duty at Tod Barracks, Columbus, Ohio, till September 4.",6e2e9f865b7a,DYER3:p1557,service_detachment
 U37701953bf,detachment,mustered_out,1865-08-10,1865-12-02,,,,"Mustered out by detachments August 10 to December 2, 1865.",bb250a3c3027,DYER3:p2093,service_detachment
-U379579c9bc,veterans,transferred,,,,,,Veterans and Recruits transferred to 2nd New Hampshire Infantry.,e5d816cef771,DYER3:p1001,service_detachment
+U379579c9bc,veterans,transferred,1865-06-21,,,,,Veterans and Recruits transferred to 2nd New Hampshire Infantry.,e5d816cef771,DYER3:p1001,service_detachment
 U379613657c,detachment,mustered_out,1865-05-15,1865-08-31,,,,"Mustered out by detachments May 15 to August 31, 1865.",3ae0b9bb6cd3,DYER3:p2107,service_detachment
 U379b473c43,section,event,1862-10-27,1862-10-27,Pittman's Ferry,Le458dc30f4,Ee20a842823,Oct. 27 Action. Pittman's Ferry,cb661e1c50a8,DYER2:p394,service_detachment
 U37a2075237,A,event,1862-11-07,1862-11-07,Spaulding's,Lc3ec4ec331,Edbb50f8f06,"Before muster, 3 Companies on Expedition along coasts of Georgia and Florida November 3-10, 1862 Spalding's, on Sapello River, Ga., November 7 (Co. ""A"").",52130f5ad337,DYER2:p453;DYER3:p1786,service_detachment
@@ -4616,10 +4616,12 @@ U37a2075237,F,service,1863-09,1863-10-02,Hilton Head,L19cec7300a,,"Cos. ""A"" an
 U37a2075237,K,event,1863-11-23,1863-11-25,Pocotaligo,L00aa5e9a23,E81a85cf389,"Expedition to Pocotaligo, S.C., November 23-25 (Cos. ""E"" and ""K"").",d2126501c3eb,DYER3:p1786,service_detachment
 U37a2075237,K,service,,1863-09,Hilton Head,L19cec7300a,,"Cos. ""C"" and ""K"" at Hilton Head, S.C., till September, 1863, then moved to Beaufort, S.C.;",f773f0763d0f,DYER3:p1786,service_detachment
 U37a2075237,detachment,event,1862-11-03,1862-11-10,,,E21ec352cea,"Before muster, 3 Companies on Expedition along coasts of Georgia and Florida November 3-10, 1862 Spalding's, on Sapello River, Ga., November 7 (Co. ""A"").",03cb860d47c5,DYER3:p1786,service_detachment
-U37b9114e8e,B,event,1862-07-06,1862-07-08,Waynesville,L02196500d9,E79d67599a1,"Scout from Waynesville to Big Piney July 6-8, 1862 (Cos. ""B"" and ""F"").",2d8a9c8afdb3,DYER2:p686;DYER2:p699;DYER3:p890,service_detachment
+U37b9114e8e,B,event,1862-07-06,1862-07-08,Waynesville,L02196500d9,E79d67599a1,Scout from Waynesville to Big Piney,916fabe6d0b9,DYER2:p699;DYER2:p686,service_detachment
+U37b9114e8e,B,event,1862-07-06,1862-07-08,Waynesville,L02196500d9,E150d91ce68,"Scout from Waynesville to Big Piney July 6-8, 1862 (Cos. ""B"" and ""F"").",2d8a9c8afdb3,DYER3:p890,service_detachment
 U37b9114e8e,D,event,1862-08-08,1862-08-15,,,E0a40383fc9,"Pursuit of Poindexter in Missouri and skirmishes at Grand River, Lee's Ford, Chariton River, Walnut Creek, Compton's Ferry, Switzler's Mills and Yellow Creek, August 8-15 (Co. ""D"").",45fc926fa570,DYER2:p678;DYER2:p701;DYER3:p890,service_detachment
 U37b9114e8e,E,event,1862-09-23,1862-09-24,Eureka,La2e2cf27cc,E551ddfcc68,"Expedition from Eureka September 23-24 (Co. ""E"").",005c70047cb5,DYER2:p703;DYER3:p890,service_detachment
-U37b9114e8e,F,event,1862-07-06,1862-07-08,Waynesville,L02196500d9,E79d67599a1,"Scout from Waynesville to Big Piney July 6-8, 1862 (Cos. ""B"" and ""F"").",2d8a9c8afdb3,DYER2:p686;DYER2:p699;DYER3:p890,service_detachment
+U37b9114e8e,F,event,1862-07-06,1862-07-08,Waynesville,L02196500d9,E79d67599a1,Scout from Waynesville to Big Piney,916fabe6d0b9,DYER2:p699;DYER2:p686,service_detachment
+U37b9114e8e,F,event,1862-07-06,1862-07-08,Waynesville,L02196500d9,E150d91ce68,"Scout from Waynesville to Big Piney July 6-8, 1862 (Cos. ""B"" and ""F"").",2d8a9c8afdb3,DYER3:p890,service_detachment
 U37b9114e8e,detachment,event,1862-10-18,1862-10-18,California House,L1bf2d9427a,Eced4dfe6bf,California House October 18 (Detachment).,72a34484cdf9,DYER2:p704;DYER3:p890,service_detachment
 U37bff18732,A,event,1861-12-28,1862-04,Raleigh Court House,L8c3f92b058,E82380e199e,"Occupation of Raleigh Court House December 28, 1861, to April, 1862 (Cos. ""A,"" ""B,"" ""F,"" ""G"").",6bd723544f9b,DYER2:p1099;DYER3:p1430,service_detachment
 U37bff18732,B,event,1861-12-28,1862-04,Raleigh Court House,L8c3f92b058,E82380e199e,"Occupation of Raleigh Court House December 28, 1861, to April, 1862 (Cos. ""A,"" ""B,"" ""F,"" ""G"").",6bd723544f9b,DYER2:p1099;DYER3:p1430,service_detachment
@@ -5479,8 +5481,8 @@ U3f9be2d586,F,attached,1862-08,,,,,Attached to Def. Washington and 22 Corps,att:
 U3f9be2d586,F,attached,1862-08,1863-02,,,,Attached to Military District of Washington,att:8191444d10d9,DYER1:p859,attachment
 U3f9be2d586,F,attached,1863-02,1864-06,,,,"Attached to XXII Corps, Department of Washington, District of Washington",att:e5305518f6cc,DYER1:p1029,attachment
 U3f9be2d586,F,attached,1864-06,1864-06,,,,"27th Penna. Infy., Co. F. Feb., 1863 From Mil. Dist. Washington No change to Muster Out June, 1864",dd8aba4cf203,DYER1:p1029,service_detachment
-U3f9be2d586,recruits,transferred,,,,,,Veterans and Recruits transferred to 109th Pennsylvania.,2a3b2af230c8,DYER3:p1652,service_detachment
-U3f9be2d586,veterans,transferred,,,,,,Veterans and Recruits transferred to 109th Pennsylvania.,2a3b2af230c8,DYER3:p1652,service_detachment
+U3f9be2d586,recruits,transferred,1864-06-11,,,,,Veterans and Recruits transferred to 109th Pennsylvania.,2a3b2af230c8,DYER3:p1652,service_detachment
+U3f9be2d586,veterans,transferred,1864-06-11,,,,,Veterans and Recruits transferred to 109th Pennsylvania.,2a3b2af230c8,DYER3:p1652,service_detachment
 U3fa5527267,detachment,mustered_out,1865-08-09,1865-12-01,,,,"Mustered out by detachments August 9 to December 1, 1865.",31e25dbfb785,DYER3:p2094,service_detachment
 U3fe2e76881,K,service,1864-08,1864-11,Johnson's Island,Ld5505b99fc,,"Moved to Johnson's Island, Lake Erie, August 15, Company ""K,"" at Ironton, Ohio, August to November",05393a001b35,DYER3:p1754,service_text
 U3fe2e76881,K,service,1864-08-15,1864-08-15,Johnson's Island,Ld5505b99fc,,"Moved to Johnson's Island, Lake Erie, August 15, Company ""K,"" at Ironton, Ohio, August to November.",60acf95eb569,DYER3:p1754,service_text
@@ -5766,7 +5768,7 @@ U461edf1495,A,service,1862-06-25,,,,,"Companies ""A,"" ""G,"" ""H"" and ""K"" or
 U461edf1495,A,service,1863-11,1864-01-20,Bull Run Bridge,Lb739240e6f,,"(Cos. ""A,"" ""F"" at Bull Run Bridge November, 1863, to January 20, 1864.)",cd7732b82885,DYER3:p1579,service_detachment
 U461edf1495,B,service,1861-12-28,1862-02-25,,,,"(Cos. ""A,"" ""B"" escort to Gen. Keys December 28, 1861, to February 25, 1862.)",6133371e63c7,DYER3:p1578,service_detachment
 U461edf1495,C,event,1865-03-29,1865-03-29,Lewis' Farm,L3f5f2d9e53,E282f22c720,"Lewis Farm near Gravelly Run March 29 (Co. ""C"").",538b7aae0d78,DYER2:p1071;DYER3:p1579,service_detachment
-U461edf1495,C,event,1865-03-31,1865-03-31,White Oak Road,Lb5c76ff13d,E5fb1b02355,"White Oak Road March 31 (Co. ""C"").",149e8720e685,DYER2:p1072;DYER3:p1579,service_detachment
+U461edf1495,C,event,1865-03-31,1865-03-31,White Oak Road,Lb5c76ff13d,E48377f882e,"White Oak Road March 31 (Co. ""C"").",149e8720e685,DYER2:p1072;DYER3:p1579,service_detachment
 U461edf1495,F,event,1862-07-11,1862-07-29,Harrison's Landing,L8a701d7c58,E2af0ddacbf,"Reconnaissance from Harrison's Landing July 11 and July 29 (Co. ""F"").",3a32bb507f85,DYER2:p961;DYER3:p1578,service_detachment
 U461edf1495,F,event,1862-07-29,1862-07-29,Harrison's Landing,L8a701d7c58,Eb6e00fdb6f,"4th Cavalry (Co. ""F"")",2080279ef4f9,DYER2:p962,service_detachment
 U461edf1495,F,event,1862-07-29,,Harrison's Landing,L8a701d7c58,E2af0ddacbf,"Reconnaissance from Harrison's Landing July 11 and July 29 (Co. ""F"").",3a32bb507f85-2,DYER3:p1578,service_detachment
@@ -7633,7 +7635,7 @@ U60cf7272c7,detachment,service,1865-04-02,,,,,"2 Companies recruited for 4th Mar
 U60cf7272c7,non-veterans,attached,1864-04,1864-10,,,,"Attached to 1st Brigade, 1st Division, XX Corps, Army of the Cumberland",att:e6e5aea626e8,DYER3:p676,attachment
 U60cf7272c7,non-veterans,event,1864-05-08,1864-05-11,Rocky Faced Ridge,L54f2560ed7,Efa085171cf,Demonstration on Rocky Faced Ridge May 8-11.,b73544d8e15c,DYER3:p677,service_detachment
 U60cf7272c7,non-veterans,event,1864-05-14,1864-05-15,Resaca,L0a9ba2b8f9,E6cbbd188b3,Battle of Resaca May 14-15.,9abc5349a9a3,DYER2:p463;DYER3:p677,service_detachment
-U60cf7272c7,non-veterans,event,1864-05-19,1864-05-19,Cassville,Lcfd9f5779a,E0b2b66ee78,Near Cassville May 19.,5c7583d21eca,DYER2:p465;DYER3:p677,service_detachment
+U60cf7272c7,non-veterans,event,1864-05-19,1864-05-19,Cassville,Lcfd9f5779a,E076d783898,Near Cassville May 19.,5c7583d21eca,DYER2:p465;DYER3:p677,service_detachment
 U60cf7272c7,non-veterans,event,1864-05-22,1864-05-25,,,E7dece483e2,Advance on Dallas May 22-25.,0475820fdb02,DYER3:p677,service_detachment
 U60cf7272c7,non-veterans,event,1864-05-25,1864-05-25,New Hope Church,L22e7d0df32,Ed32c8687a3,New Hope Church May 25.,43defcd5ad92,DYER2:p467;DYER3:p677,service_detachment
 U60cf7272c7,non-veterans,event,1864-05-26,1864-06-05,"Dallas, New Hope Church",Ld89748612d,E7e026fd18f,"Battles about Dallas, New Hope Church and Allatoona Hills May 26-June 5.",68a5830374cf,DYER2:p466;DYER3:p677,service_detachment
@@ -7876,8 +7878,8 @@ U65be0d6555,non-veterans,mustered_out,1864-09-26,,,,,"Non- Veterans mustered out
 U65db7e5220,A,service,1864-08-27,,,,,"(Cos. ""A"" and ""H"" detached at Camp Chase, Ohio, to guard prisoners.)",03b4f95e1724,DYER3:p1554,service_detachment
 U65db7e5220,H,service,1864-08-27,,,,,"(Cos. ""A"" and ""H"" detached at Camp Chase, Ohio, to guard prisoners.)",03b4f95e1724,DYER3:p1554,service_detachment
 U665ca34757,detachment,event,1863-06-23,1863-06-23,Brashear City,Ld92a0a1000,E4f38897ba0,"June 23 Action and Capture, Brashear City",5587f62d299a,DYER2:p562,service_detachment
-U665ca34757,recruits,transferred,,,,,,Veterans and Recruits transferred to 90th New York Infantry,e408f9a04f54,DYER3:p1274,service_detachment
-U665ca34757,veterans,transferred,,,,,,Veterans and Recruits transferred to 90th New York Infantry,e408f9a04f54,DYER3:p1274,service_detachment
+U665ca34757,recruits,transferred,1865-06-17,,,,,Veterans and Recruits transferred to 90th New York Infantry,e408f9a04f54,DYER3:p1274,service_detachment
+U665ca34757,veterans,transferred,1865-06-17,,,,,Veterans and Recruits transferred to 90th New York Infantry,e408f9a04f54,DYER3:p1274,service_detachment
 U666fb10493,G,service,1861-04-18,,,,,"(Co. ""G"" the first Company to enter Camp Curtin on April 18.)",c81ad1b8f801,DYER3:p1631,service_detachment
 U66e9cfc8fc,A,event,1864-08,1864-08,,,Ea6ffcfcac8,"Pursuit of Adam Johnson's forces August, 1864 (Co. ""A"")",5f4395cfd823,DYER3:p609,service_detachment
 U66e9cfc8fc,A,event,1864-08-01,1864-08-01,Bardstown,L199de8fada,E6be1dc41f4,Aug. 1 Skirmish near Bardstown,591a91090ea3,DYER2:p532,service_detachment
@@ -8333,7 +8335,7 @@ U69340c4e1e,detachment,event,1864-04-08,,Winchester,L7382039095,E559702f1c1,7th 
 U69340c4e1e,detachment,event,1864-10-26,1864-10-26,Winfield,Lbd4ebe94bf,E31455fb9e6,"Skirmish at Winfield October 26, 1864 (1 Co.).",188ce6c0aef1,DYER2:p1117;DYER3:p1851,service_detachment
 U697ddfa4e9,detachment,event,1863-06-06,1863-06-06,,,E4c577a4377,"Skirmish at Waitsborough, Tenn.",ep:E4c577a4377:U697ddfa4e9,DYER2:p516;DYER2:p527;DYER2:p838;DYER3:p1460,participant
 U697ddfa4e9,detachment,event,1863-10-15,1863-10-15,,,E51885c9cf1,"Skirmish at Philadelphia, Tenn.",ep:E51885c9cf1:U697ddfa4e9,DYER2:p849;DYER3:p1460,participant
-U697ddfa4e9,recruits,transferred,,,,,,Recruits transferred to 51st Ohio Infantry.,2719cd8f281d,DYER3:p1461,service_detachment
+U697ddfa4e9,recruits,transferred,1865-06-12,,,,,Recruits transferred to 51st Ohio Infantry.,2719cd8f281d,DYER3:p1461,service_detachment
 U69a378bfee,detachment,event,1864-04-12,,Fort Pillow,L77deb3f84d,Ec88a59f036,"April 12 Massacre, Fort Pillow",6409e106c0a1,DYER2:p865,service_detachment
 U69a378bfee,detachment,event,1865-02-10,1865-02-10,,,Eb8c387ba8f,"Affair at Triune, Tenn.",ep:Eb8c387ba8f:U69a378bfee,DYER2:p876;DYER3:p1802,participant
 U69a378bfee,detachment,event,1865-02-15,1865-02-16,,,E6ccb15d081,"Scout at Nashville, Tenn.",ep:E6ccb15d081:U69a378bfee,DYER2:p876;DYER3:p1802,participant
@@ -9365,9 +9367,12 @@ U7bce81f504,I,service,1863-09-15,,,,,"Company "" I"" September 18, and Company "
 U7bce81f504,I,organized,1863-09-18,,Flemmington,Lb611b8c10f,,"Company "" I"" September 18, and",05e01d1bcc54,DYER3:p1041,service_text
 U7bce81f504,I,service,1863-09-18,,,,,"Company "" I"" September 18, and Company ""K"" September 15, 1863.",531276f126d1,DYER3:p1042,service_text
 U7bce81f504,K,organized,1863-09-15,,Flemmington,Lb611b8c10f,,"Company ""K"" September 15, 1863.",05e01d1bcc54,DYER3:p1041,service_text
-U7bff6576fe,F,transferred,,,,,,"Companies F, G and I transferred to consolidated Battalion 31st and 32nd Mo. Infy.",eec976db6e72,DYER1:p422,service_detachment
-U7bff6576fe,G,transferred,,,,,,"Companies F, G and I transferred to consolidated Battalion 31st and 32nd Mo. Infy.",eec976db6e72,DYER1:p422,service_detachment
-U7bff6576fe,I,transferred,,,,,,"Companies F, G and I transferred to consolidated Battalion 31st and 32nd Mo. Infy.",eec976db6e72,DYER1:p422,service_detachment
+U7bff6576fe,F,transferred,1865-06,,,,,"Companies F, G and I transferred to consolidated Battalion 31st and 32nd Mo. Infy.",eec976db6e72,DYER1:p422,service_detachment
+U7bff6576fe,F,transferred,1865-06-13,,,,,"Companies ""F,"" ""G"" and ""I"" transferred to Consolidated Battalion, 31st and 32nd Missouri Infantry",7209edddc2af,DYER3:p951,service_detachment
+U7bff6576fe,G,transferred,1865-06,,,,,"Companies F, G and I transferred to consolidated Battalion 31st and 32nd Mo. Infy.",eec976db6e72,DYER1:p422,service_detachment
+U7bff6576fe,G,transferred,1865-06-13,,,,,"Companies ""F,"" ""G"" and ""I"" transferred to Consolidated Battalion, 31st and 32nd Missouri Infantry",7209edddc2af,DYER3:p951,service_detachment
+U7bff6576fe,I,transferred,1865-06,,,,,"Companies F, G and I transferred to consolidated Battalion 31st and 32nd Mo. Infy.",eec976db6e72,DYER1:p422,service_detachment
+U7bff6576fe,I,transferred,1865-06-13,,,,,"Companies ""F,"" ""G"" and ""I"" transferred to Consolidated Battalion, 31st and 32nd Missouri Infantry",7209edddc2af,DYER3:p951,service_detachment
 U7c76662fd2,A,attached,1862-06,1862-09,,,,Attached to Harper's Ferry,att:4c46e38e6479,DYER1:p446,attachment
 U7c76662fd2,A,service,1862-06-19,1862-09-15,,,,"Companies ""A"" and ""F"" detached at Harper's Ferry, W. Va., June 19 to September 15, 1862, participating in actions at Point of Rocks and Berlin September 4-5 (Company ""A"")",417cf05ec1ff,DYER3:p1094,service_detachment
 U7c76662fd2,A,attached,1862-07,1862-09,,,,"Attached to Railroad Brigade, VIII Corps, Middle Department",att:dad3571db43b,DYER1:p906,attachment
@@ -10197,7 +10202,7 @@ U8509e9e74c,G,event,1862-07-20,1862-07-20,Greenville,L509b081085,Ecf009198f1,"Gr
 U8509e9e74c,battalion 1,event,1862-08-24,1862-08-24,"Crooked Creek, near Dallas",L98ec6875e8,E6d909d7c45,"Crooked Creek, near Dallas, August 24 (1st Battalion).",0d453e600774,DYER3:p889,service_detachment
 U8509e9e74c,detachment,event,1862-02-23,1862-02-25,,,E9d389a8c98,"Reconnaissance from Greenville to St. Francisville, Mo.",ep:E9d389a8c98:U8509e9e74c,DYER2:p665;DYER2:p682;DYER2:p695;DYER3:p889,participant
 U8509e9e74c,detachment,event,1862-07-26,1862-07-29,Southeastern Missouri,L62a3edad8a,E312183ac9d,Scout in Southeastern Missouri July 26-29 (Detachment).,b50b4d694388,DYER2:p682;DYER2:p700;DYER3:p889,service_detachment
-U8509e9e74c,detachment,event,1862-07-28,1862-07-28,Bollinger's Mills,L50222a95b8,Eb69c7727d1,Bolinger's Mills July 28 (Detachment).,d80852c57c0f,DYER2:p700;DYER3:p889,service_detachment
+U8509e9e74c,detachment,event,1862-07-28,1862-07-28,Bollinger's Mills,L50222a95b8,E117939e27d,Bolinger's Mills July 28 (Detachment).,d80852c57c0f,DYER2:p700;DYER3:p889,service_detachment
 U8509e9e74c,detachment,event,1862-10-27,1862-10-27,Pittman's Ferry,Le458dc30f4,Ee20a842823,"Pittman's Ferry, Ark., October 27 (Detachment).",6b3ad44afb48,DYER2:p394;DYER3:p889,service_detachment
 U856697b69c,detachment,service,1862-02-14,1862-02-14,Daufuskie Island,L6a6981a972,,"Five companies ordered to Dafuskie Island, S.C., February 14",f4a9a866ab94,DYER3:p641,service_detachment
 U85728d0435,A,attached,1863-07,1863-07,,,,"Attached to 1st Brigade, 2nd Division, Cavalry Corps, Army of the Potomac",att:ee31488acc22,DYER1:p852,attachment
@@ -10302,8 +10307,8 @@ U8640d25f5d,H,event,1865-04-02,1865-04-02,,,Eba77bfc852,"Skirmish at Summerville
 U8640d25f5d,I,event,1865-04-02,1865-04-02,,,Eba77bfc852,"Skirmish at Summerville, Ala.",ep:Eba77bfc852:U8640d25f5d,DYER2:p351;DYER2:p366;DYER3:p269,participant
 U8640d25f5d,detachment,event,1863-06-29,1863-06-29,,,E1ba3c0d52d,"Skirmish at Decherd, Tenn.",ep:E1ba3c0d52d:U8640d25f5d,DYER2:p841;DYER3:p268,participant
 U8640d25f5d,detachment,event,1863-12-02,1863-12-02,,,E9e74e520be,"Skirmish at Loudon, Tenn.",ep:E9e74e520be:U8640d25f5d,DYER2:p857;DYER3:p268,participant
-U8647fdcb4a,recruits,transferred,,,,,,Veterans and Recruits transferred to 90th New York Infantry,6cc353d83ee5,DYER3:p1276,service_detachment
-U8647fdcb4a,veterans,transferred,,,,,,Veterans and Recruits transferred to 90th New York Infantry,6cc353d83ee5,DYER3:p1276,service_detachment
+U8647fdcb4a,recruits,transferred,1865-06-26,,,,,Veterans and Recruits transferred to 90th New York Infantry,6cc353d83ee5,DYER3:p1276,service_detachment
+U8647fdcb4a,veterans,transferred,1865-06-26,,,,,Veterans and Recruits transferred to 90th New York Infantry,6cc353d83ee5,DYER3:p1276,service_detachment
 U86740ac179,detachment,event,1865-03-18,1865-03-30,Fort Gibson,L07d0846208,E495989c289,March 18-30 Expedition from Fort Gibson to Little River and Hillabee,057cd9c39039,DYER2:p1138,service_detachment
 U86740ac179,detachment,event,1865-04-23,1865-04-23,Snake River,L95a1a82bbc,Ee10de4c3c6,April 23 Skirmish on Snake River,90054da32b74,DYER2:p418,service_detachment
 U86765c1285,A,organized,1861-11-29,,,,,"Companies ""A,"" ""D"" and ""H"" organized at New York City, and",3bf055b64b5e,DYER3:p1154,service_text
@@ -10315,10 +10320,10 @@ U86765c1285,D,service,1864-09-16,,,,,"Veterans of Company ""H"" to Company ""D""
 U86765c1285,H,organized,1861-11-29,,,,,"Companies ""A,"" ""D"" and ""H"" organized at New York City, and",3bf055b64b5e,DYER3:p1154,service_text
 U86765c1285,H,consolidated,1864-09-16,,,,,"Veterans of Company ""H"" to Company ""D"" September 16, 1864.",9e0a30c022d5,DYER3:p1154,service_detachment
 U86765c1285,H,service,1864-09-16,,,,,"Veterans of Company ""H"" to Company ""D"" September 16, 1864.",9e0a30c022d5-2,DYER3:p1154,service_text
-U868542d5f2,recruits,transferred,,,,,,Veterans and Recruits transferred to 96th New York Infantry,3e031bc7d625,DYER3:p1278,service_detachment
-U868542d5f2,veterans,transferred,,,,,,Veterans and Recruits transferred to 96th New York Infantry,3e031bc7d625,DYER3:p1278,service_detachment
-U8689872600,recruits,transferred,,,,,,Veterans and Recruits transferred to 102nd New York Infantry,9f64a0ef5cba,DYER3:p1280,service_detachment
-U8689872600,veterans,transferred,,,,,,Veterans and Recruits transferred to 102nd New York Infantry,9f64a0ef5cba,DYER3:p1280,service_detachment
+U868542d5f2,recruits,transferred,1865-06-13,,,,,Veterans and Recruits transferred to 96th New York Infantry,3e031bc7d625,DYER3:p1278,service_detachment
+U868542d5f2,veterans,transferred,1865-06-13,,,,,Veterans and Recruits transferred to 96th New York Infantry,3e031bc7d625,DYER3:p1278,service_detachment
+U8689872600,recruits,transferred,1865-06-07,,,,,Veterans and Recruits transferred to 102nd New York Infantry,9f64a0ef5cba,DYER3:p1280,service_detachment
+U8689872600,veterans,transferred,1865-06-07,,,,,Veterans and Recruits transferred to 102nd New York Infantry,9f64a0ef5cba,DYER3:p1280,service_detachment
 U869dfab07d,D,event,1865-04-06,,King's Store,L710d8ba0e3,E38c2a4deb1,"King's Store April 6 (Co. ""D"").",f64f7b2fa94a,DYER2:p366;DYER3:p562,service_detachment
 U869dfab07d,battalion 1,service,1862-10-22,,,,,1st Battalion to Litchfield and skirmish with Bragg.,1744f64dff25,DYER3:p561,service_detachment
 U869dfab07d,battalion 1,service,1862-11-14,,,,,"1st Battalion ordered to Louisa, Ky., November 14",447cb678195c,DYER3:p561,service_detachment
@@ -10497,7 +10502,7 @@ U892472c81d,G,mustered_out,1865-08-02,,,,,"Companies ""A,"" ""B,"" ""C,"" ""D,""
 U892472c81d,H,service,1865-08-02,1865-12,Eufaula,Lf8774480d1,,"Companies ""H"" and ""K"" on duty at Eufaula, Ala., till December, 1865",57585d6ad244,DYER3:p965,service_detachment
 U892472c81d,I,mustered_out,1865-08-02,,,,,"Companies ""A,"" ""B,"" ""C,"" ""D,"" ""E,"" ""F,"" ""G"" and ""I"" ordered to St. Louis, Mo., and mustered out August 2, 1865",6d9374578093,DYER3:p965,service_text
 U892472c81d,K,service,1865-08-02,1865-12,Eufaula,Lf8774480d1,,"Companies ""H"" and ""K"" on duty at Eufaula, Ala., till December, 1865",57585d6ad244,DYER3:p965,service_detachment
-U8984bd2abf,veterans,transferred,,,,,,Veterans and recruits transferred to 12th New Jersey Infantry.,93a1280cf49d,DYER3:p1031,service_detachment
+U8984bd2abf,veterans,transferred,1865-06-06,,,,,Veterans and recruits transferred to 12th New Jersey Infantry.,93a1280cf49d,DYER3:p1031,service_detachment
 U89fdecb511,L,organized,1864-01,,,,,"Company ""L"" organized January, 1864, and",e8f844ac1bbf,DYER3:p626,service_text
 U89fdecb511,M,attached,1863-03,1863-06,,,,"Attached to 1st Brigade, XXII Corps, Department of Washington, Defences North of the Potomac",att:e04b5eb930b0,DYER1:p1040,attachment
 U89fdecb511,M,organized,1864-02,,,,,"Company ""M"" February, 1864.",e8f844ac1bbf,DYER3:p626,service_text
@@ -10858,9 +10863,9 @@ U90418dd917,F,event,1864-02-19,1864-04-17,Baldwin,L4ef31adbf7,E90ed290d87,"Advan
 U90418dd917,G,service,1864-11-28,1865-02-12,Long Island,L4ed3329a42,,"(Co. ""G"" detached at Battery on Long Island, and Co. ""H"" at Fort Delafield, Stono Inlet, till February 12, 1865.)",d3192ca23ebb,DYER3:p769,service_detachment
 U90418dd917,detachment,attached,1863-11,1864-01,,,,"Attached to AFRICAN BRIGADE, Department of Virginia and North Carolina, U.S. FORCES NORFOLK AND PORTSMOUTH, VA.",att:e14ab6a3506e,DYER1:p1080,attachment
 U912684030d,detachment,event,1863-09-24,1863-10-03,Cumberland Gap,Ldb6539ce39,E890d2cd5b6,"A Detachment on march to Cumberland Gap September 24-October 3, 1863, and operations about there.",8e701f1356f4,DYER3:p1799,service_detachment
-U9167af257d,L,transferred,,,,,,"Companies ""L"" and ""M"" transferred to 91st Pennsylvania.",05a0e0ab9685,DYER3:p1678,service_detachment
-U9167af257d,M,transferred,,,,,,"Companies ""L"" and ""M"" transferred to 91st Pennsylvania.",05a0e0ab9685,DYER3:p1678,service_detachment
-U9167af257d,veterans,transferred,,,,,,Veterans and Recruits transferred to 155th Pennsylvania.,bc66c519c0fa,DYER3:p1678,service_detachment
+U9167af257d,L,transferred,1864-07-13,,,,,"Companies ""L"" and ""M"" transferred to 91st Pennsylvania.",05a0e0ab9685,DYER3:p1678,service_detachment
+U9167af257d,M,transferred,1864-07-13,,,,,"Companies ""L"" and ""M"" transferred to 91st Pennsylvania.",05a0e0ab9685,DYER3:p1678,service_detachment
+U9167af257d,veterans,transferred,1864-08-15,,,,,Veterans and Recruits transferred to 155th Pennsylvania.,bc66c519c0fa,DYER3:p1678,service_detachment
 U9172af2b81,A,event,1861-07-11,1861-07-11,Monroe Station,Lbdc3c78acb,E84b58e0676,"Skirmish, Monroe Station",e3e7cf9f2b97,DYER2:p689;DYER2:p673,service_detachment
 U9190c69ff8,detachment,event,1864-02-28,1864-03-01,,,E4a192426ac,"Raid at Albemarle County, Va.",ep:E4a192426ac:U9190c69ff8,DYER2:p1010;DYER3:p1955;DYER3:p1957,participant
 U9190c69ff8,detachment,event,1864-02-29,1864-02-29,,,E5005fbbc82,"Skirmish at Charlottesville, Va.",ep:E5005fbbc82:U9190c69ff8,DYER2:p1011;DYER3:p1955;DYER3:p1957,participant
@@ -11591,8 +11596,8 @@ Ua43aba253f,K,event,1861-10-10,1861-10-14,Arrow Rock,Lf6bf4f27fc,Ee2c15b1965,"Ex
 Ua43aba253f,K,event,1862-08-14,1862-08-17,Ozark to Forsyth,L4e2def311b,E084593dbbc,"Expedition from Ozark to Forsyth August 14-17 (Cos. ""A"" and ""K"")",aca68d485428,DYER2:p702;DYER3:p193,service_detachment
 Ua43aba253f,detachment,event,1862-06-11,1862-06-11,Cassville,La4369f190a,E801ab0b62f,Cassville June 11 (Detachment),bc4f08f7270f,DYER2:p698;DYER3:p193,service_detachment
 Ua43aba253f,detachment,event,1863-11-23,1863-12-02,,,E5157a0877a,"Expedition to Rio Grande City, Tex.",ep:E5157a0877a:Ua43aba253f,DYER2:p880;DYER2:p882;DYER3:p193,participant
-Ua52aab0ca7,recruits,transferred,,,,,,Veterans and Recruits transferred to 60th New York Infantry,11c78eed6243,DYER3:p1268,service_detachment
-Ua52aab0ca7,veterans,transferred,,,,,,Veterans and Recruits transferred to 60th New York Infantry,11c78eed6243,DYER3:p1268,service_detachment
+Ua52aab0ca7,recruits,transferred,1865-06-05,,,,,Veterans and Recruits transferred to 60th New York Infantry,11c78eed6243,DYER3:p1268,service_detachment
+Ua52aab0ca7,veterans,transferred,1865-06-05,,,,,Veterans and Recruits transferred to 60th New York Infantry,11c78eed6243,DYER3:p1268,service_detachment
 Ua5384060bb,detachment,mustered_out,1865-07-08,1865-11-13,,,,"Mustered out by detachments July 8 to November 13, 1865.",d6e2a2ce0660,DYER3:p2092,service_detachment
 Ua53dc55c8b,detachment,event,1863-05-15,1863-05-15,West Point,La22e34bac5,E9a4c4c0d63,Expedition to Kings and Queens County May 15 (1 Co.),82b28c6e67a4,DYER2:p986;DYER3:p1296,service_detachment
 Ua53fc7638c,non-veterans,event,1864-07-05,1864-07-21,Tupelo,Ld2cceda6bb,Efd4fb63645,"Smith's Expedition to Tupelo, Miss., July 5-21 (Non-Veterans).",3ac014212ff3,DYER2:p866;DYER3:p338,service_detachment
@@ -11819,7 +11824,7 @@ Ua5d745fd53,detachment,attached,1864-10,1864-11,,,,"Attached to 4th Separate Bri
 Ua5d745fd53,detachment,event,1864-10-24,1864-10-24,,,E316ed33476,"Skirmish at Gum Swamp, Fla.",ep:E316ed33476:Ua5d745fd53,DYER2:p436;DYER3:p694,participant
 Ua5d745fd53,detachment,event,1864-10-24,1864-10-24,,,Ebb36030eac,"Skirmish at Magnolia, Fla.",ep:Ebb36030eac:Ua5d745fd53,DYER2:p429;DYER2:p436;DYER3:p694,participant
 Ua5d745fd53,detachment,event,1865-04-05,1865-04-25,,,E38f064e28f,"Expedition to Camden, S.C.",ep:E38f064e28f:Ua5d745fd53,DYER2:p774;DYER3:p694,participant
-Ua5d745fd53,detachment,event,1865-04-06,1865-04-07,,,E77e207d7db,"Engagement at High Bridge, Va.",ep:E77e207d7db:Ua5d745fd53,DYER2:p1075;DYER3:p694;DYER3:p695;DYER3:p697,participant
+Ua5d745fd53,detachment,event,1865-04-07,1865-04-07,,,E77e207d7db,"Engagement at High Bridge, Va.",ep:E77e207d7db:Ua5d745fd53,DYER2:p1075;DYER3:p694;DYER3:p695;DYER3:p697,participant
 Ua5d745fd53,detachment,event,1865-04-15,1865-04-15,,,E62cfff9bda,"Skirmish at Statesburg, S.C.",ep:E62cfff9bda:Ua5d745fd53,DYER2:p774;DYER3:p694,participant
 Ua5d745fd53,detachment,event,1865-04-17,1865-04-17,,,Efec632f39d,"Occupation of Camden, S.C.",ep:Efec632f39d:Ua5d745fd53,DYER2:p774;DYER3:p694,participant
 Ua5d745fd53,detachment,event,1865-04-18,1865-04-18,,,Ee4dd38bd1f,"Skirmish at Boykin's Mills, S.C.",ep:Ee4dd38bd1f:Ua5d745fd53,DYER2:p775;DYER3:p694,participant
@@ -11952,7 +11957,7 @@ Ua8330aa7d0,D,attached,1863-02,1863-06,,,,"Attached to 2nd Brigade, 2nd Division
 Ua8330aa7d0,D,event,1863-05-16,1863-05-16,,,E78cd8dadda,"Skirmish at Piedmont Station, Va.",ep:E78cd8dadda:Ua8330aa7d0,DYER2:p986;DYER3:p1847,participant
 Ua8330aa7d0,D,attached,1863-06,1863-07,,,,"Attached to Dept. Susquehanna, Bloody Run, Bloody Run",att:d06b0145fa86,DYER1:p587;DYER1:p586,attachment
 Ua8330aa7d0,D,attached,1863-06,1863-07,,,,"Attached to and Scammon's Division, Dept. of the Susquehanna, Bloody Run, Pa., Dept. of West Virginia",att:3fad7b7c792b,DYER3:p1846;DYER3:p1847,attachment
-Ua8330aa7d0,D,event,1863-06-13,1863-06-15,Winchester,L7382039095,E2ba954cacb,"Winchester June 13-15 (Cos. ""D"" and ""E"").",4cdd638aecd3,DYER2:p988;DYER3:p1847,service_detachment
+Ua8330aa7d0,D,event,1863-06-13,1863-06-15,Winchester,L7382039095,E5c38b7671b,"Winchester June 13-15 (Cos. ""D"" and ""E"").",4cdd638aecd3,DYER2:p988;DYER3:p1847,service_detachment
 Ua8330aa7d0,D,attached,1863-07,1863-12,,,,"Attached to McReynolds' Command, Martinsburg, W. Va",att:ac12733f0bb0,DYER1:p587;DYER1:p586,attachment
 Ua8330aa7d0,D,attached,1863-07,1863-12,,,,"Attached to Department of West Virginia, MARTINSBURG, W. VA.",att:48feef4eb26b,DYER1:p1056,attachment
 Ua8330aa7d0,D,attached,1863-07,1863-12,,,,"Attached to Dept. of West Virginia, Mc-Reynolds' Command, Martinsburg, W. Va.",att:0999ad7bce0a,DYER3:p1846;DYER3:p1847,attachment
@@ -11967,7 +11972,7 @@ Ua8330aa7d0,E,event,1863-05-16,1863-05-16,,,E78cd8dadda,"Skirmish at Piedmont St
 Ua8330aa7d0,E,attached,1863-06,1863-07,,,,"Attached to Dept. Susquehanna, Bloody Run, Bloody Run",att:d06b0145fa86,DYER1:p587;DYER1:p586,attachment
 Ua8330aa7d0,E,attached,1863-06,1863-12,,,,"Attached to AVERILL'S 4th SEPARATE BRIGADE, Department of West Virginia",att:803774c8aa9b,DYER1:p1054,attachment
 Ua8330aa7d0,E,attached,1863-06,1863-07,,,,"Attached to and Scammon's Division, Dept. of the Susquehanna, Bloody Run, Pa., Dept. of West Virginia",att:3fad7b7c792b,DYER3:p1846;DYER3:p1847,attachment
-Ua8330aa7d0,E,event,1863-06-13,1863-06-15,Winchester,L7382039095,E2ba954cacb,"Winchester June 13-15 (Cos. ""D"" and ""E"").",4cdd638aecd3,DYER2:p988;DYER3:p1847,service_detachment
+Ua8330aa7d0,E,event,1863-06-13,1863-06-15,Winchester,L7382039095,E5c38b7671b,"Winchester June 13-15 (Cos. ""D"" and ""E"").",4cdd638aecd3,DYER2:p988;DYER3:p1847,service_detachment
 Ua8330aa7d0,E,attached,1863-07,1863-12,,,,"Attached to McReynolds' Command, Martinsburg, W. Va",att:ac12733f0bb0,DYER1:p587;DYER1:p586,attachment
 Ua8330aa7d0,E,attached,1863-07,1863-12,,,,"Attached to Department of West Virginia, MARTINSBURG, W. VA.",att:48feef4eb26b,DYER1:p1056,attachment
 Ua8330aa7d0,E,attached,1863-07,1863-12,,,,"Attached to Dept. of West Virginia, Mc-Reynolds' Command, Martinsburg, W. Va.",att:0999ad7bce0a,DYER3:p1846;DYER3:p1847,attachment
@@ -12135,7 +12140,7 @@ Uaa6ebe1f03,A,service,1862-06-26,,,,,"Companies ""A,"" ""D,"" ""I,"" ""K"" with 
 Uaa6ebe1f03,A,service,1863-01-20,1863-01-24,,,,"""Mud March"" January 20-24, 1863 (Cos. ""A,"" ""D,"" ""E"").",7efc283e16d5,DYER3:p1582,service_detachment
 Uaa6ebe1f03,A,event,1863-06-14,,Ashby's Gap,L7119503f31,E72be2e6aa1,"Reconnaissance to Ashby's Gap June 14 (Co. ""A"").",e454559f95ca,DYER3:p1582,service_detachment
 Uaa6ebe1f03,B,event,1862-06-26,,Beaver Dam Station,L3d6161ceb8,E4f0e302e60,"Beaver Dam Station June 26 (Cos. ""B,"" ""C,"" ""G,"" ""H"").",bb155a165fd2,DYER3:p1582,service_detachment
-Uaa6ebe1f03,B,event,1862-09-14,,Crampton's Pass,Lb3b9cfd7fb,Ea0527a169c,"Crampton's Pass, South Mountain, September 14 (Cos. ""B,"" ""G,"" ""I"").",58032425492f,DYER3:p1582,service_detachment
+Uaa6ebe1f03,B,event,1862-09-14,,Crampton's Pass,Lb3b9cfd7fb,Eaa0700204a,"Crampton's Pass, South Mountain, September 14 (Cos. ""B,"" ""G,"" ""I"").",58032425492f,DYER2:p581;DYER2:p585;DYER2:p586;DYER2:p589;DYER3:p1582,service_detachment
 Uaa6ebe1f03,B,event,1862-09-16,1862-09-17,Antietam,L62decfdd0e,E6efa55a65e,"Antietam September 16-17 (Cos. ""B,"" ""G,"" ""I"").",d7236d8fe0aa,DYER2:p581;DYER2:p585;DYER2:p589;DYER2:p590;DYER3:p1582,service_detachment
 Uaa6ebe1f03,B,event,1862-12-19,1862-12-20,Occoquan River,Le20cadb631,E8ad1c435fd,"Occoquan River December 19-20 (Cos. ""B,"" ""G"").",71ed05b8d21a,DYER3:p1582,service_detachment
 Uaa6ebe1f03,C,event,1862-05-25,,,,Ef6eb6641c6,"Charge on picket line with lances May 25 (Co. ""C"").",ff8a68312d3d,DYER3:p1582,service_detachment
@@ -12149,14 +12154,14 @@ Uaa6ebe1f03,F,event,1862-06-29,,Savage Station,L758b159d7f,E3debd99eb5,"Savage S
 Uaa6ebe1f03,F,service,1862-06-30,,,,,"Company ""F"" escort Heavy Artillery from Malvern Hill to Harrison's Landing.",e1a0906ae8d3,DYER3:p1582,service_detachment
 Uaa6ebe1f03,F,event,1862-07-01,,Malvern Hill,L73d94d19b8,Ed8d6650488,"Company ""F"" Malvern Hill July 1.",d631464f17d6,DYER2:p960;DYER3:p1582,service_detachment
 Uaa6ebe1f03,G,event,1862-06-26,,Beaver Dam Station,L3d6161ceb8,E4f0e302e60,"Beaver Dam Station June 26 (Cos. ""B,"" ""C,"" ""G,"" ""H"").",bb155a165fd2,DYER3:p1582,service_detachment
-Uaa6ebe1f03,G,event,1862-09-14,,Crampton's Pass,Lb3b9cfd7fb,Ea0527a169c,"Crampton's Pass, South Mountain, September 14 (Cos. ""B,"" ""G,"" ""I"").",58032425492f,DYER3:p1582,service_detachment
+Uaa6ebe1f03,G,event,1862-09-14,,Crampton's Pass,Lb3b9cfd7fb,Eaa0700204a,"Crampton's Pass, South Mountain, September 14 (Cos. ""B,"" ""G,"" ""I"").",58032425492f,DYER2:p581;DYER2:p585;DYER2:p586;DYER2:p589;DYER3:p1582,service_detachment
 Uaa6ebe1f03,G,event,1862-09-16,1862-09-17,Antietam,L62decfdd0e,E6efa55a65e,"Antietam September 16-17 (Cos. ""B,"" ""G,"" ""I"").",d7236d8fe0aa,DYER2:p581;DYER2:p585;DYER2:p589;DYER2:p590;DYER3:p1582,service_detachment
 Uaa6ebe1f03,G,event,1862-12-19,1862-12-20,Occoquan River,Le20cadb631,E8ad1c435fd,"Occoquan River December 19-20 (Cos. ""B,"" ""G"").",71ed05b8d21a,DYER3:p1582,service_detachment
 Uaa6ebe1f03,H,event,1862-06-26,,Beaver Dam Station,L3d6161ceb8,E4f0e302e60,"Beaver Dam Station June 26 (Cos. ""B,"" ""C,"" ""G,"" ""H"").",bb155a165fd2,DYER3:p1582,service_detachment
 Uaa6ebe1f03,H,service,1862-06-30,,,,,"(Cos. ""C"" and ""H"" at Headquarters, 5th Corps.)",1dc6686d5481,DYER3:p1582,service_detachment
 Uaa6ebe1f03,H,event,1862-09-02,1862-09-04,Falls Church,L3c26b77194,E26f7a87a6e,"Fall's Church September 2-4 (Cos. ""C,"" ""H"").",e0e1e228031c,DYER3:p1582,service_detachment
 Uaa6ebe1f03,I,service,1862-06-26,,,,,"Companies ""A,"" ""D,"" ""I,"" ""K"" with Stoneman on retreat to White House and Williamsburg.",4be6aab5b1fc,DYER3:p1582,service_detachment
-Uaa6ebe1f03,I,event,1862-09-14,,Crampton's Pass,Lb3b9cfd7fb,Ea0527a169c,"Crampton's Pass, South Mountain, September 14 (Cos. ""B,"" ""G,"" ""I"").",58032425492f,DYER3:p1582,service_detachment
+Uaa6ebe1f03,I,event,1862-09-14,,Crampton's Pass,Lb3b9cfd7fb,Eaa0700204a,"Crampton's Pass, South Mountain, September 14 (Cos. ""B,"" ""G,"" ""I"").",58032425492f,DYER2:p581;DYER2:p585;DYER2:p586;DYER2:p589;DYER3:p1582,service_detachment
 Uaa6ebe1f03,I,event,1862-09-16,1862-09-17,Antietam,L62decfdd0e,E6efa55a65e,"Antietam September 16-17 (Cos. ""B,"" ""G,"" ""I"").",d7236d8fe0aa,DYER2:p581;DYER2:p585;DYER2:p589;DYER2:p590;DYER3:p1582,service_detachment
 Uaa6ebe1f03,K,service,1862-06-26,,,,,"Companies ""A,"" ""D,"" ""I,"" ""K"" with Stoneman on retreat to White House and Williamsburg.",4be6aab5b1fc,DYER3:p1582,service_detachment
 Uaa6ebe1f03,K,service,1862-11,1863-02-24,,,,"(Co. ""K"" at Headquarters, 6th Corps, November, 1862, to February 24, 1863.)",6281842d07ca,DYER3:p1582,service_detachment
@@ -12632,8 +12637,7 @@ Ub42602313d,H,event,1864-05,1864-09,,,E677bf2a87a,"Companies ""E,"" ""G,"" ""H""
 Ub42602313d,L,event,1864-03-05,1864-03-05,,,Edc922b8259,"Skirmish at Panther Springs, Tenn.",ep:Edc922b8259:Ub42602313d,DYER2:p864;DYER3:p1811,participant
 Ub42602313d,L,event,1864-05,1864-09,,,E677bf2a87a,"Companies ""E,"" ""G,"" ""H"" and ""L,"" Atlanta (Ga.) Campaign May to September.",82ae549ecaa5,DYER3:p1811,service_detachment
 Ub42602313d,detachment,event,1862-08-17,1862-08-17,,,E0110a8bd23,"Action at London, Ky.",ep:E0110a8bd23:Ub42602313d,DYER2:p509;DYER2:p520;DYER3:p1810,participant
-Ub42602313d,detachment,event,1862-08-30,1862-08-30,Richmond,L2943b4ae8d,E71ef9abd7e,Aug. 30 Battle of Richmond or Mount Zion Church.,0de6282ad681,DYER2:p520,service_detachment
-Ub42602313d,detachment,event,1862-08-30,1862-08-30,White's Farm,L44e4e95bc7,E8f0de42066,"Battle of White's Farm, Richmond, Ky., August 30 (Battalion).",269db6c79298,DYER3:p1810,service_detachment
+Ub42602313d,detachment,event,1862-08-30,1862-08-30,White's Farm,L44e4e95bc7,E71ef9abd7e,"Battle of White's Farm, Richmond, Ky., August 30 (Battalion).",269db6c79298,DYER2:p520;DYER3:p1810,service_detachment
 Ub42602313d,detachment,event,1862-10-08,1862-10-08,Perryville,L5812248b4a,E246bb1ec81,Oct. 8 Battle of Perryville,e78eef70c339,DYER2:p522,service_detachment
 Ub42602313d,detachment,event,1864-01-24,1864-01-24,,,Eedb192879d,"Affair at Love's Hill, Tenn.",ep:Eedb192879d:Ub42602313d,DYER2:p862;DYER3:p1811,participant
 Ub432b35631,A,event,1861-04-26,1861-04-26,Matagorda Bay,L48bea92d83,E6d4fec58a8,"Companies ""A,"" ""F"" and ""I"" surrendered at Mattagorda Bay, Texas, April 26, 1861.",8bd226fc9d1d,DYER3:p2001,service_detachment
@@ -12728,10 +12732,10 @@ Ub4ee68d1b7,D,consolidated,,,,,,"those of Companies ""A,"" ""B,"" ""C,"" ""D,"" 
 Ub4ee68d1b7,E,consolidated,,,,,,"those of Companies ""A,"" ""B,"" ""C,"" ""D,"" ""E"" and ""F"" to 10th New York Heavy Artillery",60eef28cfe73,DYER3:p1098,service_detachment
 Ub4ee68d1b7,F,attached,1864-03,1864-05,,,,"Attached to 1st Separate Brigade, VIII Corps, Middle Department",att:c48c551246a6,DYER1:p915,attachment
 Ub4ee68d1b7,F,consolidated,,,,,,"those of Companies ""A,"" ""B,"" ""C,"" ""D,"" ""E"" and ""F"" to 10th New York Heavy Artillery",60eef28cfe73,DYER3:p1098,service_detachment
-Ub4ee68d1b7,G,transferred,,,,,,"Veterans and Recruits of Companies ""G,"" ""H,"" ""I"" and ""K"" transferred to 4th New York Heavy Artillery",23e48844f105,DYER3:p1098,service_detachment
-Ub4ee68d1b7,H,transferred,,,,,,"Veterans and Recruits of Companies ""G,"" ""H,"" ""I"" and ""K"" transferred to 4th New York Heavy Artillery",23e48844f105,DYER3:p1098,service_detachment
-Ub4ee68d1b7,I,transferred,,,,,,"Veterans and Recruits of Companies ""G,"" ""H,"" ""I"" and ""K"" transferred to 4th New York Heavy Artillery",23e48844f105,DYER3:p1098,service_detachment
-Ub4ee68d1b7,K,transferred,,,,,,"Veterans and Recruits of Companies ""G,"" ""H,"" ""I"" and ""K"" transferred to 4th New York Heavy Artillery",23e48844f105,DYER3:p1098,service_detachment
+Ub4ee68d1b7,G,transferred,1865-06-05,,,,,"Veterans and Recruits of Companies ""G,"" ""H,"" ""I"" and ""K"" transferred to 4th New York Heavy Artillery",23e48844f105,DYER3:p1098,service_detachment
+Ub4ee68d1b7,H,transferred,1865-06-05,,,,,"Veterans and Recruits of Companies ""G,"" ""H,"" ""I"" and ""K"" transferred to 4th New York Heavy Artillery",23e48844f105,DYER3:p1098,service_detachment
+Ub4ee68d1b7,I,transferred,1865-06-05,,,,,"Veterans and Recruits of Companies ""G,"" ""H,"" ""I"" and ""K"" transferred to 4th New York Heavy Artillery",23e48844f105,DYER3:p1098,service_detachment
+Ub4ee68d1b7,K,transferred,1865-06-05,,,,,"Veterans and Recruits of Companies ""G,"" ""H,"" ""I"" and ""K"" transferred to 4th New York Heavy Artillery",23e48844f105,DYER3:p1098,service_detachment
 Ub4ee68d1b7,L,service,1864-02,,,,,"(Cos, ""L"" and ""M"" Join Regiment at Baltimore February, 1864.)",b5f09b0f56f7,DYER3:p1098,service_detachment
 Ub4ee68d1b7,M,service,1864-02,,,,,"(Cos, ""L"" and ""M"" Join Regiment at Baltimore February, 1864.)",b5f09b0f56f7,DYER3:p1098,service_detachment
 Ub4ee68d1b7,detachment,attached,1864-07,1865-06,,,,"Attached to 1st Separate Brigade, VIII Corps, Middle Department",att:47341a8f9f19,DYER1:p915,attachment
@@ -12848,8 +12852,8 @@ Ub6fae1a53a,detachment,event,1864-07-28,1864-07-28,West Point,Le5cb529ce0,E01894
 Ub6fae1a53a,detachment,event,1864-07-30,1864-07-30,Hay Station No. 3,L022efb66ee,E42d19530de,Hay Station No. 3 July 30 (Detachment).,e32d13ca2e23,DYER3:p888,service_detachment
 Ub6fae1a53a,detachment,event,1864-10-16,1864-10-17,Duvall's Bluff toward Clarendon,L8656279db9,E76623bc88e,Expedition from Duvall's Bluff toward Clarendon October 16-17 (Detachment).,3495a254a18e,DYER2:p415;DYER3:p888,service_detachment
 Ub6fae1a53a,detachment,event,1865-01-04,1865-01-27,Brownsville,L0881168f91,E721c9b35e4,"Expedition from Brownsville to Augusta January 4-27, 1865 (Detachment).",31367bff5ebf,DYER2:p417;DYER3:p888,service_detachment
-Ub73bfe6591,recruits,transferred,,,,,,Veterans and Recruits transferred to the 11th Massachusetts Infantry.,8115772c7523,DYER3:p731,service_detachment
-Ub73bfe6591,veterans,transferred,,,,,,Veterans and Recruits transferred to the 11th Massachusetts Infantry.,8115772c7523,DYER3:p731,service_detachment
+Ub73bfe6591,recruits,transferred,1864-07-27,,,,,Veterans and Recruits transferred to the 11th Massachusetts Infantry.,8115772c7523,DYER3:p731,service_detachment
+Ub73bfe6591,veterans,transferred,1864-07-27,,,,,Veterans and Recruits transferred to the 11th Massachusetts Infantry.,8115772c7523,DYER3:p731,service_detachment
 Ub73dcd7c19,A,event,1861-11-12,1861-11-12,"Laurel Creek, Fayette County",L0bfe31d1df,E7296ff891f,"Skirmish, Laurel Creek, Fayette County",dd925c207548,DYER2:p1098,service_detachment
 Ub77b233ae7,detachment,event,1864-08-11,1864-08-14,Helena,L3735582f46,E3e227833d5,Expedition from Helena to Kent's Landing August 11-14 (Detachment),a6b62a93b556,DYER3:p2036,service_detachment
 Ub78bfd3cc5,non-veterans,event,1864-03-14,,Claysville,L5fe12c2f3b,E9cc1f1c9b9,"Claysville, Ala., March 14 (Non-Veterans).",c08d3d68d9bd,DYER2:p358;DYER3:p485,service_detachment
@@ -13028,8 +13032,8 @@ Uba6f785f1b,detachment,service,1865-01-24,,"Deveaux's Neck, Tillifinny River",Ld
 Uba6f785f1b,right wing,service,1865-04-07,1865-04-09,Charleston,L77c365782c,,"(Right wing of Regiment, under Chapman, moved to Charleston April 7-9, thence march to join Potter at Nelson's Ferry April 11-18.)",ac788c3c7430,DYER3:p2079,service_detachment
 Uba6f785f1b,right wing,event,1865-04-18,,Bradford Springs,L7ab0743d2e,Eac795f81f1,Bradford Springs April 18 (right wing).,97282c09e481,DYER2:p774;DYER3:p2079,service_detachment
 Uba6fcb6d08,detachment,service,1864-05-22,,Camp Piatt,L432fe7cc86,,"Six Companies moved to Camp Platt May 22, and four Companies to Gauley Bridge.",a5fb2248f067,DYER3:p1558,service_detachment
-Uba74e356c9,recruits,transferred,,,,,,Veterans and Recruits transferred to 51st New York Infantry,b6786f587bea,DYER3:p1269,service_detachment
-Uba74e356c9,veterans,transferred,,,,,,Veterans and Recruits transferred to 51st New York Infantry,b6786f587bea,DYER3:p1269,service_detachment
+Uba74e356c9,recruits,transferred,1865-06-04,,,,,Veterans and Recruits transferred to 51st New York Infantry,b6786f587bea,DYER3:p1269,service_detachment
+Uba74e356c9,veterans,transferred,1865-06-04,,,,,Veterans and Recruits transferred to 51st New York Infantry,b6786f587bea,DYER3:p1269,service_detachment
 Uba92fb0b21,non-veterans,mustered_out,1864-06-18,1864-06-18,,,,"Non-Veterans mustered out June 18, 1864.",2d5a0bc6e706,DYER3:p1774,service_detachment
 Ubad6800fd5,D,event,1862-02-10,1862-02-10,Barnwell Island,Lc05c9afb60,Ee16fab94f5,"Barnwell's Island, S.C., February 10 (Co. ""D"").",019144f199e8,DYER3:p1665,service_detachment
 Ubb29996dc6,detachment,event,1861-10-03,1861-10-03,,,E3fed12131c,"Skirmish at Springfield Station, Va.",ep:E3fed12131c:Ubb29996dc6,DYER2:p943;DYER3:p1172,participant
@@ -13145,7 +13149,7 @@ Ubf206c1036,A,attached,1865-04,1865-07,,,,"Attached to 1st Brigade, 1st Infantry
 Ubf206c1036,C,attached,1862-03,1862-05,,,,"Attached to Milroy's Brigade, Dept. Mrs",att:68fc0dfb1720,DYER1:p585;DYER1:p586,attachment
 Ubf206c1036,C,event,1862-03-05,1862-03-12,Winchester,L7382039095,E74f70f1769,"Advance on Winchester, Va., March 5-12 (Cos. ""C,"" ""E"" and ""L"").",b13a85129f75,DYER3:p1842,service_detachment
 Ubf206c1036,C,attached,1862-04,1862-06,,,,"Attached to Milroy's Independent Brigade, Mountain Department",att:0cf63ac8154f,DYER1:p899,attachment
-Ubf206c1036,C,event,1862-04-12,1862-04-12,Monterey,Ld839bdc61c,E423a9f67a1,"Monterey April 12 (Cos. ""C,"" ""E"" and ""L"").",32823e871eb3,DYER2:p947;DYER3:p1842,service_detachment
+Ubf206c1036,C,event,1862-04-12,1862-04-12,Monterey,Lb4e122d800,E423a9f67a1,"Monterey April 12 (Cos. ""C,"" ""E"" and ""L"").",32823e871eb3,DYER2:p947;DYER3:p1842,service_detachment
 Ubf206c1036,C,event,1862-05-03,1862-05-03,Buffalo Gap,Lbc9af1ec1a,Ec46290f5cf,"Buffalo Gap May 3 (Cos. ""C,"" ""E"" and ""L"").",718acb99790a,DYER3:p1842,service_detachment
 Ubf206c1036,C,event,1862-05-07,1862-05-07,McDowell,Lddf298a826,E3ed38e7ca1,"McDowell May 7 (Cos. ""C,"" ""E"" and ""L"").",5eeed5955f17,DYER2:p949;DYER3:p1843,service_detachment
 Ubf206c1036,C,attached,1862-06,1862-08,,,,"Attached to Milroy's Indpt. Brig., I Corps, Army of Virginia",att:d99dd57e0443,DYER1:p585;DYER1:p586,attachment
@@ -13155,11 +13159,11 @@ Ubf206c1036,C,event,1862-08-22,1862-08-22,"Freeman's Ford, Hazel River",L06c5b0d
 Ubf206c1036,C,event,1862-08-28,1862-08-28,"Buckland Bridge, near Gainesville",L7a85905942,E53427377dc,"Buckland Bridge, near Gainesville, August 28 (Cos. ""C,"" ""E"" and ""L"").",152e2f5c2f31,DYER3:p1843,service_detachment
 Ubf206c1036,C,event,1862-08-29,1862-08-29,Groveton,L3ea36f25e9,Ee4e0610f85,"Groveton August 29 (Cos. ""C,"" ""E"" and ""L"").",a92623e27518,DYER2:p966;DYER3:p1843,service_detachment
 Ubf206c1036,C,event,1862-08-30,1862-08-30,Bull Run,L5615338fbd,E49a7db93fa,"Bull Run August 30 (Cos. ""C,"" ""E"" and ""L"").",d9cb5b73a072,DYER2:p967;DYER3:p1843,service_detachment
-Ubf206c1036,C,event,1863-06-13,1863-06-15,Winchester,L7382039095,E2ba954cacb,"Winchester June 13-15 (Cos. ""C"" and ""K"").",6160ca6b9cc4,DYER2:p988;DYER3:p1843,service_detachment
+Ubf206c1036,C,event,1863-06-13,1863-06-15,Winchester,L7382039095,E5c38b7671b,"Winchester June 13-15 (Cos. ""C"" and ""K"").",6160ca6b9cc4,DYER2:p988;DYER3:p1843,service_detachment
 Ubf206c1036,E,attached,1862-03,1862-05,,,,"Attached to Milroy's Brigade, Dept. Mrs",att:68fc0dfb1720,DYER1:p585;DYER1:p586,attachment
 Ubf206c1036,E,event,1862-03-05,1862-03-12,Winchester,L7382039095,E74f70f1769,"Advance on Winchester, Va., March 5-12 (Cos. ""C,"" ""E"" and ""L"").",b13a85129f75,DYER3:p1842,service_detachment
 Ubf206c1036,E,attached,1862-04,1862-06,,,,"Attached to Milroy's Independent Brigade, Mountain Department",att:0cf63ac8154f,DYER1:p899,attachment
-Ubf206c1036,E,event,1862-04-12,1862-04-12,Monterey,Ld839bdc61c,E423a9f67a1,"Monterey April 12 (Cos. ""C,"" ""E"" and ""L"").",32823e871eb3,DYER2:p947;DYER3:p1842,service_detachment
+Ubf206c1036,E,event,1862-04-12,1862-04-12,Monterey,Lb4e122d800,E423a9f67a1,"Monterey April 12 (Cos. ""C,"" ""E"" and ""L"").",32823e871eb3,DYER2:p947;DYER3:p1842,service_detachment
 Ubf206c1036,E,event,1862-05-03,1862-05-03,Buffalo Gap,Lbc9af1ec1a,Ec46290f5cf,"Buffalo Gap May 3 (Cos. ""C,"" ""E"" and ""L"").",718acb99790a,DYER3:p1842,service_detachment
 Ubf206c1036,E,event,1862-05-07,1862-05-07,McDowell,Lddf298a826,E3ed38e7ca1,"McDowell May 7 (Cos. ""C,"" ""E"" and ""L"").",5eeed5955f17,DYER2:p949;DYER3:p1843,service_detachment
 Ubf206c1036,E,attached,1862-06,1862-08,,,,"Attached to Milroy's Indpt. Brig., I Corps, Army of Virginia",att:d99dd57e0443,DYER1:p585;DYER1:p586,attachment
@@ -13175,7 +13179,7 @@ Ubf206c1036,K,attached,1863-01,1863-03,,,,"Attached to VIII Corps, Milroy's Comm
 Ubf206c1036,K,attached,1863-01,1863-02,,,,"Attached to Milroy's Division, VIII Corps, Middle Department, Defenses of the Upper Potomac, CAVALRY",att:b03115c61c0c,DYER1:p913,attachment
 Ubf206c1036,K,attached,1863-02,1863-06,,,,"Attached to 2nd Brigade, 2nd Division, VIII Corps, Middle Department",att:6d21240d306b,DYER1:p923,attachment
 Ubf206c1036,K,attached,1863-03,1863-07,,,,"Attached to 2nd Brigade, 2nd Division, VIII Corps",att:1c588a480e3b,DYER1:p585;DYER1:p586,attachment
-Ubf206c1036,K,event,1863-06-13,1863-06-15,Winchester,L7382039095,E2ba954cacb,"Winchester June 13-15 (Cos. ""C"" and ""K"").",6160ca6b9cc4,DYER2:p988;DYER3:p1843,service_detachment
+Ubf206c1036,K,event,1863-06-13,1863-06-15,Winchester,L7382039095,E5c38b7671b,"Winchester June 13-15 (Cos. ""C"" and ""K"").",6160ca6b9cc4,DYER2:p988;DYER3:p1843,service_detachment
 Ubf206c1036,K,attached,1863-07,1863-07,,,,Attached to Dept. Susquehanna,att:68a9af596be0,DYER1:p585;DYER1:p586,attachment
 Ubf206c1036,K,attached,1863-07,1863-12,,,,"Attached to Department of West Virginia, MARTINSBURG, W. VA., Martinsburg, W. Va",att:257ce27addd4,DYER1:p1056;DYER1:p585;DYER1:p586,attachment
 Ubf206c1036,K,attached,1863-12,1863-12,,,,"Attached to 1st Brigade, 3rd Division, W. Va",att:0dc7f66052b5,DYER1:p587;DYER1:p585;DYER1:p586,attachment
@@ -13183,7 +13187,7 @@ Ubf206c1036,K,attached,1863-12,1864-04,,,,"Attached to 3rd Brigade, 1st Division
 Ubf206c1036,L,attached,1862-03,1862-05,,,,"Attached to Milroy's Brigade, Dept. Mrs",att:68fc0dfb1720,DYER1:p585;DYER1:p586,attachment
 Ubf206c1036,L,event,1862-03-05,1862-03-12,Winchester,L7382039095,E74f70f1769,"Advance on Winchester, Va., March 5-12 (Cos. ""C,"" ""E"" and ""L"").",b13a85129f75,DYER3:p1842,service_detachment
 Ubf206c1036,L,attached,1862-04,1862-06,,,,"Attached to Milroy's Independent Brigade, Mountain Department",att:0cf63ac8154f,DYER1:p899,attachment
-Ubf206c1036,L,event,1862-04-12,1862-04-12,Monterey,Ld839bdc61c,E423a9f67a1,"Monterey April 12 (Cos. ""C,"" ""E"" and ""L"").",32823e871eb3,DYER2:p947;DYER3:p1842,service_detachment
+Ubf206c1036,L,event,1862-04-12,1862-04-12,Monterey,Lb4e122d800,E423a9f67a1,"Monterey April 12 (Cos. ""C,"" ""E"" and ""L"").",32823e871eb3,DYER2:p947;DYER3:p1842,service_detachment
 Ubf206c1036,L,event,1862-05-03,1862-05-03,Buffalo Gap,Lbc9af1ec1a,Ec46290f5cf,"Buffalo Gap May 3 (Cos. ""C,"" ""E"" and ""L"").",718acb99790a,DYER3:p1842,service_detachment
 Ubf206c1036,L,event,1862-05-07,1862-05-07,McDowell,Lddf298a826,E3ed38e7ca1,"McDowell May 7 (Cos. ""C,"" ""E"" and ""L"").",5eeed5955f17,DYER2:p949;DYER3:p1843,service_detachment
 Ubf206c1036,L,attached,1862-06,1862-08,,,,"Attached to Milroy's Indpt. Brig., I Corps, Army of Virginia",att:d99dd57e0443,DYER1:p585;DYER1:p586,attachment
@@ -13343,15 +13347,15 @@ Uc1082ddfa9,M,service,1864-10,1865-06,Fort Lyon,L9b91eb8fbb,,"Assigned to duty i
 Uc1082ddfa9,M,attached,1864-12,,,,,"Attached to 4th Brigade, DeRussy's Div, XXII Corps",att:8c3a6f2c8ec9,DYER1:p593,attachment
 Uc1082ddfa9,M,mustered_out,1865-06-26,,,,,"Mustered out June 26, 1865.",9cd905a8a059,DYER1:p593,service_detachment
 Uc1111230bb,C,event,1862-12-24,,Glasgow,Lc667295c07,E779a8eb40e,"Glasgow December 24 (Cos. ""C,"" ""H,"" ""L,"" ""M"").",93dad5b7f53c,DYER2:p525;DYER3:p778,service_detachment
-Uc1111230bb,C,event,1862-12-26,,Munfordsville,Lf0bfbe4901,E4312400f01,"Near Munfordsville and Bacon Creek December 26 (Cos. ""C,"" ""H,"" ""L,"" ""M"").",c15382ff6385,DYER3:p778,service_detachment
+Uc1111230bb,C,event,1862-12-26,,Munfordsville,Lf0bfbe4901,E722eeb51e2,"Near Munfordsville and Bacon Creek December 26 (Cos. ""C,"" ""H,"" ""L,"" ""M"").",c15382ff6385,DYER2:p525;DYER3:p778,service_detachment
 Uc1111230bb,H,event,1862-12-24,,Glasgow,Lc667295c07,E779a8eb40e,"Glasgow December 24 (Cos. ""C,"" ""H,"" ""L,"" ""M"").",93dad5b7f53c,DYER2:p525;DYER3:p778,service_detachment
-Uc1111230bb,H,event,1862-12-26,,Munfordsville,Lf0bfbe4901,E4312400f01,"Near Munfordsville and Bacon Creek December 26 (Cos. ""C,"" ""H,"" ""L,"" ""M"").",c15382ff6385,DYER3:p778,service_detachment
+Uc1111230bb,H,event,1862-12-26,,Munfordsville,Lf0bfbe4901,E722eeb51e2,"Near Munfordsville and Bacon Creek December 26 (Cos. ""C,"" ""H,"" ""L,"" ""M"").",c15382ff6385,DYER2:p525;DYER3:p778,service_detachment
 Uc1111230bb,L,event,1862-12-24,,Glasgow,Lc667295c07,E779a8eb40e,"Glasgow December 24 (Cos. ""C,"" ""H,"" ""L,"" ""M"").",93dad5b7f53c,DYER2:p525;DYER3:p778,service_detachment
-Uc1111230bb,L,event,1862-12-26,,Munfordsville,Lf0bfbe4901,E4312400f01,"Near Munfordsville and Bacon Creek December 26 (Cos. ""C,"" ""H,"" ""L,"" ""M"").",c15382ff6385,DYER3:p778,service_detachment
+Uc1111230bb,L,event,1862-12-26,,Munfordsville,Lf0bfbe4901,E722eeb51e2,"Near Munfordsville and Bacon Creek December 26 (Cos. ""C,"" ""H,"" ""L,"" ""M"").",c15382ff6385,DYER2:p525;DYER3:p778,service_detachment
 Uc1111230bb,M,event,1862-12-24,,Glasgow,Lc667295c07,E779a8eb40e,"Glasgow December 24 (Cos. ""C,"" ""H,"" ""L,"" ""M"").",93dad5b7f53c,DYER2:p525;DYER3:p778,service_detachment
-Uc1111230bb,M,event,1862-12-26,,Munfordsville,Lf0bfbe4901,E4312400f01,"Near Munfordsville and Bacon Creek December 26 (Cos. ""C,"" ""H,"" ""L,"" ""M"").",c15382ff6385,DYER3:p778,service_detachment
+Uc1111230bb,M,event,1862-12-26,,Munfordsville,Lf0bfbe4901,E722eeb51e2,"Near Munfordsville and Bacon Creek December 26 (Cos. ""C,"" ""H,"" ""L,"" ""M"").",c15382ff6385,DYER2:p525;DYER3:p778,service_detachment
 Uc1111230bb,detachment,event,1862-12-23,1862-12-23,,,Eb31bb059cb,"Skirmish at Bear Wallow, Ky.",ep:Eb31bb059cb:Uc1111230bb,DYER2:p503;DYER2:p525;DYER3:p778,participant
-Uc1111230bb,detachment,event,1862-12-26,1862-12-26,Bacon Creek,L2035befd0e,E722eeb51e2,"Dec. 26 Skirmish, Bacon Creek near Munfordsville",432524ab89c4,DYER2:p525,service_detachment
+Uc1111230bb,detachment,event,1862-12-26,1862-12-26,,,E722eeb51e2,"Action at Bacon Creek, Ky.",ep:E722eeb51e2:Uc1111230bb,DYER2:p503;DYER2:p510;DYER2:p525;DYER3:p778,participant
 Uc1111230bb,detachment,event,1863-03-04,1863-03-05,Spring Hill,Lb28682552e,Ef021a54c27,March 4-5 Expedition to Spring Hill,10a638677f2d,DYER2:p832,service_detachment
 Uc1111230bb,detachment,event,1863-03-04,1863-03-05,Thompson's Station,L6661a3948b,E0acedf7611,Thompson's Station March 4-5 (Detachment).,bde2b07455ed,DYER2:p832;DYER3:p778,service_detachment
 Uc1111230bb,non-veterans,event,1864-05-01,1864-06-29,Atlanta,Lbd9d6e2bd2,E677bf2a87a,Atlanta Campaign May 1-June 29 (Non-Veterans).,1b5a95c911d0,DYER2:p458;DYER3:p779,service_detachment
@@ -13374,8 +13378,8 @@ Uc1b7074787,detachment,event,1864-10-04,1864-10-11,,,E220dbc6534,"Expedition fro
 Uc1bf7ef1db,detachment,event,1864-03-22,1864-03-22,,,E1ad783fc44,"Skirmish at Langley's Plantation, Miss.",ep:E1ad783fc44:Uc1bf7ef1db,DYER2:p648;DYER3:p2068,participant
 Uc1c3275670,detachment,event,1864-04-21,1864-04-21,Harrison's Gap,L71b2502561,Ec296fc0ba3,Harrison's Gap April 21,d54805770df3,DYER2:p359;DYER3:p512,service_detachment
 Uc1e6efc0de,detachment,mustered_out,1865-07-08,1865-11-30,,,,"Mustered out by detachments July 8 to November 30, 1865.",ca54436fe645,DYER3:p2100,service_detachment
-Uc20511d39d,recruits,transferred,,,,,,Veterans and Recruits transferred to 73rd New York Infantry,2f0c4db84866,DYER3:p1281;DYER3:p1283,service_detachment
-Uc20511d39d,veterans,transferred,,,,,,Veterans and Recruits transferred to 73rd New York Infantry,2f0c4db84866,DYER3:p1281;DYER3:p1283,service_detachment
+Uc20511d39d,recruits,transferred,1865-06-03,,,,,Veterans and Recruits transferred to 73rd New York Infantry,2f0c4db84866,DYER3:p1281;DYER3:p1283,service_detachment
+Uc20511d39d,veterans,transferred,1865-06-03,,,,,Veterans and Recruits transferred to 73rd New York Infantry,2f0c4db84866,DYER3:p1281;DYER3:p1283,service_detachment
 Uc21dd35012,A,service,1862-04,1862-08,Raleigh,Lccd14a2dd4,,"2nd Battalion (Cos. ""A,"" ""D,"" ""E,"" ""G"" and ""K"") moved to Raleigh with General Cox engaged in scouting and operating against bushwhackers in Raleigh, Fayette and Wyoming Counties till August, then rejoined Regiment.",448b5b35f375,DYER3:p1845,service_detachment
 Uc21dd35012,B,service,1862-04,1862-04,Meadow Bluff,L4cd920cee1,,"1st Battalion (Cos. ""B,"" ""C,"" ""F,"" ""H"" and ""I"") moved to Meadow Bluff April, 1862.",c2c20c3f784c,DYER3:p1845,service_detachment
 Uc21dd35012,B,event,1863-06-26,1863-06-26,Loup Creek,L54e6326170,Ed5e39aacf7,"Loup Creek June 26 (Cos. ""B"" and ""I"").",6333f7140bae,DYER2:p1107;DYER3:p1845,service_detachment
@@ -13661,7 +13665,7 @@ Uc8a6ced7f1,H,event,1861-08-03,1861-08-03,McCulla's Store,L1b557aedc1,E8f35d2320
 Uc8a6ced7f1,detachment,event,1862-03-29,1862-03-29,Blackwater,Lb09d20b048,E36c5f5b395,"Skirmish on Blackwater, near Warrensburg",674626744b27,DYER2:p697;DYER2:p686,service_detachment
 Uc8a6ced7f1,detachment,event,1864-09-06,,Palmetto Ranch,L7a45a64858,E8b1bbbf10c,"Sept. 6 Skirmish, Palmetto Ranch, near Brazos Santiago",a039a0a3ddb6,DYER2:p883,service_detachment
 Uc8c7de7e4a,detachment,attached,1864-04,1864-04,,,,"Attached to Dept. of Virginia and North Carolina, District of Eastern Virginia",att:43707702fb01,DYER1:p1111,attachment
-Uc8c7de7e4a,veterans,transferred,,,,,,Veterans and Recruits transferred to 2nd New Hampshire.,f9f4c9b667fe,DYER3:p1004,service_detachment
+Uc8c7de7e4a,veterans,transferred,1865-06-22,,,,,Veterans and Recruits transferred to 2nd New Hampshire.,f9f4c9b667fe,DYER3:p1004,service_detachment
 Uc8fc59223d,A,attached,1863-07,1863-08,,,,"Attached to 2nd Division, XIII Corps (New), Dept. of the Tennessee",att:3c49713e03a9,DYER1:p1419,attachment
 Uc8fc59223d,A,attached,1863-08,1863-09,,,,"Attached to Cavalry Brigade, XIII Corps, Department of the Gulf",att:3b2893fcbbcc,DYER1:p1635,attachment
 Uc8fc59223d,E,event,1863-04-09,1863-04-09,Obion River,Ld7d9bec1fe,E24f6633454,"Near Obion River April 9 (Co. ""E"")",18a599f4267d,DYER2:p835;DYER3:p104,service_detachment
@@ -14137,8 +14141,8 @@ Ud3ebb8350c,detachment,event,1864-11-12,,Ninevah,Ld9ef343e07,Ec8b58184a3,Ninevah
 Ud3ebb8350c,detachment,event,1864-11-22,,"Rude's Hill, near Mt. Jackson",Ldcf59db707,E1905115aa4,Rude's Hill near Mt. Jackson November 22,9e09fd0c4a73,DYER2:p1062;DYER3:p1351,service_detachment
 Ud3ebb8350c,detachment,service,1864-12-01,,Beverly,L3b775b006e,,"Detachment rejoined Regiment at Beverly, W. Va., December 1, 1864",ea1faf152652,DYER3:p1351,service_detachment
 Ud3ebb8350c,detachment,event,1865-03-14,1865-03-16,,,E953d4623bc,"Scout of Carrick's Ford, W. Va.",ep:E953d4623bc:Ud3ebb8350c,DYER2:p1117;DYER3:p1351,participant
-Ud427826d53,recruits,transferred,,,,,,Veterans and Recruits transferred to 65th New York Infantry,f1d364f377bf,DYER3:p1282,service_detachment
-Ud427826d53,veterans,transferred,,,,,,Veterans and Recruits transferred to 65th New York Infantry,f1d364f377bf,DYER3:p1282,service_detachment
+Ud427826d53,recruits,transferred,1865-06-25,,,,,Veterans and Recruits transferred to 65th New York Infantry,f1d364f377bf,DYER3:p1282,service_detachment
+Ud427826d53,veterans,transferred,1865-06-25,,,,,Veterans and Recruits transferred to 65th New York Infantry,f1d364f377bf,DYER3:p1282,service_detachment
 Ud46a05c412,I,event,1861-08-31,1861-08-31,Munson's Hill or Little River Turnpike,L786e972a73,E54a60de982,"Munson's Hill or Little River Turnpike August 31, 1861 (Cos. ""I"" and ""K"").",ee280a1ed267,DYER2:p942;DYER3:p1019,service_detachment
 Ud46a05c412,K,event,1861-08-31,1861-08-31,Munson's Hill or Little River Turnpike,L786e972a73,E54a60de982,"Munson's Hill or Little River Turnpike August 31, 1861 (Cos. ""I"" and ""K"").",ee280a1ed267,DYER2:p942;DYER3:p1019,service_detachment
 Ud46a05c412,detachment,event,1861-10-02,1861-10-02,Springfield Station,L173ff654c8,Edad78b20c3,Springfield Station October 2 (Detachment).,e2231fa47030,DYER2:p943;DYER3:p1019,service_detachment
@@ -14655,7 +14659,7 @@ Udb104f5617,D,attached,1864-03,1864-05-31,,,,"Attached to Artillery Brigade, VI 
 Udb104f5617,D,attached,1864-05,1864-06,,,,"Attached to Artillery Brigade, II Corps, Army of the Potomac",att:42bb3420a224,DYER1:p753,attachment
 Udb104f5617,D,attached,1864-06-25,1864-07-13,,,,"Attached to 1st Brigade, 3rd Division, II Corps, Army of the Potomac",att:9bd70167a540,DYER1:p446,attachment
 Udb104f5617,D,attached,1864-07,1864-12,,,,"Attached to Artillery Brigade, II Corps, Army of the Potomac",att:6d3a5ce31888,DYER1:p446,attachment
-Udb104f5617,D,event,1864-07-27,1864-07-29,,,E90a4449a77,"Engagement at Deep Bottom, Va.",ep:E90a4449a77:Udb104f5617,DYER2:p1045;DYER2:p1046;DYER3:p1092;DYER3:p1093;DYER3:p1097;DYER3:p1098;DYER3:p1112,participant
+Udb104f5617,D,event,1864-07-27,1864-07-28,,,E90a4449a77,"Engagement at Deep Bottom, Va.",ep:E90a4449a77:Udb104f5617,DYER2:p1045;DYER2:p1046;DYER3:p1092;DYER3:p1093;DYER3:p1097;DYER3:p1098;DYER3:p1112,participant
 Udb104f5617,E,attached,1864-03,1864-05-31,,,,"Attached to Artillery Brigade, V Corps, Army of the Potomac",att:8574d87c6459,DYER1:p446,attachment
 Udb104f5617,E,attached,1864-05,1864-05,,,,"Attached to Artillery Brigade, V Corps",att:f9fbe456e4cb,DYER3:p1093,attachment
 Udb104f5617,E,attached,1864-06-25,1864-07-13,,,,"Attached to 2nd Brigade, 3rd Division, II Corps, Army of the Potomac",att:73f857ff9b1b,DYER1:p446,attachment
@@ -14681,7 +14685,7 @@ Udb104f5617,L,attached,1864-03,1864-05-31,,,,"Attached to Artillery Brigade, VI 
 Udb104f5617,L,attached,1864-06-25,1864-07-13,,,,"Attached to 1st Brigade, 3rd Division, II Corps, Army of the Potomac",att:9bd70167a540,DYER1:p446,attachment
 Udb104f5617,L,attached,1864-07,1865-03,,,,"Attached to Artillery Brigade, II Corps, Army of the Potomac",att:df2a5811a4cc,DYER1:p446,attachment
 Udb104f5617,L,attached,1864-07,1865-03,,,,"Attached to Artillery Brigade, II Corps",att:52d9c07589f5,DYER3:p1093,attachment
-Udb104f5617,L,event,1864-07-27,1864-07-29,,,E90a4449a77,"Engagement at Deep Bottom, Va.",ep:E90a4449a77:Udb104f5617,DYER2:p1045;DYER2:p1046;DYER3:p1092;DYER3:p1093;DYER3:p1097;DYER3:p1098;DYER3:p1112,participant
+Udb104f5617,L,event,1864-07-27,1864-07-28,,,E90a4449a77,"Engagement at Deep Bottom, Va.",ep:E90a4449a77:Udb104f5617,DYER2:p1045;DYER2:p1046;DYER3:p1092;DYER3:p1093;DYER3:p1097;DYER3:p1098;DYER3:p1112,participant
 Udb104f5617,M,consolidated,1863-07-25,,,,,"(4 Cos. 11th New York Heavy Artillery assigned July 25, 1863, as Cos. ""I,"" ""K,"" ""L"" and ""M."")",6d0b876ba7f2,DYER3:p1093,service_detachment
 Udb104f5617,M,attached,1864-03,1864-05-31,,,,"Attached to Artillery Brigade, VI Corps, Army of the Potomac",att:9894c0bef7f0,DYER1:p446,attachment
 Udb104f5617,M,attached,1864-06-25,1864-07-13,,,,"Attached to 1st Brigade, 3rd Division, II Corps, Army of the Potomac",att:9bd70167a540,DYER1:p446,attachment
@@ -14829,8 +14833,8 @@ Udcd509a47d,G,mustered_out,1864-11-04,1865-01-09,,,,"Mustered out Companies ""A,
 Udd06a24406,veterans,service,1864-02,1864-03,,,,Veterans on furlough February and March.,0f6ed5f9a0b4,DYER3:p376,service_detachment
 Udd10e53e5c,detachment,event,1863-12-28,,Charleston,L77c365782c,Ea7bfa71921,"Action at Charleston December 28, 1863 (Detachment).",e07b25a774d9,DYER2:p860;DYER3:p1479,service_detachment
 Udd10e53e5c,detachment,event,1863-12-29,1863-12-29,,,E902bd56c7e,"Action at Calhoun, Tenn.",ep:E902bd56c7e:Udd10e53e5c,DYER3:p1479,participant
-Udd1cea3030,recruits,transferred,,,,,,Veterans and Recruits transferred to 59th New York Infantry,a2215c4e3ff1,DYER3:p1269,service_detachment
-Udd1cea3030,veterans,transferred,,,,,,Veterans and Recruits transferred to 59th New York Infantry,a2215c4e3ff1,DYER3:p1269,service_detachment
+Udd1cea3030,recruits,transferred,1865-05-28,,,,,Veterans and Recruits transferred to 59th New York Infantry,a2215c4e3ff1,DYER3:p1269,service_detachment
+Udd1cea3030,veterans,transferred,1865-05-28,,,,,Veterans and Recruits transferred to 59th New York Infantry,a2215c4e3ff1,DYER3:p1269,service_detachment
 Udd28468f75,detachment,event,1863-09-22,1863-09-22,Centreville,Lf8698eac5e,E0605c167ff,Sept. 22 Skirmish between Centreville and Warrenton,03a964ed56b2,DYER2:p996,service_detachment
 Udd49682699,detachment,mustered_out,1865-08-15,1865-11-20,,,,"Mustered out by detachments August 15 to November 20, 1865.",9bb72ed77c6b,DYER3:p2101,service_detachment
 Udd76039378,detachment,event,1864-11-06,1864-11-08,New Creek,L046a8e2eaa,Eeb3bdc5b26,Expedition from New Creek to Moorefield November 6-8 (Detachment).,783912385c97,DYER2:p1117;DYER3:p1849,service_detachment
@@ -14879,8 +14883,8 @@ Ude07a5964b,detachment,event,1863-11-15,1863-11-18,,,E1131a43082,"Expedition fro
 Ude07a5964b,detachment,attached,1863-12,1864-01,,,,"Attached to CAVALRY BRIGADE, 1st DIVISION, 1st Division, Department of West Virginia",att:979ade84c666,DYER1:p1058,attachment
 Ude07a5964b,detachment,event,1864-01-27,1864-02-07,,,Eb22ba353dd,"Operations in Hampshire and Hardy Counties, W. Va.",ep:Eb22ba353dd:Ude07a5964b,DYER2:p1111;DYER3:p33,participant
 Ude07a5964b,detachment,event,1864-02-04,,Moorefield,L24c013961d,Ea2728455a4,"Moorefield, February 4, 1864 (Detachment).",3c3b34ad9981,DYER2:p1112;DYER3:p33,service_detachment
-Ude83dda3d8,recruits,transferred,,,,,,Veterans and Recruits transferred to 20th Massachusetts.,54e80bd026fa,DYER3:p730,service_detachment
-Ude83dda3d8,veterans,transferred,,,,,,Veterans and Recruits transferred to 20th Massachusetts.,54e80bd026fa,DYER3:p730,service_detachment
+Ude83dda3d8,recruits,transferred,1864-07-28,,,,,Veterans and Recruits transferred to 20th Massachusetts.,54e80bd026fa,DYER3:p730,service_detachment
+Ude83dda3d8,veterans,transferred,1864-07-28,,,,,Veterans and Recruits transferred to 20th Massachusetts.,54e80bd026fa,DYER3:p730,service_detachment
 Uded8fd899b,detachment,event,1863-06-18,1863-06-18,Plaquemine,Ld5256c0331,E946993be90,Action at Plaquemine June 18 (Detachment),093618844df8,DYER2:p561;DYER3:p1287,service_detachment
 Uded8fd899b,detachment,event,1864-02-03,1864-02-06,Brashear City,Ld92a0a1000,Ea299b126a2,"Expedition from Brashear City February 3-6, 1864 (Detachment)",4da385379085,DYER2:p566;DYER3:p1287,service_detachment
 Udedbbb05ae,E,event,1864-12-21,1865-01-15,Memphis,L0462230382,Ef6d73790e8,"Grierson's Expedition from Memphis against Mobile & Ohio Railroad December 21, 1864, to January 15, 1865 (Co. ""E"").",3f55c2755557,DYER2:p875;DYER3:p867,service_detachment
@@ -15282,8 +15286,8 @@ Ue756d49ed8,detachment,attached,1862-10,1862-12,,,,"Attached to 1st Brigade, XII
 Ue756d49ed8,detachment,event,1862-10-05,1862-10-12,,,E34805fc418,"Pursuit to Hatchie River, Miss.",ep:E34805fc418:Ue756d49ed8,DYER2:p625;DYER3:p479;DYER3:p486;DYER3:p491;DYER3:p494;DYER3:p495;DYER3:p496;DYER3:p498;DYER3:p499;DYER3:p500;DYER3:p501;DYER3:p502,participant
 Ue756d49ed8,detachment,event,1864-04-09,1864-04-09,,,E1cbd45b427,"Engagement at Pleasant Hill, La.",ep:E1cbd45b427:Ue756d49ed8,DYER2:p548;DYER2:p569;DYER3:p484;DYER3:p491;DYER3:p499,participant
 Ue7ac617682,detachment,attached,1864-08,1864-09,,,,"Attached to Guppey's Brigade, Department of the Gulf, U.S. Forces Mobile Bay",att:0d6383987bb7,DYER1:p1650,attachment
-Ue7ae622a78,recruits,transferred,,,,,,Veterans and Recruits transferred to 4th New York Heavy Artillery,b5ecf31674f2,DYER3:p1283,service_detachment
-Ue7ae622a78,veterans,transferred,,,,,,Veterans and Recruits transferred to 4th New York Heavy Artillery,b5ecf31674f2,DYER3:p1283,service_detachment
+Ue7ae622a78,recruits,transferred,1865-06-03,,,,,Veterans and Recruits transferred to 4th New York Heavy Artillery,b5ecf31674f2,DYER3:p1283,service_detachment
+Ue7ae622a78,veterans,transferred,1865-06-03,,,,,Veterans and Recruits transferred to 4th New York Heavy Artillery,b5ecf31674f2,DYER3:p1283,service_detachment
 Ue8159ad263,veterans,service,1864-01,1864-02,,,,"Veterans on furlough January and February, 1864.",aeaf1159fca8,DYER3:p577,service_detachment
 Ue8677c955a,A,service,1863-04-17,1863-05-19,New Iberia,Lc5e558e3d9,,"Companies ""A,"" ""E,"" ""F"" and ""G"" on provost duty at New Iberia April 17-May 19.",28cbd77e23be,DYER3:p766,service_detachment
 Ue8677c955a,E,service,1863-04-17,1863-05-19,New Iberia,Lc5e558e3d9,,"Companies ""A,"" ""E,"" ""F"" and ""G"" on provost duty at New Iberia April 17-May 19.",28cbd77e23be,DYER3:p766,service_detachment
@@ -15336,7 +15340,7 @@ Uea192e591a,I,mustered_out,1864-11-16,,,,,"Company ""I"" November 16 and",c9b1e7
 Uea192e591a,K,mustered_out,1864-09-05,,,,,"Company ""K"" September 5",c9b1e7ebdb40,DYER3:p924,service_text
 Uea192e591a,detachment,service,1862-01,1862-01,Rolla,La4b0b6aa91,,"Four Companies moved to Rolla, Mo., January, 1862, and join Curtis.",175bee2109ca,DYER3:p923,service_detachment
 Uea192e591a,detachment,service,1862-03,1862-03,Alton,L37adf4ea5e,,"Two Companies at Alton, Ill., till March, 1862; then join four Companies at Benton Barracks; then Join Regiment at Cassville, Mo.",31840813b0f3,DYER3:p923,service_detachment
-Uea192e591a,veterans,transferred,,,,,,Veterans and Recruits transferred to 15th Missouri Infantry.,1ddd7935fc5f,DYER3:p924,service_detachment
+Uea192e591a,veterans,transferred,1864-11-23,,,,,Veterans and Recruits transferred to 15th Missouri Infantry.,1ddd7935fc5f,DYER3:p924,service_detachment
 Uea4040494f,B,event,1862-05-23,1862-05-23,Front Royal,Labdee16a51,E4a46ed7b86,"Front Royal May 23 (Cos. ""B "" and ""D"").",342c3d42363e,DYER2:p951;DYER3:p1066,service_detachment
 Uea4040494f,D,event,1862-05-23,1862-05-23,,,E4a46ed7b86,"Action at Front Royal, Va.",ep:E4a46ed7b86:Uea4040494f,DYER2:p951;DYER3:p1066,participant
 Uea4040494f,detachment,event,1862-05-18,1862-05-18,,,E52829c8ee6,"Skirmish at Woodstock, Va.",ep:E52829c8ee6:Uea4040494f,DYER2:p950;DYER3:p1066,participant
@@ -16290,8 +16294,8 @@ Uea518ed362,detachment,event,1862-12-27,1862-12-27,,,Ec92f25527f,"Skirmish at Du
 Uea518ed362,detachment,event,1863-06-21,1863-06-21,Frederick,Lebd923f4b4,E4a9af75f42,"Frederick, Md., June 21 (Detachment).",385048d2b113,DYER2:p582;DYER2:p592;DYER3:p662,service_detachment
 Uea59c018ff,detachment,event,1863-01-07,1863-01-09,Yorktown,L2bda68e4af,E579fab859e,Expedition to West Point and White House January 7-9 (Detachment),2d713d65c20d,DYER2:p975;DYER3:p1274,service_detachment
 Uea59c018ff,detachment,event,1864-04-01,,Palatka,Le797343e3b,E3c767d67ef,Exp. from Palatka to Ft. Gates,1c8c7586a79f,DYER2:p434,service_detachment
-Uea59c018ff,recruits,transferred,,,,,,Veterans and Recruits transferred to 47th New York Infantry,8e92156854cf,DYER3:p1275,service_detachment
-Uea59c018ff,veterans,transferred,,,,,,Veterans and Recruits transferred to 47th New York Infantry,8e92156854cf,DYER3:p1275,service_detachment
+Uea59c018ff,recruits,transferred,1865-06-17,,,,,Veterans and Recruits transferred to 47th New York Infantry,8e92156854cf,DYER3:p1275,service_detachment
+Uea59c018ff,veterans,transferred,1865-06-17,,,,,Veterans and Recruits transferred to 47th New York Infantry,8e92156854cf,DYER3:p1275,service_detachment
 Uea8b1ae48a,B,service,1861-11-21,,Blue Springs,L1f7c69b977,,"Expedition to Blue Springs January 20-February 3, 1862 (Cos. ""B,"" ""F"" and ""H"" detached from Regiment November 21, 1861, and ordered to Kansas City. Rejoined Regiment at Lexington, Mo., February, 1862.)",8bfeba16c4bf,DYER3:p930,service_detachment
 Uea8b1ae48a,B,event,1862-01-20,1862-02-03,Blue Springs,L1f7c69b977,Eeff117da10,"Expedition to Blue Springs January 20-February 3, 1862 (Cos. ""B,"" ""F"" and ""H"" detached from Regiment November 21, 1861, and ordered to Kansas City.",211257dfc448,DYER3:p930,service_detachment
 Uea8b1ae48a,B,event,1862-02,,Blue Springs,L1f7c69b977,Eeff117da10,"Expedition to Blue Springs January 20-February 3, 1862 (Cos. ""B,"" ""F"" and ""H"" detached from Regiment November 21, 1861, and ordered to Kansas City. Rejoined Regiment at Lexington, Mo., February, 1862.)",8bfeba16c4bf-2,DYER2:p656;DYER2:p694;DYER3:p930,service_detachment
@@ -17002,8 +17006,8 @@ Uf4b64da1e9,K,organized,1862-12-24,,Camp Utley,L651bc7d28b,,"Companies ""G,"" ""
 Uf4b64da1e9,K,service,1864-04,1864-04-02,Stone's River Crossing,L635976dd0c,,"Companies ""B,"" ""G"" and ""K"" detached at Stone's River Grossing, guarding railroad bridge and building fortifications, till April 2, 1864.",5b9b32b59177,DYER3:p1931,service_detachment
 Uf4b64da1e9,K,mustered_out,1865-07-08,,,,,"Companies ""G"" to ""K"" mustered out July 8, 1865.",17aab0f6b1a5,DYER3:p1932,service_text
 Uf5187a16c7,detachment,event,1863-10-15,1863-10-15,Mitchell's Ford,Ldd11526be4,E95483727e3,"Oct. 15 Skirmish, Mitchell's Ford",2bc6e749fd35,DYER2:p1000,service_detachment
-Uf5187a16c7,recruits,transferred,,,,,,Veterans and recruits transferred to 4th New York Heavy Artillery,191dc0a41cdd,DYER3:p1271,service_detachment
-Uf5187a16c7,veterans,transferred,,,,,,Veterans and recruits transferred to 4th New York Heavy Artillery,191dc0a41cdd,DYER3:p1271,service_detachment
+Uf5187a16c7,recruits,transferred,1865-06-03,,,,,Veterans and recruits transferred to 4th New York Heavy Artillery,191dc0a41cdd,DYER3:p1271,service_detachment
+Uf5187a16c7,veterans,transferred,1865-06-03,,,,,Veterans and recruits transferred to 4th New York Heavy Artillery,191dc0a41cdd,DYER3:p1271,service_detachment
 Uf5263af2cc,detachment,event,1862-09-28,1862-10-05,,,E2dacc96f28,"Expedition from Columbus, Ky.",ep:E2dacc96f28:Uf5263af2cc,DYER2:p504;DYER2:p522;DYER3:p236,participant
 Uf5263af2cc,detachment,event,1862-10-28,1862-10-28,,,Ec5905d8c6f,"Skirmish at Clarkson, Mo.",ep:Ec5905d8c6f:Uf5263af2cc,DYER2:p705;DYER3:p236,participant
 Uf5263af2cc,detachment,event,1863-07-28,1863-07-28,,,E7707fdac99,"Skirmish at St. Catherine's Creek, Miss.",ep:E7707fdac99:Uf5263af2cc,DYER2:p641;DYER3:p236,participant

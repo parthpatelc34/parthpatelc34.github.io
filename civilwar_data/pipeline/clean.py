@@ -3302,6 +3302,7 @@ _UN_FIXED = [(r'surrender of lee', '1865-04-09', ''), (r'surrender of johnston',
              (r'^battle of cedar creek', '1864-10-19', ''), (r'grand review', '1865-05-23', '1865-05-24')]
 _UN_XREF = re.compile(r'^\W*\(?\s*(?:See|For (?:further )?(?:service|history),? see)\b[^.;]{0,80}\.?\s*\)?\.?\s*$', re.I)
 _UN_NOINF = re.compile(r'^\W*(?:Org\.|Orgs\.|Organized|Originally|The nucleus|Formerly|Failed|Not organized|Called into|Sometimes designated)', re.I)
+_UN_POSTMO = re.compile(r'\b(?:transferred to|transf?\.? to|consolidated with|recruits transferred)\b', re.I)
 _UN_CONT = {'moved', 'march', 'duty', 'garrison', 'guard', 'picket', 'operations', 'expedition', 'surrender', 'campaign', 'pursuit', 'occupation', 'scout'}
 def _un_curprec(r):
     if r.get('_cur') and r['date_start'] and not r['date_precision']:
@@ -3446,6 +3447,18 @@ for u_, rows in _unbyu.items():
             else: log('U.unit_service.left_undated.till_no_start')
             continue
         if p and not n and r['date_end'] and (p['date_end'] or p['date_start'])[:len(r['date_end'])] >= r['date_end']: log('U.unit_service.left_undated.after_own_end'); continue
+        j_ = rows.index(r); _ok = lambda q: q['date_start'] and q['_i'] not in _ungone and q['date_precision'] != 'inferred' and q['service_type'] != 'attachment_note'
+        _mo = lambda q: _ok(q) and q['service_type'] in ('mustered_out', 'discharged')
+        b_ = [q for q in rows[:j_] if _mo(q)]; bs_ = [q for q in b_ if _un_part(q) == _un_part(r)]; a_ = [q for q in rows[j_ + 1:] if _mo(q)]
+        mo_ = bs_[-1] if bs_ else b_[-1] if b_ else a_[0] if a_ else None   # the muster-out just before (same Part first), else the next one
+        if mo_ and not any(_ok(q) and q['service_type'] not in ('mustered_out', 'discharged') and _un_part(q) == _un_part(r) for q in rows[j_ + 1:]) \
+                and all(q['date_start'][:7] <= mo_['date_start'][:7] for q in rows[:j_] if _ok(q) and _un_part(q) == _un_part(r)) \
+                and _UN_POSTMO.search(r['text'] or '') and not re.search(r'\bsee\b|\bhistory\b|formerly|originally|failed|\(', r['text'] or '', re.I):
+            # U5 veterans/recruits transferred (or consolidated) after the unit's muster-out row (any Part): the muster-out date, inferred
+            p = mo_
+            r['date_start'] = p['date_start']; r['date_precision'] = 'inferred'; r['_und'] = 1
+            log('U.unit_service.inferred_post_muster_out'); UN_STAT['inferred_post_muster_out'] += 1
+            sample('U.unit_service.inferred_post_muster_out', [r['row_id'], r['unit_id'], r['text'][:80], r['date_start'], p['text'][:40]], 40); continue
         if p and not n and p['service_type'] not in ('mustered_out', 'discharged', 'consolidated') and r['service_type'] in _UN_CONT and not re.search(r'\(|\bsee\b|transferred|designation|text (?:lost|missing)', r['text'] or '', re.I) and _un_part(p) == _un_part(r):
             r['date_start'] = p['date_end'] or p['date_start']; r['date_precision'] = 'inferred'; r['_und'] = 1
             log('U.unit_service.inferred_after_last'); UN_STAT['inferred'] += 1

@@ -285,7 +285,7 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
       const html = Object.keys(by).sort((a, b) => a === '—' ? -1 : b === '—' ? 1 : a.localeCompare(b)).map(y => `<div class="dt-year"><div class="dt-yl${y === '—' ? ' dt-yl-u' : ''}">${esc(y === '—' ? 'Undated' : y)}</div><ol class="dt-tl">${by[y].map(r => {
         const txt = r[2] || evName(r[3]) || '';
         const t = r[3] && evName(r[3]) ? L('event', r[3], txt) : esc(txt);
-        return `<li class="dt-tl-${esc((r[6] || '').replace(/[^a-z]/gi, ''))}"><span class="dt-d">${esc(rng(r[0], r[1]))}</span> ${t}${r[7] ? (cl => cl.length ? ` <button type="button" class="dt-tag dt-cotag" data-co="${esc(cl[0])}" title="${esc(r[7])}">${cl.length > 1 ? 'Cos.' : 'Co.'} ${esc(cl.join(', '))}</button>` : ` <span class="dt-tag">${esc(tag(r[7]))}</span>`)(coOf(r[7])) : ''}${r[6] ? ` <span class="dt-tag">${esc(tag(r[6]))}</span>` : ''} ${cite(r[5], 2)}</li>`;
+        return `<li class="dt-tl-${esc((r[6] || '').replace(/[^a-z]/gi, ''))}">${r[8] && r[0] ? `<span class="dt-d dt-est" title="Estimated from neighbouring entries">c. ${esc(rng(r[0].slice(0, 7), r[1] && r[1].slice(0, 7) > r[0].slice(0, 7) ? r[1] : ''))}</span>` : `<span class="dt-d">${esc(rng(r[0], r[1]))}</span>`} ${t}${r[7] ? (cl => cl.length ? ` <button type="button" class="dt-tag dt-cotag" data-co="${esc(cl[0])}" title="${esc(r[7])}">${cl.length > 1 ? 'Cos.' : 'Co.'} ${esc(cl.join(', '))}</button>` : ` <span class="dt-tag">${esc(tag(r[7]))}</span>`)(coOf(r[7])) : ''}${r[6] ? ` <span class="dt-tag">${esc(tag(r[6]))}</span>` : ''} ${cite(r[5], 2)}</li>`;
       }).join('')}</ol></div>`).join('');
       S.push({ g: 'timeline', title: 'Service', n: sv.length, html });
     }
