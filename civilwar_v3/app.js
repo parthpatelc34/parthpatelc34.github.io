@@ -667,7 +667,7 @@ const CW=window.CW=(()=>{
     document.querySelector('main').addEventListener('input',onViewInput);document.querySelector('main').addEventListener('change',onViewInput);
     Promise.race([modsDone,new Promise(r=>setTimeout(r,4000))]).then(()=>{
       for(const id in TABR)if(TABR[id].el.classList.contains('on')&&!TABR[id].done){TABR[id].done=true;TABR[id].render(TABR[id].el,CW)}
-      if(!location.hash||location.hash==='#'){let seen=null;try{seen=localStorage.getItem('cw.seenHome')}catch(e){}if(!seen)history.replaceState(null,'',location.pathname+location.search+'#home')}
+      if(!location.hash||location.hash==='#')history.replaceState(null,'',location.pathname+location.search+'#home');
       fromLocation();R.ready=true;syncMapQ();if(CURTAB!=='map'&&!R.path.includes('/'))syncViewQ(CURTAB);write(false);
       window.addEventListener('hashchange',fromLocation);window.addEventListener('popstate',fromLocation);
       CW.isReady=true;readyRes(CW);CW.emit('ready',CW)})};
