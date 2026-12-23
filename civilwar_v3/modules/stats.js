@@ -239,18 +239,22 @@
     const mode = ctl.querySelector('#st-cmp-mode'), selBox = ctl.querySelector('#st-cmp-sel');
     const unitCount = {}; Object.entries(S.units_by_state_arm.rows).forEach(([k, v]) => { unitCount[k] = d3.sum(Object.values(v)); });
     const uregs = [...new Map(regs.map(r => [r[0], r])).values()];
-    const defaults = { state: ['NY', 'PA', 'OH'], reg: uregs.slice(0, 3).map(r => r && r[0]).filter(Boolean) };
+    const defaults = { state: ['NY', 'PA', 'OH'], reg: [...new Set(uregs.map(r => r && r[0]).filter(Boolean))].slice(0, 3) };
     if (mode.value !== 'state' && mode.value !== 'reg') mode.value = 'state';
     function buildSelects() {
       const m = mode.value;
       const opts = (m === 'state' ? stOpts.filter(k => k && S.losses_by_state[k]).map(k => [k, stateName(k)]) : uregs.map(r => [r[0], r[1]])).filter(o => o && o[0] != null);
-      selBox.innerHTML = [0, 1, 2].map(i => `<select aria-label="Item ${i + 1}" data-i="${i}">${i === 2 ? '<option value="">(none)</option>' : ''}${opts.map(o => `<option value="${esc(o[0])}"${(defaults[m] || [])[i] === o[0] ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`).join(' ');
+      // slots 1 and 2 always start on two different entries (never the first option twice)
+      const pre = (defaults[m] || []).filter(k => opts.some(o => o[0] === k)).slice(0, 3);
+      for (const o of opts) { if (pre.length >= 2) break; if (!pre.includes(o[0])) pre.push(o[0]); }
+      selBox.innerHTML = [0, 1, 2].map(i => `<select aria-label="Item ${i + 1}" data-i="${i}">${i === 2 ? '<option value="">(none)</option>' : ''}${opts.map(o => `<option value="${esc(o[0])}"${pre[i] === o[0] ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`).join(' ');
       selBox.querySelectorAll('select').forEach(s => s.onchange = draw);
       draw();
     }
     function draw() {
       const m = mode.value;
-      const ids = [...selBox.querySelectorAll('select')].map(s => s.value).filter(Boolean);
+      // one slot per distinct pick: a repeated pick would draw two bars on one band (only the last colour shows)
+      const ids = [...new Set([...selBox.querySelectorAll('select')].map(s => s.value).filter(Boolean))];
       defaults[m] = ids;
       let items, metrics;
       if (m === 'state') {
@@ -274,9 +278,10 @@
         const x = d3.scaleBand().domain(items.map(it => it.id)).range([ml, W - 8]).padding(0.25);
         const y = d3.scaleLinear().domain([0, d3.max(items, mt[1]) || 1]).nice().range([H - mb, 14]);
         svg.append('line').attr('x1', ml).attr('x2', W - 8).attr('y1', H - mb).attr('y2', H - mb).style('stroke', 'var(--line)');
+        items.forEach((it, i) => { it.col = C([3, 4, 6][i]); });
         const g = svg.append('g').selectAll('g').data(items).join('g');
         wire(g.append('rect').attr('x', it => x(it.id)).attr('width', x.bandwidth()).attr('y', it => y(mt[1](it))).attr('height', it => H - mb - y(mt[1](it)))
-          .style('fill', (it, i) => C([3, 4, 6][i])),
+          .style('fill', it => it.col),
         it => `<b>${esc(it.label)}</b><br>${esc(mt[0])}: ${nf(mt[1](it))}`,
         it => m === 'state' ? openDrill(`Units of ${esc(it.label)}`, 'Sorted by recorded deaths.', UN_COLS, unitsWhere(r => r[1] === it.id), it.src) : cw.openDetail('unit', it.id));
         g.append('text').attr('x', it => x(it.id) + x.bandwidth() / 2).attr('y', it => y(mt[1](it)) - 3).attr('text-anchor', 'middle').text(it => nf(mt[1](it)));

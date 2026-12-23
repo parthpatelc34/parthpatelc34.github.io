@@ -50,7 +50,7 @@ G0c69e6e979,U9190c69ff8,C2c1ff3f2c5,1862-10,1863-05,month,part3_history,0.9,,DYE
 G0cd1d4289e,Uc8038b8675,C51a4ad7490,1864-09,1864-09,month,part1_index,0.85,,DYER1:p601,,1,part1_index
 G0dccb10eb0,U6c28e902a5,C1ddf73baf0,1864-04,1864-04,month,troop_table,0.9,,DYER1:p1289;DYER3:p56;DYER1:p271,,2,part1_index;troop_table
 G0e71642f85,Uc8fc59223d,C13040033fb,1863-01,1863-03,month,part1_index,0.85,,DYER1:p281,,1,part1_index
-G0ede34033d,U5ee4cbfd0c,Ccfd963b855,1863-07,1863-07,month,part3_history,0.65,,DYER1:p576;DYER3:p1795,,2,part1_index;part3_history
+G0ede34033d,U5ee4cbfd0c,Ccfd963b855,1863-07,1863-07,month,part3_history,0.75,,DYER1:p576;DYER3:p1795,,2,part1_index;part3_history
 G0ee71befed,Ub6a9726de1,C2e5a7d487a,1863-01,1863-10,month,part3_history,0.85,,DYER1:p361;DYER3:p584,,1,part3_history
 G0f8f125439,Ucb5b68e840,Cb30e925702,1864-04,1864-04,month,troop_table,0.9,,DYER1:p1292;DYER3:p39;DYER1:p268,,2,part1_index;troop_table
 G10132a7a28,Ue0548c1bac,Cd51b676b48,1862-11,1862-11,month,troop_table,0.85,,DYER1:p763,,1,troop_table
@@ -96,7 +96,7 @@ G1d434d4425,U930f9a7b19,C563bcdc931,1864-05,1864-05,month,part1_index,0.85,,DYER
 G1d60b83f18,Uf927683c6f,C4c8d567bb7,1863-07,1863-07,month,troop_table,0.6,,DYER1:p17;DYER1:p840;DYER3:p675,,1,troop_table
 G1d793e7500,U8f879220a1,C3a22be7ec6,1864-09,1864-09,month,part1_index,0.6,,DYER1:p563,,1,part1_index
 G1d9a107519,Uc43d3c5598,C98269a6c1a,1864-05,1864-06,month,part1_index,0.85,,DYER1:p493,,1,part1_index
-G1e0658b0d8,U70b0029b40,C3f040ebbbb,1864-04,1864-04,month,troop_table,0.65,,DYER1:p1537;DYER1:p332,,2,part1_index;troop_table
+G1e0658b0d8,U70b0029b40,C3f040ebbbb,1864-04,1864-04,month,troop_table,0.75,,DYER1:p1537;DYER1:p332,,2,part1_index;troop_table
 G1e07c63b55,Ud92bbc4bac,C96658dd1de,1863-01,1863-04,month,part3_history,0.85,,DYER3:p324,,1,part3_history
 G1e265d79d5,Ubb577432b8,C38bb599b83,1862-12,1863-01,month,part3_history,0.85,,DYER1:p419;DYER3:p934,,1,part3_history
 G1e802486ba,Ube7fc9d06e,Ce4cb10809d,1864-06,1864-11,month,part1_index,0.85,,DYER1:p462,,1,part1_index
@@ -136,7 +136,7 @@ G2ca3605557,U2a84c1066c,C520074825f,1863-06,1863-07,month,part3_history,0.9,,DYE
 G2cbe817347,U07b7740e0f,Cf5e0a62d1b,1864-12,1864-12,month,part1_index,0.85,,DYER1:p567,,1,part1_index
 G2d64443f8a,U4cfda155dd,Cfbefea5a7a,1864-04,1864-06,month,part3_history,0.9,,DYER1:p608;DYER3:p1977,,2,part1_index;part3_history
 G2e40f7ae14,Uee85959ccf,C1904ec6302,1864-09,1864-09,month,part1_index,0.6,,DYER1:p566,,1,part1_index
-G2e4bd07a02,U1919c22b46,Ccfd963b855,1864-11,1864-12,month,part1_index,0.6,,DYER1:p531,,1,part1_index
+G2e4bd07a02,U1919c22b46,Ccfd963b855,1864-11,1864-12,month,part1_index,0.7,,DYER1:p531,,1,part1_index
 G2ede9d7995,U182431d751,C801a4a622f,1864-12,1864-12,month,troop_table,0.85,,DYER1:p1125,,1,troop_table
 G2f4b6c530c,U9021325e34,Cc61b0c9e17,1864-04,1864-04,month,part1_index,0.85,,DYER1:p551,,1,part1_index
 G2faf0e89fd,Uf2ae3377af,C3a22be7ec6,1864-09,1864-09,month,part1_index,0.6,,DYER1:p596,,1,part1_index
@@ -238,7 +238,7 @@ G4e1e24fc60,Uf23c4bbd5e,C69e7103e0a,1864-04,1864-04,month,part1_index,0.85,,DYER
 G4e52aa6d40,Uff03e585bc,C9ca27d7352,1864-06,1864-06,month,part1_index,0.85,,DYER1:p539,,1,part1_index
 G4e9b08db37,U5d25543b03,C4c8d567bb7,1862-10,1862-10,month,troop_table,0.85,,DYER1:p839,,1,troop_table
 G5019e67230,Uc7cb30d47b,C36a645627b,1864-07,1864-08,month,part3_history,0.85,,DYER1:p455;DYER3:p1130,,1,part3_history
-G5049af9333,U7e427c4e0c,Cde020b449a,1865-02,1865-02,month,part1_index,0.6,,DYER1:p308,,1,part1_index
+G5049af9333,U7e427c4e0c,Cde020b449a,1865-02,1865-02,month,part1_index,0.7,,DYER1:p308,,1,part1_index
 G50a2687e23,U2ccaf5d8a7,Cb0f5b0c9b9,1864-05,1864-05,month,part1_index,0.85,,DYER1:p566,,1,part1_index
 G50b6e596fe,U69bac3c933,C3cc814d554,1864-08,1864-08,month,part3_history,0.85,,DYER3:p1314,,1,part3_history
 G5180e4dbcd,U5cdd6471b1,C2775a53518,1862-09,1864-04,month,part3_history,0.9,,DYER1:p570;DYER1:p571;DYER3:p1769,,4,part1_index;part3_history
@@ -696,7 +696,7 @@ Gdedb3998bf,Uadcaeb7af9,C2dc5226cfe,1863-10,1864-04,month,part1_index,0.85,,DYER
 Gdee7ec8cf0,U546a4297e5,C3353baa67d,1862-12,1862-12,month,part3_history,0.7,,DYER3:p362,,1,part3_history
 Gdef1a2fa93,Ua8111bb0e6,C04307f698b,1862-06,1862-09,month,part3_history,0.8,,DYER3:p1179,,1,part3_history
 Gdef34e62d4,U5723b52c90,C74caf685fd,1862-03,1862-03,month,troop_table,0.85,,DYER1:p752,,1,troop_table
-Gdf8c03ea8b,U637fde0a13,Cde020b449a,1864-11,1864-11,month,part3_history,0.6,,DYER3:p947,,2,part3_history
+Gdf8c03ea8b,U637fde0a13,Cde020b449a,1864-11,1864-11,month,part3_history,0.7,,DYER3:p947,,2,part3_history
 Gdf95b9f020,U75e10a47e7,C092746e6e6,1864-01,1864-03,month,part3_history,0.9,,DYER1:p265;DYER3:p14,,2,part1_index;part3_history
 Gdffe610b8a,Ued2dbd9a65,C7ef74c8efe,1865-02,1865-02,month,part1_index,0.6,,DYER1:p560,,1,part1_index
 Ge0a52cf403,Ufe4cb23d58,Cd9e582084b,1865-05,1866-02,month,troop_table,0.9,,DYER1:p1126;DYER1:p620;DYER3:p2030,,3,part1_index;part3_history;troop_table

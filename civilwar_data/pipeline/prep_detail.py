@@ -9,7 +9,7 @@ Shard of an id = '%02x' % (int(id[1:3], 16) % 64)  (ids are a letter + hex).
 import csv, json, os, re, sys, math, bisect, collections, datetime
 csv.field_size_limit(10**9)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from site_norm import norm_place, norm_fate, cname, same_state_variants
+from site_norm import norm_place, norm_fate, cname, same_state_variants, front_matter, fix_brackets, attach_key, StationMatcher
 M, SITE = sys.argv[1], sys.argv[2]
 X = os.path.join(SITE, 'x')
 for d in ('unit', 'event', 'person'): os.makedirs(os.path.join(X, d), exist_ok=True)
@@ -154,6 +154,14 @@ for u in U:
         mi=u['mustered_in'], mo=u['mustered_out'], mop=norm_place(u['mustered_out_place']), f=norm_fate(u['fate'])[:600], dc=u['designation_changes'][:600] if u['designation_changes'] not in ('[]', '') else '', cw=u['consolidated_with'][:300] if u['consolidated_with'] not in ('[]', '') else '', lt=lo_, src=pages(u['sources'], 6),
         sv=[], at=[], ls=[], ev=[], cp=sorted(ucamp.get(u['unit_id'], [])), tk=[]).items() if v not in (None, '')}
 def ud(i): return ush[sh(i)].get(i) if i else None
+# r-site2: same-name places matched to the unit's theater (same StationMatcher as prep_site.py)
+SM = StationMatcher(L, [(r['unit_id'], day(r['date_start']), x) for r in S for x in ids(r['location_ids'])] +
+                    [(u, day(m['date_depart'] or m['date_arrive']), x) for m in MV for u in ids(m['unit_ids']) for x in (m['from_location_id'], m['to_location_id']) if x])
+for k_, (nm_, st_, la_, lo_) in SM.extra.items(): xy[k_] = [round(lo_, 3), round(la_, 3)]; lname[k_] = nm_
+uhome = {u['unit_id']: u['state'] for u in U}
+def stn(u, d, l, text=''):
+    k = SM.pick(u, d, l, text, uhome.get(u, '')) if l in xy else None
+    return xy[k] if k else None
 seen = set(); twin = {}; svk = {}; trk = collections.defaultdict(list)
 for r in sorted(S, key=lambda r: (r['unit_id'], r['date_start'] or '9', 0 if r['chunk'].startswith('DYER3') else 1, num(r['seq']) or 0)):
     d = ud(r['unit_id'])
@@ -177,7 +185,7 @@ for r in sorted(S, key=lambda r: (r['unit_id'], r['date_start'] or '9', 0 if r['
     d['sv'].append(row); svk[k] = row
     if p3 and r['service_type']: twin.setdefault(k2, row)
     if r['unit_id'] not in skip_u and r['date_start'] and not (e_ and ev[e_]['event_class'] == 'campaign'):  # a campaign's place list is not a station
-        cs = [xy[l] for l in ids(r['location_ids']) if l in xy]
+        cs = [c_ for c_ in (stn(r['unit_id'], day(r['date_start']), l, r['text']) for l in ids(r['location_ids'])) if c_]
         if len(cs) > 1 and r['service_type'] in ('march', 'movement', 'moved', 'expedition', 'pursuit', 'raid', 'campaign', 'scout', 'reconnaissance') and day(r['date_end']):
             t0, t1 = day(r['date_start']), day(r['date_end'])
             for j, cc in enumerate(cs):
@@ -185,17 +193,33 @@ for r in sorted(S, key=lambda r: (r['unit_id'], r['date_start'] or '9', 0 if r['
                 trk[r['unit_id']].append([dt.isoformat(), cc[0], cc[1], e_])
         elif cs:
             trk[r['unit_id']].append([r['date_start'], cs[0][0], cs[0][1], e_])
-            if r['date_end'] and r['date_end'] > r['date_start']: trk[r['unit_id']].append([r['date_end'], cs[0][0], cs[0][1], None])
+            if r['date_end'] and r['date_end'] > r['date_start']: trk[r['unit_id']].append([r['date_end'], cs[0][0], cs[0][1], None, 'end'])
 for m in MV:
     if m['purpose'] == 'transfer_table': continue
     for u in ids(m['unit_ids']):
         if u not in uname or u in skip_u: continue
         a, b = m['from_location_id'], m['to_location_id']
-        if a in xy and m['date_depart']: trk[u].append([m['date_depart'], xy[a][0], xy[a][1], None])
-        if b in xy and (m['date_arrive'] or m['date_depart']): trk[u].append([m['date_arrive'] or m['date_depart'], xy[b][0], xy[b][1], None])
+        ca, cb = stn(u, day(m['date_depart']), a, m['text']), stn(u, day(m['date_arrive'] or m['date_depart']), b, m['text'])
+        if ca and m['date_depart']: trk[u].append([m['date_depart'], ca[0], ca[1], None])
+        if cb and (m['date_arrive'] or m['date_depart']): trk[u].append([m['date_arrive'] or m['date_depart'], cb[0], cb[1], None])
+def order(t):
+    """By date, then event start (r-site2); points on the same date follow the nearest-neighbour chain from the previous point."""
+    t.sort(key=lambda x: (x[0], edate.get(x[3] or '', '') or x[0], x[3] is None)); res = []; i = 0
+    while i < len(t):
+        j = i
+        while j < len(t) and t[j][0] == t[i][0]: j += 1
+        g = t[i:j]
+        while len(g) > 1 and res:
+            k = min(range(len(g)), key=lambda q: (edate.get(g[q][3] or '', '') or g[q][0], mi_(res[-1][1:3], g[q][1:3])))
+            res.append(g.pop(k))
+        res += g; i = j
+    return res
 for u, t in trk.items():
-    t.sort(key=lambda x: (x[0], x[3] is None)); out = []
+    t = order(t); out = []
     for x in t:
+        if len(x) > 4:   # the end of a stay (r-site2): only extends the stay still current, never sends the track back to it
+            if not out or out[-1][1:3] != x[1:3]: continue
+            x = x[:4]
         if out and out[-1][1:3] == x[1:3]:
             if out[-1][3] is None and x[3]: out[-1][3] = x[3]
             if x[0][:7] != out[-1][0][:7] and len(out) >= 2 and out[-2][1:3] == x[1:3]: out[-1] = x  # extend stay
@@ -205,9 +229,26 @@ for u, t in trk.items():
     ud(u)['tk'] = drop_jumps(out, lambda x: day(x[0]) or 0, lambda x: x[1:3])
 for v_ in ush.values():
     for d in v_.values(): d['sv'] = [trim(x) for x in d['sv']]
-for a in sorted(A, key=lambda a: (a['unit_id'], a['date_from'])):
+seen_at = {}
+for a in sorted(A, key=lambda a: (a['unit_id'], a['date_from'] or a['date_to'], 0 if a['part'] == 'DYER1' else 1)):
     d = ud(a['unit_id'])
-    if d is not None: d['at'].append(trim([a['date_from'], a['date_to'], a['brigade'], a['division'], a['corps'], a['army'], a['department'], a['district_or_post'], a['other_command'], a['part'][-1:], pages(a['sources'], 2), a['detachment'][:60]]))
+    if d is None: continue
+    # r-site2: bracketed OCR insertions repaired; Part I / Part III twins (same month + same command once abbreviations are expanded) listed once
+    k = (a['unit_id'], (a['date_from'] or a['date_to'])[:7], attach_key(a['command_path_raw']), a['detachment'])
+    k2 = (a['unit_id'], 'to', a['date_to'][:7], attach_key(a['command_path_raw']), a['detachment'])
+    if k not in seen_at and k2 in seen_at: k = k2   # a twin with no start date but the same end
+    if k in seen_at:
+        row = seen_at[k]
+        pg = pages(a['sources'], 2)
+        if pg and pg not in row[10]: row[10] = ';'.join(x for x in (row[10], pg) if x)
+        if not row[0] and a['date_from']: row[0] = a['date_from']
+        continue
+    row = [a['date_from'], a['date_to']] + [fix_brackets(a[f]) for f in ('brigade', 'division', 'corps', 'army', 'department', 'district_or_post', 'other_command')] + [a['part'][-1:], pages(a['sources'], 2), a['detachment'][:60]]
+    seen_at[k] = row; d['at'].append(row)
+    if a['date_to']: seen_at.setdefault((a['unit_id'], 'to', a['date_to'][:7], attach_key(a['command_path_raw']), a['detachment']), row)
+for v_ in ush.values():
+    for d in v_.values():
+        if d.get('at'): d['at'] = [trim(x) for x in d['at']]
 for l in LR:
     d = ud(l['unit_id'])
     if d is not None: d['ls'].append(trim([l['record_kind'], num(l['killed']), num(l['wounded']), num(l['captured_missing']), num(l['aggregate']), num(l['officers_killed']), num(l['enlisted_killed']), num(l['disease']), l['event_id'] or None, pages(l['sources'], 3), l['flag']]))
@@ -225,6 +266,7 @@ for k, v in ush.items():
 # ---------------- persons ----------------
 cmdn = {c['command_id']: (c['name'], c['command_type']) for c in C}
 psh = collections.defaultdict(dict)
+P = [p for p in P if not front_matter(p['sources'])]   # r-site2: the compiler (title page) is not a person record of the war
 for p in P:
     try: ro = [[r.get('role', ''), r.get('command_or_unit_raw', ''), r.get('date_from'), r.get('date_to')] for r in json.loads(p['roles'] or '[]')][:40]
     except Exception: ro = []
@@ -366,6 +408,11 @@ for l in LR:
         cur = tot.get(l['unit_id'])
         if cur is None or (l['record_kind'] == 'unit_total_losses' and cur[4] != 'unit_total_losses'):
             tot[l['unit_id']] = [l['unit_id'], num(l['killed']), num(l['disease']), num(l['aggregate']), l['record_kind'], pages(l['sources'], 3)]
+# r-site2: one row per regiment (unit id, and display name as a guard against unmerged twins), keeping the best-sourced row
+_bn = {}
+for r in sorted(tot.values(), key=lambda r: (r[4] != 'unit_total_losses', -(r[1] or 0))):
+    _bn.setdefault(uname.get(r[0], r[0]), r)
+tot = {r[0]: r for r in _bn.values()}
 st['top_regiments_killed'] = dict(cols=['unit_id', 'killed_and_died_of_wounds', 'disease', 'total', 'record_kind', 'src'],
     rows=[[r[0], uname.get(r[0], '')] + r[1:] for r in sorted(tot.values(), key=lambda r: -r[1])[:100]], note='rows: unit_id, name, then cols[1:]')
 usb = collections.defaultdict(lambda: collections.defaultdict(list))

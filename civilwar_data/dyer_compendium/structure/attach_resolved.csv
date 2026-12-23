@@ -760,7 +760,7 @@ T37d6a4619e,U05b1b58a93,1862-04,1862-05,,Shields' Division,1st Brigade,,regiment
 T4a957e4758,U05b1b58a93,1862-05,1862-06,,Shields' Division,1st Brigade,,regimental_history,,DYER3:p365,not_corps_rooted,,,,,,,
 T2dd81e73dc,U05b1b58a93,1862-05,1862-06,,Shields' Division,1st Brigade,,regimental_index,,DYER1:p324,not_corps_rooted,,,,,,,
 T00406f00b0,U05b1b58a93,1862-05,1862-07,,Shields' Division,1st Brigade,,troop_table,,DYER1:p933,not_corps_rooted,,,,,,,
-T9c548caafa,U05b1b58a93,1862-06,1862-09,II Corps,,Kimball's Independent Brigade,Army of the Potomac,regimental_history,,DYER3:p365,resolved,brigade,C58e153f6dd,C1950f1d93d,,0.85,,confirms
+T9c548caafa,U05b1b58a93,1862-06,1862-09,II Corps,,Kimball's Independent Brigade,Army of the Potomac,regimental_history,,DYER3:p365,resolved,brigade,C58e153f6dd,C1950f1d93d,,0.8,,confirms
 T7c9bd10d6f,U05b1b58a93,1862-06,1862-09,II Corps,,Kimball's Indpt. Brig,Army of the Potomac,regimental_index,,DYER1:p324,path_unresolved,corps,C1950f1d93d,,,,C1950f1d93d,
 Tb16b301516,U05b1b58a93,1862-07,1862-09,II Corps,,Kimball's Independent Brigade,Army of the Potomac,troop_table,,DYER1:p751,resolved,brigade,C58e153f6dd,C1950f1d93d,,0.85,,confirms
 T16fcd8fb74,U05b1b58a93,1862-09,1864-03,II Corps,3rd Division,1st Brigade,,regimental_history,,DYER3:p365,resolved,brigade,C5fb2cb051c,C1950f1d93d,C6fb85180cd,0.85,,confirms
@@ -1161,8 +1161,8 @@ Tb2420ccef1,U07b0921c37,,1863-06,,,,,regimental_history,,DYER3:p565,not_corps_ro
 Td13b47f3f8,U07b0921c37,1862-11,1863-06,,,,,regimental_index,,DYER1:p357,not_corps_rooted,,,,,,,
 Td2b5de8584,U07b0921c37,1862-11,1863-06,,,,Army of the Cumberland,troop_table,,DYER1:p1239,not_corps_rooted,,,,,,,
 T25ae8ca7de,U07b0921c37,1862-11,1863-06,,,,,troop_table,,DYER1:p1520,not_corps_rooted,,,,,,,
-Tc5434ccaae,U07b0921c37,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p357;DYER3:p565,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T02a6b57e18,U07b0921c37,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+Tc5434ccaae,U07b0921c37,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p357;DYER3:p565,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T02a6b57e18,U07b0921c37,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T974e30ee59,U07b0921c37,1863-08,1863-11,XXIII Corps,,Independent Cavalry Brigade,,regimental_history;troop_table,,DYER1:p1545;DYER3:p565,resolved,brigade,C56f9ec5bf7,C4ba6473d36,,0.85,,confirms
 T90e7d99e78,U07b0921c37,1863-08,1863-11,XXIII Corps,,Independent Cavalry Brigade,,regimental_index,,DYER1:p357,resolved,brigade,C56f9ec5bf7,C4ba6473d36,,0.85,,confirms
 T8538eaf4dc,U07b0921c37,1863-11,1864-04,Cavalry Corps,1st Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p565,corps_unparsed,,,,,,,
@@ -1570,10 +1570,10 @@ T6925c253c8,U0c26c73dc3,1862-11,1862-12,Left Wing 14th Army Corps,3rd Division,1
 T8aea072ffe,U0c26c73dc3,1862-11,1863-06,,,34th Brigade,,troop_table,,DYER1:p1519,not_corps_rooted,,,,,,,
 T548f79b285,U0c26c73dc3,1862-12,1863-06,,,,,regimental_history,,DYER3:p588,not_corps_rooted,,,,,,,
 T335b20f8e3,U0c26c73dc3,1862-12,1863-06,,,,,regimental_index,,DYER1:p362,not_corps_rooted,,,,,,,
-T1674b1202e,U0c26c73dc3,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_history,,DYER3:p588,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Tdd87266e65,U0c26c73dc3,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_index,,DYER1:p362,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Te42f8add87,U0c26c73dc3,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T9109622c37,U0c26c73dc3,1863-08,1864-04,XXIII Corps,2nd Division,2nd Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1534;DYER1:p362;DYER3:p588,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T1674b1202e,U0c26c73dc3,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_history,,DYER3:p588,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Tdd87266e65,U0c26c73dc3,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_index,,DYER1:p362,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Te42f8add87,U0c26c73dc3,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T9109622c37,U0c26c73dc3,1863-08,1864-04,XXIII Corps,2nd Division,2nd Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1534;DYER1:p362;DYER3:p588,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T3ebe307f6a,U0c26c73dc3,1864-04,1864-06,XXIII Corps,2nd Division,1st Brigade,,regimental_history;regimental_index,,DYER1:p362;DYER3:p588,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,new
 T1692c7f570,U0c26c73dc3,1864-06,1864-06,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,new
 T737612180f,U0c26c73dc3,1864-06,1865-01,XXIII Corps,2nd Division,2nd Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1534;DYER1:p362;DYER3:p588,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
@@ -1585,7 +1585,7 @@ Taf0e000557,U0c2a80fd06,1863-10,1864-01,XXIII Corps,1st Division,,,troop_table,2
 T08b61c377c,U0c2a80fd06,1863-10,1864-01,XXIII Corps,1st Division,,,troop_table,Co. L,DYER1:p1530,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Td630fff321,U0c2a80fd06,1863-10,1864-01,XXIII Corps,1st Division,,,troop_table,7 Cos,DYER1:p1531,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Tee7b9a2981,U0c2a80fd06,1863-12,1864-04,XXIII Corps,1st Division,,,troop_table,1st Battn,DYER1:p1531,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
-Tf3d219d310,U0c2a80fd06,1864-04,1864-05,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1552,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
+Tf3d219d310,U0c2a80fd06,1864-04,1864-05,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1552,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
 Tdbc43b1797,U0c2a80fd06,1864-05,1864-10,,,,Tenn.,regimental_index,,DYER1:p499,not_corps_rooted,,,,,,,
 Tb2a2c49694,U0c2a80fd06,1864-05,1864-10,XXIII Corps,,,,troop_table,,DYER1:p1553,resolved,corps,C4ba6473d36,C4ba6473d36,,0.85,,confirms_ancestor
 Te83a4567f3,U0c2a80fd06,1864-10,1865-02,XXIII Corps,4th Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p499,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.6,,confirms
@@ -2288,8 +2288,8 @@ T5eb131e86a,U0f99b1bfcf,1864-11,1865-06,XXII Corps,,1st Separate Brigade,,regime
 T94acaf6c2e,U0fa6c1dc4c,1862-10,1863-06,,,,,regimental_history,,DYER3:p443,not_corps_rooted,,,,,,,
 T1e2580023c,U0fa6c1dc4c,1862-12,1863-06,,,,,regimental_index,,DYER1:p336,not_corps_rooted,,,,,,,
 Tb48a4dfc0d,U0fa6c1dc4c,1862-12,1863-06,,,34th Brigade,,troop_table,,DYER1:p1520,not_corps_rooted,,,,,,,
-Ta5fb986a22,U0fa6c1dc4c,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p336;DYER3:p443,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-Ta508779899,U0fa6c1dc4c,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1532,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+Ta5fb986a22,U0fa6c1dc4c,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p336;DYER3:p443,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+Ta508779899,U0fa6c1dc4c,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1532,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 Tfc0cadc807,U0fa6c1dc4c,1863-08,1863-10,XXIII Corps,1st Division,,,regimental_history,,DYER3:p443,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T91c1d334db,U0fa6c1dc4c,1863-08,1863-10,XXIII Corps,1st Division,,Army of the Ohio,regimental_index,,DYER1:p336,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Te38aaeffe9,U0fa6c1dc4c,1863-08,1863-10,XXIII Corps,1st Division,,,troop_table,,DYER1:p1528,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
@@ -3505,9 +3505,9 @@ T2385cfad05,U157bcbb48a,1863-01,1863-04,XXI Corps,3rd Division,1st Brigade,Army 
 Te471f8a3ab,U157bcbb48a,1863-01,1863-04,XXI Corps,3rd Division,1st Brigade,,regimental_index,,DYER1:p361,resolved,brigade,Cc6c5e0d66c,Cba009a11cf,Ca123d148a5,0.85,,confirms
 T2541295ecd,U157bcbb48a,1863-04,1863-06,,,,,regimental_history,,DYER3:p585,not_corps_rooted,,,,,,,
 Te63ba28d57,U157bcbb48a,1863-04,1863-06,,,,,regimental_index,,DYER1:p361,not_corps_rooted,,,,,,,
-T095e5a50b7,U157bcbb48a,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_history,,DYER3:p585,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Tb92b3afa2a,U157bcbb48a,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,regimental_index,,DYER1:p361,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Ta98ebd45be,U157bcbb48a,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,troop_table,,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T095e5a50b7,U157bcbb48a,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_history,,DYER3:p585,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Tb92b3afa2a,U157bcbb48a,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,regimental_index,,DYER1:p361,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Ta98ebd45be,U157bcbb48a,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,troop_table,,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T8ed7b9cac3,U157bcbb48a,1863-08,1863-10,XXIII Corps,1st Division,,,regimental_history,,DYER3:p585,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T7023e435aa,U157bcbb48a,1863-08,1863-10,XXIII Corps,1st Division,,,regimental_index,,DYER1:p361,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Ta01790bb0a,U157bcbb48a,1863-08,1863-10,XXIII Corps,1st Division,,,troop_table,,DYER1:p1527,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
@@ -3704,9 +3704,9 @@ T7f9482072c,U161ef3d477,1863-01,1863-04,XIV Corps,2nd Division,1st Brigade,Army 
 T18267a172b,U161ef3d477,1863-04,1863-06,,,,,regimental_history,,DYER3:p1812,not_corps_rooted,,,,,,,
 Tfc0fb23e33,U161ef3d477,1863-04,1863-06,,,,,regimental_index,,DYER1:p580,not_corps_rooted,,,,,,,
 T85ba880f2e,U161ef3d477,1863-04,1863-06,,,East Tennessee Brigade,,troop_table,,DYER1:p1522,not_corps_rooted,,,,,,,
-T9a12940cb9,U161ef3d477,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,regimental_history,,DYER3:p1812,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T01a493af0c,U161ef3d477,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_index,,DYER1:p580,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Tef94dd78d4,U161ef3d477,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,troop_table,,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T9a12940cb9,U161ef3d477,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,regimental_history,,DYER3:p1812,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T01a493af0c,U161ef3d477,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_index,,DYER1:p580,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Tef94dd78d4,U161ef3d477,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,troop_table,,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T5493fe5afe,U161ef3d477,1863-08,1863-10,Reserve Corps,3rd Division,3rd Brigade,Army of the Cumberland,regimental_history;regimental_index;troop_table,,DYER1:p1269;DYER1:p580;DYER3:p1812,corps_unparsed,,,,,,,
 Te47e49482e,U161ef3d477,1863-10,1863-11,XIV Corps,,2 Brig.. 2 Div.,,regimental_index,,DYER1:p580,path_unresolved,corps,Cdb7de44dc6,,,,Cdb7de44dc6,
 T02fbc0b144,U161ef3d477,1863-10,1863-11,XIV Corps,2nd Division,2nd Brigade,,regimental_history,,DYER3:p1812,resolved,brigade,Ca8514e767b,Cdb7de44dc6,C5d9b77a1e7,0.85,,confirms
@@ -3722,8 +3722,8 @@ T73f3c6b65d,U161ef3d477,1864-01,1864-04,XII Corps,Rousseau's 3rd Division,3rd Br
 T462d8faa49,U161ef3d477,1864-04,1864-06,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_history,,DYER3:p1812,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 Td32dbaec7d,U161ef3d477,1864-04,1864-06,XXIII Corps,3rd Division,2nd Brigade,,regimental_index;troop_table,,DYER1:p1538;DYER1:p580,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 Tc0b897a6bb,U161ef3d477,1864-06,1864-12,XXIII Corps,3rd Division,3rd Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1539;DYER1:p580;DYER3:p1812,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
-Tcc97d9a5ca,U161ef3d477,1864-12,1865-01,XXIII Corps,3rd Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p580;DYER3:p1812;DYER3:p1813,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T634f4c28d6,U161ef3d477,1864-12,1865-02,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+Tcc97d9a5ca,U161ef3d477,1864-12,1865-01,XXIII Corps,3rd Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p580;DYER3:p1812;DYER3:p1813,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T634f4c28d6,U161ef3d477,1864-12,1865-02,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T1e675c26ca,U161ef3d477,1865-01,1865-02,,,,,regimental_history,,DYER3:p1812,not_corps_rooted,,,,,,,
 Tca6e65a24f,U161ef3d477,1865-01,1865-02,,,,Army of the Tennessee,regimental_index,,DYER1:p580,not_corps_rooted,,,,,,,
 T6c28f4e6b4,U161ef3d477,1865-01,1865-06,,,2nd Brigade,,troop_table,,DYER1:p1316,not_corps_rooted,,,,,,,
@@ -4039,9 +4039,9 @@ T8b338d5ca8,U17e09d3b9c,1862-11,1862-11,"Left Wing, 14th Army Corps",3rd Divisio
 T20c258e90f,U17e09d3b9c,1862-11,1863-06,,,,,regimental_history,,DYER3:p603,not_corps_rooted,,,,,,,
 T77182e1ed2,U17e09d3b9c,1862-11,1863-06,,,,,regimental_index,,DYER1:p364,not_corps_rooted,,,,,,,
 Tf0b0d25049,U17e09d3b9c,1862-11,1863-06,,,34th Brigade,,troop_table,,DYER1:p1519,not_corps_rooted,,,,,,,
-Tb7d691f868,U17e09d3b9c,1863-06,1863-08,XXIII Corps,2nd Division,,Army of the Ohio,regimental_history,,DYER3:p603,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T3aab1f9c8c,U17e09d3b9c,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_index,,DYER1:p364,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T1af29fa1d5,U17e09d3b9c,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+Tb7d691f868,U17e09d3b9c,1863-06,1863-08,XXIII Corps,2nd Division,,Army of the Ohio,regimental_history,,DYER3:p603,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+T3aab1f9c8c,U17e09d3b9c,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_index,,DYER1:p364,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+T1af29fa1d5,U17e09d3b9c,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
 Td191ead0eb,U17e09d3b9c,1863-08,1863-10,XXIII Corps,1st Division,,,regimental_history,,DYER3:p603,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Ta68d9cff82,U17e09d3b9c,1863-08,1863-10,XXIII Corps,1st Division,,,regimental_index,,DYER1:p364,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Te70b507b0b,U17e09d3b9c,1863-08,1863-10,XXIII Corps,1st Division,,,troop_table,,DYER1:p1527,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
@@ -4051,9 +4051,9 @@ Tf7445d2754,U17e09d3b9c,1864-04,1864-12,XXIII Corps,2nd Division,2nd Brigade,,re
 T77ab8d40db,U17e09d3b9c,1864-04,1864-12,XXIII Corps,2nd Division,2nd Brigade,,regimental_index,,DYER1:p364,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
 T1ce9cb7999,U17e09d3b9c,1864-04,1864-12,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1552,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
 T4283266ba3,U17e09d3b9c,1864-10,1864-12,,,,,troop_table,,DYER1:p1562,not_corps_rooted,,,,,,,
-Td9b38d5c8e,U17e09d3b9c,1864-12,1865-02,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p603,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T9a660f61bc,U17e09d3b9c,1864-12,1865-02,XXIII Corps,2nd Division,1st Brigade,,regimental_index,,DYER1:p364,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-Te8cca4cf28,U17e09d3b9c,1864-12,1865-02,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+Td9b38d5c8e,U17e09d3b9c,1864-12,1865-02,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p603,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+T9a660f61bc,U17e09d3b9c,1864-12,1865-02,XXIII Corps,2nd Division,1st Brigade,,regimental_index,,DYER1:p364,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+Te8cca4cf28,U17e09d3b9c,1864-12,1865-02,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 Tca98b5329b,U17e09d3b9c,1865-02,1865-07,,,,,regimental_index,,DYER1:p364,not_corps_rooted,,,,,,,
 T79d1791ca0,U17e09d3b9c,1865-02,1865-07,XXIII Corps,2nd Division,1st Brigade,,regimental_history,,DYER3:p603,ambiguous_contains,,,,,,Cd139c261a7;Cfae6f320c4,
 T713c8c501a,U17e09d3b9c,1865-02,1865-07,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p976,ambiguous_contains,,,,,,Cd139c261a7;Cfae6f320c4,
@@ -4254,8 +4254,8 @@ T77bab48a8b,U18f10705dd,1864-07,1865-04,,,,,regimental_index,,DYER1:p366,not_cor
 T8d24cb0f92,U18f10705dd,1864-08,1864-12,XXIII Corps,,,,troop_table,,DYER1:p1553,resolved,corps,C4ba6473d36,C4ba6473d36,,0.85,,confirms_ancestor
 T2d5f54916f,U1919c22b46,,1864-12,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_history,,DYER3:p1561,no_date,,,,,,,
 T5be9cfd7c5,U1919c22b46,1864-10,1864-11,,,,Tenn,regimental_index,,DYER1:p531,not_corps_rooted,,,,,,,
-T4581e06812,U1919c22b46,1864-11,1864-12,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_index,,DYER1:p531,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,new
-T4ad1610536,U1919c22b46,1864-12,1865-02,XXIII Corps,3rd Division,3rd Brigade,,troop_table,,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T4581e06812,U1919c22b46,1864-11,1864-12,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_index,,DYER1:p531,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,new
+T4ad1610536,U1919c22b46,1864-12,1865-02,XXIII Corps,3rd Division,3rd Brigade,,troop_table,,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 Ta7a3f0a6a1,U1919c22b46,1864-12,1865-03,,,,,regimental_history,,DYER3:p1561,not_corps_rooted,,,,,,,
 T3a3dbded73,U1919c22b46,1864-12,1865-03,,,,Tenn,regimental_index,,DYER1:p531,not_corps_rooted,,,,,,,
 T9187a89d5d,U1919c22b46,1865-02,1865-03,XX Corps,4th Division,,Army of the Cumberland,troop_table,,DYER1:p1295,resolved,division,C62997685c4,C47d5efe0a1,C62997685c4,0.85,,confirms_ancestor
@@ -4812,8 +4812,8 @@ Tcb9fa1b3f1,U1dc6530e0f,1863-06,1863-07,XXIII Corps,4th Division,2nd Brigade,Arm
 Tb0f3065624,U1dc6530e0f,1863-06,1863-07,XXIII Corps,4th Division,2nd Brigade,,troop_table,,DYER1:p1542,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
 T860f7f0c9f,U1dc6530e0f,1863-07,1863-08,XXIII Corps,1st Division,2nd Brigade,,regimental_history;troop_table,,DYER1:p1526;DYER3:p1541,resolved,brigade,C05c7e49add,C4ba6473d36,C804d558009,0.85,,confirms
 T0ff43ab723,U1dc6530e0f,1863-07,1863-08,XXIII Corps,1st Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p527,resolved,brigade,C05c7e49add,C4ba6473d36,C804d558009,0.85,,confirms
-T5fefda65ba,U1dc6530e0f,1863-08,1864-04,XXIII Corps,2nd Division,1st Brigade,,regimental_history;troop_table,,DYER1:p1533;DYER3:p1541,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-Tc1d7656a51,U1dc6530e0f,1863-08,1864-04,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p527,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T5fefda65ba,U1dc6530e0f,1863-08,1864-04,XXIII Corps,2nd Division,1st Brigade,,regimental_history;troop_table,,DYER1:p1533;DYER3:p1541,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+Tc1d7656a51,U1dc6530e0f,1863-08,1864-04,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p527,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 Tcfb254a4bd,U1dc6530e0f,1864-04,1865-02,XXIII Corps,2nd Division,2nd Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p527;DYER3:p1541,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 Tf0059a6822,U1dc6530e0f,1864-04,1865-02,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1534,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 Te2ea7c7a31,U1dc6530e0f,1865-02,1865-06,XXIII Corps,2nd Division,2nd Brigade,,regimental_history,,DYER3:p1541,ambiguous_contains,,,,,,Cc78530c0c6;Cde020b449a,
@@ -5252,8 +5252,8 @@ T1350698ec1,U20bbe8f3a8,1863-01,1863-03,Cavalry Corps,1st Division,1st Brigade,,
 Ta1f07e8857,U20bbe8f3a8,1863-03,1863-06,,,,,regimental_history,,DYER3:p556,not_corps_rooted,,,,,,,
 T10bb69eaa4,U20bbe8f3a8,1863-03,1863-06,,,,,regimental_index,,DYER1:p356,not_corps_rooted,,,,,,,
 Tba1c682e75,U20bbe8f3a8,1863-03,1863-06,,,,,troop_table,,DYER1:p1521,not_corps_rooted,,,,,,,
-T353bf3144d,U20bbe8f3a8,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,regimental_history;regimental_index,,DYER1:p356;DYER3:p556,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T54e1c377a4,U20bbe8f3a8,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T353bf3144d,U20bbe8f3a8,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,regimental_history;regimental_index,,DYER1:p356;DYER3:p556,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+T54e1c377a4,U20bbe8f3a8,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T2e040b8566,U20bbe8f3a8,1863-08,1863-10,XXIII Corps,1st Division,,,regimental_history,,DYER3:p556,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T6acb4c433c,U20bbe8f3a8,1863-08,1863-10,XXIII Corps,1st Division,,,regimental_index,,DYER1:p356,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T331460c215,U20bbe8f3a8,1863-08,1863-10,XXIII Corps,1st Division,,,troop_table,,DYER1:p1528,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
@@ -5731,8 +5731,8 @@ T0fba9600d1,U237cb7c48b,1862-11,1863-06,,,,,regimental_history,,DYER3:p835,not_c
 T81d55c3018,U237cb7c48b,1862-11,1863-06,,,,,regimental_index,,DYER1:p402,not_corps_rooted,,,,,,,
 T3966048838,U237cb7c48b,1862-12,1863-06,,,34th Brigade,,troop_table,,DYER1:p1520,not_corps_rooted,,,,,,,
 T3f8260536f,U237cb7c48b,1863-06,1863-08,XXIII Corps,,1st Brigade,,regimental_index,,DYER1:p402,path_unresolved,corps,C4ba6473d36,,,,C4ba6473d36,
-T8cb468534b,U237cb7c48b,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p835,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T567e989ad6,U237cb7c48b,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1536,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T8cb468534b,U237cb7c48b,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p835,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T567e989ad6,U237cb7c48b,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1536,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 Td033917137,U237cb7c48b,1863-08,1865-02,XXIII Corps,2nd Division,2nd Brigade,Army of the Ohio,regimental_history,,DYER3:p835,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T3499ca365f,U237cb7c48b,1863-08,1865-02,XXIII Corps,2nd Division,2nd Brigade,Army/Dept. of the Ohio,regimental_index,,DYER1:p402,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T13baaefb85,U237cb7c48b,1863-08,1865-02,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1534,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
@@ -6626,7 +6626,7 @@ T087975fd19,U2966d5426e,1862-11,1863-01,XIII Corps,,,,regimental_history,,DYER3:
 T0e90d71a21,U2966d5426e,1862-12,1863-08,XVI Corps,,,Army of the Tennessee,troop_table,,DYER1:p1447,resolved,corps,C13040033fb,C13040033fb,,0.85,,confirms_ancestor
 T2bfc5c6686,U2966d5426e,1863-01,1863-08,XVI Corps,,,,regimental_history,,DYER3:p569,resolved,corps,C13040033fb,C13040033fb,,0.85,,confirms_ancestor
 T3d98fab202,U2966d5426e,1863-01,1863-08,XVI Corps,,,,regimental_index,,DYER1:p358,resolved,corps,C13040033fb,C13040033fb,,0.85,,confirms_ancestor
-T5c1b39039e,U2966d5426e,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,troop_table,Co. C,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,detachment_skip
+T5c1b39039e,U2966d5426e,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,troop_table,Co. C,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,detachment_skip
 T8fb2e30d4f,U2966d5426e,1863-08,1863-10,XVI Corps,6th Division,Detached Brigade,,regimental_history,,DYER3:p569,path_unresolved,corps,C13040033fb,,,,C13040033fb,
 Td075449e23,U2966d5426e,1863-08,1863-10,XVI Corps,6th Division,Detached Brigade,,regimental_index,,DYER1:p358,path_unresolved,corps,C13040033fb,,,,C13040033fb,
 Tbb6950c1c9,U296a0d8c71,,,,,,,regimental_index,,DYER1:p602,not_corps_rooted,,,,,,,
@@ -6643,9 +6643,9 @@ Tbf36de90bf,U299ed68ee4,1862-10,1862-12,,,,,regimental_index,,DYER1:p402,not_cor
 T26fc01e6b7,U299ed68ee4,1862-12,1863-06,,,,,regimental_history,,DYER3:p837,not_corps_rooted,,,,,,,
 T9df9c4285d,U299ed68ee4,1862-12,1863-06,,,,,regimental_index,,DYER1:p402,not_corps_rooted,,,,,,,
 Ta0bf5243ce,U299ed68ee4,1862-12,1863-06,,,34th Brigade,,troop_table,,DYER1:p1520,not_corps_rooted,,,,,,,
-T5bca10eed2,U299ed68ee4,1863-06,1863-08,XXIII Corps,2nd Division,,Army of the Ohio,regimental_history,,DYER3:p837,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T86a21b96f6,U299ed68ee4,1863-06,1863-08,XXIII Corps,2nd Division,,Army/Dept. of the Ohio,regimental_index,,DYER1:p402,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T5317cc0736,U299ed68ee4,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1536,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T5bca10eed2,U299ed68ee4,1863-06,1863-08,XXIII Corps,2nd Division,,Army of the Ohio,regimental_history,,DYER3:p837,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+T86a21b96f6,U299ed68ee4,1863-06,1863-08,XXIII Corps,2nd Division,,Army/Dept. of the Ohio,regimental_index,,DYER1:p402,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+T5317cc0736,U299ed68ee4,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1536,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
 Tbee6be7dcd,U299ed68ee4,1863-08,1865-02,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p837,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T90900ed7e2,U299ed68ee4,1863-08,1865-02,XXIII Corps,2nd Division,1st Brigade,Army/Dept. of the Ohio,regimental_index,,DYER1:p402,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T61585ef950,U299ed68ee4,1863-08,1865-02,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
@@ -8240,9 +8240,9 @@ Tb91d60be66,U37a2075237,1864-01,1864-02,X Corps,,Barton's Brigade,,regimental_hi
 T4373fc0045,U37a6ce229b,,1865-01,,,,,regimental_history,,DYER3:p1561,not_corps_rooted,,,,,,,
 T84154a4266,U37a6ce229b,1864-10,1865-01,,,,Tenn,regimental_index,,DYER1:p531,not_corps_rooted,,,,,,,
 T20e1d72aac,U37a6ce229b,1864-10,1865-01,,,,,troop_table,,DYER1:p1323,not_corps_rooted,,,,,,,
-T9f743da559,U37a6ce229b,1864-12,1865-02,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T568bda5601,U37a6ce229b,1865-01,1865-02,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p531,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T588d09c865,U37a6ce229b,1865-01,1865-06,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_history,,DYER3:p1561,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T9f743da559,U37a6ce229b,1864-12,1865-02,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T568bda5601,U37a6ce229b,1865-01,1865-02,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p531,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T588d09c865,U37a6ce229b,1865-01,1865-06,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_history,,DYER3:p1561,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 Ta1435d1590,U37a6ce229b,1865-02,,XXIII Corps,3rd Division,2nd Brigade,,regimental_index,,DYER1:p531,ambiguous_contains,,,,,,C8c10c6deb7;Ccb03685980,
 T3bc6f288eb,U37a6ce229b,1865-02,1865-06,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p978,ambiguous_contains,,,,,,C8c10c6deb7;Ccb03685980,
 T371ab214eb,U37b1718a17,1861-10,1861-11,,,,,troop_table,,DYER1:p1179,not_corps_rooted,,,,,,,
@@ -9169,8 +9169,8 @@ T1da34cb7b8,U3e537bfba9,1862-03,1865-07,II Corps,1st Division,1st Brigade,Army o
 T66a81e7ac9,U3e537bfba9,1862-07,1865-07,II Corps,1st Division,1st Brigade,,regimental_history,,DYER3:p1211,ambiguous_contains,,,,,,C93f33d0a89;Ccc5ccf7f17,
 Tb8877c7af6,U3e5d34f8f1,,1863-06,,,,Army of Kentucky,regimental_history,,DYER3:p349,not_corps_rooted,,,,,,,
 Tc286bf5cb6,U3e5d34f8f1,1863-03,1863-06,,,,Army of Kentucky,regimental_index,,DYER1:p321,not_corps_rooted,,,,,,,
-Tf8103d668f,U3e5d34f8f1,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p321;DYER3:p349,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-Td0020322fb,U3e5d34f8f1,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+Tf8103d668f,U3e5d34f8f1,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p321;DYER3:p349,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+Td0020322fb,U3e5d34f8f1,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T08c3ea8b5d,U3e5d34f8f1,1863-08,1863-10,XXIII Corps,1st Division,,,troop_table,,DYER1:p1528,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Ted1d573434,U3e5d34f8f1,1863-08,1863-12,XXIII Corps,1st Division,,,regimental_history,,DYER3:p349,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Tdb44bd6e80,U3e5d34f8f1,1863-08,1863-12,XXIII Corps,1st Division,,Army of the Ohio,regimental_index,,DYER1:p321,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
@@ -10916,10 +10916,10 @@ Tf75f257b2d,U47c23551d7,1865-03,1865-06,Cavalry Corps,1st Division,2nd Brigade,A
 T81074d6eef,U47d4ad3436,1862-12,1863-06,,,,,troop_table,,DYER1:p1520,not_corps_rooted,,,,,,,
 T8df24bd4ee,U47d4ad3436,1862-12,1863-06,,,,,regimental_history,,DYER3:p146,not_corps_rooted,,,,,,,
 Taaa9a21788,U47d4ad3436,1863-01,1863-04,,,,,regimental_index,,DYER1:p289,not_corps_rooted,,,,,,,
-T28d4c0b9dd,U47d4ad3436,1863-04,1863-08,XXIII Corps,3rd Division,1st Brigade,,regimental_index,,DYER1:p289,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T353a5ba2ae,U47d4ad3436,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,regimental_history,,DYER3:p146,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T225dbfd25a,U47d4ad3436,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T9d76b11ebc,U47d4ad3436,1863-08,1864-04,XXIII Corps,2nd Division,2nd Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1534;DYER1:p289;DYER3:p146,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T28d4c0b9dd,U47d4ad3436,1863-04,1863-08,XXIII Corps,3rd Division,1st Brigade,,regimental_index,,DYER1:p289,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T353a5ba2ae,U47d4ad3436,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,regimental_history,,DYER3:p146,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T225dbfd25a,U47d4ad3436,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T9d76b11ebc,U47d4ad3436,1863-08,1864-04,XXIII Corps,2nd Division,2nd Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1534;DYER1:p289;DYER3:p146,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T297f0b482d,U47d4ad3436,1864-04,1864-10,XXIII Corps,4th Division,3rd Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1544;DYER1:p289;DYER3:p146,resolved,brigade,C7b174340a0,C4ba6473d36,C98c1205822,0.6,,confirms
 T409abb7793,U47d4ad3436,1864-10,1865-02,XXIII Corps,4th Division,2nd Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1543;DYER1:p289;DYER3:p146,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.6,,confirms
 Tc2c16e4995,U47d4ad3436,1865-02,1865-07,,4th Division,,,troop_table,,DYER1:p1339,not_corps_rooted,,,,,,,
@@ -11121,7 +11121,7 @@ T58b5df1d61,U48de918b30,1864-08,1864-11,XIX Corps,,Separate Cavalry Brigade,,reg
 Ta43734d884,U4901d0ea5b,,,,,,,regimental_history;regimental_index,,DYER1:p600;DYER3:p1931,not_corps_rooted,,,,,,,
 T0209d18093,U4901d0ea5b,,,,,,,regimental_index,,DYER1:p600,not_corps_rooted,,,,,,,
 T91f0174eca,U4901d0ea5b,1864-10,1864-12,,,,,troop_table,,DYER1:p1562,not_corps_rooted,,,,,,,
-Tae5f5088c4,U4901d0ea5b,1864-12,1865-01,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1552,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
+Tae5f5088c4,U4901d0ea5b,1864-12,1865-01,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1552,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
 T12cb91fcf0,U4901d0ea5b,1865-02,1865-09,,2nd Division,,,troop_table,,DYER1:p1563,not_corps_rooted,,,,,,,
 T94643a0da3,U492ad99057,1863-11,1864-07,,,,,regimental_history,,DYER3:p625,not_corps_rooted,,,,,,,
 Tcf1b632063,U492ad99057,1864-04,1864-07,,,,,regimental_index,,DYER1:p369,not_corps_rooted,,,,,,,
@@ -11601,7 +11601,7 @@ Ta9d87466e1,U4c9a8cca44,1863-06,1863-06,Reserve Corps,,,Army of the Cumberland,r
 Tcce1cd162c,U4c9a8cca44,1863-06,1863-08,,2nd Cavalry Division,1st Brigade,Army of the Cumberland,regimental_history,,DYER3:p1794,not_corps_rooted,,,,,,,
 Tae5afd7f32,U4c9a8cca44,1863-06,1863-08,Cavalry Corps,2nd Division,1st Brigade,Army of the Cumberland,regimental_index,,DYER1:p576,corps_unparsed,,,,,,,
 Tbe672c13fa,U4c9a8cca44,1863-07,1863-08,XXIII Corps,1st Division,2nd Brigade,,troop_table,,DYER1:p1526,resolved,brigade,C05c7e49add,C4ba6473d36,C804d558009,0.85,,confirms
-T65e0221794,U4c9a8cca44,1863-07,1863-08,XXIII Corps,3rd Division,3rd Brigade,,troop_table,5 Cos,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,detachment_skip
+T65e0221794,U4c9a8cca44,1863-07,1863-08,XXIII Corps,3rd Division,3rd Brigade,,troop_table,5 Cos,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,detachment_skip
 T585fae929e,U4c9a8cca44,1863-08,1863-11,,2nd Cavalry Division,3rd Brigade,,troop_table,,DYER1:p1300,not_corps_rooted,,,,,,,
 Tbc24609797,U4c9a8cca44,1863-08,1863-11,Cavalry Corps,2nd Division,3rd Brigade,,regimental_history,,DYER3:p1794,corps_unparsed,,,,,,,
 Tc2847c5ba0,U4c9a8cca44,1863-08,1863-11,Cavalry Corps,2nd Division,3rd Brigade,Army of the Cumberland,regimental_index,,DYER1:p576,corps_unparsed,,,,,,,
@@ -11671,9 +11671,9 @@ T1ad2a59a31,U4cd9daf363,1862-09,1862-11,,Cavalry Division,3rd Brigade,Army of th
 T7b6f8275ca,U4cd9daf363,1862-11,1863-06,,,,,regimental_history,,DYER3:p564,not_corps_rooted,,,,,,,
 T10701e3054,U4cd9daf363,1862-11,1863-06,,,,,regimental_index,,DYER1:p357,not_corps_rooted,,,,,,,
 T20d8aec4b1,U4cd9daf363,1862-11,1863-06,,,,,troop_table,,DYER1:p1520,not_corps_rooted,,,,,,,
-Tf5e7b7d04a,U4cd9daf363,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_history,,DYER3:p564,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Tbc86ff05f8,U4cd9daf363,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_index,,DYER1:p357,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Tb86fb9f84f,U4cd9daf363,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+Tf5e7b7d04a,U4cd9daf363,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_history,,DYER3:p564,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Tbc86ff05f8,U4cd9daf363,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_index,,DYER1:p357,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Tb86fb9f84f,U4cd9daf363,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 Tddb3aaf093,U4cd9daf363,1863-08,1863-09,XXIII Corps,1st Division,,,regimental_history;regimental_index,,DYER1:p357;DYER3:p564,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Tec37f74eee,U4cd9daf363,1863-08,1863-09,XXIII Corps,1st Division,,,troop_table,,DYER1:p1529,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Tdb166a4055,U4ce2f554f0,,1864-07,XXII Corps,Haskins' Division,1st Brigade,,regimental_history,,DYER3:p1555,no_date,,,,,,,
@@ -12886,8 +12886,8 @@ Tc9f8a54d14,U53001d122f,1863-06,1863-12,,,Averill's 4th Separate Brigade,,regime
 T5847e553c4,U53001d122f,1863-12,,,4th Division,3rd Brigade,,regimental_index,,DYER1:p589,not_corps_rooted,,,,,,,
 T6a0bb3a163,U53001d122f,1863-12,1864-01,,4th Division,3rd Brigade,,regimental_history,,DYER3:p1858,not_corps_rooted,,,,,,,
 T7b8ec27586,U533b853bcd,,1865-07,XXIII Corps,2nd Division,3rd Brigade,Army of the Ohio,regimental_history,,DYER3:p1564,no_date,,,,,,,
-T3e779f1b86,U533b853bcd,1864-11,1865-02,XXIII Corps,2nd Division,3rd Brigade,Army of the Ohio,regimental_index,,DYER1:p532,resolved,brigade,Cc0a8a53e1b,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T39d28eb301,U533b853bcd,1864-11,1865-02,XXIII Corps,2nd Division,3rd Brigade,,troop_table,,DYER1:p1534,resolved,brigade,Cc0a8a53e1b,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T3e779f1b86,U533b853bcd,1864-11,1865-02,XXIII Corps,2nd Division,3rd Brigade,Army of the Ohio,regimental_index,,DYER1:p532,resolved,brigade,Cc0a8a53e1b,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+T39d28eb301,U533b853bcd,1864-11,1865-02,XXIII Corps,2nd Division,3rd Brigade,,troop_table,,DYER1:p1534,resolved,brigade,Cc0a8a53e1b,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 Tcff834868a,U533b853bcd,1865-02,,XXIII Corps,2nd Division,3rd Brigade,,regimental_index,,DYER1:p532,ambiguous_contains,,,,,,C25ade006e7;Cc0a8a53e1b,
 T65de1ad8f9,U533b853bcd,1865-02,1865-07,XXIII Corps,2nd Division,3rd Brigade,,troop_table,,DYER1:p977,ambiguous_contains,,,,,,C25ade006e7;Cc0a8a53e1b,
 T3911b85acc,U53622af642,1861-12,1862-02,,,,Army of Southwest Missouri,regimental_history,,DYER3:p970,not_corps_rooted,,,,,,,
@@ -13496,7 +13496,7 @@ T8b37a054d6,U57a679c248,1865-07,1865-10,,,,,regimental_index,,DYER1:p310,not_cor
 T9a6c005e5f,U57acaaf403,1864-07,1865-01,,1st Division,2nd Brigade,,regimental_index,,DYER1:p621,not_corps_rooted,,,,,,,
 T1c343d2a33,U57acaaf403,1864-07,1865-01,,1st Division,2nd Brigade,,regimental_history,,DYER3:p2035,not_corps_rooted,,,,,,,
 Tb856e73981,U57acaaf403,1864-08,1864-10,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1552,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
-Tdd6141b3d4,U57acaaf403,1864-10,1865-01,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1551,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
+Tdd6141b3d4,U57acaaf403,1864-10,1865-01,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1551,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
 T6b15bf2663,U57acaaf403,1865-01,1866-04,,,,,regimental_history,,DYER3:p2035,not_corps_rooted,,,,,,,
 T5b4d2e9ad3,U57acaaf403,1865-01,1866-04,,,,,regimental_index,,DYER1:p621,not_corps_rooted,,,,,,,
 T70c08e0f11,U57acaaf403,1865-02,1866-04,,2nd Division,,,troop_table,,DYER1:p1563,not_corps_rooted,,,,,,,
@@ -13537,8 +13537,8 @@ T8b6a0702df,U5838a61bbd,1863-01,1863-04,XIV Corps,2nd Division,1st Brigade,Army 
 T878f9b27c2,U5838a61bbd,1863-04,1863-06,,,,,regimental_history,,DYER3:p1814,not_corps_rooted,,,,,,,
 T58c5ba415a,U5838a61bbd,1863-04,1863-06,,,,,regimental_index,,DYER1:p580;DYER1:p581,not_corps_rooted,,,,,,,
 T25ffae97b4,U5838a61bbd,1863-04,1863-06,,,East Tennessee Brigade,,troop_table,,DYER1:p1522,not_corps_rooted,,,,,,,
-T63cdb89a92,U5838a61bbd,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p580;DYER1:p581;DYER3:p1814,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T6456a70ad4,U5838a61bbd,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,troop_table,,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T63cdb89a92,U5838a61bbd,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p580;DYER1:p581;DYER3:p1814,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T6456a70ad4,U5838a61bbd,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,troop_table,,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T8f1ed209be,U5838a61bbd,1863-08,1863-10,Reserve Corps,3rd Division,3rd Brigade,Army of the Cumberland,regimental_history;regimental_index;troop_table,,DYER1:p1269;DYER1:p580;DYER1:p581;DYER3:p1814,corps_unparsed,,,,,,,
 T92359a3f5e,U5838a61bbd,1863-10,1863-11,XIV Corps,2nd Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p580;DYER1:p581;DYER3:p1814,resolved,brigade,Ca8514e767b,Cdb7de44dc6,C5d9b77a1e7,0.85,,confirms
 Taa271a472a,U5838a61bbd,1863-10,1863-11,XIV Corps,2nd Division,2nd Brigade,Army of the Cumberland,troop_table,,DYER1:p1246,resolved,brigade,Ca8514e767b,Cdb7de44dc6,C5d9b77a1e7,0.85,,confirms
@@ -14003,11 +14003,11 @@ T5e723b10b9,U5b0812cde9,1863-11,1863-12,"Cavalry Corps, XXIII Corps",1st Divisio
 T09d0bb6551,U5b0812cde9,1863-12,1864-04,IX Corps,2nd Division,,,regimental_history,,DYER3:p343,ambiguous_contains,,,,,,C914ac56253;Ce7e7903209,
 T926f9ac1e8,U5b0812cde9,1863-12,1864-04,IX Corps,2nd Division,,Army of the Ohio,regimental_index,,DYER1:p319,resolved,division,Ce7e7903209,Ccd5dbd2d4f,Ce7e7903209,0.85,,confirms_ancestor
 T98f62878ce,U5b0812cde9,1863-12,1864-04,IX Corps,2nd Division,,,troop_table,,DYER1:p1559,ambiguous_contains,,,,,,C914ac56253;Ce7e7903209,
-T0b588edb81,U5b0812cde9,1864-04,1864-12,XXIII Corps,3rd Division,,,regimental_history;troop_table,,DYER1:p1540;DYER3:p343,resolved,division,C4366efacad,C4ba6473d36,C4366efacad,0.8,,confirms_signature
-T8c409374ca,U5b0812cde9,1864-04,1864-12,XXIII Corps,3rd Division,,Army of the Ohio,regimental_index,,DYER1:p319,resolved,division,C4366efacad,C4ba6473d36,C4366efacad,0.8,,confirms_signature
-T0685ed0fea,U5b0812cde9,1864-12,1865-02,XXIII Corps,2nd Division,,Army of the Ohio,regimental_history,,DYER3:p343,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-Tcce92ee43a,U5b0812cde9,1864-12,1865-02,XXIII Corps,2nd Division,,Army of the Ohio,regimental_index,,DYER1:p319,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T22c4b07bb5,U5b0812cde9,1864-12,1865-02,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1536,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T0b588edb81,U5b0812cde9,1864-04,1864-12,XXIII Corps,3rd Division,,,regimental_history;troop_table,,DYER1:p1540;DYER3:p343,resolved,division,C4366efacad,C4ba6473d36,C4366efacad,0.85,,confirms_signature
+T8c409374ca,U5b0812cde9,1864-04,1864-12,XXIII Corps,3rd Division,,Army of the Ohio,regimental_index,,DYER1:p319,resolved,division,C4366efacad,C4ba6473d36,C4366efacad,0.85,,confirms_signature
+T0685ed0fea,U5b0812cde9,1864-12,1865-02,XXIII Corps,2nd Division,,Army of the Ohio,regimental_history,,DYER3:p343,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+Tcce92ee43a,U5b0812cde9,1864-12,1865-02,XXIII Corps,2nd Division,,Army of the Ohio,regimental_index,,DYER1:p319,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+T22c4b07bb5,U5b0812cde9,1864-12,1865-02,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1536,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
 T1b7c5d090d,U5b0812cde9,1865-02,1865-06,,,,,regimental_history,,DYER3:p343,not_corps_rooted,,,,,,,
 T910334e268,U5b0812cde9,1865-02,1865-06,XXIII Corps,2nd Division,,,regimental_index,,DYER1:p319,ambiguous_contains,,,,,,C78d45c50ce;Cb8f8e9ce20,
 Tf50428b9f0,U5b0812cde9,1865-02,1865-07,XXIII Corps,2nd Division,,,troop_table,,DYER1:p977,ambiguous_contains,,,,,,C78d45c50ce;Cb8f8e9ce20,
@@ -14328,9 +14328,9 @@ T596749a860,U5cdd6471b1,1864-04,,,,,,regimental_index,,DYER1:p570;DYER1:p571,not
 Td321380648,U5ce56b4552,1862-11,1863-06,,,,,troop_table,,DYER1:p1520,not_corps_rooted,,,,,,,
 T6ad35e34e1,U5ce56b4552,1862-11,1863-04,,,,,regimental_history,,DYER3:p145,not_corps_rooted,,,,,,,
 T05adab6617,U5ce56b4552,1862-12,1863-04,,,,,regimental_index,,DYER1:p289,not_corps_rooted,,,,,,,
-Tb58377c18f,U5ce56b4552,1863-04,1863-08,XXIII Corps,3rd Division,1st Brigade,,regimental_history;regimental_index,,DYER1:p289;DYER3:p145,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Te629ec24dc,U5ce56b4552,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Tc34321015f,U5ce56b4552,1863-08,1864-04,XXIII Corps,2nd Division,1st Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1533;DYER1:p289;DYER3:p145,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+Tb58377c18f,U5ce56b4552,1863-04,1863-08,XXIII Corps,3rd Division,1st Brigade,,regimental_history;regimental_index,,DYER1:p289;DYER3:p145,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Te629ec24dc,U5ce56b4552,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Tc34321015f,U5ce56b4552,1863-08,1864-04,XXIII Corps,2nd Division,1st Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1533;DYER1:p289;DYER3:p145,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 Tdc59a2d90c,U5ce56b4552,1864-04,1865-01,XXIII Corps,4th Division,2nd Brigade,,troop_table,,DYER1:p1543,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.6,,confirms
 T349658807b,U5ce56b4552,1864-04,1865-02,XXIII Corps,4th Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p289;DYER3:p145,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.6,,confirms
 T1b8b8b0c40,U5ce56b4552,1865-02,1865-02,,4th Division,2nd Brigade,,regimental_history,,DYER3:p145,not_corps_rooted,,,,,,,
@@ -14713,8 +14713,8 @@ Tb2459eadc1,U5eaa3f3153,1864-12,1865-06,VI Corps,3rd Division,2nd Brigade,Army o
 T32b4b47252,U5ec8b6c2f6,1861-07,1861-08,,,Kanawha Brigade,"Army of Occupation, West Virginia (Department of the Ohio)",troop_table,,DYER1:p888,not_corps_rooted,,,,,,,
 T442aec1079,U5ee4cbfd0c,,1863-07,,,,,regimental_history,,DYER3:p1795,not_corps_rooted,,,,,,,
 T5600f80ea8,U5ee4cbfd0c,1863-06,1863-07,,,,,regimental_index,,DYER1:p576,not_corps_rooted,,,,,,,
-Tb702727369,U5ee4cbfd0c,1863-07,1863-07,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_history,,DYER3:p1795,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,new
-Td435d2e5fb,U5ee4cbfd0c,1863-07,1863-07,XXIII Corps,3rd Division,3rd Brigade,,regimental_index,,DYER1:p576,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,new
+Tb702727369,U5ee4cbfd0c,1863-07,1863-07,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_history,,DYER3:p1795,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,new
+Td435d2e5fb,U5ee4cbfd0c,1863-07,1863-07,XXIII Corps,3rd Division,3rd Brigade,,regimental_index,,DYER1:p576,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,new
 T8b77cc91e3,U5ee4cbfd0c,1863-07,1863-07,XXIII Corps,4th Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p576;DYER3:p1795,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,new
 Tb734ae7f05,U5ee4cbfd0c,1863-07,1863-08,XXIII Corps,1st Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p576;DYER3:p1795,resolved,brigade,C05c7e49add,C4ba6473d36,C804d558009,0.85,,new
 T9bc6293b40,U5ef172f9c4,1863-01,1863-06,XIX Corps,1st Division,,,troop_table,,DYER1:p1609,resolved,division,C520074825f,C83b73d06f0,C520074825f,0.85,,confirms_ancestor
@@ -15366,8 +15366,8 @@ T5ca7cbf823,U637fde0a13,1864-02,,XVI Corps,3rd Division,2nd Brigade,,regimental_
 Tfebd0beee8,U637fde0a13,1864-03,1864-06,XVI Corps,3rd Division,2nd Brigade,,regimental_history,,DYER3:p946,resolved,brigade,C3f722124e7,C3e98323632,Cec77976739,0.85,,confirms
 T540b376471,U637fde0a13,1864-03,1864-06,XVI Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1645,resolved,brigade,C3f722124e7,C3e98323632,Cec77976739,0.85,,confirms
 T7ae98fe263,U637fde0a13,1864-06,1864-10,XVI Corps,3rd Division,2nd Brigade,,regimental_history,,DYER3:p946,resolved,brigade,C3f722124e7,C3e98323632,Cec77976739,0.85,,confirms_signature
-T4a4ab5aae1,U637fde0a13,1864-11,,XXIII Corps,2nd Division,2nd Brigade,,regimental_history,,DYER3:p947,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.6,,new
-Ta1833c9436,U637fde0a13,1864-11,1864-11,XXIII Corps,2nd Division,2nd Brigade,,regimental_history,,DYER3:p947,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.6,,new
+T4a4ab5aae1,U637fde0a13,1864-11,,XXIII Corps,2nd Division,2nd Brigade,,regimental_history,,DYER3:p947,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,new
+Ta1833c9436,U637fde0a13,1864-11,1864-11,XXIII Corps,2nd Division,2nd Brigade,,regimental_history,,DYER3:p947,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,new
 Tb7c0300726,U6391ecbd03,1861-06,1861-08,,,,,regimental_index,,DYER1:p468,not_corps_rooted,,,,,,,
 Td7bf3dfba2,U6391ecbd03,1861-08,1861-10,,,HUNTER'S BRIGADE,,troop_table,,DYER1:p682,not_corps_rooted,,,,,,,
 Tbd2e137180,U6391ecbd03,1861-08,1861-10,,,Hunter's Brig.. Div. Potomac,,regimental_index,,DYER1:p468,not_corps_rooted,,,,,,,
@@ -15386,9 +15386,9 @@ Te72ee941d9,U63bb699221,1862-09,1862-11,I Corps,10th Division,34th Brigade,Army 
 T71a0eb06a6,U63bb699221,1862-11,1863-06,,,,,regimental_history,,DYER3:p432,not_corps_rooted,,,,,,,
 T3d78661869,U63bb699221,1862-11,1863-06,,,,,regimental_index,,DYER1:p334,not_corps_rooted,,,,,,,
 Td35b7a22b7,U63bb699221,1862-11,1863-06,,,34th Brigade,,troop_table,,DYER1:p1518,not_corps_rooted,,,,,,,
-T48ee6d3cab,U63bb699221,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_history,,DYER3:p432,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T1c501fa194,U63bb699221,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p334,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Tb7cb206b2f,U63bb699221,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T48ee6d3cab,U63bb699221,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_history,,DYER3:p432,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T1c501fa194,U63bb699221,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p334,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Tb7cb206b2f,U63bb699221,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T10b9573a24,U63bb699221,1863-08,1864-06,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p334;DYER3:p432,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 Tebeacae88a,U63bb699221,1863-08,1864-06,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 Tbc9150cac6,U63bb699221,1864-06,1865-02,XXIII Corps,2nd Division,2nd Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p334;DYER3:p432,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
@@ -16279,10 +16279,10 @@ T381d95e1d3,U69b982a25b,1863-04,1863-06,,,2nd Brigade,,regimental_history,,DYER3
 T0a35f370c2,U69b982a25b,1863-04,1863-06,,,2nd Brigade,,regimental_index,,DYER1:p365,not_corps_rooted,,,,,,,
 Tbee7de1e29,U69b982a25b,1863-06,1863-08,XXIII Corps,1st Division,,Army of the Ohio,regimental_history,,DYER3:p607;DYER3:p608,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T6db4e9404b,U69b982a25b,1863-06,1863-08,XXIII Corps,1st Division,,,regimental_index,,DYER1:p365,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
-T26dfa24278,U69b982a25b,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T26dfa24278,U69b982a25b,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
 T2ef072dce7,U69b982a25b,1863-08,1863-10,XXIII Corps,1st Division,,,troop_table,,DYER1:p1527,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
-Td35e1e93ee,U69b982a25b,1863-08,1863-10,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p608,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
-T1c3f9167f1,U69b982a25b,1863-08,1863-10,XXIII Corps,2nd Division,,,regimental_index,,DYER1:p365,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
+Td35e1e93ee,U69b982a25b,1863-08,1863-10,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p608,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,disagrees_part1
+T1c3f9167f1,U69b982a25b,1863-08,1863-10,XXIII Corps,2nd Division,,,regimental_index,,DYER1:p365,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,disagrees_part1
 T4a64c408d0,U69b982a25b,1863-10,1864-01,XXIII Corps,1st Division,,,regimental_history,,DYER3:p608,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T516c735a20,U69b982a25b,1863-10,1864-01,XXIII Corps,1st Division,,,regimental_index,,DYER1:p365,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T3b55d63623,U69b982a25b,1863-10,1864-01,XXIII Corps,1st Division,,,troop_table,"A, B, C, D",DYER1:p1530,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
@@ -17480,9 +17480,9 @@ T1d358e2163,U70b0029b40,1862-10,1862-12,,,,,regimental_index,,DYER1:p332,not_cor
 T532bba21bb,U70b0029b40,1862-10,1863-06,,,,,regimental_history,,DYER3:p418,not_corps_rooted,,,,,,,
 Tdc22cdaf8f,U70b0029b40,1862-12,1863-06,,,,,regimental_index,,DYER1:p332,not_corps_rooted,,,,,,,
 Tc8da4e48b5,U70b0029b40,1862-12,1863-06,,,34th Brigade,,troop_table,,DYER1:p1520,not_corps_rooted,,,,,,,
-T4bd562841d,U70b0029b40,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p418,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T4757e50e5d,U70b0029b40,1863-06,1863-08,XXIII Corps,2nd Division,,Army of the Ohio,regimental_index,,DYER1:p332,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-Tc58427f941,U70b0029b40,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T4bd562841d,U70b0029b40,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p418,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+T4757e50e5d,U70b0029b40,1863-06,1863-08,XXIII Corps,2nd Division,,Army of the Ohio,regimental_index,,DYER1:p332,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+Tc58427f941,U70b0029b40,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
 T6b04ebf95c,U70b0029b40,1863-08,1863-10,XXIII Corps,1st Division,,,regimental_history,,DYER3:p418,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T905f780ebe,U70b0029b40,1863-08,1863-10,XXIII Corps,1st Division,,Army of the Ohio,regimental_index,,DYER1:p332,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T08f43a1b60,U70b0029b40,1863-08,1863-10,XXIII Corps,1st Division,,,troop_table,,DYER1:p1528,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
@@ -17492,8 +17492,8 @@ T59178a47e6,U70b0029b40,1863-10,1864-01,XXIII Corps,1st Division,,,troop_table,6
 T03f5c347cd,U70b0029b40,1864-01,1864-04,XXIII Corps,1st Division,,,regimental_history,,DYER3:p418,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Tfbb996b462,U70b0029b40,1864-01,1864-04,XXIII Corps,1st Division,,Army of the Ohio,regimental_index,,DYER1:p332,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T20d7f9558b,U70b0029b40,1864-01,1864-04,XXIII Corps,1st Division,,,troop_table,,DYER1:p1532,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
-T4941d9b1d5,U70b0029b40,1864-04,1864-04,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p332,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,new
-T43746baf1a,U70b0029b40,1864-04,1864-04,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,new
+T4941d9b1d5,U70b0029b40,1864-04,1864-04,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p332,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,new
+T43746baf1a,U70b0029b40,1864-04,1864-04,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,new
 Tcd7addf8a1,U70b0029b40,1864-04,1864-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_history;troop_table,,DYER1:p1538;DYER3:p418,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T1e6c2d3f04,U70b0029b40,1864-04,1864-08,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p332,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T3b63679c6a,U70b0029b40,1864-08,1865-02,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p332;DYER3:p418,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
@@ -18948,7 +18948,7 @@ T3812d1cc21,U79811ee178,1862-04,1862-05,,Shields' Division,1st Brigade,,regiment
 T3c935b0481,U79811ee178,1862-05,1862-06,,Shields' Division,1st Brigade,,regimental_history,,DYER3:p1864,not_corps_rooted,,,,,,,
 T194d0e8ce2,U79811ee178,1862-05,1862-07,,Shields' Division,1st Brigade,,regimental_index,,DYER1:p590,not_corps_rooted,,,,,,,
 T4db4c44d91,U79811ee178,1862-05,1862-07,,Shields' Division,1st Brigade,,troop_table,,DYER1:p933,not_corps_rooted,,,,,,,
-T684f71ee28,U79811ee178,1862-06,1862-09,II Corps,,Kimball's Independent Brigade,Army of the Potomac,regimental_history,,DYER3:p1864,resolved,brigade,C58e153f6dd,C1950f1d93d,,0.85,,confirms
+T684f71ee28,U79811ee178,1862-06,1862-09,II Corps,,Kimball's Independent Brigade,Army of the Potomac,regimental_history,,DYER3:p1864,resolved,brigade,C58e153f6dd,C1950f1d93d,,0.8,,confirms
 Tfa59f8cbf3,U79811ee178,1862-07,1862-09,II Corps,,Kimball's Independent Brigade,Army of the Potomac,troop_table,,DYER1:p751,resolved,brigade,C58e153f6dd,C1950f1d93d,,0.85,,confirms
 Tf715207184,U79811ee178,1862-07,1862-09,II Corps,,Kimball's Indpt. Brig,Army of the Potomac,regimental_index,,DYER1:p590,path_unresolved,corps,C1950f1d93d,,,,C1950f1d93d,
 Tcaece2f47d,U79811ee178,1862-09,1864-03,II Corps,3rd Division,1st Brigade,Army of the Potomac,regimental_history;regimental_index;troop_table,,DYER1:p590;DYER1:p745;DYER3:p1864,resolved,brigade,C5fb2cb051c,C1950f1d93d,C6fb85180cd,0.85,,confirms
@@ -19545,12 +19545,12 @@ Tf176ebccde,U7e427c4e0c,1862-10,1862-11,,,,,troop_table,,DYER1:p1518,not_corps_r
 Tef36ee56db,U7e427c4e0c,1862-11,1863-06,,,,,regimental_history,,DYER3:p278,not_corps_rooted,,,,,,,
 T6967a434e8,U7e427c4e0c,1862-11,1863-06,,,,,regimental_index,,DYER1:p308,not_corps_rooted,,,,,,,
 T2157ba256f,U7e427c4e0c,1862-11,1863-06,,,34th Brigade,,troop_table,,DYER1:p1519,not_corps_rooted,,,,,,,
-T6ab7182bdf,U7e427c4e0c,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p278,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Tfd0bd0d4c4,U7e427c4e0c,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,regimental_index,,DYER1:p308,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Teecde4a49f,U7e427c4e0c,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1536,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T6ab7182bdf,U7e427c4e0c,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p278,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Tfd0bd0d4c4,U7e427c4e0c,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,regimental_index,,DYER1:p308,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Teecde4a49f,U7e427c4e0c,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1536,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 Tc1e80ac36b,U7e427c4e0c,1863-08,1865-02,XXIII Corps,2nd Division,2nd Brigade,Army of the Ohio,regimental_history,,DYER3:p278,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T0d92e9ad22,U7e427c4e0c,1863-08,1865-02,XXIII Corps,2nd Division,2nd Brigade,,regimental_index;troop_table,,DYER1:p1534;DYER1:p308,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
-T46d5d4b610,U7e427c4e0c,1865-02,1865-02,XXIII Corps,2nd Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p308,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.6,,new
+T46d5d4b610,U7e427c4e0c,1865-02,1865-02,XXIII Corps,2nd Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p308,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,new
 T2e125d28e0,U7e427c4e0c,1865-02,1865-06,,,,,regimental_history,,DYER3:p278,not_corps_rooted,,,,,,,
 Tf292fba231,U7e427c4e0c,1865-02,1865-06,,,,,regimental_index,,DYER1:p308,not_corps_rooted,,,,,,,
 Te5b6df4fa7,U7e427c4e0c,1865-02,1865-06,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p976,ambiguous_contains,,,,,,Cc78530c0c6;Cde020b449a,
@@ -19863,8 +19863,8 @@ T40ba7fbd82,U8053b7eb09,1865-02,1865-06,XXIII Corps,3rd Division,1st Brigade,,tr
 Tf7d806429d,U8053b7eb09,1865-02,1865-06,XXIII Corps,3rd Division,1st Brigade,,regimental_index,,DYER1:p525,ambiguous_contains,,,,,,C3f040ebbbb;C90c179d498,
 T18af756db6,U806c44aba9,1862-08,1863-06,,,,,regimental_index,,DYER1:p333,not_corps_rooted,,,,,,,
 T5197b1bb9a,U806c44aba9,1862-08,1863-06,,,,,regimental_history,,DYER3:p419,not_corps_rooted,,,,,,,
-T2a39505614,U806c44aba9,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p333;DYER3:p419,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T8f5f2d2794,U806c44aba9,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1532,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T2a39505614,U806c44aba9,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p333;DYER3:p419,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+T8f5f2d2794,U806c44aba9,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1532,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T86bf5cc018,U806c44aba9,1863-08,1863-10,XXIII Corps,4th Division,2nd Brigade,,regimental_history;troop_table,,DYER1:p1542;DYER3:p419,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
 Ta547245b8b,U806c44aba9,1863-08,1863-10,XXIII Corps,4th Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p333,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
 Td1f0ac4015,U806c44aba9,1863-10,1863-11,XXIII Corps,4th Division,4th Brigade,,regimental_history;troop_table,,DYER1:p1545;DYER3:p419,resolved,brigade,Cfa513963ce,C4ba6473d36,C98c1205822,0.85,,confirms
@@ -19972,9 +19972,9 @@ T38daef6947,U80c8a89529,1862-03,1862-11,,,,Army of the Ohio,regimental_index,,DY
 T07d928c83d,U80c8a89529,1862-11,1863-06,,,,,regimental_history,,DYER3:p591,not_corps_rooted,,,,,,,
 T8f76488bfc,U80c8a89529,1862-11,1863-06,,,,,regimental_index,,DYER1:p362,not_corps_rooted,,,,,,,
 Tb4118e5e25,U80c8a89529,1862-12,1863-06,,,34th Brigade,,troop_table,,DYER1:p1520,not_corps_rooted,,,,,,,
-Te0388a5127,U80c8a89529,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_history,,DYER3:p591,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T41d482e4e0,U80c8a89529,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_index;troop_table,,DYER1:p1538;DYER1:p362,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Tc0d190e3ca,U80c8a89529,1863-08,1864-04,XXIII Corps,2nd Division,1st Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1533;DYER1:p362;DYER3:p591,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+Te0388a5127,U80c8a89529,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_history,,DYER3:p591,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T41d482e4e0,U80c8a89529,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_index;troop_table,,DYER1:p1538;DYER1:p362,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Tc0d190e3ca,U80c8a89529,1863-08,1864-04,XXIII Corps,2nd Division,1st Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1533;DYER1:p362;DYER3:p591,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T81adc8b57f,U80c8a89529,1864-04,1865-02,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 Tdc34b1a59c,U80c8a89529,1864-04,1865-03,XXIII Corps,3rd Division,1st Brigade,,regimental_history;regimental_index,,DYER1:p362;DYER3:p591,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T3e4d216101,U80c8a89529,1865-02,1865-07,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p977,ambiguous_contains,,,,,,C3f040ebbbb;C90c179d498,
@@ -20881,8 +20881,8 @@ T8f8f990e6e,U8640d25f5d,1864-11,1865-08,Cavalry Corps,2nd Division,1st Brigade,,
 Tc7af9c462d,U86423c00c8,1864-10,1865-01,,,1st Brigade,,regimental_history,,DYER3:p459,not_corps_rooted,,,,,,,
 T3a6426370e,U86423c00c8,1864-11,1865-01,,,1st Brigade,,regimental_index,,DYER1:p339,not_corps_rooted,,,,,,,
 T994ae44bf9,U86423c00c8,1864-11,1865-01,,,1st Brigade,,troop_table,,DYER1:p1322,not_corps_rooted,,,,,,,
-T60046d1fb9,U86423c00c8,1864-12,1865-02,XXIII Corps,3rd Division,3rd Brigade,,troop_table,,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Tc8eacc8c3e,U86423c00c8,1865-01,1865-02,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p339;DYER3:p459,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T60046d1fb9,U86423c00c8,1864-12,1865-02,XXIII Corps,3rd Division,3rd Brigade,,troop_table,,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Tc8eacc8c3e,U86423c00c8,1865-01,1865-02,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p339;DYER3:p459,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T152a7d9cb6,U86423c00c8,1865-02,1865-07,,,,,regimental_history,,DYER3:p459,not_corps_rooted,,,,,,,
 Tcc1133ab8f,U86423c00c8,1865-02,1865-07,XXIII Corps,3rd Division,3rd Brigade,,troop_table,,DYER1:p978,ambiguous_contains,,,,,,Ccb170a2e15;Ccfd963b855,
 Tdbac9f8cf1,U86423c00c8,1865-02,1865-07,XXIII Corps,3rd Division,3rd Brigade,,regimental_index,,DYER1:p339,ambiguous_contains,,,,,,Ccb170a2e15;Ccfd963b855,
@@ -21658,7 +21658,7 @@ T4316a2e5f9,U8ba60d70ac,1864-11,1864-12,,,,,regimental_history,,DYER3:p208,not_c
 T3384429f96,U8ba60d70ac,1864-11,1864-12,,,,,regimental_index,,DYER1:p298;DYER1:p299,not_corps_rooted,,,,,,,
 T3c6eeeb537,U8ba60d70ac,1864-12,1865-01,,2nd Division,2nd Brigade,,regimental_history,,DYER3:p208,not_corps_rooted,,,,,,,
 T11c5539c09,U8ba60d70ac,1864-12,1865-01,,2nd Division,2nd Brigade,,regimental_index,,DYER1:p298;DYER1:p299,not_corps_rooted,,,,,,,
-T36b624e874,U8ba60d70ac,1864-12,1865-02,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1552,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
+T36b624e874,U8ba60d70ac,1864-12,1865-02,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1552,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
 Tcb39c85bcb,U8ba60d70ac,1865-01,1865-02,,1st Division,2nd Brigade,Detachment Army of the Tennessee,regimental_history,,DYER3:p208,not_corps_rooted,,,,,,,
 T342c98eec5,U8ba60d70ac,1865-01,1865-02,,1st Division,2nd Brigade,,regimental_index,,DYER1:p298;DYER1:p299,not_corps_rooted,,,,,,,
 T4b84489c84,U8ba60d70ac,1865-02,1865-02,,1st Division,2nd Brigade,Detachment Army of the Tennessee,troop_table,,DYER1:p1332,not_corps_rooted,,,,,,,
@@ -21929,9 +21929,9 @@ T4aa4e01e95,U8e15411897,1865-08,1866-04,,,,,regimental_index,,DYER1:p371,not_cor
 T87ffdc0c38,U8e155e6c50,,1863-06,,,,,regimental_history,,DYER3:p567,not_corps_rooted,,,,,,,
 T412179fe60,U8e155e6c50,1862-11,1863-06,,,,,troop_table,,DYER1:p1521,not_corps_rooted,,,,,,,
 T39f45b0a2a,U8e155e6c50,1862-12,1863-06,,,,,regimental_index,,DYER1:p357;DYER1:p358,not_corps_rooted,,,,,,,
-T0137ce8d50,U8e155e6c50,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_history,,DYER3:p567,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T3feea80b58,U8e155e6c50,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_index,,DYER1:p357;DYER1:p358,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Te2beb23dfc,U8e155e6c50,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T0137ce8d50,U8e155e6c50,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,Army of the Ohio,regimental_history,,DYER3:p567,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T3feea80b58,U8e155e6c50,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_index,,DYER1:p357;DYER1:p358,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Te2beb23dfc,U8e155e6c50,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T3f4a348687,U8e155e6c50,1863-08,1863-11,XXIII Corps,,Independent Cavalry Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1545;DYER1:p357;DYER1:p358;DYER3:p567,resolved,brigade,C56f9ec5bf7,C4ba6473d36,,0.85,,confirms
 T9d37b6bba9,U8e155e6c50,1863-11,1864-04,Cavalry Corps,1st Division,1st Brigade,,regimental_history;regimental_index,,DYER1:p357;DYER1:p358;DYER3:p567,corps_unparsed,,,,,,,
 T7f7ce20309,U8e155e6c50,1863-11,1864-04,"Cavalry Corps, XXIII Corps",1st Division,1st Brigade,,troop_table,,DYER1:p1545,corps_unparsed,,,,,,,
@@ -22250,9 +22250,9 @@ T2775b3f72b,U8fc0854c17,1864-10,1864-11,,,,,troop_table,,DYER1:p1330,not_corps_r
 T34f42c0f5b,U8fc0854c17,1864-10,1865-01,,,1st Brigade,,regimental_history,,DYER3:p1563,not_corps_rooted,,,,,,,
 Tc4a85b0827,U8fc0854c17,1864-10,1865-01,,,1st Brigade,,regimental_index,,DYER1:p531,not_corps_rooted,,,,,,,
 T321b26fd93,U8fc0854c17,1864-11,1865-01,,,1st Brigade,,troop_table,,DYER1:p1322,not_corps_rooted,,,,,,,
-T05a94bcac5,U8fc0854c17,1864-12,1865-02,XXIII Corps,2nd Division,3rd Brigade,,troop_table,,DYER1:p1534,resolved,brigade,Cc0a8a53e1b,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-Tcc923b1b31,U8fc0854c17,1865-01,1865-02,XXIII Corps,2nd Division,3rd Brigade,Army of the Ohio,regimental_index,,DYER1:p531,resolved,brigade,Cc0a8a53e1b,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T666cbbcbfd,U8fc0854c17,1865-01,1865-07,XXIII Corps,2nd Division,3rd Brigade,Army of the Ohio and Dept. of North Carolina,regimental_history,,DYER3:p1563,resolved,brigade,Cc0a8a53e1b,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T05a94bcac5,U8fc0854c17,1864-12,1865-02,XXIII Corps,2nd Division,3rd Brigade,,troop_table,,DYER1:p1534,resolved,brigade,Cc0a8a53e1b,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+Tcc923b1b31,U8fc0854c17,1865-01,1865-02,XXIII Corps,2nd Division,3rd Brigade,Army of the Ohio,regimental_index,,DYER1:p531,resolved,brigade,Cc0a8a53e1b,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+T666cbbcbfd,U8fc0854c17,1865-01,1865-07,XXIII Corps,2nd Division,3rd Brigade,Army of the Ohio and Dept. of North Carolina,regimental_history,,DYER3:p1563,resolved,brigade,Cc0a8a53e1b,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 Tfd3a9b40c4,U8fc0854c17,1865-02,,XXIII Corps,2nd Division,3rd Brigade,,regimental_index,,DYER1:p531,ambiguous_contains,,,,,,C25ade006e7;Cc0a8a53e1b,
 T850a394147,U8fc0854c17,1865-02,1865-06,XXIII Corps,2nd Division,3rd Brigade,,troop_table,,DYER1:p977,ambiguous_contains,,,,,,C25ade006e7;Cc0a8a53e1b,
 T6a10d8096a,U8fd3addf4a,1864-05,1865-11,,,,,regimental_index,,DYER1:p634,not_corps_rooted,,,,,,,
@@ -23485,8 +23485,8 @@ T87689a680c,U991f367e1a,1863-06,1863-07,XXIII Corps,1st Division,2nd Brigade,Arm
 T5cac75e4b7,U991f367e1a,1863-06,1863-07,XXIII Corps,1st Division,2nd Brigade,,troop_table,,DYER1:p1525,resolved,brigade,C05c7e49add,C4ba6473d36,C804d558009,0.85,,confirms
 T6bf22d9b23,U991f367e1a,1863-07,1863-08,XXIII Corps,4th Division,2nd Brigade,,regimental_history;troop_table,,DYER1:p1542;DYER3:p1458,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
 Tf090ac33b5,U991f367e1a,1863-07,1863-08,XXIII Corps,4th Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p516,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
-T7a5b175b85,U991f367e1a,1863-08,1864-01,XXIII Corps,3rd Division,1st Brigade,,regimental_history;troop_table,,DYER1:p1537;DYER3:p1458,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T7d75a310dc,U991f367e1a,1863-08,1864-01,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p516,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T7a5b175b85,U991f367e1a,1863-08,1864-01,XXIII Corps,3rd Division,1st Brigade,,regimental_history;troop_table,,DYER1:p1537;DYER3:p1458,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T7d75a310dc,U991f367e1a,1863-08,1864-01,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p516,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T5517f035af,U998cfec1fe,,1861-07,,,,,regimental_history,,DYER3:p1156,not_corps_rooted,,,,,,,
 T36d16a1d27,U998cfec1fe,1861-06,1861-07,,,,,regimental_index,,DYER1:p461,not_corps_rooted,,,,,,,
 Te6cc697b30,U998cfec1fe,1861-06,1861-07,,,,,troop_table,,DYER1:p872,not_corps_rooted,,,,,,,
@@ -24228,9 +24228,9 @@ Tce33fe43a5,U9e8c03f56f,1862-08,1863-06,,,,,regimental_history,,DYER3:p321,not_c
 T5b417a869c,U9e8c03f56f,1862-10,1863-02,,,,,regimental_index,,DYER1:p315,not_corps_rooted,,,,,,,
 Tb936bbb017,U9e8c03f56f,1863-02,1863-06,,,,,regimental_index,,DYER1:p315,not_corps_rooted,,,,,,,
 T1430f80c6b,U9e8c03f56f,1863-03,1863-06,,,,,troop_table,,DYER1:p1521,not_corps_rooted,,,,,,,
-T4080c7d377,U9e8c03f56f,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,regimental_history,,DYER3:p321,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Ta4ea39de8b,U9e8c03f56f,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p315,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T8e52bb6bbc,U9e8c03f56f,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T4080c7d377,U9e8c03f56f,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,regimental_history,,DYER3:p321,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Ta4ea39de8b,U9e8c03f56f,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p315,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T8e52bb6bbc,U9e8c03f56f,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T5862e2441f,U9e8c03f56f,1863-08,1863-10,XXIII Corps,4th Division,2nd Brigade,,regimental_history;troop_table,,DYER1:p1543;DYER3:p321,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
 T9c6e844311,U9e8c03f56f,1863-08,1863-10,XXIII Corps,4th Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p315,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
 T8e481ca127,U9e8c03f56f,1863-10,1863-11,XXIII Corps,4th Division,4th Brigade,,regimental_history;troop_table,,DYER1:p1544;DYER3:p321,resolved,brigade,Cfa513963ce,C4ba6473d36,C98c1205822,0.85,,confirms
@@ -24567,8 +24567,8 @@ Tb8c70bdcbe,Ua0420e6e48,1862-09,1862-11,,12th Division,38th Brigade,Army of the 
 Td19a5ee6c2,Ua0420e6e48,1862-11,1863-05,,,,,regimental_history,,DYER3:p1535,not_corps_rooted,,,,,,,
 T6b6330e139,Ua0420e6e48,1862-11,1863-05,,,,,regimental_index,,DYER1:p526,not_corps_rooted,,,,,,,
 Te547d87c15,Ua0420e6e48,1862-11,1863-06,,,34th Brigade,,troop_table,,DYER1:p1519,not_corps_rooted,,,,,,,
-T5502c539d3,Ua0420e6e48,1863-05,1863-08,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p526;DYER3:p1535,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T533467e912,Ua0420e6e48,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T5502c539d3,Ua0420e6e48,1863-05,1863-08,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p526;DYER3:p1535,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T533467e912,Ua0420e6e48,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T25ca1bcafb,Ua0420e6e48,1863-08,1865-02,XXIII Corps,2nd Division,2nd Brigade,Army of the Ohio,regimental_history;regimental_index,,DYER1:p526;DYER3:p1535;DYER3:p1536,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 Teb3c1ae82e,Ua0420e6e48,1863-08,1865-02,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1534,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T24a5fe5f7e,Ua0420e6e48,1865-02,1865-06,XXIII Corps,2nd Division,2nd Brigade,,regimental_history,,DYER3:p1536;DYER3:p1535,ambiguous_contains,,,,,,Cc78530c0c6;Cde020b449a,
@@ -26526,8 +26526,8 @@ Te2863b1d5f,Uabcacb5813,1865-05,1865-06,IV Corps,1st Division,2nd Brigade,,regim
 T86ae89fe5b,Uabcaf6dcbb,1863-09,1863-12,,,1st Brigade,,troop_table,,DYER1:p1559,not_corps_rooted,,,,,,,
 T58d28afb38,Uabcaf6dcbb,1863-09,1863-12,,,Mahan's 1st Brigade,Willcox's Left Wing Forces,regimental_history,,DYER3:p452,not_corps_rooted,,,,,,,
 Te0640bafe5,Uabcaf6dcbb,1863-09,1863-12,XXIII Corps,,Mahan's 1 Brig.,,regimental_index,,DYER1:p337,path_unresolved,corps,C4ba6473d36,,,,C4ba6473d36,
-T73d9aaad80,Uabcaf6dcbb,1863-12,1864-01,XXIII Corps,3rd Division,1st Brigade,,regimental_history;troop_table,,DYER1:p1537;DYER3:p452,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T8e6bb520de,Uabcaf6dcbb,1863-12,1864-01,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p337,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T73d9aaad80,Uabcaf6dcbb,1863-12,1864-01,XXIII Corps,3rd Division,1st Brigade,,regimental_history;troop_table,,DYER1:p1537;DYER3:p452,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T8e6bb520de,Uabcaf6dcbb,1863-12,1864-01,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p337,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 Te12cc13baa,Uabcaf6dcbb,1864-01,1864-02,,,,,regimental_history,,DYER3:p452,not_corps_rooted,,,,,,,
 T677b3a4084,Uabcaf6dcbb,1864-01,1864-02,,,,,troop_table,,DYER1:p1561,not_corps_rooted,,,,,,,
 T0460cb650b,Uabcaf6dcbb,1864-01,1864-02,,,,,regimental_index,,DYER1:p337,not_corps_rooted,,,,,,,
@@ -26730,9 +26730,9 @@ T034d5f1c04,Uad2a19d536,1863-07,1863-08,XXIII Corps,4th Division,2nd Brigade,,re
 T7f6d66b190,Uad2a19d536,1863-07,1863-08,XXIII Corps,4th Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p321,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
 Tdca328387a,Uad2a19d536,1863-08,1863-10,XXIII Corps,,,,regimental_history;troop_table,,DYER1:p1553;DYER3:p352,resolved,corps,C4ba6473d36,C4ba6473d36,,0.85,,confirms_ancestor
 Tb9f823f2da,Uad2a19d536,1863-08,1863-10,XXIII Corps,,,Army of the Ohio,regimental_index,,DYER1:p321,resolved,corps,C4ba6473d36,C4ba6473d36,,0.85,,confirms_ancestor
-T6ba463267e,Uad2a19d536,1863-08,1864-04,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T6ba463267e,Uad2a19d536,1863-08,1864-04,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 Tb52fda0c8f,Uad2a19d536,1863-10,1864-04,XXIII Corps,3rd Division,2Brig.,Army of the Ohio,regimental_index,,DYER1:p321,path_unresolved,corps,C4ba6473d36,,,,C4ba6473d36,
-T7a3100fee0,Uad2a19d536,1863-10,1864-04,XXIII Corps,3rd Division,2nd Brigade,,regimental_history,,DYER3:p352,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T7a3100fee0,Uad2a19d536,1863-10,1864-04,XXIII Corps,3rd Division,2nd Brigade,,regimental_history,,DYER3:p352,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T4902334246,Uad2a19d536,1864-04,1865-02,XXIII Corps,4th Division,2nd Brigade,,regimental_history;troop_table,,DYER1:p1543;DYER3:p352,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.6,,confirms
 T7449eea883,Uad2a19d536,1864-04,1865-02,XXIII Corps,4th Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p321,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.6,,confirms
 Tcc414c176d,Uad2a19d536,1865-02,1865-03,,4th Division,,,troop_table,,DYER1:p1339,not_corps_rooted,,,,,,,
@@ -27799,9 +27799,9 @@ T4d4be1bbf4,Ub42602313d,1863-01,1863-04,XIV Corps,2nd Division,1st Brigade,Army 
 Tb2949a4c98,Ub42602313d,1863-04,1863-06,,,,,regimental_history,,DYER3:p1810,not_corps_rooted,,,,,,,
 T0769859bd7,Ub42602313d,1863-04,1863-06,,,,,regimental_index,,DYER1:p579;DYER1:p580,not_corps_rooted,,,,,,,
 T290ae36e5e,Ub42602313d,1863-04,1863-06,,,East Tennessee Brigade,,troop_table,,DYER1:p1522,not_corps_rooted,,,,,,,
-T025213842c,Ub42602313d,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_history,,DYER3:p1810,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T111340305d,Ub42602313d,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,regimental_index,,DYER1:p579;DYER1:p580,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T569f7e4ebf,Ub42602313d,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,troop_table,,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T025213842c,Ub42602313d,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,Army of the Ohio,regimental_history,,DYER3:p1810,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T111340305d,Ub42602313d,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,regimental_index,,DYER1:p579;DYER1:p580,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T569f7e4ebf,Ub42602313d,1863-06,1863-08,XXIII Corps,3rd Division,3rd Brigade,,troop_table,,DYER1:p1539,resolved,brigade,Ccfd963b855,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T7333a61b76,Ub42602313d,1863-08,1863-10,Reserve Corps,3rd Division,3rd Brigade,Army of the Cumberland,regimental_history;regimental_index;troop_table,,DYER1:p1268;DYER1:p579;DYER1:p580;DYER3:p1810,corps_unparsed,,,,,,,
 T488ecdedbd,Ub42602313d,1863-10,1863-11,XIV Corps,2nd Division,2nd Brigade,Army of the Cumberland,regimental_history;troop_table,,DYER1:p1246;DYER3:p1810,resolved,brigade,Ca8514e767b,Cdb7de44dc6,C5d9b77a1e7,0.85,,confirms
 T7b43b1b2c0,Ub42602313d,1863-10,1863-11,XIV Corps,2nd Division,2nd Brigade,,regimental_index,,DYER1:p579;DYER1:p580,resolved,brigade,Ca8514e767b,Cdb7de44dc6,C5d9b77a1e7,0.85,,confirms
@@ -27813,7 +27813,7 @@ T63e901d896,Ub42602313d,1863-12,1864-01,XXIII Corps,2nd Division,Spear's Tenn. B
 Tfe2560d9d7,Ub42602313d,1863-12,1864-01,XXIII Corps,2nd Division,Spear's Tennessee Brigade,,regimental_history,,DYER3:p1810,path_unresolved,corps,C4ba6473d36,,,,C4ba6473d36,
 Tbf042ab099,Ub42602313d,1864-01,1864-04,XII Corps,3rd Division,3rd Brigade,Army of the Cumberland,regimental_index;troop_table,,DYER1:p1287;DYER1:p579;DYER1:p580,resolved,brigade,C57449136ee,C22ef0f4ff2,C03d4fd2b50,0.85,,confirms
 T4e4af5f34a,Ub42602313d,1864-01,1864-04,XII Corps,Rousseau's 3rd Division,3rd Brigade,Army of the Cumberland,regimental_history,,DYER3:p1810,path_unresolved,corps,C22ef0f4ff2,,,,C22ef0f4ff2,
-T3d0971eec7,Ub42602313d,1864-04,,XXIII Corps,2nd Division,1st Brigade,,regimental_index,,DYER1:p579;DYER1:p580,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
+T3d0971eec7,Ub42602313d,1864-04,,XXIII Corps,2nd Division,1st Brigade,,regimental_index,,DYER1:p579;DYER1:p580,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
 Tbf1c52723a,Ub42602313d,1864-04,1865-02,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p1810,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T90240dd393,Ub42602313d,1864-04,1865-02,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T122cb64ec0,Ub432b35631,,1861-08,,Hunter's Division,Porter's Brigade,Army of Northeastern Virginia,regimental_history,"Companies ""B,"" ""D,"" ""G,"" ""H"" and ""K""",DYER3:p2001,not_corps_rooted,,,,,,,
@@ -27991,8 +27991,8 @@ T6fa208856b,Ub50ddb33a1,1862-07,1863-06,VIII Corps,,R. R. Brig.,,regimental_inde
 Ta76abaad31,Ub50ddb33a1,1862-09,1863-08,XXIII Corps,4th Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p139,resolved,brigade,C647a04c01a,C4ba6473d36,C98c1205822,0.8,,confirms
 Ta3ca2c9c6a,Ub50ddb33a1,1863-06,1863-08,XXIII Corps,4th Division,1st Brigade,,regimental_index,,DYER1:p288,resolved,brigade,C647a04c01a,C4ba6473d36,C98c1205822,0.85,,confirms
 T9656217676,Ub50ddb33a1,1863-06,1863-08,XXIII Corps,4th Division,1st Brigade,,troop_table,,DYER1:p1541,resolved,brigade,C647a04c01a,C4ba6473d36,C98c1205822,0.85,,confirms
-Te67d93ad5b,Ub50ddb33a1,1863-08,1863-09,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T9e31834f56,Ub50ddb33a1,1863-08,1863-12,XXIII Corps,3rd Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p288;DYER3:p139,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+Te67d93ad5b,Ub50ddb33a1,1863-08,1863-09,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T9e31834f56,Ub50ddb33a1,1863-08,1863-12,XXIII Corps,3rd Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p288;DYER3:p139,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T84f57bb8ec,Ub50ddb33a1,1863-10,1864-01,XXIII Corps,1st Division,,,troop_table,,DYER1:p1530,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Td7b3205600,Ub50ddb33a1,1863-12,1864-01,XXIII Corps,1st Division,,,regimental_history,,DYER3:p139,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Tde5b4c4536,Ub50ddb33a1,1863-12,1864-01,XXIII Corps,1st Division,,,regimental_index,,DYER1:p288,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
@@ -28226,8 +28226,8 @@ T93f8d37895,Ub65a4c36e7,1864-03,1865-05,II Corps,2nd Division,3rd Brigade,Army o
 T883f584ae0,Ub65a4c36e7,1864-03,1865-05,II Corps,2nd Division,3rd Brigade,,regimental_index,,DYER1:p270,resolved,brigade,C169a903283,C1950f1d93d,C5ae1ac43d7,0.85,,confirms
 T40ffd2768c,Ub68424a41b,,1863-08,XXIII Corps,3rd Division,1st Brigade,,regimental_history,,DYER3:p102,no_date,,,,,,,
 Tbc1bcea110,Ub68424a41b,1863-03,1863-06,,,,,troop_table,,DYER1:p1521,not_corps_rooted,,,,,,,
-T0cd1401832,Ub68424a41b,1863-04,1863-08,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p281,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Tfae08ad214,Ub68424a41b,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T0cd1401832,Ub68424a41b,1863-04,1863-08,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p281,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Tfae08ad214,Ub68424a41b,1863-06,1863-08,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 Tc8bf09da12,Ub68424a41b,1863-08,1863-10,XXIII Corps,4th Division,2nd Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1542;DYER1:p281;DYER3:p102,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
 T6e3735455a,Ub68424a41b,1863-10,1863-11,XXIII Corps,4th Division,4th Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1544;DYER1:p281;DYER3:p102,resolved,brigade,Cfa513963ce,C4ba6473d36,C98c1205822,0.85,,confirms
 Ta9e0279afe,Ub68424a41b,1863-11,1864-04,"Cavalry Corps, XXIII Corps",2nd Division,2nd Brigade,,troop_table,,DYER1:p1547,corps_unparsed,,,,,,,
@@ -29690,8 +29690,8 @@ Tffd33125b6,Ubf47ddbb90,1861-06,,,,,Patterson's Army of the Shenandoah,regimenta
 T625a64a642,Ubf47ddbb90,1861-07,1861-08,,,1st Brigade,,troop_table,,DYER1:p680,not_corps_rooted,,,,,,,
 T2480f3ed6c,Ubf47ddbb90,1863-06,,,,,,regimental_index,,DYER1:p538,not_corps_rooted,,,,,,,
 Tb98d029dc0,Ubf523aa809,,1863-09,XXIII Corps,3rd Division,,,regimental_history,,DYER3:p804,no_date,,,,,,,
-Tce2ed83023,Ubf523aa809,1863-06,1863-09,XXIII Corps,3rd Division,,,regimental_index,,DYER1:p397,resolved,division,C4366efacad,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T259a507cbe,Ubf523aa809,1863-06,1863-09,XXIII Corps,3rd Division,,,troop_table,,DYER1:p1540,resolved,division,C4366efacad,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+Tce2ed83023,Ubf523aa809,1863-06,1863-09,XXIII Corps,3rd Division,,,regimental_index,,DYER1:p397,resolved,division,C4366efacad,C4ba6473d36,C4366efacad,0.85,,confirms_signature
+T259a507cbe,Ubf523aa809,1863-06,1863-09,XXIII Corps,3rd Division,,,troop_table,,DYER1:p1540,resolved,division,C4366efacad,C4ba6473d36,C4366efacad,0.85,,confirms_signature
 T3098d18ea3,Ubf523aa809,1863-09,1864-01,,,,,troop_table,,DYER1:p1560,not_corps_rooted,,,,,,,
 Tcedbd8b6fd,Ubf523aa809,1863-09,1864-01,,Willcox's Division,,,regimental_history,,DYER3:p804,not_corps_rooted,,,,,,,
 Tc6da9769c6,Ubf523aa809,1863-09,1864-01,XXIII Corps,Willcox's Division,,Army/Dept. of the Ohio,regimental_index,,DYER1:p397,path_unresolved,corps,C4ba6473d36,,,,C4ba6473d36,
@@ -30861,9 +30861,9 @@ T2736316203,Uc5c5fb0d79,1862-09,1862-11,I Corps,10th Division,34th Brigade,Army 
 T0650a19b2d,Uc5c5fb0d79,1862-11,1863-05,,,,,regimental_history,,DYER3:p1466;DYER3:p1467,not_corps_rooted,,,,,,,
 Td6934de97b,Uc5c5fb0d79,1862-11,1863-05,,,,,regimental_index,,DYER1:p517,not_corps_rooted,,,,,,,
 Tfd9b0ec899,Uc5c5fb0d79,1862-11,1863-06,,,34th Brigade,,troop_table,,DYER1:p1519,not_corps_rooted,,,,,,,
-T0bd3e211b9,Uc5c5fb0d79,1863-05,1863-08,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p1466;DYER3:p1467,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-Tdca823f776,Uc5c5fb0d79,1863-05,1863-08,XXIII Corps,2nd Division,,Army of the Ohio,regimental_index,,DYER1:p517,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T1ae117accd,Uc5c5fb0d79,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1536,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T0bd3e211b9,Uc5c5fb0d79,1863-05,1863-08,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p1466;DYER3:p1467,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.8,,confirms_signature
+Tdca823f776,Uc5c5fb0d79,1863-05,1863-08,XXIII Corps,2nd Division,,Army of the Ohio,regimental_index,,DYER1:p517,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.8,,confirms_signature
+T1ae117accd,Uc5c5fb0d79,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1536,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
 Tcc15d21349,Uc5c5fb0d79,1863-08,1863-09,XXIII Corps,1st Division,,,regimental_history,,DYER3:p1466;DYER3:p1467,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T5bb152dce9,Uc5c5fb0d79,1863-08,1863-09,XXIII Corps,1st Division,,Army of the Ohio,regimental_index,,DYER1:p517,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Ted11468040,Uc5c5fb0d79,1863-08,1863-10,XXIII Corps,1st Division,,,troop_table,,DYER1:p1529,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
@@ -30891,8 +30891,8 @@ Tecfc79553d,Uc5e9799da7,,1863-06,,,,,regimental_history,,DYER3:p351,not_corps_ro
 Tbfe85755b6,Uc5e9799da7,1863-03,1863-06,,,,,regimental_index,,DYER1:p321,not_corps_rooted,,,,,,,
 Tac7dc3bf51,Uc5e9799da7,1863-03,1863-06,,,,,troop_table,,DYER1:p1520,not_corps_rooted,,,,,,,
 Tc71141ef3d,Uc5e9799da7,1863-06,1863-08,23 Corps. Ohio,3rd Division,2nd Brigade,,regimental_index,,DYER1:p321,corps_unparsed,,,,,,,
-T6713cccecc,Uc5e9799da7,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_history,,DYER3:p351,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T57a27e539f,Uc5e9799da7,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T6713cccecc,Uc5e9799da7,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,regimental_history,,DYER3:p351,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T57a27e539f,Uc5e9799da7,1863-06,1863-08,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T8321368a4c,Uc5e9799da7,1863-08,1863-10,XXIII Corps,4th Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p321,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
 T22cfe48795,Uc5e9799da7,1863-08,1863-10,XXIII Corps,4th Division,2nd Brigade,,troop_table,,DYER1:p1542,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
 T58a750e25a,Uc5e9799da7,1863-08,,XXIII Corps,4th Division,2nd Brigade,23rd Army Corps,regimental_history,,DYER3:p351,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,new
@@ -31830,8 +31830,8 @@ T3e213ec998,Ucb92467354,1863-06,1863-07,XXIII Corps,4th Division,2nd Brigade,Arm
 T3141eddd05,Ucb92467354,1863-06,1863-07,XXIII Corps,4th Division,2nd Brigade,,regimental_index,,DYER1:p581,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
 T0ce6492ff7,Ucb92467354,1863-06,1863-07,XXIII Corps,4th Division,2nd Brigade,,troop_table,,DYER1:p1542,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
 T60f30bc230,Ucb92467354,1863-07,1863-08,XXIII Corps,1st Division,2nd Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1526;DYER1:p581;DYER3:p1816,resolved,brigade,C05c7e49add,C4ba6473d36,C804d558009,0.85,,confirms
-T61813a4732,Ucb92467354,1863-08,1863-09,XXIII Corps,3rd Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p581;DYER3:p1816,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T1c66c5c157,Ucb92467354,1863-08,1864-04,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T61813a4732,Ucb92467354,1863-08,1863-09,XXIII Corps,3rd Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p581;DYER3:p1816,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T1c66c5c157,Ucb92467354,1863-08,1864-04,XXIII Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1538,resolved,brigade,Ccb03685980,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T1e1b6944f5,Ucb92467354,1863-09,1864-01,,,2nd Brigade,,troop_table,,DYER1:p1560,not_corps_rooted,,,,,,,
 T4fa8ce6c49,Ucb92467354,1863-09,1864-01,XXIII Corps,,2nd Brigade,,regimental_history;regimental_index,,DYER1:p581;DYER3:p1816,path_unresolved,corps,C4ba6473d36,,,,C4ba6473d36,
 T014cbcdd25,Ucb92467354,1864-01,1865-02,XXIII Corps,3rd Division,1st Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1537;DYER1:p581;DYER3:p1816,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
@@ -31948,9 +31948,9 @@ Tb5a5c5c328,Ucc8808a71d,1862-10,1862-11,,,,,troop_table,,DYER1:p1514,not_corps_r
 T3212b54e2e,Ucc8808a71d,1862-11,1863-06,,,,,regimental_history,,DYER3:p563,not_corps_rooted,,,,,,,
 Tdbbb8d4a31,Ucc8808a71d,1862-11,1863-06,,,,,regimental_index,,DYER1:p357,not_corps_rooted,,,,,,,
 T09b6650798,Ucc8808a71d,1862-11,1863-06,,,,,troop_table,,DYER1:p1520,not_corps_rooted,,,,,,,
-T751f4df738,Ucc8808a71d,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p563,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-Tf946161ded,Ucc8808a71d,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,regimental_index,,DYER1:p357,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T62a29b4fce,Ucc8808a71d,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T751f4df738,Ucc8808a71d,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p563,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+Tf946161ded,Ucc8808a71d,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,regimental_index,,DYER1:p357,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+T62a29b4fce,Ucc8808a71d,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1533,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 Tf9c822772f,Ucc8808a71d,1863-08,1863-09,XXIII Corps,1st Division,,,regimental_history,,DYER3:p564;DYER3:p563,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T3dab5bc7f9,Ucc8808a71d,1863-08,1863-09,XXIII Corps,1st Division,,,regimental_index,,DYER1:p357,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Tcf7caaa382,Ucc8808a71d,1863-08,1863-09,XXIII Corps,1st Division,,,troop_table,4 Cos,DYER1:p1527,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
@@ -32510,10 +32510,10 @@ T4cc4ca7413,Ud206785543,1862-12,1863-06,,,,,regimental_history,,DYER3:p586,not_c
 T8e53d55746,Ud206785543,1862-12,1863-06,,,,,regimental_index,,DYER1:p361;DYER1:p362,not_corps_rooted,,,,,,,
 T8707af6329,Ud206785543,1862-12,1863-06,,,34th Brigade,,troop_table,,DYER1:p1519,not_corps_rooted,,,,,,,
 T1d2a91c181,Ud206785543,1863-01,1863-06,XIV Corps,3rd Division,1st Brigade,Army of the Cumberland,troop_table,,DYER1:p1248,resolved,brigade,Ce4ffc93e8b,Cdb7de44dc6,C6b30bf6a36,0.85,,confirms
-Te17698f185,Ud206785543,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p586,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T977cb966db,Ud206785543,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,regimental_index;troop_table,,DYER1:p1532;DYER1:p361;DYER1:p362,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T3bef782203,Ud206785543,1863-08,1863-12,XXIII Corps,3rd Division,1st Brigade,,regimental_index,,DYER1:p361;DYER1:p362,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T2ee14ee1ee,Ud206785543,1863-08,1864-01,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+Te17698f185,Ud206785543,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,Army of the Ohio,regimental_history,,DYER3:p586,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+T977cb966db,Ud206785543,1863-06,1863-08,XXIII Corps,2nd Division,1st Brigade,,regimental_index;troop_table,,DYER1:p1532;DYER1:p361;DYER1:p362,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
+T3bef782203,Ud206785543,1863-08,1863-12,XXIII Corps,3rd Division,1st Brigade,,regimental_index,,DYER1:p361;DYER1:p362,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T2ee14ee1ee,Ud206785543,1863-08,1864-01,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 Tf6b8caab95,Ud206785543,1863-08,1864-06,XXIII Corps,3rd Division,1st Brigade,,regimental_history,,DYER3:p586,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T5da540cdef,Ud206785543,1863-09,1864-01,,,2nd Brigade,,troop_table,,DYER1:p1560,not_corps_rooted,,,,,,,
 T920a44e58e,Ud206785543,1863-12,1863-12,,,,,regimental_index,,DYER1:p361;DYER1:p362,not_corps_rooted,,,,,,,
@@ -33266,12 +33266,12 @@ Te5412b5819,Ud5ff44e3f8,1863-06,1863-07,XXIII Corps,4th Division,2nd Brigade,,tr
 T773f34110f,Ud5ff44e3f8,1863-07,1863-08,XXIII Corps,1st Division,2nd Brigade,,regimental_history;troop_table,,DYER1:p1526;DYER3:p1392,resolved,brigade,C05c7e49add,C4ba6473d36,C804d558009,0.85,,confirms
 T84e0c7cfbd,Ud5ff44e3f8,1863-07,1863-08,XXIII Corps,1st Division,2nd Brigade,Army of the Ohio,regimental_index,,DYER1:p505,resolved,brigade,C05c7e49add,C4ba6473d36,C804d558009,0.85,,confirms
 Tbd9fdf1af9,Ud5ff44e3f8,1863-08,1864-01,XXIII Corps,,,,regimental_history;troop_table,,DYER1:p1553;DYER3:p1392;DYER3:p1393,resolved,corps,C4ba6473d36,C4ba6473d36,,0.85,,confirms_ancestor
-T7fe0275ccd,Ud5ff44e3f8,1863-08,1864-01,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p505,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,disagrees_part1
-T4c54081ebf,Ud5ff44e3f8,1864-01,1864-04,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p505,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T614463f38f,Ud5ff44e3f8,1864-01,1864-04,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T7fe0275ccd,Ud5ff44e3f8,1863-08,1864-01,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p505,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,disagrees_part1
+T4c54081ebf,Ud5ff44e3f8,1864-01,1864-04,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p505,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T614463f38f,Ud5ff44e3f8,1864-01,1864-04,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 Taf880931a8,Ud5ff44e3f8,1864-01,1864-04,XXIII Corps,3rd Division,1st Brigade. 3rd Division,,regimental_history,,DYER3:p1392;DYER3:p1393,path_unresolved,corps,C4ba6473d36,,,,C4ba6473d36,
-T77795243aa,Ud5ff44e3f8,1864-04,1865-02,XXIII Corps,2nd Division,,,regimental_history;troop_table,,DYER1:p1536;DYER3:p1392;DYER3:p1393,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.8,,confirms_signature
-Te81eaf2d56,Ud5ff44e3f8,1864-04,1865-02,XXIII Corps,2nd Division,,Army of the Ohio,regimental_index,,DYER1:p505,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.8,,confirms_signature
+T77795243aa,Ud5ff44e3f8,1864-04,1865-02,XXIII Corps,2nd Division,,,regimental_history;troop_table,,DYER1:p1536;DYER3:p1392;DYER3:p1393,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+Te81eaf2d56,Ud5ff44e3f8,1864-04,1865-02,XXIII Corps,2nd Division,,Army of the Ohio,regimental_index,,DYER1:p505,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
 Tf22ea4388e,Ud5ff44e3f8,1865-02,1865-06,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p1392;DYER3:p1393,ambiguous_contains,,,,,,C78d45c50ce;Cb8f8e9ce20,
 T721e40e800,Ud5ff44e3f8,1865-02,1865-06,XXIII Corps,2nd Division,,,troop_table,,DYER1:p977,ambiguous_contains,,,,,,C78d45c50ce;Cb8f8e9ce20,
 T2893b327c8,Ud5ff44e3f8,1865-02,1865-07,XXIII Corps,2nd Division,,,regimental_index,,DYER1:p505,ambiguous_contains,,,,,,C78d45c50ce;Cb8f8e9ce20,
@@ -35279,12 +35279,12 @@ Ta5fd1e181f,Ue22fd1724b,1863-06,1863-07,XXIII Corps,1st Division,2nd Brigade,,tr
 Tf7c2282ac2,Ue22fd1724b,1863-07,1863-08,XXIII Corps,4th Division,1st Brigade,,regimental_history,,DYER3:p1365,resolved,brigade,C647a04c01a,C4ba6473d36,C98c1205822,0.85,,disagrees_part1
 Tbe019d8fe9,Ue22fd1724b,1863-07,1863-08,XXIII Corps,4th Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p499;DYER1:p500,resolved,brigade,C647a04c01a,C4ba6473d36,C98c1205822,0.85,,disagrees_part1
 T2708015488,Ue22fd1724b,1863-07,1863-08,XXIII Corps,4th Division,2nd Brigade,,troop_table,,DYER1:p1542,resolved,brigade,C8253820b21,C4ba6473d36,C98c1205822,0.85,,confirms
-T24bb6691e4,Ue22fd1724b,1863-08,1864-01,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-Tdb2dd8fb3e,Ue22fd1724b,1863-08,1864-04,XXIII Corps,3rd Division,1st Brigade,,regimental_history,,DYER3:p1365,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
-T591c073705,Ue22fd1724b,1863-08,1864-04,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p499;DYER1:p500,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.6,,confirms_signature
+T24bb6691e4,Ue22fd1724b,1863-08,1864-01,XXIII Corps,3rd Division,1st Brigade,,troop_table,,DYER1:p1537,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+Tdb2dd8fb3e,Ue22fd1724b,1863-08,1864-04,XXIII Corps,3rd Division,1st Brigade,,regimental_history,,DYER3:p1365,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
+T591c073705,Ue22fd1724b,1863-08,1864-04,XXIII Corps,3rd Division,1st Brigade,Army of the Ohio,regimental_index,,DYER1:p499;DYER1:p500,resolved,brigade,C3f040ebbbb,C4ba6473d36,C4366efacad,0.7,,confirms_signature
 T7f0f52aecd,Ue22fd1724b,1864-03,,,2nd Cavalry Division,,,troop_table,Sec,DYER1:p1300,not_corps_rooted,,,,,,,
-T226755e25b,Ue22fd1724b,1864-04,1865-02,XXIII Corps,3rd Division,,,regimental_history;troop_table,,DYER1:p1540;DYER3:p1365,resolved,division,C4366efacad,C4ba6473d36,C4366efacad,0.8,,confirms_signature
-T7352c48796,Ue22fd1724b,1864-04,1865-02,XXIII Corps,3rd Division,,Army of the Ohio,regimental_index,,DYER1:p499;DYER1:p500,resolved,division,C4366efacad,C4ba6473d36,C4366efacad,0.8,,confirms_signature
+T226755e25b,Ue22fd1724b,1864-04,1865-02,XXIII Corps,3rd Division,,,regimental_history;troop_table,,DYER1:p1540;DYER3:p1365,resolved,division,C4366efacad,C4ba6473d36,C4366efacad,0.85,,confirms_signature
+T7352c48796,Ue22fd1724b,1864-04,1865-02,XXIII Corps,3rd Division,,Army of the Ohio,regimental_index,,DYER1:p499;DYER1:p500,resolved,division,C4366efacad,C4ba6473d36,C4366efacad,0.85,,confirms_signature
 T67cfd6d851,Ue22fd1724b,1865-02,1865-07,XXIII Corps,3rd Division,,,regimental_history,,DYER3:p1365,ambiguous_contains,,,,,,C105dce8d22;C4366efacad,
 Tca5d24c8d3,Ue22fd1724b,1865-02,1865-07,XXIII Corps,3rd Division,,,troop_table,,DYER1:p978,ambiguous_contains,,,,,,C105dce8d22;C4366efacad,
 T08ac7d48b5,Ue22fd1724b,1865-02,1865-07,XXIII Corps,3rd Division,,,regimental_index,,DYER1:p499;DYER1:p500,ambiguous_contains,,,,,,C105dce8d22;C4366efacad,
@@ -36377,9 +36377,9 @@ T565a79eaf3,Ue87f002a75,1864-04,1865-02,XXIII Corps,1st Division,3rd Brigade,,tr
 T2606b0ba5e,Ue87f002a75,1864-07,1864-10,,2nd Division,2nd Brigade,,regimental_history,,DYER3:p613,not_corps_rooted,,,,,,,
 T8ac1cb40d0,Ue87f002a75,1864-07,1864-10,,2nd Division,Brig.,,regimental_index,,DYER1:p366,not_corps_rooted,,,,,,,
 T74ee3701d2,Ue87f002a75,1864-07,1864-10,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1552,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
-T3b846e815d,Ue87f002a75,1864-10,1865-01,XXIII Corps,2nd Division,1st Brigade,,regimental_history,,DYER3:p613,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
-T4a511e9583,Ue87f002a75,1864-10,1865-01,XXIII Corps,2nd Division,1st Brigade,,regimental_index,,DYER1:p366,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
-T518c7268ed,Ue87f002a75,1864-10,1865-01,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1551,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
+T3b846e815d,Ue87f002a75,1864-10,1865-01,XXIII Corps,2nd Division,1st Brigade,,regimental_history,,DYER3:p613,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
+T4a511e9583,Ue87f002a75,1864-10,1865-01,XXIII Corps,2nd Division,1st Brigade,,regimental_index,,DYER1:p366,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
+T518c7268ed,Ue87f002a75,1864-10,1865-01,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1551,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
 T49da8fae27,Ue87f002a75,1865-02,1865-02,,2nd Division,,,troop_table,,DYER1:p1563,not_corps_rooted,,,,,,,
 T523e7ab345,Ue8b7412fc2,1863-08,1863-12,,,,,regimental_index,,DYER1:p619,not_corps_rooted,,,,,,,
 T44e35b2f7f,Ue8b7412fc2,1863-08,1863-12,,,,,regimental_history,,DYER3:p2027,not_corps_rooted,,,,,,,
@@ -36446,9 +36446,9 @@ T5fa7f60065,Ue8d16c09bf,1862-05,1863-06,V Corps,1st Division,1st Brigade,,regime
 T75d5448b0f,Ue8e839d8d0,1862-10,1863-06,,,,,regimental_history,,DYER3:p608,not_corps_rooted,,,,,,,
 Td88974a0d1,Ue8e839d8d0,1862-10,1863-06,,,,,regimental_index,,DYER1:p365,not_corps_rooted,,,,,,,
 T6c1f20580c,Ue8e839d8d0,1862-12,1863-06,,,34th Brigade,,troop_table,,DYER1:p1520,not_corps_rooted,,,,,,,
-T9c5ed69431,Ue8e839d8d0,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_index,,DYER1:p365,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T8eaa61f263,Ue8e839d8d0,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T4fbbde86b3,Ue8e839d8d0,1863-06,1863-10,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p608,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T9c5ed69431,Ue8e839d8d0,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_index,,DYER1:p365,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+T8eaa61f263,Ue8e839d8d0,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+T4fbbde86b3,Ue8e839d8d0,1863-06,1863-10,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p608,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
 Td4883e6787,Ue8e839d8d0,1863-08,1863-10,XXIII Corps,1st Division,,,regimental_index,,DYER1:p365,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Tcd5ea99107,Ue8e839d8d0,1863-08,1863-10,XXIII Corps,1st Division,,,troop_table,,DYER1:p1529,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T8bea17f64e,Ue8e839d8d0,1863-10,1863-10,XXIII Corps,1st Division,,,regimental_history,,DYER3:p608,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
@@ -36757,8 +36757,8 @@ T7723aa5805,Uea6c8550a0,1864-12,1865-07,,,,,regimental_history,,DYER3:p116,not_c
 Te7d93d2efe,Uea6c8550a0,1864-12,1865-07,,,,,regimental_index,,DYER1:p283,not_corps_rooted,,,,,,,
 Tac61314780,Uea6c8550a0,1865-02,1865-07,,,,,troop_table,,DYER1:p1329,not_corps_rooted,,,,,,,
 T19c1d07cef,Uea71adb451,1864-07,1865-01,XXIII Corps,2nd Division,2nd Brigade,,regimental_history,,DYER3:p2083,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
-T89e496c203,Uea71adb451,1864-10,1865-01,XXIII Corps,2nd Division,2nd Brigade,,regimental_index,,DYER1:p635,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
-Taffd1c6d97,Uea71adb451,1864-12,1865-01,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1552,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
+T89e496c203,Uea71adb451,1864-10,1865-01,XXIII Corps,2nd Division,2nd Brigade,,regimental_index,,DYER1:p635,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
+Taffd1c6d97,Uea71adb451,1864-12,1865-01,XXIII Corps,2nd Division,2nd Brigade,,troop_table,,DYER1:p1552,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
 T7a5cffb3b9,Uea71adb451,1865-01,1865-03,XXV Corps,2nd Division,1st Brigade,,regimental_history,,DYER3:p2083,resolved,brigade,C56e7b6837a,Cf8a3cec816,C539872c9ae,0.85,,confirms
 T402d5a69eb,Uea71adb451,1865-01,1865-03,XXV Corps,2nd Division,1st Brigade,Army of the James,regimental_index;troop_table,,DYER1:p1123;DYER1:p635,resolved,brigade,C56e7b6837a,Cf8a3cec816,C539872c9ae,0.85,,confirms
 T87d779e18d,Uea71adb451,1865-03,1865-05,XXV Corps,1st Division,2nd Brigade,Army of the James,troop_table,,DYER1:p1122,resolved,brigade,Cf2294963c4,Cf8a3cec816,C9885c12f76,0.85,,confirms
@@ -37982,16 +37982,16 @@ T4e79264106,Uf188d58825,1862-11,1862-12,"Left Wing, 14th Army Corps",2nd Divisio
 Td755def933,Uf188d58825,1862-11,1863-06,,,34th Brigade,,troop_table,,DYER1:p1519,not_corps_rooted,,,,,,,
 Tbc88addf15,Uf188d58825,1862-12,1863-06,,,,,regimental_history,,DYER3:p596,not_corps_rooted,,,,,,,
 Tdd522c6c52,Uf188d58825,1862-12,1863-06,,,,,regimental_index,,DYER1:p363,not_corps_rooted,,,,,,,
-Td996b596ee,Uf188d58825,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p596,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T9ffe017b71,Uf188d58825,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_index,,DYER1:p363,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T4435debc3b,Uf188d58825,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+Td996b596ee,Uf188d58825,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p596,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+T9ffe017b71,Uf188d58825,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_index,,DYER1:p363,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+T4435debc3b,Uf188d58825,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
 T9a00635c43,Uf188d58825,1863-08,1863-10,XXIII Corps,1st Division,,,troop_table,,DYER1:p1528,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T6f75568ee3,Uf188d58825,1863-08,1864-04,XXIII Corps,1st Division,,,regimental_history,,DYER3:p596,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Tf3b4b2ef10,Uf188d58825,1863-08,1864-04,XXIII Corps,1st Division,,,regimental_index,,DYER1:p363,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 Tc7c2f35a92,Uf188d58825,1864-01,1864-04,XXIII Corps,1st Division,,,troop_table,,DYER1:p1531,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
-T652890ba14,Uf188d58825,1864-04,1864-05,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1551,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
-T6d395416b2,Uf188d58825,1864-04,1864-05,XXIII Corps,2nd Division,2nd Brigade,,regimental_history,,DYER3:p596,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
-Ta24346970d,Uf188d58825,1864-04,1864-05,XXIII Corps,2nd Division,2nd Brigade,,regimental_index,,DYER1:p363,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.6,,disagrees_part1
+T652890ba14,Uf188d58825,1864-04,1864-05,XXIII Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1551,resolved,brigade,Cd139c261a7,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
+T6d395416b2,Uf188d58825,1864-04,1864-05,XXIII Corps,2nd Division,2nd Brigade,,regimental_history,,DYER3:p596,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
+Ta24346970d,Uf188d58825,1864-04,1864-05,XXIII Corps,2nd Division,2nd Brigade,,regimental_index,,DYER1:p363,resolved,brigade,Cde020b449a,C4ba6473d36,C78d45c50ce,0.7,,disagrees_part1
 T2419a378cb,Uf188d58825,1864-05,1864-12,XXIII Corps,2nd Division,3rd Brigade,,regimental_history;regimental_index,,DYER1:p363;DYER3:p596,resolved,brigade,Cc0a8a53e1b,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 Tc020c85f25,Uf188d58825,1864-06,1864-12,XXIII Corps,2nd Division,3rd Brigade,,troop_table,,DYER1:p1534,resolved,brigade,Cc0a8a53e1b,C4ba6473d36,C78d45c50ce,0.7,,confirms_signature
 T1a3ce8e671,Uf188d58825,1864-12,1865-01,,,,,regimental_history,,DYER3:p596,not_corps_rooted,,,,,,,
@@ -39055,17 +39055,17 @@ T35cfd41395,Uf8a43894f3,1862-10,1862-12,,,,,regimental_history,,DYER3:p800,not_c
 T0ddcf59e2f,Uf8a43894f3,1862-10,1864-01,XXIII Corps,1st Division,,Army/Dept. of the Ohio,regimental_index,,DYER1:p396,ambiguous_overlaps,,,,,,C0c7d8181ad;C804d558009,
 T59b163c4eb,Uf8a43894f3,1862-11,1863-06,,,,,troop_table,,DYER1:p1520,not_corps_rooted,,,,,,,
 T1b532d806d,Uf8a43894f3,1862-12,1863-06,,,,,regimental_history,,DYER3:p800,not_corps_rooted,,,,,,,
-T47b251b86c,Uf8a43894f3,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p800,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-Te28ad94818,Uf8a43894f3,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T47b251b86c,Uf8a43894f3,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p800,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+Te28ad94818,Uf8a43894f3,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
 Tda219483ae,Uf8a43894f3,1863-08,1863-08,XXIII Corps,1st Division,,,regimental_history,,DYER3:p800,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T7fc19e8446,Uf8a43894f3,1863-08,1863-10,XXIII Corps,1st Division,,,troop_table,,DYER1:p1527,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T037f9f69ab,Uf8a43894f3,1863-08,1864-01,XXIII Corps,1st Division,,,regimental_history,,DYER3:p800,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T5eab892fcd,Uf8a43894f3,1863-10,1864-01,XXIII Corps,1st Division,,,troop_table,,DYER1:p1531,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
-Tb6bc057412,Uf8a43894f3,1864-01,1864-05,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p800,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T12daa8d2f1,Uf8a43894f3,1864-01,1864-05,XXIII Corps,2nd Division,,Army/Dept. of the Ohio,regimental_index,,DYER1:p396,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-Te77323c0e1,Uf8a43894f3,1864-04,1864-12,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1536,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.8,,confirms_signature
-Tb60df04d7c,Uf8a43894f3,1864-05,1864-11,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p800,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.8,,confirms_signature
-Teb82e873a3,Uf8a43894f3,1864-05,1864-11,XXIII Corps,2nd Division,,Army/Dept. of the Ohio,regimental_index,,DYER1:p396,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.8,,confirms_signature
+Tb6bc057412,Uf8a43894f3,1864-01,1864-05,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p800,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+T12daa8d2f1,Uf8a43894f3,1864-01,1864-05,XXIII Corps,2nd Division,,Army/Dept. of the Ohio,regimental_index,,DYER1:p396,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+Te77323c0e1,Uf8a43894f3,1864-04,1864-12,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1536,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+Tb60df04d7c,Uf8a43894f3,1864-05,1864-11,XXIII Corps,2nd Division,,,regimental_history,,DYER3:p800,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+Teb82e873a3,Uf8a43894f3,1864-05,1864-11,XXIII Corps,2nd Division,,Army/Dept. of the Ohio,regimental_index,,DYER1:p396,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
 T19ecef9a5c,Uf8a43894f3,1864-11,1864-12,,,,,regimental_history,,DYER3:p800,not_corps_rooted,,,,,,,
 T3ce37e7384,Uf8a43894f3,1864-11,1864-12,,,,Tenn,regimental_index,,DYER1:p396,not_corps_rooted,,,,,,,
 T79fe903730,Uf8a43894f3,1864-11,1864-12,,,,,troop_table,,DYER1:p1317,not_corps_rooted,,,,,,,
@@ -39868,9 +39868,9 @@ Tfda0b8dd79,Ufdf976e1a5,1862-11,1862-12,"Left Wing, 14th Army Corps",2nd Divisio
 Tdb47a6819c,Ufdf976e1a5,1862-11,1863-06,,,,,regimental_history,,DYER3:p604,not_corps_rooted,,,,,,,
 Td35100e71f,Ufdf976e1a5,1862-11,1863-06,,,,,regimental_index,,DYER1:p364,not_corps_rooted,,,,,,,
 T05ae29f347,Ufdf976e1a5,1862-11,1863-06,,,34th Brigade,,troop_table,,DYER1:p1519,not_corps_rooted,,,,,,,
-T0c7f2a3d4f,Ufdf976e1a5,1863-06,1863-08,XXIII Corps,2nd Division,,Army of the Ohio,regimental_history,,DYER3:p604,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T8ed0d4223b,Ufdf976e1a5,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_index,,DYER1:p364,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
-T5ced436a32,Ufdf976e1a5,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.6,,confirms_signature
+T0c7f2a3d4f,Ufdf976e1a5,1863-06,1863-08,XXIII Corps,2nd Division,,Army of the Ohio,regimental_history,,DYER3:p604,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+T8ed0d4223b,Ufdf976e1a5,1863-06,1863-08,XXIII Corps,2nd Division,,,regimental_index,,DYER1:p364,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
+T5ced436a32,Ufdf976e1a5,1863-06,1863-08,XXIII Corps,2nd Division,,,troop_table,,DYER1:p1535,resolved,division,C78d45c50ce,C4ba6473d36,C78d45c50ce,0.85,,confirms_signature
 T28c39147b5,Ufdf976e1a5,1863-08,1863-10,XXIII Corps,1st Division,,,regimental_history,,DYER3:p604,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T28bca71768,Ufdf976e1a5,1863-08,1863-10,XXIII Corps,1st Division,,,regimental_index,,DYER1:p364,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,
 T4908da6d4f,Ufdf976e1a5,1863-08,1863-10,XXIII Corps,1st Division,,,troop_table,,DYER1:p1527,ambiguous_contains,,,,,,C0c7d8181ad;C804d558009,

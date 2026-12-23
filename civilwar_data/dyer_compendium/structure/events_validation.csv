@@ -1,7 +1,7 @@
 check,result,detail
-V10_no_double_count,flagged,"22 parents with counted children; 5 exceed x1.1 (queued, inclusive flag withheld)"
-V11_echelon_join_coverage,info,45779/71830 participation rows joined
+V10_no_double_count,flagged,"23 parents with counted children; 5 exceed x1.1 (queued, inclusive flag withheld)"
+V11_echelon_join_coverage,info,45606/71638 participation rows joined
 V12_unit_losses_le_event_total,pass,13 events checked; 0 exceed
-V9a_acyclic,pass,6315 edges
+V9a_acyclic,pass,6316 edges
 V9b_child_dates_in_parent_aggregating,pass,0 of 3616 aggregating edges outside +-1 day
-V9c_child_dates_in_parent_all,info,197 of 6315 edges (medium/low incl.) outside +-1 day
+V9c_child_dates_in_parent_all,info,202 of 6316 edges (medium/low incl.) outside +-1 day

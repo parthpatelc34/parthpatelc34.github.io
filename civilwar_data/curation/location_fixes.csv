@@ -4705,7 +4705,6 @@ L7f1ca43bf7,coords,36.17;-83.40,"Talbot's Station near Morristown, Tenn. (Dec 18
 L6c60d1692e,coords,37.60;-77.42,Meadow Bridge on the Chickahominy north of Richmond; geocoder hit W.Va.
 Lc7760e814f,coords,37.90;-77.50,"Little River, Hanover County (May 1864); geocoder hit SW Va."
 L13ad7067e4,coords,37.05;-77.40,Belcher's Mills near Stony Creek (Sep 1864); geocoder hit SW Va.
-Le75bbf3ff5,coords,39.19;-77.48,"White's Ford on the Potomac, Loudoun/Montgomery; geocoder hit central Pa."
 Lfb62fc4c98,coords,38.24;-78.71,Brown's Gap in the Blue Ridge (Sep 1864); geocoder hit SW Va.
 L232c21bd1a,coords,,'Parker's Cross Roads' near Resaca/Rome (May 1864); geocoder hit Savannah; exact spot unclear
 L5c240154aa,coords,,"'Narrows' near Rome, Ga. (Oct 1864); geocoder hit Savannah; exact spot unclear"
@@ -4716,7 +4715,19 @@ L56ded8e8e4,coords,,Old Deposit Ferry near Guntersville (Jul 1862); geocoder hit
 L660e6bc80a,coords,,Columbus Road near Tuskegee/West Point (Apr 1865); geocoder hit west Ala.
 Ld967940759,coords,,Welch's Spring near Halltown/Charlestown (Aug 1864); geocoder hit southern W.Va.
 L52b61c9db6,coords,37.90;-77.61,"Jericho Mills on the North Anna, Hanover/Caroline line (May 23-25 1864); geocoder hit Suffolk area"
-L4469c62b3e,coords,37.90;-77.61,"Jericho Ford on the North Anna (May 1864); geocoder hit Suffolk area"
-Lc14268b9d3,coords,37.90;-77.61,"Jericho Bridge on the North Anna (May 1864); geocoder hit Isle of Wight County"
-L5fdf6e950c,coords,37.17;-77.42,"Yellow House (Globe Tavern) on the Weldon Railroad south of Petersburg (Aug 1864); geocoder hit Loudoun County"
-La53fba706c,coords,37.17;-77.42,"Globe Tavern on the Weldon Railroad (Aug 1864); was ungeocoded"
+L4469c62b3e,coords,37.90;-77.61,Jericho Ford on the North Anna (May 1864); geocoder hit Suffolk area
+Lc14268b9d3,coords,37.90;-77.61,Jericho Bridge on the North Anna (May 1864); geocoder hit Isle of Wight County
+L5fdf6e950c,coords,37.17;-77.42,Yellow House (Globe Tavern) on the Weldon Railroad south of Petersburg (Aug 1864); geocoder hit Loudoun County
+La53fba706c,coords,37.17;-77.42,Globe Tavern on the Weldon Railroad (Aug 1864); was ungeocoded
+La4f0d22f30,coords,37.62;-77.30,"Bethesda Church, Hanover Co. near Mechanicsville (Old Church Road, May 30-Jun 3 1864); geocoder hit a church south of Richmond near Petersburg (r-site2)"
+Le75bbf3ff5,state,VA,"White's Ford of the Rapidan: its only rows are the Michigan cavalry's 'White's Ford and Liberty Mills Sept. 21-22, 1863' (DYER3:p784); not PA (r-site2)"
+Le75bbf3ff5,coords,38.26;-78.2,White's Ford on the Rapidan near Liberty Mills (Buford's reconnaissance Sept 21-22 1863); the earlier Potomac coordinates belong to the 1862/1864 White's Ford (r-site2)
+L472a62a2b9,coords,39.165;-77.49,"White's Ford of the Potomac, Loudoun Co. bank (Stuart's crossing Oct 12 1862, Early's July 1864); geocoder hit near Williamsburg (r-site2)"
+Lbbac4bb89a,merge,L8fc874eda4,"'Scout to Boone, Wyoming and Logan Counties' (28th Ohio, Dec 1862) = Boone County, W. Va.; geocoder hit Boone, Wyoming (r-site2)"
+L047f5210be,coords,42.49;-107.13,"Sweetwater Station on the Oregon/Overland trail (Natrona Co., Wyo.); geocoder hit central Nebraska (r-site2)"
+Le1e99329b6,coords,42.2;-104.56,"Fort Laramie (Goshen Co., Wyo.); geocoder hit the Nebraska panhandle (r-site2)"
+L46ba6c8c72,coords,43.0;-108.4,"Wind River valley (Fremont Co., Wyo.), scout from Fort Laramie May 1865; geocoder hit Lincoln, Neb. (r-site2)"
+L4a92c04a3c,coords,41.59;-106.22,"Rock Creek stage station on the Overland route (Albany Co., Wyo.); geocoder hit North Dakota (r-site2)"
+Lcad16d87d5,coords,41.4;-102.95,"North Platte River near Mud Springs/Rush Creek (Feb 1865 operations, Neb.); geocoder hit the Colorado Rockies (r-site2)"
+L3a29f20443,coords,41.68;-107.18,"Sage Creek stage station on the Overland route (Carbon Co., Wyo.); geocoder hit Denver (r-site2)"
+Lb62711149d,coords,,"'Dry Creek, I. T.' (11th Ohio Cav., June 1865) is Idaho Territory on the Overland route, not Indian Territory; exact station unknown, leave unmapped (r-site2)"

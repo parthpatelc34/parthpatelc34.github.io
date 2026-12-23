@@ -15,11 +15,12 @@ Kd8ed7e146b,person_merge_review,,P910870b222,,P6b5fc63565,"Wood, J., Jr. ~ Wood,
 Kdf5224c02d,person_merge_review,,P5935fa0786,,P910870b222,"Wood, J. ~ Wood, J., Jr. score=0.600: initials equal; same side; suffix on one name only (capped below auto-merge)",
 Ke6360c226d,person_merge_review,,P4ba7c8e5fa,,Pcbb3b10b52,"Harding, C. P. ~ Harding, Chester, Jr. score=0.400: initials prefix-compatible; same side; service dates overlap; suffix on one name only (capped below auto-merge)",
 Kef4d87ab89,person_merge_review,,P3aaa3de4cc,,P4a8451a7c0,"Hays, Wm. ~ Hays, W. H. score=0.400: initials prefix-compatible; same side; service dates overlap",
+K04e361a07d,rank_regression,,Pdd63e2cad1,,,"McDowell, Irwin: major_general from 1861-05-27 then brigadier_general from 1861-10-03",DYER1:p212;DYER1:p642;DYER1:p688;DYER1:p931
 K071b970d1b,rank_regression,,P2160cb8170,,,"Smith, Wm. F.: major_general from 1862-11-16 then major from 1864-06-22",DYER1:p242;DYER1:p740
 K15cb219eab,rank_regression,,P23fc491d3f,,,"Given, J.: colonel from 1864-07-05 then lieutenant_colonel from 1865-07-20",DYER1:p1125;DYER1:p184
 K1e7e38e25c,rank_regression,,P6dd23339bc,,,"Sumner, E.V.: major_general from 1862-03-13 then colonel from 1865-02-05",DYER1:p1107
-K2705193b84,rank_regression,,P1d26c5da4f,,,"Rousseau, L.H.: major_general from 1862-11-05 then lieutenant_colonel from 1865-06-12",DYER1:p978
 K287032aad5,rank_regression,,P0f77eda198,,,"Ward, J. H.H.: brigadier_general from 1862-04 then colonel from 1862-05-30",DYER1:p255;DYER1:p678;DYER1:p756;DYER1:p762
+K29b3ba9949,rank_regression,,P1d26c5da4f,,,"Rousseau, L.H.: major_general from 1862-11-05 then lieutenant_colonel from 1865-06-12",DYER1:p233;DYER1:p978
 K2c7b145bf0,rank_regression,,Pfcad04945b,,,"Smith, G.A.: brigadier_general from 1862-11-12 then colonel from 1863-01-04",DYER1:p1426;DYER1:p241
 K2dc2815c91,rank_regression,,P13a361d088,,,"Mott, S.R.: colonel from 1863-06-24 then lieutenant_colonel from 1865-06-20",DYER1:p1426;DYER1:p220
 K43ed1729b1,rank_regression,,Pb04bdd0229,,,"Starr, S.H.: colonel from 1861-12 then major from 1863-06-09",DYER1:p244;DYER1:p850
@@ -28,7 +29,6 @@ K5abbcc9461,rank_regression,,Pf4001043f4,,,"Jones, F.A.: colonel from 1863-01-19
 K5fd7bc377e,rank_regression,,Paea286ad1f,,,"Cobham, G. A., Jr.: colonel from 1863-05-07 then lieutenant_colonel from 1863-09-25",DYER1:p164;DYER1:p1286
 K7c91e5e9fb,rank_regression,,Pb097f4dcbf,,,"Sweeny, T. W.: brigadier_general from 1862-01-20 then colonel from 1862-03-29",DYER1:p248;DYER1:p1361;DYER1:p1364;DYER1:p1376;DYER1:p1389;DYER1:p1495
 K88d383b962,rank_regression,,P955414f43b,,,"Anderson, Robt.: brigadier_general from 1861-05-28 then lieutenant_colonel from 1862-08-30",DYER1:p147;DYER1:p730;DYER1:p950
-K909dd7031b,rank_regression,,Pdd63e2cad1,,,"McDowell, Irwin: major_general from 1861-05-27 then brigadier_general from 1861-10-03",DYER1:p212;DYER1:p642;DYER1:p688;DYER1:p931;DYER3:p988;DYER3:p1177;DYER3:p1623;DYER3:p1776
 K919a9d0db0,rank_regression,,Pc6278c041e,,,"Wilson, Wm.: colonel from 1862-09-22 then lieutenant_colonel from 1864-08-29",DYER1:p260;DYER1:p738
 Kb00bd7fc78,rank_regression,,Pf32229a1c1,,,"Stone, Roy: brigadier_general from 1863-02-16 then colonel from 1864-03-25",DYER1:p246;DYER1:p796
 Kd29dc7d83c,rank_regression,,P3122250f46,,,"Thomas, H.G.: colonel from 1864-05-04 then lieutenant_colonel from 1864-08",DYER1:p1041
@@ -56,13 +56,13 @@ K2042498369,tenure_outside_node_validity,C51725ddfef,,A78a96fc91f,,1865-01-15..1
 K212ffa17d2,tenure_outside_node_validity,Cadc13cc37a,,A420bf0d049,,1864-04..1864-06-20 vs node 1863-03-01..1864-03-31,DYER1:p1465
 K219819ae4b,tenure_outside_node_validity,C2aa24ad049,,Aac05846ab8,,1862-10-03..1862-11-01 vs node 1862-07-01..1862-09-30,DYER1:p1376
 K21a6b01756,tenure_outside_node_validity,Ce0eb17f7c1,,A8ce43bad03,,1863-04-16..1863-05-10 vs node 1863-01-01..1863-02-28,DYER1:p959
+K261e7df392,tenure_outside_node_validity,C670bb1f33c,,Ab262b1e9d2,,1864-10-17..1864-11-12 vs node 1863-11-01..1864-04-30,DYER1:p1326;DYER1:p161
 K27972ef274,tenure_outside_node_validity,C614a79cee9,,A5f321c1359,,1865-06-24..1865-06-27 vs node 1862-03-15..1862-09-19,DYER1:p641
 K28c61d3a4c,tenure_outside_node_validity,C6b27a83ff7,,A1423617c2d,,1865-09..1865-10-12 vs node 1864-12-01..1865-05-31,DYER1:p1123;DYER1:p148
 K28dec8b1f0,tenure_outside_node_validity,Cd3ea071408,,Ad10914a7a4,,1862-11-13..1863-02-23 vs node 1862-03-01..1862-11-30,DYER1:p1581;DYER1:p170
 K2c07471d2f,tenure_outside_node_validity,C491af7e440,,A1157b7d256,,1865-04-10..1865-04-12 vs node 1863-09-01..1864-04-30,DYER1:p1487;DYER1:p262
 K2d49a3009f,tenure_outside_node_validity,C994587c236,,A83f60623dc,,1863-12-20..1864-04-13 vs node 1863-06-01..1863-12-31,DYER1:p855
 K2f35c77fd0,tenure_outside_node_validity,Cc936afb7d0,,A0584a4068d,,1864-06..1864-12-05 vs node 1863-03-22..1863-07-28,DYER1:p1451
-K2fae7b144b,tenure_outside_node_validity,C40413e8e59,,A72f27db59c,,1864-03-02..1864-04-28 vs node 1863-07-01..1864-01-25,DYER1:p1079
 K30c42d40c5,tenure_outside_node_validity,C51725ddfef,,Ac8883a1167,,1865-04-30..1865-05-07 vs node 1864-01-01..1864-03-12,DYER1:p1673;DYER1:p251
 K320228a914,tenure_outside_node_validity,C51725ddfef,,A87a22227a5,,1864-11-16..1864-11-26 vs node 1864-01-01..1864-03-12,DYER1:p152;DYER1:p1673
 K348eb7c05a,tenure_outside_node_validity,C51725ddfef,,Afb063cce22,,1864-09-25..1864-11-16 vs node 1864-01-01..1864-03-12,DYER1:p1673;DYER1:p246
@@ -70,9 +70,9 @@ K38a40efb28,tenure_outside_node_validity,Ca14e217b41,,Aeb5758a23e,,1864-08-06..1
 K3ace669b8f,tenure_outside_node_validity,C6e4974760a,,A0466b5994d,,1865-06-03..1865-07-07 vs node 1864-12-01..1865-05-31,DYER1:p1121
 K3b83fd947b,tenure_outside_node_validity,C5ee061fe08,,A2cc9ea6d11,,1865-01-15..1865-06-06 vs node 1863-01-01..1863-09-30,DYER1:p1425
 K3ba91956e9,tenure_outside_node_validity,C5ee061fe08,,Acd7139b1c1,,1864-12-31..1865-01-15 vs node 1863-01-01..1863-09-30,DYER1:p1425
+K3c2876444f,tenure_outside_node_validity,C670bb1f33c,,Ab7fbd26cca,,1864-05..1864-10-17 vs node 1863-11-01..1864-04-30,DYER1:p1326;DYER1:p244
 K3e308b3570,tenure_outside_node_validity,C7430084e04,,A1037840780,,1864-10-20..1864-11-12 vs node 1863-05-01..1864-05-31,DYER1:p1048
 K3f1bf941ff,tenure_outside_node_validity,C7430084e04,,A1a3bfd8bb0,,1864-11-12..1864-12-16 vs node 1863-05-01..1864-05-31,DYER1:p1048
-K409e862870,tenure_outside_node_validity,Ce1bf428f3a,,A1a71ca0752,,1861-06-26..1861-12 vs node 1861-09-01..1861-10-31,DYER1:p212;DYER1:p888;DYER3:p851;DYER3:p1462
 K413d077d45,tenure_outside_node_validity,C91a5647a96,,A4425fcdbcc,,1864-02-20..1864-06-14 vs node 1863-08-01..1863-11-08,DYER1:p1300
 K414c30cf43,tenure_outside_node_validity,C994587c236,,A5a1bf199cf,,1865-05-22..1865-06-01 vs node 1863-06-01..1863-12-31,DYER1:p257;DYER1:p855
 K427a9b8eda,tenure_outside_node_validity,Cceb4d0c4f2,,A774dfaf4ad,,1864-04-30..1864-05-07 vs node 1863-01-01..1863-08-15,DYER1:p1611
@@ -91,6 +91,7 @@ K53fc581324,tenure_outside_node_validity,C51725ddfef,,A082556c31e,,1865-05-07..1
 K549c9ed6dc,tenure_outside_node_validity,C5818da7d99,,Abb38126da2,,1863-10-10..1863-12-05 vs node 1862-03-22..1862-07-31,DYER1:p642
 K552b78aa69,tenure_outside_node_validity,Ca99b01b469,,A2fe49457d7,,1864-05-26..1864-07-18 vs node 1862-12-01..1864-02-29,DYER1:p1492;DYER1:p235
 K563bfdecce,tenure_outside_node_validity,Cf2294963c4,,A592dd5f7d4,,1865-04-18..1865-09-22 vs node 1864-12-01..1865-05-31,DYER1:p1121
+K56f0c12df1,tenure_outside_node_validity,C40413e8e59,,A72f27db59c,,1864-03-02..1864-04-28 vs node 1863-07-01..1864-01-25,DYER1:p1079;DYER1:p206
 K57a6845deb,tenure_outside_node_validity,C38bb599b83,,A438cda325b,,1862-12-22..1863-01-20 vs node 1863-12-01..1864-01-31,DYER1:p1438;DYER1:p176
 K587e8bca17,tenure_outside_node_validity,C05cb1a750e,,Ad30191d082,,1864-09-29..1864-12-03 vs node 1864-05-01..1864-06-19,DYER1:p1104;DYER1:p147
 K591450b80f,tenure_outside_node_validity,Ce19d1d167d,,Ab291dbe122,,1861-04-28..1862-03-15 vs node 1861-04-09..1861-07-25,DYER1:p209;DYER1:p638
@@ -144,7 +145,6 @@ K92ec9a54d4,tenure_outside_node_validity,C5c2701115e,,A2c1e8a4b54,,1865-07-06..1
 K94ada6ab7b,tenure_outside_node_validity,C9b5764658c,,Ad0a06073e8,,1862-03-18..1863-04-22 vs node 1863-03-01..1864-12-31,DYER1:p1459
 K9520040908,tenure_outside_node_validity,C75a336fbf3,,Afdcaf187c0,,1865-04-05..1865-08-01 vs node 1863-01-01..1864-11-30,DYER1:p1422
 K9557dc54d1,tenure_outside_node_validity,Cf289bd9e50,,A82cf34938a,,1863-02-02..1865-03-24 vs node 1863-05-01..1865-03-24,DYER1:p1039
-K99cd3832bc,tenure_outside_node_validity,C670bb1f33c,,Ab262b1e9d2,,1864-10-17..1864-11-12 vs node 1863-11-01..1864-04-30,DYER1:p1326
 K99f963e471,tenure_outside_node_validity,C1eec531f15,,A8e78ee224a,,1865-03-27..1865-07-04 vs node 1865-03-01..1865-04-30,DYER1:p185;DYER1:p979
 K9d19789b7e,tenure_outside_node_validity,C5818da7d99,,A7ffaf2988f,,1863-08-31..1863-09-28 vs node 1862-03-22..1862-07-31,DYER1:p642
 K9e91c1a992,tenure_outside_node_validity,C6b27a83ff7,,A5bc2626d39,,1865-10-12..1865-11-04 vs node 1864-12-01..1865-05-31,DYER1:p1123;DYER1:p150
@@ -175,14 +175,12 @@ Kb73e7c11cf,tenure_outside_node_validity,Cf2294963c4,,A11149a4e08,,1865-10-05..1
 Kb7dcd0ca00,tenure_outside_node_validity,C01d4b8a9b4,,A54715897cf,,1865-06-23..1865-08-01 vs node 1863-01-01..1863-10-19,DYER1:p1428;DYER1:p231
 Kb830f3e999,tenure_outside_node_validity,C7430084e04,,A046ae1aec8,,1864-08-22..1864-09-23 vs node 1863-05-01..1864-05-31,DYER1:p1048
 Kb912c920ff,tenure_outside_node_validity,C7430084e04,,Abb822fc424,,1864-12-16..1865-04-27 vs node 1863-05-01..1864-05-31,DYER1:p1048
-Kbc8a6d685a,tenure_outside_node_validity,C670bb1f33c,,Ab7fbd26cca,,1864-05..1864-10-17 vs node 1863-11-01..1864-04-30,DYER1:p1326
 Kbcef9ab070,tenure_outside_node_validity,C5ee061fe08,,Adae151ec71,,1863-12-01..1864-03-08 vs node 1863-01-01..1863-09-30,DYER1:p1424;DYER1:p246
 Kbe1436f129,tenure_outside_node_validity,C51725ddfef,,Ae2fe15dbde,,1864-08-18..1864-09-25 vs node 1864-01-01..1864-03-12,DYER1:p1673;DYER1:p250
 Kbe9b0da72d,tenure_outside_node_validity,Ce3cb1200f8,,Adf798c47be,,1864-07-02..1865-01-16 vs node 1864-01-01..1864-03-21,DYER1:p1681;DYER1:p201
 Kbf29c0ea0d,tenure_outside_node_validity,C491af7e440,,Ae8b5ef64e8,,1865-04-12..1865-07-04 vs node 1863-09-01..1864-04-30,DYER1:p1487
 Kc052042ac5,tenure_outside_node_validity,C5818da7d99,,A4a28dd503c,,1863-08-10..1863-08-31 vs node 1862-03-22..1862-07-31,DYER1:p642
 Kc21e436bb9,tenure_outside_node_validity,C801a4a622f,,Aa86f3f6873,,1865-11-05..1866-01-08 vs node 1864-12-01..1865-01-31,DYER1:p1125;DYER1:p228
-Kc276c20f97,tenure_outside_node_validity,Cf6750dacaa,,A099ffe3d36,,1861-04-29..1861-08 vs node 1861-06-01..1861-08-31,DYER1:p181;DYER1:p677;DYER3:p849
 Kc287eac99e,tenure_outside_node_validity,C801a4a622f,,Ad7d03d6536,,1865-10-12..1865-11-05 vs node 1864-12-01..1865-01-31,DYER1:p1125;DYER1:p170
 Kc5125d23c8,tenure_outside_node_validity,C614a79cee9,,A2aa6e38507,,1865-05-14..1865-06-24 vs node 1862-03-15..1862-09-19,DYER1:p256;DYER1:p641
 Kc7afc3c806,tenure_outside_node_validity,C0d6daca307,,A5f62159b71,,1864-03..1864-04-25 vs node 1864-01-01..1864-02-29,DYER1:p1008
