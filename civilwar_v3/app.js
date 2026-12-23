@@ -1,3 +1,4 @@
+let DNOTE='';try{history.scrollRestoration='manual'}catch(e){}
 let _stp;const STP=()=>_stp||(_stp=fetch('states.json').then(r=>r.json()));
 const DATA='../civilwar_data/dyer_compendium/';
 let D,ORG=null;
@@ -5,7 +6,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>(
 const fmt=d=>{if(!d)return'';const t=new Date(d+(d.length===7?'-01':d.length===4?'-07-01':'')+'T12:00');return isNaN(t)?d:t.toLocaleDateString('en-US',d.length===7?{month:'short',year:'numeric'}:{month:'short',day:'numeric',year:'numeric'})};
 const range=(a,b)=>a&&b&&a!==b?fmt(a)+' – '+fmt(b):fmt(a||b);
 const PART={1:'I',2:'II',3:'III'};
-const pages=p=>p?`<span class="cite">Dyer ${String(p).split(';').map(x=>{const[k,v]=x.split(':');return`Pt. ${PART[k]||k}, PDF p. ${(v||'').split(',').join(', ')}`}).join(' · ')}</span>`:'';
+const pages=(p,max=4)=>{if(!p)return'';const L=[];String(p).split(';').forEach(x=>{const[k,v]=x.split(':');(v||'').split(',').forEach(n=>{n=n.trim();if(n)L.push([`DYER${k}:p${n}`,`Dyer Pt. ${PART[k]||k}, PDF p. ${n}`])})});if(!L.length)return'';const sh=L.slice(0,max).map(([a,t])=>`<span class="cite-chip" title="${t}">${a}</span>`).join(' ');return`<span class="cite cites">${sh}${L.length>max?` <span class="cite-chip" title="${L.slice(max).map(x=>x[1]).join('; ')}">+${L.length-max}</span>`:''}</span>`};
 const STN={AL:'Alabama',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'Dakota Territory',OH:'Ohio',OK:'Indian Territory',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington Territory',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',US:'U.S. (Regulars / national)'};
 /* records: event [id,name,type,ds,de,state,locs,uk,uw,uc,ua,oa,n,campaign]; unit [des,state,arm,ech,org,mo,deaths,id]; loc [name,state,lat,lon,id] */
 const EV=i=>D.events[i],UN=i=>D.units[i],LO=i=>D.locs[i];
@@ -34,7 +35,7 @@ function init(){
 }
 /* show a tab. Writes the tab into the URL (see CW.route) unless the router itself is applying a URL. */
 let CURTAB='map';
-function show(v){if(!document.getElementById('v-'+v))v='map';const prev=CURTAB;CURTAB=v;document.querySelectorAll('#tabs button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if((v==='cmds'||v==='people')&&!ORG)loadOrg();
+function show(v){if(!document.getElementById('v-'+v))v='map';const prev=CURTAB;CURTAB=v;document.body.classList.toggle('on-map',v==='map');document.querySelectorAll('#tabs button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if((v==='cmds'||v==='people')&&!ORG)loadOrg();
   CW._tabShown(v,prev)}
 
 /* ---------- map (same drawing model as /civilwar: canvas over SVG states, continuous time) ---------- */
@@ -86,7 +87,8 @@ function buildMap(){
   hc.addEventListener('pointerdown',ev=>{hj(ev);hc.setPointerCapture(ev.pointerId)});hc.addEventListener('pointermove',ev=>{if(ev.buttons)hj(ev)});
   const keys=ev=>{const k={ArrowRight:7,ArrowUp:7,ArrowLeft:-7,ArrowDown:-7,PageUp:30,PageDown:-30}[ev.key];if(k!=null){ev.preventDefault();setT(S.t+k)}else if(ev.key===' '){ev.preventDefault();play(!S.playing)}};
   hc.addEventListener('keydown',keys);cv.addEventListener('keydown',keys);
-  cv.addEventListener('mousemove',ev=>{const h=hit(ev),tp=document.getElementById('mvtip');if(!h){tp.hidden=true;return}tp.hidden=false;tp.innerHTML=(typeof h.html==='function'?h.html():h.html)??`<b>${esc(h.m.name)}</b><br>${esc(moveNote(h.m,h.t))}`;const r=cv.getBoundingClientRect();tp.style.left=Math.min(ev.clientX-r.left+12,r.width-290)+'px';tp.style.top=(ev.clientY-r.top+12)+'px'});
+  let LPT='mouse';const tipOff=ev=>{LPT=ev.pointerType;if(LPT!=='mouse')document.getElementById('mvtip').hidden=true};cv.addEventListener('pointerdown',tipOff);cv.addEventListener('pointerup',tipOff);
+  cv.addEventListener('mousemove',ev=>{if(LPT!=='mouse')return;const h=hit(ev),tp=document.getElementById('mvtip');if(!h){tp.hidden=true;return}tp.hidden=false;tp.innerHTML=(typeof h.html==='function'?h.html():h.html)??`<b>${esc(h.m.name)}</b><br>${esc(moveNote(h.m,h.t))}`;const r=cv.getBoundingClientRect();tp.style.left=Math.min(ev.clientX-r.left+12,r.width-290)+'px';tp.style.top=(ev.clientY-r.top+12)+'px'});
   cv.addEventListener('mouseleave',()=>document.getElementById('mvtip').hidden=true);
   cv.addEventListener('click',ev=>{const h=hit(ev);if(!h)return;if(h.onClick)h.onClick(ev,h);else if(h.ev)pickEv(h.ev.i);else if(h.m)openRec('unit',UN(h.m.u)[7]);else if(h.camp!=null)openRec('camp',D.camps[h.camp][0])});
   const zq=new URLSearchParams(location.hash.slice(1)).get('zoom');if(zq&&ZOOMS[zq]){$('#zoom').value=zq;setTimeout(()=>setVB(ZOOMS[zq]),0)}
@@ -207,15 +209,15 @@ function tick(ts){if(!S.playing)return;const dt=lastTs?Math.min(100,ts-lastTs):1
 function update(quiet){const t=Math.floor(S.t);const d=document.getElementById('date');d.firstChild.nodeValue=dstr(t);draw();cursor();if(t!==shownDay||!quiet){const ch=t!==shownDay;shownDay=t;ticker();if(ch)CW._dayChanged(t)}if(!quiet)CW._mapStateChanged()}
 function ticker(){const t=S.t,act=[];let wk=0;for(const o of EVM){if(o.s>t)break;if(!S.filt[o.g]||(S.chap&&o.e[5]!==S.chap))continue;if(o.end>=t-6){act.push(o);wk++}}
   if(S.camp!=null)for(let k=act.length-1;k>=0;k--)if(act[k].e[15]!==S.camp)act.splice(k,1);
-  act.sort((a,b)=>(b.key-a.key)||(a.g-b.g)||(b.loss-a.loss)||(b.e[12]-a.e[12]));document.getElementById('dnote').textContent=`${wk.toLocaleString()} engagements under way this week`+(S.camp!=null?` · ${D.camps[S.camp][1]}`:'');const cols=GROUPC();
+  act.sort((a,b)=>(b.key-a.key)||(a.g-b.g)||(b.loss-a.loss)||(b.e[12]-a.e[12]));{const dn=`${wk.toLocaleString()} engagements under way this week`+(S.camp!=null?` · ${D.camps[S.camp][1]}`:'');if(dn!==DNOTE){DNOTE=dn;document.getElementById('dnote').textContent=dn}}const cols=GROUPC();
   document.getElementById('ticker').innerHTML=act.slice(0,14).map(o=>`<li data-e="${o.i}"><i style="background:${cols[o.g]}"></i><span>${esc(o.e[1])}<span class="note"> · ${esc(o.e[5]||'')}</span></span><b>${o.loss?o.loss.toLocaleString()+' lost':esc(dshort(o.s))}</b></li>`).join('')||'<li class="note" style="cursor:default;display:block">No fighting recorded this week.</li>';
   document.querySelectorAll('#ticker li[data-e]').forEach(li=>li.onclick=()=>pickEv(+li.dataset.e))}
-function pickEv(i){const e=EV(i);if(!e)return;S.pick=i;const p=$('#panel');p.hidden=false;showEvent(i,p,true);const o=EVM.find(x=>x.i===i);if(o&&(S.t<o.s||S.t>o.end+S.fade))S.t=o.s;update();setHash('event',e[0]);CW.emit('pick',{type:'event',id:e[0]})}
+function pickEv(i){const e=EV(i);if(!e)return;S.pick=i;const p=$('#panel');p.hidden=false;showEvent(i,p,true);if(matchMedia('(max-width:760px)').matches)$('#mapbox').scrollIntoView({block:'start'});const o=EVM.find(x=>x.i===i);if(o&&(S.t<o.s||S.t>o.end+S.fade))S.t=o.s;update();setHash('event',e[0]);CW.emit('pick',{type:'event',id:e[0]})}
 function unpick(){S.pick=null;$('#panel').hidden=true;draw();CW._detailClosed('event')}
 
 /* ---------- records ---------- */
 function openRec(kind,id){
-  const box=$('#dbody');const mapEv=kind==='event'&&$('#v-map').classList.contains('on')&&!$('#drawer').classList.contains('on');
+  const box=$('#dbody');if($('#drawer').classList.contains('on')){box.classList.add('swap');requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.remove('swap')))}const mapEv=kind==='event'&&$('#v-map').classList.contains('on')&&!$('#drawer').classList.contains('on');
   {const ov=CW._ovr&&CW._ovr[kind];if(ov&&!mapEv&&ov(box,id)!==false){$('#drawer').classList.add('on');$('#drawer').scrollTop=0;setHash(kind,id);CW.emit('detail',{type:kind==='camp'?'campaign':kind,id:String(id)});return}}
   if(kind==='event'){const i=D.byEv[id];if(i==null)return;if(mapEv){pickEv(i);return}showEvent(i,box)}
   else if(kind==='unit'){const i=D.byUn[id];if(i==null)return;showUnit(i,box)}
@@ -228,12 +230,12 @@ function openRec(kind,id){
 }
 function setHash(k,id){CW._detailOpened(k,id)}
 function closeDrawer(){const was=$('#drawer').classList.contains('on');$('#drawer').classList.remove('on');if(was)CW._detailClosed('drawer')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#drawer').classList.contains('on'))closeDrawer();else if(S.pick!=null)unpick()}});
 const kv=rows=>'<dl class="kv">'+rows.filter(r=>r[1]!=null&&r[1]!=='').map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')+'</dl>';
-const H3=s=>`<h3 class="ui" style="font-size:14px;margin:14px 0 6px">${s}</h3>`;
+const H3=s=>`<h3 class="sec-h">${s}</h3>`;
 const TYPEN={0:'Battle / engagement',1:'Skirmish',2:'Operation',3:'Campaign'};
 function showEvent(i,box,inPanel){
-  const e=EV(i),ps=D.parts[i]||[];const close=inPanel?'<button class="btn" style="float:right" onclick="unpick()">✕</button>':'';
+  const e=EV(i),ps=D.parts[i]||[];const close=inPanel?'<button class="btn x" style="float:right" aria-label="Close" onclick="unpick()">✕</button>':'';
   const head=`${close}<span class="pill">${esc((e[2]||'event').replace(/_/g,' '))}</span>${e[5]?`<span class="pill">${esc(STN[e[5]]||e[5])}</span>`:''}<h2>${esc(e[1])}</h2><div class="meta">${range(e[3],e[4])} · ${e[6].slice(0,4).map(ll).join(', ')}${e[6].length>4?` +${e[6].length-4} more`:''}</div>`;
   const lossU=e[7]||e[8]||e[9]?`Killed ${(e[7]||0).toLocaleString()} · wounded ${(e[8]||0).toLocaleString()} · missing/captured ${(e[9]||0).toLocaleString()}`+(e[10]?` · total ${e[10].toLocaleString()}`:''):e[10]?`Total ${e[10].toLocaleString()}`:'';
   box.innerHTML=head+'<p class="meta">Loading…</p>';
@@ -244,7 +246,7 @@ function showEvent(i,box,inPanel){
     ${kv([['Campaign',e[15]>=0?lk('camp',D.camps[e[15]][0],D.camps[e[15]][1]):esc(e[13])],['Class',esc(['Combat','Expedition / operation','Troop movement','Campaign record','Administrative'][e[14]]||'')],['Result',esc(x.r)],['Also called',esc((x.nv||'').split(';').filter(v=>v&&v!==e[1]).slice(0,6).join('; '))],['In Dyer',esc((x.pr||'').replace(/DYER/g,'Part ').replace('Part 1','Part I').replace('Part 2','Part II').replace('Part 3','Part III'))]])}
     <div class="sides"><div class="u"><h4>Union</h4>${esc((x.uc||'').split(';').slice(0,6).join('; '))||'<span class="meta">No commander recorded</span>'}${lossU?`<div><b>Losses:</b> ${lossU}</div>`:''}${x.lr?`<div class="meta">${esc(x.lr.split(';')[0])}</div>`:''}</div>
     <div class="c"><h4>Opposing forces</h4>${esc((x.oc||'').split(';').slice(0,6).join('; '))||''}${x.ou?`<div class="meta">${esc(x.ou.slice(0,400))}</div>`:'<span class="meta">Not recorded by Dyer</span>'}${e[11]?`<div><b>Losses:</b> ${e[11].toLocaleString()}</div>`:''}</div></div>
-    ${us.length?H3(`Union units engaged (${us.length.toLocaleString()})`)+`<p style="font-size:14px">${us.slice(0,250).map(([u])=>ul(u)).join(' · ')}${us.length>250?` <span class="meta">+${us.length-250} more</span>`:''}</p>`:''}
+    ${us.length?H3(`Union units engaged (${us.length.toLocaleString()})`)+`<p class="fs-m">${us.slice(0,250).map(([u])=>ul(u)).join(' · ')}${us.length>250?` <span class="meta">+${us.length-250} more</span>`:''}</p>`:''}
     ${x.uu?`<details><summary class="meta" style="cursor:pointer">Troops engaged, as Dyer lists them</summary><div class="raw">${esc(x.uu.split(';').join('\n'))}</div></details>`:''}
     <p>${pages(x.src)} · ${e[12]} record${e[12]>1?'s':''} merged</p>`})}
 function showUnit(i,box){
@@ -256,8 +258,8 @@ function showUnit(i,box){
     ${kv([['Also known as',esc([x.nk,x.v].filter(Boolean).join('; ').split(';').map(s=>s.trim()).filter((s,j,a)=>s&&s!==u[0]&&a.indexOf(s)===j).slice(0,5).join('; '))],['Organized',esc([x.op,x.od].filter(Boolean).join(', '))],['Mustered in',esc(x.mi)],['Mustered out',esc([x.mop,x.mo].filter(Boolean).join(', '))],['Term',esc(x.tm)],['Designation changes',esc(x.dc&&x.dc!=='[]'?x.dc:'')],['Consolidated with',esc(x.cw&&x.cw!=='[]'?x.cw:'')],['Fate',esc(x.f)],['Losses',lossText(x.lo)]])}
     ${(x.at||[]).length?H3(`Brigade, division and corps (${x.at.length})`)+`<ul class="svc">${x.at.map(a=>`<li><b>${range(a[0],a[1])}</b><span>${esc(a[2])}${a[4]?' <span class="meta">('+esc(a[4])+')</span>':''} <span class="cite">Pt. ${PART[a[3]]||a[3]}</span></span></li>`).join('')}</ul>`:''}
     ${(x.sv||[]).length?H3(`Service record (${x.sv.length})`)+`<ul class="svc">${x.sv.map(s=>`<li><b>${range(s[0],s[1])}</b><span>${s[3]!=null&&EV(s[3])?`<a onclick="openRec('event','${EV(s[3])[0]}')">${esc(s[2])}</a>`:esc(s[2])}${s[6]?' <span class="meta">('+esc(s[6])+')</span>':''}</span></li>`).join('')}</ul>`:''}
-    ${(x.ls||[]).length?H3('Loss records')+`<ul style="font-size:14px">${x.ls.map(l=>`<li>${esc(l[0].replace(/_/g,' '))}: ${esc(l[8]||[l[1]&&'killed '+l[1],l[2]&&'wounded '+l[2],l[7]&&'disease '+l[7]].filter(Boolean).join(', '))}</li>`).join('')}</ul>`:''}
-    ${evs.length?H3(`Engagements linked (${evs.length})`)+`<ul style="font-size:14px">${evs.slice(0,400).map(e=>`<li>${evl(e)} <span class="meta">${range(EV(e)[3],EV(e)[4])}</span></li>`).join('')}</ul>`:''}
+    ${(x.ls||[]).length?H3('Loss records')+`<ul class="fs-m">${x.ls.map(l=>`<li>${esc(l[0].replace(/_/g,' '))}: ${esc(l[8]||[l[1]&&'killed '+l[1],l[2]&&'wounded '+l[2],l[7]&&'disease '+l[7]].filter(Boolean).join(', '))}</li>`).join('')}</ul>`:''}
+    ${evs.length?H3(`Engagements linked (${evs.length})`)+`<ul class="fs-m">${evs.slice(0,400).map(e=>`<li>${evl(e)} <span class="meta">${range(EV(e)[3],EV(e)[4])}</span></li>`).join('')}</ul>`:''}
     <p>${pages(x.src)}</p>`})}
 const CLN=['Battles, engagements, skirmishes','Expeditions, scouts, raids','Troop movements'];
 function showCamp(i,box){const c=D.camps[i];const evs=c[11].slice().sort((a,b)=>(EV(a)[3]||'9999').localeCompare(EV(b)[3]||'9999'));const us=new Set();evs.forEach(e=>(D.parts[e]||[]).forEach(u=>us.add(u)));
@@ -267,15 +269,15 @@ function showCamp(i,box){const c=D.camps[i];const evs=c[11].slice().sort((a,b)=>
   <p><a class="btn" onclick="showCampOnMap(${i})">Show on the map</a></p>
   ${kv([['Part of',par?lk('camp',par[0],par[1]):''],['Includes',kids.map(([k])=>lk('camp',k[0],k[1])).join(', ')],['Engagements',evs.filter(e=>EV(e)[14]===0).length.toLocaleString()],['Union losses in them',loss?loss.toLocaleString():''],['Union units',us.size.toLocaleString()]])}
   ${[0,1,2].map(k=>{const l=evs.filter(e=>EV(e)[14]===k);return l.length?H3(`${CLN[k]} (${l.length})`)+`<ul class="svc">${l.map(e=>`<li><b>${range(EV(e)[3],EV(e)[4])}</b><span>${evl(e)}${loss_(EV(e))?' <span class="meta">· '+loss_(EV(e)).toLocaleString()+' lost</span>':''}</span></li>`).join('')}</ul>`:''}).join('')}
-  ${us.size?H3(`Union units (${us.size})`)+`<p style="font-size:14px">${[...us].sort((a,b)=>(UN(a)[1]+UN(a)[0]).localeCompare(UN(b)[1]+UN(b)[0])).slice(0,400).map(ul).join(' · ')}</p>`:''}`}
+  ${us.size?H3(`Union units (${us.size})`)+`<p class="fs-m">${[...us].sort((a,b)=>(UN(a)[1]+UN(a)[0]).localeCompare(UN(b)[1]+UN(b)[0])).slice(0,400).map(ul).join(' · ')}</p>`:''}`}
 const loss_=e=>e[10]||((e[7]||0)+(e[8]||0)+(e[9]||0));
 function lossText(s){if(!s||s==='null')return'';try{const o=JSON.parse(s);if(typeof o!=='object'||!o)return esc(s);return esc(Object.entries(o).filter(([k,v])=>v!=null&&v!==''&&typeof v!=='object').map(([k,v])=>`${k.replace(/_/g,' ')} ${v}`).join(' · '))}catch(e){return esc(s)}}
 function followUnit(i){closeDrawer();show('map');S.follow=i;const m=MOVERS.find(m=>m.u===i);$('#ufind').value=UN(i)[0];if(m&&(S.t<m.s[0][0]||S.t>m.s[m.s.length-1][1]))S.t=m.s[0][0];update()}
 function showLoc(i,box){const l=LO(i),evs=(D.locEv[i]||[]).slice().sort((a,b)=>(EV(a)[3]||'').localeCompare(EV(b)[3]||''));
   box.innerHTML=`<span class="pill">${esc(STN[l[1]]||l[1]||'')}</span><h2>${esc(l[0])}</h2>${kv([['Coordinates',l[2]!=null?`${l[2]}, ${l[3]} <span class="meta">(OpenStreetMap Nominatim)</span>`:'Not geocoded']])}
-  ${evs.length?H3(`Engagements here (${evs.length})`)+`<ul style="font-size:14px">${evs.map(e=>`<li>${evl(e)} <span class="meta">${range(EV(e)[3],EV(e)[4])}</span></li>`).join('')}</ul>`:''}`}
+  ${evs.length?H3(`Engagements here (${evs.length})`)+`<ul class="fs-m">${evs.map(e=>`<li>${evl(e)} <span class="meta">${range(EV(e)[3],EV(e)[4])}</span></li>`).join('')}</ul>`:''}`}
 function showVessel(i,box){const v=D.vessels[i];if(!v)return;const ne=D.naval.map((n,j)=>[n,j]).filter(([n])=>n[4].includes(i));
-  box.innerHTML=`<span class="pill">${esc(v[1]||'')}</span><span class="pill">${esc((v[2]||'').replace(/_/g,' '))}</span><h2>${esc(v[0])}</h2>${kv([['Service',esc(v[3])]])}${ne.length?H3('Naval actions')+`<ul style="font-size:14px">${ne.map(([n,j])=>`<li>${lk('naval',j,n[0])} <span class="meta">${range(n[1],n[2])}</span></li>`).join('')}</ul>`:''}`}
+  box.innerHTML=`<span class="pill">${esc(v[1]||'')}</span><span class="pill">${esc((v[2]||'').replace(/_/g,' '))}</span><h2>${esc(v[0])}</h2>${kv([['Service',esc(v[3])]])}${ne.length?H3('Naval actions')+`<ul class="fs-m">${ne.map(([n,j])=>`<li>${lk('naval',j,n[0])} <span class="meta">${range(n[1],n[2])}</span></li>`).join('')}</ul>`:''}`}
 function showNaval(i,box){const n=D.naval[i];if(!n)return;
   box.innerHTML=`<span class="pill">${esc((n[3]||'').replace(/_/g,' '))}</span><h2>${esc(n[0])}</h2><div class="meta">${range(n[1],n[2])}</div><p>${esc(n[6])}</p>${kv([['Ships',n[4].map(v=>lk('vessel',v,D.vessels[v][0])).join(', ')],['Engagement',n[5]!=null?evl(n[5]):'']])}<p>${pages(n[7])}</p>`}
 /* person ids are "P" + index into orgs.json persons */
@@ -510,7 +512,7 @@ const CW=window.CW=(()=>{
   CW.currentTab=()=>CURTAB;
 
   /* ---------- UI slots ---------- */
-  CW.ui={
+  CW.ui={cite:pages,
     slots:()=>[...document.querySelectorAll('.cw-slot')].map(e=>e.dataset.slot),
     slot:name=>document.querySelector(`.cw-slot[data-slot="${CSS.escape(name)}"]`),
     add(name,content,opts={}){const s=CW.ui.slot(name);if(!s)throw new Error('no UI slot '+name);let el;

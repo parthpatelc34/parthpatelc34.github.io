@@ -1,10 +1,10 @@
-.fw-panel{position:absolute;top:8px;left:8px;width:280px;max-width:calc(100% - 16px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 8px var(--shadow);font-size:12px;padding:6px;opacity:.92}
-.fw-panel:hover,.fw-panel:focus-within,.fw-panel.fw-active{opacity:1}
+.fw-panel{position:absolute;top:8px;left:8px;z-index:4;width:280px;max-width:calc(100% - 16px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);font-size:var(--fs-s);padding:6px}
+.fw-panel:not(:focus-within):not(.fw-active){width:190px}
 .fw-row{position:relative}
-.fw-in{width:100%;box-sizing:border-box;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
-.fw-list{position:absolute;z-index:5;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:4px;max-height:260px;overflow:auto;box-shadow:0 2px 8px var(--shadow)}
+.fw-in{width:100%;box-sizing:border-box;padding:5px 8px;border:1px solid var(--line);border-radius:var(--ctl-r);background:var(--ctl-bg);color:var(--ink);font:var(--fs-s) var(--ff-ui)}
+.fw-list{position:absolute;z-index:5;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);max-height:260px;overflow:auto;box-shadow:var(--sh-1)}
 .fw-list li{padding:4px 6px;cursor:pointer}
-.fw-list li.on,.fw-list li:hover{background:var(--hl);color:var(--ink)}
+.fw-list li:hover{background:var(--hover)}.fw-list li.on{background:var(--selected);color:var(--ink)}
 .fw-list .fw-none{color:var(--mute);cursor:default}
 .fw-msg{color:var(--red);margin-top:4px}
 .fw-legend{list-style:none;margin:4px 0 0;padding:0}
@@ -13,15 +13,15 @@
 .fw-legend a:hover{text-decoration:underline}
 .fw-sw{flex:none;width:16px;height:16px;border-radius:50%;background:var(--fw-c);color:var(--bg);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .fw-n{color:var(--mute);font-size:11px;white-space:nowrap}
-.fw-panel button{font:inherit;font-size:11px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:1px 5px;cursor:pointer}
+.fw-panel button{font:var(--fs-s) var(--ff-ui);background:var(--ctl-bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--ctl-r);padding:3px 8px;cursor:pointer}
 .fw-panel button:hover{border-color:var(--ink)}
 .fw-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px;padding-top:5px;border-top:1px solid var(--line)}
 .fw-sp{display:inline-flex}
-.fw-sp button{border-radius:0;margin-left:-1px}
+.fw-sp button{border-radius:0;margin-left:-1px}.fw-sp button:first-child{border-radius:var(--ctl-r) 0 0 var(--ctl-r)}.fw-sp button:last-child{border-radius:0 var(--ctl-r) var(--ctl-r) 0}
 .fw-sp button.on{background:var(--ink);color:var(--bg)}
 .fw-ctl label{display:inline-flex;align-items:center;gap:2px;color:var(--mute)}
-.fw-card{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);max-width:min(520px,calc(100% - 20px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--fw-c,var(--hl));border-radius:6px;box-shadow:0 3px 12px var(--shadow);padding:8px 28px 8px 12px}
-.fw-card.fw-in{animation:fw-pop .45s ease-out}
+.fw-card{position:absolute;z-index:4;left:50%;bottom:14px;transform:translateX(-50%);max-width:min(520px,calc(100% - 20px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--fw-c,var(--hl));border-radius:var(--r-md);box-shadow:var(--sh-1);padding:8px 28px 8px 12px}
+.fw-card.fw-in{animation:fw-pop var(--dur-3) var(--ease-out)}
 @keyframes fw-pop{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 .fw-cd{font-size:15px;font-weight:600}
 .fw-cd a{color:var(--lnk)}
@@ -33,4 +33,4 @@
 /* integration: consistent UI font; compact on small screens */
 .fw-panel,.fw-card{font-family:'Libre Franklin',system-ui,-apple-system,sans-serif}
 .fw-panel:not(.fw-active) .fw-ctl{display:none}
-@media (max-width:760px){.fw-panel{width:200px;padding:4px}.fw-panel .fw-in{padding:3px 5px}}
+@media (max-width:760px){.fw-panel{width:200px;padding:4px}.fw-panel .fw-in{min-height:var(--tap,44px)}}

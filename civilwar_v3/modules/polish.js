@@ -168,9 +168,11 @@
     const ll = CW.map.invert([cx, cy]); if (!ll || !isFinite(ll[0])) return;
     CW.map.flyTo(ll[0], ll[1], Math.max(K_MIN, Math.min(K_MAX, k)), { duration: 0 });
   };
+  const syncTA = () => { const k = CW.map.getView().k; const ta = k > 1.01 ? 'none' : 'pan-y'; if (cv.style.touchAction !== ta) cv.style.touchAction = ta; };
+  CW.on && CW.on('view', syncTA);
   const centre = () => { const r = cv.getBoundingClientRect(); return [r.width / 2, r.height / 2]; };
   let rafId = 0, pending = null;
-  const schedule = (cx, cy, k) => { pending = [cx, cy, k]; if (!rafId) rafId = requestAnimationFrame(() => { rafId = 0; const p = pending; pending = null; apply(...p); }); };
+  const schedule = (cx, cy, k) => { pending = [cx, cy, k]; if (!rafId) rafId = requestAnimationFrame(() => { rafId = 0; const p = pending; pending = null; apply(...p); syncTA(); }); };
   cv.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     pts.set(e.pointerId, local(e));
@@ -200,7 +202,7 @@
     else if (!pts.size) {
       if (!moved && e.pointerType === 'touch') { // double-tap zoom
         const now = performance.now(), p = local(e);
-        if (now - lastTap < 300) { const k = CW.map.getView().k; apply(p[0], p[1], k * 2); lastTap = 0; } else lastTap = now;
+        if (now - lastTap < 300) { const k = CW.map.getView().k; apply(p[0], p[1], k * 2); syncTA(); lastTap = 0; } else lastTap = now;
       }
       gest = null;
     }

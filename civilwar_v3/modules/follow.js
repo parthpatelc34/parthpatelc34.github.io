@@ -133,7 +133,7 @@
       if (mp) {
         ctx.globalAlpha = 1; ctx.fillStyle = col; ctx.strokeStyle = tf.colors.bg; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.arc(mp[0], mp[1], 7, 0, 6.2832); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = tf.colors.bg; ctx.font = 'bold 9px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = tf.colors.bg; ctx.font = '700 9px "Libre Franklin",system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(String(f.slot + 1), mp[0], mp[1] + 0.5);
         tf.label(f.name, m, { r: 9, color: col, size: 12 });
         tf.addHit({ x: mp[0], y: mp[1], r: 9, html: () => `<b>${U.esc(f.name)}</b><br>${U.esc(U.dateShort(T))} ${U.cite(f.src)}`, onClick: () => cw.openDetail('unit', f.id) });

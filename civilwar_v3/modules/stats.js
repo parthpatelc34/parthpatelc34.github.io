@@ -67,15 +67,15 @@
 
   // Horizontal stacked bars. rows: [{key, label, vals:[...], ...}]
   function hbars(el, rows, series, o) {
-    const W = 560, m = { l: o.ml || 150, r: 16, t: 4, b: 34 }, bh = o.bh || 14;
+    const W = 560, m = { l: o.ml || 210, r: 16, t: 4, b: 34 }, bh = o.bh || 14;
     const H = m.t + m.b + rows.length * bh;
     const svg = svgIn(el, W, H, o.title, o.desc);
     const tot = d => d3.sum(d.vals);
     const x = d3.scaleLinear().domain([0, d3.max(rows, tot) || 1]).nice().range([m.l, W - m.r]);
     const y = d3.scaleBand().domain(rows.map(r => r.key)).range([m.t, H - m.b]).padding(0.18);
-    svg.append('g').attr('class', 'st-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6, '~s'));
+    svg.append('g').attr('class', 'st-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6, '~s')).attr('font-family', null).attr('font-size', null);
     svg.append('g').attr('class', 'st-axis').attr('transform', `translate(${m.l},0)`)
-      .call(d3.axisLeft(y).tickFormat(k => { const r = rows.find(r => r.key === k); const s = r.label; return s.length > 26 ? s.slice(0, 25) + '…' : s; }));
+      .call(d3.axisLeft(y).tickFormat(k => { const r = rows.find(r => r.key === k); const s = r.label; return s.length > 34 ? s.slice(0, 33) + '…' : s; })).attr('font-family', null).attr('font-size', null);
     svg.append('text').attr('class', 'st-alab').attr('x', (m.l + W - m.r) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text(o.xlab);
     const segs = [];
     rows.forEach(r => { let x0 = 0; r.vals.forEach((v, i) => { if (v > 0) segs.push({ r, i, x0, v }); x0 += v; }); });
@@ -93,8 +93,8 @@
     const x = d3.scaleBand().domain(months).range([m.l, W - m.r]).padding(0.1);
     const y = d3.scaleLinear().domain([0, d3.max(rows, r => d3.sum(r.vals)) || 1]).nice().range([H - m.b, m.t]);
     svg.append('g').attr('class', 'st-axis').attr('transform', `translate(0,${H - m.b})`)
-      .call(d3.axisBottom(x).tickValues(months.filter(k => k.endsWith('-01') || k.endsWith('-07'))).tickFormat(k => k.endsWith('-01') ? k.slice(0, 4) : 'Jul'));
-    svg.append('g').attr('class', 'st-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5, '~s'));
+      .call(d3.axisBottom(x).tickValues(months.filter(k => k.endsWith('-01') || k.endsWith('-07'))).tickFormat(k => k.endsWith('-01') ? k.slice(0, 4) : 'Jul')).attr('font-family', null).attr('font-size', null);
+    svg.append('g').attr('class', 'st-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5, '~s')).attr('font-family', null).attr('font-size', null);
     svg.append('text').attr('class', 'st-alab').attr('x', (m.l + W) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text('Month');
     svg.append('text').attr('class', 'st-alab').attr('transform', `translate(11,${(H - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(o.ylab);
     const segs = [];
@@ -184,7 +184,7 @@
     const el = card(grid, 'st-c-reg', 'Bloodiest regiments', `Top 25 by killed and mortally wounded (Dyer Part III regimental losses). Click for the record.`, ser);
     hbars(el, rows, ser, {
       title: 'Top 25 regiments by killed and mortally wounded', desc: `Horizontal stacked bars. First: ${rows[0].label}, ${nf(rows[0].vals[0])} killed.`,
-      xlab: 'Deaths', ml: 190, bh: 15,
+      xlab: 'Deaths', ml: 210, bh: 15,
       onPick: d => openDrill(esc(d.r.label), 'Regimental loss record.', [
         { h: 'Unit', f: r => cw.util.link('unit', r[0], esc(r[1])) },
         { h: 'Killed & m.w.', n: 1, f: r => nf(r[2] || 0) }, { h: 'Disease', n: 1, f: r => nf(r[3] || 0) },
@@ -229,8 +229,8 @@
   // ---------- comparison ----------
   function compare(root) {
     const el = card(root, 'st-cmp', 'Compare side by side', 'Pick two or three states or regiments.');
-    const stOpts = Object.keys(S.losses_by_state).filter(k => !/^(total|recapitulation)/i.test(k)).sort((a, b) => stateName(a).localeCompare(stateName(b)));
-    const regs = S.top_regiments_killed.rows;
+    const stOpts = Object.keys(S.losses_by_state).filter(k => !/^(total|recapitulation)/i.test(k) && (!cw.util.states || !Object.keys(cw.util.states).length || cw.util.states[k])).sort((a, b) => stateName(a).localeCompare(stateName(b)));
+    const regs = ((S.top_regiments_killed && S.top_regiments_killed.rows) || []).filter(r => Array.isArray(r) && r[0] != null);
     const ctl = document.createElement('div'); ctl.className = 'st-cmp-ctl';
     ctl.innerHTML = `<label>Compare <select id="st-cmp-mode" aria-label="What to compare"><option value="state">states</option><option value="reg">regiments (top 100)</option></select></label>
       <span id="st-cmp-sel"></span>`;
@@ -238,11 +238,11 @@
     const out = document.createElement('div'); out.className = 'st-cmp-grid'; el.appendChild(out);
     const mode = ctl.querySelector('#st-cmp-mode'), selBox = ctl.querySelector('#st-cmp-sel');
     const unitCount = {}; Object.entries(S.units_by_state_arm.rows).forEach(([k, v]) => { unitCount[k] = d3.sum(Object.values(v)); });
-    const defaults = { state: ['NY', 'PA', 'OH'], reg: regs.slice(0, 3).map(r => r[0]) };
+    const defaults = { state: ['NY', 'PA', 'OH'], reg: regs.slice(0, 3).map(r => r && r[0]).filter(Boolean) };
     function buildSelects() {
       const m = mode.value;
-      const opts = m === 'state' ? stOpts.map(k => [k, stateName(k)]) : regs.map(r => [r[0], r[1]]);
-      selBox.innerHTML = [0, 1, 2].map(i => `<select aria-label="Item ${i + 1}" data-i="${i}">${i === 2 ? '<option value="">(none)</option>' : ''}${opts.map(o => `<option value="${esc(o[0])}"${defaults[m][i] === o[0] ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`).join(' ');
+      const opts = (m === 'state' ? stOpts.filter(k => k && S.losses_by_state[k]).map(k => [k, stateName(k)]) : regs.map(r => [r[0], r[1]])).filter(o => o && o[0] != null);
+      selBox.innerHTML = [0, 1, 2].map(i => `<select aria-label="Item ${i + 1}" data-i="${i}">${i === 2 ? '<option value="">(none)</option>' : ''}${opts.map(o => `<option value="${esc(o[0])}"${(defaults[m] || [])[i] === o[0] ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`).join(' ');
       selBox.querySelectorAll('select').forEach(s => s.onchange = draw);
       draw();
     }

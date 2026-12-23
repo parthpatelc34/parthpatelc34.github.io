@@ -18,10 +18,10 @@
   function cite(src, max = 6) {
     if (!src) return '';
     const pages = [];
-    String(src).split(';').forEach(part => { const [k, v] = part.split(':'); (v || '').split(',').forEach(p => p && pages.push(`DYER${k}:p${p}`)); });
+    String(src).split(';').forEach(part => { const [k, v] = part.split(':'); (v || '').split(',').forEach(p => p && pages.push(`DYER${k}:p${p.trim()}`)); });
     if (!pages.length) return '';
-    const shown = pages.slice(0, max).map(p => `<span class="dt-cite">${p}</span>`).join('');
-    const more = pages.length > max ? `<span class="dt-cite dt-more" title="${esc(pages.slice(max).join(' '))}">+${pages.length - max}</span>` : '';
+    const shown = pages.slice(0, max).map(p => `<span class="cite-chip" title="${p.replace(/^DYER(\d):p/, (m, k) => 'Dyer Pt. ' + ['', 'I', 'II', 'III'][k] + ', PDF p. ')}">${p}</span>`).join('');
+    const more = pages.length > max ? `<span class="cite-chip dt-more" title="${esc(pages.slice(max).join(' '))}">+${pages.length - max}</span>` : '';
     return `<span class="dt-cites" title="Dyer's Compendium page citation">${shown}${more}</span>`;
   }
   const L = (type, id, label) => `<a class="dt-a" href="${CW.route.href(type + '/' + id)}" data-dt="${type}" data-id="${esc(id)}">${esc(label)}</a>`;
@@ -63,14 +63,14 @@
     const hasTrack = (u.tk && u.tk.length > 1) || (core && core.hasTrack);
     h += `<div class="dt-actions">${hasTrack && !CW.follow ? `<button class="btn dt-btn" data-act="follow" data-id="${esc(id)}">Follow on map</button>` : ''}<button class="btn dt-btn" data-act="copy">Copy link</button></div>`;
     h += kv([
-      ['Organized', [u.op, u.od && fmt(u.od)].filter(Boolean).map(esc).join(', '), u.src],
+      ['Organized', [u.op, u.od && fmt(u.od)].filter(Boolean).map(esc).join(', '), u.ops || null],
       ['Term', esc(u.tm || '')],
       ['Mustered in', esc(u.mi ? fmt(u.mi) : '')],
       ['Mustered out', [u.mo && fmt(u.mo), u.mop].filter(Boolean).map(esc).join(', ')],
       ['Fate', esc(u.f || '')],
       ['Designations', dcs.join('<br>')],
       ['Consolidated', cws.join('<br>')],
-      ['Deaths', lt.total != null ? `${num(lt.total)} total` + [lt.officers_killed != null && `officers killed ${num(lt.officers_killed)}`, lt.enlisted_killed != null && `enlisted killed ${num(lt.enlisted_killed)}`, (lt.officers_disease != null || lt.enlisted_disease != null) && `disease ${num((+lt.officers_disease || 0) + (+lt.enlisted_disease || 0))}`].filter(Boolean).map(s => ' · ' + s).join('') : (core && core.deaths ? num(core.deaths) : ''), u.src]
+      ['Deaths', lt.total != null ? `${num(lt.total)} total` + [lt.officers_killed != null && `officers killed ${num(lt.officers_killed)}`, lt.enlisted_killed != null && `enlisted killed ${num(lt.enlisted_killed)}`, (lt.officers_disease != null || lt.enlisted_disease != null) && `disease ${num((+lt.officers_disease || 0) + (+lt.enlisted_disease || 0))}`].filter(Boolean).map(s => ' · ' + s).join('') : (core && core.deaths ? num(core.deaths) : ''), lt.src || null]
     ]);
     if (u.tk && u.tk.length > 1) h += sec('Route', miniMap(u.tk) + `<p class="dt-note">${num(u.tk.length)} stops, ${esc(fmt(u.tk[0][0]))} to ${esc(fmt(u.tk[u.tk.length - 1][0]))}. Positions are drawn from the service record.</p>`);
     // service timeline grouped by year
@@ -137,7 +137,8 @@
     const list = [].concat(nv || []).join(';').split(';').map(s => s.trim().replace(/[.;,]+$/, '')).filter(Boolean);
     const key = s => s.toLowerCase().replace(/^(the )?(battle|action|engagement|skirmish|siege|assault)( of| at| on| near)? /, '').replace(/,? ?(pa|penna|va|tenn|ga|md|miss|ky|mo|la|ark|n\.? ?c|s\.? ?c|ala|fla|tex|w\.? ?va)\b\.?/g, '').replace(/\b(jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)\w*\.? [\d\- ,'to]+$/, '').replace(/[^a-z0-9]/g, '');
     const seen = new Set([key(name)]), out = [];
-    for (const s of list) { const k = key(s); if (k && !seen.has(k)) { seen.add(k); out.push(s); } }
+    const inv = s => { const m = /^([A-Za-z ]+?),\s*(.+)$/.exec(s); return m && /^(skirmish|skirmishes|raid|action|engagement|affair|battle|siege|expedition|scout|reconnaissance|attack|assault|demonstration|operations?)$/i.test(m[1].trim()); };
+    for (const s of list) { if (inv(s)) continue; const k = key(s); if (k && !seen.has(k)) { seen.add(k); out.push(s); } }
     return out.slice(0, 8).join('; ');
   }
 
@@ -153,7 +154,7 @@
     let h = head(CLS[e.c != null ? e.c : core && core.cls] || 'Event', name, sub);
     const onMap = core && core.lat != null;
     h += `<div class="dt-actions">${onMap || e.xy ? `<button class="btn dt-btn" data-act="showev" data-id="${esc(id)}" data-date="${esc(d0 || '')}">Show on map</button>` : ''}<button class="btn dt-btn" data-act="copy">Copy link</button></div>`;
-    const places = (e.pl || []).map(p => p[0] ? L('loc', p[0], p[1]) : esc(p[1]));
+    const plSeen = new Set(); const places = (e.pl || []).filter(p => { const k = String(p[1] || '').toLowerCase().trim(); if (plSeen.has(k)) return false; plSeen.add(k); return true; }).map(p => p[0] ? L('loc', p[0], p[1]) : esc(p[1]));
     const o = old || {};
     h += kv([
       ['Date', esc(e.dr ? `${rng(d0, d1)}` : rng(d0, d1)), e.src],
@@ -182,11 +183,12 @@
       h += sec('Casualties', t + '</tbody></table></div>');
     }
     // nearby same week
-    const nb = (e.nb || []).filter(r => Math.abs(r[2] || 0) <= 7 && CW.data.event(r[0]));
-    if (nb.length) h += sec('Nearby the same week', `<ul class="dt-list">${nb.map(r => { const n = CW.data.event(r[0]); return `<li>${L('event', n.id, n.name)} <span class="dt-note">${esc(fmt(n.start))} · ${Math.round(r[1] * 0.621)} mi · ${r[2] > 0 ? '+' : ''}${r[2] || 0} d</span></li>`; }).join('')}</ul>`, nb.length);
+    const dd = d => d === 0 ? 'same day' : `${Math.abs(d)} day${Math.abs(d) === 1 ? '' : 's'} ${d < 0 ? 'earlier' : 'later'}`;
+    const nb = (e.nb || []).filter(r => Math.abs(r[2] || 0) <= 7 && CW.data.event(r[0])).sort((a, b) => Math.abs(a[2] || 0) - Math.abs(b[2] || 0) || a[1] - b[1]);
+    if (nb.length) h += sec('Nearby the same week', `<ul class="dt-list">${nb.map(r => { const n = CW.data.event(r[0]); return `<li>${L('event', n.id, n.name)} <span class="dt-note">${esc(fmt(n.start))} · ${dd(r[2] || 0)}${r[1] * 0.621 >= 1 ? ` · ${Math.round(r[1] * 0.621)} mi` : ''}</span></li>`; }).join('')}</ul>`, nb.length);
     if (e.nv && e.nv.length) h += sec('Naval actions', `<ul class="dt-list">${e.nv.map(r => `<li>${esc(r[1])} <span class="dt-tag">${esc(r[2] || '')}</span> ${cite(r[3], 2)}</li>`).join('')}</ul>`);
     if (uu.length) {
-      const items = uu.map(u => CW.data.unit(u)).filter(Boolean).sort((a, b) => (a.state || '').localeCompare(b.state || '') || a.name.localeCompare(b.name, undefined, { numeric: true })).map(u => `<li>${L('unit', u.id, u.name)}</li>`);
+      const items = uu.map(u => CW.data.unit(u)).filter(Boolean).sort((a, b) => stName(a.state).localeCompare(stName(b.state)) || a.name.localeCompare(b.name, undefined, { numeric: true })).map(u => `<li>${L('unit', u.id, u.name)}</li>`);
       h += sec('Union units engaged', `<ul class="dt-list dt-cols">${more(items, 60)}</ul><p class="dt-note">From the unit service records ${cite(e.src, 4)}</p>`, items.length);
     }
     h += `<p class="dt-foot">Event record ${cite(e.src || o.src, 12)}</p>`;
@@ -228,6 +230,7 @@
   let personIdx = null;
   const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   async function masterPersonId(id) {
+    if (/^\d+$/.test(id)) id = 'P' + id;
     if (!/^P\d+$/.test(id) || id.length >= 11) return id;
     const org = await CW.data.orgs(); const p = org.persons[+id.slice(1)];
     if (!p) return null;
@@ -236,7 +239,7 @@
   }
   async function personPage(id) {
     const m = await masterPersonId(id);
-    if (!m) return head('Person', id) + '<p class="dt-load">No record for this person.</p>';
+    if (!m) return head('Person', 'Unknown person') + '<p class="dt-load">No record for this person.</p>';
     if (m.orgRow) { // not in x/person: fall back to orgs.json
       const p = m.orgRow, org = CW.data.orgsLoaded(), sur = p[0];
       const cmds = org ? Object.entries(org.cmd).filter(([, c]) => (c.cc || []).some(r => r[0] === sur)) : [];
@@ -244,7 +247,7 @@
         sec('Commands', `<ul class="dt-list">${cmds.map(([cid, c]) => { const r = c.cc.find(r => r[0] === sur); return `<li>${L('cmd', cid, c.n)} <span class="dt-note">${esc([r[1], rng(r[2], r[3])].filter(Boolean).join(' · '))}</span> ${cite(c.src, 2)}</li>`; }).join('')}</ul>`, cmds.length) + `<p class="dt-foot">Person record ${cite(p[3], 12)}</p>`;
     }
     const x = await rec(m);
-    if (!x) return head('Person', id) + '<p class="dt-load">No record for this person.</p>';
+    if (!x) return head('Person', 'Unknown person') + '<p class="dt-load">No record for this person.</p>';
     let h = head('Commander', x.n, [esc(x.sd || ''), esc(x.b || ''), esc(x.rk || '')].filter(Boolean).join(' · '));
     h += kv([['Ranks', esc(x.rk || ''), x.src], ['Fate', esc(x.f || ''), x.f ? x.src : null], ['Also written', esc((x.va || '').split(';').filter(v => v && v !== x.n).join('; '))]]);
     const cmd = x.cmd || [];

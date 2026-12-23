@@ -275,7 +275,8 @@
     box = document.createElement('div');
     box.className = 'srch';
     box.innerHTML = `<input type="search" class="srch-i" placeholder="Search units, battles, campaigns, people, places…  ( / )" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="srch-l" autocomplete="off" spellcheck="false"><div class="srch-l" id="srch-l" role="listbox" hidden></div>`;
-    CW.ui.add('header', box, { order: -10, id: 'cw-search' });
+    CW.ui.add('tabs-end', box, { order: -10, id: 'cw-search' });
+    window.addEventListener('hashchange', () => close(true));
     inp = box.querySelector('input'); list = box.querySelector('.srch-l');
     inp.addEventListener('focus', () => { load().catch(() => {}); if (inp.value) run(); });
     inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, IX ? 0 : 30); });
@@ -301,4 +302,5 @@
 
   // exposed for benchmarking / other modules
   CW.search = { load, query: q => search(q), norm, open: choose };
+  if (CW.onReady) CW.onReady(() => { const ric = window.requestIdleCallback || (f => setTimeout(f, 1500)); ric(() => load().catch(() => {}), { timeout: 4000 }); });
 })();

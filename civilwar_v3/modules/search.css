@@ -1,11 +1,12 @@
-.srch{position:relative;max-width:560px;margin-top:14px}
-.srch-i{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px "Libre Franklin",system-ui,sans-serif}
-.srch-i:focus{outline:2px solid var(--hl);outline-offset:1px}
-.srch-l{position:absolute;z-index:1000;left:0;right:0;top:calc(100% + 4px);max-height:min(70vh,560px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px var(--shadow);font:14px "Libre Franklin",system-ui,sans-serif}
+.srch{position:relative;width:220px;max-width:100%}
+.srch-i{width:100%;box-sizing:border-box;padding:6px 10px;border-radius:var(--ctl-r);border:1px solid var(--line);background:var(--ctl-bg);color:var(--ink);font:var(--ctl-fs) var(--ff-ui);min-width:0}
+.srch-l{position:absolute;z-index:1000;left:auto;right:0;width:min(480px,90vw);animation:srch-in var(--dur-2) var(--ease-out);top:calc(100% + 4px);max-height:min(70vh,560px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-2);font:14px "Libre Franklin",system-ui,sans-serif}
 .srch-gh{display:flex;justify-content:space-between;padding:6px 12px 3px;font:700 11px "Libre Franklin";letter-spacing:.08em;text-transform:uppercase;color:var(--mute);opacity:.8;border-top:1px solid var(--line)}
 .srch-g:first-child .srch-gh{border-top:0}
 .srch-it{display:flex;justify-content:space-between;gap:12px;padding:5px 12px;cursor:pointer}
-.srch-it.on{background:var(--blue2)}
+.srch-it:hover{background:var(--hover)}.srch-it.on{background:var(--selected)}
+@keyframes srch-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.srch-l{animation:none}}
 .srch-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .srch-n mark{background:none;color:inherit;font-weight:700;text-decoration:underline}
 .srch-h{flex:none;color:var(--mute);opacity:.75;font-size:12px}
