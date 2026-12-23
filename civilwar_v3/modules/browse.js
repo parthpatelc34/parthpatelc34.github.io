@@ -112,15 +112,15 @@
   const readState = q => {
     const g = k => (q.get ? q.get(k) : q[k]);
     const f = {}; (q.forEach ? [...q.keys()] : Object.keys(q)).forEach(k => { if (k.startsWith('f-')) f[k.slice(2)] = g(k); });
-    return { e: g('e') || '', s: g('s') || '', p: Math.max(1, +g('p') || 1), z: SIZES.includes(+g('z')) ? +g('z') : 100, q: g('q') || '', f };
+    return { e: g('e') || '', s: g('s') || '', p: Math.max(1, +g('p') || 1), z: SIZES.includes(+g('z')) ? +g('z') : 100, q: g('q') || '', l: /^[A-Z#]$/.test(g('l') || '') ? g('l') : '', f };
   };
-  let ST = { e: '', s: '', p: 1, z: 100, q: '', f: {} };
+  let ST = { e: '', s: '', p: 1, z: 100, q: '', l: '', f: {} };
   function go(patch, push = true) {
     const n = Object.assign({}, ST, patch);
     if (patch.f) n.f = patch.f;
     const cur = CW.route.current().params || {}, params = {};
     Object.keys(cur).forEach(k => { if (k.startsWith('f-')) params[k] = null; });
-    params.e = n.e || null; params.s = n.s || null; params.p = n.p > 1 ? n.p : null; params.z = n.z !== 100 ? n.z : null; params.q = n.q || null;
+    params.e = n.e || null; params.s = n.s || null; params.p = n.p > 1 ? n.p : null; params.z = n.z !== 100 ? n.z : null; params.q = n.q || null; params.l = n.l || null;
     Object.entries(n.f).forEach(([k, v]) => { if (v != null) params['f-' + k] = v; });
     CW.route.go({ path: 'browse', params }, { replace: !push });
   }
@@ -160,12 +160,12 @@
       const root = sec.querySelector('.bw');
       let qt = 0;
       root.querySelector('.bw-q').addEventListener('input', ev => { clearTimeout(qt); qt = setTimeout(() => go({ q: ev.target.value.trim(), p: 1 }, false), 350); });
-      root.querySelector('.bw-s').addEventListener('change', ev => go({ s: ev.target.value === defSort.key ? '' : ev.target.value, p: 1 }));
+      root.querySelector('.bw-s').addEventListener('change', ev => go({ s: ev.target.value === defSort.key ? '' : ev.target.value, p: 1, l: '' }));
       root.querySelectorAll('.bw-f').forEach(s => s.addEventListener('change', () => { const f = Object.assign({}, ST.f); if (s.value === '__all') delete f[s.dataset.f]; else f[s.dataset.f] = s.value; go({ f, p: 1 }); }));
       root.querySelector('.bw-pg').addEventListener('click', ev => { const b = ev.target.closest('button[data-p]'); if (b && !b.disabled) { go({ p: +b.dataset.p }); root.scrollIntoView({ block: 'start' }); } });
       root.querySelector('.bw-pg').addEventListener('change', ev => { if (ev.target.matches('.cwt-psize')) go({ z: +ev.target.value, p: 1 }); });
-      root.querySelector('.bw-count').addEventListener('click', ev => { if (ev.target.closest('.cwt-clear')) go({ f: {}, q: '', p: 1 }); });
-      root.querySelector('.bw-az').addEventListener('click', ev => { const b = ev.target.closest('button[data-l]'); if (b && root._alpha) root._alpha(b.dataset.l); });
+      root.querySelector('.bw-count').addEventListener('click', ev => { if (ev.target.closest('.cwt-clear')) go({ f: {}, q: '', l: '', p: 1 }); });
+      root.querySelector('.bw-az').addEventListener('click', ev => { const b = ev.target.closest('button[data-l]'); if (b) go({ l: b.dataset.l, p: 1 }); });
       const cols = columns(e, m), ci = c => m.cols.indexOf(c);
       TB = CW.table.mount(root.querySelector('.bw-tw'), { id: 'bw-' + e, bar: false, paged: false, url: false, columns: cols, rows: [], loading: true, noun: [m.label.toLowerCase(), m.label.toLowerCase()], label: m.label,
         empty: 'Nothing matches these filters.', emptyAll: 'Nothing matches these filters.', onRow: r => openRow(e, m, r, ci) });
@@ -182,9 +182,19 @@
     const client = !!ST.q || F.length > 1 || (F.length === 1 && (sort !== defSort || (fv && fv.pages <= 10)));
     try {
       if (!F.length && !ST.q) {
-        total = m.total; const P = Math.max(1, Math.ceil(total / z)); ST.p = Math.min(ST.p, P);
-        rows = await range(e, sort.path, (ST.p - 1) * z, Math.min(total, ST.p * z));
-        if (sort.alpha) alphaFirst = 'server';
+        let a0 = 0, a1 = m.total;
+        if (sort.alpha) {
+          alphaFirst = 'server';
+          if (ST.l && ST.l in sort.alpha) {
+            /* letter filter: rows from the first entry of this letter up to the first entry of the next one */
+            const ni = m.cols.indexOf('name');
+            const offOf = async L => { const p100 = sort.alpha[L]; const pr = await J(pageUrl(e, sort.path, p100)); const k = pr.rows.findIndex(r => letter(r[ni]) === L); return (p100 - 1) * 100 + (k < 0 ? pr.rows.length : k); };
+            const LS = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter(L => L in sort.alpha), j = LS.indexOf(ST.l);
+            a0 = await offOf(ST.l); if (j < LS.length - 1) a1 = await offOf(LS[j + 1]);
+          }
+        }
+        total = a1 - a0; const P = Math.max(1, Math.ceil(total / z)); ST.p = Math.min(ST.p, P);
+        rows = await range(e, sort.path, a0 + (ST.p - 1) * z, a0 + Math.min(total, ST.p * z));
       } else if (!client && fv) {
         total = fv.n; const P = Math.max(1, Math.ceil(total / z)); ST.p = Math.min(ST.p, P);
         rows = await range(e, fv.path, (ST.p - 1) * z, Math.min(total, ST.p * z));
@@ -199,9 +209,9 @@
         const strCols = m.cols.map((c, i) => [c, i]).filter(([c]) => !['id', 'sh', 'dt', 'der', 'lat', 'lon'].includes(c)).map(x => x[1]);
         all_ = all_.filter(r => tests.every(([f, v]) => f(r, v)) && (!qs.length || (() => { const s = strCols.map(i => r[i] ?? '').join(' ').toLowerCase() + ' ' + stN(r[m.cols.indexOf('state')] || '').toLowerCase(); return qs.every(q => s.includes(q)); })()));
         if (!base.sorted) { const sc = SORTC[sort.key], i = sc ? m.cols.indexOf(sc[0]) : -1; if (i >= 0) all_.sort((a, b) => { const x = a[i], y = b[i]; if (x === y) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * sc[1]; }); }
+        if (sort.key === 'name') { const ni = m.cols.indexOf('name'); alphaFirst = {}; all_.forEach((r, i) => { const L = letter(r[ni]); if (!(L in alphaFirst)) alphaFirst[L] = i; }); if (ST.l) all_ = all_.filter(r => letter(r[ni]) === ST.l); }
         total = all_.length; const P = Math.max(1, Math.ceil(total / z)); ST.p = Math.min(ST.p, P);
         rows = all_.slice((ST.p - 1) * z, ST.p * z);
-        if (sort.key === 'name') { const ni = m.cols.indexOf('name'); alphaFirst = {}; all_.forEach((r, i) => { const L = letter(r[ni]); if (!(L in alphaFirst)) alphaFirst[L] = i; }); }
       }
     } catch (err) {
       if (t !== tok) return;
@@ -218,16 +228,10 @@
     let have = null;
     if (alphaFirst === 'server') { have = {}; Object.entries(sort.alpha).forEach(([L, p]) => { have[L] = p; }); }
     else if (alphaFirst) have = alphaFirst;
-    az.hidden = !have || P < 2;
-    if (have && P > 1) {
-      const ni = m.cols.indexOf('name'), cur = rows.length ? letter(rows[0][ni]) : '';
-      az.innerHTML = '<span class="cwt-az-l">Jump to</span>' + letters.map(L => L in have ? `<button type="button" data-l="${L}"${L === cur ? ' aria-current="true"' : ''}>${L}</button>` : `<span aria-hidden="true">${L}</span>`).join('');
-      root._alpha = async L => {
-        let off;
-        if (alphaFirst === 'server') { const p100 = have[L]; const pr = await J(pageUrl(e, sort.path, p100)); const k = pr.rows.findIndex(r => letter(r[ni]) === L); off = (p100 - 1) * 100 + Math.max(0, k); }
-        else off = have[L];
-        go({ p: Math.floor(off / z) + 1 });
-      };
+    az.hidden = !have || (P < 2 && !ST.l);
+    if (!az.hidden) {
+      const cur = ST.l || '';
+      az.innerHTML = `<span class="cwt-az-l">Show</span><button type="button" data-l=""${!cur ? ' aria-current="true"' : ''} class="cwt-az-all">All</button>` + letters.map(L => L in have ? `<button type="button" data-l="${L}"${L === cur ? ' aria-current="true"' : ''} title="${L === '#' ? 'Numbers and other' : 'Only entries starting with ' + L}">${L}</button>` : `<span class="cwt-az-off" aria-hidden="true">${L}</span>`).join('');
     }
   }
   const letter = v => { const ch = String(v == null ? '' : v).replace(/^[^A-Za-z0-9]+/, '').charAt(0).toUpperCase(); return /[A-Z]/.test(ch) ? ch : '#'; };

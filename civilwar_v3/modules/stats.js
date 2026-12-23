@@ -87,7 +87,8 @@
 
   // Vertical stacked monthly bars. rows: [{key:'YYYY-MM', vals:[...]}]
   function mbars(el, rows, series, o) {
-    const W = 560, H = 250, m = { l: 58, r: 10, t: 6, b: 40 };
+    /* narrow screens: draw at the card's real width so tick labels stay at their CSS size instead of shrinking with the viewBox */
+    const cw0 = el.clientWidth || (innerWidth < 600 ? innerWidth - 60 : 560), W = Math.max(300, Math.min(560, Math.round(cw0))), H = W < 560 ? 220 : 250, m = { l: 58, r: 10, t: 6, b: 40 };
     const svg = svgIn(el, W, H, o.title, o.desc);
     const months = rows.map(r => r.key);
     const x = d3.scaleBand().domain(months).range([m.l, W - m.r]).padding(0.1);
@@ -275,7 +276,7 @@
         const box = document.createElement('div'); box.id = `st-cmp-${j}`;
         box.innerHTML = `<h4 id="st-cmp-${j}-t" class="st-h4">${esc(mt[0])}</h4>`;
         out.appendChild(box);
-        const W = 240, H = 130, ml = 8, mb = 22;
+        const W = Math.max(200, Math.min(420, Math.round(box.clientWidth || out.clientWidth || (innerWidth < 600 ? innerWidth - 60 : 240)))), H = 130, ml = 8, mb = 22;
         const svg = svgIn(box, W, H, mt[0], items.map(it => `${it.label}: ${mt[1](it)}`).join('; '));
         const x = d3.scaleBand().domain(items.map(it => it.id)).range([ml, W - 8]).padding(0.25);
         const y = d3.scaleLinear().domain([0, d3.max(items, mt[1]) || 1]).nice().range([H - mb, 14]);
@@ -293,6 +294,8 @@
     }
     mode.onchange = buildSelects;
     buildSelects();
+    /* redraw at the new width when the card changes size (rotation, window resize), so labels never scale with the viewBox */
+    if (window.ResizeObserver) { let lw = 0, rt = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w && Math.abs(w - lw) > 24) { const first = !lw; lw = w; if (!first) { clearTimeout(rt); rt = setTimeout(draw, 120); } } }).observe(out); }
   }
 
   // ---------- tab ----------

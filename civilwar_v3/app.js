@@ -51,7 +51,8 @@ const dstr=t=>new Date(T0+Math.floor(t)*DAY).toLocaleDateString('en-US',{month:'
 const dshort=t=>new Date(T0+Math.floor(t)*DAY).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 const hav=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 7918*Math.asin(Math.sqrt(x))};
 const S={t:d2t('1862-09-17'),playing:false,fade:21,filt:[true,true,true,false],camp:null,cp:true,mv:true,rr:true,rail:false,sure:false,pick:null,chap:'',follow:null};
-const ZOOMS={all:[0,0,975,610]};const ZB={va:[[-80.6,36.5],[-75.9,39.9]],shen:[[-79.5,38.1],[-77.3,39.7]],tn:[[-90.3,34.4],[-81.6,38.9]],msv:[[-93,29.4],[-87.6,37.4]],ga:[[-86.2,30.6],[-76.5,36.4]],trans:[[-97.5,33],[-89.2,40.6]],gulf:[[-97.8,25.6],[-80.5,31.6]],west:[[-124.5,31],[-102,49]]};
+const ZOOMS={all:[0,0,975,610]};const ZB={east:[[-81.8,36.4],[-74.8,41.0]],wt:[[-91.7,30.2],[-82.2,39.3]],tm:[[-106.5,26.0],[-89.6,40.8]],coast:[[-91.2,25.2],[-75.4,36.6]],pac:[[-124.6,31.2],[-103,49]],
+  /* older area keys, kept so shared links still open */ va:[[-80.6,36.5],[-75.9,39.9]],shen:[[-79.5,38.1],[-77.3,39.7]],tn:[[-90.3,34.4],[-81.6,38.9]],msv:[[-93,29.4],[-87.6,37.4]],ga:[[-86.2,30.6],[-76.5,36.4]],trans:[[-97.5,33],[-89.2,40.6]],gulf:[[-97.8,25.6],[-80.5,31.6]],west:[[-124.5,31],[-102,49]]};
 const GROUPC=()=>[COL.r,COL.s,COL.e,COL.inc];
 let EVX={},proj,cv,ctx,W=0,H=0,K=1,DPR=1,VB=[0,0,975,610],VBA=0,NET=null,NETP=null,NADJ,NGRID,RAILC=new Map(),stFeat,COL={},EVM=[],MOVERS=[],HB=null,START=0,END=1,LBOX=[],HITS=[],raf=0,lastTs=0,shownDay=-1,RZ=1;
 const X=p=>(p[0]-VB[0])*K,Y=p=>(p[1]-VB[1])*K;
@@ -82,7 +83,7 @@ function buildMap(){
     const pa=d3.geoPath(proj),Lp=c=>new Path2D(pa({type:'LineString',coordinates:c})||'');NETP={rv:n.rivers.flatMap(r=>r.l).map(Lp),rr:n.rails.map(Lp)};paintNet();draw()}).catch(()=>{});
   new ResizeObserver(size).observe(document.getElementById('mapbox'));new ResizeObserver(drawHist).observe(document.getElementById('hist'));
   $('#play').onclick=()=>play(!S.playing);
-  $('#zoom').onchange=()=>tweenVB(ZOOMS[$('#zoom').value]||ZOOMS.all);
+  $('#zoom').onchange=()=>{const v=$('#zoom').value||'all';$('#zoom').value=v;tweenVB(ZOOMS[v]||ZOOMS.all)};
   $('#chap').onchange=()=>{S.chap=$('#chap').value;update()};
   [0,1,2,3].forEach(g=>$('#f'+g).onchange=()=>{S.filt[g]=$('#f'+g).checked;drawHist();update()});
   $('#gcp').onchange=()=>{S.cp=$('#gcp').checked;draw()};
@@ -101,7 +102,7 @@ function buildMap(){
   update();
 }
 function size(force){const r=document.getElementById('mapbox').getBoundingClientRect();if(!r.width||!cv)return;const dpr=devicePixelRatio||1,cw=Math.round(r.width*dpr),ch=Math.round(r.height*dpr);DPR=dpr;W=r.width;H=r.height;K=W/VB[2];if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;force=true}if(force)paintNet();draw()}
-function setVB(v){VB=v.slice();document.getElementById('base').setAttribute('viewBox',VB.join(' '));K=W?W/VB[2]:K;paintNet();draw()}
+function setVB(v){VB=v.slice();if(!VBA){const z=document.getElementById('zoom');if(z&&z.value&&ZOOMS[z.value]&&!ZOOMS[z.value].every((x,i)=>Math.abs(x-VB[i])<.5))z.value=''}document.getElementById('base').setAttribute('viewBox',VB.join(' '));K=W?W/VB[2]:K;paintNet();draw()}
 /* during a tween only the main canvas redraws; the rail canvas and SVG base move by a compositor-only transform */
 function setView(v,from,K0){VB=v.slice();K=W/VB[2];const s=K/K0,tx=(from[0]-VB[0])*K,ty=(from[1]-VB[1])*K,tf=`translate(${tx}px,${ty}px) scale(${s})`;for(const id of['ncv','base']){const el=document.getElementById(id);el.style.transformOrigin='0 0';el.style.transform=tf}draw()}
 function clearViewTf(){for(const id of['ncv','base']){const el=document.getElementById(id);if(el)el.style.transform=''}}
@@ -156,7 +157,7 @@ function drawMoves(t){ctx.lineCap='round';ctx.lineJoin='round';const n={inf:0,ca
   ctx.globalAlpha=1;mvLegend(n,nlive)}
 function moveNote(m,t){const s=m.s;let k=-1;for(let i=0;i<s.length;i++){if(s[i][0]<=t)k=i;else break}if(k<0)return'';const a=s[k],b=s[k+1],la=LO(a[6]);
   if(t<=a[1]||!b)return`At ${la?la[0]:''}${la&&la[1]?', '+la[1]:''} · ${dshort(a[0])}${a[1]>a[0]?' – '+dshort(a[1]):''}`;const lb=LO(b[6]);return`${la?la[0]:''} → ${lb?lb[0]:''}, arriving ${dshort(b[0])}`}
-function mvLegend(n,tot){const sq=`<i style="background:${COL.u};border-radius:1px"></i>`,tri=`<i style="background:none;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid ${COL.u};border-radius:0"></i>`,ci=`<i style="background:${COL.u}"></i>`;
+function mvLegend(n,tot){const sq=`<i style="background:${COL.u};border-radius:var(--r-xs)"></i>`,tri=`<i style="background:none;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid ${COL.u};border-radius:0"></i>`,ci=`<i style="background:${COL.u}"></i>`;
   const htm=(S.mv?`<span>${sq}Infantry (${n.inf.toLocaleString()})</span><span>${tri}Cavalry (${n.cav.toLocaleString()})</span><span>${ci}Artillery (${n.art.toLocaleString()})</span>`:'')+`<span class="full">Each marker is a Union regiment, battery or company at the place its service record puts it on this date, moving between stations; the tail shows the last two weeks. Dyer records the Union side only. Type a regiment's name above to follow it.</span>`;if(htm!==mvLegend.last){mvLegend.last=htm;document.getElementById('mvkey').innerHTML=htm}}
 function lbHit(a,b,c,d){a-=2;b-=2;c+=2;d+=2;return LBOX.some(q=>a<q[2]&&c>q[0]&&b<q[3]&&d>q[1])||EVC.some(h=>h.x+h.r>a&&h.x-h.r<c&&h.y+h.r>b&&h.y-h.r<d)}
 let EVC=[];/* event circles drawn this frame (label obstacles) */

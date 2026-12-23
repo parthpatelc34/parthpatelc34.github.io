@@ -197,7 +197,7 @@ header a{color:var(--accent)}
 /* ---------- consistency layer (area A, visual audit A1-A17) ----------
    Prefixed with html to outrank module rules loaded later. Control heights: --ctl-h-s 28, --ctl-h 32, --tap 44 on touch. */
 html .oob-fo{font:500 var(--fs-s)/1 var(--ff-ui);min-height:var(--ctl-h-s);min-width:var(--ctl-h-s);display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ctl-r)}
-html .oob-tg,html .oob-tg0{flex-basis:24px;width:24px;height:24px;font:500 var(--fs-s)/1 var(--ff-ui);display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ctl-r)}
+html .oob-tg,html .oob-tg0{flex-basis:var(--ctl-h-xs);width:var(--ctl-h-xs);height:var(--ctl-h-xs);font:500 var(--fs-s)/1 var(--ff-ui);display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ctl-r)}
 html .cw-burger{font:500 var(--fs-s)/1 var(--ff-ui);padding:0}
 html .cw-burger-i,html .cw-burger-i::before,html .cw-burger-i::after{border-radius:var(--r-xs)}
 html td button:not([class]),html th button:not([class]){height:var(--ctl-h-s);padding:0 8px;font:500 var(--fs-s)/1 var(--ff-ui);border:1px solid var(--rule-strong);border-radius:var(--ctl-r);background:var(--ctl-bg);color:var(--ink);cursor:pointer}

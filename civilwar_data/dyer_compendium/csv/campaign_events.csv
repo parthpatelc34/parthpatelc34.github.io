@@ -133,6 +133,7 @@ maryland-1862,E80c50c9e38,combat,hint
 maryland-1862,E907fc6bd03,combat,hint
 maryland-1862,E4ce5d125bd,combat,hint
 maryland-1862,Ea0527a169c,combat,hint
+maryland-1862,Eaa0700204a,combat,units+dates
 maryland-1862,E5f582efd92,combat,hint
 maryland-1862,E42556078ac,combat,hint
 maryland-1862,E6efa55a65e,combat,hint
@@ -265,7 +266,7 @@ carolinas-1865,Eafa9af768b,combat,units+dates
 carolinas-1865,E2d936793c9,combat,hint
 carolinas-1865,E7ccfd75773,combat,hint
 carolinas-1865,E84dd7e0e05,combat,hint
-carolinas-1865,E86d6cdb187,combat,units+dates
+carolinas-1865,E2e6548a6f8,combat,hint
 carolinas-1865,Ead223084e1,combat,hint
 carolinas-1865,Eca6d7b3701,combat,hint
 carolinas-1865,E1f1f3a6906,combat,hint
@@ -434,7 +435,6 @@ petersburg-1864,E1b0f3a6193,combat,hint
 lynchburg-1864,E49cbea654d,combat,hint
 petersburg-1864,E5356afbd3a,combat,units+dates
 lynchburg-1864,E7b904371e6,combat,hint
-petersburg-1864,E3efc67e166,combat,hint
 petersburg-1864,Ec7cca80766,combat,hint
 petersburg-1864,E42d9597a8e,combat,units+dates
 petersburg-1864,E51dc22e5fb,combat,units+dates
@@ -1182,6 +1182,7 @@ crook-averell-1864,Eabe02d8693,combat,hint
 carolinas-1865,Eae4e378098,combat,hint
 franklin-nashville-1864,Ec9c65eced2,combat,hint
 franklin-nashville-1864,Ecd9f5eaba2,combat,hint
+atlanta-1864,Eb97758146d,combat,hint
 lyon-springfield-1861,E5c619c5559,combat,hint
 vicksburg-1863,E65045951e9,combat,units+dates
 petersburg-1864,Ef41f38c567,combat,units+dates
@@ -1192,6 +1193,7 @@ petersburg-1864,E86d0326f26,combat,hint
 petersburg-1864,Ecb7be95abb,combat,hint
 petersburg-1864,Ed74352ee35,combat,hint
 petersburg-1864,Efdd8ee9a93,combat,units+dates
+fremont-1861,E35a4109b36,combat,units+dates
 chickamauga-1863,Ee4412753e7,combat,hint
 carolinas-1865,E0627ed9791,combat,hint
 garfield-1861,E1720c6d205,campaign_record,curated
@@ -1258,7 +1260,6 @@ pope-1862,E3d9cfb19bd,combat,hint
 curtis-1862,E81e46b6bdc,operation,hint
 blunt-1862,E74fca31f87,combat,hint
 prairie-grove-1862,E784ce8b8a9,combat,hint
-prairie-grove-1862,E8b1cb579df,combat,units+dates
 carolinas-1865,Ed5859cbc6a,combat,hint
 carolinas-1865,Ed3b2cdecc2,combat,hint
 carolinas-1865,E745ee23c94,operation,hint
@@ -1493,7 +1494,6 @@ pope-1862,E2594f1703d,combat,hint
 bristoe-1863,E0e3ea6e6fe,combat,hint
 bristoe-1863,E6ae061c9d5,combat,hint
 bristoe-1863,Ed26a0c9dbe,combat,units+dates
-fremont-1861,E35a4109b36,combat,units+dates
 franklin-nashville-1864,Ecd2def68db,combat,units+dates
 pope-1862,E18078ff0fb,operation,hint
 carolinas-1865,E23063e081d,combat,hint
@@ -1532,7 +1532,6 @@ smith-oxford-1864,Ed67120214b,combat,hint
 sioux-1862,Ed5e07ae39d,combat,hint
 vicksburg-1863,Ef08e0cbbda,combat,units+dates
 atlanta-1864,E01a95d522d,combat,hint
-island10-1862,Eb84a3f84c7,operation,hint
 island10-1862,E61b51e5ae1,combat,hint
 island10-1862,Ec0b6980264,combat,hint
 island10-1862,E4239d5b408,combat,hint
@@ -1566,6 +1565,7 @@ camden-1864,E475f69066c,combat,hint
 savannah-1864,Ebb8c321425,combat,hint
 mine-run-1863,E1dab4ca67d,combat,hint
 overland-1864,E7e848cdc0b,combat,hint
+petersburg-1864,E03ea577345,combat,hint
 petersburg-1864,Ebaa534f129,combat,hint
 petersburg-1864,E66b2de23df,combat,hint
 petersburg-1864,E2832828dac,combat,hint
@@ -1671,6 +1671,7 @@ petersburg-1864,Ee141bfaa3a,operation,hint
 sheridan-valley-1864,E6476ed657e,combat,hint
 sheridan-valley-1864,E993d531f07,combat,hint
 charleston-1863,E523be3fe7b,combat,hint
+atlanta-1864,E2820599594,combat,hint
 knoxville-1863,Ee377b797da,combat,hint
 pope-1862,Ef001587635,combat,hint
 pope-1862,E945ced5d55,combat,hint
@@ -1701,6 +1702,7 @@ camden-1864,E06ab0a89a3,combat,units+dates
 price-1864,Eb04ccb5f55,operation,units+dates
 garfield-1861,E83d48613a6,operation,units+dates
 sheridan-valley-1864,E1368cf7f55,operation,hint
+mine-run-1863,Ef1a01ffa3b,combat,hint
 knoxville-1863,E1d583b557e,combat,units+dates
 price-1864,Ea92717ef3d,combat,units+dates
 overland-1864,Ec18c1280aa,combat,hint
@@ -1961,6 +1963,7 @@ hood-ops-1864,E46cd675713,combat,units+dates
 teche-1863,E27ba0b8f73,combat,hint
 peninsula-1862,Ed1f6db768d,operation,hint
 peninsula-1862,E898b09102d,combat,hint
+island10-1862,Eb84a3f84c7,operation,hint
 island10-1862,E0cade2a972,combat,hint
 island10-1862,E8dc0a592bc,combat,hint
 island10-1862,Ec872564361,combat,hint
@@ -2189,7 +2192,7 @@ franklin-nashville-1864,Eb1e52ccaa7,combat,hint
 franklin-nashville-1864,E7c4296bde7,combat,hint
 vicksburg-1863,E84211d83e3,combat,units+dates
 vicksburg-1863,E84f807fdd4,combat,hint
-vicksburg-1863,E01de83eac4,operation,hint
+vicksburg-1863,Ed40394d832,operation,units+dates
 vicksburg-1863,E2f8f329f36,combat,units+dates
 petersburg-1864,Ee7017a8e00,combat,units+dates
 petersburg-1864,E1c3b6843a1,combat,units+dates
@@ -2197,6 +2200,7 @@ petersburg-1864,E4a11d22bfd,combat,units+dates
 petersburg-1864,Efbbde2c31c,combat,hint
 bermuda-hundred-1864,Ead7f6bbe92,operation,hint
 bermuda-hundred-1864,E74ae6ca2fe,combat,hint
+overland-1864,Ecb347bc5e6,combat,hint
 petersburg-1864,E797fabcaf9,combat,units+dates
 corinth-1862,Ede97a66748,combat,units+dates
 chickamauga-1863,E786d78d80e,combat,hint
@@ -2215,7 +2219,6 @@ burnside-nc-1862,Efc9de8c8a5,operation,hint
 petersburg-1864,E39efea0461,combat,units+dates
 wilson-kautz-1864,E84691baa12,combat,hint
 bristoe-1863,E2e2ecb3eb1,combat,units+dates
-mine-run-1863,Ef1a01ffa3b,combat,hint
 carolinas-1865,E8cb7ad6789,combat,hint
 price-1864,Eec5ed99315,combat,hint
 tullahoma-1863,E29eefbfed0,combat,hint
@@ -2360,7 +2363,6 @@ chancellorsville-1863,Eb1f0937b7c,combat,units+dates
 dix-peninsula-1863,Ee66f6442dc,combat,hint
 dix-peninsula-1863,E0694005fd8,combat,hint
 carolinas-1865,Ebbddd59d39,operation,hint
-carolinas-1865,E2e6548a6f8,combat,hint
 petersburg-1864,E89f9218059,operation,units+dates
 atlanta-1864,E49416317de,operation,hint
 carolinas-1865,Ed641572c8b,combat,hint
@@ -2669,6 +2671,7 @@ dix-peninsula-1863,E8550bb2856,operation,hint
 petersburg-1864,Ec3be9d3df5,operation,units+dates
 peninsula-1862,Edfecdd26f7,operation,hint
 peninsula-1862,Ec6bc38da49,combat,hint
+vicksburg-1863,E01de83eac4,operation,hint
 vicksburg-1863,E0059989c83,operation,hint
 burnside-etn-1863,E98ed7ae06a,combat,hint
 burnside-etn-1863,Ee7067526c4,combat,hint
@@ -2709,7 +2712,6 @@ atlanta-1864,Ed97bc72094,combat,hint
 atlanta-1864,Ecb0d57dce7,combat,hint
 atlanta-1864,Ea24b9db990,combat,hint
 atlanta-1864,E7b0bcddd1a,combat,hint
-atlanta-1864,E2820599594,combat,hint
 savannah-1864,E873ee5b299,combat,units+dates
 atlanta-1864,E084dd61915,combat,hint
 atlanta-1864,Eb519605d91,combat,hint
@@ -2722,6 +2724,7 @@ atlanta-1864,E72c5af337b,combat,hint
 atlanta-1864,E37d87e3676,combat,hint
 atlanta-1864,E1147235e10,combat,hint
 hood-ops-1864,E8f712a70b0,combat,units+dates
+atlanta-1864,E031d22c3e2,combat,hint
 atlanta-1864,Eb91b81c1f7,operation,hint
 atlanta-1864,E9c46129994,combat,hint
 savannah-1864,Eead81c5125,combat,hint
@@ -2965,7 +2968,6 @@ pope-1862,E12560f7a22,combat,hint
 bristoe-1863,E296c0a2591,combat,hint
 bristoe-1863,E846ce03dad,combat,hint
 bermuda-hundred-1864,Efe4ba1c56e,combat,hint
-overland-1864,Ecb347bc5e6,combat,hint
 bermuda-hundred-1864,E74898ce0dc,operation,hint
 overland-1864,E8d06c9eb5a,movement,hint
 valley-ops-1864,E06a554ce99,combat,hint
@@ -3031,7 +3033,6 @@ gettysburg-1863,E66049ed465,combat,hint
 bermuda-hundred-1864,Edfbb1f2f4b,campaign_record,curated
 charleston-1863,E32bfbaf261,operation,hint
 bermuda-hundred-1864,E682114d961,movement,hint
-petersburg-1864,Ec77ef80761,combat,units+dates
 western-la-spring-1863,E42bf7fc048,operation,units+dates
 valley-ops-1864,E9243c628ad,operation,hint
 petersburg-1864,E7cae6f4d3c,combat,hint
@@ -3335,6 +3336,7 @@ wagner-1863,E9a23d4625d,combat,units+dates
 sheridan-valley-1864,E0d7ebb2ba1,combat,units+dates
 chickamauga-1863,E83e1366c53,operation,units+dates
 atlanta-1864,Eb85867f175,combat,units+dates
+corinth-1862,E218fa092a9,operation,units+dates
 mobile-1865,E2924465dbe,campaign_record,curated
 kentucky-1862,Eb4b765a894,movement,hint
 gettysburg-1863,E32686843a6,operation,hint
@@ -3355,7 +3357,6 @@ petersburg-1864,Ef5d60615fc,combat,hint
 cheat-mountain-1861,Ec621a4ff0a,combat,hint
 chattanooga-ringgold-1863,E5aed5e161a,movement,hint
 chattanooga-siege-1863,Ee5e1e1f4d9,combat,hint
-petersburg-1864,E30f555e7f7,combat,units+dates
 gettysburg-1863,Eef386cd601,operation,hint
 pope-1862,E68891355c3,operation,units+dates
 forrest-1864,E449ee60d5f,operation,hint
@@ -3654,7 +3655,6 @@ petersburg-1864,E31b98b1ef6,movement,hint
 petersburg-1864,E5f8f7fbc66,operation,hint
 peninsula-1862,E84f25b2621,combat,units+dates
 peninsula-1862,E955bdf2c8a,combat,units+dates
-gettysburg-1863,Ecd2fa37288,movement,hint
 bristoe-1863,E7c43346203,combat,units+dates
 western-la-spring-1863,E3e9bdd5dfd,combat,units+dates
 red-river-1864,Edfea256a07,movement,hint
@@ -3669,7 +3669,6 @@ charleston-1863,Ec41b97e20f,combat,hint
 charleston-1863,E395e7d9d02,operation,hint
 red-river-1864,Ed2b5e810ac,movement,hint
 petersburg-1864,E34ea8f4006,movement,hint
-red-river-1864,E694cc72837,combat,units+dates
 red-river-1864,E5508d52428,combat,hint
 appomattox-1865,Edcb7c8ec0c,combat,hint
 pope-1862,E2d9d14a6d9,operation,units+dates
@@ -3746,6 +3745,7 @@ peninsula-1862,Ec278472e1d,operation,hint
 sheridan-valley-1864,Edd43eab3e6,combat,hint
 chancellorsville-1863,Ed59f93f7de,combat,units+dates
 chancellorsville-1863,E7efe0674f7,combat,units+dates
+overland-1864,E5ac70d3d2e,combat,units+dates
 petersburg-1864,E2c42c4300b,combat,units+dates
 savannah-1864,E9d8f0635d5,combat,hint
 peninsula-1862,E67a37dc834,movement,hint
@@ -3819,6 +3819,7 @@ knoxville-1863,Eb8cc10b433,combat,hint
 knoxville-1863,Ee883ed51b2,combat,hint
 atlanta-1864,E53638a2a83,combat,hint
 atlanta-1864,E3a323fdcc0,combat,hint
+atlanta-1864,E96128be81e,combat,units+dates
 burnside-etn-1863,Ef5a7d7cad7,combat,units+dates
 atlanta-1864,E00f4ebda5a,combat,units+dates
 stones-river-1862,E64425bace3,movement,hint
@@ -3855,11 +3856,11 @@ mobile-1865,E26d612c870,movement,units+dates
 overland-1864,E8a5cbc8db9,movement,units+dates
 gettysburg-1863,E9e8b2774b3,operation,units+dates
 lyon-springfield-1861,E96d758d031,combat,hint
+atlanta-1864,E2dd26e1da3,combat,units+dates
 peninsula-1862,E645c6349d2,combat,hint
 peninsula-1862,E3ba92dc454,combat,hint
 seven-days-1862,E1ed076641f,combat,units+dates
 charleston-1863,E032b0b78b3,combat,hint
-petersburg-1864,E10ca688648,combat,units+dates
 petersburg-1864,E149881d0ad,operation,units+dates
 burnside-nc-1862,Ee47dda315e,operation,hint
 bermuda-hundred-1864,Ed8d0a94f1a,combat,hint

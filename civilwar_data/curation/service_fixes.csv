@@ -2140,3 +2140,13 @@ bf8ef510a3ac,date_start,1862-09-04,"1st Bn MSM Cav (Krekel's) organized Mar 1862
 b683f22abfff,date_start,1862-09-04,"1st Bn MSM Cav (Krekel's) organized Mar 1862, broken up Nov 11 1862 (DYER3 p865-866); Part III row dated a year late; DYER2 p703 'Sept. 4 Skirmish, Prairie Chapel MISSOURI--1st Battalion State Militia Cavalry'"
 08b8804c458b,date_start,1862-10-16,"1st Bn MSM Cav (Krekel's) organized Mar 1862, broken up Nov 11 1862 (DYER3 p865-866); Part III row dated a year late; DYER2 p704 'Oct. 16 Affair, Portland MISSOURI--1st Battalion State Militia Cavalry'; event Eb6d648bb32 is 1862-10-16"
 f4d4a9f393a2,location_ids,L890ac3cbac,"Mt. Sterling, Ky. (DYER3 p794); was Lb2b8f342eb (VA)"
+2457f0657610,event_id,,spot 80: 6th Maine Battery (DYER3 p632) 'Culpeper October 12-13' is not the Oct. 11 skirmish near Culpeper (DYER2 p998 troop list names no Maine battery); no Oct. 12-13 event exists
+f1443b811103,event_id,,spot 80: 4th Maine Battery (DYER3 p630) 'Culpeper October 12-13' is not the Oct. 11 skirmish near Culpeper (DYER2 p998 troop list names no Maine battery)
+ff0b649e1647,location_ids,Le69fddac88,"spot 136: DYER3 p259 'Actions with Morgan ... at Elizabethtown, Ky., December 27. Regiment captured and paroled December 28.'"
+600a2a7ab372,location_ids,L509b081085,"spot 42: DYER3 p889 'Expedition from Greenville February 23-25, 1862 (Co. B). Mingo Creek, near St. Francisville, February 24' - St. Francisville belongs to the separate Mingo Creek item"
+b140e7d058b4-2,date_start,1864-09-05,"spot 132: DYER3 p924 'Mustered out by Companies. Company B September 5, Company K September 5, ... Company D November 23, 1864'"
+b140e7d058b4-2,date_end,1864-11-23,"spot 132: as above, last company (D) November 23, 1864"
+80c135ee2b42,location_ids,Led08b1fa1d,spot 180: DYER3 p867 item reads 'Battle of Charlot October 25.' only; Marmiton River not named
+00f406f18cf4,date_start,1861-10-25,"spot 143: DYER3 p922 'Organized at St. Joseph, Mo., for six months October 25, 1861. Scout and guard duty in Northwest Missouri till February, 1862.'"
+7807e5e20d0b,location_ids,Lc6425b954d,spot 183: DYER3 p1156 'Siege of Suffolk raised May 4.' - 'Suffolk raised' is not a place
+a70426807aac,location_ids,Lf35527dae1,spot 198: DYER3 p1983 'Reconnaissance to Charlestown October 16-17.' names no Harper's Ferry

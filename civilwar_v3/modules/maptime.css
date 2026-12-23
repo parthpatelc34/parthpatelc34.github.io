@@ -51,7 +51,7 @@
 /* ---------- on-map legend card ---------- */
 .mt-legend{position:absolute;left:10px;bottom:10px;z-index:4;max-width:min(360px,calc(100% - 20px));background:var(--paper-2);border:var(--float-border);border-radius:var(--r-md);box-shadow:var(--sh-1);font:500 var(--fs-s)/var(--lh-ui) var(--ff-ui);color:var(--ink-2)}
 .mt-lg-h{display:flex;align-items:center}
-.mt-lg-t,.mt-lg-help{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:0;background:none;color:var(--ink);font:600 var(--fs-s) var(--ff-ui);cursor:pointer;border-radius:var(--r-md)}
+.mt-lg-t,.mt-lg-help{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:0;background:none;color:var(--ink);font:600 var(--fs-s) var(--ff-ui);cursor:pointer;border-radius:var(--ctl-r)}
 .mt-lg-t{flex:1}.mt-legend:not(.open) .mt-lg-t{flex:0 0 auto}.mt-lg-t .mt-ic:last-child{margin-left:auto;transition:transform var(--dur-2) var(--ease-out);transform:rotate(180deg)}
 .mt-legend.open .mt-lg-t .mt-ic:last-child{transform:none}
 .mt-lg-help{color:var(--ink-2);padding:0 8px}.mt-lg-help:hover,.mt-lg-t:hover{color:var(--ink);background:var(--paper-3)}
@@ -107,7 +107,7 @@
 .mt-n{font-weight:500;color:var(--ink-3);font-variant-numeric:lining-nums}
 .mt-camps li:nth-child(n+6){display:none}
 .mt-camps.all li{display:block}
-.mt-more{border:0;background:none;padding:4px 0;color:var(--accent);font:500 var(--fs-s) var(--ff-ui);cursor:pointer}
+.mt-more{display:inline-flex;align-items:center;height:var(--ctl-h-xs);border:0;background:none;padding:0;border-radius:var(--ctl-r);color:var(--accent);font:500 var(--fs-s) var(--ff-ui);cursor:pointer}
 .mt-more:hover{text-decoration:underline}
 .mt-week .mt-cite{display:none}
 .mt-week li .mt-mute{display:block;font:500 var(--fs-xs)/1.4 var(--ff-ui);color:var(--ink-2);font-variant-numeric:lining-nums}

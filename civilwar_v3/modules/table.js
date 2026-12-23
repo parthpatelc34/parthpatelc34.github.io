@@ -80,6 +80,10 @@
     /* hidden select keeps the page in the URL (router: <selectId>=value) */
     const pgSel = urlPg ? Object.assign(document.createElement('select'), { id: 'pg-' + id, hidden: true, tabIndex: -1, className: 'cwt-pgsel' }) : null;
     if (pgSel) { pgSel.setAttribute('aria-hidden', 'true'); root.appendChild(pgSel); }
+    /* A–Z letter filter, kept in the hash as az-<id> (same mechanism as the page select) */
+    const AZ = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+    const azSel = urlPg ? Object.assign(document.createElement('select'), { id: 'az-' + id, hidden: true, tabIndex: -1, className: 'cwt-pgsel', innerHTML: '<option value=""></option>' + AZ.map(L => `<option>${L}</option>`).join('') }) : null;
+    if (azSel) { azSel.setAttribute('aria-hidden', 'true'); root.appendChild(azSel); }
 
     const $ = s => root.querySelector(s);
     const inp = $('.cwt-search input'), sortSel = $('.cwt-sortsel'), fbtn = $('.cwt-fbtn'), fbox = $('.cwt-filters');
@@ -168,6 +172,7 @@
       sels.forEach(s => { if (s.value) { s.value = ''; s.dispatchEvent(new Event('change', { bubbles: true })); } });
       st.q = ''; st.fv = {}; st.page = 1; compute(); paint(true);
     }
+    function setLetter(L) { st.letter = L || ''; st.page = 1; compute(); paint(true); }
     function compute() {
       const qs = st.q.split(/\s+/).filter(Boolean), af = activeFilters(), rows = st.rows;
       let idx = [];
@@ -177,6 +182,12 @@
         let ok = true;
         for (const f of af) if (!(f.test ? f.test(r, st.fv[f.key]) : String(r[f.key]) === st.fv[f.key])) { ok = false; break; }
         if (ok) idx.push(i);
+      }
+      const ac = paged && !compact ? alphaCol() : null;
+      st.have = {}; st.preN = idx.length;
+      if (ac) {
+        for (const i of idx) st.have[letterOf(ac.value(rows[i]))] = 1;
+        if (st.letter) idx = idx.filter(i => letterOf(ac.value(rows[i])) === st.letter);
       }
       st.view = applySort(idx);
       st.active = -1;
@@ -287,14 +298,12 @@
       pgEl.hidden = !n || (P === 1 && (compact || (st.size !== 0 && n <= 25)));
       if (!pgEl.hidden) pgEl.innerHTML = CW.table.pagerHtml({ page: st.page, pages: P, total: n, size: st.size, sizes: compact ? null : SIZES, noun: o.noun });
       /* A–Z jump on name sorts */
-      const ac = !compact && n > (st.size || 1e9) ? alphaCol() : null;
+      const ac = !compact && (st.letter || (st.preN || n) > (st.size || 1e9)) ? alphaCol() : null;
       az.hidden = !ac;
+      if (azSel) azSel.value = st.letter || '';
       if (ac) {
-        const first = {}, desc = st.sort[0].d < 0;
-        for (let i = 0; i < n; i++) { const L = letterOf(ac.value(st.rows[st.view[i]])); if (!(L in first)) first[L] = i; }
-        st.alpha = first;
-        const letters = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'], cur = letterOf(ac.value(st.rows[st.view[pageSpan()[0]]]));
-        az.innerHTML = `<span class="cwt-az-l">Jump to</span>` + (desc ? letters.slice().reverse() : letters).map(L => L in first ? `<button type="button" data-l="${L}"${L === cur ? ' aria-current="true"' : ''} title="${L === '#' ? 'Numbers and other' : L}">${L}</button>` : `<span aria-hidden="true">${L}</span>`).join('');
+        const desc = st.sort[0].d < 0, cur = st.letter || '';
+        az.innerHTML = `<span class="cwt-az-l">Show</span><button type="button" data-l=""${!cur ? ' aria-current="true"' : ''} class="cwt-az-all">All</button>` + (desc ? AZ.slice().reverse() : AZ).map(L => L in st.have ? `<button type="button" data-l="${L}"${L === cur ? ' aria-current="true"' : ''} title="${L === '#' ? 'Numbers and other' : 'Only entries starting with ' + L}">${L}</button>` : `<span class="cwt-az-off" aria-hidden="true">${L}</span>`).join('');
       }
     }
     function goPage(p, opts = {}) {
@@ -314,11 +323,12 @@
       pgEl.addEventListener('click', ev => { const b = ev.target.closest('button[data-p]'); if (b && !b.disabled) goPage(+b.dataset.p); });
       pgEl.addEventListener('change', ev => { if (ev.target.matches('.cwt-psize')) setSize(+ev.target.value); });
       az.addEventListener('click', ev => {
-        const b = ev.target.closest('button[data-l]'); if (!b || !st.alpha) return;
-        const i = st.alpha[b.dataset.l]; if (i == null) return;
-        goPage(Math.floor(i / (st.size || 1e9)) + 1, { force: true });
-        setTimeout(() => { setActive(i); }, 0);
+        const b = ev.target.closest('button[data-l]'); if (!b) return;
+        setLetter(b.dataset.l);
+        if (azSel && CW.route && CW.route.set) CW.route.set({ [azSel.id]: st.letter || null, ['pg-' + id]: null }, { push: true });
+        const nb = az.querySelector(`button[data-l="${st.letter}"]`); if (nb) nb.focus({ preventScroll: true });
       });
+      if (azSel) azSel.addEventListener('change', () => { if ((azSel.value || '') !== (st.letter || '')) setLetter(azSel.value); });
     }
     if (pgSel) pgSel.addEventListener('change', () => { const p = +pgSel.value || 1; if (p !== st.page) goPage(p, { fromUrl: true, keep: true }); });
     function windowRows(force) {
