@@ -77,6 +77,8 @@ Order of operations
       MD/VA/PA borders allowed), as classify.py now also does.
  Round 8: event_fixes field union_units_raw; participant_fixes.csv (event_id,unit_id,field,value: drop / event_id) and
  attachment_fixes.csv (unit_id,command_path_raw,date_from,date_to,field,value: drop / any column), applied last (R8).
+ Round 12: participant_adds.csv (event_id,unit_id,role,reason): adds an (event, unit) link named only in the Part II troop
+ list (union_units_raw); role -> detachment, basis curated_add; after merges and participant_fixes; existing links untouched (R12).
  Round 4 (see PIPELINE.md 5d): event_fixes field 'locations'; vessel_merges.csv, opp_merges.csv, naval_fixes.csv (B5);
     canonical state suffix per state + state token anywhere in stateless names (C4); 'X Fort' -> 'Fort X', Reconnoissance/Sumpter
     (D1, before the D2 merge); DYER2-only and troop-list service rows fold into the DYER3 row whatever the detachment (D3a);
@@ -2454,6 +2456,22 @@ for fx in CR('participant_fixes') or []:
     else:
         for p in rs: p['event_id'] = y
     log('R8.participant_fix.event_id')
+# participant_adds.csv  event_id,unit_id,role,reason   (round 12) adds an (event, unit) link the Part II troop list
+#   (events.union_units_raw) names but no unit_service row backs. Applied after every merge and after participant_fixes; ids are
+#   followed through event merges / unit merges. role = the detachment text ('' = whole unit). basis 'curated_add', side from the
+#   unit, sources = the event's DYER2 pages. Idempotent: an existing link is left alone (logged as already present).
+UID_LIVE = {u['unit_id']: u for u in T['units']}
+PXA = {(p['event_id'], p['unit_id']) for p in T['event_participants']}
+for fx in CR('participant_adds') or []:
+    eid = eres((fx.get('event_id') or '').strip(), persist=False)
+    u0 = (fx.get('unit_id') or '').strip(); uid_ = umap.get(u0, u0)
+    if eid not in EV or uid_ not in UID_LIVE:
+        log('R12.participant_add.bad_id'); sample('R12.participant_add.bad_id', [fx.get('event_id'), u0]); continue
+    if (eid, uid_) in PXA: log('R12.participant_add.already_present'); continue
+    p = {c: '' for c in HEAD['event_participants']}
+    p.update(event_id=eid, unit_id=uid_, side=UID_LIVE[uid_].get('side', ''), detachment=(fx.get('role') or '').strip(),
+             basis='curated_add', sources=';'.join(s for s in split(EV[eid].get('sources')) if s.startswith('DYER2')))
+    T['event_participants'].append(p); PXA.add((eid, uid_)); log('R12.participant_add.added')
 UA_FIX_COLS = [c for c in (HEAD.get('unit_attachments') or []) if c not in ('unit_id', 'sources', 'chunk')]
 for fx in CR('attachment_fixes') or []:
     k = {c: (fx.get(c) or '').strip() for c in ('unit_id', 'command_path_raw', 'date_from', 'date_to')}

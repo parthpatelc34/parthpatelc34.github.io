@@ -18,17 +18,22 @@ KEYS = {'record_splits': ['local_id'], 'event_merges': ['event_id'], 'event_fixe
         'participant_fixes': ['event_id', 'unit_id', 'field'], 'attachment_fixes': ['unit_id', 'command_path_raw', 'date_from', 'date_to', 'field'],
         'person_fixes': ['person_id', 'field'], 'person_splits': ['person_id', 'match'], 'vessel_fixes': ['vessel_id', 'field'],
         'commander_fixes': ['person_id', 'command_id', 'date_from', 'date_to', 'field'],
-        'station_pins': ['location_id', 'unit_id']}
+        'station_pins': ['location_id', 'unit_id'], 'participant_adds': ['event_id', 'unit_id']}
+# round 12: a location_fixes 'coords' row (applied last, independent of state/merge/rename/drop) keeps its own slot, so one
+# location can carry both a state fix and a coords fix; a later coords row still overrides an earlier coords row.
+def rkey(kind, key, x):
+    k = tuple(x.get(c, '') for c in key)
+    return k + ('coords',) if kind == 'location_fixes' and x.get('action') == 'coords' else k
 for kind, key in KEYS.items():
     files = sorted(glob.glob(os.path.join(RD, kind + '*.csv')))
     if not files: continue
     p = os.path.join(WK, 'curation', kind + '.csv'); old = list(csv.DictReader(open(p))) if os.path.exists(p) else []
-    hdr = list(old[0].keys()) if old else None; seen = {tuple(o.get(c, '') for c in key): i for i, o in enumerate(old)}; n = 0
+    hdr = list(old[0].keys()) if old else None; seen = {rkey(kind, key, o): i for i, o in enumerate(old)}; n = 0
     for f in files:
         for x in csv.DictReader(open(f)):
             x = {k: v for k, v in x.items() if k is not None}
             if json.dumps(x, sort_keys=True) in bad: continue
-            k = tuple(x.get(c, '') for c in key)
+            k = rkey(kind, key, x)
             if k in seen: old[seen[k]] = x   # a later round's decision overrides an earlier one
             else: seen[k] = len(old); old.append(x)
             n += 1; hdr = hdr or list(x.keys())
