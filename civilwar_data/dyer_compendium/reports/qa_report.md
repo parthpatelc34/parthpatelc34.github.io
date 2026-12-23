@@ -4,21 +4,21 @@
 
 | table | rows |
 |---|---|
-| campaign_events | 4,658 |
-| campaign_units | 13,701 |
+| campaign_events | 4,664 |
+| campaign_units | 13,703 |
 | campaigns | 117 |
-| citations | 256,191 |
+| citations | 256,222 |
 | command_commanders | 10,475 |
 | command_troops | 14,825 |
 | commands | 4,565 |
 | conflicts | 26,521 |
 | crosswalk | 169,015 |
 | dropped_events | 283 |
-| event_participants | 73,330 |
-| events | 14,916 |
+| event_participants | 73,382 |
+| events | 14,928 |
 | issues | 4,269 |
-| locations | 12,052 |
-| loss_records | 4,923 |
+| locations | 12,051 |
+| loss_records | 4,926 |
 | movements | 17,400 |
 | naval_events | 222 |
 | opposing_forces | 390 |
@@ -26,7 +26,7 @@
 | sources | 3 |
 | statistics | 10,428 |
 | unit_attachments | 40,245 |
-| unit_service | 115,156 |
+| unit_service | 115,219 |
 | units | 4,170 |
 | vessels | 308 |
 
@@ -57,19 +57,19 @@
 
 | child.column | parent | non-empty | missing | unlinked (empty) |
 |---|---|---|---|---|
-| event_participants.event_id | events | 73,330 | 0 | 0 |
-| event_participants.unit_id | units | 73,330 | 0 | 0 |
-| unit_service.unit_id | units | 115,156 | 0 | 0 |
-| unit_service.event_id | events | 74,405 | 0 | 40,751 |
+| event_participants.event_id | events | 73,382 | 0 | 0 |
+| event_participants.unit_id | units | 73,382 | 0 | 0 |
+| unit_service.unit_id | units | 115,219 | 0 | 0 |
+| unit_service.event_id | events | 74,468 | 0 | 40,751 |
 | unit_attachments.unit_id | units | 40,245 | 0 | 0 |
 | command_commanders.command_id | commands | 9,616 | 0 | 859 |
 | command_commanders.person_id | persons | 10,424 | 0 | 51 |
 | command_troops.command_id | commands | 14,825 | 0 | 0 |
 | command_troops.unit_id | units | 14,822 | 0 | 3 |
-| loss_records.event_id | events | 2,069 | 0 | 2,854 |
-| loss_records.unit_id | units | 2,746 | 0 | 2,177 |
-| events.locations | locations | 22,819 | 0 | |
-| unit_service.location_ids | locations | 123,584 | 0 | |
+| loss_records.event_id | events | 2,072 | 0 | 2,854 |
+| loss_records.unit_id | units | 2,746 | 0 | 2,180 |
+| events.locations | locations | 22,850 | 0 | |
+| unit_service.location_ids | locations | 123,572 | 0 | |
 
 ## Cross-check: Part I (regimental index) vs Part III (regimental histories), corps by unit-month
 
@@ -78,32 +78,30 @@
 
 ## Cross-check: Part II (chronology, troops engaged) vs Part III (regimental service), unit-event links
 
-- links: 73,330; supported by Part II: 52,425; by Part III: 61,450; by both: 40,621
-- events found in both Part II and Part III: 7,522 of 14,916
+- links: 73,382; supported by Part II: 52,430; by Part III: 61,468; by both: 40,592
+- events found in both Part II and Part III: 7,519 of 14,928
 
 ## Geocoding
 
 - nominatim: 5,186
 - not_found: 3,724
-- no_state: 2,940
-- pending: 202
-- events with ≥1 geocoded location: 10,956 of 14,916
+- no_state: 2,941
+- pending: 200
+- events with ≥1 geocoded location: 10,960 of 14,928
 
 ## Event classes and campaigns
 
-- combat: 10,971 · operation: 3,237 · movement: 521 · administrative: 107 · campaign: 80
+- combat: 10,976 · operation: 3,243 · movement: 522 · administrative: 107 · campaign: 80
 - dropped as not events (fragments, unit names, OCR junk): 283 (dropped_events.csv)
-- campaigns: 117; combat events assigned to a campaign: 3,859 of 10,971
-- events classified by keyword rule only (new or re-merged ids awaiting agent review): 47
+- campaigns: 117; combat events assigned to a campaign: 3,862 of 10,976
+- events classified by keyword rule only (new or re-merged ids awaiting agent review): 52
 
 ## Independent spot check against the page text
 
 - 240 random records (service entries, events, assignments, unit-event links, commanders), checked by agents that did not extract them
-- correct 222 (92.5%) · minor error 14 (5.8%) · wrong 4 (1.7%) · not found 0
-  - wrong: event — Part II date April 7 only (not to Apr 10); troops are 4th Del, 2d Mass Cav det, 6th NY Cav det, 169th Pa; 101st/103rd Pa, 3d/5th/8th Mass militia etc. not supported
-  - wrong: participation — Cited text belongs to 1st New York Veteran Cavalry, not 1st New York Cavalry
-  - wrong: event — The page's columns are misaligned. Nov. 20, 1863 is the action at Paint Rock, not Pond Springs. The index lists no Pond Springs event on Nov. 20, 1863; the Pond Springs action was May 27, 1864.
-  - wrong: unit_service — garbled OCR merge; Kelly's Ford was Nov 7, 1863; May 4-June 12 belongs to Rapidan campaign
+- correct 219 (91.2%) · minor error 19 (7.9%) · wrong 2 (0.8%) · not found 0
+  - wrong: attachment — Cited page gives 1 Brig., 3 Div., 21 Corps, not the Left Wing of the 14th Corps. The page records a transfer (Nov 1862 from 11 Brig. 5 Div. 2 Corps Ohio, to Jan 1863), not an attachment over that span
+  - wrong: event — The 5/36/60/101 losses belong to the Buzzard's Roost Gap combat of Oct. 13-14. The Block House skirmish lists no losses. The claim also merges in the Gap's unit entry.
 - The two unit-merge errors found here (Potomac Home Brigade, New Orleans regiments) were fixed in resolve.py before this build.
 
 ## Known limitations
@@ -115,4 +113,4 @@
 
 ## ID stability vs previous build
 
-- canonical ids that changed (merged into or split from another record): 8,394 — see id_changes.csv
+- canonical ids that changed (merged into or split from another record): 81 — see id_changes.csv
