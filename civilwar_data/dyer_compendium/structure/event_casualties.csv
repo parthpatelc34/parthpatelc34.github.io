@@ -350,7 +350,6 @@ E2b4b9f56ad,USA,event_total,,790,3594,647,5031,False,loss_records:event_losses,D
 E2b5b343568,USA,event_total,,,2,,2,False,loss_records:event_losses,DYER2:p362;DYER2:p9
 E2b6559e539,USA,event_total,,1,1,,2,False,loss_records:event_losses,DYER2:p30;DYER2:p725
 E2b8cc0119d,USA,event_total,,20,100,,120,False,loss_records:event_losses,DYER2:p1029;DYER2:p46
-E2ba954cacb,USA,event_total,,95,348,4000,4443,False,loss_records:event_losses,DYER2:p43;DYER2:p988
 E2bc9dcff2a,USA,event_total,,2,14,,16,False,loss_records:event_losses,DYER2:p19;DYER2:p566
 E2c179dca78,USA,event_total,,,,,50,False,loss_records:event_losses,DYER2:p1055;DYER2:p48
 E2c37a76c6a,USA,event_total,,1,4,,5,False,loss_records:event_losses,DYER2:p10;DYER2:p394
@@ -542,7 +541,6 @@ E4770061e8c,USA,event_total,,,8,,8,False,loss_records:event_losses,DYER2:p13;DYE
 E47c92c089a,USA,event_total,,2,6,,8,False,loss_records:event_losses,DYER2:p31;DYER2:p747
 E47cb573133,USA,event_total,,,,39,39,False,loss_records:event_losses,DYER2:p363;DYER2:p9
 E47f0629324,USA,event_total,,1,1,1,3,False,events,DYER2:p201;DYER2:p202;DYER2:p205;DYER2:p236;DYER2:p237;DYER2:p793;DYER2:p797;DYER2:p834;DYER3:p268;DYER3:p295;DYER3:p345;DYER3:p347;DYER3:p370;DYER3:p426;DYER3:p430;DYER3:p449
-E48377f882e,USA,event_total,,177,1134,556,1867,False,loss_records:event_losses,DYER2:p1072;DYER2:p49
 E483acf5b3c,USA,event_total,,,1,,1,False,loss_records:event_losses,DYER2:p29;DYER2:p710
 E4846cbfc83,USA,event_total,,118,450,22,590,False,loss_records:event_losses,DYER2:p40;DYER2:p945
 E4850380c96,USA,event_total,,7,31,25,63,False,loss_records:event_losses,DYER2:p37;DYER2:p857
@@ -719,6 +717,7 @@ E5bc06b40e2,USA,event_total,,12,2,,14,False,loss_records:event_losses,DYER2:p11
 E5bd3b241bf,USA,event_total,,5,9,25,39,False,loss_records:event_losses,DYER2:p24;DYER2:p654
 E5bea73116b,USA,event_total,,,,,30,False,loss_records:event_losses,DYER2:p1067;DYER2:p49
 E5bf021e8b5,USA,event_total,,1,2,4,7,False,loss_records:event_losses,DYER2:p17;DYER2:p526
+E5c38b7671b,USA,event_total,,95,348,4000,4443,False,loss_records:event_losses,DYER2:p43;DYER2:p988
 E5c4da874f8,USA,event_total,,,,3,3,False,events,DYER2:p536;DYER2:p566;DYER2:p66;DYER3:p81
 E5c57fb2286,USA,event_total,,4,10,,14,False,loss_records:event_losses,DYER2:p17;DYER2:p526
 E5c66400f9e,USA,event_total,,1,2,,3,False,loss_records:event_losses,DYER2:p27
@@ -742,6 +741,7 @@ E5f3442417d,USA,event_total,,2,1,,3,False,loss_records:event_losses,DYER2:p35;DY
 E5f36d587d0,USA,event_total,,3,11,,14,False,loss_records:event_losses,DYER2:p14;DYER2:p453
 E5f3c9200ee,USA,event_total,,2,10,,12,False,loss_records:event_losses,DYER2:p1106;DYER2:p51
 E5f582efd92,USA,event_total,,1,15,3,19,False,loss_records:event_losses,DYER2:p21;DYER2:p581;DYER2:p589
+E5fb1b02355,USA,event_total,,177,1134,556,1867,False,loss_records:event_losses,DYER2:p1072;DYER2:p49
 E604de476e3,USA,event_total,,,,12,12,False,loss_records:event_losses,DYER2:p51
 E60618ffbf7,USA,event_total,,6,5,94,105,False,loss_records:event_losses,DYER2:p1110;DYER2:p51
 E60786466cf,USA,event_total,,4,,,4,False,loss_records:event_losses,DYER2:p16;DYER2:p501
@@ -1548,7 +1548,7 @@ Ec29d7eff6c,USA,event_total,,3,2,,5,False,loss_records:event_losses,DYER2:p11;DY
 Ec29da31342,USA,event_total,,2,,,2,False,loss_records:event_losses,DYER2:p38;DYER2:p865
 Ec2c4917cfd,USA,event_total,,1,3,8,12,False,loss_records:event_losses,DYER2:p1051;DYER2:p48
 Ec2d5112d21,USA,event_total,,4,4,60,68,False,loss_records:event_losses,DYER2:p27
-Ec2e4c7bed8,USA,event_total,,71,161,131,363,False,loss_records:event_losses,DYER2:p1103;DYER2:p50
+Ec2e4c7bed8,USA,event_total,,71,161,131,363,False,loss_records:event_losses,DYER2:p1103;DYER2:p21;DYER2:p50;DYER2:p581;DYER2:p585;DYER2:p586;DYER2:p590;DYER2:p591
 Ec2efed4a6e,USA,event_total,,1,4,,5,False,loss_records:event_losses,DYER2:p1007
 Ec308d9f1a1,USA,event_total,,13,7,,20,False,loss_records:event_losses,DYER2:p11;DYER2:p405
 Ec33c702a15,USA,event_total,,10,63,41,114,False,loss_records:event_losses,DYER2:p22;DYER2:p627

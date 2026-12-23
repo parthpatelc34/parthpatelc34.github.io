@@ -193,3 +193,33 @@ header a{color:var(--accent)}
   .seg>button::after,.seg>a::after,.sheet,.scrim,.tip,.btn,.chip{transition:none}
 }
 @media (pointer:coarse){.btn,.select,.input{min-height:var(--tap)}.chip{height:32px}.btn-icon{width:var(--tap)}}
+
+/* ---------- consistency layer (area A, visual audit A1-A17) ----------
+   Prefixed with html to outrank module rules loaded later. Control heights: --ctl-h-s 28, --ctl-h 32, --tap 44 on touch. */
+html .oob-fo{font:500 var(--fs-s)/1 var(--ff-ui);min-height:var(--ctl-h-s);min-width:var(--ctl-h-s);display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ctl-r)}
+html .oob-tg,html .oob-tg0{flex-basis:24px;width:24px;height:24px;font:500 var(--fs-s)/1 var(--ff-ui);display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ctl-r)}
+html .cw-burger{font:500 var(--fs-s)/1 var(--ff-ui);padding:0}
+html .cw-burger-i,html .cw-burger-i::before,html .cw-burger-i::after{border-radius:var(--r-xs)}
+html td button:not([class]),html th button:not([class]){height:var(--ctl-h-s);padding:0 8px;font:500 var(--fs-s)/1 var(--ff-ui);border:1px solid var(--rule-strong);border-radius:var(--ctl-r);background:var(--ctl-bg);color:var(--ink);cursor:pointer}
+html td button:not([class]):hover{background:var(--paper-3);border-color:var(--ink-3)}
+html .pl-theme,html .cw-top .pl-hbtn{width:var(--ctl-h);min-width:var(--ctl-h);height:var(--ctl-h)}
+html .srch-i,html .bw-q,html .fw-in,html .fw-panel:not(#cw-x) .fw-row .fw-in{height:var(--ctl-h);border-radius:var(--ctl-r)}
+html .cwt-chip,html .cwt-fbtn{height:var(--ctl-h);border-radius:var(--ctl-r);border-color:var(--rule-strong)}
+html .cwt-chip select{height:calc(var(--ctl-h) - 2px)}
+html .cwt-dens{border-radius:var(--ctl-r)}
+html .cwt-pg-b,html .cwt-pg-n{min-width:var(--ctl-h);height:var(--ctl-h);border-radius:var(--ctl-r)}
+html .cwt-az button{border-radius:var(--ctl-r)}
+html select.cwt-psize,html .cwt-psize select{height:var(--ctl-h)}
+html .mt-metric select{height:var(--ctl-h)}
+html .mt-pre{height:var(--ctl-h-s);border-radius:var(--ctl-r)}
+html .hm-h1{font-size:var(--fs-hero)}
+html #v-map .mt-bar .bigdate{font-size:var(--fs-2xl)}
+html .cwt-search .cwt-ic{width:16px;height:16px}
+html .cwt-ic{width:14px;height:14px}
+html #v-map .mt-cal .mt-ic{width:16px;height:16px}
+@media (pointer:coarse){
+  html .pl-theme,html .cw-top .pl-hbtn{width:var(--tap);min-width:var(--tap);height:var(--tap)}
+  html .srch-i,html .bw-q,html .fw-in,html .cwt-chip,html .cwt-fbtn,html select.cwt-psize,html .cwt-psize select,html .cwt-pg-b,html .cwt-pg-n{height:var(--tap);min-height:var(--tap)}
+  html .oob-tg,html .oob-tg0,html .oob-fo{min-width:var(--tap);min-height:var(--tap)}
+}
+@media (max-width:720px){html #v-map .mt-bar .bigdate{font-size:var(--fs-xl)}}

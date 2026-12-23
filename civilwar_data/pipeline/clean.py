@@ -2613,6 +2613,7 @@ VERB = r'(?:mustered|discharged|disbanded|consolidated|transferred|moved|marched
 VERB2 = r'(?:mustered out|discharged|thence)\b'
 BND = re.compile(r'\.\s+(?=[A-Z(])|;\s+|,\s+(?:and\s+)?(?=' + VERB + r')|\s+and\s+(?=' + VERB2 + r')')
 ABBR = re.compile(r'(?:\b[A-Z]|\b(?:Co|Cos|Ft|Mt|St|Gen|Col|Capt|Lieut|Lt|Maj|Brig|Va|Md|Ky|Ga|Ala|Ark|Tenn|Miss|Mo|Kan|Ind|Ill|Pa|Del|Fla|La|Tex|Ter|Hts|Jct|Sta|No|Vols|Inf|Cav|Arty|Regt|Bn|Sergt|Corp|Pvt|Mass|Conn|Mich|Wis|Minn|Neb|Ia|Cal|Ore|Colo|Dak|Ariz|N\.?\s?[CYJHM]|S\.?\s?C|W\.?\s?Va|D\.?\s?C|Jan|Feb|Aug|Sept|Oct|Nov|Dec|Ft|Dept|Div|Dist|Mil|Pt|Is|Isl|Bks|Ry|Brig|R\.\s?R|Ry|vs|viz|etc))$')
+STNEXT = re.compile(r'(?:Ala|Ark|Cal|Colo|Conn|Del|Fla|Ga|Ill|Ills|Ind|Ia|Kan|Kans|Ky|La|Md|Mass|Me|Mich|Minn|Miss|Mo|Neb|Nev|Ohio|Ore|Pa|Tenn|Tex|Va|Vt|Wis|Ter|Dak|Ariz|N\.\s?[CYJHM]|S\.\s?C|W\.\s?Va|D\.\s?C|R\.\s?I)\b\.?|[a-z]')   # round 22: an OCR '.' after a place ('Jacksonville. Fla.') is no sentence end
 def _spans(text):
     """yield (start,end) of clauses at top paren level"""
     cuts = []; depth = 0
@@ -2620,6 +2621,7 @@ def _spans(text):
         pre = text[:m.start()]
         if pre.count('(') != pre.count(')'): continue
         if text[m.start()] == '.' and ABBR.search(pre): continue
+        if text[m.start()] == '.' and STNEXT.match(text[m.end():]): continue
         cuts.append(m)
     out = []; s = 0
     for m in cuts:
@@ -2822,6 +2824,401 @@ for e in T['events']:
         if nv != v and _nk(nv.replace(';', ' ')) != _nk(v.replace(';', ' ')):
             e[rf_] = e.get(rf_) or v; e[f_] = nv; log(f'P.events.{f_}.rows_deduped')
             sample(f'P.events.{f_}.rows_deduped', [e['event_id'], v[:300], nv[:300]], 15)
+
+# round 22 (S): one unit_service row whose text holds several dated events ("Moved to Savannah, Ga., June 1, thence to
+# Georgetown, S.C., June 15.") becomes one row per event. Conservative rules:
+#  - a cut is made only right after a date expression (month + day / month + year, optional range and year) at top paren level,
+#    and only before: ', thence' / '; thence', '; ', '. <Capital>', ', [and] <event verb>' (moved, march, duty, mustered out,
+#    discharged, embarked, ...) or ', [and] to <Place>' (a move chain). Never before a month name (date ranges and 'May 19 and
+#    22' stay one event), and never before 'Co.'/'Company'/'"A"' (company lists are left to companies.py).
+#  - both sides must keep a content word (a DYER2 'Dec. 26-Jan. 2, '64. Scout ...' line is not cut) and every part must carry its
+#    own date, or a 'till'/'until' date (a 'duty there till X' part starts where the previous part ends).
+#  - skipped: rows whose text starts with a date, '(' or a company word, rows whose text another row of the unit shares (step P
+#    owns those), and rows whose parsed dates do not reproduce the row's own date_start.
+# The first part keeps row_id; part k>1 gets row_id + '-s<k>'. Years run forward/backward from the part matching the row's
+# date_start (rollover when the month goes back). text_raw keeps the whole original sentence. service_type comes from the
+# part's leading verb (the original's when none is recognised; 'thence'/'to' parts take the previous part's move type).
+# location_ids: an original id is kept on the parts that name it; places named after to/at/near/from/via that no original id
+# covers are looked up by name (+ state when written) and added only when exactly one location matches. event_id/event_name
+# stay on the part that names the event (first part when none does). A 'there' in a later part becomes the previous part's place.
+_SMON = r'(?:Jan(?:uary|y)?|Feb(?:ruary|y)?|Mar(?:ch)?|Mch|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)'
+_SYR = r"(?:18\d\d|'\d\d)"
+_SDATE = re.compile(r'\b(' + _SMON + r')\.?(?:\s+(\d{1,2})(?:st|d|nd|rd|th)?)?(?:\s*-\s*(?:(' + _SMON + r')\.?\s+)?(\d{1,2}))?(?:,?\s+(' + _SYR + r'))?(?![\w-])')
+_SVERB = (r"(?i:moved|move|movement|return|returned|marched|march|duty|(?:there\s+)?mustered|reenlisted|re-enlisted|discharged|embarked|sailed|ordered|returned|arrived|reached|left|"
+          r"garrison|consolidated|transferred|reorganized|relieved|stationed|veteranized|re-enlisted|on\s+veteran\s+furlough|then|"
+          r"(?:provost|garrison|guard|picket|post|outpost|patrol|railroad|fatigue|scout|escort)(?:\s+(?:and\s+)?[a-z]+)?\s+duty)\b")
+_SBND = re.compile(r'(?:,?\s+(?=thence\b)|;\s+(?=thence\b))|;\s+|\.\s+(?=[A-Z])|,\s+(?:and\s+)?(?=' + _SVERB + r')|\s+and\s+(?=' + _SVERB + r')|,\s+(?:and\s+)?(?=to\s+[A-Z])|\s+and\s+(?=to\s+[A-Z])|,?\s+and\s+(?=at\s+[A-Z])|,\s+(?=At\s+[A-Z])')
+_SDEND = re.compile(r'(?:\b' + _SMON + r'\.?(?:(?:\s+\d{1,2})(?:\s*-\s*(?:' + _SMON + r'\.?\s+)?\d{1,2})?(?:,?\s+' + _SYR + r')?|,?\s+' + _SYR + r'))\.?$')   # a day or a year: a bare month does not end a clause
+_SCO = re.compile(r'''^\W*(?:Co\.|Cos\.|Co's|Company|Companies|"[A-M]"|Detachment|Battery|Batteries|Section)''')
+_SCONT = re.compile(r'\b[a-z]{3,}\b|\b[A-Z][a-z]{2,}\b')
+_ST = {'ala': 'AL', 'ark': 'AR', 'cal': 'CA', 'colo': 'CO', 'conn': 'CT', 'del': 'DE', 'dc': 'DC', 'fla': 'FL', 'ga': 'GA', 'ill': 'IL', 'ind': 'IN',
+       'ia': 'IA', 'iowa': 'IA', 'kan': 'KS', 'kans': 'KS', 'ky': 'KY', 'la': 'LA', 'me': 'ME', 'md': 'MD', 'mass': 'MA', 'mich': 'MI', 'minn': 'MN',
+       'miss': 'MS', 'mo': 'MO', 'neb': 'NE', 'nc': 'NC', 'nh': 'NH', 'nj': 'NJ', 'ny': 'NY', 'ohio': 'OH', 'pa': 'PA', 'ri': 'RI', 'sc': 'SC',
+       'tenn': 'TN', 'tex': 'TX', 'vt': 'VT', 'va': 'VA', 'wva': 'WV', 'wis': 'WI', 'dak': 'DT', 'ore': 'OR', 'nm': 'NM', 'ter': ''}
+_STYPE = [(r'moved|move|movement|return(?:ed)?|embarked|sailed|ordered|returned|arrived|reached|left|then', 'moved'), (r'marched|march', 'march'),
+          (r'(?:provost|guard|picket|post|outpost|patrol|railroad|fatigue|scout|escort)(?:\s+(?:and\s+)?[a-z]+)?\s+duty', 'duty'), (r'duty|stationed', 'duty'), (r'mustered\s+out', 'mustered_out'), (r'discharged', 'discharged'), (r'mustered\s+in|organized', 'mustered'),
+          (r'garrison', 'garrison'), (r'(?:regiment\s+)?re-?enlisted', 'veteranized'), (r'assigned|attached', 'attachment_note'), (r'consolidated', 'consolidated'), (r'veteranized|re-enlisted', 'veteranized'), (r'on\s+veteran\s+furlough|furlough', 'furlough'),
+          (r'expedition', 'expedition'), (r'battles?', 'battle'), (r'skirmish(?:es)?', 'skirmish'), (r'actions?', 'action'), (r'engagements?', 'engagement'),
+          (r'siege', 'siege'), (r'assaults?', 'assault'), (r'operations', 'operations'), (r'campaign', 'campaign'), (r'pursuit', 'pursuit'),
+          (r'reconnaissance', 'reconnaissance'), (r'scout', 'scout'), (r'raid', 'raid'), (r'occupation', 'occupation'), (r'demonstrations?', 'demonstration'),
+          (r'capture', 'capture'), (r'surrender', 'surrender'), (r'affair', 'affair'), (r'guard', 'guard'), (r'picket', 'picket'), (r'review', 'review')]
+_LOCBY = collections.defaultdict(list); _LOCNM = collections.defaultdict(list)
+for l in T.get('locations', []):
+    _LOCNM[l['name'].lower()].append(l)
+    for v in {l['name']} | {re.sub(r',.*', '', x).strip() for x in split(l.get('variants'))}:
+        if v and re.fullmatch(r"[A-Z][\w'. ]+", v) and not re.match(r'(?:Duty|At|Advance|Moved|Reorganized)\b', v): _LOCBY[v.lower()].append(l)
+_LBYID = {l['location_id']: l for l in T.get('locations', [])}
+def _syr(y): return int(y) if y and y[0] == '1' else (1800 + int(y[1:])) if y else None
+def _sdates(c):
+    """date expressions in clause c outside a leading 'till': list of (match, kind) kind in start/till"""
+    out = []
+    for m in _SDATE.finditer(c):
+        till = re.search(r'\b(?:till|until|to)\s*$', c[:m.start()])   # 'to <date>' is an end date (after a start it closes the range)
+        if not m.group(2) and not m.group(5) and not re.search(r'\b(?:till|until)\s*$', c[:m.start()]): continue   # a bare month name ('May') is a date only after till/until
+        if m.group(1) == 'May' and not m.group(2) and not m.group(5) and not till: continue
+        out.append((m, 'till' if till else 'start'))
+    return out
+def _scuts(text):
+    cuts = []
+    for m in _SBND.finditer(text):
+        pre = text[:m.start()]
+        if pre.count('(') != pre.count(')') or pre.count('"') % 2: continue
+        if text[m.start()] == '.' and STNEXT.match(text[m.end():]): continue
+        if not _SDEND.search(pre.rstrip(',')): continue
+        if re.match(r'\s*(?:(?:to|till|until|and)\s+)?' + _SMON + r'\b', text[m.end():]): continue
+        if _SCO.match(text[m.end():]) or re.match(r'(?:Att|Attached|Art|Assigned|Assd)\b', text[m.end():]): continue
+        cuts.append(m)
+    sp = []; s = 0
+    for m in cuts: sp.append((s, m.start() + (1 if text[m.start()] == '.' else 0))); s = m.end()
+    sp.append((s, len(text)))
+    return sp
+def _stype(c, prev, orig):
+    w = re.sub(r'^\W+', '', c)
+    w = re.sub(r'^thence\s+(?!to\b)', '', w, flags=re.I)
+    if re.match(r'to\b', w, re.I) and prev and prev not in ('mustered_out', 'discharged', 'mustered', 'organizing', 'duty', 'garrison', 'consolidated', 'attachment_note'): return prev   # '..., and to X' goes on with the same action
+    if re.match(r'(?:thence|to)\b', w, re.I): return prev if prev in ('moved', 'march') else 'moved'
+    if re.match(r'(?i:at)\s+[A-Z]', w) and prev: return prev if prev in ('duty', 'garrison', 'guard') else 'duty'
+    for p, t in _STYPE:
+        if re.match(r'(?:(?:Regiment|Battalion|Battery|Veterans|again|and|there)\s+)?' + p + r'\b', w, re.I): return t
+    return orig
+def _splace(c):
+    """places named after to/at/near/from/via in clause c: list of (name, state or '')"""
+    out = []
+    for m in re.finditer(r"\b(?i:to|at|near|from|via)\s+((?:[A-Z][\w']*\.?)(?:\s+(?!" + _SMON + r"\b)(?:[A-Z][\w']*\.?))*)(?:,\s+([A-Z][a-z]{0,4}\.(?:\s?[A-Z][a-z]{0,3}\.)?|Ohio|Iowa))?", c):
+        nm = re.sub(r'\.$', '', m.group(1)).strip()
+        if re.match(_SMON + r'\b', nm) or re.fullmatch(r'(?:Fort|Camp|Station|Point|Landing|Headquarters|Island|River|Creek|Gen|General|Col|Army|Department|Dept|District|Dist|The|State|Regiment|Division|Corps|Brigade|Hospital|Post|Harbor|Bay|City|Mouth)', nm): continue
+        st = _ST.get(re.sub(r'[^a-z]', '', (m.group(2) or '').lower()), '') if m.group(2) else ''
+        out.append((nm, st))
+    return out
+SPLIT_WHY = collections.Counter(); SPLIT_PAT = collections.Counter()
+# round 22 (S0): an extraction line break after a place ('Moved to Jacksonville.' / 'Fla., February 6-8, and duty there till
+# March.') left a row that starts with a state abbreviation. When the unit's previous row (seq - 1, same chunk) is undated and ends
+# in a capitalised word + '.', the two are joined ('Moved to Jacksonville, Fla., February 6-8, and duty there till March.') on the
+# dated row and the undated piece is folded into it. When a neighbouring row already ends with the fragment, the fragment is dropped.
+_FRAG = re.compile(r'^(?:Ala|Ark|Fla|Ga|Ill|Ills|Ind|Ky|La|Md|Miss|Mo|Tenn|Tex|Va|Kan|Ohio|Pa|N\.\s?C|S\.\s?C|W\.\s?Va|D\.\s?C)\.?,\s')
+_byseq = {(x['unit_id'], x['chunk'], x['seq']): x for x in T['unit_service']}
+_gone = set()
+for x in T['unit_service']:
+    if not _FRAG.match(x['text'] or '') or id(x) in _gone: continue
+    try: sq_ = int(x['seq'])
+    except ValueError: continue
+    pv_ = _byseq.get((x['unit_id'], x['chunk'], str(sq_ - 1))); nx_ = _byseq.get((x['unit_id'], x['chunk'], str(sq_ + 1)))
+    if any(q is not None and q['date_start'] == x['date_start'] and ntext(q['text']).endswith(ntext(x['text'])) for q in (pv_, nx_)):
+        _gone.add(id(x)); log('S0.unit_service.fragment_dropped_dup'); continue
+    if pv_ is not None and not pv_['date_start'] and re.search(r"[A-Z][\w']*\.$", pv_['text'] or '') and id(pv_) not in _gone:
+        x['text_raw'] = x.get('text_raw') or x['text']
+        x['text'] = pv_['text'][:-1] + ', ' + x['text']
+        x['sources'] = srcjoin(x['sources'], pv_['sources']); x['location_ids'] = ujoin(pv_['location_ids'], x['location_ids'])
+        if not x['event_id'] and pv_['event_id']: x['event_id'], x['event_name'] = pv_['event_id'], pv_['event_name']
+        x['service_type'] = _stype(x['text'], None, pv_['service_type'] or x['service_type'])
+        _gone.add(id(pv_)); log('S0.unit_service.fragment_joined'); sample('S0.unit_service.fragment_joined', [x['row_id'], x['text']])
+    else: log('S0.unit_service.fragment_left')
+T['unit_service'] = [x for x in T['unit_service'] if id(x) not in _gone]
+def _split_row(x, oids_=None):
+        t_ = x['text'] or ''
+        if t_.count(' ') < 4 or len(_SDATE.findall(t_)) < 2: return None
+        if re.match(r'\W*' + _SMON + r'\b', t_) or t_.lstrip().startswith('(') or _SCO.match(t_): SPLIT_WHY['skip_lead'] += 1; return None
+        if re.search(r'''\b(?:Co\.|Cos\.|Co's|Company|Companies|Sections?)(?!\w)|as follows''', t_): SPLIT_WHY['skip_company_text'] += 1; return None
+        sp = _scuts(t_)
+        if len(sp) < 2: return None
+        # merge clauses lacking content or a date into the previous one (cut back out of the sentence, separator kept)
+        psp = []
+        for a, b in sp:
+            c = t_[a:b]; ds = _sdates(c)
+            body = _SDATE.sub('', c)
+            if psp and (not ds or not _SCONT.search(re.sub(r'\b(?:and|thence|till|until|to)\b', '', body))): psp[-1] = (psp[-1][0], b); continue
+            psp.append((a, b))
+        parts = [t_[a:b] for a, b in psp]
+        if len(parts) < 2: SPLIT_WHY['merged_back_to_one'] += 1; return None
+        if not _SCONT.search(_SDATE.sub('', parts[0])): SPLIT_WHY['first_no_content'] += 1; return None
+        # dates: (month, day|None, explicit year|None) for start and end of each part
+        info = []
+        for c in parts:
+            ds = _sdates(c); st = [m for m, k in ds if k == 'start']; tl = [m for m, k in ds if k == 'till']
+            s = st[0] if st else None
+            e = tl[-1] if tl else (st[-1] if len(st) > 1 else None)
+            def tup(m, endpart=False):
+                if m is None: return None
+                if endpart and m.group(4): return (_mnum(m.group(3) or m.group(1)), int(m.group(4)), _syr(m.group(5)))
+                return (_mnum(m.group(1)), int(m.group(2)) if m.group(2) else None, _syr(m.group(5)) if not m.group(4) or m.group(3) is None else None)
+            S = tup(s); E = tup(e, True) if e is not None else (tup(s, True) if s is not None and s.group(4) else None)
+            if s is not None and s.group(4) and not s.group(5) is None and e is None: S = (S[0], S[1], _syr(s.group(5)))
+            info.append([S, E, s, (tl or [None])[-1]])
+        if info[0][0] is None: SPLIT_WHY['first_part_undated'] += 1; return None
+        ods = x['date_start'] or ''
+        if len(ods) < 7 and info[0][0][2]: ods = f'{info[0][0][2]:04d}-{info[0][0][0]:02d}'   # undated row: the first part's own year
+        if len(ods) < 7: SPLIT_WHY['row_undated'] += 1; return None
+        oy, om = int(ods[:4]), int(ods[5:7]); od = int(ods[8:10]) if len(ods) >= 10 else None
+        anc = next((i for i, (S, E, s, tl) in enumerate(info) if S and S[0] == om and (S[1] is None or od is None or S[1] == od)), None)
+        if anc is None: SPLIT_WHY['date_start_not_reproduced'] += 1; return None
+        # assign years
+        seq_ = []   # flattened (part, slot) month/day/year
+        for i, (S, E, s, tl) in enumerate(info):
+            seq_.append([i, 0, S]); seq_.append([i, 1, E])
+        yrs = {}
+        ai = 2 * anc
+        def setyr(k, y): yrs[k] = y
+        setyr(ai, info[anc][0][2] or oy)
+        if info[anc][0][2] and info[anc][0][2] != oy: SPLIT_WHY['date_start_year_conflict'] += 1; return None
+        # start years run from part to part (rollover when the month goes back; a battle list's overlapping ranges do not roll
+        # over); a part's end year runs from its own start; a 'till'-only part carries the chain on from its end
+        def _ey(E, rm, ry): return E[2] or (ry + (1 if E[0] < rm else 0))
+        lm, ly = info[anc][0][0], yrs[ai]
+        if info[anc][1] is not None: yrs[ai + 1] = _ey(info[anc][1], lm, ly)
+        for i in range(anc + 1, len(info)):
+            S, E = info[i][0], info[i][1]
+            if S is not None:
+                y = S[2] or (ly + (1 if S[0] < lm else 0)); yrs[2 * i] = y; lm, ly = S[0], y
+                if E is not None: yrs[2 * i + 1] = _ey(E, S[0], y)
+            elif E is not None:
+                yrs[2 * i + 1] = _ey(E, lm, ly); lm, ly = E[0], yrs[2 * i + 1]
+        nm2, ny2 = info[anc][0][0], yrs[ai]
+        for i in range(anc - 1, -1, -1):
+            S, E = info[i][0], info[i][1]
+            if S is None:
+                if E is not None: yrs[2 * i + 1] = E[2] or (ny2 - (1 if E[0] > nm2 else 0)); nm2, ny2 = E[0], yrs[2 * i + 1]
+                continue
+            y = S[2] or (ny2 - (1 if S[0] > nm2 else 0)); yrs[2 * i] = y; nm2, ny2 = S[0], y
+            if E is not None: yrs[2 * i + 1] = _ey(E, S[0], y)
+        def ds_(k):
+            v = seq_[k][2]
+            if v is None or k not in yrs: return '', ''
+            return (f'{yrs[k]:04d}-{v[0]:02d}-{v[1]:02d}', 'day') if v[1] else (f'{yrs[k]:04d}-{v[0]:02d}', 'month')
+        dated = []
+        ok = True
+        for i in range(len(parts)):
+            s0, p0 = ds_(2 * i); e0, _ = ds_(2 * i + 1)
+            if not s0:   # 'duty there till X': starts where the previous part ends
+                pe = dated[-1][1] or dated[-1][0]; s0, p0 = pe, 'day' if len(pe) == 10 else 'month'
+            if e0 and e0 < s0: e0 = ''
+            if dated and s0 < dated[-1][0]: ok = False
+            dated.append((s0, e0 if e0 != s0 else '', p0))
+        for i in range(1, len(parts)):   # an explicit year in a later part may not fall before the previous part's start
+            if any(_syr(m.group(5)) < int((dated[i - 1][1] or dated[i - 1][0])[:4]) for m in _SDATE.finditer(parts[i]) if m.group(5)): ok = False
+        if not ok: SPLIT_WHY['dates_go_backwards'] += 1; return None
+        if any(not re.fullmatch(r'18[56]\d-\d\d(?:-\d\d)?', d[0]) for d in dated): SPLIT_WHY['bad_date'] += 1; return None
+        # texts
+        texts = []; prevplace = None
+        for i, c in enumerate(parts):
+            c2 = c
+            own = re.search(r"\b(?i:to|at)\s+[A-Z]", c2[:c2.find('there')]) if 'there' in c2 else None
+            if i and prevplace and not own and len(re.findall(r'\bthere\b', c2)) == 1:
+                c2 = re.sub(r'(?:,\s*|\s)\bthere\b', lambda m: ' at ' + prevplace, c2, count=1)
+                if prevplace.endswith('.') and ',' in prevplace: c2 = re.sub(re.escape('at ' + prevplace) + r'(?=\s+(?:till|until|to|from|and)\b)', lambda m: m.group(0) + ',', c2)
+                log('S.unit_service.split_there_replaced')
+            pl = list(re.finditer(r"\b(?i:to|at|of)\s+((?:[A-Z][\w']*\.?)(?:\s+(?!" + _SMON + r"\b)[A-Z][\w']*\.?)*(?:,\s+[A-Z][a-z]{0,4}\.(?:\s?[A-Z][a-z]{0,3}\.)?)?)(?=,?\s+(?:" + _SMON + r'|till|until|and|$))', c2))
+            prevplace = pl[-1].group(1).rstrip(',') if pl else None
+            if prevplace and re.sub(r',.*', '', prevplace).rstrip('.').lower() not in _LOCBY: prevplace = None
+            texts.append(re.sub(r'\.\.$', '.', tidy(c2)))
+        pat = 'thence' if re.search(r'\bthence\b', t_) else 'mustered_out+discharged' if re.search(r'mustered out', t_, re.I) and re.search(r'discharged', t_, re.I) else \
+              'and_duty_till' if re.search(r'\bduty\b', t_) and re.search(r'\b(?:till|until)\b', t_) else 'semicolon' if ';' in t_ else \
+              'sentences' if re.search(r'\.\s+[A-Z]', t_) else 'and_to_chain' if re.search(r',\s+(?:and\s+)?to\s+[A-Z]', t_) else 'and_verb'
+        # locations / events / types
+        oids = oids_ if oids_ is not None else split(x['location_ids']); new_rows = []; prev_t = None
+        for i, (c, tx, (s0, e0, p0)) in enumerate(zip(parts, texts, dated)):
+            y = dict(x)
+            if i: y['row_id'] = x['row_id'] + f'-s{i + 1}'
+            pl_ = _splace(tx)
+            # a trailing state covers every place of a list ('to Covington, Durhamsville and Fort Randolph, Tenn.')
+            for lm_ in re.finditer(r"\b(?i:to|at|near|from|via)\s+((?:[A-Z][\w'.]*\s?)+(?:(?:,\s+|,?\s+and\s+)(?:[A-Z][\w'.]*\s?)+)+),\s+([A-Z][a-z]{0,4}\.?(?:\s?[A-Z][a-z]{0,3}\.)?)(?=[\s,.;]|$)", tx):
+                st_ = _ST.get(re.sub(r'[^a-z]', '', lm_.group(2).lower()), '')
+                if not st_: continue
+                for nm_ in re.split(r',\s+|,?\s+and\s+', lm_.group(1)):
+                    nm_ = nm_.strip().rstrip('.')
+                    if nm_ and not re.match(_SMON + r'\b', nm_): pl_ = [q for q in pl_ if q[0] != nm_] + [(nm_, st_)]
+            ids = []; stated_ = {nm.lower(): st for nm, st in pl_ if st}
+            # state context for unstated names: states written in this part, else in the whole sentence, else the row's own places
+            ctx_ = [set(stated_.values()), {st for _, st in _splace(t_) if st}, {_LBYID[q]['state'] for q in oids if q in _LBYID and _LBYID[q]['state']}]
+            for lid in oids:
+                l = _LBYID.get(lid)
+                if l and l['state'] and stated_.get(l['name'].lower(), l['state']) != l['state']: log('S.unit_service.split_location_state_mismatch_dropped'); continue
+                if l and any(re.search(r'(?<!\w)' + re.escape(v) + r'(?!\w)', tx) for v in {l['name']} | {re.sub(r',.*', '', z).strip() for z in split(l.get('variants'))} if len(v) > 2):
+                    ids.append(lid)
+            for nm, st in pl_:
+                if any(nm.lower() in (_LBYID[q]['name'].lower(),) for q in ids if q in _LBYID): continue
+                cand = []
+                for pool_ in (_LOCNM, _LOCBY):   # the exact name first, a variant spelling only when no name matches
+                    cand = pool_.get(nm.lower(), [])
+                    if st: cand = [l for l in cand if l['state'] == st]
+                    elif len({l['state'] for l in cand if l['state']}) == 1: cand = [l for l in cand if l['state']]   # 'X' + 'X, ST' copies
+                    elif len({l['state'] for l in cand}) > 1:
+                        for cs_ in ctx_:
+                            c2_ = [l for l in cand if l['state'] in cs_]
+                            if c2_: cand = c2_; log('S.unit_service.split_location_state_from_context'); break
+                    if cand: break
+                cand = list({l['location_id']: l for l in cand}.values())
+                if len(cand) == 1: ids.append(cand[0]['location_id']); log('S.unit_service.split_location_looked_up')
+            if not ids and i:   # a list item named only by place ('Malvern Hill July 1.'): look the whole name up
+                head = re.sub(r'^(?:Battles?|Actions?|Engagements?|Skirmish(?:es)?|Affairs?)\s+(?:of|at|on|near)\s+', '', _SDATE.split(tx)[0]).strip(' ,.')
+                ost = {_LBYID[q]['state'] for q in oids if q in _LBYID and _LBYID[q]['state']}
+                for pc in re.split(r',\s+|\s+and\s+', head):
+                    cand = [l for l in _LOCNM.get(pc.lower(), []) if l['state'] and (not ost or l['state'] in ost)]
+                    if len(cand) == 1: ids.append(cand[0]['location_id']); log('S.unit_service.split_location_looked_up_by_name')
+            y['location_ids'] = ';'.join(dict.fromkeys(ids))
+            y['service_type'] = _stype(tx, prev_t, x['service_type']); prev_t = y['service_type']
+            y['date_start'], y['date_end'], y['date_precision'] = s0, e0, p0
+            sm = info[i][2] or info[i][3]
+            y['date_raw'] = sm.group(0) if sm is not None else ''
+            y['text'] = tx; y['text_raw'] = x.get('text_raw') or t_
+            new_rows.append(y)
+        ev, en = x['event_id'], x['event_name']
+        hold = 0
+        if ev or en:
+            key = [w for w in re.findall(r"[A-Z][\w']{3,}", en or '') if w not in ('Battle', 'Battles', 'Siege', 'Expedition', 'Campaign', 'Operations')]
+            hits = [i for i, y in enumerate(new_rows) if (en and en in y['text']) or (key and all(w in y['text'] for w in key))]
+            hold = hits[0] if len(hits) == 1 else 0
+            if len(hits) != 1: log('S.unit_service.split_event_kept_on_first_unclear')
+        for i, y in enumerate(new_rows):
+            if i != hold: y['event_id'] = ''; y['event_name'] = ''
+            else: y['event_id'], y['event_name'] = ev, en
+        return new_rows, pat
+def _emit_sample(rows, pat, raw):
+    log('S.unit_service.rows_split'); SPLIT_PAT[pat] += 1
+    sample('S.unit_service.rows_split.' + pat, [raw, [(y['row_id'], y['date_start'], y['date_end'], y['service_type'], y['text'], y['location_ids']) for y in rows]], 15)
+_sgrp = collections.defaultdict(list)
+for x in T['unit_service']: _sgrp[(x['unit_id'], x['text'])].append(x)
+_sgof = {id(x): _sgrp[(x['unit_id'], x['text'])] for x in T['unit_service']}
+_svc_out = []
+for x in T['unit_service']:
+    _svc_out.append(x)
+    g_ = _sgof[id(x)]
+    if len(g_) == 1:
+        res_ = _split_row(x)
+        if not res_: continue
+        rows_, pat_ = res_
+        x.update(rows_[0]); _svc_out.extend(rows_[1:])
+        log('S.unit_service.parts_added', len(rows_) - 1); _emit_sample(rows_, pat_, x['text_raw'])
+        continue
+    if x is not g_[0]: continue
+    # a sentence step P left on several rows of the unit: each row takes the part that starts on its own date_start (each a
+    # different part); parts no row takes are added as new rows of the first one. Rows keep their own row_id and event link.
+    res_ = _split_row(x, ujoin(*[r['location_ids'] for r in g_]).split(';') if any(r['location_ids'] for r in g_) else [])
+    if not res_: log('S.unit_service.shared_group_left'); continue
+    rows_, pat_ = res_
+    used_ = {}; ok_ = True
+    for r in g_:
+        k_ = next((i for i, p in enumerate(rows_) if i not in used_.values() and p['date_start'] == r['date_start']), None)
+        if k_ is None:   # a row dated by a 'till' date takes the part that ends on it
+            k_ = next((i for i, p in enumerate(rows_) if i not in used_.values() and p['date_end'] and p['date_end'] == r['date_start']), None)
+        if k_ is None: ok_ = False; break
+        used_[id(r)] = k_
+    if not ok_: SPLIT_WHY['shared_group_dates_not_matched'] += 1; continue
+    for r in g_:
+        p = rows_[used_[id(r)]]
+        for f_ in ('date_start', 'date_end', 'date_precision', 'date_raw', 'service_type', 'text', 'location_ids'): r[f_] = p[f_]
+        r['text_raw'] = r.get('text_raw') or p['text_raw']
+    taken_ = set(used_.values()); add_ = []
+    for i, p in enumerate(rows_):
+        if i in taken_: continue
+        p['row_id'] = x['row_id'] + f'-s{i + 1}'; p['event_id'] = ''; p['event_name'] = ''; add_.append(p)
+    _svc_out.extend(add_); log('S.unit_service.shared_groups_split'); log('S.unit_service.shared_group_rows_retexted', len(g_))
+    log('S.unit_service.parts_added', len(add_)); _emit_sample(rows_, 'shared.' + pat_, x['text_raw'])
+# a new part that repeats a row the unit already has (same date_start and text, e.g. 'Mustered out July 24, 1865.' carried both
+# in the sentence and on its own row) is not added
+# A first part that now reads the same as another row of the unit from the same chunk (the line was extracted twice, once with
+# and once without a final period) is folded into the earlier row: sources and location ids merged, a missing event link filled.
+_have = collections.Counter((x['unit_id'], x['date_start'], ntext(x['text'])) for x in _svc_out if '-s' not in x['row_id'])
+_first = {}
+for x in _svc_out:
+    if '-s' not in x['row_id']: _first.setdefault((x['unit_id'], x['date_start'], ntext(x['text']), x['chunk']), x)
+_svc2 = []
+for x in _svc_out:
+    k_ = (x['unit_id'], x['date_start'], ntext(x['text']))
+    if '-s' in x['row_id']:
+        if _have[k_]: log('S.unit_service.part_dropped_repeats_existing_row'); continue
+        _have[k_] += 1
+    else:
+        q_ = _first.get(k_ + (x['chunk'],))
+        if q_ is not None and q_ is not x and x.get('text_raw') and x['text_raw'] != x['text']:
+            q_['sources'] = srcjoin(q_['sources'], x['sources']); q_['location_ids'] = ujoin(q_['location_ids'], x['location_ids'])
+            if not q_['event_id'] and x['event_id']: q_['event_id'], q_['event_name'] = x['event_id'], x['event_name']
+            log('S.unit_service.split_row_folded_into_same_chunk_twin'); continue
+    _svc2.append(x)
+_svc_out = _svc2
+T['unit_service'] = _svc_out
+# a trailing state covers every place of a list ('Exp. from Columbus to Covington, Durhamsville and Fort Randolph, Tenn'): a linked
+# id whose name is in such a list but in another state is swapped for the one same-name location in the stated state, if any
+_LST = re.compile(r"\b(?i:to|at|near|from|via|of)\s+((?:[A-Z][\w'.]*\s?)+(?:(?:,\s+|,?\s+and\s+)(?:[A-Z][\w'.]*\s?)+)+),\s+([A-Z][a-z]{0,4}\.?(?:\s?[A-Z][a-z]{0,3}\.)?)(?=[\s,.;]|$)")
+for x in T['unit_service']:
+    if not x['location_ids'] or ' and ' not in (x['text'] or ''): continue
+    ids_ = split(x['location_ids']); ch_ = False
+    for lm_ in _LST.finditer(x['text']):
+        st_ = _ST.get(re.sub(r'[^a-z]', '', lm_.group(2).lower()), '')
+        if not st_: continue
+        nms_ = {n.strip().rstrip('.').lower() for n in re.split(r',\s+|,?\s+and\s+', lm_.group(1))}
+        for k_, lid in enumerate(ids_):
+            l = _LBYID.get(lid)
+            if l and l['state'] and l['state'] != st_ and l['name'].lower() in nms_:
+                c_ = [q for q in _LOCNM.get(l['name'].lower(), []) if q['state'] == st_]
+                if len(c_) == 1: ids_[k_] = c_[0]['location_id']; ch_ = True; log('S.unit_service.list_state_location_swapped')
+    if ch_: x['location_ids'] = ';'.join(dict.fromkeys(ids_))
+# rows step P cut out of a longer sentence (text_raw) get the same polish: an original location id whose name the sentence holds
+# but the row's own clause does not is dropped, and a row whose clause starts with duty / mustered out / discharged / moved /
+# march while it is typed as another of those five is retyped.
+def _named(l, tx): return any(re.search(r'(?<!\w)' + re.escape(v) + r'(?!\w)', tx) for v in {l['name']} | {re.sub(r',.*', '', z).strip() for z in split(l.get('variants'))} if len(v) > 2)
+_MOVE5 = {'duty', 'mustered_out', 'discharged', 'moved', 'march'}
+for x in T['unit_service']:
+    raw_ = x.get('text_raw') or ''
+    if not raw_ or raw_ == x['text'] or '-s' in x['row_id']: continue
+    ids_ = split(x['location_ids'])
+    keep_ = [i for i in ids_ if not (i in _LBYID and _named(_LBYID[i], raw_) and not _named(_LBYID[i], x['text']))]
+    if keep_ != ids_ and len(_SDATE.findall(raw_)) > len(_SDATE.findall(x['text'])):
+        x['location_ids'] = ';'.join(keep_); log('S.unit_service.cut_row_location_dropped', len(ids_) - len(keep_))
+    if len(re.findall(r'\bthere\b', x['text'])) == 1 and len(re.findall(r'\bthere\b', raw_)) == 1 and not re.search(r"\b(?i:to|at)\s+[A-Z]", x['text'][:x['text'].find('there')]):
+        pos_ = raw_.find('there')
+        pl_ = list(re.finditer(r"\b(?i:to|at|of)\s+((?:[A-Z][\w']*\.?)(?:\s+(?!" + _SMON + r"\b)[A-Z][\w']*\.?)*(?:,\s+[A-Z][a-z]{0,4}\.(?:\s?[A-Z][a-z]{0,3}\.)?)?)(?=,?\s+(?:" + _SMON + r'|till|until|and|$))', raw_[:pos_]))
+        pp_ = pl_[-1].group(1).rstrip(',') if pl_ else ''
+        nm_ = re.sub(r',.*', '', pp_).rstrip('.').strip()
+        if pp_ and nm_.lower() in _LOCBY:
+            t2_ = re.sub(r'(?:,\s*|\s)\bthere\b', lambda m: ' at ' + pp_, x['text'], count=1)
+            if pp_.endswith('.') and ',' in pp_: t2_ = re.sub(re.escape('at ' + pp_) + r'(?=\s+(?:till|until|to|from|and)\b)', lambda m: m.group(0) + ',', t2_)
+            x['text'] = t2_; log('S.unit_service.cut_row_there_replaced')
+            st_ = _ST.get(re.sub(r'[^a-z]', '', pp_[len(nm_):].lower()), '')
+            cand_ = [l for l in _LOCNM.get(nm_.lower(), []) if not st_ or l['state'] == st_]
+            if len({l['state'] for l in cand_ if l['state']}) == 1: cand_ = [l for l in cand_ if l['state']]
+            if len(cand_) == 1 and cand_[0]['location_id'] not in split(x['location_ids']):
+                x['location_ids'] = ujoin(x['location_ids'], cand_[0]['location_id']); log('S.unit_service.cut_row_there_location_added')
+    if x['date_end'] and x['date_start'] and x['date_end'] != x['date_start'] and not re.match(r'\W*' + _SMON + r'\b', x['text']) and len(_SDATE.findall(raw_)) > len(_SDATE.findall(x['text'])):
+        ds_ = [(m, k) for m, k in _sdates(x['text'])]
+        if len(ds_) == 1 and ds_[0][1] == 'start':   # one date in the row's own clause: its range end, or no end at all
+            m_ = ds_[0][0]; ne_ = ''
+            if m_.group(4):
+                em_ = _mnum(m_.group(3) or m_.group(1)); sm_ = int(x['date_start'][5:7]); sy_ = int(x['date_start'][:4])
+                ne_ = f'{_syr(m_.group(5)) or (sy_ + (1 if em_ < sm_ else 0)):04d}-{em_:02d}-{int(m_.group(4)):02d}'
+            if ne_ != x['date_end'] and (not ne_ or ne_ >= x['date_start']):
+                log('S.unit_service.cut_row_date_end_fixed'); sample('S.unit_service.cut_row_date_end_fixed', [x['row_id'], x['text'], x['date_end'], ne_], 20)
+                x['date_end'] = ne_
+    if not x['location_ids'] and len(_SDATE.findall(raw_)) > len(_SDATE.findall(x['text'])):   # a cut row left with no place
+        sts_ = {st for _, st in _splace(raw_) if st}; got_ = []
+        for nm, st in _splace(x['text']):
+            cand = [l for l in _LOCNM.get(nm.lower(), []) if (l['state'] == st if st else l['state'] in sts_)]
+            if len(cand) == 1: got_.append(cand[0]['location_id'])
+        if got_: x['location_ids'] = ';'.join(dict.fromkeys(got_)); log('S.unit_service.cut_row_location_looked_up', len(got_))
+    nt_ = _stype(x['text'], None, x['service_type'])
+    if nt_ != x['service_type'] and nt_ in _MOVE5 and x['service_type'] in _MOVE5 - {'discharged'}:
+        log(f"S.unit_service.cut_row_retyped.{x['service_type']}->{nt_}"); x['service_type'] = nt_
+for k_, v_ in SPLIT_PAT.items(): LOG['S.unit_service.split_by_pattern.' + k_] = v_
+for k_, v_ in SPLIT_WHY.items(): LOG['S.unit_service.left_reason.' + k_] = v_
 
 def _ws(v):
     if not v: return v

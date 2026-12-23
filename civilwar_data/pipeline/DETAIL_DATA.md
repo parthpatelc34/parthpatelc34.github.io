@@ -14,6 +14,7 @@ Built by `prep_detail.py <master_csv_dir> <site_dir>` (runs in `publish.sh` righ
 ## x/unit/<shard>.json  `{unit_id: {...}}`
 `n` designation, `s` state, `a` arm, `ec` echelon, `td` type detail, `tm` term, `op`/`od` organized place and date, `mi` mustered in, `mo`/`mop` mustered out date and place, `f` fate, `dc` designation changes (JSON string), `cw` consolidated with (JSON string), `lt` loss totals object (officers_killed, enlisted_killed, officers_disease, enlisted_disease, total), `src`.
 - `sv` service timeline, in date order: `[date_start, date_end, text, event_id|null, [lon,lat]|null, src, service_type, detachment]`. When `text` is `''`, use the event's name (core.json events).
+- `co` companies (from `unit_companies.csv`, pipeline/companies.py), company order (A, B, … then numbers, then `detachment`, `veterans`, `battalion N`, …): `[[company, [[kind, date_start, date_end, place, event_id|null, text, src], …]], …]`; kind is organized, mustered_in, mustered_out, service, event, attached, transferred or consolidated; entries in date order, at most 150 per company; `text` is `''` when it equals the event's name.
 - `at` attachments: `[from, to, brigade, division, corps, army, department, district_or_post, other_command, part(1|3), src, detachment]`.
 - `ls` loss records: `[record_kind, killed, wounded, captured_missing, aggregate, officers_killed, enlisted_killed, disease, event_id, src, flag]`. `flag` is `sum_mismatch` or `editor_actual_total`.
 - `ev` events, in date order: `[event_id, detachment, corroboration(II|III|II+III)]`.

@@ -34,12 +34,12 @@
 --hdr-bg:var(--paper);--hdr-ink:var(--ink);--tip-bg:light-dark(#23201b,#ece4d4);--tip-ink:light-dark(#fbf8f1,#17140f);
 --sec-land:light-dark(#ebe0cc,#221d15);--pill-u:var(--union-2);--pill-c:var(--confed-2);--side-u:var(--union-2);--side-c:var(--confed-2);
 --shadow:light-dark(rgb(35 32 27/.12),rgb(0 0 0/.4));--hover:var(--paper-3);--selected:var(--accent-2);--on-hl:#23201b;
---focus:var(--accent);--overlay:light-dark(rgb(35 32 27/.38),rgb(0 0 0/.6));--tap:44px;
+--focus:var(--accent);--overlay:light-dark(rgb(35 32 27/.38),rgb(0 0 0/.6));--paper-glass:color-mix(in srgb,var(--paper) 93%,transparent);--tap:44px;
 /* ===== type ===== */
 --ff-display:"Libre Caslon Display","Playfair Display",Georgia,serif;--ff-text:"Source Serif 4",Georgia,serif;
 --ff-ui:"Libre Franklin",system-ui,sans-serif;--ff-mono:ui-monospace,"SF Mono",Menlo,monospace;--ff-mono-cite:var(--ff-mono);
 --fs-xs:.75rem;--fs-s:.8125rem;--fs-sm:.875rem;--fs-m:.9375rem;--fs-base:1rem;--fs-l:1.2rem;--fs-xl:1.44rem;--fs-2xl:1.728rem;--fs-3xl:2.488rem;
---fs-h1:clamp(1.728rem,3.2vw,2.488rem);--lh-prose:1.55;--lh-ui:1.3;--lh-display:1.1;
+--fs-h1:clamp(1.728rem,3.2vw,2.488rem);--fs-hero:clamp(2.2rem,4.6vw,3.583rem);--lh-prose:1.55;--lh-ui:1.3;--lh-display:1.1;
 --fw-ui:500;--fw-ui-b:600;--smallcaps-ls:.04em;
 /* ===== space, radius, elevation ===== */
 --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:40px;--sp-8:48px;
@@ -67,6 +67,8 @@ h1,h2,h3{font-family:var(--ff-text);font-weight:600;line-height:1.2;letter-spaci
 h1{font:400 var(--fs-h1)/var(--lh-display) var(--ff-display);letter-spacing:0}
 h2{font-size:var(--fs-xl)}h3{font-size:var(--fs-l)}h4{font:600 var(--fs-m)/var(--lh-ui) var(--ff-ui)}
 .ui,button,select,input,textarea,th,.tabs{font-family:var(--ff-ui);font-variant-numeric:lining-nums tabular-nums}
+button,select,input,textarea{font-size:var(--fs-s);font-weight:var(--fw-ui);line-height:var(--lh-ui)}
+code,kbd,samp,pre{font-family:var(--ff-mono);font-size:.9em}kbd{display:inline-block;padding:0 5px;border:1px solid var(--rule-strong);border-bottom-width:2px;border-radius:var(--r-sm);background:var(--paper-2);font-size:var(--fs-xs);line-height:1.5}
 p{text-wrap:pretty}
 a{color:var(--accent);text-decoration:none;cursor:pointer;text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration:underline}
 ::selection{background:var(--accent-2);color:var(--ink)}

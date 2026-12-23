@@ -171,7 +171,7 @@
     el = sec;
     sec.innerHTML = `<div class="oob-wrap"><div class="oob-top"><h2>Order of battle</h2><p class="oob-note">The Union and Confederate command trees as they stood on a given date, from Dyer's Part I organization lists, the regimental histories and the Official Records. Every link carries its Dyer citation.</p>
       <div class="oob-ctl"><label>Root <select class="oob-root"><option value="">(other)</option></select></label>
-      <label>Date <input type="date" class="oob-date"></label>
+      <label class="oob-dl">Date <span class="btn oob-dbtn"><span class="oob-dtx" aria-hidden="true"></span><input type="date" class="oob-date" aria-label="Date"></span></label>
       <span class="oob-steps"><button class="btn x oob-step" data-s="-1" title="Previous month" aria-label="Previous month">‹</button><button class="btn x oob-step" data-s="1" title="Next month" aria-label="Next month">›</button></span>
       <label class="oob-ck"><input type="checkbox" class="oob-sync" checked> Sync with map</label>
       <label class="oob-ck" title="Include Part I header links that carry no dates"><input type="checkbox" class="oob-und"> Undated links</label>
@@ -181,6 +181,9 @@
       <div class="oob-tree" role="tree"><p class="oob-note">Loading…</p></div></div>`;
     const r = CW.map.range(), di = sec.querySelector('.oob-date');
     di.min = r.start; di.max = r.end; di.value = today();
+    const dtx = sec.querySelector('.oob-dtx'), syncTx = () => { dtx.textContent = CW.util.fmt(di.value) || 'Pick a date'; };
+    syncTx(); di.addEventListener('input', syncTx);
+    di.addEventListener('click', () => { try { di.showPicker(); } catch (e) {} });
     const sel = sec.querySelector('.oob-root');
     const opts = await rootOptions().catch(() => []);
     let og = '';
@@ -192,7 +195,7 @@
     const setDate = iso => {
       if (!iso) return;
       if (st.sync) { st.date = null; CW.map.setDate(iso); } else { st.date = iso; }
-      di.value = iso; show();
+      di.value = iso; syncTx(); show();
     };
     di.onchange = () => setDate(di.value);
     sec.querySelectorAll('.oob-step').forEach(b => b.onclick = () => {
@@ -220,12 +223,12 @@
     let lastM = '';
     CW.map.onDateChange(iso => {
       if (!st.sync) return;
-      if (document.activeElement !== di) di.value = iso;
+      if (document.activeElement !== di) { di.value = iso; syncTx(); }
       if (CW.currentTab() !== 'oob') return;
       if (iso.slice(0, 7) !== lastM || !CW.map.isPlaying()) { lastM = iso.slice(0, 7); show(); }
     });
     show();
-  }, { before: 'data', onShow: () => { if (el) { onRoute(CW.route.current()); const di = el.querySelector('.oob-date'); if (di && st.sync) di.value = CW.map.getDate(); show(); } } });
+  }, { before: 'data', onShow: () => { if (el) { onRoute(CW.route.current()); const di = el.querySelector('.oob-date'); if (di && st.sync) { di.value = CW.map.getDate(); const t = el.querySelector('.oob-dtx'); if (t) t.textContent = CW.util.fmt(di.value); } show(); } } });
   function onRoute(cur) { if (!cur || (cur.path !== 'oob' && cur.tab !== 'oob')) return; const r = (cur.params || {}).root; if (r && r !== st.root) { if (el) setRoot(r, false); else st.root = r; } }
   CW.on('route', onRoute);
 

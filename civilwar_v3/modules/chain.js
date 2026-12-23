@@ -3,6 +3,8 @@
    Person: commands held + rank history. Campaign: drill-down tree. Links go to #formation/<C id> (oob.js).
    Hooks: watches the drawer for detail.js pages (.dt-wrap.dt-<type>) and appends sections. */
 (() => {
+  const RK_AB = { 'Major General': 'Maj. Gen.', 'Brigadier General': 'Brig. Gen.', 'Lieutenant General': 'Lt. Gen.', 'Lieutenant Colonel': 'Lt. Col.', 'Colonel': 'Col.', 'Major': 'Maj.', 'Captain': 'Capt.', 'General': 'Gen.' };
+  const rkAbbr = r => (r && RK_AB[r.trim()]) || r || '';
   const CW = window.CW;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = n => n == null || n === '' ? '' : (+n).toLocaleString();
@@ -183,7 +185,7 @@
     rows.sort((a, b) => (mi(a[2][4]) || 99999) - (mi(b[2][4]) || 99999));
     const dated = rows.filter(r => mi(r[2][4]) != null);
     const bars = dated.map(([cid, f, r]) => { const a = mi(r[4]), b = mi(r[5]) || a; const l = pct(a), w = Math.max(0.8, pct(b + 1) - l);
-      return `<div class="ch-row"><div class="ch-rl" title="${esc(f.n)}">${esc(f.sn || f.n)}</div><div class="ch-track"><a class="ch-band ch-r-${esc((r[2] || '').replace(/[^a-z]/gi, ''))}${r[6] ? ' ch-inf' : ''}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%" href="${CW.route.href('formation/' + cid)}" data-dt="formation" data-id="${esc(cid)}" title="${esc(`${f.n}\n${r[2] || ''} ${r[3] || ''}\n${rng(r[4], r[5])}${r[6] ? ' (dates inferred)' : ''}`)}"><span>${esc(r[3] || r[2] || '')}</span></a></div></div>`; }).join('');
+      return `<div class="ch-row"><div class="ch-rl" title="${esc(f.n)}">${esc(f.sn || f.n)}</div><div class="ch-track"><a class="ch-band ch-r-${esc((r[2] || '').replace(/[^a-z]/gi, ''))}${r[6] ? ' ch-inf' : ''}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%" href="${CW.route.href('formation/' + cid)}" data-dt="formation" data-id="${esc(cid)}" title="${esc(`${f.n}\n${r[2] || ''} ${r[3] || ''}\n${rng(r[4], r[5])}${r[6] ? ' (dates inferred)' : ''}`)}"><span>${esc(rkAbbr(r[3]) || r[2] || '')}</span></a></div></div>`; }).join('');
     const ranks = []; for (const [, , r] of rows) if (r[3] && (!ranks.length || ranks[ranks.length - 1][0] !== r[3])) ranks.push([r[3], r[4], r[7]]);
     const rk = ranks.length ? `<ol class="ch-ranks">${ranks.map(x => `<li><b>${esc(x[0])}</b>${x[1] ? ` <span class="dt-d">from ${esc(fmt(x[1]))}</span>` : ''} ${cite(x[2], 1)}</li>`).join('<li class="dt-sep" aria-hidden="true">›</li>')}</ol>` : '';
     const list = rows.map(([cid, f, r]) => `<li><span class="dt-d">${esc(rng(r[4], r[5]) || 'date unknown')}</span> ${L('formation', cid, f.n)}${r[2] ? ` <span class="dt-tag">${esc(r[2])}</span>` : ''}${r[3] ? ` <span class="dt-note">${esc(r[3])}</span>` : ''}${r[6] ? ' <span class="dt-tag" title="Dates inferred">inferred</span>' : ''}${r[8] ? ' <span class="dt-tag" title="Sources disagree">conflict</span>' : ''} ${cite(r[7], 2)}</li>`);

@@ -192,7 +192,35 @@
         return `<th scope="col" class="cwt-${c.align}" ${c.sort ? `aria-sort="${as}"` : ''}>${c.sort ? `<button type="button" class="cwt-sort" data-k="${esc(c.key)}" title="${esc(c.title || 'Sort by ' + c.label)} (shift-click to add a second sort)"><span>${esc(c.label)}</span>${s ? (s.d > 0 ? ICON.up : ICON.down) : ICON.both}${n}</button>` : `<span>${esc(c.label)}</span>`}</th>`;
       }).join('')}</tr></thead>`;
     }
-    function colgroup() { return `<colgroup>${vis().map(c => `<col${c.width ? ` style="width:${c.width}"` : ''}>`).join('')}</colgroup>`; }
+    /* content-aware minimum widths: short enum values and date ranges never truncate; the primary column absorbs the rest */
+    let mins = null;
+    const measurer = (() => { let cx; return (txt, font) => { cx = cx || document.createElement('canvas').getContext('2d'); cx.font = font; return cx.measureText(txt).width; }; })();
+    function calcMins() {
+      const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+      const px = n => parseFloat(v(n)) * (/rem$/.test(v(n)) ? parseFloat(cs.fontSize) : 1) || 14;
+      const F = { date: `500 ${px('--fs-sm')}px ${v('--ff-ui')}`, num: `500 ${px('--fs-m')}px ${v('--ff-ui')}`, text: `400 ${px('--fs-m')}px ${v('--ff-text')}`, badge: `600 ${px('--fs-s')}px ${v('--ff-ui')}` };
+      const tmp = document.createElement('div'), plain = h => { tmp.innerHTML = h; return tmp.textContent; };
+      const rows = st.rows.length > 20000 ? st.rows.slice(0, 20000) : st.rows;
+      mins = new Map();
+      cols.forEach(c => {
+        if (c === primary || c.hidden) return;
+        /* cheap pass: keep the longest few rendered strings, then measure only those */
+        const top = []; let dot = false;
+        for (const r of rows) {
+          const h = c.render(r); if (h == null || h === '') continue;
+          const hs = String(h), len = hs.replace(/<[^>]*>/g, '').length; if (len > 48) continue;
+          if (top.length < 6 || len > top[top.length - 1][0]) { top.push([len, hs]); top.sort((x, y) => y[0] - x[0]); if (top.length > 6) top.pop(); }
+          if (!dot && hs.includes('cwt-k')) dot = true;
+        }
+        const f = F[c.align] || F.text;
+        const w = Math.max(0, ...top.map(([, h]) => measurer(plain(h), f)));
+        if (w) mins.set(c.key, Math.min(300, Math.ceil(w + 24 + (dot ? 14 : 0))));
+      });
+    }
+    function colgroup() {
+      if (!mins && st.rows.length) calcMins();
+      return `<colgroup>${vis().map(c => { const m = mins && mins.get(c.key); const w = c === primary ? '' : m ? (c.width ? `max(${c.width},${m}px)` : `${m}px`) : c.width; return `<col${w ? ` style="width:${w}"` : ''}>`; }).join('')}</colgroup>`;
+    }
     function rowHtml(vi) {
       const r = st.rows[st.view[vi]], v = vis();
       return `<tr data-vi="${vi}"${vi === st.active ? ' class="is-active"' : ''}>${v.map(c => `<td class="cwt-${c.align}${c === primary ? ' cwt-pri' : ''}">${c.render(r) ?? ''}</td>`).join('')}</tr>`;
@@ -376,7 +404,7 @@
 
     const api = {
       id, el: root,
-      setRows(rows) { st.rows = rows || []; st.loading = false; keyCache.clear(); compute(); paint(true); return api; },
+      setRows(rows) { st.rows = rows || []; st.loading = false; keyCache.clear(); mins = null; compute(); paint(true); return api; },
       setLoading(on) { st.loading = !!on; paint(true); return api; },
       setFilterOptions(key, options) { setFilterOptions(key, options); return api; },
       setDescription(html) { desc.className = html ? 'cwt-desc meta' : ''; desc.innerHTML = html || ''; desc.title = desc.textContent; return api; },

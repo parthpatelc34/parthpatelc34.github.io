@@ -87,7 +87,7 @@
 
   // Vertical stacked monthly bars. rows: [{key:'YYYY-MM', vals:[...]}]
   function mbars(el, rows, series, o) {
-    const W = 560, H = 250, m = { l: 48, r: 10, t: 6, b: 40 };
+    const W = 560, H = 250, m = { l: 58, r: 10, t: 6, b: 40 };
     const svg = svgIn(el, W, H, o.title, o.desc);
     const months = rows.map(r => r.key);
     const x = d3.scaleBand().domain(months).range([m.l, W - m.r]).padding(0.1);
@@ -96,7 +96,7 @@
       .call(d3.axisBottom(x).tickValues(months.filter(k => k.endsWith('-01') || k.endsWith('-07'))).tickFormat(k => k.endsWith('-01') ? k.slice(0, 4) : 'Jul')).attr('font-family', null).attr('font-size', null);
     svg.append('g').attr('class', 'st-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5, '~s')).attr('font-family', null).attr('font-size', null);
     svg.append('text').attr('class', 'st-alab').attr('x', (m.l + W) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text('Month');
-    svg.append('text').attr('class', 'st-alab').attr('transform', `translate(11,${(H - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(o.ylab);
+    svg.append('text').attr('class', 'st-alab').attr('transform', `translate(12,${(H - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(o.ylab);
     const segs = [];
     rows.forEach(r => { let y0 = 0; r.vals.forEach((v, i) => { if (v > 0) segs.push({ r, i, y0, v }); y0 += v; }); });
     wire(svg.append('g').selectAll('rect').data(segs).join('rect')
@@ -273,7 +273,7 @@
       out.appendChild(leg);
       metrics.forEach((mt, j) => {
         const box = document.createElement('div'); box.id = `st-cmp-${j}`;
-        box.innerHTML = `<h4 id="st-cmp-${j}-t" style="margin:4px 0;font-size:13px">${esc(mt[0])}</h4>`;
+        box.innerHTML = `<h4 id="st-cmp-${j}-t" class="st-h4">${esc(mt[0])}</h4>`;
         out.appendChild(box);
         const W = 240, H = 130, ml = 8, mb = 22;
         const svg = svgIn(box, W, H, mt[0], items.map(it => `${it.label}: ${mt[1](it)}`).join('; '));

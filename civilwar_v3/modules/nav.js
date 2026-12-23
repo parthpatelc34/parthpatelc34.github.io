@@ -112,6 +112,16 @@
     const ind = sub.querySelector('.cw-sub-ind'), a = sub.querySelector('a.on'); if (!ind) return;
     if (!a) { ind.style.opacity = '0'; return; }
     ind.style.opacity = '1'; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft}px)`;
+    const row = ind.parentNode;
+    if (row.scrollWidth > row.clientWidth && (a.offsetLeft < row.scrollLeft || a.offsetLeft + a.offsetWidth > row.scrollLeft + row.clientWidth)) row.scrollLeft = Math.max(0, a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2);
+    subFade();
+  }
+  function subFade() {
+    const row = sub.querySelector('.cw-sub-in'); if (!row) return;
+    const over = row.scrollWidth - row.clientWidth > 1;
+    row.classList.toggle('fade-l', over && row.scrollLeft > 1);
+    row.classList.toggle('fade-r', over && row.scrollLeft < row.scrollWidth - row.clientWidth - 1);
+    if (!row._fade) { row._fade = 1; row.addEventListener('scroll', subFade, { passive: true }); }
   }
 
   /* header height drives sticky offsets (table heads, detail headers) */
@@ -159,7 +169,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); moveInd(); });
   /* compact search placeholder on narrow screens */
   const mqS = matchMedia('(max-width: 767px)');
-  const ph = () => { const i = document.querySelector('.cw-top .srch-i'); if (!i) return; i.dataset.ph ??= i.placeholder; i.placeholder = mqS.matches ? (i.clientWidth && i.clientWidth < 96 ? '' : 'Search') : i.dataset.ph; };
+  const ph = () => { const i = document.querySelector('.cw-top .srch-i'); if (!i) return; i.dataset.ph ??= i.placeholder; i.placeholder = mqS.matches ? 'Search' : i.dataset.ph; };
   mqS.addEventListener('change', ph); CW.onReady(ph); setTimeout(ph, 0); addEventListener('resize', () => { if (mqS.matches) ph(); }, { passive: true });
   sync(); title();
   CW.nav = { GROUPS, open: openMenu, close: closeMenu, sync };

@@ -192,7 +192,7 @@
     else if (r[0] === 'l') { const m = /, ([A-Z]{2})$/.exec(r[2]); if (m) parts.push(CW.util.states[m[1]] || m[1]); }
     else if (r[0] === 'c') { const c = CW.data.campaign && CW.data.campaign(r[1]); if (c && c.states && c.states.length) parts.push(c.states.join(', ')); }
     if (r[4]) parts.push(r[4]);
-    return parts.join(' · ');
+    return parts.map(p => String(p).split(/\s*[;,]\s*/).filter(Boolean).join(', ')).join(' · ');
   }
 
   function hl(name, q) {

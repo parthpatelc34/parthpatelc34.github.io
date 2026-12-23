@@ -3531,8 +3531,8 @@ T8521270321,U15873d70d5,1862-03,1862-05,IV Corps,Smith's 2nd Division,,Army of t
 T1de93f6be9,U15873d70d5,1862-05,1862-08,VI Corps,2nd Division,,Army of the Potomac,regimental_index,,DYER1:p455,resolved,division,Cffc141e4de,C4c8652c8a7,Cffc141e4de,0.85,,confirms_ancestor
 T37626473dc,U15873d70d5,1862-05,1862-09,VI Corps,2nd Division,,,regimental_history,,DYER3:p1128,resolved,division,Cffc141e4de,C4c8652c8a7,Cffc141e4de,0.85,,confirms_ancestor
 Tfeee58ab52,U15873d70d5,1862-05,1862-09,VI Corps,2nd Division,,Army of the Potomac,troop_table,,DYER1:p808,resolved,division,Cffc141e4de,C4c8652c8a7,Cffc141e4de,0.85,,confirms_ancestor
-T00b19d2d51,U15873d70d5,1862-08,1862-09,IV Corps,1st Division,,Army of the Potomac,regimental_index,,DYER1:p455,resolved,division,Cd51345e910,C445680f042,Cd51345e910,0.85,,confirms_ancestor
-Tfa81f9196b,U15873d70d5,1862-08,1862-09,IV Corps,1st Division,,Army of the Potomac,troop_table,,DYER1:p768,resolved,division,Cd51345e910,C445680f042,Cd51345e910,0.85,,confirms_ancestor
+T00b19d2d51,U15873d70d5,1862-08,1862-09,IV Corps,1st Division,,Army of the Potomac,regimental_index,,DYER1:p455,resolved,division,Cd51345e910,C445680f042,Cd51345e910,0.85,,disagrees_part1
+Tfa81f9196b,U15873d70d5,1862-08,1862-09,IV Corps,1st Division,,Army of the Potomac,troop_table,,DYER1:p768,resolved,division,Cd51345e910,C445680f042,Cd51345e910,0.85,,disagrees_part1
 Tb91ab6f659,U15873d70d5,1862-09,1862-11,VI Corps,3rd Division,,,regimental_history,,DYER3:p1128,resolved,division,C795dd5e287,C4c8652c8a7,C795dd5e287,0.85,,confirms_ancestor
 T574267c4fa,U15873d70d5,1862-09,1862-11,VI Corps,3rd Division,,,regimental_index,,DYER1:p455,resolved,division,C795dd5e287,C4c8652c8a7,C795dd5e287,0.85,,confirms_ancestor
 Tdf86ae50f7,U15873d70d5,1862-09,1862-11,VI Corps,3rd Division,,Army of the Potomac,troop_table,,DYER1:p812,resolved,division,C795dd5e287,C4c8652c8a7,C795dd5e287,0.85,,confirms_ancestor
@@ -28314,7 +28314,7 @@ T45a6a75f26,Ub76816fc7e,1862-04,1862-06,,,,,troop_table,,DYER1:p861,not_corps_ro
 T223db1ff90,Ub76816fc7e,1862-05,1862-06,,,,,troop_table,,DYER1:p864,not_corps_rooted,,,,,,,
 T5636d68ccc,Ub76816fc7e,1862-06,1862-08,II Corps,2nd Division,,Army of Virginia,regimental_index,,DYER1:p370;DYER1:p371,resolved,division,Cf91c621dc0,Cb40e5f5bf9,Cf91c621dc0,0.85,,disagrees_part1
 T137ca334ef,Ub76816fc7e,1862-06,1862-09,"II Corps, Army of Virginia",,,Army of Virginia,troop_table,,DYER1:p945,resolved,corps,Cb40e5f5bf9,Cb40e5f5bf9,,0.85,,confirms_ancestor
-T88fefd2b4e,Ub76816fc7e,1862-08,1862-08,III Corps,3rd Division,,Army of the Potomac,regimental_history,,DYER3:p631;DYER3:p632,resolved,division,C451aff361b,C4ba28821a7,C451aff361b,0.85,,disagrees_part1
+T88fefd2b4e,Ub76816fc7e,1862-08,1862-08,III Corps,3rd Division,,Army of the Potomac,regimental_history,,DYER3:p631;DYER3:p632,resolved,division,C451aff361b,C4ba28821a7,C451aff361b,0.85,,new
 T00194c6a60,Ub76816fc7e,1862-08,1862-08,III Corps,3rd Division,,,regimental_index,,DYER1:p370;DYER1:p371,ambiguous_contains,,,,,,C3c942b387a;C451aff361b,
 T67d7b12740,Ub76816fc7e,1862-08,1862-09,III Corps,1st Division,,,regimental_history,,DYER3:p631;DYER3:p632,ambiguous_contains,,,,,,C36121d490b;C644cfe5fc8,
 Tcf9e860270,Ub76816fc7e,1862-08,1862-09,III Corps,1st Division,,,regimental_index,,DYER1:p370;DYER1:p371,ambiguous_contains,,,,,,C36121d490b;C644cfe5fc8,

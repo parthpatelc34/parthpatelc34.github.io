@@ -158,7 +158,10 @@ function moveNote(m,t){const s=m.s;let k=-1;for(let i=0;i<s.length;i++){if(s[i][
   if(t<=a[1]||!b)return`At ${la?la[0]:''}${la&&la[1]?', '+la[1]:''} · ${dshort(a[0])}${a[1]>a[0]?' – '+dshort(a[1]):''}`;const lb=LO(b[6]);return`${la?la[0]:''} → ${lb?lb[0]:''}, arriving ${dshort(b[0])}`}
 function mvLegend(n,tot){const sq=`<i style="background:${COL.u};border-radius:1px"></i>`,tri=`<i style="background:none;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid ${COL.u};border-radius:0"></i>`,ci=`<i style="background:${COL.u}"></i>`;
   const htm=(S.mv?`<span>${sq}Infantry (${n.inf.toLocaleString()})</span><span>${tri}Cavalry (${n.cav.toLocaleString()})</span><span>${ci}Artillery (${n.art.toLocaleString()})</span>`:'')+`<span class="full">Each marker is a Union regiment, battery or company at the place its service record puts it on this date, moving between stations; the tail shows the last two weeks. Dyer records the Union side only. Type a regiment's name above to follow it.</span>`;if(htm!==mvLegend.last){mvLegend.last=htm;document.getElementById('mvkey').innerHTML=htm}}
-function lbHit(a,b,c,d){return LBOX.some(q=>a<q[2]&&c>q[0]&&b<q[3]&&d>q[1])}
+function lbHit(a,b,c,d){a-=2;b-=2;c+=2;d+=2;return LBOX.some(q=>a<q[2]&&c>q[0]&&b<q[3]&&d>q[1])||EVC.some(h=>h.x+h.r>a&&h.x-h.r<c&&h.y+h.r>b&&h.y-h.r<d)}
+let EVC=[];/* event circles drawn this frame (label obstacles) */
+/* map chrome: floating legend card is an obstacle for labels */
+function lbChrome(){const lg=document.querySelector('#v-map .mt-legend');if(!lg||!cv||!lg.offsetParent)return;const r=lg.getBoundingClientRect(),c=cv.getBoundingClientRect();if(r.width&&r.height)LBOX.push([r.left-c.left-6,r.top-c.top-6,r.right-c.left+6,r.bottom-c.top+6])}
 function lab(s,p,r,col,fs){ctx.font=`700 ${fs}px "Libre Franklin",sans-serif`;ctx.textBaseline='middle';const w=ctx.measureText(s).width,y=Y(p);let x=X(p)+r+6,al='start';
   const box=(x,al)=>al==='end'?[x-w,y-fs*.6,x,y+fs*.6]:[x,y-fs*.6,x+w,y+fs*.6];
   if(x+w>W-4||lbHit(...box(x,al))){x=X(p)-r-6;al='end'}if(lbHit(...box(x,al)))return false;LBOX.push(box(x,al));
@@ -168,6 +171,7 @@ function drawWar(){const vis=visible(),t=S.t;vis.sort((a,b)=>b.size-a.size);RZ=M
   for(const o of vis){const p=proj([o.lon,o.lat]);if(!p)continue;const on=t<=o.end+1,a=on?1:Math.max(0,1-(t-o.end)/S.fade);
     ctx.globalAlpha=.15+.65*a;ctx.fillStyle=cols[o.g];ctx.beginPath();ctx.arc(X(p),Y(p),rad(o),0,7);ctx.fill();
     if(o.key){ctx.globalAlpha=.35+.65*a;ctx.lineWidth=on?2:1.2;ctx.strokeStyle=COL.ink;ctx.stroke()}
+    if(rad(o)>=6)EVC.push({x:X(p),y:Y(p),r:rad(o)+2});
     HITS.push({x:X(p),y:Y(p),r:Math.max(5,rad(o)+2),ev:o,html:()=>`<b>${esc(o.e[1])}</b><br>${range(o.e[3],o.e[4])}${o.loss?` · ${o.loss.toLocaleString()} Union losses`:''}`})}
   ctx.globalAlpha=1;
   if(S.pick!=null){const o=EVM.find(x=>x.i===S.pick);const p=o&&o.s<=t&&proj([o.lon,o.lat]);if(p){ctx.lineWidth=3;ctx.strokeStyle=COL.hl;ctx.beginPath();ctx.arc(X(p),Y(p),rad(o)+6,0,7);ctx.stroke()}}
@@ -203,7 +207,7 @@ function showCampOnMap(i){const c=D.camps[i];if(!c)return;S.camp=i;$('#campsel')
   if(S.t<c.t0||S.t>c.t1)S.t=c.t0;update();CW.emit('campaign',{id:c[0],index:i})}
 /* built-in passes have fixed zIndex: campaign areas 10, unit markers 20, engagements 30, campaign labels 40, cities 50. Layers added with CW.map.addLayer are merged in by zIndex; with none added, the original fast path runs. */
 let LAYERS=[];
-function draw(){if(!W||!proj||!ctx)return;LBOX=[];HITS=[];ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);const ca=campActive();
+function draw(){if(!W||!proj||!ctx)return;LBOX=[];HITS=[];EVC=[];lbChrome();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);const ca=campActive();
   if(!LAYERS.length){for(const i of ca)campArea(i,S.camp===i);drawMoves(S.t);drawWar();CLBN=0;for(const i of ca)campLabel(i,S.camp===i);drawCities();return}
   const tf=CW._frame(),L=LAYERS;let j=0;const lay=z=>{while(j<L.length&&L[j].z<z){const l=L[j++];if(l.on){ctx.save();try{l.fn(ctx,tf,tf.state)}catch(e){console.error('layer '+l.name,e)}ctx.restore()}}};
   lay(10);for(const i of ca)campArea(i,S.camp===i);lay(20);drawMoves(S.t);lay(30);drawWar();lay(40);CLBN=0;for(const i of ca)campLabel(i,S.camp===i);lay(50);drawCities();lay(Infinity)}

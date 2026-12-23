@@ -2,14 +2,14 @@
 #v-home.on,#v-timeline.on{animation:cw-view-in var(--dur-3) var(--ease-out)}
 @keyframes cw-view-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-.hm{max-width:1200px;margin:0 auto;padding:var(--sp-5) 0 var(--sp-7,48px)}
+.hm{max-width:none;margin:0;padding:var(--sp-5) 0 var(--sp-7,48px)}
 .hm-mast{text-align:center;padding:var(--sp-6,32px) var(--sp-4) var(--sp-5);max-width:860px;margin:0 auto}
 .hm-kick{font:var(--fw-ui-b,600) var(--fs-sm)/1.3 var(--ff-ui);color:var(--ink-3,var(--mute));font-variant-caps:all-small-caps;letter-spacing:.08em}
 .hm-h1{margin:var(--sp-2) 0 var(--sp-3);font:400 clamp(2.1rem,5.2vw,3.6rem)/1.05 var(--ff-display,var(--ff-text));letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
 .hm-lede{margin:0 auto;max-width:620px;font:400 var(--fs-l)/1.55 var(--ff-text);color:var(--ink-2,var(--mute));text-wrap:pretty}
 .hm-cta{display:flex;gap:var(--sp-3);justify-content:center;flex-wrap:wrap;margin:var(--sp-5) 0 var(--sp-4)}
 .hm-search{display:flex;align-items:center;gap:var(--sp-3);max-width:560px;margin:0 auto;height:52px;padding:0 var(--sp-4);background:var(--paper-2,var(--card));border:1px solid var(--rule-strong,var(--line));border-radius:var(--r-md);box-shadow:var(--sh-1);cursor:text;transition:border-color var(--dur-1),box-shadow var(--dur-2)}
-.hm-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-2)}
+.hm-search:focus-within{border-color:var(--accent);outline:2px solid var(--focus);outline-offset:2px}
 .hm-search svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:var(--ink-3,var(--mute));stroke-width:1.6;stroke-linecap:round}
 .hm-search input{flex:1;min-width:0;border:0;background:none;outline:0;font:400 var(--fs-l) var(--ff-text);color:var(--ink);height:100%;padding:0}
 .hm-search input::placeholder{color:var(--ink-3,var(--mute))}
@@ -27,7 +27,7 @@
 .hm-sh{display:flex;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap;border-bottom:1px solid var(--rule,var(--line));padding-bottom:var(--sp-2);margin-bottom:var(--sp-4);background:none;color:inherit}
 .hm-sh h2{margin:0;font:400 var(--fs-xl)/1.2 var(--ff-display,var(--ff-text));color:var(--ink)}
 .hm-sub{font:var(--fw-ui,500) var(--fs-sm) var(--ff-ui);color:var(--ink-3,var(--mute))}
-.hm-more{margin-left:auto;font:var(--fw-ui,500) var(--fs-sm) var(--ff-ui)}
+.hm-more{margin-left:auto;font:var(--fw-ui) var(--fs-sm)/var(--lh-ui) var(--ff-ui);white-space:nowrap}
 .hm-grid{display:grid;gap:var(--sp-4);grid-template-columns:repeat(3,minmax(0,1fr))}
 .hm-card{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;transition:border-color var(--dur-1),box-shadow var(--dur-2),transform var(--dur-2) var(--ease-out)}
 .hm-card:hover{border-color:var(--rule-strong,var(--line));box-shadow:var(--sh-1)}
@@ -68,9 +68,9 @@ body[data-tab=home] footer{border-top:0}
 }
 
 /* ---------- Timeline ---------- */
-.tl{max-width:1200px;margin:0 auto;padding:var(--sp-4) 0 var(--sp-7,48px)}
+.tl{max-width:none;margin:0;padding:var(--sp-4) 0 var(--sp-7,48px)}
 .tl-top{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap;margin-bottom:var(--sp-3);background:none;color:inherit;padding:0}
-.tl-h1{margin:0;font:400 var(--fs-h1)/1.1 var(--ff-display,var(--ff-text))}
+.tl-h1{margin:0;font:600 var(--fs-xl)/1.2 var(--ff-text);letter-spacing:-.005em}
 .tl-top .meta{margin:var(--sp-1) 0 0;color:var(--ink-2,var(--mute));font-size:var(--fs-m)}
 .tl-key{display:flex;gap:var(--sp-4);flex-wrap:wrap;font:var(--fw-ui,500) var(--fs-s) var(--ff-ui);color:var(--ink-2,var(--mute))}
 .tl-key span{display:inline-flex;align-items:center;gap:6px}
@@ -99,7 +99,7 @@ body[data-tab=home] footer{border-top:0}
 .tl-ev li{display:flex;gap:var(--sp-2);align-items:baseline;flex-wrap:wrap;font-size:var(--fs-m);line-height:1.4}
 .tl-m{font:var(--fw-ui,500) var(--fs-s) var(--ff-ui);color:var(--ink-3,var(--mute));font-variant-numeric:tabular-nums}
 .tl-more{color:var(--ink-3,var(--mute));font:var(--fw-ui,500) var(--fs-s) var(--ff-ui)}
-.tl-map{font:var(--fw-ui-b,600) var(--fs-sm) var(--ff-ui);white-space:nowrap}
+.tl-map{font:var(--fw-ui) var(--fs-sm)/var(--lh-ui) var(--ff-ui);white-space:nowrap}
 @media (max-width:767px){
   .tl-w{grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2) var(--sp-3)}
   .tl-ev{grid-column:1/-1;grid-row:2}

@@ -67,6 +67,41 @@
   const stName = s => (CW.util.states && CW.util.states[s]) || s || '';
   const sideBadge = sd => sd === 'USA' || sd === 'U' ? '<span class="badge u">Union</span>' : sd ? '<span class="badge c">Confederate</span>' : '';
 
+  /* companies: unit shard `co` = [[company, [[kind, d0, d1, place, event_id, text, src], ...]], ...] (pipeline/companies.py) */
+  const CO_ORD = 'ABCDEFGHIKLMN';
+  const CO_KIND = { organized: 'Organized', mustered_in: 'Mustered in', mustered_out: 'Mustered out', service: 'Service', event: 'Engagement', attached: 'Attached', transferred: 'Transferred', consolidated: 'Consolidated' };
+  const coShort = c => CO_ORD.includes(c) || /^\d+$/.test(c) ? c : ({ detachment: 'Det.', section: 'Sec.', veterans: 'Vet.', 'non-veterans': 'Non-vet.', recruits: 'Rec.', 'right wing': 'R. wing', 'left wing': 'L. wing' })[c] || c.replace(/^battalion (\d)$/, (m, n) => n + (['st', 'nd', 'rd'][n - 1] || 'th') + ' Bn.');
+  const coLong = c => CO_ORD.includes(c) || /^\d+$/.test(c) ? 'Company ' + c : c.replace(/^battalion (\d)$/, (m, n) => n + (['st', 'nd', 'rd'][n - 1] || 'th') + ' Battalion').replace(/^./, m => m.toUpperCase());
+  /* a service row's detachment text -> companies it names ('Cos. "B," "D"' -> ['B','D']); '' when none */
+  function coOf(det) {
+    const m = String(det || '').match(/\b(?:Compan(?:y|ies)|Co(?:'s|s)?\.?|Cos\.?)\s*((?:["'\u201c\u201d]?[A-IK-N]\b[.,]?["'\u201c\u201d]?(?:\s*(?:,|and|&|to)\s*)*)+)/);
+    if (!m) return [];
+    const out = []; let rg = false;
+    m[1].replace(/([A-IK-N])\b|\bto\b/g, (t, l) => {
+      if (!l) { rg = out.length > 0; return t; }
+      if (rg) { const a = CO_ORD.indexOf(out[out.length - 1]), b = CO_ORD.indexOf(l); for (let k = a + 1; k <= b; k++) out.push(CO_ORD[k]); rg = false; } else if (!out.includes(l)) out.push(l);
+      return t;
+    });
+    return out;
+  }
+  function companiesHtml(co) {
+    if (!co || !co.length) return '';
+    const lettered = co.filter(c => CO_ORD.includes(c[0]) || /^\d+$/.test(c[0]));
+    const btns = co.map(([c, es], i) => `<button type="button" class="dt-cobtn${CO_ORD.includes(c) || /^\d+$/.test(c) ? '' : ' dt-cogrp'}" role="tab" id="dt-cob-${esc(c.replace(/\W/g, '_'))}" aria-selected="${i ? 'false' : 'true'}" data-co="${esc(c)}" title="${esc(coLong(c))}: ${es.length} ${es.length === 1 ? 'entry' : 'entries'}"><span class="dt-col">${esc(coShort(c))}</span><span class="dt-coc">${num(es.length)}</span></button>`).join('');
+    const panels = co.map(([c, es], i) => {
+      const first = k => es.find(e => e[0] === k);
+      const o = first('organized') || first('mustered_in'), m = first('mustered_out');
+      const head = [o && `${CO_KIND[o[0]].toLowerCase()} ${fmt(o[1])}${o[3] ? ' at ' + o[3] : ''}`, m && `mustered out ${fmt(m[1])}`].filter(Boolean).map(esc).join(' · ');
+      const items = es.map(e => {
+        const t = e[4] && evName(e[4]) ? L('event', e[4], e[5] || evName(e[4])) : esc(e[5] || '');
+        return `<li class="dt-co-${esc(e[0])}"><span class="dt-d">${esc(rng(e[1], e[2]) || 'Undated')}</span> <span class="dt-tag dt-cok">${esc(CO_KIND[e[0]] || tag(e[0]))}</span> ${t}${e[3] && !(e[5] || '').includes(e[3].split(',')[0]) ? ` <span class="dt-note">${esc(e[3])}</span>` : ''} ${cite(e[6], 2)}</li>`;
+      }).join('');
+      return `<div class="dt-copanel" role="tabpanel" data-co="${esc(c)}" aria-labelledby="dt-cob-${esc(c.replace(/\W/g, '_'))}"${i ? ' hidden' : ''}><h4 class="dt-coh">${esc(coLong(c))}${head ? ` <span class="dt-note">${head}</span>` : ''}</h4><ol class="dt-tl">${items}</ol></div>`;
+    }).join('');
+    const note = `${lettered.length ? `${num(lettered.length)} ${lettered.length === 1 ? 'company' : 'companies'} named in the record` : 'No lettered companies named'}${co.length > lettered.length ? '; also detachments and other groups' : ''}. Choose one to see its own timeline.`;
+    return `<p class="dt-note dt-conote">${note}</p><div class="dt-cogrid" role="tablist" aria-label="Companies">${btns}</div>${panels}`;
+  }
+
   /* ================= the shell ================= */
   const G = ['overview', 'timeline', 'map', 'command', 'related', 'sources'];
   const GL = { overview: 'Overview', timeline: 'Timeline', map: 'Map', command: 'Command', related: 'Related', sources: 'Sources' };
@@ -88,7 +123,7 @@
     acts.push(`<button type="button" class="btn btn-s dt-btn" data-act="copy">${icon('link')}<span>Copy link</span></button>`);
     if (spec.src || spec.citeText) acts.push(`<button type="button" class="btn btn-s dt-btn" data-act="cite" data-cite="${esc(spec.citeText || citeText(spec))}">${icon('cite')}<span>Cite</span></button>`);
     return `<div class="dt-wrap dt-${esc(type)} dt-shell" data-type="${esc(type)}">
-<div class="dt-mbar"><button type="button" class="dt-back" data-act="back" aria-label="Back">${icon('back')}<span>Back</span></button><span class="dt-mtitle">${esc(spec.title)}</span></div>
+<div class="dt-mbar"><button type="button" class="dt-back" data-act="back" aria-label="Back">${icon('back')}<span>Back</span></button><span class="dt-mtitle" title="${esc(spec.title)}">${esc(spec.title)}</span></div>
 <header class="dt-hero dt-head"><div class="dt-kind"><i class="dt-dot dt-dot-${DOT[type] || 'ink'}" aria-hidden="true"></i>${spec.kind || ''}</div><h2 class="dt-title">${esc(spec.title)}</h2>${spec.sub ? `<div class="dt-sub">${spec.sub}</div>` : ''}${spec.crumb || ''}${(spec.badges || []).filter(Boolean).length ? `<div class="dt-badges">${spec.badges.filter(Boolean).join('')}</div>` : ''}<div class="dt-actions">${acts.join('')}</div></header>
 ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map(([l, v, t]) => `<div class="dt-fact"${t ? ` title="${esc(t)}"` : ''}><dt>${esc(l)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
 <nav class="dt-snav seg" aria-label="Sections"></nav>
@@ -246,13 +281,14 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
     if (sv.length) {
       const by = {};
       sv.forEach(r => { const y = String(r[0] || r[1] || '').slice(0, 4) || '—'; (by[y] = by[y] || []).push(r); });
-      const html = Object.keys(by).sort((a, b) => a === '—' ? -1 : b === '—' ? 1 : a.localeCompare(b)).map(y => `<div class="dt-year"><div class="dt-yl">${esc(y === '—' ? 'Undated' : y)}</div><ol class="dt-tl">${by[y].map(r => {
+      const html = Object.keys(by).sort((a, b) => a === '—' ? -1 : b === '—' ? 1 : a.localeCompare(b)).map(y => `<div class="dt-year"><div class="dt-yl${y === '—' ? ' dt-yl-u' : ''}">${esc(y === '—' ? 'Undated' : y)}</div><ol class="dt-tl">${by[y].map(r => {
         const txt = r[2] || evName(r[3]) || '';
         const t = r[3] && evName(r[3]) ? L('event', r[3], txt) : esc(txt);
-        return `<li class="dt-tl-${esc((r[6] || '').replace(/[^a-z]/gi, ''))}"><span class="dt-d">${esc(rng(r[0], r[1]))}</span> ${t}${r[7] ? ` <span class="dt-tag">${esc(tag(r[7]))}</span>` : ''}${r[6] ? ` <span class="dt-tag">${esc(tag(r[6]))}</span>` : ''} ${cite(r[5], 2)}</li>`;
+        return `<li class="dt-tl-${esc((r[6] || '').replace(/[^a-z]/gi, ''))}"><span class="dt-d">${esc(rng(r[0], r[1]))}</span> ${t}${r[7] ? (cl => cl.length ? ` <button type="button" class="dt-tag dt-cotag" data-co="${esc(cl[0])}" title="${esc(r[7])}">${cl.length > 1 ? 'Cos.' : 'Co.'} ${esc(cl.join(', '))}</button>` : ` <span class="dt-tag">${esc(tag(r[7]))}</span>`)(coOf(r[7])) : ''}${r[6] ? ` <span class="dt-tag">${esc(tag(r[6]))}</span>` : ''} ${cite(r[5], 2)}</li>`;
       }).join('')}</ol></div>`).join('');
       S.push({ g: 'timeline', title: 'Service', n: sv.length, html });
     }
+    if (u.co && u.co.length) S.push({ g: 'timeline', title: 'Companies', n: u.co.length, cls: 'dt-cos', id: 'dt-companies', html: companiesHtml(u.co) });
     if (u.tk && u.tk.length > 1) {
       const tk = u.tk;
       const m = mapSection({ route: tk.map(p => [p[1], p[2]]), events: tk.filter(p => p[3] && p[1] != null).map(p => [p[1], p[2], fmt(p[0]) + ' · ' + evName(p[3]), 0, 0, p[3]]), label: 'Route of ' + name, startLabel: 'Start ' + fmt(tk[0][0]), endLabel: 'End ' + fmt(tk[tk.length - 1][0]) },
@@ -504,6 +540,16 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
   });
 
   document.addEventListener('click', ev => {
+    const cb = ev.target.closest('.dt-cobtn, .dt-cotag');
+    if (cb) {
+      const wrap = cb.closest('.dt-shell'), sec = wrap && wrap.querySelector('.dt-cos'); if (!sec) return;
+      const c = cb.dataset.co;
+      if (!sec.querySelector(`.dt-copanel[data-co="${CSS.escape(c)}"]`)) return;
+      sec.querySelectorAll('.dt-cobtn').forEach(b => b.setAttribute('aria-selected', b.dataset.co === c ? 'true' : 'false'));
+      sec.querySelectorAll('.dt-copanel').forEach(p => { p.hidden = p.dataset.co !== c; });
+      if (cb.classList.contains('dt-cotag')) { sec.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); const b = sec.querySelector(`.dt-cobtn[data-co="${CSS.escape(c)}"]`); if (b) b.focus({ preventScroll: true }); }
+      return;
+    }
     const sn = ev.target.closest('.dt-sn');
     if (sn) {
       ev.preventDefault();

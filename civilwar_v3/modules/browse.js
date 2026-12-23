@@ -150,7 +150,7 @@
         <header class="bw-h"><h2>${esc(m.label)}</h2><p class="meta">${esc(DESC[e] || '')}</p></header>
         <div class="bw-bar cwt-bar">
           <label class="cwt-search"><span class="sr-only">Search ${esc(m.label)}</span><svg class="cwt-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 4 4" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" class="bw-q" placeholder="Search ${esc(m.label.toLowerCase())}…" autocomplete="off" spellcheck="false"></label>
-          <label class="cwt-chip is-on"><span class="cwt-chip-l">Sort</span><select class="bw-s" aria-label="Sort">${m.sorts.map(s => `<option value="${esc(s.key)}">${esc(s.label)}</option>`).join('')}</select></label>
+          <label class="cwt-chip${sort !== defSort ? ' is-on' : ''}"><span class="cwt-chip-l">Sort</span><select class="bw-s" aria-label="Sort">${m.sorts.map(s => `<option value="${esc(s.key)}">${esc(s.label)}</option>`).join('')}</select></label>
           ${m.facets.map(f => `<label class="cwt-chip" data-f="${esc(f.key)}"><span class="cwt-chip-l">${esc(f.label)}</span><select class="bw-f" data-f="${esc(f.key)}" aria-label="${esc(f.label)}"><option value="__all">All</option>${f.values.map(v => `<option value="${esc(v.v)}">${esc(facetLabel(e, f.key, v.v))} (${nf(v.n)})</option>`).join('')}</select></label>`).join('')}
           <span class="cwt-count bw-count" aria-live="polite"></span>
         </div>

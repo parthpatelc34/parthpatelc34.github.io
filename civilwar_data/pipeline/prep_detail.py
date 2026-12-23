@@ -293,9 +293,20 @@ for u, lst in uevents.items():
     for e, det, co in lst:
         if e not in best or (best[e][1] and not det): best[e] = [e, det, co]
     d['ev'] = [trim(x) for x in sorted(best.values(), key=lambda x: edate[x[0]])]
+# companies (pipeline/companies.py -> unit_companies.csv): co = [[company, [[kind, d0, d1, place, event_id, text, src], ...]], ...]
+_cof = os.path.join(M, 'unit_companies.csv')
+if os.path.exists(_cof):
+    _co = collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in csv.DictReader(open(_cof, encoding='utf-8')):
+        if ud(r['unit_id']) is None: continue
+        e_ = r['event_id'] if r['event_id'] in ev else None
+        t = '' if e_ and r['text'] == ev[e_]['name'] else r['text'][:200]
+        _co[r['unit_id']][r['company']].append(trim([r['kind'], r['date_start'], r['date_end'], r['place'], e_, t, pages(r['sources'], 2)]))
+    for u, cs in _co.items():  # unit_companies.csv is already in company order
+        ud(u)['co'] = [[c, sorted(es, key=lambda x: (x[1] or '9'))[:150]] for c, es in cs.items()]
 for k, v in ush.items():
     for d in v.values():
-        for f in ('sv', 'at', 'ls', 'ev', 'cp', 'tk'):
+        for f in ('sv', 'at', 'ls', 'ev', 'cp', 'tk', 'co'):
             if not d.get(f): d.pop(f, None)
     dump(v, 'unit', k + '.json')
 
