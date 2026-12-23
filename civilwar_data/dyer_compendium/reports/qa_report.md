@@ -101,9 +101,10 @@
 ## Independent spot check against the page text
 
 - 240 random records (service entries, events, assignments, unit-event links, commanders), checked by agents that did not extract them
-- correct 219 (91.2%) · minor error 19 (7.9%) · wrong 2 (0.8%) · not found 0
-  - wrong: attachment — Cited page gives 1 Brig., 3 Div., 21 Corps, not the Left Wing of the 14th Corps. The page records a transfer (Nov 1862 from 11 Brig. 5 Div. 2 Corps Ohio, to Jan 1863), not an attachment over that span
-  - wrong: event — The 5/36/60/101 losses belong to the Buzzard's Roost Gap combat of Oct. 13-14. The Block House skirmish lists no losses. The claim also merges in the Gap's unit entry.
+- correct 225 (93.8%) · minor error 12 (5.0%) · wrong 3 (1.2%) · not found 0
+  - wrong: commander — King commanded brigades/1st Division, XIV Corps, Army of the Cumberland, not the Army of the Cumberland itself
+  - wrong: event — union units 'Confederate Reports' is a source note, not a unit; no Union units listed
+  - wrong: commander — page has no commander record for Dix; only 10th Maine 'Attached to Dix's Division to November, 1861'
 - The two unit-merge errors found here (Potomac Home Brigade, New Orleans regiments) were fixed in resolve.py before this build.
 
 ## Known limitations
@@ -115,4 +116,4 @@
 
 ## ID stability vs previous build
 
-- canonical ids that changed (merged into or split from another record): 357 — see id_changes.csv
+- canonical ids that changed (merged into or split from another record): 0 — see id_changes.csv

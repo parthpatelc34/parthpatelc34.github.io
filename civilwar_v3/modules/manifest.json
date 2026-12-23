@@ -1,5 +1,5 @@
 {
-  "version": "1",
+  "version": "2",
   "modules": [
     "search.css",
     "search.js",
@@ -12,6 +12,12 @@
     "polish.css",
     "polish.js",
     "detail.css",
-    "detail.js"
+    "detail.js",
+    "chain.css",
+    "chain.js",
+    "fleet.css",
+    "fleet.js",
+    "oob.css",
+    "oob.js"
   ]
 }

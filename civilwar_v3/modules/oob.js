@@ -1,0 +1,311 @@
+// Order of battle tab (#oob?date=YYYY-MM-DD&root=<node>) and formation pages (#formation/<id>).
+// Data: x/s/org/*.json (tree), x/s/form/<sh>.json (formation pages, commanders). All lazy.
+(() => {
+  const B = 'x/s/';
+  const cache = {};
+  const J = p => cache[p] || (cache[p] = fetch(B + p).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }).catch(e => { delete cache[p]; throw e; }));
+  const sh = id => (parseInt(id.slice(1, 3), 16) % 64).toString(16).padStart(2, '0');
+  const esc = s => CW.util.esc(s == null ? '' : String(s));
+  const cite = (s, n) => s ? CW.util.cite(s, n) : '';
+  const fk = s => !s ? '' : s.length === 4 ? s + '-01' : s.slice(0, 7);
+  const tk = s => !s ? '' : s.length === 4 ? s + '-12' : s.slice(0, 7);
+  const okM = (vf, vt, M) => (!vf || fk(vf) <= M) && (!vt || tk(vt) >= M);
+  const okD = (vf, vt, D) => (!vf || (vf.length === 10 ? vf <= D : fk(vf) <= D.slice(0, 7))) && (!vt || (vt.length === 10 ? vt >= D : tk(vt) >= D.slice(0, 7)));
+  const rng = (a, b) => a || b ? CW.util.range(a || '?', b || '?') : '';
+  const ROLES = ['demonstration', 'detachment', 'engaged', 'garrison', 'pursuit', 'reserve', 'support', 'unknown'];
+  const ECH_ORDER = ['nation', 'army', 'military_division', 'department', 'district', 'sub_district', 'wing', 'corps', 'cavalry_corps', 'defenses', 'division', 'brigade', 'separate_brigade', 'artillery_reserve', 'post', 'legion', 'regiment', 'battalion', 'squadron', 'battery', 'independent_company', 'company', 'detachment', 'staff', 'band', 'ship_crew', 'establishment', 'other'];
+  const RANK = { 'Major General': 'Maj. Gen.', 'Brigadier General': 'Brig. Gen.', 'Lieutenant General': 'Lt. Gen.', 'Colonel': 'Col.', 'Lieutenant Colonel': 'Lt. Col.', 'Major': 'Maj.', 'Captain': 'Capt.', 'General': 'Gen.' };
+  const natural = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+
+  let IX = null;
+  const index = () => J('org/index.json').then(x => (IX = x));
+  const ech = i => (IX && IX.echelons[i]) || '';
+  const echLabel = i => ech(i).replace(/_/g, ' ');
+  const echRank = i => { const k = ECH_ORDER.indexOf(ech(i)); return k < 0 ? 99 : k; };
+  const orgShard = async id => { await index(); const s = IX.node[id]; return s ? J('org/' + s + '.json') : null; };
+  const form = async id => { if (id[0] !== 'C') return null; try { return (await J('form/' + sh(id) + '.json'))[id] || null; } catch (e) { return null; } };
+  const formSync = id => { const p = cache['form/' + sh(id) + '.json']; return p && p._v ? p._v[id] : undefined; };
+  const loadForms = ids => Promise.all([...new Set(ids.filter(i => i[0] === 'C').map(sh))].map(s => { const p = J('form/' + s + '.json'); return p.then(v => { p._v = v; }).catch(() => { p._v = {}; }); }));
+
+  // Best edge rule (DETAIL_DATA.md): valid at month, highest confidence, dated before undated, non-detachment.
+  const better = (a, b) => !b || a[5] > b[5] || (a[5] === b[5] && ((!!(a[2] || a[3])) > (!!(b[2] || b[3])) || ((!!(a[2] || a[3])) === (!!(b[2] || b[3])) && !a[6] && !!b[6])));
+  const edgeIdx = o => o._byChild || (o._byChild = o.edges.reduce((m, e) => ((m[e[0]] || (m[e[0]] = [])).push(e), m), {}));
+  async function parentAt(id, M) {
+    const o = await orgShard(id); if (!o) return null;
+    let best = null;
+    for (const e of edgeIdx(o)[id] || []) if (okM(e[2], e[3], M) && better(e, best)) best = e;
+    return best;
+  }
+  async function chainAt(id, M) {
+    const out = []; const seen = new Set([id]); let cur = id;
+    for (let i = 0; i < 10; i++) { const e = await parentAt(cur, M); if (!e || seen.has(e[1])) break; seen.add(e[1]); out.push(e); cur = e[1]; }
+    return out;
+  }
+  async function nodeInfo(id) { const o = await orgShard(id); return o && o.nodes[id]; }
+
+  // Tree for root R at month M, from the root's shard.
+  function buildTree(o, R, M, undated) {
+    const N = o.nodes, kids = {};
+    for (const [c, es] of Object.entries(edgeIdx(o))) {
+      const n = N[c]; if (!n) continue;
+      if (n[8] && N[n[8]]) continue;                                   // duplicate of another row
+      if ((n[5] || n[6]) && !okM(n[5], n[6], M)) continue;
+      let best = null;
+      for (const e of es) {
+        if (!okM(e[2], e[3], M)) continue;
+        if (!e[2] && !e[3]) { const p = N[e[1]]; if (p && (p[5] || p[6]) && !okM(p[5], p[6], M)) continue; if (!undated && !n[5] && !n[6]) continue; }
+        if (better(e, best)) best = e;
+      }
+      if (best) { const p = (N[best[1]] && N[best[1]][8] && N[N[best[1]][8]]) ? N[best[1]][8] : best[1]; (kids[p] || (kids[p] = [])).push([c, best]); }
+    }
+    const seen = new Set();
+    const mk = (id, edge, depth) => {
+      seen.add(id);
+      const n = N[id] || ['c', -1, '', id, id];
+      const ch = depth > 9 ? [] : (kids[id] || []).filter(([c]) => !seen.has(c)).map(([c, e]) => mk(c, e, depth + 1));
+      ch.sort((a, b) => (a.k === 'u') - (b.k === 'u') || echRank(a.ec) - echRank(b.ec) || natural(a.sn, b.sn));
+      const units = ch.reduce((s, c) => s + (c.k === 'u' ? 1 : c.units), 0);
+      return { id, k: n[0], ec: n[1], sd: n[2], name: n[3], sn: n[4] || n[3], src: n[7], vf: n[5], vt: n[6], edge, ch, units, size: ch.reduce((s, c) => s + 1 + c.size, 0) };
+    };
+    return mk(R, null, 0);
+  }
+
+  function commandersAt(f, D) {
+    if (!f || !f.cmd) return [];
+    return f.cmd.filter(r => (r[4] || r[5]) && okD(r[4], r[5], D)).sort((a, b) => (b[4] || '').localeCompare(a[4] || ''));
+  }
+  const cmdHtml = (rs) => { const r = rs[0]; return `${r[3] ? `<span class="oob-rk">${esc(RANK[r[3]] || r[3])}</span> ` : ''}${r[0] ? CW.util.link('person', r[0], r[1]) : esc(r[1])}${r[6] ? ' <span class="oob-inf" title="Dates inferred">~</span>' : ''} ${cite(r[7], 1)}` + (rs.length > 1 ? ` <span class="oob-rk" title="${esc(rs.slice(1).map(x => x[1] + ' (' + rng(x[4], x[5]) + ')').join('; '))}">(+${rs.length - 1} more)</span>` : ''); };
+
+  // ------------------------------------------------------------------ tab
+  let el, st = { root: (/[#&?]root=([A-Za-z0-9]+)/.exec(location.hash) || [])[1] || 'C9423adbe10', date: null, q: '', undated: false, sync: true, open: new Set(), tree: null, M: '' }, rendering = 0, lastKey = '';
+  const today = () => st.date || CW.map.getDate();
+
+  async function rootOptions() {
+    await index();
+    const opts = [];
+    for (const [name, , roots] of IX.shards) if (!/^misc-/.test(name)) for (const [id, nm] of roots) opts.push([id, nm, name === 'csa' ? 'Confederate' : 'Union']);
+    return opts;
+  }
+
+  async function show() {
+    if (!el) return;
+    const D = today(), M = D.slice(0, 7), key = st.root + '|' + M + '|' + st.undated;
+    const my = ++rendering;
+    const tw = el.querySelector('.oob-tree');
+    if (key !== lastKey) {
+      tw.classList.add('oob-busy');
+      let o; try { o = await orgShard(st.root); } catch (e) { o = null; }
+      if (my !== rendering) return;
+      if (!o || !o.nodes[st.root]) { tw.innerHTML = `<p class="oob-note">No organization record for ${esc(st.root)}.</p>`; tw.classList.remove('oob-busy'); return; }
+      const t0 = performance.now();
+      st.tree = buildTree(o, st.root, M, st.undated); st.M = M; lastKey = key;
+      if (!st.open.size || !st._openFor || st._openFor !== st.root) { st.open = new Set([st.root, ...st.tree.ch.map(c => c.id)]); st._openFor = st.root; }
+      st._ms = performance.now() - t0;
+    }
+    paint(D);
+    tw.classList.remove('oob-busy');
+    // breadcrumb: chain above the root at this month
+    const bc = el.querySelector('.oob-bc');
+    chainAt(st.root, M).then(async ch => {
+      if (my !== rendering) return;
+      const parts = [];
+      for (const e of ch.reverse()) { const n = await nodeInfo(e[1]); parts.push(`<a href="#oob?root=${esc(e[1])}" data-root="${esc(e[1])}">${esc(n ? n[4] || n[3] : e[1])}</a> ${cite(e[7], 1)}`); }
+      bc.innerHTML = parts.length ? 'Part of: ' + parts.join(' <span class="oob-sep">›</span> ') : '';
+    }).catch(() => { bc.innerHTML = ''; });
+  }
+
+  function match(n, q) { return n.name.toLowerCase().includes(q) || n.sn.toLowerCase().includes(q); }
+  function paint(D) {
+    const t = st.tree, q = st.q.trim().toLowerCase(), tw = el.querySelector('.oob-tree');
+    let vis = null, hits = 0;
+    if (q.length > 1) {
+      vis = new Set();
+      const walk = (n, path) => { let any = false; if (match(n, q)) { hits++; any = true; path.forEach(p => vis.add(p)); vis.add(n.id); } for (const c of n.ch) if (walk(c, path.concat(n.id))) any = true; return any; };
+      walk(t, []);
+    }
+    const need = [];
+    const row = (n, depth) => {
+      if (vis && !vis.has(n.id)) return '';
+      const isOpen = vis ? true : st.open.has(n.id);
+      const hasCh = n.ch.length > 0;
+      if (n.k === 'c') need.push(n.id);
+      const nm = q.length > 1 && match(n, q) ? esc(n.name).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[&<>"']/g, c => esc(c)), 'ig'), m => `<mark>${m}</mark>`) : esc(depth ? n.sn : n.name);
+      const link = n.k === 'u' ? `<a class="oob-nm" href="#unit/${esc(n.id)}" data-type="unit" data-id="${esc(n.id)}">${nm}</a>` : `<a class="oob-nm" href="#formation/${esc(n.id)}" data-type="formation" data-id="${esc(n.id)}" title="${esc(n.name)}">${nm}</a>`;
+      const det = n.edge && n.edge[6] ? ` <span class="badge" title="Detachment">${esc(n.edge[6])}</span>` : '';
+      const cnt = hasCh ? `<span class="oob-cnt" title="${n.units} regiments/batteries below, ${n.ch.length} direct">${n.units ? n.units.toLocaleString() : n.ch.length}</span>` : '';
+      const es = n.k === 'c' && n.ec >= 0 ? `<span class="oob-ec oob-e-${esc(ech(n.ec))}">${esc(echLabel(n.ec))}</span>` : '';
+      const focus = hasCh && depth ? `<button class="oob-fo" data-root="${esc(n.id)}" title="Show this formation as the root" aria-label="Focus on ${esc(n.sn)}">⤢</button>` : '';
+      const head = `<div class="oob-row${n.sd && n.sd !== 'USA' ? ' oob-csa' : ''}" style="--d:${depth}">${hasCh ? `<button class="oob-tg" data-id="${esc(n.id)}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Collapse' : 'Expand'}">${isOpen ? '▾' : '▸'}</button>` : '<span class="oob-tg0"></span>'}${es}${link}${det}${cnt}${n.k === 'c' ? `<span class="oob-cmd" data-c="${esc(n.id)}"></span>` : ''}<span class="oob-src">${cite(n.edge ? n.edge[7] : n.src, 1)}</span>${focus}</div>`;
+      let kids = '';
+      if (hasCh && isOpen) {
+        const list = n.ch; const lim = vis ? list.length : (st['more_' + n.id] ? list.length : 150);
+        kids = list.slice(0, lim).map(c => row(c, depth + 1)).join('') + (list.length > lim ? `<div class="oob-row" style="--d:${depth + 1}"><span class="oob-tg0"></span><button class="btn ctl-sm oob-more" data-more="${esc(n.id)}">Show all ${list.length}</button></div>` : '');
+      }
+      return head + kids;
+    };
+    const html = row(t, 0);
+    tw.innerHTML = html || `<p class="oob-note">No formation matches “${esc(st.q)}”.</p>`;
+    el.querySelector('.oob-meta').innerHTML = `${t.size.toLocaleString()} formations and units on ${esc(CW.util.fmt(D))} · ${t.units.toLocaleString()} regiments and batteries${vis ? ` · ${hits} match${hits === 1 ? '' : 'es'}` : ''}`;
+    fillCmd(need, D);
+  }
+  async function fillCmd(ids, D) {
+    const my = rendering;
+    await loadForms(ids);
+    if (my !== rendering) return;
+    for (const s of el.querySelectorAll('.oob-cmd')) {
+      const f = formSync(s.dataset.c);
+      const rs = commandersAt(f, D);
+      s.innerHTML = rs.length ? cmdHtml(rs) : '';
+    }
+  }
+
+  function setRoot(id, push = true) {
+    if (!id || id === st.root) return;
+    st.root = id; st.open = new Set(); st._openFor = null; lastKey = '';
+    CW.route.set({ root: id }, { push });
+    const sel = el && el.querySelector('.oob-root'); if (sel) sel.value = [...sel.options].some(o => o.value === id) ? id : '';
+    show();
+  }
+
+  CW.registerTab('oob', 'Order of battle', async (sec) => {
+    el = sec;
+    sec.innerHTML = `<div class="oob-wrap"><div class="oob-top"><h2>Order of battle</h2><p class="oob-note">The Union and Confederate command trees as they stood on a given date, from Dyer's Part I organization lists, the regimental histories and the Official Records. Every link carries its Dyer citation.</p>
+      <div class="oob-ctl"><label>Root <select class="oob-root"><option value="">(other)</option></select></label>
+      <label>Date <input type="date" class="oob-date"></label>
+      <button class="btn ctl-sm oob-step" data-s="-1" title="Previous month" aria-label="Previous month">‹</button><button class="btn ctl-sm oob-step" data-s="1" title="Next month" aria-label="Next month">›</button>
+      <label class="oob-ck"><input type="checkbox" class="oob-sync" checked> Sync with map</label>
+      <label class="oob-ck" title="Include Part I header links that carry no dates"><input type="checkbox" class="oob-und"> Undated links</label>
+      <input type="search" class="oob-q" placeholder="Search this tree…" aria-label="Search the tree">
+      <button class="btn ctl-sm oob-x" data-x="1">Expand all</button><button class="btn ctl-sm oob-x" data-x="0">Collapse</button></div>
+      <div class="oob-bc"></div><div class="oob-meta"></div></div>
+      <div class="oob-tree" role="tree"><p class="oob-note">Loading…</p></div></div>`;
+    const r = CW.map.range(), di = sec.querySelector('.oob-date');
+    di.min = r.start; di.max = r.end; di.value = today();
+    const sel = sec.querySelector('.oob-root');
+    const opts = await rootOptions().catch(() => []);
+    let og = '';
+    for (const side of ['Union', 'Confederate']) og += `<optgroup label="${side}">${opts.filter(o => o[2] === side).map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</optgroup>`;
+    sel.insertAdjacentHTML('beforeend', og);
+    sel.value = [...sel.options].some(o => o.value === st.root) ? st.root : '';
+    sel.onchange = () => sel.value && setRoot(sel.value);
+    const setDate = iso => {
+      if (!iso) return;
+      if (st.sync) { st.date = null; CW.map.setDate(iso); } else { st.date = iso; }
+      di.value = iso; show();
+    };
+    di.onchange = () => setDate(di.value);
+    sec.querySelectorAll('.oob-step').forEach(b => b.onclick = () => {
+      const d = new Date(today() + 'T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() + +b.dataset.s);
+      let iso = d.toISOString().slice(0, 10); if (iso < r.start) iso = r.start; if (iso > r.end) iso = r.end; setDate(iso);
+    });
+    sec.querySelector('.oob-sync').onchange = e => { st.sync = e.target.checked; if (st.sync) { const v = di.value; st.date = null; CW.map.setDate(v); } else st.date = CW.map.getDate(); };
+    sec.querySelector('.oob-und').onchange = e => { st.undated = e.target.checked; show(); };
+    let qt; sec.querySelector('.oob-q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value; if (st.tree) paint(today()); }, 120); };
+    sec.querySelectorAll('.oob-x').forEach(b => b.onclick = () => {
+      if (!st.tree) return;
+      if (b.dataset.x === '1') { const all = new Set(); const w = n => { if (n.ch.length) { all.add(n.id); n.ch.forEach(w); } }; w(st.tree); st.open = all; }
+      else st.open = new Set([st.root]);
+      paint(today());
+    });
+    const tw = sec.querySelector('.oob-tree');
+    tw.addEventListener('click', e => {
+      const t = e.target.closest('button, a'); if (!t) return;
+      if (t.classList.contains('oob-tg')) { const id = t.dataset.id; st.open.has(id) ? st.open.delete(id) : st.open.add(id); paint(today()); }
+      else if (t.dataset.root) { e.preventDefault(); setRoot(t.dataset.root); }
+      else if (t.dataset.more) { st['more_' + t.dataset.more] = 1; paint(today()); }
+      else if (t.dataset.type) { e.preventDefault(); CW.openDetail(t.dataset.type, t.dataset.id); }
+    });
+    sec.querySelector('.oob-bc').addEventListener('click', e => { const a = e.target.closest('a[data-root]'); if (a) { e.preventDefault(); setRoot(a.dataset.root); } });
+    let lastM = '';
+    CW.map.onDateChange(iso => {
+      if (!st.sync) return;
+      if (document.activeElement !== di) di.value = iso;
+      if (CW.currentTab() !== 'oob') return;
+      if (iso.slice(0, 7) !== lastM || !CW.map.isPlaying()) { lastM = iso.slice(0, 7); show(); }
+    });
+    show();
+  }, { before: 'data', onShow: () => { if (el) { onRoute(CW.route.current()); const di = el.querySelector('.oob-date'); if (di && st.sync) di.value = CW.map.getDate(); show(); } } });
+  function onRoute(cur) { if (!cur || (cur.path !== 'oob' && cur.tab !== 'oob')) return; const r = (cur.params || {}).root; if (r && r !== st.root) { if (el) setRoot(r, false); else st.root = r; } }
+  CW.on('route', onRoute);
+
+  // ------------------------------------------------------------------ formation page
+  const pos = (s, lo, hi) => { if (!s) return null; const y = +s.slice(0, 4), m = s.length >= 7 ? +s.slice(5, 7) - 1 : 0, d = s.length >= 10 ? +s.slice(8, 10) - 1 : 0; return Math.max(0, Math.min(1, ((y + (m + d / 30) / 12) - lo) / (hi - lo))); };
+  const yr = s => s ? +s.slice(0, 4) + (s.length >= 7 ? (+s.slice(5, 7) - 1) / 12 : 0) : null;
+  const L = (id, name) => id && id[0] === 'U' ? CW.util.link('unit', id, name) : id && id[0] === 'C' ? CW.util.link('formation', id, name) : esc(name);
+  const sec = (title, html, n) => html ? `<section class="dt-sec"><h3>${title}${n != null ? ` <span class="dt-n">${Number(n).toLocaleString()}</span>` : ''}</h3>${html}</section>` : '';
+  const more = (items, k) => items.length <= k ? items.join('') : items.slice(0, k).join('') + `<details class="dt-moreitems"><summary>${items.length - k} more</summary>${items.slice(k).join('')}</details>`;
+
+  async function renderFormation(box, id) {
+    box.innerHTML = '<div class="dt-wrap"><p class="dt-load">Loading formation…</p></div>';
+    const dr = document.getElementById('drawer'); if (dr) dr.classList.add('dt-wide');
+    if (id[0] === 'U') { CW.openDetail('unit', id); return; }
+    let f, node, o;
+    try { [f, o] = await Promise.all([form(id), orgShard(id)]); node = o && o.nodes[id]; } catch (e) { }
+    if (!f && !node) { box.innerHTML = `<div class="dt-wrap"><p class="dt-note">No formation record for ${esc(id)}.</p></div>`; return; }
+    f = f || { n: node[3], sn: node[4], ec: IX.echelons[node[1]], sd: node[2], vf: node[5], vt: node[6], src: node[7], nm: o.names[id], par: (edgeIdx(o)[id] || []).map(e => [e[1], '', e[2], e[3], e[4], e[6], e[7]]), comp: o.edges.filter(e => e[1] === id).map(e => [e[0], (o.nodes[e[0]] || [])[3] || e[0], (o.nodes[e[0]] || [])[1], e[2], e[3], e[4], e[6], e[7]]) };
+    const side = f.sd === 'USA' ? '<span class="badge u">Union</span>' : f.sd ? '<span class="badge c">Confederate</span>' : '';
+    let h = `<div class="dt-wrap"><div class="dt-head"><div class="dt-kind">${esc((f.ec || 'formation').replace(/_/g, ' '))}</div><h2>${esc(f.n)}</h2><div class="dt-sub">${side} ${esc(rng(f.vf, f.vt))}${f.th ? ' · ' + esc(f.th) : ''} ${cite(f.src, 4)}</div></div>`;
+    h += `<div class="dt-actions"><a class="btn ctl-sm" href="#oob?root=${esc(id)}${f.vf ? '&date=' + esc(fk(f.vf)) + '-15' : ''}" onclick="event.preventDefault();CW.closeDetail();CW.route.go('#oob?root=${esc(id)}${f.vf && f.vf.length >= 7 ? `&date=${esc(fk(f.vf))}-15` : ''}')">Order of battle</a></div>`;
+    if (f.rep) h += `<p class="dt-note">Duplicate row of ${L(f.rep, 'another formation record')}.</p>`;
+    // names
+    const nm = (f.nm || []).filter(r => r[0] !== f.n);
+    if (nm.length) h += sec('Names over time', `<ul class="dt-list">${nm.map(r => `<li>${esc(r[0])} ${r[1] ? `<span class="dt-tag">${esc(String(r[1]).replace(/_/g, ' '))}</span>` : ''} <span class="dt-note">${esc(rng(r[2], r[3]))}</span> ${cite(r[4], 2)}</li>`).join('')}</ul>`, nm.length);
+    // parents
+    const par = (f.par || []).slice().sort((a, b) => (a[2] || '9').localeCompare(b[2] || '9'));
+    if (par.length) {
+      h += sec('Parent chain over time', `<ul class="dt-chainlist oob-par">${par.map((r, i) => `<li><span class="dt-d">${esc(rng(r[2], r[3]) || 'undated')}</span> <span class="oob-pc" data-i="${i}">${L(r[0], r[1] || r[0])}</span>${r[5] ? ` <span class="dt-tag">${esc(r[5])}</span>` : ''} ${cite(r[6], 2)}</li>`).join('')}</ul>`, par.length);
+    }
+    // composition timeline
+    const comp = f.comp || [];
+    if (comp.length) {
+      const ys = comp.flatMap(r => [yr(r[3]), yr(r[4])]).concat([yr(f.vf), yr(f.vt)]).filter(v => v != null);
+      let lo = Math.floor(Math.min(...ys, 1865)), hi = Math.ceil(Math.max(...ys, 1861) + 1 / 12); if (hi - lo < 1) hi = lo + 1;
+      const ticks = []; for (let y = lo; y <= hi; y++) ticks.push(`<span style="left:${((y - lo) / (hi - lo) * 100).toFixed(2)}%">${y}</span>`);
+      const byId = new Map(); for (const r of comp) { const k = r[0] || r[1]; if (!byId.has(k)) byId.set(k, []); byId.get(k).push(r); }
+      const rows = [...byId.values()].sort((a, b) => (a[0][3] || '9').localeCompare(b[0][3] || '9') || natural(a[0][1] || '', b[0][1] || '')).map(rs => {
+        const bars = rs.map(r => { const a = pos(r[3], lo, hi), b = pos(r[4], lo, hi); if (a == null && b == null) return `<i class="oob-bar oob-und" style="left:0;width:100%" title="Undated"></i>`; const x = a ?? 0, w = Math.max(0.006, (b ?? 1) - x); return `<i class="oob-bar${r[6] ? ' oob-det' : ''}" style="left:${(x * 100).toFixed(2)}%;width:${(w * 100).toFixed(2)}%" title="${esc(rng(r[3], r[4]))}${r[6] ? ' · ' + esc(r[6]) : ''}"></i>`; }).join('');
+        const r = rs[0]; const nmS = (r[1] || '').endsWith(', ' + f.n) ? r[1].slice(0, -(f.n.length + 2)) : r[1];
+        return `<div class="oob-tr"><div class="oob-tn" title="${esc(r[1])}">${L(r[0], nmS)}${r[6] ? ` <span class="dt-tag">${esc(r[6])}</span>` : ''}</div><div class="oob-tb">${bars}</div><div class="oob-tc">${cite(r[7], 1)}</div></div>`;
+      });
+      h += sec('Composition over time', `<div class="oob-tl"><div class="oob-tr oob-ax"><div class="oob-tn"></div><div class="oob-tb">${ticks.join('')}</div><div class="oob-tc"></div></div>${more(rows, 60)}</div><p class="dt-note">Bars show when each unit or sub-formation was attached; hatched bars are undated Part I links.</p>`, byId.size);
+    }
+    // commanders
+    const cmd = f.cmd || [];
+    if (cmd.length) h += sec('Commanders', `<ol class="dt-tl">${cmd.map(r => `<li><span class="dt-d">${esc(rng(r[4], r[5]) || 'date unknown')}</span> ${r[0] ? CW.util.link('person', r[0], r[1]) : esc(r[1])}${r[3] ? ` <span class="dt-note">${esc(r[3])}</span>` : ''}${r[2] && r[2] !== 'commanding' ? ` <span class="dt-tag">${esc(r[2])}</span>` : ''}${r[6] ? ' <span class="dt-tag" title="Dates inferred from neighbouring entries">inferred</span>' : ''}${r[8] ? ' <span class="dt-tag" title="Sources disagree">conflict</span>' : ''} ${cite(r[7], 3)}</li>`).join('')}</ol>`, cmd.length);
+    // lineage
+    const lin = (rows, dir) => rows.map(r => `<li><span class="dt-d">${esc(r[2] ? CW.util.fmt(r[2]) : '')}</span> <span class="dt-tag">${esc(String(r[3] || '').replace(/_/g, ' '))}</span> ${dir} ${L(r[0], r[1] || r[4])}${r[5] && +r[5] ? ` <span class="dt-note">${esc(r[5])} unit${+r[5] === 1 ? '' : 's'}${r[6] && +r[6] < 1 ? ` · ${Math.round(r[6] * 100)}%` : ''}</span>` : ''} ${cite(r[7], 2)}</li>`);
+    const lf = f.lf || [], lt = f.lt || [];
+    if (lf.length || lt.length) h += sec('Lineage', `<ul class="dt-list">${lin(lf, 'from').join('')}${more(lin(lt, 'into'), 20)}</ul>`, lf.length + lt.length);
+    // battles of its units during membership
+    const evs = new Map();
+    for (const r of comp) {
+      if (!r[0] || r[0][0] !== 'U') continue;
+      const u = CW.data.unit(r[0]); if (!u) continue;
+      const a = fk(r[3] || f.vf), b = tk(r[4] || f.vt);
+      for (const eid of u.events) {
+        const e = CW.data.event(eid); if (!e || e.cls !== 0 || !e.start) continue;
+        const m = e.start.slice(0, 7); if ((a && m < a) || (b && m > b)) continue;
+        if (!evs.has(eid)) evs.set(eid, { e, n: 0 }); evs.get(eid).n++;
+      }
+    }
+    if (evs.size) {
+      const list = [...evs.values()].sort((x, y) => (x.e.start || '').localeCompare(y.e.start || ''));
+      const items = list.map(({ e, n }) => `<li class="${e.major ? 'dt-cls0' : ''}"><span class="dt-d">${esc(CW.util.fmt(e.start))}</span> ${CW.util.link('event', e.id, e.name)} <span class="dt-note">${n} of its unit${n === 1 ? '' : 's'}</span></li>`);
+      h += sec('Battles its units fought', `<ol class="dt-tl">${more(items, 40)}</ol><p class="dt-note">Engagements of the units above while they belonged to this formation, from their service records; each engagement's page carries its Dyer citation.</p>`, list.length);
+    }
+    h += `<p class="dt-foot">Formation record ${cite(f.src, 12)}</p></div>`;
+    box.innerHTML = h;
+    // fill the full chain above each parent at that link's start month
+    box.querySelectorAll('.oob-pc').forEach(async s => {
+      const r = par[+s.dataset.i]; const M = fk(r[2] || f.vf); if (!M || !r[0]) return;
+      try {
+        const ch = await chainAt(r[0], M); if (!ch.length) return;
+        const names = []; for (const e of ch) { const n = await nodeInfo(e[1]); names.push(`<span class="dt-sep">›</span> ${L(e[1], n ? n[4] || n[3] : e[1])}`); }
+        s.insertAdjacentHTML('beforeend', ' ' + names.join(' '));
+      } catch (e) { }
+    });
+  }
+  CW.registerDetail('formation', renderFormation);
+  CW.on('detail', d => { if (d && d.type === 'formation') { const dr = document.getElementById('drawer'); if (dr) dr.classList.add('dt-wide'); } });
+  CW.oob = { parentAt, chainAt, form, setRoot: id => setRoot(id) };
+})();

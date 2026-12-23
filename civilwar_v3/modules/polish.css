@@ -101,6 +101,7 @@ header :focus-visible,.pl-theme:focus-visible{outline-color:var(--focus)}
   .tblbar>*{flex:1 1 140px}
 
   th{top:56px}
+  .tw th{top:0}
 
   /* map fills the width; controls wrap */
   .stage{gap:12px;grid-template-columns:minmax(0,1fr)!important}
