@@ -880,7 +880,7 @@ L107cf3ef5c,merge,Lf97fe3bb69,"""Provost duty at"" prefix: ""Provost duty at New
 Lb75d267cb1,merge,Lcd69281850,"""Garrison duty at"" prefix: ""Garrison duty at Forts St. Phillip"" = Fort St. Philip"
 Lbc3a38e87e,rename,Fort Pike,"company note: ""3 Cos. at Fort Pike"""
 L9a188f0dfa,merge,Lf97fe3bb69,"duty phrase: ""Non-Veterans guard prisoners at New Orleans"" = New Orleans"
-L7fbf767e6c,state,VA,"geo9: Harrison's Landing: Harrison's Landing, Va."
+L7fbf767e6c,merge,L8a701d7c58,"spot19: '1 Co. Join at Harrison's Landing' is OCR of '1 Co. joined at Harrison's Landing' (DYER3 p751, Va., July 1862); its only mention is service row fb6fd5d3b3a8; same place as Harrison's Landing, Va."
 La27a53aec0,merge,L0a219e5194,"duty phrase: ""Detached for duty at New York"" = New York"
 Lf6a1cfdcd3,merge,Ld3684f7ef4,"""Provost duty at"" prefix: ""Provost duty at Winchester"" = Winchester"
 L32aa6a1497,merge,L903adb7a53,"""Provost duty at"" prefix: ""Provost duty at Opelousas"" = Opelousas"

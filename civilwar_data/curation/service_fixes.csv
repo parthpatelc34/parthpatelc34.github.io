@@ -2076,3 +2076,8 @@ b98cdcc065b0,location_ids,,spot18 id109: DYER3 p926 bogus place 'Relieved from a
 74596276a482,date_start,,"spot18 id237: DYER3 p1257 'Organization completed at Albany, N.Y. Left State ... March 8, 1862' - no date for completion"
 21334af13996,drop,1,"spot18 id30: fragment of 'Moved to Gloucester Point. Va., April' (DYER3 p1260); movement already in row 4660f5b181d2"
 be29c4ee4378,location_ids,Lf08666a5ae,"spot18 id94: DYER3 p186 Siege of Savannah (Ga.); drop Savannah, TN"
+fbafcaa4c401-2,event_id,,"spot19 id52: 202nd Pennsylvania 'Skirmishes at Salem October 8 and 16, 1864' (DYER3 p1756, guard duty on Manassas Gap Railroad) is Salem, Va.; not the Salem, Miss. action of 1863-10-08"
+58b86be87fde,date_start,1863-10-08,"spot19 id52: 7th Illinois Cavalry DYER3 p90 'Operations ... against Chalmers October 4-17. Lockhart's Mills October 6. Salem October 8' follows Grenada Aug. 1863; year is 1863, not 1864"
+58b86be87fde,date_end,1863-10-08,spot19 id52: as above
+fb6fd5d3b3a8,location_ids,L8a701d7c58,"spot19 junk place: DYER3 p751 '(1 Co. Join[ed] at Harrison's Landing July 23, and 3 Cos. at Minor's Hill, Va., September 4, 1862.)' = Harrison's Landing, Va."
+4660f5b181d2,location_ids,L8fd0a8cf1e,"spot19 recheck of round18 id30: surviving row 'Moved to Gloucester Point, Va., April' (DYER3 p1260) had no place; Gloucester Point, VA"

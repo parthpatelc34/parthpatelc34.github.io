@@ -183,7 +183,7 @@ for n, rows in T.items(): LOG[f'rows_in.{n}'] = len(rows)
 # ---- 0. stable row ids, computed before anything touches these rows (curated service/loss fixes key on them) ----
 import hashlib
 def _sha(s): return hashlib.sha1(s.encode('utf-8')).hexdigest()[:12]
-def service_rid(r): return _sha(r['unit_id'] + '|' + r['chunk'] + '|' + r['date_raw'] + '|' + r['text'])
+def service_rid(r): return _sha(r['unit_id'] + '|' + r['chunk'] + '|' + r['date_raw'] + '|' + (r.get('text_raw') or r['text']))  # round 19: text_raw keeps the id stable after the clause split
 def loss_rid(r): return _sha(r['record_kind'] + '|' + r['chunk'] + '|' + r['raw'] + '|' + (r['event_id'] or '') + '|' + (r['unit_id'] or ''))
 for t, fn in [('unit_service', service_rid), ('loss_records', loss_rid)]:
     if HEAD.get(t) is None: continue
@@ -2596,12 +2596,113 @@ for r in T['crosswalk']:
 for t, n in xw.items(): fkr[f'crosswalk.canonical_id[{t}]'] = n
 LOG['fk_missing'] = fkr
 
+
+# =====================================================================================
+# round 19 (P): text polish. (1) A unit_service sentence that carries several dated clauses and was copied onto one row per
+# date ("Mustered out at Pine Bluff, Ark., October 1, 1865, and discharged at Fort Leavenworth, Kansas, October 30, 1865." on
+# both the Oct 1 and Oct 30 rows) is split so each row keeps only the clause holding its own date_raw ("Mustered out at Pine
+# Bluff, Ark., October 1, 1865." / "Discharged at Fort Leavenworth, Kansas, October 30, 1865."). Conservative: every row of the
+# (unit_id, text) group must have a distinct date_raw found exactly once in the text and inside exactly one clause; clause cuts
+# are '. ' (not after an abbreviation), '; ', ', [and] <verb>' and ' and mustered out/discharged/thence', never inside
+# parentheses. An undated clause stays with the nearest preceding dated clause (leading ones with the first). The original
+# sentence is kept in unit_service.text_raw, and row_id is still computed from it. (2) Whitespace and stray-punctuation cleanup
+# of display text fields: runs of spaces collapsed, ' ,' / ' ;' -> ',' / ';', a trailing ',' or ', and' on unit_service.text
+# becomes '.'. Raw tabular fields (losses_raw, loss_records.raw, JSON columns, index lines in events.summary) are not touched.
+# top-level clause boundaries: sentence end, semicolon, ", and <verb>", ", thence", " and <verb>"
+VERB = r'(?:mustered|discharged|disbanded|consolidated|transferred|moved|marched|march|duty|thence|left|arrived|reached|embarked|ordered|garrison|reorganized|returned|relieved|stationed|sailed)\b'
+VERB2 = r'(?:mustered out|discharged|thence)\b'
+BND = re.compile(r'\.\s+(?=[A-Z(])|;\s+|,\s+(?:and\s+)?(?=' + VERB + r')|\s+and\s+(?=' + VERB2 + r')')
+ABBR = re.compile(r'(?:\b[A-Z]|\b(?:Co|Cos|Ft|Mt|St|Gen|Col|Capt|Lieut|Lt|Maj|Brig|Va|Md|Ky|Ga|Ala|Ark|Tenn|Miss|Mo|Kan|Ind|Ill|Pa|Del|Fla|La|Tex|Ter|Hts|Jct|Sta|No|Vols|Inf|Cav|Arty|Regt|Bn|Sergt|Corp|Pvt|Mass|Conn|Mich|Wis|Minn|Neb|Ia|Cal|Ore|Colo|Dak|Ariz|N\.?\s?[CYJHM]|S\.?\s?C|W\.?\s?Va|D\.?\s?C|Jan|Feb|Aug|Sept|Oct|Nov|Dec|Ft|Dept|Div|Dist|Mil|Pt|Is|Isl|Bks|Ry|Brig|R\.\s?R|Ry|vs|viz|etc))$')
+def _spans(text):
+    """yield (start,end) of clauses at top paren level"""
+    cuts = []; depth = 0
+    for m in BND.finditer(text):
+        pre = text[:m.start()]
+        if pre.count('(') != pre.count(')'): continue
+        if text[m.start()] == '.' and ABBR.search(pre): continue
+        cuts.append(m)
+    out = []; s = 0
+    for m in cuts:
+        out.append((s, m.start() + (1 if text[m.start()] == '.' else 0))); s = m.end()
+    out.append((s, len(text)))
+    return [(a, b) for a, b in out if text[a:b].strip()]
+LEAD = re.compile(r'^(?:and|then)\s+', re.I)
+def tidy(c):
+    c = LEAD.sub('', c.strip()).strip(' ,;')
+    c = c.rstrip('.').rstrip()
+    if c.count('(') > c.count(')') and c.startswith('('): c = c[1:]
+    if c.count(')') > c.count('(') and c.endswith(')'): c = c[:-1]
+    c = c.strip(' ,;')
+    return (c[:1].upper() + c[1:] + '.') if c else c
+def split_group(text, date_raws):
+    """return list of new texts aligned to date_raws, or None (leave unchanged)"""
+    if len(set(date_raws)) < 2 or any(not d for d in date_raws): return None
+    sp = _spans(text)
+    if len(sp) < 2: return None
+    pos = []
+    for d in date_raws:
+        hits = [m.start() for m in re.finditer(re.escape(d), text)]
+        if len(hits) != 1: return None
+        pos.append(hits[0])
+    idx = []
+    for p, d in zip(pos, date_raws):
+        k = [i for i, (a, b) in enumerate(sp) if a <= p and p + len(d) <= b]
+        if len(k) != 1: return None
+        idx.append(k[0])
+    if len(set(idx)) != len(set(date_raws)): return None
+    # undated clauses attach to the nearest preceding dated clause (leading ones to the first)
+    owners = sorted(set(idx)); seg = {}
+    for i in range(len(sp)):
+        prev = [o for o in owners if o <= i]; o = prev[-1] if prev else owners[0]
+        seg.setdefault(o, []).append(i)
+    res = []
+    for k in idx:
+        parts = [tidy(text[sp[i][0]:sp[i][1]]) for i in seg[k]]
+        res.append(' '.join(p for p in parts if p))
+    return res
+
+_svc_groups = collections.defaultdict(list)
+for r in T['unit_service']: _svc_groups[(r['unit_id'], r['text'])].append(r)
+for (u_, txt_), rows_ in _svc_groups.items():
+    if len(rows_) < 2 or len({x['date_raw'] for x in rows_}) < 2: continue
+    new_ = split_group(txt_, [x['date_raw'] for x in rows_])
+    if not new_: log('P.unit_service.multi_clause_left'); continue
+    pat_ = 'mustered_out+discharged' if re.search(r'mustered out', txt_, re.I) and re.search(r'discharged', txt_, re.I) else \
+        'thence' if re.search(r'\bthence\b', txt_) else 'duty_till' if re.search(r'\bduty\b.*\btill\b', txt_) else \
+        'semicolon_list' if ';' in txt_ else 'sentences' if re.search(r'\.\s+[A-Z]', txt_) else 'other'
+    log('P.unit_service.multi_clause_groups_split'); log('P.unit_service.multi_clause_split_by_pattern.' + pat_)
+    for x, t_ in zip(rows_, new_):
+        if t_ and t_ != txt_:
+            x['text_raw'] = x.get('text_raw') or txt_; x['text'] = t_
+            log('P.unit_service.rows_text_split'); sample('P.unit_service.rows_text_split', [x['row_id'], x['date_raw'], txt_, t_])
+
+def _ws(v):
+    if not v: return v
+    o = re.sub(r'[ \t]{2,}', ' ', v.strip())
+    o = re.sub(r'(?<=\w) +([,;])', r'\1', o)
+    return o
+for t_, cols_ in [('unit_service', ('text', 'event_name', 'detachment', 'date_raw')), ('units', ('fate',)),
+                  ('unit_attachments', ('command_path_raw', 'district_or_post', 'other_command', 'division', 'army', 'corps')),
+                  ('persons', ('fate',)), ('command_commanders', ('name_raw', 'rank', 'command_raw')), ('commands', ('notes',)),
+                  ('movements', ('purpose', 'detachment')), ('naval_events', ('summary',))]:
+    for r in T.get(t_, []):
+        for c_ in cols_:
+            v = r.get(c_)
+            if not v: continue
+            o = _ws(v)
+            if t_ == 'unit_service' and c_ == 'text':
+                o2 = re.sub(r'(?:,|,? and)$', '.', o)
+                if o2 != o: log('P.unit_service.text.trailing_comma_fixed'); o = o2
+            if t_ == 'command_commanders' and c_ == 'name_raw': o = re.sub(r'\.(?:\s*\.)+$', '.', o)
+            if o != v:
+                if t_ == 'unit_service' and c_ == 'text' and not r.get('text_raw'): r['text_raw'] = v
+                r[c_] = o; log(f'P.ws.{t_}.{c_}')
 # =====================================================================================
 for n, rows in T.items():
     for r in rows: r.pop('_i', None)
     if n == 'dropped_events' and HEAD.get(n) is not None and len(HEAD[n]) < 3 and T['events']:
         HEAD[n] = list(HEAD['events'])
-    W(n, rows, ('flag',) if n == 'loss_records' else ())
+    W(n, rows, ('flag',) if n == 'loss_records' else ('text_raw',) if n == 'unit_service' else ())
     LOG[f'rows_out.{n}'] = len(rows)
 # round 5: remember every merge made here (see PERSIST above), followed to the final survivor
 rm = dict(PERSIST); rm.update(ev_remap)

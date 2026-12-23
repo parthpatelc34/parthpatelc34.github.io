@@ -12,7 +12,7 @@
   const CW = window.CW;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = d => (CW.util && CW.util.fmt ? CW.util.fmt(d) : d) || '';
-  const TAGS = { GARRISON_ACTION: 'Garrison', MUSTERED_OUT: 'Mustered out', MUSTERED_IN: 'Mustered in', ORGANIZING: 'Organizing', ORGANIZED: 'Organized' };
+  const TAGS = { GARRISON_ACTION: 'Garrison', MUSTERED_OUT: 'Mustered out', DISCHARGED: 'Discharged', MUSTERED_IN: 'Mustered in', ORGANIZING: 'Organizing', ORGANIZED: 'Organized' };
   const tag = c => TAGS[c] || String(c || '').replace(/_/g, ' ').toLowerCase().replace(/^./, m => m.toUpperCase());
   const rngF = (a, b) => a && b && a !== b ? fmt(a) + ' – ' + fmt(b) : fmt(a || b);
   const rngC = (a, b) => { if (!(a && b && a !== b) || a.length !== 10 || b.length !== 10) return rngF(a, b); const fa = fmt(a), fb = fmt(b); if (a.slice(0, 4) !== b.slice(0, 4)) return fa + ' – ' + fb; const ya = ', ' + a.slice(0, 4), da = fa.replace(ya, ''); return a.slice(0, 7) === b.slice(0, 7) ? da + '–' + (+b.slice(8)) + ya : da + ' – ' + fb; };

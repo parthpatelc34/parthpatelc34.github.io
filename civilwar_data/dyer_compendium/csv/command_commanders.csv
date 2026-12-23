@@ -2316,7 +2316,7 @@ Cc4a4266bd3,Pbca97f21f5,J. M. Brannan,Brigadier General,1862-09-05,1862-09-17,,F
 Cc4a4266bd3,P1772edcc2b,O. M. Mitchell,Major General,1862-09-17,1862-10-27,,False,DYER1:p641,DYER1_018
 Cc4a4266bd3,Pbca97f21f5,J. M. Brannan,Brigadier General,1862-10-27,1863-01-20,,False,DYER1:p641,DYER1_018
 Cc4a4266bd3,Pfd502e8a0c,David Hunter,Major General,1863-01-20,1863-06-12,,False,DYER1:p642,DYER1_018
-Cc4a4266bd3,Pbdb29f61f3,Q. A. Gilmore,"Brigadier ,General",1863-06-12,1864-05-01,,False,DYER1:p184;DYER1:p642,DYER1_018
+Cc4a4266bd3,Pbdb29f61f3,Q. A. Gilmore,"Brigadier,General",1863-06-12,1864-05-01,,False,DYER1:p184;DYER1:p642,DYER1_018
 Cc4a4266bd3,P3ec5fde040,J.P. Hatch,Brigadier General,1864-05-01,1864-05-26,,False,DYER1:p193;DYER1:p642,DYER1_018
 Cc4a4266bd3,P48274e952b,J. G. Foster,Major General,1864-05-26,1865-02-09,,False,DYER1:p180;DYER1:p642,DYER1_018
 Cc4a4266bd3,Pbdb29f61f3,Q. A. Gillmore,Major General,1865-02-09,1865-06-28,,False,DYER1:p642,DYER1_018
@@ -2450,7 +2450,7 @@ Cb22b9e750b,Paba2c57db3,D.C. Buell,Brigadier General,1861-10-03,1861-11-09,,Fals
 Cb22b9e750b,Pcab288a77e,E. D Keyes,Brigadier General,1861-11-09,1862-03-13,,False,DYER1:p694,DYER1_019
 C93a3ab0d42,P17a3a218ae,D. N. Couch,Brigadier General,1861-10-03,1862-03-13,,False,DYER1:p694,DYER1_019
 C8e2e160a03,Pe7b9f6c4c5,L. P. Graham,Brigadier General,1861-10-03,1862-03-13,,False,DYER1:p694,DYER1_019
-C8abcbf83f8,P8bbe44ca35,J. J. Peck.   .,Brigadier General,1861-10-03,1862-03-13,,False,DYER1:p695,DYER1_019
+C8abcbf83f8,P8bbe44ca35,J. J. Peck.,Brigadier General,1861-10-03,1862-03-13,,False,DYER1:p695,DYER1_019
 C319d5677d8,P080e2aac12,Geo. A. McCall,Brigadier General,1861-10-03,1862-03-13,,False,DYER1:p211;DYER1:p695,DYER1_019
 C7d2200473a,Pf7c3b7c38a,John F. Reynolds,Brigadier General,1861-10-03,1862-03-13,,False,DYER1:p230;DYER1:p695,DYER1_019
 Cb74ad5a704,P034f8d4cb4,Geo. G. Meade,Brigadier General,1861-10-03,1862-03-13,,False,DYER1:p215;DYER1:p695,DYER1_019
@@ -4066,129 +4066,129 @@ Ce20654fe75,Pe73e94c70c,John I Gregg,Brigadier General,1865-02-17,1865-04-07,,Fa
 Ce20654fe75,Pbe8384151e,S. B. M. Young,Col.,1865-04-07,1865-05-28,,False,DYER1:p262;DYER1:p853,DYER1_023
 C64cc9d0369,P4f2af689b7,David Gardner,Lt.-Col.,1863-12-25,1864-01-05,,False,DYER1:p852,DYER1_023
 C69fb00ea4e,Pe73e94c70c,"John I. Gregg Col. 16th Penna. Cav June 14, 1863, to Aug. 17, 1863.",Col.,1863-06-14,1863-08-17,,False,DYER1:p187;DYER1:p854,DYER1_024
-C69fb00ea4e,Pcf83a8c75c,"C. H. Smith Col. 1st Me. Cav       Oct. 11, 1864, to Jan. 16, 1865.",Col.,1864-10-11,1865-01-16,,False,DYER1:p241;DYER1:p854,DYER1_024
+C69fb00ea4e,Pcf83a8c75c,"C. H. Smith Col. 1st Me. Cav Oct. 11, 1864, to Jan. 16, 1865.",Col.,1864-10-11,1865-01-16,,False,DYER1:p241;DYER1:p854,DYER1_024
 C69fb00ea4e,P3f2674a6c6,"O. B. Knowles Col. 21st Penna. Cav Jan. 16, 1865, to Feb. 6, 1865.",Col.,1865-01-16,1865-02-06,,False,DYER1:p204;DYER1:p854,DYER1_024
-C69fb00ea4e,Pcf83a8c75c,"C. H. Smith Col. 1st Me. Cav       Feb. 6. 1865, to May 12, 1865.",Col.,1865-02-06,1865-05-12,,False,DYER1:p854,DYER1_024
-C994587c236,P9c24f3a35c,"D. McM. Gregg         Brigadier General.   Feb. 12,1863, to June 11.1863.",Brigadier General,1863-02-12,1863-06-11,,False,DYER1:p186;DYER1:p855,DYER1_024
-C994587c236,P3e4b93cde7,"J. Kilpatrick Brigadier General     June 28, 1863, to July 15, 1863.",Brigadier General,1863-06-28,1863-07-15,,False,DYER1:p202;DYER1:p855,DYER1_024
-C994587c236,P245dff79f0,"Geo. A. CusterBrigadier General     July 15, 1863, to Aug. 4, 1863.",Brigadier General,1863-07-15,1863-08-04,,False,DYER1:p169;DYER1:p855,DYER1_024
-C994587c236,P3e4b93cde7,"J. Kilpatrick Brigadier General     Aug. 4, 1863. to Nov. 25, 1863.",Brigadier General,1863-08-04,1863-11-25,,False,DYER1:p855,DYER1_024
-C994587c236,P245dff79f0,"Geo. A. CusterBrigadier General     Nov. 25, 1863, to Dec. 20, 1863.",Brigadier General,1863-11-25,1863-12-20,,False,DYER1:p855,DYER1_024
-C994587c236,P3e4b93cde7,"J. Kilpatrick Brigadier General     Dec. 20, 1862, to Apr. 13, 1864.",Brigadier General,1863-12-20,1864-04-13,,False,DYER1:p855,DYER1_024
-C994587c236,Pd864b56a91,"James H. Wilson       Brigadier General    Apr. 18, 1864, to Aug. 6, 1864.",Brigadier General,1864-04-18,1864-08-06,,False,DYER1:p260;DYER1:p855,DYER1_024
-C994587c236,P245dff79f0,"Geo. A. CusterBrigadier General     Mch. 25, 1865, to May 22, 1865.",Brigadier General,1865-03-25,1865-05-22,,False,DYER1:p855,DYER1_024
-C994587c236,Pe89b935691,"Wells William.               May 22, 1865, to June 1, 1865.",,1865-05-22,1865-06-01,,False,DYER1:p257;DYER1:p855,DYER1_024
-C1377be434e,P3e4b93cde7,"J. Kilpatrick Col. 2d N.Y. Cav       Feb. 16, 1863, to May 13, 1863.",Col.,1863-02-16,1863-05-13,,False,DYER1:p202;DYER1:p855,DYER1_024
-C1377be434e,Pc1fd3644d3,"C. Douty       Col. 1st Me. Cav      May 13, 1883, to June 7, 1863.",Col.,1863-05-13,1863-06-07,,False,DYER1:p174;DYER1:p855,DYER1_024
-C1377be434e,P3e4b93cde7,"J. Kilpatrick Col. 2d N.Y. Cav       June 7, 1863, to June 14, 1863.",Col.,1863-06-07,1863-06-14,,False,DYER1:p855,DYER1_024
-C1377be434e,Pb921cfa3aa,"E. J. Farnsworth       Brigadier General     June 28, 1863, to July 4, 1863.    Killed.",Brigadier General,1863-06-28,1863-07-04,,False,DYER1:p178;DYER1:p855,DYER1_024
-C1377be434e,Pa2e96c8da0,"N. P. Richmond         Col. 1st W. Va. Cav July 4, 1863, to July 9, 1863.",Col.,1863-07-04,1863-07-09,,False,DYER1:p231;DYER1:p855,DYER1_024
-C1377be434e,Pd1c39f4309,"O. D. Forest Col. 5th N.Y. Cav       July 9, 1863. to July 15. 1863.",Col.,1863-07-09,1863-07-15,,False,DYER1:p180;DYER1:p855,DYER1_024
-C1377be434e,Pe6eb255f87,"H. E. Davies, Jr       Col. 2d N.Y. Cav      July 15, 1863, to July 25, 1863.",Col.,1863-07-15,1863-07-25,,False,DYER1:p170;DYER1:p855,DYER1_024
-C1377be434e,Pc22e4c01ab,"E. B. Sawyer Col. 1st Vt. Cav        , July 25, 1863, to Aug. 22, 1863.",Col.,1863-07-25,1863-08-22,,False,DYER1:p235;DYER1:p855,DYER1_024
-C1377be434e,Pe6eb255f87,"H. E. Davies, Jr       Col. 2d N.Y. Cav      Aug. 22, 1863, to Feb. 12. 1864.",Col.,1863-08-22,1864-02-12,,False,DYER1:p855,DYER1_024
-C1377be434e,P9d399befb4,"T. M. Bryan, Jr        Col. 18th Penna. Cav Feb. 12, 1864, to Apr. 12, 1864.",Col.,1864-02-12,1864-04-12,,False,DYER1:p157;DYER1:p855,DYER1_024
-C1377be434e,Pe6eb255f87,"H. E. Davies, Jr       Col. 2d N.Y. Cav      Apr. 12, 1864, to Apr. 30. 1864.",Col.,1864-04-12,1864-04-30,,False,DYER1:p855,DYER1_024
-C1377be434e,P9d399befb4,"T. M. Bryan, Jr        Col. 18th Penna. Cav. Apr. 30, 1864, to May 5, 1864.",Col.,1864-04-30,1864-05-05,,False,DYER1:p855,DYER1_024
-C1377be434e,P22c143a1ab,"John B. Mcintosh       Col. 3d Penna. Cav May 5, 1864, to Aug. 6, 1864.",Col.,1864-05-05,1864-08-06,,False,DYER1:p213;DYER1:p855,DYER1_024
-C1377be434e,Pb25aa09a76,"A. C. M. Pennington. Col. 3d N.J. Cav        Mch. 25, 1865, to May 29. 1865.",Col.,1865-03-25,1865-05-29,,False,DYER1:p226;DYER1:p855,DYER1_024
-C79e75ac629,P45087e6a5b,"E. Kielmansiegge      Col. 1st Md. Car       Feb. 12, 1863, to Feb. 16, 1863.",Col.,1863-02-12,1863-02-16,,False,DYER1:p202;DYER1:p856,DYER1_024
-C79e75ac629,P0270ead485,"Percy Wyndham         Col. lst N.J. Cav.     Feb. 16, 1863, to June 9, 1863.",Col.,1863-02-16,1863-06-09,,False,DYER1:p262;DYER1:p856,DYER1_024
-C79e75ac629,P348845fc5e,"J.P. Taylor   Col. 1st Penna. Cav. June 9. 1863. to June 28, 1863.",Col.,1863-06-09,1863-06-28,,False,DYER1:p248;DYER1:p856,DYER1_024
-C79e75ac629,P245dff79f0,"Geo. A. CusterBrigadier General       June 28. 1863, to July 15, 1863.",Brigadier General,1863-06-28,1863-07-15,,False,DYER1:p169;DYER1:p856,DYER1_024
-C79e75ac629,P0bc5ecacdc,"C H. Town     Col. lst Mich. Cav. July 15, 1863. to Aug. 4, 1863.",Col.,1863-07-15,1863-08-04,,False,DYER1:p251;DYER1:p856,DYER1_024
-C79e75ac629,P245dff79f0,"Geo. A. CusterBrigadier General       Aug. 4. 1863. to Nov. 25, 1863.",Brigadier General,1863-08-04,1863-11-25,,False,DYER1:p856,DYER1_024
+C69fb00ea4e,Pcf83a8c75c,"C. H. Smith Col. 1st Me. Cav Feb. 6. 1865, to May 12, 1865.",Col.,1865-02-06,1865-05-12,,False,DYER1:p854,DYER1_024
+C994587c236,P9c24f3a35c,"D. McM. Gregg Brigadier General. Feb. 12,1863, to June 11.1863.",Brigadier General,1863-02-12,1863-06-11,,False,DYER1:p186;DYER1:p855,DYER1_024
+C994587c236,P3e4b93cde7,"J. Kilpatrick Brigadier General June 28, 1863, to July 15, 1863.",Brigadier General,1863-06-28,1863-07-15,,False,DYER1:p202;DYER1:p855,DYER1_024
+C994587c236,P245dff79f0,"Geo. A. CusterBrigadier General July 15, 1863, to Aug. 4, 1863.",Brigadier General,1863-07-15,1863-08-04,,False,DYER1:p169;DYER1:p855,DYER1_024
+C994587c236,P3e4b93cde7,"J. Kilpatrick Brigadier General Aug. 4, 1863. to Nov. 25, 1863.",Brigadier General,1863-08-04,1863-11-25,,False,DYER1:p855,DYER1_024
+C994587c236,P245dff79f0,"Geo. A. CusterBrigadier General Nov. 25, 1863, to Dec. 20, 1863.",Brigadier General,1863-11-25,1863-12-20,,False,DYER1:p855,DYER1_024
+C994587c236,P3e4b93cde7,"J. Kilpatrick Brigadier General Dec. 20, 1862, to Apr. 13, 1864.",Brigadier General,1863-12-20,1864-04-13,,False,DYER1:p855,DYER1_024
+C994587c236,Pd864b56a91,"James H. Wilson Brigadier General Apr. 18, 1864, to Aug. 6, 1864.",Brigadier General,1864-04-18,1864-08-06,,False,DYER1:p260;DYER1:p855,DYER1_024
+C994587c236,P245dff79f0,"Geo. A. CusterBrigadier General Mch. 25, 1865, to May 22, 1865.",Brigadier General,1865-03-25,1865-05-22,,False,DYER1:p855,DYER1_024
+C994587c236,Pe89b935691,"Wells William. May 22, 1865, to June 1, 1865.",,1865-05-22,1865-06-01,,False,DYER1:p257;DYER1:p855,DYER1_024
+C1377be434e,P3e4b93cde7,"J. Kilpatrick Col. 2d N.Y. Cav Feb. 16, 1863, to May 13, 1863.",Col.,1863-02-16,1863-05-13,,False,DYER1:p202;DYER1:p855,DYER1_024
+C1377be434e,Pc1fd3644d3,"C. Douty Col. 1st Me. Cav May 13, 1883, to June 7, 1863.",Col.,1863-05-13,1863-06-07,,False,DYER1:p174;DYER1:p855,DYER1_024
+C1377be434e,P3e4b93cde7,"J. Kilpatrick Col. 2d N.Y. Cav June 7, 1863, to June 14, 1863.",Col.,1863-06-07,1863-06-14,,False,DYER1:p855,DYER1_024
+C1377be434e,Pb921cfa3aa,"E. J. Farnsworth Brigadier General June 28, 1863, to July 4, 1863. Killed.",Brigadier General,1863-06-28,1863-07-04,,False,DYER1:p178;DYER1:p855,DYER1_024
+C1377be434e,Pa2e96c8da0,"N. P. Richmond Col. 1st W. Va. Cav July 4, 1863, to July 9, 1863.",Col.,1863-07-04,1863-07-09,,False,DYER1:p231;DYER1:p855,DYER1_024
+C1377be434e,Pd1c39f4309,"O. D. Forest Col. 5th N.Y. Cav July 9, 1863. to July 15. 1863.",Col.,1863-07-09,1863-07-15,,False,DYER1:p180;DYER1:p855,DYER1_024
+C1377be434e,Pe6eb255f87,"H. E. Davies, Jr Col. 2d N.Y. Cav July 15, 1863, to July 25, 1863.",Col.,1863-07-15,1863-07-25,,False,DYER1:p170;DYER1:p855,DYER1_024
+C1377be434e,Pc22e4c01ab,"E. B. Sawyer Col. 1st Vt. Cav, July 25, 1863, to Aug. 22, 1863.",Col.,1863-07-25,1863-08-22,,False,DYER1:p235;DYER1:p855,DYER1_024
+C1377be434e,Pe6eb255f87,"H. E. Davies, Jr Col. 2d N.Y. Cav Aug. 22, 1863, to Feb. 12. 1864.",Col.,1863-08-22,1864-02-12,,False,DYER1:p855,DYER1_024
+C1377be434e,P9d399befb4,"T. M. Bryan, Jr Col. 18th Penna. Cav Feb. 12, 1864, to Apr. 12, 1864.",Col.,1864-02-12,1864-04-12,,False,DYER1:p157;DYER1:p855,DYER1_024
+C1377be434e,Pe6eb255f87,"H. E. Davies, Jr Col. 2d N.Y. Cav Apr. 12, 1864, to Apr. 30. 1864.",Col.,1864-04-12,1864-04-30,,False,DYER1:p855,DYER1_024
+C1377be434e,P9d399befb4,"T. M. Bryan, Jr Col. 18th Penna. Cav. Apr. 30, 1864, to May 5, 1864.",Col.,1864-04-30,1864-05-05,,False,DYER1:p855,DYER1_024
+C1377be434e,P22c143a1ab,"John B. Mcintosh Col. 3d Penna. Cav May 5, 1864, to Aug. 6, 1864.",Col.,1864-05-05,1864-08-06,,False,DYER1:p213;DYER1:p855,DYER1_024
+C1377be434e,Pb25aa09a76,"A. C. M. Pennington. Col. 3d N.J. Cav Mch. 25, 1865, to May 29. 1865.",Col.,1865-03-25,1865-05-29,,False,DYER1:p226;DYER1:p855,DYER1_024
+C79e75ac629,P45087e6a5b,"E. Kielmansiegge Col. 1st Md. Car Feb. 12, 1863, to Feb. 16, 1863.",Col.,1863-02-12,1863-02-16,,False,DYER1:p202;DYER1:p856,DYER1_024
+C79e75ac629,P0270ead485,"Percy Wyndham Col. lst N.J. Cav. Feb. 16, 1863, to June 9, 1863.",Col.,1863-02-16,1863-06-09,,False,DYER1:p262;DYER1:p856,DYER1_024
+C79e75ac629,P348845fc5e,"J.P. Taylor Col. 1st Penna. Cav. June 9. 1863. to June 28, 1863.",Col.,1863-06-09,1863-06-28,,False,DYER1:p248;DYER1:p856,DYER1_024
+C79e75ac629,P245dff79f0,"Geo. A. CusterBrigadier General June 28. 1863, to July 15, 1863.",Brigadier General,1863-06-28,1863-07-15,,False,DYER1:p169;DYER1:p856,DYER1_024
+C79e75ac629,P0bc5ecacdc,"C H. Town Col. lst Mich. Cav. July 15, 1863. to Aug. 4, 1863.",Col.,1863-07-15,1863-08-04,,False,DYER1:p251;DYER1:p856,DYER1_024
+C79e75ac629,P245dff79f0,"Geo. A. CusterBrigadier General Aug. 4. 1863. to Nov. 25, 1863.",Brigadier General,1863-08-04,1863-11-25,,False,DYER1:p856,DYER1_024
 C79e75ac629,P0bc5ecacdc,"C. H. Town Col. 1st Mich. Cav. Nov. 25, 1863, to Dec. 15, 1863.",Col.,1863-11-25,1863-12-15,,False,DYER1:p856,DYER1_024
-C79e75ac629,Pc22e4c01ab,"E. B. Sawyer Col. 1st Vt. Cav         Dec. 15. 1863, to Dec. 20, 1863.",Col.,1863-12-15,1863-12-20,,False,DYER1:p235;DYER1:p856,DYER1_024
-C79e75ac629,P245dff79f0,"Geo. A. CusterBrigadier General       Dec. 20, 1863. to Jan. 7, 1864.",Brigadier General,1863-12-20,1864-01-07,,False,DYER1:p856,DYER1_024
+C79e75ac629,Pc22e4c01ab,"E. B. Sawyer Col. 1st Vt. Cav Dec. 15. 1863, to Dec. 20, 1863.",Col.,1863-12-15,1863-12-20,,False,DYER1:p235;DYER1:p856,DYER1_024
+C79e75ac629,P245dff79f0,"Geo. A. CusterBrigadier General Dec. 20, 1863. to Jan. 7, 1864.",Brigadier General,1863-12-20,1864-01-07,,False,DYER1:p856,DYER1_024
 C79e75ac629,P2950c1305d,"R. A. Alger Col. 5th Mich. Cav Jan. 7, 1864, to Feb. 27, 1864.",Col.,1864-01-07,1864-02-27,,False,DYER1:p146;DYER1:p856,DYER1_024
 C79e75ac629,Pd1de33430d,"A. W. Preston Lt.-Col. 1st Vt. Cav Feb. 27. 1864. to Apr. 17, 1864.",Lt. Col.,1864-02-27,1864-04-17,,False,DYER1:p228;DYER1:p856,DYER1_024
 C79e75ac629,P9d399befb4,"T. M. Bryant Col. 18th Penna. Cav Apr. 17, 1864, to Apr. 20, 1864",Col.,1864-04-17,1864-04-20,,False,DYER1:p157;DYER1:p856,DYER1_024
-C79e75ac629,P28d219f70b,"Geo. H. Chapman       Col. 3d Ind. Cav       Apr. 20, 1864, to Aug. 7, 1864.",Col.,1864-04-20,1864-08-07,,False,DYER1:p163;DYER1:p856,DYER1_024
-C79e75ac629,Pe89b935691,"William Wells Col. 1st Vt. Cav        Mch. 25, 1865. to May 22, 1865.",Col.,1865-03-25,1865-05-22,,False,DYER1:p257;DYER1:p856,DYER1_024
-C59a5128902,P2b8978e114,"Henry Capehart    Bvt. Brig. General Mch. 25. 1865, to May 29, 1865.",Bvt. Brig. General,1865-03-25,1865-05-29,,False,DYER1:p160;DYER1:p857,DYER1_024
-C28dfbb8bb2,P8c3c9cb10b,"J. S. Wadsworth       Brigadier General    Mch. 12, 1862, to Sept. 7, 1862.",Brigadier General,1862-03-12,1862-09-07,,False,DYER1:p254;DYER1:p858,DYER1_024
+C79e75ac629,P28d219f70b,"Geo. H. Chapman Col. 3d Ind. Cav Apr. 20, 1864, to Aug. 7, 1864.",Col.,1864-04-20,1864-08-07,,False,DYER1:p163;DYER1:p856,DYER1_024
+C79e75ac629,Pe89b935691,"William Wells Col. 1st Vt. Cav Mch. 25, 1865. to May 22, 1865.",Col.,1865-03-25,1865-05-22,,False,DYER1:p257;DYER1:p856,DYER1_024
+C59a5128902,P2b8978e114,"Henry Capehart Bvt. Brig. General Mch. 25. 1865, to May 29, 1865.",Bvt. Brig. General,1865-03-25,1865-05-29,,False,DYER1:p160;DYER1:p857,DYER1_024
+C28dfbb8bb2,P8c3c9cb10b,"J. S. Wadsworth Brigadier General Mch. 12, 1862, to Sept. 7, 1862.",Brigadier General,1862-03-12,1862-09-07,,False,DYER1:p254;DYER1:p858,DYER1_024
 C28dfbb8bb2,P8973867c57,"N. P. Banks Major General Sept. 7, 1862, to Oct. 27, 1862.",Major General,1862-09-07,1862-10-27,,False,DYER1:p150;DYER1:p858,DYER1_024
-C28dfbb8bb2,Pb347768df4,"S. P. Heintzelman     Major General Oct. 27, 1862, to Feb. 2, 1863.",Major General,1862-10-27,1863-02-02,,False,DYER1:p858,DYER1_024
+C28dfbb8bb2,Pb347768df4,"S. P. Heintzelman Major General Oct. 27, 1862, to Feb. 2, 1863.",Major General,1862-10-27,1863-02-02,,False,DYER1:p858,DYER1_024
 C1a5114f7bf,Paa51b914af,Silas Casey Major General,Major General,,,,False,DYER1:p862,DYER1_024
-C72036bf05c,P0eb4452eaa,"C. Grover      Brigadier General  Oct. 1862, to Nov. 1862.",Brigadier General,1862-10,1862-11,,False,DYER1:p862,DYER1_024
-C72036bf05c,P4f02e63f4b,"A. B. Jewett Col. 10th Vt. Infy   Nov.1862, to Feb.1863.",Col.,1862-11,1863-02,,False,DYER1:p862,DYER1_024
+C72036bf05c,P0eb4452eaa,"C. Grover Brigadier General Oct. 1862, to Nov. 1862.",Brigadier General,1862-10,1862-11,,False,DYER1:p862,DYER1_024
+C72036bf05c,P4f02e63f4b,"A. B. Jewett Col. 10th Vt. Infy Nov.1862, to Feb.1863.",Col.,1862-11,1863-02,,False,DYER1:p862,DYER1_024
 Cfcc5b08a48,Pcd4f260436,W. F. Barry Brigadier General,Brigadier General,,,,False,DYER1:p862,DYER1_024
-Cfe0912f652,P323242be21,A. W. Whipple  Brigadier General,Brigadier General,,,,False,DYER1:p863,DYER1_024
+Cfe0912f652,P323242be21,A. W. Whipple Brigadier General,Brigadier General,,,,False,DYER1:p863,DYER1_024
 C75cf737ad3,P28fbd00f85,S. D. Sturgis Brigadier General,Brigadier General,,,,False,DYER1:p864,DYER1_024
 Cb6423d279b,Pbc81bcefb4,J. A. Haskins Lieutenant-Colonel Aug. 1862. to Feby 1863.,Lt. Col.,1862-08,1863-02,,False,DYER1:p865,DYER1_024
-Cf4c43de8d0,P15d09cced8,"A. A. Gibson Col. 2d Penna. Heavy Arty    Oct. 1862, to Feb. 1863.",Col.,1862-10,1863-02,,False,DYER1:p865,DYER1_024
-C3627bf7fbe,P18903eba05,"L. O. Morris Col. 7th N.Y. Heavy Arty      Oct., 1862, to Feb., 1863.",Col.,1862-10,1863-02,,False,DYER1:p866,DYER1_024
+Cf4c43de8d0,P15d09cced8,"A. A. Gibson Col. 2d Penna. Heavy Arty Oct. 1862, to Feb. 1863.",Col.,1862-10,1863-02,,False,DYER1:p865,DYER1_024
+C3627bf7fbe,P18903eba05,"L. O. Morris Col. 7th N.Y. Heavy Arty Oct., 1862, to Feb., 1863.",Col.,1862-10,1863-02,,False,DYER1:p866,DYER1_024
 C8ef42f94fa,Pbfa92045d1,".W.R. Pease Col. 117th N.Y. Infy Oct., 1862, to Feb., 1863.",Col.,1862-10,1863-02,,False,DYER1:p866,DYER1_024
-C1501f5c015,P323242be21,A. W. Whipple       Brigadier General,Brigadier General,,,,False,DYER1:p866,DYER1_024
+C1501f5c015,P323242be21,A. W. Whipple Brigadier General,Brigadier General,,,,False,DYER1:p866,DYER1_024
 Cde3c33cba6,Pacbd95a7cc,S.S. Carroll Col. 4th Ohio Infy,Col.,,,,False,DYER1:p867,DYER1_024
 Ca9ddc9d997,Paa51b914af,"Silas Casey Major General Oct., 1862, to Feb., 1863.",Major General,1862-10,1863-02,,False,DYER1:p867,DYER1_024
 C10b6369dd2,Pd66bcdbd5d,"Dexter Wright Col. 15th Conn. Infy Oct., 1862, to Dec., 1862.",Col.,1862-10,1862-12,,False,DYER1:p867,DYER1_024
-C10b6369dd2,P98d918be70,"F. Fessenden Col. 25th Me. Infy    Dec., 1862, to Feb., 1863.",Col.,1862-12,1863-02,,False,DYER1:p867,DYER1_024
-C5179e95c5b,Pc5c2853bc8,"A. P. Blount Col. 12th Vt. Infy   Oct, 1862, to Nov. 5, 1862.",Col.,1862-10,1862-11-05,,False,DYER1:p867,DYER1_024
-C5179e95c5b,P92ec247aa0,"E. H. Stoughton     Brigadier General    Nov. 5, 1862, to Feb., 1863.",Brigadier General,1862-11-05,1863-02,,False,DYER1:p867,DYER1_024
-Cae2b8a79c3,P98d918be70,"Frank Fessenden     Col. 25th Me. Infy    Oct., 1862, to Dec., 1862.",Col.,1862-10,1862-12,,False,DYER1:p868,DYER1_024
-Cae2b8a79c3,Pf9e430ba82,"Alex Hays    Brigadier General     Dec., 1862, to Feb., 1863.",Brigadier General,1862-12,1863-02,,False,DYER1:p868,DYER1_024
+C10b6369dd2,P98d918be70,"F. Fessenden Col. 25th Me. Infy Dec., 1862, to Feb., 1863.",Col.,1862-12,1863-02,,False,DYER1:p867,DYER1_024
+C5179e95c5b,Pc5c2853bc8,"A. P. Blount Col. 12th Vt. Infy Oct, 1862, to Nov. 5, 1862.",Col.,1862-10,1862-11-05,,False,DYER1:p867,DYER1_024
+C5179e95c5b,P92ec247aa0,"E. H. Stoughton Brigadier General Nov. 5, 1862, to Feb., 1863.",Brigadier General,1862-11-05,1863-02,,False,DYER1:p867,DYER1_024
+Cae2b8a79c3,P98d918be70,"Frank Fessenden Col. 25th Me. Infy Oct., 1862, to Dec., 1862.",Col.,1862-10,1862-12,,False,DYER1:p868,DYER1_024
+Cae2b8a79c3,Pf9e430ba82,"Alex Hays Brigadier General Dec., 1862, to Feb., 1863.",Brigadier General,1862-12,1863-02,,False,DYER1:p868,DYER1_024
 Cd54cbbfa2b,P70eaa8c32a,J. T. Copeland Colonel 5th Mich. Cav.,Col.,,,,False,DYER1:p869,DYER1_024
 C939b0093cc,Pe8aa63eb16,J. J. Abercrombie Brigadier General,Brigadier General,,,,False,DYER1:p869,DYER1_024
-Cac0b93bc5a,P65c4fce3b1,"R. Cowden Brigadier General     Oct., 1862, to Feb., 1863.",Brigadier General,1862-10,1863-02,,False,DYER1:p869,DYER1_024
-Ccbd5e49575,P64ec6bc91f,"William Gurney  Col. 127th N.Y. Infy Oct., 1862, to Feb., 1863.",Col.,1862-10,1863-02,,False,DYER1:p869,DYER1_024
+Cac0b93bc5a,P65c4fce3b1,"R. Cowden Brigadier General Oct., 1862, to Feb., 1863.",Brigadier General,1862-10,1863-02,,False,DYER1:p869,DYER1_024
+Ccbd5e49575,P64ec6bc91f,"William Gurney Col. 127th N.Y. Infy Oct., 1862, to Feb., 1863.",Col.,1862-10,1863-02,,False,DYER1:p869,DYER1_024
 C88ca375b0e,P8f6fe53b35,"Clarence Buell Col. 169th N.Y. Infy Oct., 1862, to Feb., 1863.",Col.,1862-10,1863-02,,False,DYER1:p870,DYER1_024
 C53a2934401,P095b7ab752,"John P. Slough Brigadier General Oct., 1862, to Feb., 1863.",Brigadier General,1862-10,1863-02,,False,DYER1:p870,DYER1_024
 Ce8361bfa33,P44dd7d105c,R. O. Tyler Brigadier General.,Brigadier General,,,,False,DYER1:p870,DYER1_024
 C389865b24e,P73e5f95b2f,R. Butler Price Col. 2d Penna. Cav.,Col.,,,,False,DYER1:p871,DYER1_024
 Cda546bcf4d,P3db88bad5c,"John E. Wool Major General Aug. 17, 1861, to June 2, 1862.",Major General,1861-08-17,1862-06-02,,False,DYER1:p871,DYER1_024
 Cda546bcf4d,P0a78ea4546,"John A. Dix Major General June 2, 1862, to July 15, 1863.",Major General,1862-06-02,1863-07-15,,False,DYER1:p871,DYER1_024
-Cda546bcf4d,Pec81311784,"George W. Getty     Brigadier General      July 15, 1863, to July 20, 1863.",Brigadier General,1863-07-15,1863-07-20,,False,DYER1:p183;DYER1:p871,DYER1_024
+Cda546bcf4d,Pec81311784,"George W. Getty Brigadier General July 15, 1863, to July 20, 1863.",Brigadier General,1863-07-15,1863-07-20,,False,DYER1:p183;DYER1:p871,DYER1_024
 Cda546bcf4d,P7c16428be9,"E. O. O. Ord Major General Jan. 31, 1865, to Apr. 16, 1865.",Major General,1865-01-31,1865-04-16,,False,DYER1:p871,DYER1_024
 Cda546bcf4d,Pa4dc5c7afb,"H. W. Halleck Major General Apr. 16, 1865, to June 28, 1865.",Major General,1865-04-16,1865-06-28,,False,DYER1:p189;DYER1:p871,DYER1_024
-C74b96a86fd,Pe0cf834862,"Egbert L. Viele        Brigadier General     May 8, 1862, to June 1, 1862.",Brigadier General,1862-05-08,1862-06-01,,False,DYER1:p873,DYER1_024
+C74b96a86fd,Pe0cf834862,"Egbert L. Viele Brigadier General May 8, 1862, to June 1, 1862.",Brigadier General,1862-05-08,1862-06-01,,False,DYER1:p873,DYER1_024
 Ce68d8e87cd,P4edfb9ceae,"Max Weber Brigadier General May 8, 1862, to July 22, 1862.",Brigadier General,1862-05-08,1862-07-22,,False,DYER1:p874,DYER1_024
 Cc0131eb192,Pa458e2925d,"J. C. Robinson Brigadier General May 8, 1862, to May 28, 1862.",Brigadier General,1862-05-08,1862-05-28,,False,DYER1:p232;DYER1:p874,DYER1_024
 C04307f698b,P0a78ea4546,"John A. Dix Major General July 22, 1862, to July 16, 1863.",Major General,1862-07-22,1863-07-16,,False,DYER1:p875,DYER1_024
-C04307f698b,P452d0f296f,"H. M. Naglee Brigadier General         July 16, 1863, to July 20, 1863.",Brigadier General,1863-07-16,1863-07-20,,False,DYER1:p875,DYER1_024
-C04307f698b,Pec81311784,"G. W. Getty Brigadier General          July 20. 1863, to Aug. 1, 1863.",Brigadier General,1863-07-20,1863-08-01,,False,DYER1:p875,DYER1_024
+C04307f698b,P452d0f296f,"H. M. Naglee Brigadier General July 16, 1863, to July 20, 1863.",Brigadier General,1863-07-16,1863-07-20,,False,DYER1:p875,DYER1_024
+C04307f698b,Pec81311784,"G. W. Getty Brigadier General July 20. 1863, to Aug. 1, 1863.",Brigadier General,1863-07-20,1863-08-01,,False,DYER1:p875,DYER1_024
 C75af266286,Pe0cf834862,"Egbert L Viele Brigadier General July 22, 1862, to Aug. 1, 1863.",Brigadier General,1862-07-22,1863-08-01,,False,DYER1:p875,DYER1_024
-C0ff79862f5,P9cf44e3db0,"J. K. F. Mansfield Brigadier General       July 22, 1862, to Sept. 8, 1862.",Brigadier General,1862-07-22,1862-09-08,,False,DYER1:p876,DYER1_024
+C0ff79862f5,P9cf44e3db0,"J. K. F. Mansfield Brigadier General July 22, 1862, to Sept. 8, 1862.",Brigadier General,1862-07-22,1862-09-08,,False,DYER1:p876,DYER1_024
 C0ff79862f5,P8bbe44ca35,"John J. Peck Major General Sept. 8, 1862, to Sept. 30, 1862.",Major General,1862-09-08,1862-09-30,,False,DYER1:p876,DYER1_024
-C0ff79862f5,P238413b9f9,"M. Corcoran Brigadier General      Sept. 30, 1862, to Jan. 2, 1863.",Brigadier General,1862-09-30,1863-01-02,,False,DYER1:p876,DYER1_024
+C0ff79862f5,P238413b9f9,"M. Corcoran Brigadier General Sept. 30, 1862, to Jan. 2, 1863.",Brigadier General,1862-09-30,1863-01-02,,False,DYER1:p876,DYER1_024
 C0ff79862f5,P8bbe44ca35,"John J. Peck Major General Jan. 2, 1863, to Apr. 6, 1863.",Major General,1863-01-02,1863-04-06,,False,DYER1:p876,DYER1_024
 C0ff79862f5,Pcab288a77e,"E. D. Keyes Major General Apr. 6, 1863, to Apr. 14, 1863.",Major General,1863-04-06,1863-04-14,,False,DYER1:p876,DYER1_024
 C0ff79862f5,P8bbe44ca35,"John J. Peck Major General Apr. 14. 1863, to Aug. 1, 1863.",Major General,1863-04-14,1863-08-01,,False,DYER1:p876,DYER1_024
-C489ff4cd1d,P4edfb9ceae,"Max Weber Brigadier General        July 22, 1862, to Sept. 8, 1862.",Brigadier General,1862-07-22,1862-09-08,,False,DYER1:p876,DYER1_024
-C5df18d4ead,P86a07191f9,"H. W. Wessels Brigadier General      Sept. 26, 1862, to Dec. 24, 1862.",Brigadier General,1862-09-26,1862-12-24,,False,DYER1:p876,DYER1_024
-C05bdbfeaf7,P2aef1ddb3a,"O. S. Ferry    Brigadier General     Sept. 23, 1862, to Dec. 26, 1862.",Brigadier General,1862-09-23,1862-12-26,,False,DYER1:p877,DYER1_024
+C489ff4cd1d,P4edfb9ceae,"Max Weber Brigadier General July 22, 1862, to Sept. 8, 1862.",Brigadier General,1862-07-22,1862-09-08,,False,DYER1:p876,DYER1_024
+C5df18d4ead,P86a07191f9,"H. W. Wessels Brigadier General Sept. 26, 1862, to Dec. 24, 1862.",Brigadier General,1862-09-26,1862-12-24,,False,DYER1:p876,DYER1_024
+C05bdbfeaf7,P2aef1ddb3a,"O. S. Ferry Brigadier General Sept. 23, 1862, to Dec. 26, 1862.",Brigadier General,1862-09-23,1862-12-26,,False,DYER1:p877,DYER1_024
 C906725f64e,P5f47119d4f,"R. S. Foster Col. 13th Indiana Infy Sept 23, 1862, to April 9, 1863.",Col.,1862-09-23,1863-04-09,,False,DYER1:p877,DYER1_024
-C369bba3dca,Pa5e1f6817d,"F. B. Spinola Brigadier General     Oct. 1, 1862, to Dec. 28, 1863.",Brigadier General,1862-10-01,1863-12-28,,False,DYER1:p878,DYER1_024
+C369bba3dca,Pa5e1f6817d,"F. B. Spinola Brigadier General Oct. 1, 1862, to Dec. 28, 1863.",Brigadier General,1862-10-01,1863-12-28,,False,DYER1:p878,DYER1_024
 C2e5b562b18,P238413b9f9,"M. Corcoran Brigadier General Nov., 1862, to April 9, 1863.",Brigadier General,1862-11,1863-04-09,,False,DYER1:p878,DYER1_024
 Ce43f5c8246,P00a0fe24e5,"Alfred Gibbs Col. 130th New York Infy Dec. 5, 1862, to Jan. 21, 1863.",Col.,1862-12-05,1863-01-21,,False,DYER1:p878,DYER1_024
-Ce43f5c8246,P26f9c724e0,"H. D. Terry Brigadier General    Jan. 21, 1863, to Apr. 9, 1863.",Brigadier General,1863-01-21,1863-04-09,,False,DYER1:p878,DYER1_024
-C20b5c63f40,P238413b9f9,"M. Corcoran.- Brigadier General    Apr. 9, 1863, to July 11, 1863.",Brigadier General,1863-04-09,1863-07-11,,False,DYER1:p879,DYER1_024
-C5d000da3fc,P26f9c724e0,"H. D. Terry Brigadier General      Apr. 9, 1863, to July 11, 1863.",Brigadier General,1863-04-09,1863-07-11,,False,DYER1:p879,DYER1_024
-C2ac83c61e1,P5f47119d4f,"R. S. Foster Brigadier General      April 9, 1863, to July 7, 1863.",Brigadier General,1863-04-09,1863-07-07,,False,DYER1:p879,DYER1_024
+Ce43f5c8246,P26f9c724e0,"H. D. Terry Brigadier General Jan. 21, 1863, to Apr. 9, 1863.",Brigadier General,1863-01-21,1863-04-09,,False,DYER1:p878,DYER1_024
+C20b5c63f40,P238413b9f9,"M. Corcoran.- Brigadier General Apr. 9, 1863, to July 11, 1863.",Brigadier General,1863-04-09,1863-07-11,,False,DYER1:p879,DYER1_024
+C5d000da3fc,P26f9c724e0,"H. D. Terry Brigadier General Apr. 9, 1863, to July 11, 1863.",Brigadier General,1863-04-09,1863-07-11,,False,DYER1:p879,DYER1_024
+C2ac83c61e1,P5f47119d4f,"R. S. Foster Brigadier General April 9, 1863, to July 7, 1863.",Brigadier General,1863-04-09,1863-07-07,,False,DYER1:p879,DYER1_024
 C3cc870d3f0,P00d7a7dc37,"M. Murphey Col. 182d New York Infy April 9, 1863, to July 11, 1863.",Col.,1863-04-09,1863-07-11,,False,DYER1:p879,DYER1_024
-C89a20a9a39,Pec81311784,"Geo. W. Getty Brigadier General     Mch. 21, 1863, to Aug. 1, 1863.",Brigadier General,1863-03-21,1863-08-01,,False,DYER1:p880,DYER1_024
-Cffb82d8db4,Pfdddec1a22,"H. S. Fairchilds      Col. 89th New York Infy     Mch. 21, 1863, to Apr. 9, 1863.",Col.,1863-03-21,1863-04-09,,False,DYER1:p880,DYER1_024
-Cffb82d8db4,P195b136ae5,"R. C. Hawkins Col. 9th New York Infy      Apr. 9, 1863, to May 8, 1863.",Col.,1863-04-09,1863-05-08,,False,DYER1:p880,DYER1_024
+C89a20a9a39,Pec81311784,"Geo. W. Getty Brigadier General Mch. 21, 1863, to Aug. 1, 1863.",Brigadier General,1863-03-21,1863-08-01,,False,DYER1:p880,DYER1_024
+Cffb82d8db4,Pfdddec1a22,"H. S. Fairchilds Col. 89th New York Infy Mch. 21, 1863, to Apr. 9, 1863.",Col.,1863-03-21,1863-04-09,,False,DYER1:p880,DYER1_024
+Cffb82d8db4,P195b136ae5,"R. C. Hawkins Col. 9th New York Infy Apr. 9, 1863, to May 8, 1863.",Col.,1863-04-09,1863-05-08,,False,DYER1:p880,DYER1_024
 Cffb82d8db4,Pbfa92045d1,"W. R. Pease Col. 117th New York Infy May 8, 1863, to June 17, 1863.",Col.,1863-05-08,1863-06-17,,False,DYER1:p880,DYER1_024
-Cffb82d8db4,P8e54920fd5,"S. M. Alford Col. 3d New York Infy        June 17, 1863, to July 7, 1863.",Col.,1863-06-17,1863-07-07,,False,DYER1:p880,DYER1_024
+Cffb82d8db4,P8e54920fd5,"S. M. Alford Col. 3d New York Infy June 17, 1863, to July 7, 1863.",Col.,1863-06-17,1863-07-07,,False,DYER1:p880,DYER1_024
 C93461f626f,Pf9d00bde0f,"E. Harland Col. 8th Conn. Infy. Mch. 21, 1863, to July-31, 1863",Col.,1863-03-21,1863-07-31,,False,DYER1:p880,DYER1_024
 C67f6462d49,Pd3c6823fd5,"A. H. Dutton Col. 21st Conn. Infy Mch. 21, 1863, to July 29, 1863.",Col.,1863-03-21,1863-07-29,,False,DYER1:p881,DYER1_024
-C67f6462d49,P7da0e06ff7,"W. H. P. Steare     Col. 4th Rhode Island Infy July 29, 1863, to Aug. 1, 1863.",Col.,1863-07-29,1863-08-01,,False,DYER1:p881,DYER1_024
-Cd8569357d1,P64ec6bc91f,"William Gurney         Col. 127th New York Infy Apr. 17, 1863, to May 4, 1863.",Col.,1863-04-17,1863-05-04,,False,DYER1:p881,DYER1_024
+C67f6462d49,P7da0e06ff7,"W. H. P. Steare Col. 4th Rhode Island Infy July 29, 1863, to Aug. 1, 1863.",Col.,1863-07-29,1863-08-01,,False,DYER1:p881,DYER1_024
+Cd8569357d1,P64ec6bc91f,"William Gurney Col. 127th New York Infy Apr. 17, 1863, to May 4, 1863.",Col.,1863-04-17,1863-05-04,,False,DYER1:p881,DYER1_024
 C4d480be753,Pf71b723e87,"Burr Porter Col. 40th Mass. Infy Apr. 17, 1863, to May 4, 1863.",Col.,1863-04-17,1863-05-04,,False,DYER1:p881,DYER1_024
-C7c385f6177,P9108605986,"R. S. Hughston Col. 144th New York Infy           Apr. 17, 1863, to May 4, 1863.",Col.,1863-04-17,1863-05-04,,False,DYER1:p881,DYER1_024
-Ca226158e9e,Pdad8782046,"D. W. Wardrop       Col 99th New York Infy     April 24, 1863, to May 13, 1863.",Col.,1863-04-24,1863-05-13,,False,DYER1:p882,DYER1_024
-Ca226158e9e,P427d70c713,"I. J. Wistar Brigadier General   May 13, 1863, to June, 1863.",Brigadier General,1863-05-13,1863-06,,False,DYER1:p882,DYER1_024
-C6ea8e9c18e,Pa5e1f6817d,"F. B. Spinola Brigadier General       June, 1863. to July, 1863.",Brigadier General,1863-06,1863-07,,False,DYER1:p882,DYER1_024
-Caf82b2be89,Pdad8782046,"D. W. Wardrop  Col. 99th New York Infy June. 1863, to July, 1863.",Col.,1863-06,1863-07,,False,DYER1:p883,DYER1_024
+C7c385f6177,P9108605986,"R. S. Hughston Col. 144th New York Infy Apr. 17, 1863, to May 4, 1863.",Col.,1863-04-17,1863-05-04,,False,DYER1:p881,DYER1_024
+Ca226158e9e,Pdad8782046,"D. W. Wardrop Col 99th New York Infy April 24, 1863, to May 13, 1863.",Col.,1863-04-24,1863-05-13,,False,DYER1:p882,DYER1_024
+Ca226158e9e,P427d70c713,"I. J. Wistar Brigadier General May 13, 1863, to June, 1863.",Brigadier General,1863-05-13,1863-06,,False,DYER1:p882,DYER1_024
+C6ea8e9c18e,Pa5e1f6817d,"F. B. Spinola Brigadier General June, 1863. to July, 1863.",Brigadier General,1863-06,1863-07,,False,DYER1:p882,DYER1_024
+Caf82b2be89,Pdad8782046,"D. W. Wardrop Col. 99th New York Infy June. 1863, to July, 1863.",Col.,1863-06,1863-07,,False,DYER1:p883,DYER1_024
 C09ede2388d,P427d70c713,"I. J. Wistar {Brigadier General June, 1863, to July. 1863.",Brigadier General,1863-06,1863-07,,False,DYER1:p883,DYER1_024
 C6a6cbd9739,Pcab288a77e,E. D. Keyes Major General.,Major General,,,,False,DYER1:p883,DYER1_024
 C2438a0bc9a,Pd5157ae922,"R. Busteed Brigadier General Dec. 15. 1862. to Apr. 1, 1863.",Brigadier General,1862-12-15,1863-04-01,,False,DYER1:p883,DYER1_024
 C2438a0bc9a,P713fa81581,"Rufus King Brigadier General Apr. 1, 1863, to June, 1863.",Brigadier General,1863-04-01,1863-06,,False,DYER1:p883,DYER1_024
 C0eb2f558bd,Pbf51428896,"R. M. West Col. 1st Penna. Light Arty Apr. 12, 1863 to May 4, 1863.",Col.,1863-04-12,1863-05-04,,False,DYER1:p884,DYER1_024
 C49109fab8f,Pf162225f35,"Geo. B. McClellan Major General May 13, 1861, to July 23, 1861.",Major General,1861-05-13,1861-07-23,,False,DYER1:p211;DYER1:p885,DYER1_024
-C49109fab8f,P1a124b984a,"W. S. Rosecrans      Brigadier General   July 23, 1861. to Oct. 11. 1861.",Brigadier General,1861-07-23,1861-10-11,,False,DYER1:p233;DYER1:p885,DYER1_024
+C49109fab8f,P1a124b984a,"W. S. Rosecrans Brigadier General July 23, 1861. to Oct. 11. 1861.",Brigadier General,1861-07-23,1861-10-11,,False,DYER1:p233;DYER1:p885,DYER1_024
 C98dd7a1f19,Pa1d0a254cc,"B. F. Kelly. Col. 1st W. Va. Infy May to Aug., 1861.",Col.,1861-05,1861-08,,False,DYER1:p885,DYER1_024
 C8e359a5f56,P1a124b984a,"W. S. Rosecrans Brigadier General May to July, 1861.",Brigadier General,1861-05,1861-07,,False,DYER1:p885,DYER1_024
 Cd429f2e46e,P03e41499e6,T. A. Morris Brigadier General,Brigadier General,,,,False,DYER1:p886,DYER1_024
@@ -4196,13 +4196,13 @@ C20ae6cba76,Pe1a756d4f1,C. W. Hills Brigadier General,Brigadier General,,,,False
 C64fcf91354,P7f2d6fa570,R. L. McCook Col. 9th Ohio Infy,Col.,,,,False,DYER1:p886,DYER1_024
 Cfe8a45cffa,P2583b6b7bd,J. D. Cox Brigadier General,Brigadier General,,,,False,DYER1:p887,DYER1_024
 C2600a0c110,P18413fd685,J. J. Reynolds Brigadier General,Brigadier General,,,,False,DYER1:p889,DYER1_024
-C53b9a9759d,P6580247a31,"R. H Milroy Brigadier General    Oct. 11, 1861, to Mch. 11, 1862.",Brigadier General,1861-10-11,1862-03-11,,False,DYER1:p891,DYER1_024
+C53b9a9759d,P6580247a31,"R. H Milroy Brigadier General Oct. 11, 1861, to Mch. 11, 1862.",Brigadier General,1861-10-11,1862-03-11,,False,DYER1:p891,DYER1_024
 Cf15e11cf23,Pa1d0a254cc,"B. F. Kelly Brigadier General Oct. 11. 1861. to Mch. 11, 1862.",Brigadier General,1861-10-11,1862-03-11,,False,DYER1:p892,DYER1_024
-C4859580992,P2583b6b7bd,J. D. Cox     Brigadier General Oct. 11. 1861. to Mch. 11. 1862.,Brigadier General,1861-10-11,1862-03-11,,False,DYER1:p893,DYER1_024
+C4859580992,P2583b6b7bd,J. D. Cox Brigadier General Oct. 11. 1861. to Mch. 11. 1862.,Brigadier General,1861-10-11,1862-03-11,,False,DYER1:p893,DYER1_024
 Cb4fc46c416,P386465cb9c,R. C. Schenck Brigadier General,Brigadier General,,,,False,DYER1:p893,DYER1_024
-Cc820005874,P7f2d6fa570,"R. L. McCook Col. 9th Ohio Infy   Oct. 1861. to Nov., 1861.",Col.,1861-10,1861-11,,False,DYER1:p893,DYER1_024
-Cc820005874,P4da1227a59,A. Moor      Col. 28th Ohio Infy. Nov. 1861. to Mch. 1862.,Col.,1861-11,1862-03,,False,DYER1:p893,DYER1_024
-Cf24a08b385,Pdb37ecd90f,E. P. Scammon  Col. 23d Ohio Infy,Col.,,,,False,DYER1:p893,DYER1_024
+Cc820005874,P7f2d6fa570,"R. L. McCook Col. 9th Ohio Infy Oct. 1861. to Nov., 1861.",Col.,1861-10,1861-11,,False,DYER1:p893,DYER1_024
+Cc820005874,P4da1227a59,A. Moor Col. 28th Ohio Infy. Nov. 1861. to Mch. 1862.,Col.,1861-11,1862-03,,False,DYER1:p893,DYER1_024
+Cf24a08b385,Pdb37ecd90f,E. P. Scammon Col. 23d Ohio Infy,Col.,,,,False,DYER1:p893,DYER1_024
 Cb4e85de6c9,P11c0dfcc31,F.W. Landers,Brigadier General,1862-01-05,1862-03-03,,False,DYER1:p894,DYER1_025
 Cb4e85de6c9,P3de3156c7d,Nathan Kimball,Colonel,1862-03-03,1862-03-06,,False,DYER1:p894,DYER1_025
 Cb4e85de6c9,P5d31fed58a,James Shields,Brigadier General,1862-03-06,1862-03-13,,False,DYER1:p894,DYER1_025
@@ -6178,7 +6178,7 @@ Cea3ecc60ea,Pd4cbaa76d1,S. M. Barnes,Col.,1863-12-08,1864-01-15,,False,DYER1:p12
 Cea3ecc60ea,Paa54aad895,J. H. Moore,Col.,1864-01-15,1864-03-15,,False,DYER1:p1271;DYER1:p219,DYER1_033
 Cea3ecc60ea,P6409cc3f31,W. C. Whitaker,Brigadier General,1864-03-15,1864-06-30,,False,DYER1:p1271,DYER1_033
 Cea3ecc60ea,P7739f9ec9a,J E. Taylor,Col.,1864-06-30,1864-09-21,,False,DYER1:p1271;DYER1:p248,DYER1_033
-Cea3ecc60ea,P5c7c74af69,"T. E. Champion ,.",Col.,1864-09,1864-10-30,,False,DYER1:p1271,DYER1_033
+Cea3ecc60ea,P5c7c74af69,"T. E. Champion,.",Col.,1864-09,1864-10-30,,False,DYER1:p1271,DYER1_033
 Cea3ecc60ea,P5908d5867f,James C. Evans,Lt.-Col.,1864-10-30,1864-11-28,,False,DYER1:p1271,DYER1_033
 Cea3ecc60ea,P6409cc3f31,W. C. Whitaker,Brigadier General,1864-11-28,1864-12-23,,False,DYER1:p1271,DYER1_033
 Cea3ecc60ea,Paa54aad895,J. H. Moore,Col.,1864-12-23,1865-06-07,,False,DYER1:p1271,DYER1_033
@@ -6330,7 +6330,7 @@ C5f76388d7d,P832dc63f3e,D. Ireland,Col.,1864-02-09,1864-04-14,,False,DYER1:p1286
 C03d4fd2b50,P1d26c5da4f,L. H. Rousseau,Major General,1864-01-02,1864-04-14,,False,DYER1:p1287;DYER1:p233,DYER1_034
 Cbac67ea019,P6c71886e90,R. S. Granger,Brigadier General,1864-01-02,1864-04-14,,False,DYER1:p1287;DYER1:p186,DYER1_034
 Ca22e0c74dd,P34f04289be,H. P. Van Cleve,Brigadier General,1864-01-02,1864-04-14,,False,DYER1:p1287;DYER1:p253,DYER1_034
-Ccb170a2e15,P012a579b86,J. G. Spear,Brigadier General,1864-01-02,1864-02-06,,False,DYER1:p1287;DYER1:p243,DYER1_034
+C57449136ee,P012a579b86,J. G. Spear,Brigadier General,1864-01-02,1864-02-06,,False,DYER1:p1287;DYER1:p243,DYER1_034
 C57449136ee,Pab14850e0e,William Cross,Col.,1864-02-06,1864-03-07,,False,DYER1:p1287;DYER1:p168,DYER1_034
 C57449136ee,Pa816074a0a,J. A. Cooper,Col.,1864-03-07,1864-04-14,,False,DYER1:p1287;DYER1:p166,DYER1_034
 C47d5efe0a1,Pd415a83c76,Joseph Hooker,Major General,1864-04-14,1864-07-28,,False,DYER1:p1288;DYER1:p196,DYER1_034
