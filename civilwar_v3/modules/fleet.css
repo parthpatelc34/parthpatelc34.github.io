@@ -3,11 +3,7 @@
 .fl-head h2{margin:0 0 6px}
 .fl-gap{font-size:var(--fs-s);color:var(--mute);line-height:1.45;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--hl);border-radius:var(--r-sm);padding:6px 10px;margin:0 0 10px;max-width:72em}
 .fl-gap b{color:var(--ink)}
-.fl-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--ctl-r);overflow:hidden;margin:0 0 12px;background:var(--ctl-bg)}
-.fl-seg button{font:500 var(--ctl-fs)/1 var(--ff-ui);height:calc(var(--ctl-h) - 2px);box-sizing:border-box;padding:var(--ctl-pad);border:0;border-right:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:background var(--dur-1) var(--ease-out)}
-.fl-seg button:last-child{border-right:0}
-.fl-seg button:hover{background:var(--hover)}
-.fl-seg button[aria-selected=true]{background:var(--selected);font-weight:700}
+.fl-seg{margin:0 0 var(--sp-4)}
 .fl-pane{animation:fl-in var(--dur-2) var(--ease-out)}
 @keyframes fl-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.fl-pane{animation:none}}
 .fl-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;min-width:0}

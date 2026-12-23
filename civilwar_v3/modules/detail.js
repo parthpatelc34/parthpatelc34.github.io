@@ -1,5 +1,12 @@
-/* detail.js: full record pages for units, events, campaigns and persons in the drawer.
-   Routes: #unit/<id>, #event/<id> (drawer when not on the map), #campaign/<id>, #person/<id>.
+/* detail.js: the detail-page family (spec §5).
+   One layout for every record type: detailShell({type, kind, title, sub, badges, facts, actions, sections, src}).
+     hero (kicker with coloured dot, display title, subtitle, badges, actions) → fact strip (3–6 cells)
+     → sticky section nav (Overview · Timeline · Map · Command · Related · Sources, only groups that have data, scroll-spy)
+     → sections in canonical order, each tagged data-g=<group>.
+   Other modules use CW.detail.shell(spec) for their own types (oob.js formation, fleet.js vessel/opponent)
+   and CW.detail.addSection(wrap, html, group) to insert late sections (chain.js) at the canonical position.
+   Presentation: ≥1024 a wide panel min(880px,62vw) over a dimmed scrim; below 1024 a full-screen page with a back bar.
+   Routes: #unit/<id>, #event/<id>, #campaign/<id>, #person/<id>, #loc/<id>, #cmd/<id>.
    Data: x/unit, x/event, x/person shards, x/campaigns.json (see DETAIL_DATA.md). */
 (() => {
   const CW = window.CW;
@@ -8,7 +15,11 @@
   const TAGS = { GARRISON_ACTION: 'Garrison', MUSTERED_OUT: 'Mustered out', MUSTERED_IN: 'Mustered in', ORGANIZING: 'Organizing', ORGANIZED: 'Organized' };
   const tag = c => TAGS[c] || String(c || '').replace(/_/g, ' ').toLowerCase().replace(/^./, m => m.toUpperCase());
   const rng = (a, b) => a && b && a !== b ? fmt(a) + ' – ' + fmt(b) : fmt(a || b);
+  const rngC = (a, b) => { if (!(a && b && a !== b) || a.length !== 10 || b.length !== 10) return rng(a, b); const fa = fmt(a), fb = fmt(b); if (a.slice(0, 4) !== b.slice(0, 4)) return fa + ' – ' + fb; const ya = ', ' + a.slice(0, 4), da = fa.replace(ya, ''); return a.slice(0, 7) === b.slice(0, 7) ? da + '–' + (+b.slice(8)) + ya : da + ' – ' + fb; };
   const num = n => n == null || n === '' ? '' : (+n).toLocaleString();
+  const yr = s => s ? String(s).slice(0, 4) : '';
+  const yrs = (a, b) => { const x = yr(a), y = yr(b); return x && y && x !== y ? x + '–' + y.slice(x.slice(0, 2) === y.slice(0, 2) ? 2 : 0) : x || y; };
+  const days = (a, b) => { if (!a || !b || a.length < 10 || b.length < 10) return null; const d = Math.round((Date.parse(b) - Date.parse(a)) / 864e5) + 1; return d > 0 ? d : null; };
   const KINDDIR = { U: 'unit', E: 'event', P: 'person' };
   const cache = {};
   const getJSON = url => cache[url] || (cache[url] = fetch(url).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }).catch(e => { delete cache[url]; throw e; }));
@@ -16,55 +27,207 @@
   const rec = id => { const k = KINDDIR[id[0]]; if (!k || !/^[UEP][0-9a-f]{4,}$/i.test(id)) return Promise.resolve(null); return getJSON(`x/${k}/${shardOf(id)}.json`).then(o => o[id] || null).catch(() => null); };
   const campaigns = () => getJSON('x/campaigns.json').catch(() => ({}));
 
-  /* citations: '2:32,160;3:35' -> DYER2:p32 DYER2:p160 DYER3:p35 badges */
-  function cite(src, max = 6) {
-    if (!src) return '';
+  /* ---------------- icons (1.5px stroke, currentColor) ---------------- */
+  const IC = {
+    map: '<path d="M2 4.5 6 3l4 1.5L14 3v8.5L10 13l-4-1.5L2 13z"/><path d="M6 3v8.5M10 4.5V13"/>',
+    follow: '<circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="1.6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2"/>',
+    link: '<path d="M6.5 9.5 9.5 6.5"/><path d="M7 4.5 8.6 2.9a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.6 1.6a2.6 2.6 0 0 1-3.7-3.7l1.6-1.6"/>',
+    cite: '<path d="M3 4h4v4c0 2-1 3-3 4M9 4h4v4c0 2-1 3-3 4"/>',
+    back: '<path d="M10 3 5 8l5 5"/>',
+    tree: '<path d="M3 3h4v3H3zM9 10h4v3H9zM5 6v5.5h4"/>',
+    check: '<path d="m3 8.5 3 3 7-7"/>'
+  };
+  const icon = k => `<svg class="dt-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[k] || ''}</svg>`;
+
+  /* citations: '2:32,160;3:35' -> DYER2:p32 DYER2:p160 DYER3:p35 chips */
+  const PART = ['', 'I', 'II', 'III'];
+  function citePages(src) {
     const pages = [];
-    String(src).split(';').forEach(part => { const [k, v] = part.split(':'); (v || '').split(',').forEach(p => p && pages.push(`DYER${k}:p${p.trim()}`)); });
+    String(src || '').split(';').forEach(part => { const [k, v] = part.split(':'); if (!/^[123]$/.test(k)) return; (v || '').split(',').forEach(p => p && p.trim() && pages.push([k, p.trim()])); });
+    return pages;
+  }
+  function cite(src, max = 6) {
+    const pages = citePages(src);
     if (!pages.length) return '';
-    const shown = pages.slice(0, max).map(p => `<span class="cite-chip" title="${p.replace(/^DYER(\d):p/, (m, k) => 'Dyer Pt. ' + ['', 'I', 'II', 'III'][k] + ', PDF p. ')}">${p}</span>`).join('');
-    const more = pages.length > max ? `<span class="cite-chip dt-more" title="${esc(pages.slice(max).join(' '))}">+${pages.length - max}</span>` : '';
-    return `<span class="dt-cites" title="Dyer's Compendium page citation">${shown}${more}</span>`;
+    const chip = ([k, p]) => `<span class="cite-chip" title="Dyer's Compendium, Part ${PART[k]}, PDF page ${esc(p)}">DYER${k}:p${esc(p)}</span>`;
+    const shown = pages.slice(0, max).map(chip).join('');
+    const more = pages.length > max ? `<span class="cite-chip dt-more" title="${esc(pages.slice(max).map(([k, p]) => `DYER${k}:p${p}`).join(' '))}">+${pages.length - max}</span>` : '';
+    return `<span class="dt-cites">${shown}${more}</span>`;
   }
   const L = (type, id, label) => `<a class="dt-a" href="${CW.route.href(type + '/' + id)}" data-dt="${type}" data-id="${esc(id)}">${esc(label)}</a>`;
   const evName = id => { const e = id && CW.data.event(id); return e ? e.name : ''; };
   const evLink = id => { const n = evName(id); return n ? L('event', id, n) : esc(id || ''); };
-  const unLink = id => { const u = id && CW.data.unit(id); return u ? L('unit', id, u.name) : esc(id || ''); };
   const cpLink = id => { const c = id && CW.data.campaign(id); return c ? L('campaign', id, c.name) : esc(id || ''); };
-  const kv = rows => '<dl class="dt-kv">' + rows.filter(r => r && r[1] != null && r[1] !== '').map(([k, v, s]) => `<dt>${k}</dt><dd>${v}${s ? ' ' + cite(s) : ''}</dd>`).join('') + '</dl>';
-  const sec = (title, html, n) => html ? `<section class="dt-sec"><h3>${title}${n != null ? ` <span class="dt-n">${num(n)}</span>` : ''}</h3>${html}</section>` : '';
-  const more = (items, k = 40) => items.length <= k ? items.join('') : items.slice(0, k).join('') + `<details class="dt-moreitems"><summary>Show ${items.length - k} more</summary>${items.slice(k).join('')}</details>`;
+  const kv = rows => { rows = rows.filter(r => r && r[1] != null && r[1] !== ''); return rows.length ? '<dl class="dt-kv">' + rows.map(([k, v, s]) => `<dt>${k}</dt><dd>${v}${s ? ' ' + cite(s, 3) : ''}</dd>`).join('') + '</dl>' : ''; };
+  const more = (items, k = 40) => items.length <= k ? items.join('') : items.slice(0, k).join('') + `<details class="dt-moreitems"><summary>Show ${num(items.length - k)} more</summary>${items.slice(k).join('')}</details>`;
   const lossCells = a => [0, 1, 2, 3].map(i => `<td>${num(a && a[i])}</td>`).join('');
   const parseJ = s => { try { return typeof s === 'string' ? JSON.parse(s) : s; } catch (e) { return null; } };
-  const head = (kind, title, sub) => `<div class="dt-head"><div class="dt-kind">${kind}</div><h2>${esc(title)}</h2>${sub ? `<div class="dt-sub">${sub}</div>` : ''}</div>`;
-  const loading = t => `<div class="dt-wrap">${head('', t || 'Loading…')}<p class="dt-load">Loading record…</p></div>`;
   const stName = s => (CW.util.states && CW.util.states[s]) || s || '';
+  const sideBadge = sd => sd === 'USA' || sd === 'U' ? '<span class="badge u">Union</span>' : sd ? '<span class="badge c">Confederate</span>' : '';
 
+  /* ================= the shell ================= */
+  const G = ['overview', 'timeline', 'map', 'command', 'related', 'sources'];
+  const GL = { overview: 'Overview', timeline: 'Timeline', map: 'Map', command: 'Command', related: 'Related', sources: 'Sources' };
+  const DOT = { unit: 'u', event: 'blood', campaign: 'accent', person: 'ink', loc: 'slate', cmd: 'u', formation: 'u', vessel: 'verdigris', naval: 'verdigris', opponent: 'c' };
+  const secHtml = s => s && s.html ? `<section class="dt-sec${s.cls ? ' ' + s.cls : ''}" data-g="${s.g || 'related'}"${s.id ? ` id="${esc(s.id)}"` : ''}>${s.title ? `<h3>${s.title}${s.n != null ? ` <span class="dt-n">${num(s.n)}</span>` : ''}</h3>` : ''}${s.html}</section>` : '';
+  function sourcesHtml(spec) {
+    const c = spec.src ? cite(spec.src, 24) : '';
+    if (!c && !spec.srcHtml) return '';
+    return `<p class="dt-src-l">${esc(spec.srcLabel || (spec.kind || 'Record') + ' record')}</p>${c}${spec.srcHtml || ''}<p class="dt-note">Chips give the part and PDF page of Frederick H. Dyer, <i>A Compendium of the War of the Rebellion</i> (1908). Hover a chip for the full reference.</p>`;
+  }
+  function shell(spec) {
+    const type = spec.type || 'record';
+    const facts = (spec.facts || []).filter(f => f && f[1] != null && f[1] !== '').slice(0, 6);
+    const secs = (spec.sections || []).filter(s => s && s.html);
+    const sh = sourcesHtml(spec); if (sh) secs.push({ g: 'sources', title: 'Sources', html: sh, cls: 'dt-sources' });
+    secs.forEach((s, i) => { s._i = i; if (!G.includes(s.g)) s.g = 'related'; });
+    secs.sort((a, b) => G.indexOf(a.g) - G.indexOf(b.g) || a._i - b._i);
+    const acts = (spec.actions || []).filter(Boolean);
+    acts.push(`<button type="button" class="btn btn-s dt-btn" data-act="copy">${icon('link')}<span>Copy link</span></button>`);
+    if (spec.src || spec.citeText) acts.push(`<button type="button" class="btn btn-s dt-btn" data-act="cite" data-cite="${esc(spec.citeText || citeText(spec))}">${icon('cite')}<span>Cite</span></button>`);
+    return `<div class="dt-wrap dt-${esc(type)} dt-shell" data-type="${esc(type)}">
+<div class="dt-mbar"><button type="button" class="dt-back" data-act="back" aria-label="Back">${icon('back')}<span>Back</span></button><span class="dt-mtitle">${esc(spec.title)}</span></div>
+<header class="dt-hero dt-head"><div class="dt-kind"><i class="dt-dot dt-dot-${DOT[type] || 'ink'}" aria-hidden="true"></i>${spec.kind || ''}</div><h2 class="dt-title">${esc(spec.title)}</h2>${spec.sub ? `<div class="dt-sub">${spec.sub}</div>` : ''}${spec.crumb || ''}${(spec.badges || []).filter(Boolean).length ? `<div class="dt-badges">${spec.badges.filter(Boolean).join('')}</div>` : ''}<div class="dt-actions">${acts.join('')}</div></header>
+${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map(([l, v, t]) => `<div class="dt-fact"${t ? ` title="${esc(t)}"` : ''}><dt>${esc(l)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+<nav class="dt-snav seg" aria-label="Sections"></nav>
+<div class="dt-body">${secs.map(secHtml).join('')}${spec.empty ? `<p class="dt-empty">${spec.empty}</p>` : ''}</div></div>`;
+  }
+  function citeText(spec) {
+    const pages = citePages(spec.src); const by = {};
+    pages.forEach(([k, p]) => (by[k] = by[k] || []).push(p));
+    const pp = Object.keys(by).sort().map(k => `pt. ${PART[k]}, p${by[k].length > 1 ? 'p' : ''}. ${by[k].slice(0, 8).join(', ')}${by[k].length > 8 ? ', …' : ''}`).join('; ');
+    return `Frederick H. Dyer, A Compendium of the War of the Rebellion (Des Moines, 1908)${pp ? ', ' + pp : ''}. Record: “${spec.title}”. ${location.href}`;
+  }
+
+  /* section nav + scroll-spy, run whenever a shell lands in the DOM or gains a section */
+  const scroller = wrap => wrap.closest('#drawer') || wrap.closest('.dt-scroll') || document.scrollingElement;
+  function refreshNav(wrap) {
+    const nav = wrap.querySelector(':scope > .dt-snav'); if (!nav) return;
+    const have = new Set([...wrap.querySelectorAll(':scope > .dt-body > .dt-sec[data-g]')].map(s => s.dataset.g));
+    const gs = G.filter(g => have.has(g));
+    const sig = gs.join(',');
+    if (nav.dataset.sig === sig) return;
+    nav.dataset.sig = sig;
+    nav.hidden = gs.length < 2;
+    const cur = nav.querySelector('[aria-current]'); const keep = cur && cur.dataset.g;
+    nav.innerHTML = gs.map(g => `<a href="#" class="seg-i dt-sn" data-g="${g}"${g === (keep || gs[0]) ? ' aria-current="true"' : ''}>${GL[g]}</a>`).join('');
+    moveBar(nav);
+  }
+  function moveBar(nav) {
+    const a = nav.querySelector('[aria-current]'); if (!a) return;
+    if (a.offsetLeft < nav.scrollLeft || a.offsetLeft + a.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+  }
+  function setCurrent(nav, g) {
+    const was = nav.querySelector('[aria-current]'); if (was && was.dataset.g === g) return;
+    if (was) was.removeAttribute('aria-current');
+    const a = nav.querySelector(`[data-g="${g}"]`); if (a) { a.setAttribute('aria-current', 'true'); moveBar(nav); }
+  }
+  let spyWrap = null, spyRaf = 0, spyLock = 0;
+  function spy() {
+    spyRaf = 0; const w = spyWrap; if (!w || !w.isConnected || performance.now() < spyLock) return;
+    const nav = w.querySelector(':scope > .dt-snav'); if (!nav || nav.hidden) return;
+    const sc = scroller(w); const top = nav.getBoundingClientRect().bottom + 8;
+    let g = null;
+    for (const s of w.querySelectorAll(':scope > .dt-body > .dt-sec[data-g]')) { if (s.getBoundingClientRect().top <= top) g = s.dataset.g; else break; }
+    if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) { const l = nav.querySelector('.dt-sn:last-of-type'); if (l) g = l.dataset.g; }
+    setCurrent(nav, g || (nav.querySelector('.dt-sn') || {}).dataset?.g);
+  }
+  function enhance(wrap) {
+    if (wrap.dataset.enh) { refreshNav(wrap); return; }
+    wrap.dataset.enh = '1';
+    refreshNav(wrap);
+    spyWrap = wrap;
+    const sc = scroller(wrap);
+    if (sc && !sc._dtSpy) { sc._dtSpy = 1; (sc === document.scrollingElement ? window : sc).addEventListener('scroll', () => { if (!spyRaf) spyRaf = requestAnimationFrame(spy); }, { passive: true }); }
+  }
+  // late sections (chain.js) go to their canonical place
+  function addSection(wrap, html, g, first) {
+    if (!html || !wrap || !wrap.isConnected) return;
+    const body = wrap.querySelector(':scope > .dt-body') || wrap;
+    const t = document.createElement('template'); t.innerHTML = html;
+    const nodes = [...t.content.children];
+    nodes.forEach(n => { if (n.classList.contains('dt-sec') && !n.dataset.g) n.dataset.g = g || 'related'; });
+    const gi = G.indexOf(g || 'related');
+    const before = [...body.querySelectorAll(':scope > .dt-sec[data-g]')].find(s => first ? G.indexOf(s.dataset.g) >= gi : G.indexOf(s.dataset.g) > gi) || body.querySelector(':scope > .dt-empty');
+    nodes.forEach(n => body.insertBefore(n, before || null));
+    refreshNav(wrap);
+  }
+
+  /* ================= mini-map ================= */
+  let statesTopo = null;
+  function miniSvg(o) {
+    const W = o.w || 520, H = o.h || 300;
+    const route = (o.route || []).filter(p => p && p[0] != null && p[1] != null);
+    const evs = (o.events || []).filter(p => p && p[0] != null && p[1] != null);
+    const pts = route.concat(evs).map(p => [+p[0], +p[1]]);
+    if (o.point) pts.push(o.point);
+    if (!pts.length || !window.d3) return '';
+    const proj = d3.geoAlbersUsa();
+    let fit = pts;
+    const ext = d3.extent(pts, p => p[0]), eyt = d3.extent(pts, p => p[1]);
+    if (ext[1] - ext[0] < 1.6 && eyt[1] - eyt[0] < 1.2) { const cx = (ext[0] + ext[1]) / 2, cy = (eyt[0] + eyt[1]) / 2; fit = pts.concat([[cx - 1.2, cy - .8], [cx + 1.2, cy + .8]]); }
+    try { proj.fitExtent([[22, 22], [W - 22, H - 22]], { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: fit } }); } catch (e) { return ''; }
+    const path = d3.geoPath(proj);
+    let bg = '';
+    if (statesTopo && window.topojson) { const ob = statesTopo.objects[Object.keys(statesTopo.objects)[0]]; bg = `<path class="dt-mm-land" d="${path(topojson.feature(statesTopo, ob)) || ''}"/><path class="dt-mm-st" d="${path(topojson.mesh(statesTopo, ob, (a, b) => a !== b)) || ''}"/>`; }
+    const P = p => { const q = proj([+p[0], +p[1]]); return q ? [+q[0].toFixed(1), +q[1].toFixed(1)] : null; };
+    let r = '';
+    const xy = route.map(P).filter(Boolean);
+    if (xy.length > 1) r = `<path class="dt-mm-r" d="M${xy.map(p => p.join(',')).join('L')}"/>`;
+    const mx = Math.max(1, ...evs.map(e => +e[3] || 0));
+    const dots = evs.map(e => { const q = P(e); if (!q) return ''; const rr = e[3] ? 2.4 + 5 * Math.sqrt((+e[3]) / mx) : 2.6;
+      const inner = `<circle class="dt-mm-ev${e[4] ? ' dt-mm-hi' : ''}" cx="${q[0]}" cy="${q[1]}" r="${rr.toFixed(1)}"><title>${esc(e[2] || '')}</title></circle>`;
+      return e[5] ? `<a href="${CW.route.href('event/' + e[5])}" data-dt="event" data-id="${esc(e[5])}">${inner}</a>` : inner; }).join('');
+    let ends = '';
+    if (xy.length > 1) { const a = xy[0], b = xy[xy.length - 1]; ends = `<circle class="dt-mm-a" cx="${a[0]}" cy="${a[1]}" r="4.5"><title>${esc(o.startLabel || 'Start')}</title></circle><circle class="dt-mm-b" cx="${b[0]}" cy="${b[1]}" r="4.5"><title>${esc(o.endLabel || 'End')}</title></circle>`; }
+    let pt = '';
+    if (o.point) { const q = P(o.point); if (q) pt = `<g class="dt-mm-pt" transform="translate(${q[0]},${q[1]})"><circle r="11" class="dt-mm-halo"/><circle r="5"/></g>${o.pointLabel ? `<text class="dt-mm-lbl" x="${q[0] + 10}" y="${q[1] - 9}">${esc(o.pointLabel)}</text>` : ''}`; }
+    return `<svg class="dt-mm" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || 'Map')}">${bg}${r}${dots}${ends}${pt}</svg>`;
+  }
+  function mapSection(o, note, openHtml) {
+    let svg = ''; try { svg = miniSvg(o); } catch (e) { console.warn('[detail] map', e); }
+    if (!svg) return null;
+    return { g: 'map', title: 'Map', html: `<figure class="dt-map">${svg}<figcaption><span class="dt-note">${note || ''}</span>${openHtml || ''}</figcaption></figure>` };
+  }
+  // for Home cards and other modules: draws into el; opts as miniSvg {route:[[lon,lat]], events:[[lon,lat,title,weight,hi,eventId]], point:[lon,lat]}
+  function miniMap(el, opts = {}) {
+    const go = () => { el.innerHTML = miniSvg(opts) || ''; return el; };
+    if (statesTopo || !CW.data.states) return Promise.resolve(go());
+    return CW.data.states().then(t => { statesTopo = t; return go(); }, () => go());
+  }
+  const openBtn = (act, id, date, label) => `<button type="button" class="btn btn-s btn-quiet dt-btn" data-act="${act}" data-id="${esc(id)}"${date ? ` data-date="${esc(date)}"` : ''}>${icon('map')}<span>${label || 'Open on main map'}</span></button>`;
+
+  /* ================= rendering ================= */
   let token = 0;
+  const loadingHtml = () => `<div class="dt-wrap dt-shell dt-loading" aria-busy="true"><header class="dt-hero"><div class="dt-kind"><i class="dt-dot dt-dot-ink"></i>Loading</div><div class="dt-skel dt-skel-t"></div><div class="dt-skel dt-skel-s"></div></header><div class="dt-facts dt-skel-f">${'<div class="dt-fact"><div class="dt-skel"></div></div>'.repeat(4)}</div><div class="dt-body">${'<div class="dt-skel dt-skel-l"></div>'.repeat(6)}</div></div>`;
   function render(type, id, box) {
     const my = ++token;
-    box.innerHTML = loading();
-    const done = html => { if (my !== token) return; box.innerHTML = `<div class="dt-wrap dt-${type}">${html}</div>`; afterRender(box); };
-    const fail = e => { if (my !== token) return; console.warn('[detail]', e); box.innerHTML = `<div class="dt-wrap"><h2 class="dt-h">Record not found</h2><p><span class="cite-chip">${esc(id)}</span></p><p class="note">This record could not be loaded.</p></div>`; };
-    const fn = { unit: unitPage, event: eventPage, campaign: campaignPage, person: personPage }[type];
+    box.innerHTML = loadingHtml();
+    const done = spec => { if (my !== token) return; box.innerHTML = typeof spec === 'string' ? spec : shell(Object.assign({ type }, spec)); afterRender(box); };
+    const fail = e => { if (my !== token) return; console.warn('[detail]', e); done({ kind: 'Record', title: 'Record not found', sub: `<span class="cite-chip">${esc(id)}</span>`, empty: 'This record could not be loaded. The link may be out of date.' }); };
+    const fn = { unit: unitPage, event: eventPage, campaign: campaignPage, person: personPage, loc: locPage, cmd: cmdPage }[type];
     Promise.resolve().then(() => fn(id)).then(done, fail);
   }
+  const notFound = (kind, id) => ({ kind, title: 'No record', sub: `<span class="cite-chip">${esc(id)}</span>`, empty: `No ${kind.toLowerCase()} record has this id.` });
 
   /* ---------------- unit ---------------- */
   async function unitPage(id) {
     const [x, cps] = await Promise.all([rec(id), campaigns()]);
     const core = CW.data.unit(id);
-    if (!x && !core) return head('Unit', id) + '<p class="dt-load">No record for this unit.</p>';
+    if (!x && !core) return notFound('Unit', id);
     const u = x || {};
     const name = u.n || core.name;
-    const sub = [stName(u.s || core.state), (u.a || core.arm || '').replace(/_/g, ' '), u.ec, u.td].filter(Boolean).map(esc).join(' · ');
+    const arm = (u.a || (core && core.arm) || '').replace(/_/g, ' ');
+    const sub = [stName(u.s || (core && core.state)), arm, u.ec, u.td].filter(Boolean).map(esc).join(' · ');
     const lt = u.lt || {};
     const dcs = (parseJ(u.dc) || []).map(d => { const nm = d.to || d.new || d.new_designation_raw || d.unit_raw || d.designation; return nm ? esc([d.date && fmt(d.date), nm + (d.notes ? ` (${d.notes})` : '')].filter(Boolean).join(': ')) : ''; }).filter(Boolean);
     const cws = (parseJ(u.cw) || []).map(d => esc([d.date && fmt(d.date), d.unit_raw].filter(Boolean).join(': ')));
-    let h = head('Unit', name, sub);
     const hasTrack = (u.tk && u.tk.length > 1) || (core && core.hasTrack);
-    h += `<div class="dt-actions">${hasTrack && !CW.follow ? `<button class="btn dt-btn" data-act="follow" data-id="${esc(id)}">Follow on map</button>` : ''}<button class="btn dt-btn" data-act="copy">Copy link</button></div>`;
-    h += kv([
+    const deaths = lt.total != null ? lt.total : core && core.deaths;
+    const ev = (u.ev || []).filter(r => { const e = CW.data.event(r[0]); return e && e.cls === 0; });
+    const org = u.od || (core && core.organized), mo = u.mo || (core && core.musteredOut);
+    const S = [];
+    S.push({ g: 'overview', title: 'Overview', html: kv([
       ['Organized', [u.op, u.od && fmt(u.od)].filter(Boolean).map(esc).join(', '), u.ops || null],
       ['Term', esc(u.tm || '')],
       ['Mustered in', esc(u.mi ? fmt(u.mi) : '')],
@@ -73,10 +236,9 @@
       ['Designations', dcs.join('<br>')],
       ['Consolidated', cws.join('<br>')],
       ['Deaths', lt.total != null ? `${num(lt.total)} total` + [lt.officers_killed != null && `officers killed ${num(lt.officers_killed)}`, lt.enlisted_killed != null && `enlisted killed ${num(lt.enlisted_killed)}`, (lt.officers_disease != null || lt.enlisted_disease != null) && `disease ${num((+lt.officers_disease || 0) + (+lt.enlisted_disease || 0))}`].filter(Boolean).map(s => ' · ' + s).join('') : (core && core.deaths ? num(core.deaths) : ''), lt.src || null]
-    ]);
-    let mm = ''; try { mm = miniMap(u.tk || []); } catch (e) { console.warn('[detail] route map', e); }
-    if (u.tk && u.tk.length > 1 && mm) h += sec('Route', mm + `<p class="dt-note">${num(u.tk.length)} stops, ${esc(fmt(u.tk[0][0]))} to ${esc(fmt(u.tk[u.tk.length - 1][0]))}. Positions are drawn from the service record.</p>`);
-    // service timeline grouped by year
+    ]) });
+    const ls = u.ls || [];
+    if (ls.length) S.push({ g: 'overview', title: 'Losses', n: ls.length, html: `<div class="dt-tw"><table class="dt-t"><thead><tr><th>Record</th><th>Killed</th><th>Wounded</th><th>Capt./missing</th><th>Total</th><th>Off. killed</th><th>Enl. killed</th><th>Disease</th><th>Source</th></tr></thead><tbody>${ls.map(r => `<tr><td>${r[8] ? evLink(r[8]) : esc((r[0] || '').replace(/_/g, ' '))}${r[10] ? ` <span class="dt-tag" title="${esc(r[10])}">${r[10] === 'sum_mismatch' ? 'sum differs' : 'editor total'}</span>` : ''}</td>${[1, 2, 3, 4, 5, 6, 7].map(i => `<td>${num(r[i])}</td>`).join('')}<td>${cite(r[9], 2)}</td></tr>`).join('')}</tbody></table></div>` });
     const sv = u.sv || [];
     if (sv.length) {
       const by = {};
@@ -86,55 +248,36 @@
         const t = r[3] && evName(r[3]) ? L('event', r[3], txt) : esc(txt);
         return `<li class="dt-tl-${esc((r[6] || '').replace(/[^a-z]/gi, ''))}"><span class="dt-d">${esc(rng(r[0], r[1]))}</span> ${t}${r[7] ? ` <span class="dt-tag">${esc(tag(r[7]))}</span>` : ''}${r[6] ? ` <span class="dt-tag">${esc(tag(r[6]))}</span>` : ''} ${cite(r[5], 2)}</li>`;
       }).join('')}</ol></div>`).join('');
-      h += sec('Service', html, sv.length);
+      S.push({ g: 'timeline', title: 'Service', n: sv.length, html });
     }
-    // attachments chain
+    if (u.tk && u.tk.length > 1) {
+      const tk = u.tk;
+      const m = mapSection({ route: tk.map(p => [p[1], p[2]]), events: tk.filter(p => p[3] && p[1] != null).map(p => [p[1], p[2], fmt(p[0]) + ' · ' + evName(p[3]), 0, 0, p[3]]), label: 'Route of ' + name, startLabel: 'Start ' + fmt(tk[0][0]), endLabel: 'End ' + fmt(tk[tk.length - 1][0]) },
+        `${num(tk.length)} stops, ${esc(fmt(tk[0][0]))} to ${esc(fmt(tk[tk.length - 1][0]))}. Positions are drawn from the service record.`, hasTrack ? openBtn('follow', id, '', 'Follow on main map') : '');
+      if (m) S.push(m);
+    }
     const at = (u.at || []).slice().sort((a, b) => String(a[0] || '').localeCompare(String(b[0] || '')));
     if (at.length) {
       const items = at.map(r => {
         const chain = [r[2], r[3], r[4], r[5]].filter(Boolean).map(esc).join(' <span class="dt-sep">›</span> ');
         const other = [r[6] && 'Dept. of ' + r[6], r[7], r[8]].filter(Boolean).map(esc).join('; ');
-        return `<li><span class="dt-d">${esc(rng(r[0], r[1]))}</span><span class="dt-sep" aria-hidden="true"> · </span><span class="dt-chain">${chain || other}${chain && other ? ` <span class="dt-note">(${other})</span>` : ''}${r[11] ? ` <span class="dt-tag">${esc(tag(r[11]))}</span>` : ''}</span> ${cite(r[10], 2)}</li>`;
+        return `<li><span class="dt-d">${esc(rng(r[0], r[1]))}</span><span class="dt-chain">${chain || other}${chain && other ? ` <span class="dt-note">(${other})</span>` : ''}${r[11] ? ` <span class="dt-tag">${esc(tag(r[11]))}</span>` : ''}</span> ${cite(r[10], 2)}</li>`;
       });
-      h += sec('Attachments', `<ol class="dt-chainlist">${more(items, 25)}</ol>`, at.length);
+      S.push({ g: 'command', title: 'Attachments as printed', n: at.length, html: `<ol class="dt-chainlist">${more(items, 25)}</ol>` });
     }
-    // losses
-    const ls = u.ls || [];
-    if (ls.length) {
-      h += sec('Losses', `<div class="dt-tw"><table class="dt-t"><thead><tr><th>Record</th><th>Killed</th><th>Wounded</th><th>Capt./missing</th><th>Total</th><th>Off. killed</th><th>Enl. killed</th><th>Disease</th><th>Source</th></tr></thead><tbody>${ls.map(r => `<tr><td>${r[8] ? evLink(r[8]) : esc((r[0] || '').replace(/_/g, ' '))}${r[10] ? ` <span class="dt-tag" title="${esc(r[10])}">${r[10] === 'sum_mismatch' ? 'sum differs' : 'editor total'}</span>` : ''}</td>${[1, 2, 3, 4, 5, 6, 7].map(i => `<td>${num(r[i])}</td>`).join('')}<td>${cite(r[9], 2)}</td></tr>`).join('')}</tbody></table></div>`, ls.length);
-    }
-    // battles fought
-    const ev = (u.ev || []).filter(r => { const e = CW.data.event(r[0]); return e && e.cls === 0; });
     if (ev.length) {
       const items = ev.map(r => { const e = CW.data.event(r[0]); return `<li><span class="dt-d">${esc(rng(e.start, e.end))}</span> ${L('event', e.id, e.name)}${r[1] ? ` <span class="dt-tag">${esc(r[1])}</span>` : ''}${r[2] ? ` <span class="dt-tag" title="Found in Dyer Part ${esc(r[2])}">Pt. ${esc(r[2])}</span>` : ''}${e.unionLoss ? ` <span class="dt-note">${num(e.unionLoss)} Union losses</span>` : ''}</li>`; });
-      h += sec('Battles and engagements', `<ul class="dt-list">${more(items, 30)}</ul><p class="dt-note">Citations are on each engagement's page and in the service record above.</p>`, ev.length);
+      S.push({ g: 'related', title: 'Battles and engagements', n: ev.length, html: `<ul class="dt-list dt-rel">${more(items, 30)}</ul>` });
     }
     const cp = u.cp || [];
-    if (cp.length) h += sec('Campaigns', `<ul class="dt-list dt-cols">${cp.map(c => `<li>${cps[c] ? L('campaign', c, cps[c].n) : cpLink(c)} <span class="dt-note">${esc(cps[c] ? rng(cps[c].d0, cps[c].d1) : '')}</span></li>`).join('')}</ul>`, cp.length);
-    if (!sv.length && !at.length && !ev.length) h += `<p class="note">Dyer gives no service record for this unit.${cws.length ? ' See the consolidation above.' : ''}</p>`;
-    h += `<p class="dt-foot">Unit record ${cite(u.src, 12)}</p>`;
-    return h;
-  }
-
-  /* SVG mini map: states (if loaded) plus the route */
-  let statesTopo = null;
-  function miniMap(tk) {
-    const W = 420, H = 260;
-    const pts = tk.filter(p => p[1] != null && p[2] != null).map(p => [p[1], p[2]]);
-    if (pts.length < 2 || !window.d3) return '';
-    const proj = d3.geoAlbersUsa();
-    const fc = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: pts } };
-    try { proj.fitExtent([[18, 18], [W - 18, H - 18]], fc); } catch (e) { return ''; }
-    if (proj.scale() > 9000) { proj.scale(9000); const c = d3.geoCentroid(fc), p = proj(c); if (p) { const t = proj.translate(); proj.translate([t[0] + W / 2 - p[0], t[1] + H / 2 - p[1]]); } }
-    const path = d3.geoPath(proj);
-    let bg = '';
-    if (statesTopo && window.topojson) { const o = statesTopo.objects[Object.keys(statesTopo.objects)[0]]; bg = `<path class="dt-mm-st" d="${path(topojson.mesh(statesTopo, o)) || ''}"/>`; }
-    const xy = pts.map(p => proj(p)).filter(Boolean);
-    if (xy.length < 2) return '';
-    const d = 'M' + xy.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L');
-    const dots = tk.filter(p => p[3] && p[1] != null).map(p => { const q = proj([p[1], p[2]]); return q ? `<circle class="dt-mm-ev" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.6"><title>${esc(fmt(p[0]) + ' · ' + evName(p[3]))}</title></circle>` : ''; }).join('');
-    const a = xy[0], b = xy[xy.length - 1];
-    return `<svg class="dt-mm" viewBox="0 0 ${W} ${H}" role="img" aria-label="Route of the unit">${bg}<path class="dt-mm-r" d="${d}"/>${dots}<circle class="dt-mm-a" cx="${a[0]}" cy="${a[1]}" r="4"><title>Start ${esc(fmt(tk[0][0]))}</title></circle><circle class="dt-mm-b" cx="${b[0]}" cy="${b[1]}" r="4"><title>End ${esc(fmt(tk[tk.length - 1][0]))}</title></circle></svg>`;
+    if (cp.length) S.push({ g: 'related', title: 'Campaigns', n: cp.length, html: `<ul class="dt-list dt-cols">${cp.map(c => `<li>${cps[c] ? L('campaign', c, cps[c].n) : cpLink(c)} <span class="dt-note">${esc(cps[c] ? rng(cps[c].d0, cps[c].d1) : '')}</span></li>`).join('')}</ul>` });
+    return {
+      kind: 'Regiment · ' + esc(arm || 'unit'), title: name, sub,
+      facts: [['Organized', esc(org ? fmt(org) : '—')], ['Mustered out', esc(mo ? fmt(mo) : '—')], ['Engagements', num(ev.length) || '0'], ['Deaths', deaths != null ? num(deaths) : '—'], ['Service entries', num(sv.length)]],
+      actions: [hasTrack && !CW.follow ? `<button type="button" class="btn btn-s btn-primary dt-btn" data-act="follow" data-id="${esc(id)}">${icon('follow')}<span>Follow on map</span></button>` : ''],
+      sections: S, src: u.src,
+      empty: !sv.length && !at.length && !ev.length ? `Dyer gives no service record for this unit.${cws.length ? ' See the consolidation above.' : ''}` : ''
+    };
   }
 
   /* ---------------- event ---------------- */
@@ -146,38 +289,39 @@
     for (const s of list) { if (inv(s)) continue; const k = key(s); if (k && !seen.has(k)) { seen.add(k); out.push(s); } }
     return out.slice(0, 8).join('; ');
   }
-
+  const CLS = ['Engagement', 'Operation', 'Movement', 'Campaign record', 'Administrative'];
   async function eventPage(id) {
     const [x, cps, old] = await Promise.all([rec(id), campaigns(), CW.data.eventDetail ? Promise.resolve(CW.data.eventDetail(id)).catch(() => null) : null]);
     const core = CW.data.event(id);
-    if (!x && !core) return head('Event', id) + '<p class="dt-load">No record for this event.</p>';
+    if (!x && !core) return notFound('Event', id);
     const e = x || {};
-    const CLS = ['Combat', 'Operation', 'Movement', 'Campaign record', 'Administrative'];
     const name = e.n || core.name;
     const d0 = e.d0 || (core && core.start), d1 = e.d1 || (core && core.end);
-    const sub = [esc(e.t || (core && core.type) || ''), esc(rng(d0, d1)), esc(stName(e.st || (core && core.state)))].filter(Boolean).join(' · ');
-    let h = head(CLS[e.c != null ? e.c : core && core.cls] || 'Event', name, sub);
+    const typ = e.t || (core && core.type) || '';
+    const st = stName(e.st || (core && core.state));
+    const sub = [esc(rng(d0, d1)), esc(st)].filter(Boolean).join(' · ');
     const onMap = core && core.lat != null;
-    h += `<div class="dt-actions">${onMap || e.xy ? `<button class="btn dt-btn" data-act="showev" data-id="${esc(id)}" data-date="${esc(d0 || '')}">Show on map</button>` : ''}<button class="btn dt-btn" data-act="copy">Copy link</button></div>`;
-    const plSeen = new Set(); const places = (e.pl || []).filter(p => { const k = String(p[1] || '').toLowerCase().trim(); if (plSeen.has(k)) return false; plSeen.add(k); return true; }).map(p => p[0] ? L('loc', p[0], p[1]) : esc(p[1]));
+    const plSeen = new Set(); const plRaw = (e.pl || []).filter(p => { const k = String(p[1] || '').toLowerCase().trim(); if (plSeen.has(k)) return false; plSeen.add(k); return true; });
+    const places = plRaw.map(p => p[0] ? L('loc', p[0], p[1]) : esc(p[1]));
     const o = old || {};
-    h += kv([
-      ['Date', esc(e.dr ? `${rng(d0, d1)}` : rng(d0, d1)), e.src],
+    const cpHtml = (e.cp || []).map(c => cps[c] ? L('campaign', c, cps[c].n) : cpLink(c)).join(', ') || (core && core.campaignId ? cpLink(core.campaignId) : esc(e.cpn || ''));
+    const S = [];
+    S.push({ g: 'overview', title: 'Overview', html: kv([
+      ['Date', esc(rng(d0, d1)), e.src],
+      ['Type', esc(typ)],
       ['Places', places.join(', ')],
       ['Other names', esc(otherNames(o.nv, name))],
-      ['Campaign', (e.cp || []).map(c => cps[c] ? L('campaign', c, cps[c].n) : cpLink(c)).join(', ') || (core && core.campaignId ? cpLink(core.campaignId) : esc(e.cpn || ''))],
+      ['Campaign', cpHtml],
       ['Result', esc(e.r || o.r || ''), e.r ? e.src : null],
       ['Summary', esc(String(o.sm || '').split(';').map(x => x.trim()).filter(Boolean).join('; ')), o.sm ? o.src : null]
-    ]);
-    // forces
+    ]) });
     const uc = o.uc ? (Array.isArray(o.uc) ? o.uc.join('; ') : o.uc) : '';
     const oc = o.oc ? (Array.isArray(o.oc) ? o.oc.join('; ') : o.oc) : '';
     const of = (e.of || []).map(r => `<li>${esc(r[1])}${r[2] ? ` <span class="dt-tag">${esc(r[2])}</span>` : ''} ${cite(r[3], 2)}</li>`);
     const uu = e.uu || (core && core.units) || [];
-    const forces = `<div class="dt-sides">${e.us || uc || uu.length ? `<div class="dt-side dt-su"><h4>Union</h4>${kv([['Strength', num(e.us), e.us ? e.src : null], ['Commanders', esc(uc), uc ? o.src : null], ['Units', uu.length ? num(uu.length) + ' listed below' : '']])}</div>` : ''}
-      <div class="dt-side dt-sc"><h4>${esc(!e.ops || /^(csa|c\.s\.a\.?|confederates?|rebels?)$/i.test(e.ops) ? 'Confederate' : e.ops)}</h4>${kv([['Strength', num(e.os), e.os ? e.src : null], ['Commanders', esc(oc), oc ? o.src : null]])}${of.length ? `<ul class="dt-list">${more(of, 15)}</ul>` : (!e.os && !oc ? '<p class="dt-note">Dyer lists no opposing forces for this event.</p>' : '')}</div></div>`;
-    h += sec('Forces', forces);
-    // casualties
+    const opName = !e.ops || /^(csa|c\.s\.a\.?|confederates?|rebels?)$/i.test(e.ops) ? 'Confederate' : e.ops;
+    S.push({ g: 'overview', title: 'Forces', html: `<div class="dt-sides"><div class="dt-side dt-su"><h4>Union</h4>${kv([['Strength', num(e.us), e.us ? e.src : null], ['Commanders', esc(uc), uc ? o.src : null], ['Units', uu.length ? num(uu.length) + ' named in the records' : '']]) || '<p class="dt-note">Dyer gives no Union strength.</p>'}</div>
+      <div class="dt-side dt-sc"><h4>${esc(opName)}</h4>${kv([['Strength', num(e.os), e.os ? e.src : null], ['Commanders', esc(oc), oc ? o.src : null]])}${of.length ? `<ul class="dt-list">${more(of, 15)}</ul>` : (!e.os && !oc ? '<p class="dt-note">Dyer lists no opposing forces for this event.</p>' : '')}</div></div>` });
     const uk = e.uk || (core ? [core.killed, core.wounded, core.missing] : null), ok = e.ok;
     const lr = e.lr || [];
     if ((uk && uk.some(v => v)) || (ok && ok.some(v => v)) || lr.length) {
@@ -185,53 +329,76 @@
       if (uk && uk.some(v => v)) t += `<tr><td>Union</td>${lossCells(uk)}<td>${cite(e.src, 2)}</td></tr>`;
       if (ok && ok.some(v => v)) t += `<tr><td>${esc(e.ops || 'Opposing')}</td>${lossCells(ok)}<td>${cite(e.src, 2)}</td></tr>`;
       lr.forEach(r => { t += `<tr class="dt-lr"><td>${esc((r[0] || 'loss record').replace(/_/g, ' '))}${r[6] ? ` <span class="dt-tag">${esc(r[6] === 'sum_mismatch' ? 'sum differs' : 'editor total')}</span>` : ''}</td>${lossCells([r[1], r[2], r[3], r[4]])}<td>${cite(r[5], 2)}</td></tr>`; });
-      h += sec('Casualties', t + '</tbody></table></div>');
+      S.push({ g: 'overview', title: 'Casualties', html: t + '</tbody></table></div>' });
     }
-    // nearby same week
     const dd = d => d === 0 ? 'same day' : `${Math.abs(d)} day${Math.abs(d) === 1 ? '' : 's'} ${d < 0 ? 'earlier' : 'later'}`;
-    const nb = (e.nb || []).filter(r => Math.abs(r[2] || 0) <= 7 && CW.data.event(r[0])).sort((a, b) => Math.abs(a[2] || 0) - Math.abs(b[2] || 0) || a[1] - b[1]);
-    if (nb.length) h += sec('Nearby the same week', `<ul class="dt-list">${nb.map(r => { const n = CW.data.event(r[0]); return `<li>${L('event', n.id, n.name)} <span class="dt-note">${esc(fmt(n.start))} · ${dd(r[2] || 0)}${r[1] * 0.621 >= 1 ? ` · ${Math.round(r[1] * 0.621)} mi` : ''}</span></li>`; }).join('')}</ul>`, nb.length);
-    if (e.nv && e.nv.length) h += sec('Naval actions', `<ul class="dt-list">${e.nv.map(r => `<li>${esc(r[1])} <span class="dt-tag">${esc(r[2] || '')}</span> ${cite(r[3], 2)}</li>`).join('')}</ul>`);
+    const nb = (e.nb || []).filter(r => Math.abs(r[2] || 0) <= 7 && CW.data.event(r[0])).sort((a, b) => (a[2] || 0) - (b[2] || 0) || a[1] - b[1]);
+    if (nb.length) S.push({ g: 'timeline', title: 'The same week nearby', n: nb.length, html: `<ol class="dt-tl">${nb.map(r => { const n = CW.data.event(r[0]); return `<li class="dt-cls${n.cls}"><span class="dt-d">${esc(fmt(n.start))}</span> ${L('event', n.id, n.name)} <span class="dt-note">${dd(r[2] || 0)}${r[1] * 0.621 >= 1 ? ` · ${Math.round(r[1] * 0.621)} mi away` : ''}</span></li>`; }).join('')}</ol>` });
+    if (e.nv && e.nv.length) S.push({ g: 'timeline', title: 'Naval actions', html: `<ul class="dt-list">${e.nv.map(r => `<li>${esc(r[1])} <span class="dt-tag">${esc(r[2] || '')}</span> ${cite(r[3], 2)}</li>`).join('')}</ul>` });
+    if (onMap) {
+      const nbe = nb.map(r => CW.data.event(r[0])).filter(n => n && n.lat != null).map(n => [n.lon, n.lat, n.name + ' · ' + fmt(n.start), 0, 0, n.id]);
+      const m = mapSection({ point: [core.lon, core.lat], pointLabel: (plRaw[0] && plRaw[0][1]) || '', events: nbe, label: 'Location of ' + name },
+        nbe.length ? `Smaller dots are other events within a week and nearby.` : 'Location as geocoded from the place name.', openBtn('showev', id, d0, 'Show on map at this date'));
+      if (m) S.push(m);
+    }
     if (uu.length) {
       const items = uu.map(u => CW.data.unit(u)).filter(Boolean).sort((a, b) => stName(a.state).localeCompare(stName(b.state)) || a.name.localeCompare(b.name, undefined, { numeric: true })).map(u => `<li>${L('unit', u.id, u.name)}</li>`);
-      h += sec('Union units engaged', `<ul class="dt-list dt-cols">${more(items, 60)}</ul><p class="dt-note">From the unit service records ${cite(e.src, 4)}</p>`, items.length);
+      S.push({ g: 'related', title: 'Union units engaged', n: items.length, html: `<ul class="dt-list dt-cols">${more(items, 60)}</ul><p class="dt-note">From the unit service records.</p>` });
     }
-    h += `<p class="dt-foot">Event record ${cite(e.src || o.src, 12)}</p>`;
-    return h;
+    const ul = uk ? (+uk[3] || (+uk[0] || 0) + (+uk[1] || 0) + (+uk[2] || 0)) : 0;
+    const cls = e.c != null ? e.c : core && core.cls;
+    return {
+      kind: esc(CLS[cls] || 'Event'), title: name, sub,
+      badges: [typ ? `<span class="badge dt-b-${cls === 0 ? 'blood' : 'slate'}">${esc(typ)}</span>` : '', core && core.major ? '<span class="badge dt-b-blood">Major battle</span>' : ''],
+      facts: [['Dates', esc(rngC(d0, d1) || '—'), rng(d0, d1)], ['Place', esc((plRaw[0] && plRaw[0][1]) || st || '—')], ['Union losses', ul ? num(ul) : '—'], ['Units engaged', num(uu.length) || '—'], e.us ? ['Union strength', num(e.us)] : null],
+      actions: [onMap || e.xy ? `<button type="button" class="btn btn-s btn-primary dt-btn" data-act="showev" data-id="${esc(id)}" data-date="${esc(d0 || '')}">${icon('map')}<span>Show on map</span></button>` : ''],
+      sections: S, src: e.src || o.src
+    };
   }
 
   /* ---------------- campaign ---------------- */
   async function campaignPage(id) {
     const cps = await campaigns();
     const c = cps[id], core = CW.data.campaign(id);
-    if (!c && !core) return head('Campaign', id) + '<p class="dt-load">No record for this campaign.</p>';
+    if (!c && !core) return notFound('Campaign', id);
     const k = c || { n: core.name, th: core.theater, k: core.kind, d0: core.start, d1: core.end, st: (core.states || []).join(';'), ev: core.events || [], un: core.units || [] };
     const recs = await Promise.all((k.rec || []).slice(0, 4).map(rec));
     const srcs = recs.filter(Boolean).map(r => r.src).filter(Boolean).join(';');
-    let h = head(k.k === 'campaign' || !k.k ? 'Campaign' : esc(k.k), k.n, [esc(rng(k.d0, k.d1)), esc(k.th ? k.th + ' theater' : ''), esc((k.st || '').split(';').filter(Boolean).map(stName).join(', '))].filter(Boolean).join(' · '));
-    h += `<div class="dt-actions"><button class="btn dt-btn" data-act="showcamp" data-id="${esc(id)}">Show on map</button><button class="btn dt-btn" data-act="copy">Copy link</button></div>`;
-    h += kv([
+    const S = [];
+    const loss = k.uk ? (k.uk[3] || (+k.uk[0] || 0) + (+k.uk[1] || 0) + (+k.uk[2] || 0)) : 0;
+    S.push({ g: 'overview', title: 'Overview', html: kv([
       ['Span', esc(rng(k.d0, k.d1))],
+      ['Theater', esc(k.th || '')],
+      ['States', esc((k.st || '').split(';').filter(Boolean).map(stName).join(', '))],
       ['Part of', k.par ? (cps[k.par] ? L('campaign', k.par, cps[k.par].n) : cpLink(k.par)) : ''],
       ['Also called', esc((k.al || '').split(';').filter(s => s && s !== k.n).join('; '))],
-      ['Union losses', k.uk ? `${num(k.uk[3] || (+k.uk[0] || 0) + (+k.uk[1] || 0) + (+k.uk[2] || 0))} (killed ${num(k.uk[0])}, wounded ${num(k.uk[1])}, captured/missing ${num(k.uk[2])}) <span class="dt-note">summed from the events below</span>` : ''],
+      ['Union losses', k.uk ? `${num(loss)} (killed ${num(k.uk[0])}, wounded ${num(k.uk[1])}, captured/missing ${num(k.uk[2])}) <span class="dt-note">summed from the events below</span>` : ''],
       ['Campaign record', (k.rec || []).map(evLink).join(', '), srcs]
-    ]);
-    const subs = Object.entries(cps).filter(([, v]) => v.par === id);
-    if (subs.length) h += sec('Sub-campaigns', `<ul class="dt-list">${subs.map(([cid, v]) => `<li>${L('campaign', cid, v.n)} <span class="dt-note">${esc(rng(v.d0, v.d1))}</span></li>`).join('')}</ul>`, subs.length);
+    ]) });
     const ev = (k.ev || []).map(i => CW.data.event(i)).filter(Boolean);
     if (ev.length) {
       const items = ev.map(e => `<li class="dt-cls${e.cls}"><span class="dt-d">${esc(rng(e.start, e.end))}</span> ${L('event', e.id, e.name)}${e.unionLoss ? ` <span class="dt-note">${num(e.unionLoss)} Union lost</span>` : ''}</li>`);
-      h += sec('Events in order', `<ol class="dt-tl dt-evl">${more(items, 80)}</ol><p class="dt-note">Each event's page carries its Dyer citation.</p>`, ev.length);
+      S.push({ g: 'timeline', title: 'Events in order', n: ev.length, html: `<ol class="dt-tl dt-evl">${more(items, 80)}</ol>` });
+      const ge = ev.filter(e => e.lat != null);
+      const m = mapSection({ events: ge.map(e => [e.lon, e.lat, e.name + ' · ' + fmt(e.start), e.unionLoss || 0, e.cls === 0, e.id]), label: 'Events of ' + k.n },
+        `${num(ge.length)} of ${num(ev.length)} events placed; dots are sized by Union losses.`, openBtn('showcamp', id, '', 'Show campaign on map'));
+      if (m) S.push(m);
     }
+    const subs = Object.entries(cps).filter(([, v]) => v.par === id);
+    if (subs.length) S.push({ g: 'related', title: 'Sub-campaigns', n: subs.length, html: `<ul class="dt-list">${subs.map(([cid, v]) => `<li>${L('campaign', cid, v.n)} <span class="dt-note">${esc(rng(v.d0, v.d1))}</span></li>`).join('')}</ul>` });
     const un = (k.un || []).map(u => CW.data.unit(u)).filter(Boolean).sort((a, b) => (a.state || '').localeCompare(b.state || '') || a.name.localeCompare(b.name, undefined, { numeric: true }));
-    if (un.length) h += sec('Units', `<ul class="dt-list dt-cols">${more(un.map(u => `<li>${L('unit', u.id, u.name)}</li>`), 60)}</ul>`, un.length);
-    if (srcs) h += `<p class="dt-foot">Campaign record ${cite(srcs, 12)}</p>`;
-    return h;
+    if (un.length) S.push({ g: 'related', title: 'Units', n: un.length, html: `<ul class="dt-list dt-cols">${more(un.map(u => `<li>${L('unit', u.id, u.name)}</li>`), 60)}</ul>` });
+    const dn = days(k.d0, k.d1);
+    return {
+      kind: k.k === 'campaign' || !k.k ? 'Campaign' : esc(tag(k.k)), title: k.n,
+      sub: [esc(rng(k.d0, k.d1)), esc(k.th ? k.th + ' theater' : '')].filter(Boolean).join(' · '),
+      facts: [['Dates', esc(yrs(k.d0, k.d1) || '—'), rng(k.d0, k.d1)], ['Days', dn ? num(dn) : '—'], ['Events', num(ev.length) || '—'], ['Union losses', loss ? num(loss) : '—'], ['Units', num(un.length) || '—']],
+      actions: [`<button type="button" class="btn btn-s btn-primary dt-btn" data-act="showcamp" data-id="${esc(id)}">${icon('map')}<span>Show on map</span></button>`],
+      sections: S, src: srcs, srcLabel: 'Campaign record'
+    };
   }
 
   /* ---------------- person ---------------- */
-  // #person/P<index> (orgs.json row) or #person/P<master hex id>
   let personIdx = null;
   const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   async function masterPersonId(id) {
@@ -244,44 +411,111 @@
   }
   async function personPage(id) {
     const m = await masterPersonId(id);
-    if (!m) return head('Person', 'Unknown person') + '<p class="dt-load">No record for this person.</p>';
-    if (m.orgRow) { // not in x/person: fall back to orgs.json
+    if (!m) return notFound('Commander', id);
+    if (m.orgRow) {
       const p = m.orgRow, org = CW.data.orgsLoaded(), sur = p[0];
       const cmds = org ? Object.entries(org.cmd).filter(([, c]) => (c.cc || []).some(r => r[0] === sur)) : [];
-      return head('Commander', p[0], esc([p[1], p[2]].filter(Boolean).join(' · '))) + kv([['Ranks', esc(p[1] || ''), p[3]], ['Fate', esc(p[2] || ''), p[2] ? p[3] : null]]) +
-        sec('Commands', `<ul class="dt-list">${cmds.map(([cid, c]) => { const r = c.cc.find(r => r[0] === sur); return `<li>${L('cmd', cid, c.n)} <span class="dt-note">${esc([r[1], rng(r[2], r[3])].filter(Boolean).join(' · '))}</span> ${cite(c.src, 2)}</li>`; }).join('')}</ul>`, cmds.length) + `<p class="dt-foot">Person record ${cite(p[3], 12)}</p>`;
+      return {
+        kind: 'Commander', title: p[0], sub: esc([p[1], p[2]].filter(Boolean).join(' · ')),
+        facts: [['Rank', esc(String(p[1] || '—').split(/[;,]/).pop().trim())], ['Commands held', num(cmds.length) || '0']],
+        sections: [{ g: 'overview', title: 'Overview', html: kv([['Ranks', esc(p[1] || ''), p[3]], ['Fate', esc(p[2] || ''), p[2] ? p[3] : null]]) },
+          { g: 'command', title: 'Commands', n: cmds.length, html: cmds.length ? `<ol class="dt-tl">${cmds.map(([cid, c]) => { const r = c.cc.find(r => r[0] === sur); return `<li><span class="dt-d">${esc(rng(r[2], r[3]) || 'date unknown')}</span> ${L('cmd', cid, c.n)} <span class="dt-note">${esc(r[1] || '')}</span> ${cite(c.src, 2)}</li>`; }).join('')}</ol>` : '' }],
+        src: p[3], srcLabel: 'Person record'
+      };
     }
     const x = await rec(m);
-    if (!x) return head('Person', 'Unknown person') + '<p class="dt-load">No record for this person.</p>';
-    let h = head('Commander', x.n, [esc(x.sd || ''), esc(x.b || ''), esc(x.rk || '')].filter(Boolean).join(' · '));
-    h += kv([['Ranks', esc(x.rk || ''), x.src], ['Fate', esc(x.f || ''), x.f ? x.src : null], ['Also written', esc((x.va || '').split(';').filter(v => v && v !== x.n).join('; '))]]);
+    if (!x) return notFound('Commander', id);
     const cmd = x.cmd || [];
-    if (cmd.length) h += sec('Commands', `<ol class="dt-tl">${cmd.map(r => `<li><span class="dt-d">${esc(rng(r[4], r[5]) || 'date unknown')}</span> ${r[0] ? L('cmd', r[0], r[1]) : esc(r[1])}${r[2] ? ` <span class="dt-tag">${esc(r[2])}</span>` : ''}${r[3] ? ` <span class="dt-note">${esc(r[3])}</span>` : ''}${r[7] ? ' <span class="dt-tag" title="Dates inferred from the command table">inferred</span>' : ''} ${cite(r[6], 3)}</li>`).join('')}</ol>`, cmd.length);
+    const dts = cmd.flatMap(r => [r[4], r[5]]).filter(Boolean).sort();
+    const S = [{ g: 'overview', title: 'Overview', html: kv([['Side', esc(x.sd || '')], ['Branch', esc(x.b || '')], ['Ranks', esc(x.rk || ''), x.src], ['Fate', esc(x.f || ''), x.f ? x.src : null], ['Also written', esc((x.va || '').split(';').filter(v => v && v !== x.n).join('; '))]]) }];
+    if (cmd.length) S.push({ g: 'command', title: 'Commands', n: cmd.length, cls: 'dt-cmds', html: `<ol class="dt-tl">${cmd.map(r => `<li><span class="dt-d">${esc(rng(r[4], r[5]) || 'date unknown')}</span> ${r[0] ? L('cmd', r[0], r[1]) : esc(r[1])}${r[2] ? ` <span class="dt-tag">${esc(r[2])}</span>` : ''}${r[3] ? ` <span class="dt-note">${esc(r[3])}</span>` : ''}${r[7] ? ' <span class="dt-tag" title="Dates inferred from the command table">inferred</span>' : ''} ${cite(r[6], 3)}</li>`).join('')}</ol>` });
     const ro = x.ro || [];
-    if (ro.length) h += sec('Roles as printed', `<ul class="dt-list">${more(ro.map(r => `<li>${esc(r[0] || '')} ${esc(r[1] || '')} <span class="dt-note">${esc(rng(r[2], r[3]))}</span></li>`), 30)}</ul><p class="dt-note">From the person record ${cite(x.src, 4)}</p>`, ro.length);
-    h += `<p class="dt-foot">Person record ${cite(x.src, 12)}</p>`;
-    return h;
+    if (ro.length) S.push({ g: 'related', title: 'Roles as printed', n: ro.length, html: `<ul class="dt-list">${more(ro.map(r => `<li>${esc(r[0] || '')} ${esc(r[1] || '')} <span class="dt-note">${esc(rng(r[2], r[3]))}</span></li>`), 30)}</ul>` });
+    const rk = String(x.rk || '').split(/[;,]/).map(s => s.trim()).filter(Boolean);
+    return {
+      kind: 'Commander', title: x.n, sub: [esc(x.sd || ''), esc(x.b || '')].filter(Boolean).join(' · '),
+      badges: [sideBadge(/union|usa|federal/i.test(x.sd || '') ? 'USA' : x.sd ? 'CSA' : '')],
+      facts: [['Rank', esc(rk[rk.length - 1] || '—')], ['Commands held', num(cmd.length) || '0'], ['Years', esc(dts.length ? yrs(dts[0], dts[dts.length - 1]) : '—')]],
+      sections: S, src: x.src, srcLabel: 'Person record'
+    };
   }
 
-  /* ---------------- wiring ---------------- */
-  function afterRender(box) { const d = document.getElementById('drawer'); if (d) d.scrollTop = 0; }
-  const TYPES = ['unit', 'event', 'campaign', 'person'];
-  TYPES.forEach(t => CW.registerDetail(t, (box, id) => { render(t, id, box); }, { override: true }));
+  /* ---------------- place ---------------- */
+  function locPage(id) {
+    const l = CW.data.loc(id); if (!l) return notFound('Place', id);
+    const evs = l.events.map(i => CW.data.event(i)).filter(Boolean).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+    const S = [{ g: 'overview', title: 'Overview', html: kv([['State', esc(stName(l.state))], ['Coordinates', l.lat != null ? `${(+l.lat).toFixed(3)}, ${(+l.lon).toFixed(3)} <span class="dt-note">(OpenStreetMap Nominatim)</span>` : 'Not geocoded']]) }];
+    if (evs.length) S.push({ g: 'timeline', title: 'Events here', n: evs.length, html: `<ol class="dt-tl">${more(evs.map(e => `<li class="dt-cls${e.cls}"><span class="dt-d">${esc(rng(e.start, e.end))}</span> ${L('event', e.id, e.name)}${e.unionLoss ? ` <span class="dt-note">${num(e.unionLoss)} Union losses</span>` : ''}</li>`), 60)}</ol>` });
+    if (l.lat != null) { const m = mapSection({ point: [l.lon, l.lat], pointLabel: l.name, label: 'Location of ' + l.name }, 'Geocoded position.', ''); if (m) S.push(m); }
+    const loss = evs.reduce((s, e) => s + (+e.unionLoss || 0), 0);
+    const ys = evs.map(e => e.start).filter(Boolean);
+    return { kind: 'Place', title: l.name, sub: esc(stName(l.state)), facts: [['State', esc(stName(l.state) || '—')], ['Events', num(evs.length)], ['Union losses', loss ? num(loss) : '—'], ['Years', esc(ys.length ? yrs(ys[0], ys[ys.length - 1]) : '—')]], sections: S };
+  }
 
-  // links inside detail pages: open via the router (keeps back/forward); actions
+  /* ---------------- command (orgs.json) ---------------- */
+  async function cmdPage(id) {
+    await CW.data.orgs();
+    const c = CW.data.command(id); if (!c) return notFound('Command', id);
+    const cc = c.cc || [];
+    const S = [{ g: 'overview', title: 'Overview', html: kv([['Type', esc(c.t || '')], ['Part of', esc(c.p || '')], ['Created', esc(c.cr || '')], ['Discontinued', esc(c.dc || '')], ['Area', esc(c.b || '')], ['Regiments assigned', esc(c.tr || '')]]) }];
+    if (cc.length) S.push({ g: 'command', title: 'Commanders', n: cc.length, html: `<ol class="dt-tl">${cc.map(x => `<li><span class="dt-d">${esc(rng(x[2], x[3]) || 'date unknown')}</span> ${esc(x[1] ? x[1] + ' ' : '')}${esc(x[0])}</li>`).join('')}</ol>` });
+    return { kind: esc(tag(c.t || 'Command')), title: c.n, sub: esc([c.p, c.b].filter(Boolean).join(' · ')), facts: [['Created', esc(c.cr || '—')], ['Discontinued', esc(c.dc || '—')], ['Commanders', num(cc.length) || '0'], c.tr ? ['Regiments', esc(c.tr)] : null], sections: S, src: c.src, srcLabel: 'Command record' };
+  }
+
+  /* ---------------- presentation ---------------- */
+  const SHELL_TYPES = ['unit', 'event', 'campaign', 'person', 'loc', 'cmd', 'formation', 'vessel', 'naval', 'opponent'];
+  const drawer = () => document.getElementById('drawer');
+  let scrim = null;
+  function setWide(on) {
+    const dr = drawer(); if (!dr) return;
+    dr.classList.toggle('dt-wide', on);
+    if (!scrim) { scrim = document.createElement('div'); scrim.id = 'dt-scrim'; scrim.className = 'scrim'; scrim.addEventListener('click', () => CW.closeDetail()); document.body.appendChild(scrim); }
+    scrim.classList.toggle('on', on);
+    if (on) placeTop();
+    document.body.classList.toggle('dt-open', on);
+  }
+  function placeTop() {
+    const dr = drawer(), top = document.querySelector('.cw-top');
+    const h = top && matchMedia('(min-width:1024px)').matches ? Math.max(0, Math.round(top.getBoundingClientRect().bottom)) : 0;
+    if (dr) dr.style.setProperty('--dt-top', h + 'px'); if (scrim) scrim.style.top = h + 'px';
+  }
+  addEventListener('resize', () => { if (scrim && scrim.classList.contains('on')) placeTop(); }, { passive: true });
+  function afterRender(box) { const d = drawer(); if (d) d.scrollTop = 0; box.querySelectorAll('.dt-shell').forEach(enhance); }
+  ['unit', 'event', 'campaign', 'person'].forEach(t => CW.registerDetail(t, (box, id) => { render(t, id, box); }, { override: true }));
+  ['loc', 'cmd'].forEach(t => CW.registerDetail(t, (box, id) => { render(t, id, box); }, { override: true }));
+
+  // any shell landing in the drawer (other modules) gets its nav and spy
+  CW.onReady(() => {
+    const d = drawer(); if (!d) return;
+    new MutationObserver(() => d.querySelectorAll('.dt-shell').forEach(enhance)).observe(d, { childList: true, subtree: true });
+  });
+
   document.addEventListener('click', ev => {
-    const a = ev.target.closest('a[data-dt]');
-    if (a && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && ev.button === 0) { ev.preventDefault(); CW.openDetail(a.dataset.dt, a.dataset.id); return; }
-    const b = ev.target.closest('.dt-btn[data-act]');
-    if (b) {
-      const act = b.dataset.act, id = b.dataset.id;
-      if (act === 'follow') { CW.closeDetail(); CW.showTab('map'); if (CW.follow) CW.emit('follow', id); else { CW.emit('follow', id); CW.map.follow(id); } }
-      else if (act === 'showev') { const e = CW.data.event(id); CW.closeDetail(); CW.showTab('map'); if (b.dataset.date) CW.map.setDate(b.dataset.date); CW.map.focus('event/' + id); if (e && e.lon != null) CW.map.flyTo(e.lon, e.lat, 6); }
-      else if (act === 'showcamp') { CW.closeDetail(); CW.showTab('map'); CW.map.showCampaign(id); const c = CW.data.campaign(id); if (c && c.start) CW.map.setDate(c.start); }
-      else if (act === 'copy') { const u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy link', 1200); }, () => prompt('Link', u)); }
+    const sn = ev.target.closest('.dt-sn');
+    if (sn) {
+      ev.preventDefault();
+      const wrap = sn.closest('.dt-shell'), s = wrap && wrap.querySelector(`:scope > .dt-body > .dt-sec[data-g="${sn.dataset.g}"]`);
+      if (s) { const sc = scroller(wrap), nav = sn.parentElement; const y = s.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - nav.offsetHeight - 6;
+        spyLock = performance.now() + 700; setCurrent(nav, sn.dataset.g);
+        sc.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
       return;
     }
-    // whole table rows open their first record link
+    const a = ev.target.closest('a[data-dt]');
+    if (a && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && ev.button === 0) { ev.preventDefault(); CW.openDetail(a.dataset.dt, a.dataset.id); return; }
+    const b = ev.target.closest('.dt-btn[data-act], .dt-back[data-act]');
+    if (b) {
+      const act = b.dataset.act, id = b.dataset.id;
+      const lbl = b.querySelector('span');
+      const flash = t => { if (!lbl) return; const o = lbl.textContent; lbl.textContent = t; b.classList.add('dt-ok'); setTimeout(() => { lbl.textContent = o; b.classList.remove('dt-ok'); }, 1400); };
+      const copy = (txt, done) => (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(done, () => prompt('Copy', txt));
+      if (act === 'follow') { CW.closeDetail(); CW.showTab('map'); CW.emit('follow', id); if (!CW.follow && CW.map.follow) CW.map.follow(id); }
+      else if (act === 'showev') { const e = CW.data.event(id); CW.closeDetail(); CW.showTab('map'); if (b.dataset.date) CW.map.setDate(b.dataset.date); CW.map.focus('event/' + id); if (e && e.lon != null) CW.map.flyTo(e.lon, e.lat, 6); }
+      else if (act === 'showcamp') { CW.closeDetail(); CW.showTab('map'); CW.map.showCampaign(id); const c = CW.data.campaign(id); if (c && c.start) CW.map.setDate(c.start); }
+      else if (act === 'copy') copy(location.href, () => flash('Copied'));
+      else if (act === 'cite') copy(b.dataset.cite || '', () => flash('Citation copied'));
+      else if (act === 'back') CW.closeDetail();
+      return;
+    }
     const tr = ev.target.closest('.view table tbody tr');
     if (tr && !ev.target.closest('a,button,input,select,label')) {
       const l = tr.querySelector('td a[onclick*="openRec"], td a[data-dt], td a[onclick*="openDetail"]');
@@ -289,16 +523,15 @@
     }
   });
 
-  // wide drawer for these pages
-  CW.on('detail', d => { const dr = document.getElementById('drawer'); if (dr) dr.classList.toggle('dt-wide', TYPES.includes(d.type)); });
-  CW.on('detailclose', w => { if (w === 'drawer') { const dr = document.getElementById('drawer'); if (dr) dr.classList.remove('dt-wide'); } });
+  CW.on('detail', d => setWide(SHELL_TYPES.includes(d.type)));
+  CW.on('detailclose', w => { if (w === 'drawer') setWide(false); });
 
-  // map side panel: add "Full record" (drawer, no URL change: the URL already names the event)
+  // map side panel: "Full record" opens the shell in the drawer (no URL change: the URL already names the event)
   let pickId = null, mo = null;
   function addFull() {
     const el = CW.ui.panel.el && CW.ui.panel.el(); if (!el || !pickId || el.hidden || el.querySelector('.dt-full')) return;
-    const b = document.createElement('button'); b.className = 'btn dt-full'; b.textContent = 'Full record ›'; b.dataset.id = pickId;
-    b.onclick = () => { const body = CW.ui.drawer.open(''); document.getElementById('drawer').classList.add('dt-wide'); render('event', b.dataset.id, body); };
+    const b = document.createElement('button'); b.className = 'btn btn-s dt-full'; b.textContent = 'Full record ›'; b.dataset.id = pickId;
+    b.onclick = () => { const body = CW.ui.drawer.open(''); setWide(true); render('event', b.dataset.id, body); };
     const h = el.querySelector('h2,h3'); if (h && h.nextSibling) el.insertBefore(b, h.nextSibling); else el.appendChild(b);
   }
   CW.on('pick', p => {
@@ -309,8 +542,7 @@
   });
   CW.on('detailclose', w => { if (w === 'event') pickId = null; });
 
-  // table rows look clickable
   CW.onReady(() => { document.body.classList.add('dt-rows'); CW.data.states().then(t => { statesTopo = t; }).catch(() => {}); });
 
-  CW.detail = { render, cite, otherNames, shard: (kind, id) => getJSON(`x/${kind}/${shardOf(id)}.json`), campaigns };
+  CW.detail = { render, cite, otherNames, shell, addSection, enhance, miniMap, miniSvg, icon, kv, sideBadge, shard: (kind, id) => getJSON(`x/${kind}/${shardOf(id)}.json`), campaigns };
 })();

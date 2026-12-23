@@ -1,6 +1,8 @@
 {
   "version": "2",
   "modules": [
+    "table.js",
+    "ds.css",
     "search.css",
     "search.js",
     "stats.css",
@@ -11,6 +13,11 @@
     "maptime.js",
     "polish.css",
     "polish.js",
+    "nav.css",
+    "nav.js",
+    "home.css",
+    "home.js",
+    "timeline.js",
     "detail.css",
     "detail.js",
     "chain.css",
@@ -18,6 +25,7 @@
     "fleet.css",
     "fleet.js",
     "oob.css",
-    "oob.js"
+    "oob.js",
+    "table.css"
   ]
 }

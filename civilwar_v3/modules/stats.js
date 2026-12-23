@@ -108,19 +108,21 @@
 
   // ---------- drill-down panel ----------
   function openDrill(title, note, cols, rows, src) {
-    const LIM = 60;
-    let shown = LIM;
-    const draw = () => {
-      drill.innerHTML = `<section class="st-card" aria-live="polite"><button class="st-close" type="button" aria-label="Close list">Close</button>
-        <h3>${title}</h3><p class="st-sub">${note} ${src ? '· ' + cite(src) : ''} · ${nf(rows.length)} record${rows.length === 1 ? '' : 's'}</p>
-        <table><thead><tr>${cols.map(c => `<th${c.n ? ' class="n"' : ''} scope="col">${c.h}</th>`).join('')}</tr></thead>
-        <tbody>${rows.slice(0, shown).map(r => `<tr>${cols.map(c => `<td${c.n ? ' class="n"' : ''}>${c.f(r)}</td>`).join('')}</tr>`).join('')}</tbody></table>
-        ${rows.length > shown ? `<button type="button" class="st-more">Show more (${nf(rows.length - shown)} left)</button>` : ''}</section>`;
-      drill.querySelector('.st-close').onclick = () => { drill.innerHTML = ''; d3.selectAll('#v-stats .st-sel').classed('st-sel', false); };
-      const mb = drill.querySelector('.st-more'); if (mb) mb.onclick = () => { shown += LIM * 3; draw(); };
-      fillEventCites();
-    };
-    draw();
+    drill.innerHTML = `<section class="st-card st-drill" aria-live="polite"><button class="st-close" type="button" aria-label="Close list">Close</button>
+      <h3>${title}</h3><p class="st-sub">${note} ${src ? '· ' + cite(src) : ''}</p><div class="st-dt"></div></section>`;
+    drill.querySelector('.st-close').onclick = () => { drill.innerHTML = ''; d3.selectAll('#v-stats .st-sel').classed('st-sel', false); };
+    const strip = h => String(h ?? '').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+    const box = drill.querySelector('.st-dt');
+    const columns = cols.map((c, i) => ({
+      key: 'c' + i, label: c.h, align: c.n ? 'num' : /^(Date|Organized)$/.test(c.h) ? 'date' : 'text', primary: i === 0,
+      sort: c.h !== 'Source', priority: c.h === 'Source' ? 3 : 2,
+      value: c.v ? c.v : c.n ? r => { const v = parseFloat(strip(c.f(r)).replace(/,/g, '')); return isNaN(v) ? null : v; } : r => strip(c.f(r)),
+      render: r => c.f(r), text: c.h === 'Source' ? () => '' : null
+    }));
+    if (cw.table) cw.table.mount(box, { id: 'st-drill', compact: true, url: false, rows, columns, noun: ['record', 'records'],
+      search: rows.length > 15 ? { placeholder: 'Filter this list…', text: r => cols.map(c => strip(c.f(r))).join(' ') } : null,
+      onPaint: fillEventCites });
+    else box.innerHTML = `<p class="st-sub">${nf(rows.length)} records</p>`;
     drill.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   // Event rows carry a placeholder; fill the Dyer citation from the event shard lazily.
@@ -133,7 +135,7 @@
   const EV_COLS = [
     { h: 'Event', f: e => cw.util.link('event', e.id, esc(e.name)) },
     { h: 'Type', f: e => esc(e.type) },
-    { h: 'Date', f: e => esc(cw.util.range(e.start, e.end)) },
+    { h: 'Date', v: e => e.start || null, f: e => esc(cw.util.range(e.start, e.end)) },
     { h: 'State', f: e => esc(e.state) },
     { h: 'Union losses', n: 1, f: e => e.unionLoss ? nf(e.unionLoss) : '' },
     { h: 'Source', f: e => `<span data-ecite="${esc(e.id)}"></span>` },
@@ -142,7 +144,7 @@
     { h: 'Unit', f: u => cw.util.link('unit', u.id, esc(u.name)) },
     { h: 'State', f: u => esc(u.state) },
     { h: 'Branch', f: u => esc((u.arm || '').replace(/_/g, ' ')) },
-    { h: 'Organized', f: u => esc(u.organized || '') },
+    { h: 'Organized', v: u => u.organized || null, f: u => esc(u.organized ? (cw.util.fmt ? cw.util.fmt(u.organized) : u.organized) : '') },
     { h: 'Deaths', n: 1, f: u => u.deaths != null ? nf(u.deaths) : '' },
   ];
   const evs = ids => ids.map(id => cw.data.event(id)).filter(Boolean);
@@ -286,7 +288,7 @@
         it => m === 'state' ? openDrill(`Units of ${esc(it.label)}`, 'Sorted by recorded deaths.', UN_COLS, unitsWhere(r => r[1] === it.id), it.src) : cw.openDetail('unit', it.id));
         g.append('text').attr('x', it => x(it.id) + x.bandwidth() / 2).attr('y', it => y(mt[1](it)) - 3).attr('text-anchor', 'middle').text(it => nf(mt[1](it)));
         g.append('text').attr('x', it => x(it.id) + x.bandwidth() / 2).attr('y', H - 7).attr('text-anchor', 'middle').attr('class', 'st-alab')
-          .text(it => m === 'state' ? it.id : (it.label.length > 16 ? it.label.slice(0, 15) + '…' : it.label));
+          .text(it => m === 'state' ? it.id : (n => it.label.length > n ? it.label.slice(0, n - 1).trimEnd() + '…' : it.label)(Math.max(6, Math.floor(x.bandwidth() / 7.5))));
       });
     }
     mode.onchange = buildSelects;

@@ -30,14 +30,14 @@ function init(){
   D.unitEv=D.units.map(()=>[]);D.parts.forEach((ps,ei)=>ps.forEach(u=>D.unitEv[u].push(ei)));
   D.locEv={};D.events.forEach((e,i)=>e[6].forEach(l=>(D.locEv[l]??=[]).push(i)));
   const big=D.events.filter(e=>e[14]===0).length;D.camps.forEach(c=>c.pts=null);
-  $('#stats').innerHTML=[[D.units.length,'regiments, batteries, companies','regiments'],[big,'battles, engagements, skirmishes','fights',`Fighting only: ${big.toLocaleString()} of ${D.events.length.toLocaleString()} recorded events. The rest are expeditions, scouts, raids and troop movements.`],[D.camps.length,'campaigns','campaigns'],[D.events.filter(e=>e[14]===1).length,'expeditions, scouts, raids','expeditions'],[D.stats.service,'service-record entries','service entries'],[D.stats.attachments,'brigade/division/corps assignments','assignments'],[D.stats.commands,'commands','commands']].map(([n,l,sh,tt])=>`<div class="stat"${tt?` title="${esc(tt)}"`:''}><b>${n.toLocaleString()}</b><span class="long">${l}</span><span class="short">${sh}</span></div>`).join('');
+  {const st=$('#stats');if(st)st.innerHTML=[[D.units.length,'regiments, batteries, companies','regiments'],[big,'battles, engagements, skirmishes','fights',`Fighting only: ${big.toLocaleString()} of ${D.events.length.toLocaleString()} recorded events. The rest are expeditions, scouts, raids and troop movements.`],[D.camps.length,'campaigns','campaigns'],[D.events.filter(e=>e[14]===1).length,'expeditions, scouts, raids','expeditions'],[D.stats.service,'service-record entries','service entries'],[D.stats.attachments,'brigade/division/corps assignments','assignments'],[D.stats.commands,'commands','commands']].map(([n,l,sh,tt])=>`<div class="stat"${tt?` title="${esc(tt)}"`:''}><b>${n.toLocaleString()}</b><span class="long">${l}</span><span class="short">${sh}</span></div>`).join('');}
   document.querySelectorAll('#tabs button[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
   buildMap();buildTables();buildDL();
   CW._init();
 }
 /* show a tab. Writes the tab into the URL (see CW.route) unless the router itself is applying a URL. */
 let CURTAB='map';
-function show(v){if(!document.getElementById('v-'+v))v='map';const prev=CURTAB;CURTAB=v;document.body.classList.toggle('on-map',v==='map');document.querySelectorAll('#tabs button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if((v==='cmds'||v==='people')&&!ORG)loadOrg();
+function show(v){if(!document.getElementById('v-'+v))v='map';const prev=CURTAB;CURTAB=v;document.body.classList.toggle('on-map',v==='map');document.body.dataset.tab=v;document.querySelectorAll('#tabs button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if((v==='cmds'||v==='people')&&!ORG)loadOrg();
   CW._tabShown(v,prev)}
 
 /* ---------- map (same drawing model as /civilwar: canvas over SVG states, continuous time) ---------- */
@@ -186,22 +186,23 @@ function campArea(i,sel){const pts=campPts(i),col=COL.cat[i%6],full=campFull(i),
   ctx.lineJoin='round';hullPath(full);ctx.globalAlpha=sel?.06:.04;ctx.fillStyle=col;ctx.fill();ctx.globalAlpha=sel?.75:.45;ctx.setLineDash([6,5]);ctx.lineWidth=sel?2:1.3;ctx.strokeStyle=col;ctx.stroke();ctx.setLineDash([]);
   if(now){hullPath(now);ctx.globalAlpha=sel?.16:.1;ctx.fill();ctx.globalAlpha=sel?.9:.55;ctx.lineWidth=sel?2:1.3;ctx.stroke()}ctx.globalAlpha=1;
   HITS.push({poly:full,camp:i,html:()=>`<b>${esc(D.camps[i][1])}</b><br>${range(D.camps[i][4],D.camps[i][5])}`})}
-function campLabel(i,sel){const c=D.camps[i],h=campFull(i);if(!h)return;let top=h[0],bot=h[0];for(const q of h){if(q[1]<top[1])top=q;if(q[1]>bot[1])bot=q}
+let CLBN=0;/* campaign labels: small-caps serif in the campaign colour, at most 8 per frame (collision-culled) */
+function campLabel(i,sel){if(CLBN>=8&&!sel)return;const c=D.camps[i],h=campFull(i);if(!h)return;let top=h[0],bot=h[0];for(const q of h){if(q[1]<top[1])top=q;if(q[1]>bot[1])bot=q}
   const t=S.t,st=t<c.t0?'begins in '+Math.ceil(c.t0-t)+' days':t>c.t1+1?'ended '+dshort(c.t1):'day '+(Math.floor(t-c.t0)+1)+' of '+(Math.round(c.t1-c.t0)+1);
   const fs=Math.round(Math.max(12,Math.min(15,14*W/975))),nm=c[1].replace(/^(Operations|Campaign) (in|against|on|of) /,'');
-  ctx.font=`800 ${fs}px "Libre Franklin",sans-serif`;const w1=ctx.measureText(nm).width;ctx.font=`600 ${fs-2}px "Libre Franklin",sans-serif`;const w=Math.max(w1,ctx.measureText(st).width);
+  ctx.font=`600 ${fs+5}px "Source Serif 4",Georgia,serif`;ctx.fontVariantCaps='all-small-caps';ctx.letterSpacing='0.04em';const w1=ctx.measureText(nm).width;ctx.fontVariantCaps='normal';ctx.letterSpacing='0px';ctx.font=`600 ${fs-2}px "Libre Franklin",sans-serif`;const w=Math.max(w1,ctx.measureText(st).width);
   let x,y,box,ok=false;for(const[px,py]of[[top[0],top[1]-fs*1.9],[bot[0],bot[1]+fs*.9],[top[0]+w*.6,top[1]-fs*1.9],[top[0]-w*.6,top[1]-fs*1.9]]){x=Math.max(w/2+4,Math.min(W-w/2-4,px));y=Math.max(fs*.7,py);box=[x-w/2,y-fs*.7,x+w/2,y+fs*1.6];if(!lbHit(...box)){ok=true;break}}
-  if(!ok&&!sel)return;LBOX.push(box);ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle=COL.bg;ctx.fillStyle=COL.cat[i%6];
-  ctx.font=`800 ${fs}px "Libre Franklin",sans-serif`;ctx.strokeText(nm,x,y);ctx.fillText(nm,x,y);ctx.font=`600 ${fs-2}px "Libre Franklin",sans-serif`;ctx.fillStyle=COL.mute;ctx.strokeText(st,x,y+fs*1.05);ctx.fillText(st,x,y+fs*1.05);ctx.textAlign='start'}
+  if(!ok&&!sel)return;CLBN++;LBOX.push(box);ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle=COL.bg;ctx.fillStyle=COL.cat[i%6];
+  ctx.font=`600 ${fs+5}px "Source Serif 4",Georgia,serif`;ctx.fontVariantCaps='all-small-caps';ctx.letterSpacing='0.04em';ctx.strokeText(nm,x,y);ctx.fillText(nm,x,y);ctx.fontVariantCaps='normal';ctx.letterSpacing='0px';ctx.font=`600 ${fs-2}px "Libre Franklin",sans-serif`;ctx.fillStyle=COL.mute;ctx.strokeText(st,x,y+fs*1.05);ctx.fillText(st,x,y+fs*1.05);ctx.textAlign='start'}
 function showCampOnMap(i){const c=D.camps[i];if(!c)return;S.camp=i;$('#campsel').value=String(i);show('map');closeDrawer();const pts=campPts(i).map(o=>proj([o.lon,o.lat])).filter(Boolean);
   if(pts.length){let x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));let w=Math.max(60,(x1-x0)*1.3),h=Math.max(40,(y1-y0)*1.3);if(w/h>975/610)h=w*610/975;else w=h*975/610;tweenVB([(x0+x1)/2-w/2,(y0+y1)/2-h/2,w,h])}
   if(S.t<c.t0||S.t>c.t1)S.t=c.t0;update();CW.emit('campaign',{id:c[0],index:i})}
 /* built-in passes have fixed zIndex: campaign areas 10, unit markers 20, engagements 30, campaign labels 40, cities 50. Layers added with CW.map.addLayer are merged in by zIndex; with none added, the original fast path runs. */
 let LAYERS=[];
 function draw(){if(!W||!proj||!ctx)return;LBOX=[];HITS=[];ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);const ca=campActive();
-  if(!LAYERS.length){for(const i of ca)campArea(i,S.camp===i);drawMoves(S.t);drawWar();for(const i of ca)campLabel(i,S.camp===i);drawCities();return}
+  if(!LAYERS.length){for(const i of ca)campArea(i,S.camp===i);drawMoves(S.t);drawWar();CLBN=0;for(const i of ca)campLabel(i,S.camp===i);drawCities();return}
   const tf=CW._frame(),L=LAYERS;let j=0;const lay=z=>{while(j<L.length&&L[j].z<z){const l=L[j++];if(l.on){ctx.save();try{l.fn(ctx,tf,tf.state)}catch(e){console.error('layer '+l.name,e)}ctx.restore()}}};
-  lay(10);for(const i of ca)campArea(i,S.camp===i);lay(20);drawMoves(S.t);lay(30);drawWar();lay(40);for(const i of ca)campLabel(i,S.camp===i);lay(50);drawCities();lay(Infinity)}
+  lay(10);for(const i of ca)campArea(i,S.camp===i);lay(20);drawMoves(S.t);lay(30);drawWar();lay(40);CLBN=0;for(const i of ca)campLabel(i,S.camp===i);lay(50);drawCities();lay(Infinity)}
 function hit(ev){const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let best=null,bd=1e9;for(const h of HITS){if(h.poly)continue;if(h.box){if(x>=h.box[0]&&x<=h.box[2]&&y>=h.box[1]&&y<=h.box[3]&&0<bd){bd=0;best=h}continue}const d=Math.hypot(h.x-x,h.y-y)-(h.ev?2:0);if(d<=h.r+3&&d<bd){bd=d;best=h}}if(!best)for(const h of HITS)if(h.poly&&d3.polygonContains(h.poly,[x,y])){best=h;break}return best}
 function drawHist(){const hc=document.getElementById('hist'),hx=hc.getContext('2d'),w=hc.clientWidth,h=hc.clientHeight;if(!w||!HB)return;hc.width=Math.round(w*DPR);hc.height=Math.round(h*DPR);hx.setTransform(DPR,0,0,DPR,0,0);hx.clearRect(0,0,w,h);
   const mx=Math.max(1,...HB.map(b=>b.reduce((s,v,i)=>s+(S.filt[i]?v:0),0))),bw=w/((END-START)/7),cols=GROUPC();
@@ -303,67 +304,106 @@ function showCmd(id,box){const c=ORG.cmd[id];if(!c)return;
   box.innerHTML=`<span class="pill">${esc(c.t||'command')}</span><h2>${esc(c.n)}</h2>${kv([['Part of',esc(c.p)],['Created',esc(c.cr)],['Discontinued',esc(c.dc)],['Area',esc(c.b)],['Regiments assigned',c.tr||'']])}
   ${c.cc.length?H3('Commanders')+`<ul class="svc">${c.cc.map(x=>`<li><b>${range(x[2],x[3])||'—'}</b><span>${esc(x[1]?x[1]+' ':'')}${esc(x[0])}</span></li>`).join('')}</ul>`:''}<p>${pages(c.src)}</p>`}
 
-/* ---------- tables ---------- */
-const T={};
-function table(key,sel,cols,rows,filter){
-  T[key]={sel,cols,rows,filter,sort:null,dir:1,q:''};render(key);
-  document.querySelectorAll(`input[data-t="${key}"]`).forEach(i=>i.oninput=()=>{T[key].q=i.value.toLowerCase();render(key)});
-}
-const colCls=c=>{if(c._cl==null)c._cl=c.cls||(/^(Dates?|Organized|Mustered out)$/.test(c.h)?' class="dt"':/^(Union losses|Units|Records|Engagements|All events|Total deaths|Regiments|Commanders)$/.test(c.h)&&c.h!=='Commanders'?' class="num"':'');return c._cl};
-function render(key){
-  const t=T[key];const qs=t.q.split(/\s+/).filter(Boolean);let rows=t.rows.filter(r=>(!qs.length||qs.every(q=>r._s.includes(q)))&&(!t.filter||t.filter(r)));
-  if(t.sort!=null){const c=t.cols[t.sort];rows=rows.slice().sort((a,b)=>{const x=c.v(a),y=c.v(b);return(typeof x==='number'&&typeof y==='number'?x-y:String(x??'').localeCompare(String(y??'')))*t.dir})}
-  const wrap=document.querySelector(t.sel);wrap.closest('section, div.two>div').querySelector('.count').textContent=`${rows.length.toLocaleString()} of ${t.rows.length.toLocaleString()}`;
-  wrap.innerHTML=`<table><thead><tr>${t.cols.map((c,i)=>`<th data-i="${i}"${colCls(c)}>${c.h}${t.sort===i?(t.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,500).map(r=>`<tr>${t.cols.map(c=>`<td${colCls(c)}>${c.f?c.f(r):esc(c.v(r))}</td>`).join('')}</tr>`).join('')}</tbody></table>${rows.length>500?'<p class="meta">Showing the first 500 rows — search to narrow, or download the full table.</p>':''}`;
-  wrap.querySelectorAll('th').forEach(th=>th.onclick=()=>{const i=+th.dataset.i;t.dir=t.sort===i?-t.dir:1;t.sort=i;render(key)});
-}
-function opts(sel,counter,label){$(sel).innerHTML+=Object.entries(counter).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<option value="${esc(k)}">${esc(label?label(k):k)} (${n.toLocaleString()})</option>`).join('')}
+/* ---------- tables (area C: every table tab mounts CW.table, modules/table.js) ---------- */
+const TB={};
+const whenTable=f=>window.CW&&CW.table?f(CW.table):(CW._tq??=[]).push(f);
+const dayN=d=>{if(!d||d.length<10)return null;const t=Date.parse(d+'T12:00Z');return isNaN(t)?null:Math.round(t/864e5)};
+const KINDG=t=>/skirmish|affair/.test(t||'')?1:/expedition|scout|reconnaissance|raid|demonstration|operations|capture|seizure/.test(t||'')?2:/movement|march|occupation|evacuation|pursuit|garrison/.test(t||'')?3:0;
+const kindB=t=>t?`<span class="cwt-k cwt-k${KINDG(t)}">${esc(t)}</span>`:'';
+const armL=a=>(a||'').replace(/_/g,' ');
+/* take a table view's static intro and filter row out of the page; the component draws its own */
+function tabShell(sec){const s=typeof sec==='string'?document.getElementById(sec):sec;if(!s)return{};const note=s.querySelector(':scope>.note,:scope>p.meta,:scope>.view-intro');const html=note?note.innerHTML:'';if(note)note.remove();s.querySelectorAll('.tblbar').forEach(b=>b.remove());let tw=s.querySelector('.tw');if(!tw){tw=document.createElement('div');tw.className='tw';s.appendChild(tw)}return{tw,intro:html}}
+const campCol=r=>r.e[15]>=0&&D.camps[r.e[15]]?D.camps[r.e[15]]:null;
+function evTable(key,secId,rows,opts){const{tw,intro}=tabShell(secId);if(!tw)return;
+  whenTable(TBL=>{const stOpts=TBL.counts(rows,r=>r.e[5],k=>STN[k]||k);
+    const cols=[
+      {key:'date',label:'Dates',align:'date',width:'172px',value:r=>r.e[3],render:r=>esc(rangeC(r.e[3],r.e[4])),priority:2},
+      {key:'name',label:opts.label,primary:true,value:r=>r.e[1],render:r=>evl(r.i)},
+      {key:'kind',label:'Kind',width:'140px',value:r=>r.e[2],render:r=>kindB(r.e[2]),text:r=>esc(r.e[2]||''),priority:2},
+      {key:'state',label:'State',width:'120px',value:r=>STN[r.e[5]]||r.e[5],render:r=>esc(STN[r.e[5]]||r.e[5]||''),text:r=>esc(r.e[5]||''),priority:2}];
+    if(opts.losses)cols.push({key:'losses',label:'Union losses',align:'num',width:'118px',value:r=>loss(r.e)||null,text:r=>loss(r.e)?nfmt(loss(r.e))+' lost':'',priority:2});
+    cols.push({key:'units',label:'Units',align:'num',width:'76px',value:r=>(D.parts[r.i]||[]).length||null,text:r=>{const n=(D.parts[r.i]||[]).length;return n?n+' unit'+(n>1?'s':''):''},priority:opts.losses?3:2},
+      {key:'campaign',label:'Campaign',width:'22%',value:r=>{const c=campCol(r);return c?c[1]:null},render:r=>{const c=campCol(r);return c?lk('camp',c[0],c[1]):''},priority:3});
+    const filters=[];
+    if(opts.cat)filters.push({key:'cat',id:'evcat',label:'Kind',all:'All fighting',options:[['0','Battles, engagements, actions, sieges'],['1','Skirmishes and affairs']],test:(r,v)=>r.g===+v});
+    filters.push({key:'st',id:opts.stId,label:'State',all:'All states',options:stOpts,test:(r,v)=>r.e[5]===v});
+    TB[key]=TBL.mount(tw,{id:key,noun:opts.noun,columns:cols,rows,filters,defaultSort:opts.sort,description:intro,label:opts.noun[1],
+      search:{placeholder:opts.ph,text:r=>r._s},empty:`No ${opts.noun[1]} match these filters.`,onRow:r=>openRec('event',r.e[0])})})}
+const nfmt=n=>Number(n).toLocaleString();
 function buildTables(){
-  const ev=D.events.map((e,i)=>({i,e,g:grpT(e[2]),_s:(e[1]+' '+e[2]+' '+(STN[e[5]]||'')+' '+e[5]+' '+e[3]+' '+e[13]).toLowerCase()}));
-  const stc={};D.events.forEach(e=>{if(e[5])stc[e[5]]=(stc[e[5]]||0)+1});opts('#evst',stc,k=>STN[k]||k);
-  const evAll=ev;const ev0=ev.filter(r=>r.e[14]===0);
-  table('events','#v-events .tw',[
-    {h:'Dates',v:r=>r.e[3],f:r=>`<span class="meta">${rangeC(r.e[3],r.e[4])}</span>`},
-    {h:'Engagement',v:r=>r.e[1],f:r=>evl(r.i)},
-    {h:'Kind',v:r=>r.e[2]},{h:'State',v:r=>r.e[5]},
-    {h:'Union losses',v:r=>loss(r.e),f:r=>loss(r.e)?loss(r.e).toLocaleString():''},
-    {h:'Units',v:r=>(D.parts[r.i]||[]).length,f:r=>(D.parts[r.i]||[]).length||''},
-    {h:'Campaign',v:r=>r.e[15]>=0?D.camps[r.e[15]][1]:'',f:r=>r.e[15]>=0?lk('camp',D.camps[r.e[15]][0],D.camps[r.e[15]][1]):''},
-    {h:'Records',v:r=>r.e[12]}],ev0,r=>(!$('#evcat').value||r.g===+$('#evcat').value)&&(!$('#evst').value||r.e[5]===$('#evst').value));
-  const ops=evAll.filter(r=>r.e[14]===1);const osc={};ops.forEach(r=>{if(r.e[5])osc[r.e[5]]=(osc[r.e[5]]||0)+1});opts('#opst',osc,k=>STN[k]||k);
-  table('ops','#v-ops .tw',[{h:'Dates',v:r=>r.e[3],f:r=>`<span class="meta">${rangeC(r.e[3],r.e[4])}</span>`},{h:'Operation',v:r=>r.e[1],f:r=>evl(r.i)},{h:'Kind',v:r=>r.e[2]},{h:'State',v:r=>r.e[5]},
-    {h:'Units',v:r=>(D.parts[r.i]||[]).length,f:r=>(D.parts[r.i]||[]).length||''},{h:'Campaign',v:r=>r.e[15]>=0?D.camps[r.e[15]][1]:'',f:r=>r.e[15]>=0?lk('camp',D.camps[r.e[15]][0],D.camps[r.e[15]][1]):''}],ops,r=>!$('#opst').value||r.e[5]===$('#opst').value);
-  T.ops.sort=0;render('ops');$('#opst').onchange=()=>render('ops');
-  table('moves','#v-moves .tw',[{h:'Dates',v:r=>r.e[3],f:r=>`<span class="meta">${rangeC(r.e[3],r.e[4])}</span>`},{h:'Movement',v:r=>r.e[1],f:r=>evl(r.i)},{h:'Kind',v:r=>r.e[2]},{h:'State',v:r=>r.e[5]},
-    {h:'Units',v:r=>(D.parts[r.i]||[]).length,f:r=>(D.parts[r.i]||[]).length||''},{h:'Campaign',v:r=>r.e[15]>=0?D.camps[r.e[15]][1]:'',f:r=>r.e[15]>=0?lk('camp',D.camps[r.e[15]][0],D.camps[r.e[15]][1]):''}],evAll.filter(r=>r.e[14]===2));
-  T.moves.sort=0;render('moves');
-  const cps=D.camps.map((c,i)=>({i,c,_s:(c[1]+' '+c[2]+' '+c[6]+' '+c[4].slice(0,4)).toLowerCase()}));const thc={};D.camps.forEach(c=>{if(c[2])thc[c[2]]=(thc[c[2]]||0)+1});opts('#cth',thc);
-  table('camps','#v-camps .tw',[{h:'Dates',v:r=>r.c[4],f:r=>`<span class="meta">${rangeC(r.c[4],r.c[5])}</span>`},{h:'Campaign',v:r=>r.c[1],f:r=>lk('camp',r.c[0],r.c[1])},{h:'Theater',v:r=>r.c[2]},{h:'Kind',v:r=>r.c[3]},
-    {h:'States',v:r=>r.c[6],f:r=>esc((r.c[6]||'').split(';').join(', '))},{h:'Engagements',v:r=>r.c[9]},{h:'All events',v:r=>r.c[8]},{h:'Units',v:r=>r.c[10]},{h:'Map',v:r=>0,f:r=>`<a onclick="showCampOnMap(${r.i})">show</a>`}],cps,r=>!$('#cth').value||r.c[2]===$('#cth').value);
-  T.camps.sort=0;render('camps');$('#cth').onchange=()=>render('camps');
-  T.events.sort=4;T.events.dir=-1;render('events');$('#evcat').onchange=$('#evst').onchange=()=>render('events');
-  const un=D.units.map((u,i)=>({i,u,ne:(D.unitEv[i]||[]).length,_s:(u[0]+' '+(STN[u[1]]||'')+' '+u[2]).toLowerCase()}));
-  const usc={},uac={};D.units.forEach(u=>{usc[u[1]||'—']=(usc[u[1]||'—']||0)+1;if(u[2])uac[u[2]]=(uac[u[2]]||0)+1});opts('#ust',usc,k=>STN[k]||k);opts('#uarm',uac,k=>k.replace(/_/g,' '));
-  table('units','#v-units .tw',[
-    {h:'Unit',v:r=>r.u[0],f:r=>ul(r.i)},{h:'State',v:r=>r.u[1]},{h:'Arm',v:r=>(r.u[2]||'').replace(/_/g,' ')},
-    {h:'Organized',v:r=>r.u[4],f:r=>`<span class="meta">${fmt(r.u[4])}</span>`},{h:'Mustered out',v:r=>r.u[5],f:r=>`<span class="meta">${fmt(r.u[5])}</span>`},
-    {h:'Total deaths',v:r=>r.u[6]||0,f:r=>r.u[6]?r.u[6].toLocaleString():''},{h:'Engagements',v:r=>r.ne}],un,r=>(!$('#ust').value||(r.u[1]||'—')===$('#ust').value)&&(!$('#uarm').value||r.u[2]===$('#uarm').value));
-  T.units.sort=5;T.units.dir=-1;render('units');$('#ust').onchange=$('#uarm').onchange=()=>render('units');
-  const vs=D.vessels.map((v,i)=>({i,v,_s:v.join(' ').toLowerCase()}));
-  table('vessels','#tw-vessels',[{h:'Ship',v:r=>r.v[0],f:r=>lk('vessel',r.i,r.v[0])},{h:'Side',v:r=>r.v[1]},{h:'Type',v:r=>(r.v[2]||'').replace(/_/g,' ')},{h:'Service',v:r=>r.v[3]}],vs);
-  const ne=D.naval.map((n,i)=>({i,n,_s:(n[0]+' '+n[6]).toLowerCase()}));
-  table('naval','#tw-naval',[{h:'Date',v:r=>r.n[1],f:r=>`<span class="meta">${range(r.n[1],r.n[2])}</span>`},{h:'Action',v:r=>r.n[0],f:r=>lk('naval',r.i,r.n[0])},{h:'Kind',v:r=>(r.n[3]||'').replace(/_/g,' ')}],ne);
-  T.naval.sort=0;render('naval');
+  const ev=D.events.map((e,i)=>({i,e,g:grpT(e[2]),_s:(e[1]+' '+e[2]+' '+(STN[e[5]]||'')+' '+e[5]+' '+e[3]+' '+e[13]+' '+(e[15]>=0&&D.camps[e[15]]?D.camps[e[15]][1]:'')).toLowerCase()}));
+  evTable('events','v-events',ev.filter(r=>r.e[14]===0),{label:'Engagement',noun:['battle','battles'],losses:true,cat:true,stId:'evst',sort:'-losses',ph:'Search battles, places, states…'});
+  evTable('ops','v-ops',ev.filter(r=>r.e[14]===1),{label:'Operation',noun:['operation','operations'],stId:'opst',sort:'date',ph:'Search expeditions, scouts, raids…'});
+  evTable('moves','v-moves',ev.filter(r=>r.e[14]===2),{label:'Movement',noun:['movement','movements'],stId:'mvst',sort:'date',ph:'Search movements…'});
+  /* campaigns */
+  {const{tw,intro}=tabShell('v-camps');const cps=D.camps.map((c,i)=>{let ls=0;for(const e of c[11]||[]){const x=EV(e);if(x)ls+=loss(x)||0}const a=dayN(c[4]),b=dayN(c[5]);return{i,c,ls,days:a!=null&&b!=null?b-a+1:null,_s:(c[1]+' '+c[2]+' '+c[3]+' '+(c[6]||'').split(';').map(x=>x+' '+(STN[x]||'')).join(' ')+' '+(c[4]||'').slice(0,4)).toLowerCase()}});
+    if(tw)whenTable(TBL=>{TB.camps=TBL.mount(tw,{id:'camps',noun:['campaign','campaigns'],empty:'No campaigns match these filters.',rows:cps,defaultSort:'date',description:intro,search:{placeholder:'Search campaigns…',text:r=>r._s},
+      filters:[{key:'th',id:'cth',label:'Theater',all:'All theaters',options:TBL.counts(cps,r=>r.c[2]),test:(r,v)=>r.c[2]===v},{key:'kd',id:'ckind',label:'Kind',all:'All kinds',options:TBL.counts(cps,r=>r.c[3]),test:(r,v)=>r.c[3]===v}],
+      columns:[{key:'date',label:'Dates',align:'date',width:'196px',value:r=>r.c[4],render:r=>esc(rangeC(r.c[4],r.c[5])),priority:2},
+        {key:'name',label:'Campaign',primary:true,value:r=>r.c[1],render:r=>lk('camp',r.c[0],r.c[1])},
+        {key:'theater',label:'Theater',width:'156px',value:r=>r.c[2],priority:2},
+        {key:'states',label:'States',width:'14%',sort:false,value:r=>r.c[6],render:r=>esc((r.c[6]||'').split(';').filter(Boolean).join(', ')),priority:3},
+        {key:'days',label:'Days',align:'num',width:'70px',value:r=>r.days,text:r=>r.days?r.days+' d':'',priority:2},
+        {key:'eng',label:'Engagements',align:'num',width:'112px',value:r=>r.c[9]||null,text:r=>r.c[9]?r.c[9]+' eng.':'',priority:2},
+        {key:'losses',label:'Union losses',align:'num',width:'112px',value:r=>r.ls||null,text:r=>r.ls?nfmt(r.ls)+' lost':'',priority:2},
+        {key:'units',label:'Units',align:'num',width:'70px',value:r=>r.c[10]||null,priority:3},
+        {key:'map',label:'',width:'64px',sort:false,value:()=>'',render:r=>`<a class="cwt-maplink" onclick="showCampOnMap(${r.i})" title="Show ${esc(r.c[1])} on the map">Map</a>`,priority:3}],
+      onRow:r=>openRec('camp',r.c[0])})})}
+  /* regiments */
+  {const{tw,intro}=tabShell('v-units');const un=D.units.map((u,i)=>({i,u,ne:(D.unitEv[i]||[]).length,_s:(u[0]+' '+(STN[u[1]]||'')+' '+u[1]+' '+armL(u[2])).toLowerCase()}));
+    if(tw)whenTable(TBL=>{TB.units=TBL.mount(tw,{id:'units',noun:['unit','units'],empty:'No units match these filters.',rows:un,defaultSort:'-deaths',description:intro||'Every Union regiment, battery and company in Dyer\u2019s Compendium, with its service dates and recorded engagements. Sort any column; pick one to read its record.',search:{placeholder:'Search regiments, e.g. 20th Maine…',text:r=>r._s},
+      filters:[{key:'st',id:'ust',label:'State',all:'All states',options:TBL.counts(un,r=>r.u[1]||'—',k=>STN[k]||k),test:(r,v)=>(r.u[1]||'—')===v},{key:'arm',id:'uarm',label:'Arm',all:'All arms',options:TBL.counts(un,r=>r.u[2],armL),test:(r,v)=>r.u[2]===v}],
+      columns:[{key:'name',label:'Unit',primary:true,value:r=>r.u[0],render:r=>ul(r.i)},
+        {key:'state',label:'State',width:'130px',value:r=>STN[r.u[1]]||r.u[1],text:r=>esc(r.u[1]||''),priority:2},
+        {key:'arm',label:'Arm',width:'150px',value:r=>armL(r.u[2]),render:r=>r.u[2]?`<span class="badge">${esc(armL(r.u[2]))}</span>`:'',text:r=>esc(armL(r.u[2])),priority:2},
+        {key:'org',label:'Organized',align:'date',width:'118px',value:r=>r.u[4],render:r=>esc(fmt(r.u[4])),priority:3},
+        {key:'mo',label:'Mustered out',align:'date',width:'118px',value:r=>r.u[5],render:r=>esc(fmt(r.u[5])),priority:3},
+        {key:'eng',label:'Engagements',align:'num',width:'112px',value:r=>r.ne||null,text:r=>r.ne?r.ne+' eng.':'',priority:2},
+        {key:'deaths',label:'Deaths',align:'num',width:'90px',value:r=>r.u[6]||null,text:r=>r.u[6]?nfmt(r.u[6])+' died':'',priority:2}],
+      onRow:r=>openRec('unit',r.u[7])})})}
+  /* navy lists (the Navy tab body belongs to fleet.js; these keep its two lists on the shared component) */
+  {const vt=document.getElementById('tw-vessels'),nt=document.getElementById('tw-naval');
+    const vs=D.vessels.map((v,i)=>({i,v,_s:v.join(' ').toLowerCase()})),ne=D.naval.map((n,i)=>({i,n,_s:(n[0]+' '+n[6]).toLowerCase()}));
+    whenTable(TBL=>{const strip=el=>{if(!el)return null;const p=el.parentElement;p&&p.querySelectorAll(':scope>.tblbar').forEach(b=>b.remove());return el};
+      if(strip(vt))TB.vessels=TBL.mount(vt,{id:'vessels',noun:['ship','ships'],rows:vs,defaultSort:'name',search:{placeholder:'Search ships…',text:r=>r._s},
+        filters:[{key:'side',id:'vside',label:'Side',all:'Both sides',options:TBL.counts(vs,r=>r.v[1]),test:(r,v)=>r.v[1]===v}],
+        columns:[{key:'name',label:'Ship',primary:true,value:r=>r.v[0],render:r=>lk('vessel',r.i,r.v[0])},{key:'side',label:'Side',width:'90px',value:r=>r.v[1],priority:2},
+          {key:'type',label:'Type',width:'26%',value:r=>armL(r.v[2]),priority:2},{key:'svc',label:'Service',width:'34%',value:r=>r.v[3],priority:3}],onRow:r=>openRec('vessel',r.i)});
+      if(strip(nt))TB.naval=TBL.mount(nt,{id:'naval',noun:['action','actions'],rows:ne,defaultSort:'date',search:{placeholder:'Search naval actions…',text:r=>r._s},
+        columns:[{key:'date',label:'Date',align:'date',width:'170px',value:r=>r.n[1],render:r=>esc(rangeC(r.n[1],r.n[2])),priority:2},{key:'name',label:'Action',primary:true,value:r=>r.n[0],render:r=>lk('naval',r.i,r.n[0])},
+          {key:'kind',label:'Kind',width:'140px',value:r=>armL(r.n[3]),priority:2}],onRow:r=>openRec('naval',r.i)})})}
+  /* commands and commanders wait for orgs.json: show the skeleton until it arrives */
+  for(const[k,sec,noun]of[['cmds','v-cmds',['command','commands']],['people','v-people',['commander','commanders']]]){const{tw,intro}=tabShell(sec);if(!tw)continue;TB['_'+k]={tw,intro};
+    whenTable(TBL=>{if(!TB[k])TB[k]=TBL.mount(tw,orgSpec(k,intro,TBL,[]));})}
 }
+const LEVEL={army:1,military_division:1,department:2,wing:3,corps:3,cavalry_corps:3,district:4,sub_district:5,division:5,defenses:5,artillery_reserve:5,separate_brigade:6,brigade:6,post:7,other:8};
+const LVL_N={army:'Army',military_division:'Military division',department:'Department',wing:'Wing',corps:'Corps',cavalry_corps:'Cavalry corps',district:'District',sub_district:'Sub-district',division:'Division',defenses:'Defenses',artillery_reserve:'Artillery reserve',separate_brigade:'Separate brigade',brigade:'Brigade',post:'Post',other:'Other'};
+const yr=s=>{const m=String(s||'').match(/1[86]\d\d/);return m?+m[0]:null};
+function orgSpec(k,intro,TBL,rows){
+  if(k==='cmds')return{id:'cmds',noun:['command','commands'],rows,loading:!rows.length,defaultSort:'level',description:intro||'Armies, departments, corps, divisions and brigades from Part I of the Compendium.',search:{placeholder:'Search commands or commanders…',text:r=>r._s},
+    filters:[{key:'t',id:'ctype',label:'Level',all:'All levels',options:TBL.counts(rows,r=>r.c.t,t=>LVL_N[t]||t).sort((a,b)=>(LEVEL[a[0]]||9)-(LEVEL[b[0]]||9)),test:(r,v)=>r.c.t===v}],
+    columns:[{key:'name',label:'Formation',primary:true,value:r=>r.c.n,render:r=>lk('cmd',r.id,r.c.n)},
+      {key:'level',label:'Level',width:'140px',value:r=>(LEVEL[r.c.t]||9)*1e5-(r.c.tr||0)-r.c.cc.length/100,sort:true,render:r=>`<span class="badge">${esc(LVL_N[r.c.t]||r.c.t||'')}</span>`,text:r=>esc(LVL_N[r.c.t]||r.c.t||''),priority:2},
+      {key:'parent',label:'Parent',width:'24%',value:r=>r.c.p||null,render:r=>esc(r.c.p||''),priority:3},
+      {key:'period',label:'Period',align:'date',width:'130px',value:r=>r.y0,render:r=>r.y0?esc(r.y0+(r.y1&&r.y1!==r.y0?'–'+r.y1:'')):'',priority:2},
+      {key:'cmdrs',label:'Commanders',align:'num',width:'110px',value:r=>r.c.cc.length||null,priority:3},
+      {key:'units',label:'Units',align:'num',width:'76px',value:r=>r.c.tr||null,text:r=>r.c.tr?r.c.tr+' units':'',priority:2}],
+    onRow:r=>openRec('cmd',r.id)};
+  return{id:'people',noun:['commander','commanders'],rows,loading:!rows.length,defaultSort:'-cmds',description:intro||'Every officer named as a commander in Part I of the Compendium, with the commands each led.',search:{placeholder:'Search commanders…',text:r=>r._s},
+    filters:[{key:'hl',id:'plevel',label:'Highest command',all:'Any level',options:TBL.counts(rows,r=>r.top&&r.top.c.t,t=>LVL_N[t]||t).sort((a,b)=>(LEVEL[a[0]]||9)-(LEVEL[b[0]]||9)),test:(r,v)=>!!r.top&&r.top.c.t===v}],
+    columns:[{key:'name',label:'Name',primary:true,value:r=>r.p[0],render:r=>lk('person','P'+r.i,r.p[0])},
+      {key:'top',label:'Highest command',width:'38%',value:r=>r.top?(LEVEL[r.top.c.t]||9)*1e4+r.i:null,render:r=>r.top?lk('cmd',r.top.id,r.top.c.n):'<span class="cwt-mute">—</span>',text:r=>r.top?esc(LVL_N[r.top.c.t]||r.top.c.t):'',priority:2},
+      {key:'cmds',label:'Commands',align:'num',width:'104px',value:r=>r.n||null,text:r=>r.n?r.n+' command'+(r.n>1?'s':''):'',priority:2},
+      {key:'years',label:'Years',align:'date',width:'100px',value:r=>r.y0,render:r=>r.y0?esc(r.y0+(r.y1&&r.y1!==r.y0?'–'+r.y1:'')):'',priority:3}],
+    onRow:r=>openRec('person','P'+r.i)}}
 let ORGP=null;function loadOrg(){return ORGP??=fetch('orgs.json').then(r=>r.json()).then(o=>{ORG=o;
-  const cs=Object.entries(o.cmd).map(([id,c])=>({id,c,_s:(c.n+' '+c.t+' '+c.p+' '+c.cc.map(x=>x[0]).join(' ')).toLowerCase()}));
-  const tc={};cs.forEach(r=>{if(r.c.t)tc[r.c.t]=(tc[r.c.t]||0)+1});opts('#ctype',tc);
-  table('cmds','#v-cmds .tw',[{h:'Command',v:r=>r.c.n,f:r=>lk('cmd',r.id,r.c.n)},{h:'Type',v:r=>r.c.t},{h:'Part of',v:r=>r.c.p},
-    {h:'Commanders',v:r=>r.c.cc.length,f:r=>esc(r.c.cc.slice(0,3).map(x=>x[0]).join('; '))+(r.c.cc.length>3?` <span class="meta">+${r.c.cc.length-3}</span>`:'')},{h:'Regiments',v:r=>r.c.tr,f:r=>r.c.tr||''}],cs,r=>!$('#ctype').value||r.c.t===$('#ctype').value);
-  $('#ctype').onchange=()=>render('cmds');
-  const ps=o.persons.map((p,i)=>({p,i,_s:p.join(' ').toLowerCase()}));
-  table('people','#v-people .tw',[{h:'Name',v:r=>r.p[0],f:r=>lk('person','P'+r.i,r.p[0])},{h:'Ranks',v:r=>r.p[1]},{h:'Fate',v:r=>r.p[2]},{h:'Pages',v:r=>r.p[3],f:r=>pages(r.p[3])}],ps);
-  T.people.sort=0;render('people');CW.emit('orgs',ORG);return ORG})}
+  const nk=s=>String(s||'').replace(/[\s.]/g,'').toLowerCase();const byName=new Map();
+  const cs=Object.entries(o.cmd).map(([id,c])=>{const ys=[yr(c.cr),yr(c.dc)];c.cc.forEach(x=>{ys.push(yr(x[1]),yr(x[2]))});const v=ys.filter(Boolean);const r={id,c,y0:v.length?Math.min(...v):null,y1:v.length?Math.max(...v):null,_s:(c.n+' '+(LVL_N[c.t]||c.t)+' '+c.p+' '+c.cc.map(x=>x[0]).join(' ')).toLowerCase()};
+    c.cc.forEach(x=>{const k=nk(x[0]);if(!byName.has(k))byName.set(k,[]);byName.get(k).push({r,x})});return r});
+  const ps=o.persons.map((p,i)=>{const led=byName.get(nk(p[0]))||[];let top=null;const ys=[];led.forEach(({r,x})=>{if(!top||(LEVEL[r.c.t]||9)<(LEVEL[top.c.t]||9))top=r;ys.push(yr(x[1]),yr(x[2]),r.y0,r.y1)});const v=ys.filter(Boolean);
+    return{p,i,top,n:led.length,y0:v.length?Math.min(...v):null,y1:v.length?Math.max(...v):null,_s:(p[0]+' '+p[1]+' '+p[2]+' '+(top?top.c.n:'')).toLowerCase()}});
+  whenTable(TBL=>{for(const[k,rows]of[['cmds',cs],['people',ps]]){const sh=TB['_'+k];if(!sh)continue;if(TB[k])TB[k].destroy();TB[k]=TBL.mount(sh.tw,orgSpec(k,sh.intro,TBL,rows))}});
+  CW.emit('orgs',ORG);return ORG})}
 function buildDL(){
   const csvs=['events','event_participants','units','unit_service','unit_attachments','commands','command_commanders','command_troops','persons','locations','movements','loss_records','statistics','opposing_forces','vessels','naval_events','sources','citations','xcheck_attachment_disagreements','conflicts','issues','crosswalk'];
   $('#dl').innerHTML=`<p><a class="btn" href="${DATA}dyer.sqlite.gz">SQLite database (gzip)</a> <a class="btn" href="${DATA}reports/qa_report.md">QA report</a> <a class="btn" href="${DATA}PIPELINE.md">How to add a new source</a> <a class="btn" href="https://github.com/parthpatelc34/parthpatelc34.github.io/tree/main/civilwar_data">Browse on GitHub</a></p><p class="note">CSV tables: `+csvs.map(c=>`<a href="${DATA}csv/${c}.csv">${c}</a>`).join(' · ')+`</p><p class="note">Also in this repository: the <a href="../civilwar_data/official_records_s1v1/">Official Records, Series I, Volume I dataset</a> that the previous version of this page was built from.</p>`;
@@ -434,6 +474,7 @@ const CW=window.CW=(()=>{
 
   /* ---------- router ---------- */
   const GLOBALS=['date','t','zoom','view','chap','camp','follow','f','g','speed','focus','tab'];
+  const ALIAS={battles:'events',engagements:'events',regiments:'units',units:'units',raids:'ops',expeditions:'ops',movements:'moves',campaigns:'camps',commands:'cmds',commanders:'people',statistics:'stats',insights:'stats',about:'data',method:'data',orbat:'oob',fleet:'navy',explore:'map'};
   const R={path:'map',q:new URLSearchParams(),ready:false,applying:false,last:null,routes:[]};
   const parse=h=>{h=String(h||'').replace(/^#/,'');
     if(h&&!h.includes('?')&&!h.includes('/')&&/^[\w-]+=/.test(h)){/* legacy #tab=x&t=..&unit=.. */
@@ -441,7 +482,8 @@ const CW=window.CW=(()=>{
       if(o.get('t'))q.set('date',o.get('t'));if(o.get('zoom'))q.set('zoom',o.get('zoom'));
       for(const k of['event','unit','loc','vessel','naval','cmd','camp'])if(o.get(k)){if(path!=='map')q.set('tab',path);path=(k==='camp'?'campaign':k)+'/'+o.get(k)}
       return{path,q}}
-    const i=h.indexOf('?');let path=i<0?h:h.slice(0,i);try{path=decodeURIComponent(path)}catch(e){}return{path:path||'map',q:new URLSearchParams(i<0?'':h.slice(i+1))}};
+    const i=h.indexOf('?');let path=i<0?h:h.slice(0,i);try{path=decodeURIComponent(path)}catch(e){}if(ALIAS[path])path=ALIAS[path];return{path:path||'map',q:new URLSearchParams(i<0?'':h.slice(i+1))}};
+  /* short links: #battles, #regiments, ... redirect (replace) to the route key */
   const fmtH=(path,q)=>{const qs=q.toString().replace(/%2C/g,',').replace(/%2F/g,'/');return'#'+path+(qs?'?'+qs:'')};
   const write=push=>{if(R.applying||!R.ready)return;const h=fmtH(R.path,R.q);if(h===location.hash)return;R.last=h;history[push?'pushState':'replaceState'](null,'',h)};
   const isTab=v=>!!document.getElementById('v-'+v)&&!!document.querySelector(`#tabs button[data-v="${CSS.escape(v)}"]`);
@@ -476,7 +518,7 @@ const CW=window.CW=(()=>{
   /* filters of table views: the search box (q, or q-<table> when a view has several) and every select with an id */
   const viewEls=v=>{const sec=document.getElementById('v-'+v);if(!sec||v==='map')return[];return[...sec.querySelectorAll('input[type=search][data-t],select[id]')].map(el=>[el.tagName==='SELECT'?el.id:(el.dataset.t===v?'q':'q-'+el.dataset.t),el])};
   const syncViewQ=v=>{for(const k of[...R.q.keys()])if(!GLOBALS.includes(k))R.q.delete(k);for(const[k,el]of viewEls(v))if(el.value)R.q.set(k,el.value)};
-  const applyViewQ=(v,q)=>{for(const[k,el]of viewEls(v)){const want=q.get(k)||'';if(el.value!==want){el.value=want;if(el.value===want)el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input'))}}};
+  const applyViewQ=(v,q)=>{for(const[k,el]of viewEls(v)){let want=q.get(k)||'';if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===want)){const d=[...el.options].find(o=>o.defaultSelected)||el.options[0];if(!d)continue;want=d.value}if(el.value!==want){el.value=want;if(el.value===want)el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input'))}}};
   let viewT=0;
   const onViewInput=ev=>{if(!R.ready||R.applying)return;const sec=ev.target.closest('.view');if(!sec||sec.id==='v-map'||!ev.target.matches('input[type=search][data-t],select[id]'))return;clearTimeout(viewT);viewT=setTimeout(()=>{syncViewQ(CURTAB);write(false)},300)};
   const apply=()=>{R.applying=true;try{const{path,q}=R,seg=path.split('/'),head=seg[0],id=seg.slice(1).join('/');
@@ -492,7 +534,7 @@ const CW=window.CW=(()=>{
       for(const[r,params]of custom){try{r.fn(params,new URLSearchParams(q),current())}catch(e){console.error('route '+r.pat,e)}}
     }finally{R.applying=false}
     CW.emit('route',current())};
-  const fromLocation=()=>{if(location.hash===R.last&&R.ready)return;R.last=location.hash;const p=parse(location.hash);R.path=p.path;R.q=p.q;apply()};
+  const fromLocation=()=>{if(location.hash===R.last&&R.ready)return;R.last=location.hash;const p=parse(location.hash);R.path=p.path;R.q=p.q;const canon=fmtH(p.path,p.q);if(location.hash&&location.hash!=='#'&&canon!==location.hash&&/^#[a-z]+(\?|$)/.test(location.hash)&&ALIAS[location.hash.slice(1).split('?')[0]]){R.last=canon;history.replaceState(null,'',canon)}apply()};
   CW.route={
     go(target,opts={}){let path,q;if(typeof target==='object'){path=target.path??R.path;q=new URLSearchParams(R.q);for(const[k,v]of Object.entries(target.params||{}))v==null||v===''?q.delete(k):q.set(k,v)}
       else{const p=parse(target);path=p.path;q=/[?=]/.test(String(target))?p.q:new URLSearchParams([...R.q].filter(([k])=>GLOBALS.includes(k)&&k!=='tab'&&k!=='focus'))}
@@ -600,8 +642,9 @@ const CW=window.CW=(()=>{
   /* ---------- modules ---------- */
   CW.loadModules=(url='modules/manifest.json')=>fetch(url,{cache:'no-cache'}).then(r=>r.ok?r.json():{modules:[]}).catch(()=>({modules:[]})).then(man=>{
     const base=url.replace(/[^/]*$/,''),v=man.version?'?v='+encodeURIComponent(man.version):'';const jobs=[];
-    for(const f of man.modules||[]){if(/\.css$/.test(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=base+f+v;document.head.appendChild(l)}
-      else if(/\.m?js$/.test(f))jobs.push(new Promise(res=>{const s=document.createElement('script');s.src=base+f+v;s.async=false;s.onload=res;s.onerror=()=>{console.error('module failed to load: '+f);res()};document.body.appendChild(s)}))}
+    const q=n=>v?v+'&r='+n:'?r='+n;
+    for(const f of man.modules||[]){if(/\.css$/.test(f)){const add=n=>{const l=document.createElement('link');l.rel='stylesheet';l.href=base+f+(n?q(n):v);if(n<3)l.onerror=()=>{l.remove();setTimeout(()=>add(n+1),250*(n+1))};document.head.appendChild(l)};add(0)}
+      else if(/\.m?js$/.test(f))jobs.push(new Promise(res=>{const add=n=>{const s=document.createElement('script');s.src=base+f+(n?q(n):v);s.async=false;s.onload=res;s.onerror=()=>{s.remove();if(n<3)setTimeout(()=>add(n+1),250*(n+1));else{console.error('module failed to load: '+f);res()}};document.body.appendChild(s)};add(0)}))}
     return Promise.all(jobs)}).then(()=>{CW.modulesLoaded=true;modsRes()});
 
   /* ---------- start-up (called by init once core data is loaded) ---------- */
@@ -609,6 +652,7 @@ const CW=window.CW=(()=>{
     document.querySelector('main').addEventListener('input',onViewInput);document.querySelector('main').addEventListener('change',onViewInput);
     Promise.race([modsDone,new Promise(r=>setTimeout(r,4000))]).then(()=>{
       for(const id in TABR)if(TABR[id].el.classList.contains('on')&&!TABR[id].done){TABR[id].done=true;TABR[id].render(TABR[id].el,CW)}
+      if(!location.hash||location.hash==='#'){let seen=null;try{seen=localStorage.getItem('cw.seenHome')}catch(e){}if(!seen)history.replaceState(null,'',location.pathname+location.search+'#home')}
       fromLocation();R.ready=true;syncMapQ();if(CURTAB!=='map'&&!R.path.includes('/'))syncViewQ(CURTAB);write(false);
       window.addEventListener('hashchange',fromLocation);window.addEventListener('popstate',fromLocation);
       CW.isReady=true;readyRes(CW);CW.emit('ready',CW)})};

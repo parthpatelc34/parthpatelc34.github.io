@@ -87,7 +87,7 @@
     root = document.createElement('div'); root.className = 'fl-root';
     root.innerHTML = `<div class="fl-head"><h2>Navy &amp; opponents</h2>
       <p class="fl-gap" role="note"><b>Coverage:</b> Dyer's <i>Compendium</i> is an Army source. Ships appear only where Army records name them (transports, gunboats in joint operations, captures), and Confederate forces only as the opposition Union reports named. The squadron list is a curated reference, not drawn from Dyer; vessel-to-squadron assignments are rare in the source. Treat counts here as a floor, not a census.</p>
-      <div class="fl-seg" role="tablist" aria-label="Navy views">${VIEWS.map(([k, l]) => `<button type="button" role="tab" data-fv="${k}" aria-selected="false">${l}</button>`).join('')}</div></div>
+      <div class="fl-seg seg" role="tablist" aria-label="Navy views">${VIEWS.map(([k, l]) => `<button type="button" role="tab" data-fv="${k}" aria-selected="false">${l}</button>`).join('')}</div></div>
       ${VIEWS.slice(0, 4).map(([k]) => `<div class="fl-pane" id="fl-${k}" role="tabpanel" hidden></div>`).join('')}`;
     sec.insertBefore(root, sec.firstChild);
     root.querySelector('.fl-seg').addEventListener('click', e => { const b = e.target.closest('button[data-fv]'); if (b) show(b.dataset.fv, true); });
@@ -150,6 +150,24 @@
   /* Vessels */
   function renderShips(pane, I) {
     const rows = Object.entries(I.n.ve).map(([id, v]) => ({ id, v, s: [v.n, v.t, v.tr, v.sv, (v.al || []).map(a => a[0]).join(' ')].join(' ').toLowerCase() })).sort((a, b) => a.v.n.localeCompare(b.v.n));
+    if (CW.table) {
+      const cnt = (vals, lab) => { const m = new Map(); vals.forEach(v => v && m.set(v, (m.get(v) || 0) + 1)); return [...m].sort((x, y) => String(x[0]).localeCompare(String(y[0]))).map(([v, n]) => [v, lab ? lab(v) : cap(v), n]); };
+      CW.table.mount(pane, { id: 'ships', url: false, noun: ['ship', 'ships'], rows, defaultSort: 'name',
+        columns: [
+          { key: 'name', label: 'Ship', primary: true, value: r => r.v.n, render: r => L('vessel', r.id, r.v.n) },
+          { key: 'side', label: 'Side', width: '150px', value: r => (SIDE[r.v.sd] || [r.v.sd])[0], render: r => sideBadge(r.v.sd), text: r => esc((SIDE[r.v.sd] || [r.v.sd || ''])[0]), priority: 2 },
+          { key: 'type', label: 'Type', width: '140px', value: r => r.v.t || r.v.tr || null, render: r => esc(cap(r.v.t || r.v.tr || '')), text: r => esc(cap(r.v.t || '')), priority: 2 },
+          { key: 'sv', label: 'Service', value: r => r.v.sv || null, render: r => esc(r.v.sv || ''), priority: 3 },
+          { key: 'fate', label: 'Fate', width: '180px', value: r => r.v.f || null, render: r => r.v.f ? `${esc(FATE[r.v.f] || cap(r.v.f))}${r.v.fd ? ` <span class="dt-d">${esc(fmt(r.v.fd))}</span>` : ''}` : '', text: r => r.v.f ? esc(FATE[r.v.f] || cap(r.v.f)) : '', priority: 2 },
+          { key: 'ev', label: 'Events', align: 'num', width: '80px', value: r => (r.v.ev || []).length || null, priority: 3 },
+          { key: 'src', label: 'Source', width: '170px', sort: false, render: r => cite(r.v.src, 1), priority: 3 }],
+        filters: [
+          { key: 'sd', label: 'Side', all: 'All sides', options: cnt(rows.map(r => r.v.sd), v => (SIDE[v] || [v])[0]), test: (r, v) => r.v.sd === v },
+          { key: 't', label: 'Type', all: 'All types', options: cnt(rows.map(r => r.v.t)), test: (r, v) => r.v.t === v },
+          { key: 'f', label: 'Fate', all: 'Any fate', options: cnt(rows.map(r => r.v.f), v => FATE[v] || cap(v)), test: (r, v) => r.v.f === v }],
+        search: { placeholder: 'Search ships…', text: r => r.s }, empty: 'No ships match these filters.', onRow: r => CW.openDetail('vessel', r.id) });
+      return;
+    }
     const opts = (vals, lab) => [...new Set(vals.filter(Boolean))].sort().map(v => `<option value="${esc(v)}">${esc(lab ? lab(v) : cap(v))}</option>`).join('');
     pane.innerHTML = `<div class="tblbar"><input type="search" placeholder="Search ships…" aria-label="Search ships" class="fl-q-in">
       <select class="fl-f-sd" aria-label="Side"><option value="">All sides</option>${opts(rows.map(r => r.v.sd), v => (SIDE[v] || [v])[0])}</select>
@@ -187,8 +205,21 @@
   const KIND = { commander: 'Commander', force: 'Force', indian_nation: 'Indian nation', guerrilla_band: 'Guerrilla band', raid: 'Raid', army: 'Army', unit: 'Unit' };
   function renderOpp(pane, I) {
     const res = I.nRef - I.nRaw;
-    pane.innerHTML = `<p class="fl-gap" role="note"><b>Partial by design:</b> these are the Confederate (and other opposing) commanders, units, bands and nations that Union reports in Dyer and OR vol. 1 named. ${nf(res)} of ${nf(I.nRef)} opposing references resolve to a named person or organization (${nf(I.nAmb)} ambiguous); the other ${nf(I.nRaw)} stay as raw text on their event pages. There is no Confederate order of battle here.</p>
-      <div class="tblbar"><input type="search" placeholder="Search opponents…" aria-label="Search opponents" class="fl-q-in">
+    pane.innerHTML = `<p class="fl-gap" role="note"><b>Partial by design:</b> these are the Confederate (and other opposing) commanders, units, bands and nations that Union reports in Dyer and OR vol. 1 named. ${nf(res)} of ${nf(I.nRef)} opposing references resolve to a named person or organization (${nf(I.nAmb)} ambiguous); the other ${nf(I.nRaw)} stay as raw text on their event pages. There is no Confederate order of battle here.</p>`;
+    if (CW.table) {
+      const tw = document.createElement('div'); pane.appendChild(tw);
+      const kinds = Object.keys(KIND).filter(k => I.opps.some(o => o.kind === k)).map(k => [k, KIND[k], I.opps.filter(o => o.kind === k).length]);
+      CW.table.mount(tw, { id: 'opps', url: false, noun: ['opponent', 'opponents'], rows: I.opps, defaultSort: '-ev',
+        columns: [
+          { key: 'name', label: 'Opponent', primary: true, value: r => r.name, render: r => L('opponent', r.id, r.name) },
+          { key: 'kind', label: 'Kind', width: '160px', value: r => KIND[r.kind] || r.kind, render: r => esc(KIND[r.kind] || cap(r.kind)), text: r => esc(KIND[r.kind] || cap(r.kind)), priority: 2 },
+          { key: 'ev', label: 'Events', align: 'num', width: '90px', value: r => r.nEv, priority: 2 },
+          { key: 'act', label: 'Active (in the records)', align: 'date', width: '220px', value: r => r.d0 || null, render: r => esc(range(r.d0, r.d1)), priority: 3 }],
+        filters: [{ key: 'k', label: 'Kind', all: 'All kinds', options: kinds, test: (r, v) => r.kind === v }],
+        search: { placeholder: 'Search opponents…', text: r => r.name.toLowerCase() }, empty: 'No opponents match.', onRow: r => CW.openDetail('opponent', r.id) });
+      return;
+    }
+    pane.innerHTML += `<div class="tblbar"><input type="search" placeholder="Search opponents…" aria-label="Search opponents" class="fl-q-in">
       <select class="fl-f-k" aria-label="Kind"><option value="">All kinds</option>${Object.keys(KIND).filter(k => I.opps.some(o => o.kind === k)).map(k => `<option value="${k}">${KIND[k]}</option>`).join('')}</select>
       <span class="count" aria-live="polite"></span></div>
       <div class="tw fl-tw"><table><thead><tr><th scope="col">Opponent</th><th scope="col">Kind</th><th scope="col" class="n">Events</th><th scope="col">Active (in the records)</th></tr></thead><tbody></tbody></table></div>`;
@@ -216,14 +247,20 @@
       if (!v) { box.innerHTML = `<div class="dt-wrap"><p class="dt-note">No vessel record ${esc(vid)}.</p></div>`; return; }
       const as = I.asByV[vid] || [];
       const evs = (v.ev || []).map(x => ({ x, e: ev(x[0]) })).sort((a, b) => ((a.e && a.e.start) || '9').localeCompare((b.e && b.e.start) || '9'));
-      box.innerHTML = `<div class="dt-wrap fl-detail"><div class="dt-head"><div class="dt-kind">Vessel</div><h2>${esc(v.n)}</h2>
-        <div>${sideBadge(v.sd)} ${v.t ? `<span class="badge">${esc(cap(v.t))}</span>` : ''} ${v.f ? `<span class="badge fl-fate">${esc(FATE[v.f] || cap(v.f))}</span>` : ''}</div></div>
-        ${kv([['Service', esc(v.sv || '')], ['Type as written', v.tr && v.tr !== v.t ? esc(cap(v.tr)) : ''], ['Guns', esc(v.g || '')], ['Tonnage', esc(v.tn || '')], ['Commander as named', esc(v.cm || '')],
-          ['Fate', v.f ? `${esc(FATE[v.f] || cap(v.f))}${v.fd ? ', ' + esc(fmt(v.fd)) : ''}` : ''], ['Sources', cite(v.src, 10)]])}
-        ${(v.al || []).length ? `<div class="dt-sec"><h3>Names</h3><ul class="dt-list">${v.al.map(a => `<li>${esc(a[0])} <span class="dt-d">${esc(cap(a[1]))}${a[2] || a[3] ? ', ' + esc(range(a[2], a[3])) : ''}</span> ${cite(a[4])}</li>`).join('')}</ul></div>` : ''}
-        ${(v.co || []).length ? `<div class="dt-sec"><h3>Commanders</h3><ul class="dt-list">${v.co.map(c => `<li><span data-fl-p="${esc(c[0])}">${esc(c[1])}</span>${c[2] ? ` <span class="dt-d">${esc(c[2])}</span>` : ''} <span class="dt-d">${esc(range(c[3], c[4]))}</span> ${cite(c[5])}</li>`).join('')}</ul></div>` : ''}
-        <div class="dt-sec"><h3>Squadron assignments <span class="dt-n">${as.length}</span></h3>${as.length ? `<ul class="dt-list">${as.map(a => `<li>${esc((I.n.sq[a[1]] || [a[1]])[0])} <span class="dt-d">${esc(range(a[2], a[3]))}</span> <q class="fl-q">${esc(a[6])}</q> ${cite(a[5])}</li>`).join('')}</ul>` : '<p class="dt-note">None recorded. Dyer rarely names a ship\'s squadron.</p>'}</div>
-        <div class="dt-sec"><h3>Events <span class="dt-n">${evs.length}</span></h3>${evs.length ? `<ul class="dt-tl">${evs.map(({ x, e }) => `<li${e && e.cls === 0 ? ' class="dt-cls0"' : ''}><span class="dt-d">${esc(e ? CW.util.range(e.start, e.end) : '')}</span>${evLink(x[0])}${x[2] ? ` <span class="fl-role">${esc(cap(x[2]))}</span>` : ''} ${cite(x[3])}</li>`).join('')}</ul>` : '<p class="dt-note">Not tied to a dated event.</p>'}</div></div>`;
+      const D = CW.detail, S = [];
+      S.push({ g: 'overview', title: 'Overview', html: kv([['Service', esc(v.sv || '')], ['Type as written', v.tr && v.tr !== v.t ? esc(cap(v.tr)) : ''], ['Guns', esc(v.g || '')], ['Tonnage', esc(v.tn || '')], ['Commander as named', esc(v.cm || '')],
+          ['Fate', v.f ? `${esc(FATE[v.f] || cap(v.f))}${v.fd ? ', ' + esc(fmt(v.fd)) : ''}` : '']]) });
+      if ((v.al || []).length) S.push({ g: 'overview', title: 'Names', n: v.al.length, html: `<ul class="dt-list">${v.al.map(a => `<li>${esc(a[0])} <span class="dt-d">${esc(cap(a[1]))}${a[2] || a[3] ? ', ' + esc(range(a[2], a[3])) : ''}</span> ${cite(a[4])}</li>`).join('')}</ul>` });
+      if (evs.length) S.push({ g: 'timeline', title: 'Events', n: evs.length, html: `<ol class="dt-tl">${evs.map(({ x, e }) => `<li${e && e.cls === 0 ? ' class="dt-cls0"' : ''}><span class="dt-d">${esc(e ? CW.util.range(e.start, e.end) : '')}</span>${evLink(x[0])}${x[2] ? ` <span class="fl-role">${esc(cap(x[2]))}</span>` : ''} ${cite(x[3])}</li>`).join('')}</ol>` });
+      const ge = evs.map(o => o.e).filter(e => e && e.lat != null);
+      if (ge.length && D.miniSvg) { const svg = D.miniSvg({ events: ge.map(e => [e.lon, e.lat, e.name, 0, e.cls === 0, e.id]), label: 'Events of ' + v.n }); if (svg) S.push({ g: 'map', title: 'Map', html: `<figure class="dt-map">${svg}<figcaption><span class="dt-note">Places of the events that name this vessel.</span></figcaption></figure>` }); }
+      if ((v.co || []).length) S.push({ g: 'command', title: 'Commanders', n: v.co.length, html: `<ul class="dt-list">${v.co.map(c => `<li><span data-fl-p="${esc(c[0])}">${esc(c[1])}</span>${c[2] ? ` <span class="dt-d">${esc(c[2])}</span>` : ''} <span class="dt-d">${esc(range(c[3], c[4]))}</span> ${cite(c[5])}</li>`).join('')}</ul>` });
+      S.push({ g: 'command', title: 'Squadron assignments', n: as.length, html: as.length ? `<ul class="dt-list">${as.map(a => `<li>${esc((I.n.sq[a[1]] || [a[1]])[0])} <span class="dt-d">${esc(range(a[2], a[3]))}</span> <q class="fl-q">${esc(a[6])}</q> ${cite(a[5])}</li>`).join('')}</ul>` : '<p class="dt-note">None recorded. Dyer rarely names a ship\'s squadron.</p>' });
+      S.push({ g: 'sources', title: 'Sources', html: `<p class="dt-src-l">Vessel record</p>${cite(v.src, 16)}` });
+      box.innerHTML = D.shell({ type: 'vessel', kind: 'Vessel' + (v.t ? ' · ' + esc(cap(v.t)) : ''), title: v.n, sub: esc(v.sv || ''),
+        badges: [sideBadge(v.sd), v.f ? `<span class="badge fl-fate">${esc(FATE[v.f] || cap(v.f))}</span>` : ''],
+        facts: [['Class', esc(cap(v.t || '') || '—')], ['Tonnage', esc(v.tn || '—')], ['Guns', esc(v.g || '—')], ['Squadron', as.length ? esc(String((I.n.sq[as[0][1]] || [as[0][1]])[0]).replace(/ Blockading Squadron$/, ' Blockading')) : '—'], ['Events', String(evs.length)]],
+        sections: S });
       linkPersons(box);
     }).catch(e => { box.innerHTML = `<div class="dt-wrap"><p class="dt-note">Could not load navy data (${esc(e.message)}).</p></div>`; });
   }, { override: true });
@@ -237,12 +274,16 @@
       const refs = o.refs.slice().sort((a, b) => ((ev(a[0]) || {}).start || '9').localeCompare((ev(b[0]) || {}).start || '9'));
       const node = I.c.node[id];
       const kinds = Object.entries(o.kinds).map(([k, n]) => `${KIND[k] || cap(k)}${Object.keys(o.kinds).length > 1 ? ` (${n})` : ''}`).join(', ');
-      box.innerHTML = `<div class="dt-wrap fl-detail"><div class="dt-head"><div class="dt-kind">Opponent · ${esc(kinds)}</div><h2>${id[0] === 'P' ? `<span data-fl-p="${esc(id)}">${esc(o.name)}</span>` : esc(o.name)}</h2>
-        <div class="dt-sub">Named in ${o.nEv} Union record${o.nEv === 1 ? '' : 's'}${o.d0 ? ', ' + esc(range(o.d0, o.d1)) : ''}</div></div>
-        <p class="fl-gap" role="note">Known only from how Union reports named it. Dates are those of the events, not of a command.${node ? ` Listed in the Confederate organization of OR vol. 1 (${esc(node[1])}).` : ''}</p>
-        <div class="dt-sec"><h3>Events <span class="dt-n">${refs.length}</span></h3><ul class="dt-tl">${refs.map(([eid, r]) => { const e = ev(eid);
+      const evHtml = `<ol class="dt-tl">${refs.map(([eid, r]) => { const e = ev(eid);
           return `<li${e && e.cls === 0 ? ' class="dt-cls0"' : ''}><span class="dt-d">${esc(e ? CW.util.range(e.start, e.end) : 'undated')}</span>${eid ? evLink(eid) : '<span class="dt-note">No event</span>'}
-          <div class="dt-note">As ${esc((KIND[r[0]] || cap(r[0])).toLowerCase())}: “${esc(r[1])}”${r[3] === 'ambiguous' ? ' <span class="badge">Ambiguous</span>' : ''}${r[6] ? ` · ${esc(r[6])} confidence` : ''} ${cite(r[8], 4)}</div></li>`; }).join('')}</ul></div></div>`;
+          <div class="dt-note">As ${esc((KIND[r[0]] || cap(r[0])).toLowerCase())}: “${esc(r[1])}”${r[3] === 'ambiguous' ? ' <span class="badge">Ambiguous</span>' : ''}${r[6] ? ` · ${esc(r[6])} confidence` : ''} ${cite(r[8], 4)}</div></li>`; }).join('')}</ol>`;
+      const ys = refs.map(([eid]) => (ev(eid) || {}).start).filter(Boolean).sort();
+      box.innerHTML = CW.detail.shell({ type: 'opponent', kind: 'Opponent · ' + esc(kinds), title: o.name,
+        sub: `Named in ${o.nEv} Union record${o.nEv === 1 ? '' : 's'}${o.d0 ? ', ' + esc(range(o.d0, o.d1)) : ''}`, badges: [sideBadge('CSA')],
+        facts: [['Kind', esc(kinds)], ['Records', String(o.nEv)], ['Years', ys.length ? esc(ys[0].slice(0, 4) + (ys.at(-1).slice(0, 4) !== ys[0].slice(0, 4) ? '–' + ys.at(-1).slice(2, 4) : '')) : '—']],
+        sections: [{ g: 'overview', title: 'Overview', html: `<p class="fl-gap" role="note">Known only from how Union reports named it. Dates are those of the events, not of a command.${node ? ` Listed in the Confederate organization of OR vol. 1 (${esc(node[1])}).` : ''}</p>` },
+          { g: 'timeline', title: 'Events', n: refs.length, html: evHtml }] });
+      if (id[0] === 'P') { const t = box.querySelector('.dt-title'); if (t) t.innerHTML = `<span data-fl-p="${esc(id)}">${esc(o.name)}</span>`; }
       linkPersons(box);
     }).catch(e => { box.innerHTML = `<div class="dt-wrap"><p class="dt-note">Could not load opponent data (${esc(e.message)}).</p></div>`; });
   });

@@ -39,6 +39,7 @@
   const M0 = 1861 * 12 + 3, M1 = 1865 * 12 + 5;           // 1861-04 .. 1865-06
   const mi = s => { if (!s) return null; const m = /^(\d{4})(?:-(\d\d))?/.exec(s); return m ? +m[1] * 12 + (m[2] ? +m[2] - 1 : 0) : null; };
   const pct = m => Math.max(0, Math.min(100, (m - M0) / (M1 - M0 + 1) * 100));
+  const nowMark = () => { let d = null; try { d = CW.map && CW.map.getDate && CW.map.getDate(); } catch (e) { } const m = mi(d); if (m == null || m < M0 || m > M1) return ''; const dd = d.length >= 10 ? (+d.slice(8, 10) - 1) / 31 : 0; return `<i class="ch-now" style="left:${pct(m + dd).toFixed(2)}%" title="Map date: ${esc(fmt(d))}"><b>${esc(fmt(d))}</b></i>`; };
   const axis = () => `<div class="ch-axis">${[1861, 1862, 1863, 1864, 1865].map(y => `<span style="left:${pct(y * 12).toFixed(2)}%">${y}</span>`).join('')}</div>`;
   const ROWS = [['Brigade', /brigade/], ['Division', /^division$/], ['Corps', /corps|wing/], ['Army / Dept.', /army|department|military_division|district|defenses|post|nation/]];
   const rowOf = ec => { for (let i = 0; i < ROWS.length; i++) if (ROWS[i][1].test(ec || '')) return i; return -1; };
@@ -64,7 +65,7 @@
     const rows = bands.map((row, i) => row.length ? `<div class="ch-row"><div class="ch-rl">${ROWS[i][0]}</div><div class="ch-track">${row.map(bar).join('')}</div></div>` : '').join('');
     if (!rows) return '';
     const list = ch.map(r => `<li><span class="dt-d">${esc(rng(r[0], r[1]))}</span> ${(r[2] || []).map(n => nm[n] ? L('formation', n, nm[n].n) : esc(n)).join(' <span class="dt-sep">›</span> ')} ${cite(r[3], 3)}</li>`);
-    return sec('Chain of command', `<div class="ch-strip">${axis()}${rows}</div><details class="dt-moreitems"><summary>Periods and sources (${list.length})</summary><ol class="dt-chainlist">${list.join('')}</ol></details>`, null, 'ch-sec');
+    return sec('Chain of command', `<div class="ch-strip">${axis()}${rows}<div class="ch-nowl">${nowMark()}</div></div><details class="dt-moreitems"><summary>Periods and sources (${list.length})</summary><ol class="dt-chainlist">${list.join('')}</ol></details>`, null, 'ch-sec');
   }
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const m2s = m => MON[m % 12] + ' ' + Math.floor(m / 12);
@@ -186,7 +187,7 @@
     const ranks = []; for (const [, , r] of rows) if (r[3] && (!ranks.length || ranks[ranks.length - 1][0] !== r[3])) ranks.push([r[3], r[4], r[7]]);
     const rk = ranks.length ? `<ol class="ch-ranks">${ranks.map(x => `<li><b>${esc(x[0])}</b>${x[1] ? ` <span class="dt-d">from ${esc(fmt(x[1]))}</span>` : ''} ${cite(x[2], 1)}</li>`).join('<li class="dt-sep" aria-hidden="true">›</li>')}</ol>` : '';
     const list = rows.map(([cid, f, r]) => `<li><span class="dt-d">${esc(rng(r[4], r[5]) || 'date unknown')}</span> ${L('formation', cid, f.n)}${r[2] ? ` <span class="dt-tag">${esc(r[2])}</span>` : ''}${r[3] ? ` <span class="dt-note">${esc(r[3])}</span>` : ''}${r[6] ? ' <span class="dt-tag" title="Dates inferred">inferred</span>' : ''}${r[8] ? ' <span class="dt-tag" title="Sources disagree">conflict</span>' : ''} ${cite(r[7], 2)}</li>`);
-    return sec('Commands held', (rk ? `<div class="ch-rk"><span class="dt-note">Rank as recorded</span>${rk}</div>` : '') + (bars ? `<div class="ch-strip ch-person">${axis()}${bars}</div>` : '') + `<details class="dt-moreitems"${bars ? '' : ' open'}><summary>All ${list.length} commands with sources</summary><ol class="dt-chainlist">${list.join('')}</ol></details>`, rows.length, 'ch-sec');
+    return sec('Commands held', (rk ? `<div class="ch-rk"><span class="dt-note">Rank as recorded</span>${rk}</div>` : '') + (bars ? `<div class="ch-strip ch-person">${axis()}${bars}<div class="ch-nowl">${nowMark()}</div></div>` : '') + `<details class="dt-moreitems"${bars ? '' : ' open'}><summary>All ${list.length} commands with sources</summary><ol class="dt-chainlist">${list.join('')}</ol></details>`, rows.length, 'ch-sec');
   }
 
   /* Formation pages (#formation/<C id>) are rendered by oob.js; this module only links to them. */
@@ -200,31 +201,20 @@
     const type = (wrap.className.match(/dt-(unit|event|campaign|person)\b/) || [])[1];
     if (!type || !last || last.type !== type) return;
     const id = last.id; wrap.dataset.ch = id;
-    const foot = wrap.querySelector(':scope > .dt-foot');
-    const slot = placeholder(); foot ? wrap.insertBefore(slot, foot) : wrap.appendChild(slot);
-    const put = (el, html) => { if (html && wrap.isConnected && wrap.dataset.ch === id) el.replaceWith(frag(html)); else el.remove(); };
+    const ok = () => wrap.isConnected && wrap.dataset.ch === id;
+    const add = (html, g, first) => { if (html && ok()) { if (CW.detail && CW.detail.addSection && wrap.querySelector(':scope > .dt-body')) CW.detail.addSection(wrap, html, g, first); else wrap.appendChild(frag(html)); } };
     try {
-      if (type === 'unit') {
-        const kv = wrap.querySelector(':scope > .dt-kv'); const s2 = placeholder(); if (kv) kv.after(s2); else wrap.insertBefore(s2, slot);
-        slot.remove(); put(s2, await unitChain(id));
-      } else if (type === 'event') {
+      if (type === 'unit') add(await unitChain(id), 'command', true);
+      else if (type === 'event') {
         const r = await eventStruct(id);
         const hd = wrap.querySelector(':scope > .dt-head');
-        if (r.crumb && hd && wrap.isConnected) hd.after(frag(r.crumb));
-        const cas = [...wrap.querySelectorAll(':scope > .dt-sec')].find(s => /Casualties/.test(s.querySelector('h3') ? s.querySelector('h3').textContent : ''));
-        if (cas) { cas.after(slot); }
-        put(slot, r.body);
-      } else if (type === 'campaign') {
-        const evs = [...wrap.querySelectorAll(':scope > .dt-sec')].find(s => /Events in order/.test(s.textContent.slice(0, 40)));
-        if (evs) wrap.insertBefore(slot, evs);
-        put(slot, await campaignStruct(id));
-      } else if (type === 'person') {
-        slot.innerHTML = '<p class="dt-load ch-wait">Loading commands…</p>';
-        put(slot, await personStruct(id));
-      }
-    } catch (e) { console.warn('[chain]', e); slot.remove(); }
+        if (r.crumb && hd && ok()) { const act = hd.querySelector('.dt-actions'); act ? hd.insertBefore(frag(r.crumb), act) : hd.appendChild(frag(r.crumb)); }
+        add(r.body, 'command');
+      } else if (type === 'campaign') add(await campaignStruct(id), 'command');
+      else if (type === 'person') { const h = await personStruct(id); if (h && ok()) { const old = wrap.querySelector('.dt-cmds'); if (old) old.remove(); } add(h, 'command', true); }
+    } catch (e) { console.warn('[chain]', e); }
   }
-  function scan(root) { root.querySelectorAll('.dt-wrap:not([data-ch])').forEach(w => { if (/dt-(unit|event|campaign|person)\b/.test(w.className)) enrich(w); }); }
+  function scan(root) { root.querySelectorAll('.dt-wrap:not([data-ch]):not(.dt-loading)').forEach(w => { if (/dt-(unit|event|campaign|person)\b/.test(w.className)) enrich(w); }); }
   function attach() {
     const d = document.getElementById('drawer'); if (!d) return false;
     new MutationObserver(() => scan(d)).observe(d, { childList: true, subtree: true });

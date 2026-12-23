@@ -96,7 +96,7 @@
         <input type="date" id="mt-date" min="${MIN}" max="${MAX}" aria-label="Pick a date">
         <select id="mt-mon" aria-label="Month">${MON.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select>
         <select id="mt-yr" aria-label="Year">${years.map(y => `<option>${y}</option>`).join('')}</select>
-        <label class="mt-chk"><input type="checkbox" id="mt-lbl"${showLabels ? ' checked' : ''}> battle names</label>
+        <label class="mt-chk"><input type="checkbox" id="mt-lbl"${showLabels ? ' checked' : ''}> Battle names</label>
         <span class="mt-metric">Strip: <select id="mt-metric" aria-label="Strip shows"><option value="loss">Union losses / week</option><option value="n">engagements / week</option></select></span>
       </div>
       <div class="mt-presets">${PRESETS.map((p, i) => `<button class="mt-pre" data-i="${i}" title="${U.fmt(p[1])}">${p[0]}</button>`).join('')}</div>
@@ -195,8 +195,8 @@
       const top = evs.slice(0, 5);
       wkEl.innerHTML = `<p class="mt-wk-h">${U.dateShort(ws)} – ${U.dateShort(we)}</p>` +
         (n ? `<p class="fs-s">${n} engagement${n > 1 ? 's' : ''} under way${loss ? `; ${loss.toLocaleString()} Union losses in those that began this week` : ''}.</p>` : '<p class="fs-s">No engagements recorded on the map this week.</p>') +
-        (top.length ? `<ol class="mt-top">${top.map(o => `<li>${U.link('event', o.e[0], o.e[1])} <span class="mt-mute">${U.range(o.e[3], o.e[4])}${o.loss ? ' · ' + o.loss.toLocaleString() + ' losses' : ''}</span> <span class="mt-cite" data-ev="${esc(o.e[0])}"></span></li>`).join('')}</ol>` : '') +
-        (cs.length ? `<p class="mt-sub">Campaigns active</p><ul class="mt-camps">${cs.slice(0, 12).map(i => { const c = camps[i]; const rec = (c[11] || []).find(j => events[j] && events[j][14] === 3); return `<li>${U.link('campaign', c[0], c[1])} <span class="mt-mute">${U.range(c[4], c[5])}</span> <span class="mt-cite"${rec != null ? ` data-ev="${esc(events[rec][0])}"` : ''}></span></li>`; }).join('')}${cs.length > 12 ? `<li class="mt-mute">and ${cs.length - 12} more</li>` : ''}</ul>` : '');
+        (top.length ? `<ol class="mt-top">${top.map(o => `<li><i class="mt-dot" style="--s:${(5 + 9 * Math.sqrt((o.loss || 0) / Math.max(1, top[0].loss || 1))).toFixed(1)}px" aria-hidden="true"></i>${U.link('event', o.e[0], o.e[1])} <span class="mt-mute">${U.range(o.e[3], o.e[4])}${o.loss ? ' · ' + o.loss.toLocaleString() + ' losses' : ''}</span> <span class="mt-cite" data-ev="${esc(o.e[0])}"></span></li>`).join('')}</ol>` : '') +
+        (cs.length ? `<p class="mt-sub">Campaigns active <span class="mt-n">${cs.length}</span></p><ul class="mt-camps">${cs.slice(0, 20).map(i => { const c = camps[i]; const rec = (c[11] || []).find(j => events[j] && events[j][14] === 3); return `<li>${U.link('campaign', c[0], c[1])} <span class="mt-mute">${U.range(c[4], c[5])}</span> <span class="mt-cite"${rec != null ? ` data-ev="${esc(events[rec][0])}"` : ''}></span></li>`; }).join('')}</ul>${Math.min(cs.length, 20) > 5 ? `<button type="button" class="mt-more" aria-expanded="false" data-l="+${Math.min(cs.length, 20) - 5} more">+${Math.min(cs.length, 20) - 5} more</button>` : ''}` : '');
       clearTimeout(citeTimer);
       citeTimer = setTimeout(loadCites, cw.map.isPlaying() ? 900 : 50);
     }
@@ -206,6 +206,94 @@
         cw.data.eventDetail(id).then(x => { if (x && x.src) { s.innerHTML = U.cite(x.src); s.title = s.textContent; } }).catch(() => {});
       }
     }
+
+
+    /* ---------------- (d) map chrome (spec §6): top bar, on-map legend card, rail card ---------------- */
+    const IC = {
+      cal: '<path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3"/>',
+      prev: '<path d="M10 3.5 5.5 8l4.5 4.5"/>', next: '<path d="M6 3.5 10.5 8 6 12.5"/>',
+      play: '<path d="M5 3.2v9.6L12.8 8z" fill="currentColor"/>', pause: '<path d="M5 3.5v9M11 3.5v9" stroke-width="2.2"/>',
+      filter: '<path d="M2 3.5h12M4.5 8h7M7 12.5h2"/>', legend: '<path d="M3 4h1M3 8h1M3 12h1M6.5 4H13M6.5 8H13M6.5 12H13"/>', help: '<circle cx="8" cy="8" r="6"/><path d="M6.3 6.2a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.4M8 11.3v.2"/>',
+      chev: '<path d="m4.5 6 3.5 3.5L11.5 6"/>', close: '<path d="m4 4 8 8M12 4l-8 8"/>'
+    };
+    const ic = (k, sz = 16) => `<svg class="mt-ic" viewBox="0 0 16 16" width="${sz}" height="${sz}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+    const vmap = document.getElementById('v-map');
+    const dhead = vmap && vmap.querySelector('.dhead'), ctl = dhead && dhead.querySelector('.ctl');
+    const playB = document.getElementById('play'), speed = document.getElementById('speed');
+    if (dhead && ctl && playB && !dhead.classList.contains('mt-bar')) {
+      dhead.classList.add('mt-bar');
+      // date + calendar picker
+      const bd = document.getElementById('date');
+      const calW = document.createElement('span'); calW.className = 'mt-calw';
+      calW.innerHTML = `<button type="button" class="btn btn-icon btn-quiet mt-cal" aria-label="Pick a date" title="Pick a date">${ic('cal', 18)}</button><input type="date" class="mt-cal-in" min="${MIN}" max="${MAX}" tabindex="-1" aria-hidden="true">`;
+      bd.after(calW);
+      const calIn = calW.querySelector('.mt-cal-in');
+      calW.querySelector('.mt-cal').onclick = () => { calIn.value = clampIso(cw.map.getDate()); try { calIn.showPicker(); } catch (e) { calIn.focus(); calIn.click(); } };
+      calIn.onchange = () => { if (calIn.value) { if (cw.map.isPlaying()) cw.map.pause(); go(calIn.value); } };
+      // transport
+      const tr = document.createElement('div'); tr.className = 'mt-transport btn-group';
+      tr.innerHTML = `<button type="button" class="btn btn-icon mt-step" data-d="-7" aria-label="Back one week" title="Back one week (←)">${ic('prev')}</button>`;
+      const nx = document.createElement('button'); nx.type = 'button'; nx.className = 'btn btn-icon mt-step'; nx.dataset.d = '7'; nx.setAttribute('aria-label', 'Forward one week'); nx.title = 'Forward one week (→)'; nx.innerHTML = ic('next');
+      ctl.prepend(tr); tr.appendChild(playB); tr.appendChild(nx);
+      playB.classList.add('mt-play', 'btn-primary');
+      playB.insertAdjacentHTML('afterbegin', `<span class="mt-pi" aria-hidden="true">${ic('play')}${ic('pause')}</span>`);
+      // app.js rewrites the button's text on play/pause: keep the icon by restoring it
+      const fixPlay = () => { if (!playB.querySelector('.mt-pi')) { const t = playB.textContent; playB.innerHTML = `<span class="mt-pi" aria-hidden="true">${ic('play')}${ic('pause')}</span><span class="mt-pl">${t}</span>`; } };
+      new MutationObserver(fixPlay).observe(playB, { childList: true });
+      const t0 = playB.lastChild; if (t0 && t0.nodeType === 3) { const sp = document.createElement('span'); sp.className = 'mt-pl'; sp.textContent = t0.nodeValue; t0.replaceWith(sp); }
+      tr.addEventListener('click', e => { const b = e.target.closest('.mt-step'); if (!b) return; if (cw.map.isPlaying()) cw.map.pause(); go(U.t2iso(Math.round(cw.map.getTime()) + +b.dataset.d)); });
+      // speed as a segmented control (the select stays for the router)
+      if (speed) {
+        const seg = document.createElement('div'); seg.className = 'seg-pill mt-speed'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Playback speed');
+        const LBL = { 1: '1d', 3: '3d', 7: '1w', 30: '1m' };
+        seg.innerHTML = [...speed.options].map(o => `<button type="button" data-v="${o.value}" title="${esc(o.textContent)}" aria-pressed="${o.value === speed.value}">${LBL[o.value] || esc(o.textContent)}</button>`).join('');
+        seg.onclick = e => { const b = e.target.closest('button'); if (!b) return; speed.value = b.dataset.v; speed.dispatchEvent(new Event('change', { bubbles: true })); syncSpeed(); };
+        const syncSpeed = () => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === speed.value));
+        speed.addEventListener('change', syncSpeed); speed.classList.add("mt-hidden"); speed.style.display = "none";
+        tr.after(seg);
+        cw.route && cw.route.on && cw.route.on('map', syncSpeed);
+      }
+      // filters: equal-width selects, a sheet on phones
+      const fl = document.createElement('div'); fl.className = 'mt-filters';
+      ['zoom', 'chap', 'campsel'].forEach(i => { const el = document.getElementById(i); if (el) { el.classList.add('mt-sel'); fl.appendChild(el); } });
+      const slot = ctl.querySelector('.cw-slot'); if (slot) fl.prepend(slot);
+      ctl.appendChild(fl);
+      const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'btn mt-fbtn'; fb.setAttribute('aria-expanded', 'false'); fb.innerHTML = `${ic('filter')}<span>Filters</span>`;
+      ctl.appendChild(fb);
+      fl.insertAdjacentHTML('afterbegin', `<div class="mt-fhead"><b>Map filters</b><button type="button" class="btn btn-icon btn-quiet mt-fx" aria-label="Close filters">${ic('close')}</button></div>`);
+      const fOpen = on => { fl.classList.toggle('on', on); fb.setAttribute('aria-expanded', on); document.body.classList.toggle('mt-sheet-on', on); };
+      fb.onclick = () => fOpen(!fl.classList.contains('on'));
+      fl.querySelector('.mt-fx').onclick = () => fOpen(false);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && fl.classList.contains('on')) fOpen(false); });
+    }
+    // on-map collapsible legend card
+    const mapbox = document.getElementById('mapbox');
+    if (mapbox && !mapbox.querySelector('.mt-legend')) {
+      const lg = document.createElement('section'); lg.className = 'mt-legend'; lg.setAttribute('aria-label', 'Map legend');
+      const open0 = localStorage.getItem('mt-legend') != null ? localStorage.getItem('mt-legend') === '1' : matchMedia('(min-width:1280px)').matches;
+      lg.innerHTML = `<div class="mt-lg-h"><button type="button" class="mt-lg-t" aria-expanded="${open0}">${ic('legend')}<span>Legend</span>${ic('chev')}</button><button type="button" class="mt-lg-help" aria-label="About this map" aria-expanded="false">${ic('help')}</button></div><div class="mt-lg-tip" hidden></div><div class="mt-lg-b"></div>`;
+      lg.classList.toggle('open', open0);
+      const body = lg.querySelector('.mt-lg-b'), tipEl = lg.querySelector('.mt-lg-tip');
+      const mapcol = mapbox.parentElement;
+      const keys = [...mapcol.querySelectorAll(':scope > .keys')];
+      const mv = document.getElementById('mvkey');
+      const notes = [...mapcol.querySelectorAll(':scope > p.note')];
+      keys.filter(k => k !== mv).forEach(k => body.appendChild(k));
+      const lblChk = panel.querySelector('.mt-chk'); if (lblChk) { const k = body.querySelector('.keys.mt') || body.lastElementChild; if (k) k.appendChild(lblChk); }
+      if (mv) body.appendChild(mv);
+      tipEl.innerHTML = notes.map(n => `<p>${n.innerHTML}</p>`).join('') + '<p>Battle labels appear after a battle ends; campaign areas are shaded while a campaign is under way.</p>';
+      notes.forEach(n => n.remove());
+      mapbox.appendChild(lg);
+      lg.querySelector('.mt-lg-t').onclick = e => { const on = !lg.classList.contains('open'); lg.classList.toggle('open', on); e.currentTarget.setAttribute('aria-expanded', on); localStorage.setItem('mt-legend', on ? '1' : '0'); };
+      const hb = lg.querySelector('.mt-lg-help'); hb.onclick = () => { const on = tipEl.hidden; tipEl.hidden = !on; hb.setAttribute('aria-expanded', on); };
+      // keep map clicks from passing through
+      ['pointerdown', 'wheel', 'dblclick'].forEach(t => lg.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+    }
+    // the redundant date/month/year row of the navigator gives way to the calendar in the top bar
+    panel.classList.add('mt-compact');
+    const pre = panel.querySelector('.mt-presets'); if (pre) { pre.insertAdjacentHTML('afterbegin', '<b class="mt-title">Famous dates</b>'); const met = panel.querySelector('.mt-metric'); if (met) pre.appendChild(met); }
+    // rail card: "+N more" for campaigns
+    wkEl.addEventListener('click', e => { const b = e.target.closest('.mt-more'); if (!b) return; const ul = b.previousElementSibling; const on = !ul.classList.contains('all'); ul.classList.toggle('all', on); b.textContent = on ? 'Show fewer' : b.dataset.l; b.setAttribute('aria-expanded', on); });
 
     /* ---------------- sync ---------------- */
     function sync(iso) {

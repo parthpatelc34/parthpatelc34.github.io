@@ -1,0 +1,165 @@
+/* nav.js: grouped top bar (Explore, Fighting, Armies, Navy, Insights, About), sub-tab row,
+   mobile menu sheet, "g then letter" shortcuts and per-route document titles.
+   The flat #tabs buttons stay in the DOM (router and modules rely on them) but are hidden;
+   this module drives them through CW.showTab. */
+(() => {
+  const CW = window.CW; if (!CW) return;
+  const $ = s => document.querySelector(s);
+  const GROUPS = [
+    { id: 'explore', label: 'Explore', items: [{ v: 'map', label: 'Map', k: 'm' }, { v: 'timeline', label: 'Timeline', k: 't' }] },
+    { id: 'fighting', label: 'Fighting', items: [{ v: 'events', label: 'Battles', k: 'b' }, { v: 'camps', label: 'Campaigns', k: 'c' }, { v: 'ops', label: 'Raids & expeditions', k: 'x' }, { v: 'moves', label: 'Movements', k: 'v' }] },
+    { id: 'armies', label: 'Armies', items: [{ v: 'units', label: 'Regiments', k: 'r' }, { v: 'oob', label: 'Order of battle', k: 'o' }, { v: 'cmds', label: 'Commands', k: 'd' }, { v: 'people', label: 'Commanders', k: 'p' }] },
+    { id: 'navy', label: 'Navy', items: [{ v: 'navy', label: 'Navy', k: 'n' }] },
+    { id: 'insights', label: 'Insights', items: [{ v: 'stats', label: 'Statistics', k: 's' }] },
+    { id: 'about', label: 'About', items: [{ v: 'data', label: 'Data & method', k: 'a' }] }
+  ];
+  const ITEM = {}; GROUPS.forEach(g => g.items.forEach(it => { ITEM[it.v] = { ...it, g }; }));
+  const TITLE = { home: '', map: 'Map', timeline: 'Timeline', events: 'Battles & engagements', camps: 'Campaigns', ops: 'Raids & expeditions', moves: 'Troop movements', units: 'Regiments', oob: 'Order of battle', cmds: 'Commands', people: 'Commanders', navy: 'Navy', stats: 'Statistics', data: 'Data & method' };
+  const SITE = 'Dyer’s Compendium · Every Union regiment, every fight';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const exists = v => !!document.getElementById('v-' + v);
+  const last = {}; // last-visited item per group
+  try { Object.assign(last, JSON.parse(sessionStorage.getItem('cw.navLast') || '{}')); } catch (e) {}
+
+  const top = $('#cw-top'), groupsEl = $('#cw-groups'), sub = $('#cw-sub'), menu = $('#cw-menu'), burger = $('#cw-burger');
+  if (!top || !groupsEl) return;
+
+  const groupTarget = g => { const l = last[g.id]; const it = g.items.find(x => x.v === l && exists(x.v)) || g.items.find(x => exists(x.v)); return it ? it.v : g.items[0].v; };
+  const go = v => { closeMenu(); if (CW.currentTab() === v && !$('#drawer.on')) return; CW.showTab(v); };
+
+  /* ---------- top group bar ---------- */
+  groupsEl.setAttribute('role', 'menubar');
+  groupsEl.innerHTML = GROUPS.map(g => `<a class="cw-g" role="menuitem" data-g="${g.id}" href="#${g.items[0].v}">${esc(g.label)}</a>`).join('');
+  groupsEl.addEventListener('click', e => {
+    const a = e.target.closest('a.cw-g'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); const g = GROUPS.find(x => x.id === a.dataset.g); go(groupTarget(g));
+  });
+  const roving = (el, sel) => el.addEventListener('keydown', e => {
+    const list = [...el.querySelectorAll(sel)], i = list.indexOf(document.activeElement); if (i < 0) return;
+    const d = { ArrowRight: 1, ArrowLeft: -1, Home: -1e9, End: 1e9 }[e.key]; if (d == null) return;
+    e.preventDefault(); e.stopPropagation();
+    const j = Math.abs(d) > 1 ? (d < 0 ? 0 : list.length - 1) : (i + d + list.length) % list.length; list[j].focus();
+  });
+  roving(groupsEl, 'a.cw-g');
+  sub.addEventListener('click', e => { const a = e.target.closest('a[data-v]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(a.dataset.v); });
+  roving(sub, 'a[data-v]');
+
+  /* ---------- mobile menu sheet ---------- */
+  const renderMenu = () => {
+    menu.innerHTML = `<div class="cw-menu-in" role="dialog" aria-modal="true" aria-label="Sections">
+      <a class="cw-menu-home" href="#home" data-v="home">Home</a>
+      ${GROUPS.map(g => `<div class="cw-menu-g"><div class="cw-menu-h">${esc(g.label)}</div>${g.items.filter(it => exists(it.v)).map(it => `<a href="#${it.v}" data-v="${it.v}">${esc(it.label)}</a>`).join('')}</div>`).join('')}
+    </div>`;
+    sync();
+  };
+  let menuOpen = false, menuReturn = null;
+  function openMenu() {
+    renderMenu(); menu.hidden = false; menuOpen = true; menuReturn = document.activeElement;
+    burger.setAttribute('aria-expanded', 'true'); burger.setAttribute('aria-label', 'Close menu');
+    document.body.classList.add('cw-menu-open');
+    requestAnimationFrame(() => { menu.classList.add('on'); const a = menu.querySelector('a.on') || menu.querySelector('a'); a && a.focus({ preventScroll: true }); });
+  }
+  function closeMenu() {
+    if (!menuOpen) return; menuOpen = false; menu.classList.remove('on');
+    burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu');
+    document.body.classList.remove('cw-menu-open');
+    setTimeout(() => { if (!menuOpen) menu.hidden = true; }, 220);
+    if (menuReturn && menu.contains(document.activeElement)) burger.focus({ preventScroll: true });
+  }
+  burger.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
+  menu.addEventListener('click', e => {
+    if (e.target === menu) { closeMenu(); return; }
+    const a = e.target.closest('a[data-v]'); if (!a) return; e.preventDefault(); go(a.dataset.v);
+  });
+  menu.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const list = [...menu.querySelectorAll('a')], i = list.indexOf(document.activeElement);
+      e.preventDefault(); list[(i + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length].focus();
+    }
+    if (e.key === 'Tab') { const list = [...menu.querySelectorAll('a')]; if (!list.length) return;
+      if (e.shiftKey && document.activeElement === list[0]) { e.preventDefault(); list[list.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === list[list.length - 1]) { e.preventDefault(); list[0].focus(); } }
+  });
+  matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
+
+  /* ---------- active state ---------- */
+  let subFor = null;
+  function sync() {
+    const v = CW.currentTab ? CW.currentTab() : 'map', it = ITEM[v], g = it && it.g;
+    if (it) { last[g.id] = v; try { sessionStorage.setItem('cw.navLast', JSON.stringify(last)); } catch (e) {} }
+    groupsEl.querySelectorAll('a.cw-g').forEach(a => {
+      const on = !!g && a.dataset.g === g.id; a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      const gg = GROUPS.find(x => x.id === a.dataset.g); a.href = '#' + groupTarget(gg);
+    });
+    const items = g ? g.items.filter(x => exists(x.v)) : [];
+    if (items.length > 1) {
+      if (subFor !== g.id) {
+        sub.innerHTML = `<div class="cw-sub-in" role="tablist" aria-label="${esc(g.label)}">${items.map(x => `<a role="tab" data-v="${x.v}" href="#${x.v}">${esc(x.label)}</a>`).join('')}<span class="cw-sub-ind" aria-hidden="true"></span></div>`;
+        subFor = g.id;
+      }
+      sub.hidden = false;
+      sub.querySelectorAll('a[data-v]').forEach(a => { const on = a.dataset.v === v; a.classList.toggle('on', on); a.setAttribute('aria-selected', on ? 'true' : 'false'); a.tabIndex = on ? 0 : -1; });
+      requestAnimationFrame(moveInd);
+    } else { sub.hidden = true; subFor = null; }
+    menu.querySelectorAll('a[data-v]').forEach(a => { const on = a.dataset.v === v; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.body.dataset.group = g ? g.id : (v === 'home' ? 'home' : '');
+    measure();
+  }
+  function moveInd() {
+    const ind = sub.querySelector('.cw-sub-ind'), a = sub.querySelector('a.on'); if (!ind) return;
+    if (!a) { ind.style.opacity = '0'; return; }
+    ind.style.opacity = '1'; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft}px)`;
+  }
+
+  /* header height drives sticky offsets (table heads, detail headers) */
+  let lastH = 0;
+  function measure() {
+    const h = Math.round(top.getBoundingClientRect().height);
+    if (h && h !== lastH) { lastH = h; document.documentElement.style.setProperty('--tabs-h', h + 'px'); document.documentElement.style.setProperty('--cw-top-h', h + 'px'); }
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); moveInd(); }).observe(top);
+
+  /* ---------- titles ---------- */
+  const DT = { unit: 'Regiment', event: 'Engagement', campaign: 'Campaign', camp: 'Campaign', loc: 'Place', person: 'Commander', cmd: 'Command', vessel: 'Vessel', naval: 'Naval action', formation: 'Formation' };
+  function title() {
+    let t = TITLE[CW.currentTab()] ?? '';
+    const cur = CW.route && CW.route.current ? CW.route.current() : null;
+    if (cur && cur.detail) {
+      const h = document.querySelector('#dbody h2, #panel h3, #panel h2');
+      const name = h && h.textContent.trim();
+      t = name ? name.slice(0, 80) : (DT[cur.detail.type] || 'Record');
+    }
+    document.title = t ? `${t} · Dyer’s Compendium` : SITE;
+  }
+  let titleT = 0; const queueTitle = () => { clearTimeout(titleT); titleT = setTimeout(title, 60); };
+
+  /* ---------- keyboard: g then a letter ---------- */
+  let gArmed = 0;
+  const typing = el => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return;
+    if (gArmed && performance.now() - gArmed < 1200) {
+      const k = e.key.toLowerCase(); gArmed = 0;
+      const it = k === 'h' ? { v: 'home' } : Object.values(ITEM).find(x => x.k === k);
+      if (it && exists(it.v)) { e.preventDefault(); e.stopImmediatePropagation(); go(it.v); }
+      return;
+    }
+    if (e.key === 'g' && !e.shiftKey) { gArmed = performance.now(); }
+  }, true);
+
+  /* registerTab adds tabs later (oob, stats): refresh links when #tabs changes */
+  new MutationObserver(() => { subFor = null; sync(); if (menuOpen) renderMenu(); }).observe($('#tabs'), { childList: true });
+  CW.on('tab', () => { sync(); queueTitle(); });
+  CW.on('route', () => { sync(); queueTitle(); });
+  CW.on('detail', queueTitle); CW.on('detailclose', queueTitle); CW.on('pick', queueTitle);
+  addEventListener('resize', () => requestAnimationFrame(moveInd), { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); moveInd(); });
+  /* compact search placeholder on narrow screens */
+  const mqS = matchMedia('(max-width: 767px)');
+  const ph = () => { const i = document.querySelector('.cw-top .srch-i'); if (!i) return; i.dataset.ph ??= i.placeholder; i.placeholder = mqS.matches ? 'Search' : i.dataset.ph; };
+  mqS.addEventListener('change', ph); CW.onReady(ph); setTimeout(ph, 0);
+  sync(); title();
+  CW.nav = { GROUPS, open: openMenu, close: closeMenu, sync };
+})();

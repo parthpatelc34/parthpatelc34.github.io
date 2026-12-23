@@ -290,8 +290,8 @@
     if (btnEl) { const ob = btnEl.querySelector && btnEl.querySelector('button'); btnEl.remove(); btnEl = null; document.querySelectorAll('#dbody .dt-actions > button:not([data-act])').forEach(x => x.remove()); }
     if (!d || d.type !== 'unit') return;
     const id = d.id;
-    const ICON = '<svg class="dt-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></svg>';
-    btnEl = cw.ui.add('drawer-top', `<div class="fw-dbtn"><button class="btn" title="Route, battles and camera, up to ${MAX} regiments">${ICON}Follow on the map${F.length ? ' (compare)' : ''}</button></div>`, { id: 'fw-dbtn' });
+    const ICON = (CW.detail && CW.detail.icon) ? CW.detail.icon('follow') : '';
+    btnEl = cw.ui.add('drawer-top', `<div class="fw-dbtn"><button type="button" class="btn btn-s btn-primary dt-btn" title="Route, battles and camera, up to ${MAX} regiments">${ICON}<span>${F.length ? 'Compare on map' : 'Follow on map'}</span></button></div>`, { id: 'fw-dbtn' });
     const b = btnEl.querySelector('button'); b.onclick = () => { cw.closeDetail(); add(id); };
     // place the action in the row with 'Copy link' below the title once the record has rendered
     const body = document.getElementById('dbody'), mine = btnEl;

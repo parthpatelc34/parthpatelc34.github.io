@@ -186,6 +186,7 @@
     let og = '';
     for (const side of ['Union', 'Confederate']) og += `<optgroup label="${side}">${opts.filter(o => o[2] === side).map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</optgroup>`;
     sel.insertAdjacentHTML('beforeend', og);
+    if (st.root === 'C9423adbe10' && !opts.some(o => o[0] === st.root) && opts.length) { const d = opts.find(o => /army of the potomac/i.test(o[1])) || opts.find(o => o[2] === 'Union') || opts[0]; st.root = d[0]; lastKey = ''; }
     sel.value = [...sel.options].some(o => o.value === st.root) ? st.root : '';
     sel.onchange = () => sel.value && setRoot(sel.value);
     const setDate = iso => {
@@ -236,24 +237,26 @@
   const more = (items, k) => items.length <= k ? items.join('') : items.slice(0, k).join('') + `<details class="dt-moreitems"><summary>${items.length - k} more</summary>${items.slice(k).join('')}</details>`;
 
   async function renderFormation(box, id) {
-    box.innerHTML = '<div class="dt-wrap"><p class="dt-load">Loading formation…</p></div>';
+    box.innerHTML = '<div class="dt-wrap dt-shell dt-loading"><p class="dt-load">Loading formation…</p></div>';
     const dr = document.getElementById('drawer'); if (dr) dr.classList.add('dt-wide');
     if (id[0] === 'U') { CW.openDetail('unit', id); return; }
     let f, node, o;
     try { [f, o] = await Promise.all([form(id), orgShard(id)]); node = o && o.nodes[id]; } catch (e) { }
     if (!f && !node) { box.innerHTML = `<div class="dt-wrap"><p class="dt-note">No formation record for ${esc(id)}.</p></div>`; return; }
     f = f || { n: node[3], sn: node[4], ec: IX.echelons[node[1]], sd: node[2], vf: node[5], vt: node[6], src: node[7], nm: o.names[id], par: (edgeIdx(o)[id] || []).map(e => [e[1], '', e[2], e[3], e[4], e[6], e[7]]), comp: o.edges.filter(e => e[1] === id).map(e => [e[0], (o.nodes[e[0]] || [])[3] || e[0], (o.nodes[e[0]] || [])[1], e[2], e[3], e[4], e[6], e[7]]) };
-    const side = f.sd === 'USA' ? '<span class="badge u">Union</span>' : f.sd ? '<span class="badge c">Confederate</span>' : '';
-    let h = `<div class="dt-wrap"><div class="dt-head"><div class="dt-kind">${esc((f.ec || 'formation').replace(/_/g, ' '))}</div><h2>${esc(f.n)}</h2><div class="dt-sub">${side} ${esc(rng(f.vf, f.vt))}${f.th ? ' · ' + esc(f.th) : ''} ${cite(f.src, 4)}</div></div>`;
-    h += `<div class="dt-actions"><a class="btn ctl-sm" href="#oob?root=${esc(id)}${f.vf ? '&date=' + esc(fk(f.vf)) + '-15' : ''}" onclick="event.preventDefault();CW.closeDetail();CW.route.go('#oob?root=${esc(id)}${f.vf && f.vf.length >= 7 ? `&date=${esc(fk(f.vf))}-15` : ''}')">Order of battle</a></div>`;
-    if (f.rep) h += `<p class="dt-note">Duplicate row of ${L(f.rep, 'another formation record')}.</p>`;
+    const S = []; const X = (g, title, html, n) => { if (html) S.push({ g, title, html, n }); };
+    const echelon = (f.ec || 'formation').replace(/_/g, ' ');
+    const oobHref = `#oob?root=${esc(id)}${f.vf && f.vf.length >= 7 ? '&date=' + esc(fk(f.vf)) + '-15' : ''}`;
+    const acts = [`<a class="btn btn-s btn-primary dt-btn" href="${oobHref}" onclick="event.preventDefault();CW.closeDetail();CW.route.go('${oobHref}')">${CW.detail.icon('tree')}<span>Order of battle</span></a>`];
+    let pre = '';
+    if (f.rep) pre += `<p class="dt-note">Duplicate row of ${L(f.rep, 'another formation record')}.</p>`;
     // names
     const nm = (f.nm || []).filter(r => r[0] !== f.n);
-    if (nm.length) h += sec('Names over time', `<ul class="dt-list">${nm.map(r => `<li>${esc(r[0])} ${r[1] ? `<span class="dt-tag">${esc(String(r[1]).replace(/_/g, ' '))}</span>` : ''} <span class="dt-note">${esc(rng(r[2], r[3]))}</span> ${cite(r[4], 2)}</li>`).join('')}</ul>`, nm.length);
+    if (nm.length) X('overview', 'Names over time', `<ul class="dt-list">${nm.map(r => `<li>${esc(r[0])} ${r[1] ? `<span class="dt-tag">${esc(String(r[1]).replace(/_/g, ' '))}</span>` : ''} <span class="dt-note">${esc(rng(r[2], r[3]))}</span> ${cite(r[4], 2)}</li>`).join('')}</ul>`, nm.length);
     // parents
     const par = (f.par || []).slice().sort((a, b) => (a[2] || '9').localeCompare(b[2] || '9'));
     if (par.length) {
-      h += sec('Parent chain over time', `<ul class="dt-chainlist oob-par">${par.map((r, i) => `<li><span class="dt-d">${esc(rng(r[2], r[3]) || 'undated')}</span> <span class="oob-pc" data-i="${i}">${L(r[0], r[1] || r[0])}</span>${r[5] ? ` <span class="dt-tag">${esc(r[5])}</span>` : ''} ${cite(r[6], 2)}</li>`).join('')}</ul>`, par.length);
+      X('command', 'Parent chain over time', `<ul class="dt-chainlist oob-par">${par.map((r, i) => `<li><span class="dt-d">${esc(rng(r[2], r[3]) || 'undated')}</span> <span class="oob-pc" data-i="${i}">${L(r[0], r[1] || r[0])}</span>${r[5] ? ` <span class="dt-tag">${esc(r[5])}</span>` : ''} ${cite(r[6], 2)}</li>`).join('')}</ul>`, par.length);
     }
     // composition timeline
     const comp = f.comp || [];
@@ -267,15 +270,15 @@
         const r = rs[0]; const nmS = (r[1] || '').endsWith(', ' + f.n) ? r[1].slice(0, -(f.n.length + 2)) : r[1];
         return `<div class="oob-tr"><div class="oob-tn" title="${esc(r[1])}">${L(r[0], nmS)}${r[6] ? ` <span class="dt-tag">${esc(r[6])}</span>` : ''}</div><div class="oob-tb">${bars}</div><div class="oob-tc">${cite(r[7], 1)}</div></div>`;
       });
-      h += sec('Composition over time', `<div class="oob-tl"><div class="oob-tr oob-ax"><div class="oob-tn"></div><div class="oob-tb">${ticks.join('')}</div><div class="oob-tc"></div></div>${more(rows, 60)}</div><p class="dt-note">Bars show when each unit or sub-formation was attached; hatched bars are undated Part I links.</p>`, byId.size);
+      X('command', 'Composition over time', `<div class="oob-tl"><div class="oob-tr oob-ax"><div class="oob-tn"></div><div class="oob-tb">${ticks.join('')}</div><div class="oob-tc"></div></div>${more(rows, 60)}</div><p class="dt-note">Bars show when each unit or sub-formation was attached; hatched bars are undated Part I links.</p>`, byId.size);
     }
     // commanders
     const cmd = f.cmd || [];
-    if (cmd.length) h += sec('Commanders', `<ol class="dt-tl">${cmd.map(r => `<li><span class="dt-d">${esc(rng(r[4], r[5]) || 'date unknown')}</span> ${r[0] ? CW.util.link('person', r[0], r[1]) : esc(r[1])}${r[3] ? ` <span class="dt-note">${esc(r[3])}</span>` : ''}${r[2] && r[2] !== 'commanding' ? ` <span class="dt-tag">${esc(r[2])}</span>` : ''}${r[6] ? ' <span class="dt-tag" title="Dates inferred from neighbouring entries">inferred</span>' : ''}${r[8] ? ' <span class="dt-tag" title="Sources disagree">conflict</span>' : ''} ${cite(r[7], 3)}</li>`).join('')}</ol>`, cmd.length);
+    if (cmd.length) X('command', 'Commanders', `<ol class="dt-tl">${cmd.map(r => `<li><span class="dt-d">${esc(rng(r[4], r[5]) || 'date unknown')}</span> ${r[0] ? CW.util.link('person', r[0], r[1]) : esc(r[1])}${r[3] ? ` <span class="dt-note">${esc(r[3])}</span>` : ''}${r[2] && r[2] !== 'commanding' ? ` <span class="dt-tag">${esc(r[2])}</span>` : ''}${r[6] ? ' <span class="dt-tag" title="Dates inferred from neighbouring entries">inferred</span>' : ''}${r[8] ? ' <span class="dt-tag" title="Sources disagree">conflict</span>' : ''} ${cite(r[7], 3)}</li>`).join('')}</ol>`, cmd.length);
     // lineage
     const lin = (rows, dir) => rows.map(r => `<li><span class="dt-d">${esc(r[2] ? CW.util.fmt(r[2]) : '')}</span> <span class="dt-tag">${esc(String(r[3] || '').replace(/_/g, ' '))}</span> ${dir} ${L(r[0], r[1] || r[4])}${r[5] && +r[5] ? ` <span class="dt-note">${esc(r[5])} unit${+r[5] === 1 ? '' : 's'}${r[6] && +r[6] < 1 ? ` · ${Math.round(r[6] * 100)}%` : ''}</span>` : ''} ${cite(r[7], 2)}</li>`);
     const lf = f.lf || [], lt = f.lt || [];
-    if (lf.length || lt.length) h += sec('Lineage', `<ul class="dt-list">${lin(lf, 'from').join('')}${more(lin(lt, 'into'), 20)}</ul>`, lf.length + lt.length);
+    if (lf.length || lt.length) X('timeline', 'Lineage', `<ul class="dt-list">${lin(lf, 'from').join('')}${more(lin(lt, 'into'), 20)}</ul>`, lf.length + lt.length);
     // battles of its units during membership
     const evs = new Map();
     for (const r of comp) {
@@ -291,10 +294,15 @@
     if (evs.size) {
       const list = [...evs.values()].sort((x, y) => (x.e.start || '').localeCompare(y.e.start || ''));
       const items = list.map(({ e, n }) => `<li class="${e.major ? 'dt-cls0' : ''}"><span class="dt-d">${esc(CW.util.fmt(e.start))}</span> ${CW.util.link('event', e.id, e.name)} <span class="dt-note">${n} of its unit${n === 1 ? '' : 's'}</span></li>`);
-      h += sec('Battles its units fought', `<ol class="dt-tl">${more(items, 40)}</ol><p class="dt-note">Engagements of the units above while they belonged to this formation, from their service records; each engagement's page carries its Dyer citation.</p>`, list.length);
+      X('timeline', 'Battles its units fought', `<ol class="dt-tl">${more(items, 40)}</ol><p class="dt-note">Engagements of the units above while they belonged to this formation, from their service records; each engagement's page carries its Dyer citation.</p>`, list.length);
     }
-    h += `<p class="dt-foot">Formation record ${cite(f.src, 12)}</p></div>`;
-    box.innerHTML = h;
+    const lastPar = par.length ? par[par.length - 1] : null;
+    const nKids = comp.length ? new Set(comp.map(r => r[0] || r[1])).size : 0;
+    S.unshift({ g: 'overview', title: 'Overview', html: pre + CW.detail.kv([['Echelon', esc(echelon)], ['Side', f.sd === 'USA' ? 'Union' : f.sd ? 'Confederate' : ''], ['Period', esc(rng(f.vf, f.vt))], ['Theater', esc(f.th || '')], ['Latest parent', lastPar ? L(lastPar[0], lastPar[1] || lastPar[0]) : '']]) });
+    box.innerHTML = CW.detail.shell({ type: 'formation', kind: esc(echelon.replace(/^./, c => c.toUpperCase())), title: f.n,
+      sub: [esc(rng(f.vf, f.vt)), esc(f.th || '')].filter(Boolean).join(' · '), badges: [CW.detail.sideBadge(f.sd)],
+      facts: [['Parent', lastPar ? esc(String(lastPar[1] || lastPar[0]).split(',')[0]) : '—', lastPar ? String(lastPar[1] || '') : ''], ['Sub-units', nKids ? nKids.toLocaleString() : '—'], ['Period', esc(f.vf ? (String(f.vf).slice(0, 4) + (f.vt && String(f.vt).slice(0, 4) !== String(f.vf).slice(0, 4) ? '–' + String(f.vt).slice(2, 4) : '')) : '—'), rng(f.vf, f.vt)], ['Commanders', cmd.length ? String(cmd.length) : '—'], evs.size ? ['Battles', evs.size.toLocaleString()] : null],
+      actions: acts, sections: S, src: f.src, srcLabel: 'Formation record' });
     // fill the full chain above each parent at that link's start month
     box.querySelectorAll('.oob-pc').forEach(async s => {
       const r = par[+s.dataset.i]; const M = fk(r[2] || f.vf); if (!M || !r[0]) return;
