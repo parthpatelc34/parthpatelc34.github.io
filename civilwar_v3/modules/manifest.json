@@ -1,5 +1,5 @@
 {
-  "version": "2",
+  "version": "5",
   "modules": [
     "table.js",
     "ds.css",
@@ -26,6 +26,9 @@
     "fleet.js",
     "oob.css",
     "oob.js",
-    "table.css"
+    "table.css",
+    "listpage.js",
+    "browse.css",
+    "browse.js"
   ]
 }

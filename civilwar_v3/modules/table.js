@@ -10,7 +10,7 @@
   const CW = window.CW;
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = n => (n == null || n === '' ? '' : Number(n).toLocaleString());
-  const VIRT = 500, OVER = 30, CHUNK = 10;
+  const VIRT = 500, OVER = 30, CHUNK = 10, SIZES = [25, 50, 100, 250, 0];
   const RH = { comfortable: 44, compact: 32, mobile: 62 };
   const mqMobile = matchMedia('(max-width: 639px)');
   const mqNarrow = matchMedia('(max-width: 1023px)');
@@ -36,7 +36,12 @@
     cols.forEach(c => { if (!c.value) c.value = r => r[c.key]; if (!c.render) c.render = c.align === 'num' ? r => nf(c.value(r)) || '' : r => esc(c.value(r)); });
     const primary = cols.find(c => c.primary) || cols.find(c => c.align === 'text') || cols[0];
     const compact = !!o.compact;
-    const st = { rows: o.rows || [], view: [], sort: [], q: '', fv: {}, loading: !!o.loading, active: -1, range: [-1, -1], mode: '' };
+    /* pagination: on by default for full tables (100 a page), opt-in for compact ones (pageSize:25). size 0 = show all */
+    const paged = o.paged != null ? !!o.paged : !compact;
+    let size0 = o.pageSize || (compact ? 25 : 100);
+    try { const zs = localStorage.getItem('cw-psize-' + id), z = +zs; if (zs != null && zs !== '' && paged && !compact && SIZES.includes(z)) size0 = z; } catch (e) {}
+    const st = { rows: o.rows || [], view: [], sort: [], q: '', fv: {}, loading: !!o.loading, active: -1, range: [-1, -1], mode: '', page: 1, size: paged ? size0 : 0 };
+    const urlPg = paged && o.url && !compact;
     const keyCache = new Map();
     el.classList.add('cwt-host');
     el.innerHTML = '';
@@ -49,7 +54,7 @@
     const fl = o.filters || [];
     const bar = document.createElement('div');
     bar.className = 'cwt-bar';
-    if (!compact || o.search) {
+    if (o.bar !== false && (!compact || o.search)) {
       bar.innerHTML =
         (o.search ? `<label class="cwt-search"><span class="sr-only">Search</span><svg class="cwt-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 4 4" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" data-t="${esc(id)}" placeholder="${esc(o.search.placeholder || 'Search…')}" autocomplete="off" spellcheck="false"></label>` : '') +
         (fl.length ? `<button type="button" class="cwt-fbtn" aria-expanded="false">${ICON.filter}<span>Filters</span><b class="cwt-fn" hidden></b></button><div class="cwt-filters" role="group" aria-label="Filters">${fl.map(f => `<label class="cwt-chip" data-f="${esc(f.key)}"><span class="cwt-chip-l">${esc(f.label)}</span><select ${f.id ? `id="${esc(f.id)}"` : ''} data-f="${esc(f.key)}" aria-label="${esc(f.label)}"><option value="">${esc(f.all || 'All')}</option></select></label>`).join('')}</div>` : '') +
@@ -66,6 +71,15 @@
     wrap.setAttribute('role', 'region');
     wrap.setAttribute('aria-label', o.label || (o.noun[1][0].toUpperCase() + o.noun[1].slice(1)));
     root.appendChild(wrap);
+    const az = document.createElement('nav');
+    az.className = 'cwt-az'; az.hidden = true; az.setAttribute('aria-label', 'Jump to letter');
+    if (paged) root.insertBefore(az, wrap);
+    const pgEl = document.createElement('nav');
+    pgEl.className = 'cwt-pager'; pgEl.hidden = true; pgEl.setAttribute('aria-label', 'Pages');
+    if (paged) root.appendChild(pgEl);
+    /* hidden select keeps the page in the URL (router: <selectId>=value) */
+    const pgSel = urlPg ? Object.assign(document.createElement('select'), { id: 'pg-' + id, hidden: true, tabIndex: -1, className: 'cwt-pgsel' }) : null;
+    if (pgSel) { pgSel.setAttribute('aria-hidden', 'true'); root.appendChild(pgSel); }
 
     const $ = s => root.querySelector(s);
     const inp = $('.cwt-search input'), sortSel = $('.cwt-sortsel'), fbtn = $('.cwt-fbtn'), fbox = $('.cwt-filters');
@@ -123,7 +137,7 @@
       });
     }
     function setSort(s, fromUrl) {
-      st.sort = s;
+      st.sort = s; st.page = 1;
       if (sortSel && !fromUrl) {
         const v = sortStr() === defSortStr ? '' : sortStr();
         if (v && ![...sortSel.options].some(op => op.value === v)) sortSel.add(new Option(v, v));
@@ -134,15 +148,15 @@
     const defSortStr = defSort.map(s => (s.d < 0 ? '-' : '') + s.k).join(',');
     if (sortSel) sortSel.addEventListener('change', ev => {
       if (ev.isTrusted === false && sortSel.value === (sortStr() === defSortStr ? '' : sortStr())) return;
-      const s = parseSort(sortSel.value); st.sort = s.length ? s : defSort.slice(); compute(); paint(true);
+      const s = parseSort(sortSel.value); st.sort = s.length ? s : defSort.slice(); st.page = 1; compute(); paint(true);
     });
 
     /* filtering */
     let tq = 0;
     function textOf(r) { if (r._cwts == null) r._cwts = (o.search && o.search.text ? o.search.text(r) : cols.map(c => c.value(r)).join(' ')).toLowerCase(); return r._cwts; }
-    if (inp) inp.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(() => { st.q = inp.value.trim().toLowerCase(); compute(); paint(true); }, 120); });
+    if (inp) inp.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(() => { const q = inp.value.trim().toLowerCase(); if (q !== st.q) st.page = 1; st.q = q; compute(); paint(true); }, 120); });
     if (inp) inp.addEventListener('keydown', ev => { if (ev.key === 'ArrowDown' && st.view.length) { ev.preventDefault(); wrap.focus(); setActive(0); } });
-    sels.forEach(s => s.addEventListener('change', () => { st.fv[s.dataset.f] = s.value; s.closest('.cwt-chip').classList.toggle('is-on', !!s.value); compute(); paint(true); }));
+    sels.forEach(s => s.addEventListener('change', () => { if ((st.fv[s.dataset.f] || '') !== s.value) st.page = 1; st.fv[s.dataset.f] = s.value; s.closest('.cwt-chip').classList.toggle('is-on', !!s.value); compute(); paint(true); }));
     if (fbtn) {
       fbtn.addEventListener('click', ev => { ev.stopPropagation(); const on = !root.classList.contains('cwt-fopen'); root.classList.toggle('cwt-fopen', on); fbtn.setAttribute('aria-expanded', on); if (on) { const f = fbox.querySelector('select'); f && f.focus(); } });
       document.addEventListener('click', ev => { if (root.classList.contains('cwt-fopen') && !fbox.contains(ev.target)) { root.classList.remove('cwt-fopen'); fbtn.setAttribute('aria-expanded', 'false'); } });
@@ -152,7 +166,7 @@
     function clearAll() {
       if (inp && inp.value) { inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); }
       sels.forEach(s => { if (s.value) { s.value = ''; s.dispatchEvent(new Event('change', { bubbles: true })); } });
-      st.q = ''; st.fv = {}; compute(); paint(true);
+      st.q = ''; st.fv = {}; st.page = 1; compute(); paint(true);
     }
     function compute() {
       const qs = st.q.split(/\s+/).filter(Boolean), af = activeFilters(), rows = st.rows;
@@ -204,7 +218,8 @@
       const c = $('.cwt-count'); if (!c) return;
       if (st.loading) { c.textContent = 'Loading…'; return; }
       const n = st.view.length, t = st.rows.length, af = activeFilters().length + (st.q ? 1 : 0), noun = (t === 1 ? o.noun[0] : o.noun[1]);
-      c.innerHTML = (n === t ? `<b>${nf(t)}</b> ${esc(noun)}` : `<b>${nf(n)}</b> of ${nf(t)} ${esc(noun)}`) + (af ? ` <i>·</i> ${af} filter${af > 1 ? 's' : ''} <i>·</i> <button type="button" class="cwt-clear">Clear</button>` : '');
+      const [a, b] = pageSpan(), part = st.size && n > st.size ? `${nf(a + 1)}–${nf(b)} of ` : '';
+      c.innerHTML = (n === t ? `${part}<b>${nf(t)}</b> ${esc(noun)}` : `${part}<b>${nf(n)}</b>${part ? '' : ` of ${nf(t)}`} ${esc(n === 1 ? o.noun[0] : o.noun[1])}${part ? ` <span class="cwt-of">(of ${nf(t)})</span>` : ''}`) + (af ? ` <i>·</i> ${af} filter${af > 1 ? 's' : ''} <i>·</i> <button type="button" class="cwt-clear">Clear</button>` : '');
       const fn = $('.cwt-fn'); if (fn) { const k = activeFilters().length; fn.hidden = !k; fn.textContent = k; }
     }
     function rowH() { return RH[st.mode] || 44; }
@@ -218,16 +233,68 @@
         tbody.innerHTML = `<tr class="cwt-empty"><td colspan="${st.mode === 'mobile' ? 1 : vis().length}"><p>${esc(st.rows.length ? o.empty : (o.emptyAll || 'No records.'))}</p>${st.rows.length && (st.q || activeFilters().length) ? '<button type="button" class="cwt-clear btn">Clear filters</button>' : ''}</td></tr>`;
         return;
       }
-      root.classList.toggle('cwt-virtual', st.view.length > VIRT);
-      if (st.view.length <= VIRT) {
+      pager();
+      root.classList.toggle('cwt-virtual', !st.size && st.view.length > VIRT);
+      if (st.size || st.view.length <= VIRT) {
         const f = st.mode === 'mobile' ? liHtml : rowHtml; let h = '';
-        for (let i = 0; i < st.view.length; i++) h += f(i);
-        tbody.innerHTML = h; st.range = [0, st.view.length];
+        const [a, b] = pageSpan();
+        for (let i = a; i < b; i++) h += f(i);
+        tbody.innerHTML = h; st.range = [a, b];
         if (o.onPaint) o.onPaint(tbody);
       } else windowRows(true);
     }
+    /* ---- pagination ---- */
+    const pages = () => st.size ? Math.max(1, Math.ceil(st.view.length / st.size)) : 1;
+    function pageSpan() {
+      if (!st.size) return [0, st.view.length];
+      st.page = Math.max(1, Math.min(pages(), st.page || 1));
+      const a = (st.page - 1) * st.size; return [a, Math.min(st.view.length, a + st.size)];
+    }
+    const alphaCol = () => { const k = st.sort[0]; if (!k || st.sort.length > 1) return null; const c = cols.find(x => x.key === k.k); return c && (c.alpha || (o.alpha ? o.alpha === c.key : c === primary && c.align === 'text')) ? c : null; };
+    const letterOf = v => { const ch = String(v == null ? '' : v).replace(/^[^A-Za-z0-9]+/, '').charAt(0).toUpperCase(); return /[A-Z]/.test(ch) ? ch : '#'; };
+    function pager() {
+      if (!paged) return;
+      const n = st.view.length, P = pages();
+      if (pgSel) { const want = st.page > 1 ? String(st.page) : ''; if (pgSel.options.length !== P) pgSel.innerHTML = '<option value=""></option>' + Array.from({ length: P - 1 }, (_, i) => `<option>${i + 2}</option>`).join(''); pgSel.value = want; }
+      pgEl.hidden = !n || (P === 1 && (compact || (st.size !== 0 && n <= 25)));
+      if (!pgEl.hidden) pgEl.innerHTML = CW.table.pagerHtml({ page: st.page, pages: P, total: n, size: st.size, sizes: compact ? null : SIZES, noun: o.noun });
+      /* A–Z jump on name sorts */
+      const ac = !compact && n > (st.size || 1e9) ? alphaCol() : null;
+      az.hidden = !ac;
+      if (ac) {
+        const first = {}, desc = st.sort[0].d < 0;
+        for (let i = 0; i < n; i++) { const L = letterOf(ac.value(st.rows[st.view[i]])); if (!(L in first)) first[L] = i; }
+        st.alpha = first;
+        const letters = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'], cur = letterOf(ac.value(st.rows[st.view[pageSpan()[0]]]));
+        az.innerHTML = `<span class="cwt-az-l">Jump to</span>` + (desc ? letters.slice().reverse() : letters).map(L => L in first ? `<button type="button" data-l="${L}"${L === cur ? ' aria-current="true"' : ''} title="${L === '#' ? 'Numbers and other' : L}">${L}</button>` : `<span aria-hidden="true">${L}</span>`).join('');
+      }
+    }
+    function goPage(p, opts = {}) {
+      const P = pages(); p = Math.max(1, Math.min(P, p));
+      if (p === st.page && !opts.force) return;
+      st.page = p; st.active = -1; paint(true);
+      if (pgSel && !opts.fromUrl && CW.route && CW.route.set) CW.route.set({ [pgSel.id]: p > 1 ? p : null }, { push: true });
+      if (!opts.keep) { const top = parseFloat(getComputedStyle(root).getPropertyValue('--cwt-top')) || 0, b = root.getBoundingClientRect(); if (compact) { if (b.top < 0) root.scrollIntoView({ block: 'start' }); } else if (b.top < top) scrollBy({ top: b.top - top - 8 }); }
+    }
+    function setSize(z) {
+      st.size = z; st.page = 1;
+      try { localStorage.setItem('cw-psize-' + id, String(z)); } catch (e) {}
+      paint(true);
+      if (pgSel && CW.route && CW.route.set) CW.route.set({ [pgSel.id]: null }, { push: false });
+    }
+    if (paged) {
+      pgEl.addEventListener('click', ev => { const b = ev.target.closest('button[data-p]'); if (b && !b.disabled) goPage(+b.dataset.p); });
+      pgEl.addEventListener('change', ev => { if (ev.target.matches('.cwt-psize')) setSize(+ev.target.value); });
+      az.addEventListener('click', ev => {
+        const b = ev.target.closest('button[data-l]'); if (!b || !st.alpha) return;
+        const i = st.alpha[b.dataset.l]; if (i == null) return;
+        goPage(Math.floor(i / (st.size || 1e9)) + 1, { force: true });
+        setTimeout(() => { setActive(i); }, 0);
+      });
+    }
+    if (pgSel) pgSel.addEventListener('change', () => { const p = +pgSel.value || 1; if (p !== st.page) goPage(p, { fromUrl: true, keep: true }); });
     function windowRows(force) {
-      if (!tbody || st.view.length <= VIRT) return;
+      if (!tbody || st.size || st.view.length <= VIRT) return;
       const rh = rowH(), n = st.view.length;
       const r = tbody.getBoundingClientRect(), vh = innerHeight || 800;
       let first = Math.floor(Math.max(0, -r.top) / rh);
@@ -245,7 +312,7 @@
     }
     let rafS = 0;
     const hiddenView = () => { const v = root.closest('.view'); return v && !v.classList.contains('on'); };
-    const onScroll = () => { if (rafS || st.view.length <= VIRT || hiddenView()) return; rafS = requestAnimationFrame(() => { rafS = 0; windowRows(false); }); };
+    const onScroll = () => { if (rafS || st.size || st.view.length <= VIRT || hiddenView()) return; rafS = requestAnimationFrame(() => { rafS = 0; windowRows(false); }); };
 
     /* interaction */
     wrap.addEventListener('click', ev => {
@@ -278,7 +345,9 @@
       else { const a = wrap.querySelector(`tr[data-vi="${vi}"] a`); a && a.click(); }
     }
     function setActive(vi) {
-      vi = Math.max(0, Math.min(st.view.length - 1, vi)); st.active = vi;
+      vi = Math.max(0, Math.min(st.view.length - 1, vi));
+      if (st.size) { const p = Math.floor(vi / st.size) + 1; if (p !== st.page) { goPage(p, { keep: true }); } }
+      st.active = vi;
       wrap.querySelectorAll('tr.is-active').forEach(t => t.classList.remove('is-active'));
       const rh = rowH();
       let tr = wrap.querySelector(`tr[data-vi="${vi}"]`);
@@ -313,7 +382,8 @@
       refresh() { compute(); paint(true); return api; },
       relayout() { if (mode() !== st.mode) paint(true); else windowRows(true); return api; },
       get rows() { return st.rows; }, get view() { return st.view.map(i => st.rows[i]); },
-      get state() { return { q: st.q, filters: Object.assign({}, st.fv), sort: sortStr(), density: mode(), count: st.view.length, total: st.rows.length }; },
+      get state() { return { q: st.q, filters: Object.assign({}, st.fv), sort: sortStr(), density: mode(), count: st.view.length, total: st.rows.length, page: st.page, pages: pages(), pageSize: st.size }; },
+      page(p) { goPage(p, { keep: true }); return api; },
       clear: clearAll,
       destroy() { all.delete(api); root.remove(); },
       _scroll: onScroll, _dens() { if (!compact) paint(true); }
@@ -345,6 +415,40 @@
   /* helpers for callers */
   const counts = (rows, f, label) => { const m = new Map(); rows.forEach(r => { const k = f(r); if (k != null && k !== '') m.set(k, (m.get(k) || 0) + 1); }); return [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => [k, label ? label(k) : k, n]); };
 
-  CW.table = { mount, setDensity, get density() { return DENS; }, counts, all: () => [...all] };
+  /* pager markup, shared with the data browser: {page, pages, total, size, sizes, noun, offset} */
+  function pagerHtml(p) {
+    const P = p.pages, c = p.page, z = p.size, n = p.total;
+    const a = z ? (c - 1) * z + 1 : 1, b = z ? Math.min(n, c * z) : n;
+    const nums = [];
+    const win = new Set([1, P, c - 2, c - 1, c, c + 1, c + 2]);
+    if (c <= 4) [2, 3, 4, 5].forEach(x => win.add(x));
+    if (c >= P - 3) [P - 4, P - 3, P - 2, P - 1].forEach(x => win.add(x));
+    let last = 0;
+    [...win].filter(x => x >= 1 && x <= P).sort((x, y) => x - y).forEach(x => { if (x - last > 1) nums.push('<span class="cwt-pg-gap" aria-hidden="true">…</span>'); nums.push(`<button type="button" class="cwt-pg-n" data-p="${x}"${x === c ? ' aria-current="page"' : ''} aria-label="Page ${x}">${nf(x)}</button>`); last = x; });
+    const B = (pg, lab, txt, dis) => `<button type="button" class="cwt-pg-b" data-p="${pg}" aria-label="${lab}" title="${lab}"${dis ? ' disabled' : ''}>${txt}</button>`;
+    const noun = p.noun ? ' ' + esc(n === 1 ? p.noun[0] : p.noun[1]) : '';
+    return `<span class="cwt-pg-info" aria-live="polite">Showing <b>${nf(a)}–${nf(b)}</b> of ${nf(n)}${noun}</span>` +
+      (P > 1 ? `<span class="cwt-pg-ctl">${B(1, 'First page', '«', c === 1)}${B(c - 1, 'Previous page', '‹<span class="cwt-pg-t"> Prev</span>', c === 1)}<span class="cwt-pg-nums">${nums.join('')}</span><span class="cwt-pg-of">Page ${nf(c)} of ${nf(P)}</span>${B(c + 1, 'Next page', '<span class="cwt-pg-t">Next </span>›', c === P)}${B(P, 'Last page', '»', c === P)}</span>` : '') +
+      (p.sizes ? `<label class="cwt-pg-size"><span>Per page</span><select class="cwt-psize" aria-label="Rows per page">${p.sizes.map(s => `<option value="${s}"${s === z ? ' selected' : ''}>${s ? s : 'All'}</option>`).join('')}</select></label>` : '');
+  }
+
+  /* readable labels for raw slugs: west_virginia → West Virginia, md:mississippi → Military Division of the Mississippi */
+  const SMALL = new Set(['of', 'the', 'and', 'to', 'in', 'on', 'at', 'a']);
+  const title = s => String(s).split(/\s+/).filter(Boolean).map((w, i) => i && SMALL.has(w) ? w : w === 'st' ? 'St.' : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  function label(s) { if (s == null || s === '') return ''; s = String(s); return /[A-Z]/.test(s) ? s.replace(/_/g, ' ') : title(s.replace(/_/g, ' ')); }
+  let stSlugs = null;
+  function theater(s) {
+    if (s == null || s === '') return '';
+    s = String(s).trim();
+    if (/[A-Z]/.test(s)) return s.replace(/_/g, ' ');
+    if (/^md:/.test(s)) return 'Military Division of the ' + title(s.slice(3).replace(/_/g, ' '));
+    if (!stSlugs) { stSlugs = new Set(); const S = (CW.util && CW.util.states) || {}; Object.values(S).forEach(n => stSlugs.add(String(n).toLowerCase().replace(/\s+/g, '_'))); }
+    const parts = s.split(/\s+/);
+    if (parts.length > 1 && parts.every(p => stSlugs.has(p))) return parts.map(p => title(p.replace(/_/g, ' '))).join(' & ');
+    return title(s.replace(/_/g, ' '));
+  }
+  if (CW.util) { CW.util.label = label; CW.util.theater = theater; }
+
+  CW.table = { mount, setDensity, get density() { return DENS; }, counts, all: () => [...all], pagerHtml };
   if (CW._tq) CW._tq.splice(0).forEach(f => { try { f(CW.table); } catch (e) { console.error('table', e); } });
 })();

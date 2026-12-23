@@ -298,9 +298,9 @@
     }
     const lastPar = par.length ? par[par.length - 1] : null;
     const nKids = comp.length ? new Set(comp.map(r => r[0] || r[1])).size : 0;
-    S.unshift({ g: 'overview', title: 'Overview', html: pre + CW.detail.kv([['Echelon', esc(echelon)], ['Side', f.sd === 'USA' ? 'Union' : f.sd ? 'Confederate' : ''], ['Period', esc(rng(f.vf, f.vt))], ['Theater', esc(f.th || '')], ['Latest parent', lastPar ? L(lastPar[0], lastPar[1] || lastPar[0]) : '']]) });
+    S.unshift({ g: 'overview', title: 'Overview', html: pre + CW.detail.kv([['Echelon', esc(echelon)], ['Side', f.sd === 'USA' ? 'Union' : f.sd ? 'Confederate' : ''], ['Period', esc(rng(f.vf, f.vt))], ['Theater', esc(CW.util.theater(f.th))], ['Latest parent', lastPar ? L(lastPar[0], lastPar[1] || lastPar[0]) : '']]) });
     box.innerHTML = CW.detail.shell({ type: 'formation', kind: esc(echelon.replace(/^./, c => c.toUpperCase())), title: f.n,
-      sub: [esc(rng(f.vf, f.vt)), esc(f.th || '')].filter(Boolean).join(' · '), badges: [CW.detail.sideBadge(f.sd)],
+      sub: [esc(rng(f.vf, f.vt)), esc(CW.util.theater(f.th))].filter(Boolean).join(' · '), badges: [CW.detail.sideBadge(f.sd)],
       facts: [['Parent', lastPar ? esc(String(lastPar[1] || lastPar[0]).split(',')[0]) : '—', lastPar ? String(lastPar[1] || '') : ''], ['Sub-units', nKids ? nKids.toLocaleString() : '—'], ['Period', esc(f.vf ? (String(f.vf).slice(0, 4) + (f.vt && String(f.vt).slice(0, 4) !== String(f.vf).slice(0, 4) ? '–' + String(f.vt).slice(2, 4) : '')) : '—'), rng(f.vf, f.vt)], ['Commanders', cmd.length ? String(cmd.length) : '—'], evs.size ? ['Battles', evs.size.toLocaleString()] : null],
       actions: acts, sections: S, src: f.src, srcLabel: 'Formation record' });
     // fill the full chain above each parent at that link's start month

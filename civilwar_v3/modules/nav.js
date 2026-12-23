@@ -10,11 +10,12 @@
     { id: 'fighting', label: 'Fighting', items: [{ v: 'events', label: 'Battles', k: 'b' }, { v: 'camps', label: 'Campaigns', k: 'c' }, { v: 'ops', label: 'Raids & expeditions', k: 'x' }, { v: 'moves', label: 'Movements', k: 'v' }] },
     { id: 'armies', label: 'Armies', items: [{ v: 'units', label: 'Regiments', k: 'r' }, { v: 'oob', label: 'Order of battle', k: 'o' }, { v: 'cmds', label: 'Commands', k: 'd' }, { v: 'people', label: 'Commanders', k: 'p' }] },
     { id: 'navy', label: 'Navy', items: [{ v: 'navy', label: 'Navy', k: 'n' }] },
+    { id: 'browse', label: 'Browse', items: [{ v: 'browse', label: 'Browse all data', k: 'l' }] },
     { id: 'insights', label: 'Insights', items: [{ v: 'stats', label: 'Statistics', k: 's' }] },
     { id: 'about', label: 'About', items: [{ v: 'data', label: 'Data & method', k: 'a' }] }
   ];
   const ITEM = {}; GROUPS.forEach(g => g.items.forEach(it => { ITEM[it.v] = { ...it, g }; }));
-  const TITLE = { home: '', map: 'Map', timeline: 'Timeline', events: 'Battles & engagements', camps: 'Campaigns', ops: 'Raids & expeditions', moves: 'Troop movements', units: 'Regiments', oob: 'Order of battle', cmds: 'Commands', people: 'Commanders', navy: 'Navy', stats: 'Statistics', data: 'Data & method' };
+  const TITLE = { home: '', map: 'Map', timeline: 'Timeline', events: 'Battles & engagements', camps: 'Campaigns', ops: 'Raids & expeditions', moves: 'Troop movements', units: 'Regiments', oob: 'Order of battle', cmds: 'Commands', people: 'Commanders', navy: 'Navy', stats: 'Statistics', browse: 'Browse all data', data: 'Data & method' };
   const SITE = 'Dyer’s Compendium · Every Union regiment, every fight';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const exists = v => !!document.getElementById('v-' + v);

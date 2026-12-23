@@ -119,7 +119,7 @@
       value: c.v ? c.v : c.n ? r => { const v = parseFloat(strip(c.f(r)).replace(/,/g, '')); return isNaN(v) ? null : v; } : r => strip(c.f(r)),
       render: r => c.f(r), text: c.h === 'Source' ? () => '' : null
     }));
-    if (cw.table) cw.table.mount(box, { id: 'st-drill', compact: true, url: false, rows, columns, noun: ['record', 'records'],
+    if (cw.table) cw.table.mount(box, { id: 'st-drill', compact: true, url: false, paged: true, pageSize: 25, rows, columns, noun: ['record', 'records'],
       search: rows.length > 15 ? { placeholder: 'Filter this list…', text: r => cols.map(c => strip(c.f(r))).join(' ') } : null,
       onPaint: fillEventCites });
     else box.innerHTML = `<p class="st-sub">${nf(rows.length)} records</p>`;
