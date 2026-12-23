@@ -2163,7 +2163,7 @@ E96f977c5b2,Ed13c4fd3a1,same event as 'Well's Demonstration from Harper's Ferry'
 Ea36d8cdb6a,E00fb451940,"same event as 'Skirmish White's Bridge, Va.' (1864-05-08)"
 E2c6022096d,Ec7aceaf029,"same event as 'Operations in Arkansas, Ark.' (1865-01-01)"
 Edd9da39736,Ea02d65c6a5,"same event as 'Skirmish in Loudon County, Va.' (1864-11-18)"
-Efc601848c5,E41a22399fb,same event as 'Battle of the Hatchie or Metamora' (1862-10-05)
+Efc601848c5,Efd04c1d680,"Battle of Hatchie River, Metamora (Oct 5 1862, Part III) = Engagement of Metamora/Hatchie or Davis Bridge; same units (25th Ind, 53rd Ill, 7th Ohio Bty); DYER2 p822"
 E48e3426b8e,E41a22399fb,same event as 'Battle of the Hatchie or Metamora' (1862-10-05)
 E1017215126,E8f97e825df,same event as 'Pursuit to Ruckersville' (1862-10-05)
 E1a3753e039,E8d39eb06f1,same event as 'Reconnaissance to Franklin on the Blackwater' (1862-10-03)
@@ -8569,7 +8569,7 @@ E07c86a7a40,E2b4b9f56ad,DYER3:p849 Fair Oaks May 31-June 1 in 1862 Peninsula nar
 E4cf7903627,E220bacf890,DYER3:p1953 New Berne (March 14) got next item's 'February 14'
 E59ea5dc887,E6efa55a65e,same battle (Antietam)
 E4ad58594e9,E6efa55a65e,DYER2:p291 Sharpsburg battle Sept 16-17 1862 = Antietam
-E55ec250cea,Eaa0700204a,same battle (Crampton's Pass)
+E55ec250cea,Ea0527a169c,Crampton's Pass Sept 14 1862 (p1018) is part of South Mountain; master already holds Crampton's variants
 E12feb6a977,E4e61ab91ee,"Smith's Expedition to Oxford (Dyer typo 'October 1-30', DYER3:p338; regiment moved Sept 8) = Aug 1-30 1864 expedition"
 E739c231955,E9afa2a95de,"'Raid from Chickasaw, Ala.' Mar 22-Apr 24 1865 = Wilson's Raid"
 E32f06daf86,E9afa2a95de,'Wilson's Raid from Chickasaw to Macon' = Wilson's Raid on Macon
@@ -8762,10 +8762,603 @@ E53b2b7f5ee,E0b534da024,"Part III 'Evacuation of Fort Sumter' 1861-04-13 = Part 
 E39c88cd9ab,E06a16d68cb,"Part III 'Pulaski, Tenn.' 1863-09-27 = Part II 'Skirmish at Pulaski, Tenn.' 1863-09-29: same place/state, dates within 2 days (Part III date drift)"
 E6cec933003,Eb30762763b,"Part III 'Steele's Bayou, Miss.' 1864-10-23 = Part II 'Skirmish at Steele's Bayou, Miss.' 1864-10-25: same place/state, dates within 2 days (Part III date drift)"
 E200d4f28ee,E7352fb6523,"Part III 'Darbytown Road, Va.' 1864-10-18 = Part II 'Skirmish at Darbytown Road, Va.' 1864-10-16: same place/state, dates within 2 days (Part III date drift)"
-E6a480d07dc,Ecb958b4296,wrong state: Port Gibson is in Mississippi; same battle 1863-05-01 as Part II entry
+E6a480d07dc,Ea14a8347e2,"Battle of Port Gibson May 1 1863 filed under La.; is the Mississippi battle (Thompson's Hill), Ea14a8347e2"
 E1a8bb0fcf7,E8ac2819061,"wrong state: Griffinsburg is in Culpeper Co., Va.; same affair 1863-10-11 (index line misread as Ga.)"
 Edeb87ac22c,E2af0ddacbf,wrong state (AR): Harrison's Landing is in Virginia; same reconnaissance 1862-07-11 (DYER3:p1578)
 Ecd772ef058,E49a7db93fa,"same battle: 'Battle of Bull Run, Va.' Aug 30 day row merged into the Part II Aug 29-30 entry"
 Ecc26eb5c20,E829ac2bae6,"same event: relief of Washington N.C. expedition from New Berne, Apr 7 1863 (split out of Gloucester expedition in round 7) = Part II Expedition from Newberne, N.C."
 Ec94d8a22f9,E23dba41729,"spot 239: 29th Pa. ""Operations about Dams 4 and 5 24-April 27"" (DYER3 p1655) has an OCR gap; it is the Dec. 17-20, 1861 operations, whose Part II entry lists PENNSYLVANIA--29th Infantry"
 Eeb973d95db,E4079937f95,"same Dyer entry: Part II Tenn. section p843 Occupation of Middle Tennessee. Passage of Cumberland Mountains and Chickamauga, Ga., Campaign Aug 16-Sept 22, 1863 = Ga. section Passage of Cumberland Mountains and Chickamauga Campaign"
+Ecdbd0604b9,Ed6e79689de,"Oak Hills = Wilson's Creek, Aug 10 1861; index entry only (DYER2 p247 'Oak Hills, Mo. Battle Aug. 10, 1861'), no units"
+E08cbb97f8f,E6c74644b63,"Millville = Millsville, same day July 16 1861, same unit; chronology p673 'Millville' vs index/loss p25 'Millsville'"
+E12e84089c2,E96e3b95f1d,"Expedition to Forsythe July 20-25 1861 (state list p664, no units) = Expedition from Springfield to Forsyth July 20-25"
+E90dedfc14d,Ecb8489139e,"Skirmish at Forsythe July 22 1861 (state list p664, no units) = Action at Forsyth July 22 (p25, p689)"
+E5e03544359,Ef5fb1a1655,"Capture of St. Joseph: index p284 'Cap Sept. 1 , 1861' has a dropped digit; chronology p691 'Sept. 13 Capture of St. Joseph'; only one capture"
+E846ff5afb6,Ef5fb1a1655,'Capture of St. Jo September 13' (DYER3 p544) = Capture of St. Joseph Sept 13 1861 (p691)
+E383b116874,E5979ed4a01,Merristown = Morristown Sept 17 1861; same 4 units and same loss 2k 6w (p691 vs p25/p231)
+E13c61fe175,E5979ed4a01,"misparse of 'Morristown, Mo., September 17, and Osceola, Mo., September 22' (DYER3 p536): Morristown fight is Sept 17; unit already in E5979ed4a01"
+Eecc78964bf,E7f63bd0187,"Bertram = Bertrand, Dec 11 1861, same unit (DYER3 p77 vs DYER2 p693)"
+Eb72f9ad055,Ed090e9da1c,"Expedition to Danville: chronology p694 Dec 23 vs state list p663/index p124 Dec 25 1861; same unit U65b7c0afc7, only one Danville expedition in 1861"
+E9caa980b41,E1eaad91b8c,"'Feb. 9 Action, Bentonville' in MO state list p656 = the Feb 1862 Bentonville action (index p73 has only one 1861-62 Bentonville action); Bentonville is in Arkansas"
+E723519290c,E1eaad91b8c,"Action and Capture, Bentonville Feb 19 1862 (MO chronology p694, Bowen's Bn) = Action at Bentonville, Ark. Feb 18 (p368/391, also Bowen's Bn Ufde2aaa176); Bentonville is in Benton Co., Ark., between Sugar Creek and Pea Ridge"
+E3f05a4c391,E1eaad91b8c,"'Hunnewell and Capture of Bentonville February 19' (DYER3 p892, Bowen's Bn) = Bentonville, Ark. action; same unit Ufde2aaa176"
+Eb9edb0845b,E405f2a71e8,"'Engagement at Fredericktown-Ironton February 21' (DYER3 p895) follows 'Operations about Ironton and Fredericktown Oct 12-21, 1861': garbled date for Fredericktown Oct 21 1861"
+E0e2d8047e4,Ec518942a77,"Independence Feb 23 1862 (p694) = Feb 22 (index/loss p26); same unit U774fffd826, same loss 1k 3w"
+E7182a8554c,E7cc04cfa66,Gouge's Mill 'March 16' in state list p665 (no units); index p162 and chronology p696 have only Mch 26 1862
+E7bab30ff56,E618d668ed1,"'Shawnee Mound, Milford, Blackwater River, December 19' (DYER3 p862) dated 1862 in error; unit U3942ba2d52 is at Shawnee Mound/Milford Dec 18 1861"
+E862ea5eeb0,E2875cec03a,'Expedition from Brookfield Jan 4-16' in state list p658 is Bloomfield: index p87 has only Brookfield Nov 1864; chronology p725 Exp. from Bloomfield Jan 4-16 1865
+Ec99f68784a,E4d2084d326,'Expedition from Brookfield March 3-7' p658 = Expedition from Bloomfield into Dunklin County Mar 3-7 1865 (p725); no Brookfield entry in index
+Eb7ec068cf7,E542d851626,"'Skirmish, Brookfield March 7' p658 = Bloomfield Mar 7 1865 (p725, 'Skirmishes near Bloomfield March 3 and 7')"
+E108b3d9fcf,E126acfb65a,"'Skirmish, Brookfield March 4' p658 = Bloomfield skirmish Mar 3 1865 (p725); no Brookfield skirmish in index"
+Eeb391583c0,E675e6a0476,"Raytown June 22 (loss table p27, 1k 1w) = Raytown June 23 1862 (p698, same loss)"
+E9ea0b8a361,E675e6a0476,"Haytown June 23 (DYER3 p880) = Raytown June 23 1862, same unit Ufd04080da0"
+E38561df580,Ed3cb5233ef,"Big Creek Bluff July 11 1862 (loss p27, 10k 19w) = 'Skirmishes, Sears' House and Big Creek Bluffs near Pleasant Hill' (same loss)"
+E7a188b4e5e,Ed3cb5233ef,Big Creek Bluffs July 11 1862 index entry (p76) = Sears' House and Big Creek Bluffs (p699)
+E3248afcae8,Ed3cb5233ef,"'Sear's House and Big Creek Bluffs, near Pleasant Hill, August 8 (Cos. A, C, D)' (DYER3 p861): same fight and wording as the July 11 1862 entry; no Aug 8 fight there in DYER2"
+Eece6e4a761,E90ac04f832,"Montevalle Church Aug 5 1862 (loss p27, 1w 3m) = Montevallo Church in the Woods Aug 5 (p700, same loss)"
+E739592b8fa,E4889e9656c,"Panther Creek Aug 6 (loss table p27, 2k 10w) = Panther Creek Aug 8 1862 (p701, same loss)"
+E677fd9085a,E876f14c0fe,White Oak Ridge: index p330 Aug 15 1862 vs chronology p702 Aug 18; single fight
+E202c773239,E2611351db1,'Wayman's Mills and Spring Creek August 23' (DYER3 p870) is the 3d Mo Cav fragment of Wayman's Mill Aug 23 1862; unit already linked
+E699c2fd70d,Ec261f49cda,"'Scotland and Boone Counties Sept 30' (DYER3) = 'Skirmishes in Scotland and Boone Counties' Sept 30 1862 (p703), same units"
+Ed684566924,Ec261f49cda,"Boone County Sept 30 1862 (state list/index, no units) = 'Skirmishes in Scotland and Boone Counties' Sept 30 (p703)"
+E17c29c5204,E9371bdbdc5,'Skirmishes at Clarkson Oct 23 and 28' row dated Oct 23 = Clarkton Oct 23 1862 (p704); same unit
+E16d18f977a,Ec5905d8c6f,'Actions at Clarkston Oct 23 and 28' row dated Oct 28 = Clarkton Oct 28 1862 (p705); same unit
+E910529d7bc,E43703006b1,"Moore's Mills Aug 29 1861 (DYER3 p927) = Morse's Mill Aug 29 1861 (p690); only fight that day by that name, transcription variant"
+E0890f858fa,E45a36a699a,'Pierson's and Crane's Creeks February 14' (DYER3 p872) = Crane Creek Feb 14 1862 (p694)
+E6ae6570f10,Ee59df71dc8,"'Greenville Road on Granby March 3' = Raid on Granby Mar 3 1863 (p706), same unit Uc0ea9d7ce3"
+E2c71d11c32,Eb8426ecaeb,Scout through Shanon County Apr 18 1863 = Scout in Shannon County Apr 18 1863 (p707 vs index p290)
+E9eff37aef1,Eca9fe88f54,"Bushy Creek April 7 (DYER3 p589, 14th Ky Inf, Eastern Kentucky) is not in Missouri: = Brushy/Bushy Creek, Ky. Apr 7 1864 (p531), same unit U155f7356f9"
+Ec547641069,Eb6165da07f,"Balltown Aug 8 1863 index (p63) = 'Affair, Clear Creek, near Balltown' Aug 8 (p710)"
+E29b4fed121,Eb6165da07f,"'Aug. 6 Affair, Ball Town' state list p657 = Clear Creek near Balltown Aug 8 1863; no other Balltown entry in chronology"
+Eacf4c27ee6,E7f345df31f,"'Pursuit of Coffee, Garden Hollow, near Pineville, August 9' = Garden Hollow Aug 9 1863 (p710), same unit"
+E879f78cc84,E7f345df31f,"Pineville Aug 9 1863 index entry (p260) = 'Skirmish, Garden Hollow, near Pineville' Aug 9 (p710); chronology has no separate Pineville that day"
+E1010c4bd79,E9a5929f410,"Warrensville Aug 25 1863 (DYER3 p875) = Waynesville Aug 25 (p710), same unit U071389d603"
+E744726e640,E5a608f6b57,"La Fayette County expedition Aug 28-Sept 7 1863 (index p197) = Exp. to Cass, Johnson and Henry Counties Aug 28-Sept 7 (p710); same dates, only expedition"
+Eb541415621,E5a608f6b57,"LaFayette County expedition Aug 29-Sept 7 1863 (state list p672) = Exp. to Cass, Johnson and Henry Counties Aug 28-Sept 7 (p710)"
+Ea025078413,Eb786aa20fa,"Blackwater Oct 13 1863 (index p78) = 'Action, Marshall, Arrow Rock, Blackwater' Oct 13 (p712), Shelby's raid"
+E9ff6fcad60,Eb786aa20fa,"Arrow Rock Oct 13 1863 (index p59) = 'Action, Marshall, Arrow Rock, Blackwater' Oct 13 (p712)"
+Eae59d262bb,E009a7395eb,"'Bloomfield October 22 (Cos. A, D, E, K, L)' (DYER3 p879) = Mutiny at Bloomfield Oct 22 1863 (p712), same companies of 6th MSM Cav"
+Edd4740d573,Eefd00831cb,"'Shoal and Turkey Creeks, Jasper County, Nov 18' = 'Skirmish, Shoal and Turkey Creeks' Nov 18 1863 (p713), same unit"
+E34c4d37624,Eefd00831cb,Turkey Creek Nov 18 1863 index entry (p316) = Shoal and Turkey Creeks Nov 18 (p713)
+Ee4eb1c6d9c,E312dd5a295,Dog Wood Creek May 16 1864 index (p129) = Dogwood May 16 (p663/DYER3 p1880)
+E1dad2d9eed,E19370015bc,"Honey Creek May 30-31 1864 = 'Skirmishes, Mill and Honey Creeks' May 30-31 (p715)"
+Ef94b59e07b,E19370015bc,"'Mill and Honey Creeks May 30-31' (DYER3 p883) = same, same unit"
+E116e58fbf1,E37eb79279d,Operations in Ray and Carroll Counties Aug 12-16 1864 = E37eb79279d (p718 'Operations in Ray and Carroll Counties')
+E9dcb1204d5,E305c03d35e,"Saline County operations Aug 13-22 1864 (index) = Operations in Lafayette, Saline and Howard Counties Aug 13-22 (DYER3 p29/p865)"
+Ee4a8c4a288,E305c03d35e,"Howard County operations Aug 13-22 1864 (index p180) = Operations in Lafayette, Saline and Howard Counties Aug 13-22"
+E37c4b6c100,E4d14ef3171,"The Tabo Aug 23 1864 (state list p685) = Tabo Creek Aug 22 (index p309, DYER3 'The Tabo August 22')"
+Eb2eb280b29,E4d14ef3171,"'Skirmish, The Tabs' Aug 22 1864 (p719) = Tabo Creek Aug 22, same unit"
+E8beaaf568b,Eea746f75a4,Hornersville Sept 8 1864 index = 'Skirmishes near Hornersville and Gayoso' Sept 8 (p720)
+E47a234447e,Eea746f75a4,"'Near Homersville and Gayoso September 8' (DYER3) = same, same unit"
+E46425dab8f,E90a3b96e22,Longwood: index p210 Sept 20 1864 vs chronology p720 only Sept 22 'near Longwood'
+E22d7f5adf5,Ea38640029f,"Leasburg Sept 28-29 1864 = 'Skirmishes, Leesburg or Harrison' Sept 29 (p721)"
+E51cd18c54b,E38ed9c4360,"Leasburg Oct 1 1864 = 'Skirmish, Leesburg or Harrison' Oct 1 (p721)"
+E6af8234d97,E18132162fe,"Ironton Sept 27 1864 index = 'Skirmishes, Arcadia and Ironton' Sept 27 (p721)"
+Ebb2bdbf27f,E8df44a69e1,"Arcadia Valley Sept 26 1864 index = 'Skirmishes, Shut in Gap and Arcadia Valley' Sept 26 (p721)"
+E16b3857851,E8a5c430788,"Barry County Oct 9 1864 (state list p658, no units) = Barry County Oct 8 (p722)"
+E684af957cc,E78d6713f67,St. Francois County scout Oct 9 1864 (index p283) = 'Scout to St. Francisville' Oct 9 (p722); one chronology entry
+Ec3ad1c09f2,Ed40cbc1737,"State Line Oct 22 1864 = 'Actions, Byram's Ford, Big Blue, State Line' Oct 22 (p723)"
+Eee055a9bfd,Ecb24e7905d,"'Independence, Big Blue and State Line October 22' (DYER3) = Action at Independence Oct 22 1864; same 4 units in p722 entry"
+Ed3548bd1b9,Ea34eeb839e,"Big Blue Oct 23 1864 = 'Engagement, Westport, Big Blue' Oct 23 (p723); one chronology entry"
+Eb7653db350,Ea2f80b445e,Centreville Nov 12 1864 index (p101) = 'Skirmish near Centreville' Nov 13 (p724)
+E9b305ba753,E406c4b7839,"Big Piney Jan 1865 (state list, no units) = McCartney's Mills on Big Piney Jan 1865 (p724)"
+E5ca19bb831,E406c4b7839,McCourtney's Mills Jan 1865 index = McCartney's Mills Jan 1865
+E23b63e4659,E31773b5f74,Big Piney operations Jan 16-22 1865 index (p76) = Operations about Waynesville Jan 16-22 (p725)
+Ebaca2ca16a,Ebcf5785ff0,"Big Gravois Apr 22 1865 (DYER3 p891) = Mouth of Big Gravels Apr 22 (p726), same unit"
+E3c62542548,E6add046f83,"La Fayette County Mch 10 1862 index = 'Skirmish, Lexington, LaFayette Co.' Mch 10 (p671/p696)"
+E7a19f8797e,E21f5234983,'Occupation of Newtonia 5' undated (DYER3 p533) = Occupation of Newtonia Oct 4 1862; unit U41c00a5cc5 already in it
+E9d25ec15e6,E86eca29f2d,"undated 'Cos. A and F at Defence of Cape Girardeau' (DYER3 p505, between April 24 and May 15, 1863) = Action at Cape Girardeau Apr 26 1863"
+E5610b60ecd,E27c8ababd8,'Picket affair March 12' during siege of New Madrid (DYER3 p1435) = New Madrid Mar 12 1862; same unit Uc669ae7ae6
+E5d7430648e,E555fa74f8f,"'Advance to Springfield and the Southwest Dec 29 1861-Feb 14 1862' = Curtis' Advance on Springfield (Feb 2-13 1862), the same movement"
+E8933b855bb,E6ea46da928,"'Operations in Fulton County, Mo., June 1-5' (DYER3 p311): Fulton County is in Ark.; = Operations in Oregon County June 1-5 1862, same unit"
+E38ae481aaa,E47aa32ddf4,"'Expedition in Casa County July 9-11' = Expeditions in Cass County July 9-11 1862 (p699), same unit"
+E1b25cf0315,E0242d27804,"Action near Memphis, Mo., July 11 1862 (DYER3 p884) = near Memphis July 18 (p699), same unit Ub1314d8dc5"
+E15be538a87,Ef0f15d3bab,"'Skirmish on Clear Fork near Warrensburg September, 1862' = Clear Fork near Warrensburg Sept 30 1862 (p703)"
+Eaab0c62327,Eed45334343,'Scout in Rolla County Sept 15-20' (state list p680): no Rolla County; = Scout in Ralls County Sept 15-30 1862
+E65f0382b0f,E27033b83b6,LaFayette County affairs Nov 26-29 1862 = 'Affairs in Jackson and LaFayette Counties' (p705)
+E1bc9f26da1,E27033b83b6,'Affairs in Jackson and Lafayette Counties November 26-29' (DYER3) = same Dyer II entry p705
+Eba0112c46a,Eda475d1043,"Scout in Jasper County May 6-19 1863 index = Scout from Creek Agency to Jasper County, Mo. May 6-19"
+Ee45ed0292a,E6695bc30fc,"The Isles Mar 30 1863 (state list) = The Island, Vernon Co., Mar 30 (p707)"
+Ebbdfee88d5,E9d3e0b8d1c,"'Merrill's Crossing and Dug Fork near Jonesboro September 12' (DYER3 p895) is Oct 12 1863 (p712), same unit U5a4d22a8ba"
+Eefe51c8183,E9d3e0b8d1c,"Dug Ford Oct 12 1863 index = 'Skirmishes, Merrill's Crossing and Dug Ford' Oct 12 (p712)"
+E912c00083b,Ec863d36e9d,Ralls County operations Sept 11-16 1864 = 'Operations in Monroe and Ralls Counties' Sept 11-16 (p720)
+E9cb835cdae,Ec863d36e9d,"'Actions about Sidney, Ralls County, Sept 11-16' = Operations in Monroe and Ralls Counties, same unit Uf1f06bc999"
+E7011e59e80,E46a3338c2a,"'Little Osage, Mine Creek and Marias des Cygnes' Oct 25 1864 = Mine Creek engagement (Kansas)"
+E4b365391fb,E6d2eac4c6f,'Scout in Mafias County Aug 1' (state list) = 'Scout in Phelps and Mafias [Maries] Counties July 30-Aug 1' 1864
+Eadf21e7d61,Ec1a08b22be,Marias des Cygnes scout Apr 1862 index = 'Scout on Marias des Cygnes and Elk Fork River' April (Iowa 1st Cav)
+E208aa22d6a,Ec123623438,"'Merrick's Creek, near Holden, Aug 8' = Norris Creek near Holden Aug 8 1864 (p718), same unit"
+E0bddb6f48c,E7aed15a1b0,"'Columbia July 12' (DYER3 p881) = Columbus July 12 1864 (p717), same unit 7th MSM Cav"
+E5c0217ab84,Ea7baa41e4e,"'Taboursville August 20' (DYER3 p533) = Taberville (p699 'Tabersville') July 20 1862, same unit U41c00a5cc5"
+E60c0e1431a,Ebc2c617b01,"'Ash Hill August 3' (DYER3 p868) = Ash Hill Aug 13 1863 (p710), same unit"
+E9b571b7df9,Ef5003e37a6,"'Skirmish, Southwestern Missouri' Mar 29 1865 wrongly put in Va.; = MO chronology p726 'March 29 Skirmish, Southwest Mo.'"
+E6a7f5de6c3,E49e9be3f2c,"'Missouri River Skir May 3, 1865' (index p227) = 'Skirmishes on Missouri River near Booneville' May 3 1865 (p726)"
+E254228aa14,Ea98cc0b2af,"'Sycamore May 30' (DYER3 p468: 'Kickapoo Bottom, near Sylamore, May 29. Sycamore May 30') is Sylamore, Ark.; Dyer II has only 'May 29 Skirmish, Sylamore' = Kickapoo Bottom, Ark."
+E7306395a67,Ef47d52d377,Mad River skirmishes Apr 14-15 1861 = Van Deusen Creek near Mad River Apr 14-15 (E73 variants include 'Skirmish Van Dusen's Creek'; DYER2 p215/p319 vs p422)
+Efb72896f6b,E94ad69d541,"Expedition to Owen's River June 11-Oct 8 1862 (index DYER2 p251) = Expedition from Camp Latham to Owens River, same dates"
+E50a25f347a,E1542116629,"Weaversville Crossing, Mad River: DYER3 p22 (2nd Cal Inf Co K) says July 2, DYER2 says July 9; same unit U1ff934882a, same place"
+E95be0314f0,E6deec794ce,"Attack at Fort Anderson July 28 1862 (state/index DYER2 p57/p145) = Attack on Whitney's Ranch near Fort Anderson July 28 (DYER2 p332, DYER3 p22)"
+E17139214f2,E295e10a52a,"Light Prairie near Arcata Aug 21 1862 = Skirmish at Arcata Aug 21 1862 (DYER3 p23 variant 'Light Prairie, near Arcata')"
+E91937f7f13,E31efcbd62d,"Eel River March 21: DYER3 p21 (2nd Cal Inf Co A, no year) mis-dated 1862; DYER2 p135/p420 give 1863 for same unit"
+E668f9c6e01,Ee9b3e834da,"Eel River March 24: DYER3 p21 'March 21 and 24' no year, dated 1862; DYER2 p135/p420 give 1863 for same unit U1ff934882a"
+E808ea5161f,Ee21ff68275,"California loss table DYER2 p13 lists Nov 13-14 South Fork Trinity under 1862; real event is Big Bar on South Fork Trinity Nov 13-14 1863 (Ee21 variants); loss-table year shifted (cf. Hoopa Valley, Willow Creek)"
+E7608737a39,E6fa9100bfc,Willow Creek Nov 17: loss table DYER2 p13 under 1862; regimental and index entries give Nov 17 1863 (Willow Creek on Trinity River)
+E58e5941beb,E6a167f6b40,Hoopa Valley Sept 3: loss table DYER2 p13 under 1862 only; index p179 and regimental pages give Sept 3 1863
+E1358106f7f,Eb322018bf4,San Carlos River May 27: loss table DYER2 p13 under 1863; index p286 and regimental pages give May 27 1864
+E4de4060214,Eaf6e987100,"Fort Gaston Aug 6: index DYER2 p147 has a single 'Skir Aug. 6, 1861' and no 1862 entry; regimental/state pages (2nd Cal Inf) give Aug 6 1862; same fight"
+E6961cad4e6,Ee20ec6caa5,"Action at Lake Chicot June 5-6 1864 = Old River Lake/Lake Chicot June 6 (shared units U70034b8f40, U802aa03d2f)"
+E2179487c55,Ee20ec6caa5,"Action at Lake Chicot June 6-7 1864 = Old River Lake/Lake Chicot June 6 (shared units U0891494345, U504fdb3848, U5df6a495d8, U637fde0a13, U802aa03d2f)"
+Ef026dc1289,Ee20ec6caa5,Engagement of Chicot Lake June 6 1864 (index variants Ditch Bayou/Grand Lake) = Old River Lake/Lake Chicot
+E849b899171,E85542d674b,"undated 'Pursuit of Price to Cassville' (DYER3 p356/372/375) = dated Pursuit of Price to Cassville Feb 13-16 1862, identical name"
+E72e2ee1905,E6cc9ff7a75,"Battle of Leetown Mar 6-8 1862 (index DYER2 p203) is part of Pea Ridge, same dates"
+Eaeaa849bc9,E39b4631d8c,Round Hill July 7 1862 = Hill's Plantation (Cache River/Cotton Plant) July 7
+E1a914d70ff,E39b4631d8c,Action at Cotton Plant July 7 1862 (DYER3 p97) = Hill's Plantation/Cache River action July 7
+Ec72e74c53a,E85c7f76f0f,Expedition to Trenton July 28-31 1862 = Expedition from Helena to Oldtown and Trenton (same unit U82799f82fc)
+Ea40356c646,E85c7f76f0f,Expedition to Old Town July 28-31 1862 (index p249) = Expedition from Helena to Oldtown and Trenton
+E8ef14e28bb,E85c7f76f0f,Expedition from Helena July 28-31 1862 (index p174) = Expedition from Helena to Oldtown and Trenton
+Ead2c8e80ed,Eb800449cce,"L'Anguille Ferry Aug 3 1862 (index p199) = Skirmish at Jackson, L'Anguelle Ferry and Scatterville Aug 3"
+E897756e153,E65f6367150,Gorman's Expedition from Helena to Eunice Aug 28-Sept 5 1862 (DYER3 p1475) = Expedition from Helena to Eunice Aug 28-Sept 3; shared unit U563fbadd6e
+E99f4128b6f,E7e5bc4188f,Expedition to mouth of White River Nov 16-20 1862 (DYER3 p97) = Expedition to Arkansas Post Nov 16-21; same unit U20f84745a2 in both
+Eb8bc55c5b9,E96210b79a6,"Boonesborough Nov 28 1862 (index p82) = Engagement at Cane Hill, Boston Mts., Boonesboro Nov 28"
+Ef757303b9b,Eca666646d9,"'Schofield's Campaign' dated Dec 7 1862 (DYER3 p900, text missing) is the Prairie Grove fight of Dec 7; not a separate event"
+E5a032837e9,E32bd2763b7,Affair at Hopefield Feb 19 1863 (index p179) = Burning of Hopewell [Hopefield] Feb 19 1863
+Efdda779800,E046c773a0a,Skirmish at Hopewell Mar 14 1864 (p405) = Skirmish at Hopefield Mar 14 1864; same unit U7f68928d0e
+Ee591e90954,Ed91fb1ed22,"Scout at Northwestern Ark. May 21-30 1863 (index p247) = Scout from Cassville through N.W. Ark., same dates"
+Ea13095cdac,E98938187f6,Expedition to Napoleon May 23-26 1863 = Expedition from Helena to Napoleon(ville) May 23-26
+Efcbbff83ea,E07e3b09bde,Repulse of Holmes' attack on Helena July 4 1863 = Attack on Helena July 4; shared units
+Ee7c41390ec,Efd995eaf59,"Cross Hollow, July 1863 (index p120) = Cross Hollows, July 1863"
+E146349cfab,Ed26ee327db,Expedition to Helena July 1863 (index p175) = Expedition from Greensborough to Helena July 1863
+Eb28502fd91,Ed6f2c89452,Steele's Arkansas Expedition Aug 24-Sept 10 1863 (DYER3 p513) = Expedition to Little Rock Aug 1-Sept 10
+E6b6821e1d9,Ed6f2c89452,"DYER1 'Arkansas Expedition' Aug-Sept 1863 (Steele's Arkansas Expedition) = Expedition to Little Rock; shared units U0e3a2de401, U2528839b55, U28f3d60006, U40a8d8dfaa"
+Eda6acc0e77,Ed6f2c89452,DYER1 p1460 'Arkansas Expedition' Aug 1863 (Kimball's Div. transferred Aug 10) = Steele's Little Rock expedition
+E077f885aac,Ec854f1689d,'Bayou Fourche and capture of Little Rock' dated Sept 19 (DYER3 p228) is the Sept 10 1863 action; identical name
+E7487f1d237,Ee56b5d38e1,"Action at 'Smith, Fort' Sept 1 1863 (index p294) = Action at Devil's Back Bone/Fort Smith Sept 1 (variant 'Action at Fort Smith')"
+E43e3e0b511,Ee56b5d38e1,"Operations against Cabell, Jenny Lind and Devil's Backbone Sept 1 1863 (DYER3 p530) = Devil's Backbone action; same unit Ud904401974"
+E1b6ae6c065,Eb531e69cf8,"Bear Skin Lake, Ashby's Mills Sept 7 1863 (DYER3 p867) = Ashley's Mills Sept 7; same unit Udedbbb05ae"
+E826fed2d8d,E9d939c36c1,Mt. Ida Nov 12 1863 (DYER3 p8) = Mount Ida Nov 13; same unit U765a6804b4
+E65243f06e2,E190297bec2,Devall's Bluff skirmish with no raw date (p403) placed Dec 11 = Dec 12 1863 skirmish; same unit U4dcbdaa9b1
+E75c774c14d,Eb8d6481af7,"Merriweather Ferry, Bayou Boeuf (p403, no raw date, Dec 11) = Merriwether's Ferry, Bayou Boeuf Dec 13 1863; shared unit Udb7a952318"
+E7def2dcfe2,Edb11cc8404,Buffalo River: loss table DYER2 p11 Dec 23 1863; index p89 has only Dec 25 1863; same fight
+E9ad3dd3bab,Ea90753b2c4,"Lunenburg: index DYER2 p212 has only Jan 20 1864, state list p404 has only Jan 19; same skirmish"
+Ebc4dcd87d4,E96b9a92e6e,Expedition from Batesville (index p65 'May 30-Feb 3' OCR) = Expedition from Batesville Jan 30-Feb 3 1864
+Ee0f5a4b623,Eb8a572baf6,Expedition from Rolling Prairie to Batesville 'Feb 19'-Apr 4 (DYER3 p9) = Mar 19-Apr 4 1864 (index p279); same unit U29146f8275
+E7c0b55f442,Ed1af41de15,"Carrollton: index p97 has only Mch 14 1864, state list has March 13; same unit/skirmish"
+E07c990ffe6,E7390c2a9b7,"Pursuit 'Big Creek': state list p370 March 30, index p75 only Mch 10 1864; same event (date conflict noted)"
+E4f596aecac,E9efcbeff3a,Steele's Expedition to Camden (raw 'February 23' typo) = Expedition to Camden Mar 23-May 3 1864
+E89380921b9,E9efcbeff3a,Steele's Expedition against Camden Apr 6-May 3 1864 (unit joining date) = Camden Expedition Mar 23-May 3
+E1f2c6ba37c,E904f646c02,"Dover: index p130 has only Mch 26 1864, state list March 25; same skirmish"
+E5581050759,E3e4d81da70,"Van Buren County: index p319 has only Mch 26 1864, state list March 25; same skirmish"
+Ef840d86f22,E2e79e9604c,Expedition to Long View Mar 27-31 1864 (index p210) = Expedition from Pine Bluff to Mount Elba and Longview Mar 27-31
+E9bedd16545,Ed511066ad9,Expedition to Mount Ida Mar 27-31 1864 (p382) = Expedition from Little Rock [to Mount Ida] Mar 27-31
+E421c4419ef,Ee914aaa289,Spoonville and Terre Noir Creek Apr 2 1864 (DYER3) = Action at Antoine or Terre Noir Creek Apr 2
+E4cb385d255,E4db0287d9d,"'Elkins' Ferry, Little Missouri River' dated '[Ap]ril 20' (DYER3 p464, garbled) = Engagement at Elkins' Ferry Apr 3-4 1864; same unit U28f3d60006"
+Eb18cc9708a,E0e48c7d87a,"Dardanelle skirmishes 'May 5-17' (p374, OCR) = May 15-17 1864"
+Eba2a80389b,E0caa2e504e,garbled 'Prairie D'Ann ldron' June 19 1864 (DYER3 p539) = Skirmish at [Wa]ldron June 19 1864
+E5727b74093,Eba4dad4850,Operations at Northwestern Ark. Aug 15-24 1864 (index p247) = Operations in Northwest Ark. and Southwest Mo. Aug 15-24
+E39e60ee9ad,E1533dca04d,Expedition in Benton County Aug 21-27 1864 = Expedition in Washington and Benton Counties (DYER3 p8)
+Eee253acc2d,E1533dca04d,Expedition in Washington and Benton Counties Aug 21-27 1864 = Expedition in Washington County; same unit U765a6804b4
+Ecc7be6b63e,Eb77f9cd1d8,Rodger's Crossing of White River Sept 14 1864 (DYER3 p8) = Roger's Crossing Sept 14; same unit U765a6804b4
+Eb9e84b9db4,E28631e0bc3,"Expedition from Little Rock to Mt. Elba Jan 22-Feb 4 1865 = Expedition to Mount Elba, same dates and units"
+Ea6589fabdd,E42d00ec9ce,"Bates Township Nov 2 (DYER3 p12, no year, dated 1864) = Nov 2 1863 skirmish; same unit U2ddc5d781d"
+E668377a06c,Eab2666c3c4,Pope County: index p265 has Jan 21 1863 but no Jan 25; state list has Jan 25; same skirmish
+E6e0bcd0efd,E999ee6f3b7,"'Fort Blair' Oct 6 1863 = Baxter Springs, Kan. (Fort Blair), Oct 6 1863; 3rd Wis Cav DYER3 p1879 cited by both; wrongly under Ark."
+E95a12e4661,E999ee6f3b7,Fort Blair 'Oct 6 1864' index p145 (only Fort Blair entry) = Baxter Springs/Fort Blair Oct 6 1863
+E5730d14df5,E46a3338c2a,"'Battles of Chariot, Marias des Cygnes, Mine Creek, Little Osage River' Oct 25 1864 (3rd Iowa Cav) = Mine Creek engagement; AR state wrong"
+E03fd8e354e,E3bc131aab7,"Same Mch. 31 1861 surrender of Fort Bliss, Tex.; DYER2:p79 'Surrender of Bliss, Fort' is the inverted index form of DYER2:p145 entry"
+Efe4d652461,Eba238230bf,"Same Apr. 1861 abandonment of Fort Stockton, Tex. (DYER2:p303 'Stockton Fort' inverted form vs DYER2:p152)"
+E2f0bede8ee,E7d7922924f,"Fort Lancaster, Tex. abandoned once: DYER2:p878 chronology 'March 9' vs DYER2:p149/p199 'Mch. 19, 1861'; historical date Mar 19"
+E1115c23c9a,E86b6cd5a7b,"Same surrender of 8th U.S. Inf. companies at Indianola, Tex.: DYER3:p2004 'April 24' vs DYER2:p184/p881 Apr. 25"
+E447c6965f8,E4be873ffac,DYER3:p89 'Reconnaissance on Alabama Road to Sharp's Mills May 10' = DYER3:p780 'Reconnaissance on Alabama Road toward Sharp's Mills May 10' (same day/place)
+E8d87ee60d5,E4be873ffac,'Reconn. to Sharp's Mill' May 10 1862 (DYER2:p698) is the same Alabama Road reconnaissance toward Sharp's Mills (DYER3:p780)
+E230db11fda,Ee7e70e192e,"Hamilton Plantation near Grand Gulf, June 24 1862 (DYER3:p46/p707) = Skirmish at Hamilton's Plantation (DYER2:p622); same service rows"
+E52c28d0d7a,E7ad0d5fdf9,"Payton's Mills Sept 19 1862 (DYER3:p466) is spelling variant of Skirmish at Peyton's Mill, Miss. same day (DYER2:p624)"
+E35aeeebf16,E8c8c17f877,"Wirsham Creek Nov 6 1862 (DYER3:p274) = Worsham's Creek, Miss. same day (variants Warsham's on DYER3:p89)"
+E3c074efc4b,Ea0d1545c78,"'Lagrange November 8-9' (DYER3:p94/p466) is La Grange, Tenn., not Miss.; same dates as Reconnaissance from La Grange, Tenn. Nov 8-9 1862"
+E4dcbc4ea9f,E9361f02290,"DYER3:p1383 reads '... December. \Tallahatchie Marc[h]\""' - the Nov 21-Dec 10 1862 Tallahatchie March; 'March' was parsed as the month"""
+E86bdfbe541,Eeb876d7f6b,Fort Hill Bastion June 25 1863 (DYER3:p503) is the site of the June 25 mine explosion assault at Vicksburg
+Eeb4c68ad8e,Eeb876d7f6b,"'Assaults on Vicksburg ... June 25' fragment dated June 25 1863 (DYER3:p169,p221) = same June 25 mine-explosion assault; identical variant list"
+Ecb4abd4ce2,E7970735f4a,DYER3:p207 'Assaults on Vicksburg July 10-17' followed by 'Assault on Jackson July 12': Vicksburg had surrendered July 4; July 10-17 is the Siege of Jackson
+E2e3646b9d2,Efb4d4acac3,"Quinn's Hill July 7 1863 (DYER3:p210) = Queen Hill, Miss. July 7 (DYER2:p639, DYER3:p488)"
+E2504a9536a,E58b750711f,"'Sartatia October 17' (DYER3:p84) misspelling of Satartia, Miss., Oct 17 1863 (DYER2:p643)"
+E554661a28c,E547d67c81b,"'Rio Grande Expedition and operations on Coast of Texas Oct 27-Dec 2' (DYER3:p2024) = Expedition to Rio Grande, Tex., Oct 27-Dec 2 1863"
+Ed4ecc2737f,E9277e07860,"Brazos Santiago Nov 2-3 1863 (DYER3:p522) = Occupation of Brazos Santiago Island Nov 2 (DYER2:p882, DYER3:p1818)"
+E560ca6efc5,Efcc1f7ed25,"'Expedition against and capture of Fort Esperanza, Matagorda Island, Nov 22-30' (DYER3:p2024) = Action at Fort Esperanza, Tex., Nov 22-30 1863"
+E0234c7428c,Ef5b337d2f5,"'Yazoo Expedition February 1-March 8' (DYER3:p156) = Expedition up Yazoo River, Miss., Feb 1-Mar 8 1864"
+E22870c4988,Ebea98c7e56,"DYER3:p90 Chalmers operations Oct 4-17 sit before 'Lamar December 19, 1863': year is 1863, same as Operations against Chalmers Oct 4-17 1863 (DYER2:p642)"
+E9585869aa1,E220dbc6534,"Garbled 'Eight Mile Post, Natchez and Liberty Road [Natch]ez to Woodville October 4-11' (DYER3:p84) = Expedition from Natchez to Woodville Oct 4-11 1864"
+E65520992b3,Eb18672775e,"'Campbellsville and Lynnville November 24' 1864 (DYER3:p467,p889) is Hood's front in Tenn., not Miss.; same day as Skirmish at Campbellsville, Tenn."
+E0afb024703,Ec9cca05d61,"'Rutherford Creek and Curtis Creek, Miss.' Dec 19 1864 (2nd Iowa Cav, DYER3 p467) is in Tennessee (Hood's retreat); = Action at Rutherford Creek Dec 19, 2nd Iowa Cav listed DYER2 p875"
+Ed23259a1e0,E2033cc4ad3,"'Tickfaw River and Walls' Post Office May 1' 1863 (DYER3:p90, DYER2:p631) = Skirmish at Wall's Post Office, La., same day (Grierson's raid)"
+E1fcfe57e46,Ee823495f41,"'Chariton Road near Keytesville ... July 30' 1864 (DYER3:p960) is Missouri = Skirmish at Chariton Road, Mo., same day"
+Eabf4ed4508,E32e53518a0,"Same Sept 17 1861 Beaver Creek bridge No. 48 wreck on Ohio & Mississippi R.R. (DYER3:p167 vs DYER3:p140, 19th Ill.)"
+E776100ed1a,E50600f7861,"Seizure of Fort Jackson La.: Part II index p541 dates it Jan. 11, chronology p149/p187 Jan. 10, 1861; same seizure"
+E8aa775b75d,E4ef57c1934,"Seizure of Fort St. Phillip La.: index p541 Jan. 11 vs p284 Jan. 10, 1861; same seizure"
+E06afcff7a4,E0addbf4621,"Appalachicola Arsenal seizure: Florida index p426 Jan. 16 vs chronology p431 Jan. 6, 1861; one arsenal seized once"
+E67bc61b1c3,Eca107cc25d,"Fort Pike La. seizure Jan. 14, 1861: p258 'Seized at Pike Fort' = p150/p541 entry"
+E22eced85aa,Ef70baacb74,"Seizure of U.S. Paymaster's office New Orleans Feb. 19 is the 1861 seizure (p243 'Seizure at New Orleans Feb. 19, 1861'); index p546/552 year misassigned to 1862"
+E73175c709e,Eb2ea5506e1,"Action at Fort Abercrombie, 5th Minn. Inf.: Part III p855 June 20 vs Part II p1120 June 23, same unit/place"
+E3eb8ba94d5,E30ebbd4c65,"'Bote Station' Sept 4 1862 (8th Vt Co K, p1833) = Skirmish at Boutte Station Sept 4 (8th Vt Co K, p83)"
+E727cf9a7a9,E01f4f1a135,"47th Pa 'Expedition to Florida' Sept 30-Oct 13 1862 (p1661) = Expedition to St. John's Bluff, same dates, 47th Pa already a participant"
+E7b9c40d682,E74ec082474,"Reoccupation of Baton Rouge: index p554 Dec. 13 vs p66/p535 and Part III Dec. 17, 1862; one reoccupation"
+E86fc2f3fa4,Eedbde083df,'Corette River' (p555) is OCR of Comite River; same dates Mch 9-10 1863 and same unit 41st Mass
+Ebc7da65bb4,Efee947492b,"Phelps' and Clark's Bayous Apr 26 1863 Part III = Part II skirmish Phelps' and Clark's Bayous (p257/p539), same units"
+Ead1e7a6fc3,E47a7800eaf,Demonstrations on Haines' and Snyder's (=Drumgould's) Bluffs Apr 25/29-May 2 1863; its own variants say Drumgould's; one demonstration
+Ee5bf0768ac,E47a7800eaf,"'Demonstrations on Haines' and [text missing]' 127th Ill (p300), undated fragment of the Haines'/Drumgould's Bluffs demonstration (Blair's div.)"
+Ef6d2645af5,Ed6c9fde083,"Operations Red River Feb 10-14 1863 (p273) and Black River (p78) are place-index lines of one operation (Atchafalaya, Black and Red Rivers, same dates)"
+Ec71ea31b79,E65706a9e8c,"Independence Station skirmish: place index p183 May 16 vs chronology p559 May 15 1863; no other unit, same place"
+E083966d991,Ef4e95dae00,Mound Plantation La.: index p545 June 29 vs chronology p562 June 28 1863
+E38845bf853,E901f3a9699,"White Stone Hill Sept 5 1863 (p332) is the second day of Whitestone Hill Sept 3-5 (loss table p1121, Part III 'Sept 3 and 5')"
+E7c282ac319,E39ae3af804,"'Bonfonca' Nov 26 1863 (p566) = Bayou Bonfouca Nov 26 1863 (p67/p536), spelling variant"
+E6cacbe7a7b,Eca89c92194,Mutiny at Fort Jackson: chronology p565 Nov. 9 vs p149/p187/p541 Dec. 9 1863; one mutiny (4th Corps d'Afrique)
+E5b38af1f1b,E2bc9dcff2a,"Actions at Harrisonburg Mch 1-4 1864 (p171) = Trinity and Harrisburg Mch 1-4 (gunboats), Harrisburg is Harrisonburg"
+Ef618f8a5e1,E6fa65b7e5e,"'Skirmishes, [place missing]' Mch 29-30 1864 p539 under C = Cloutiersville; p540 lists 'Monett's Ferry and Cloutiersville' Mch 29-30"
+Ea847e747c5,E9a78209039,Vermillion Bayou Nov 8 1863 (1st La Cav) = Skirmish at Vermillionville Nov 8 (the bayou at Vermillionville); only Part II entry that day
+E4cfcd90cfe,E7fcd8a85e0,"Vermillionville Nov 11 1863 Part III (2nd/3rd Ill Cav, 118th Ill, 4th Mass Bty...) = Action at Bayou Vermillion Nov 11, same units"
+Ed8e620baa6,Ea4f9ed35b2,"Vermillionville Nov 25 1863 (2nd/3rd Ill Cav) = Skirmish at Bayou Vermillion Nov 25, same units"
+E882dc11357,E7d73504722,Near Vermillionville Nov 30 1863 (6th Mo Cav p877) = Skirmish at Bayou Vermillion Nov 30 (6th Mo Cav)
+E879411483a,E6b47a031d3,"'Vermillionville, Carrion Crow Bayou' Nov 3 1863 (24th/28th Iowa) = Grand Coteau action Nov 3 (Part II text names Carrion Crow Bayou)"
+Edc71eb3924,E94ec480011,'Battle of Sabin Cross Roads' Apr 8 1864 (77th Ill p243) = Battle of Sabine Cross Roads
+E15a86dffe2,E6218fe1e18,"'Monett's Crossing, Cane River' Apr 23 1864 (161st NY) = Engagement at Monett's Ferry (Cane River Crossing) Apr 23"
+E9e9c394f3b,E6218fe1e18,"'Monett's Bluff, Cane River Crossing' (13th Conn p51) dated Apr 28 is the Apr 23 1864 Cane River Crossing; no other fight there; other Part III texts read 'Monett's Ferry, Cane River Crossing, April 23'"
+Ea854b21c71,E252785b1e3,'About Cloutiersville' Apr 21-22 1864 (75th NY) = Skirmishes at Cloutiersville Apr 22-24
+Ed50f54bbe7,E8820cb8e19,"'Davidson's Ferry, Red River' May 4-5 1864 (56th Ohio p1475) = Engagement at David's Ferry, Red River May 4-5 (56th Ohio, p125)"
+E02c5018ffe,E85dab5b89f,"Tah kah a kuty: Part II Dak. chronology p1121 'July 23' with loss 5 k 10 w = loss table p52 'July 28 Tah-Kah-a-Kuty 5 10 15'; Part III 'Battle of Tah kah a kuty or Killdeer Mountain July 28'; same battle, same units"
+E9c1433dc70,E488c896039,"6th/7th Iowa Cav 'Sully's Expedition against hostile Sioux' June 26-Oct 8 1864 (p475) = Part II Expedition against Sioux Indians (Sully's) July 25-Oct 8, same units"
+E8e79022567,E1c290b6e53,"'Action at Indian Village, Plaquemine' Aug 6 1864 (14th RI HA p1773) = Skirmish at Plaquemine Aug 6 1864; only Plaquemine fight that day"
+E285f9cf966,E0040da3449,"'Front Creek' July 15 1864 (3rd USCT p2039) is OCR of Trout Creek, July 15 (3rd USCT a participant)"
+E4a46df89fb,E847904a006,"Morgan's Ferry on Atchafalaya River, 2nd NY Vet Cav detachment: Part III Aug 28 vs Part II p230 Aug 25 1864, identical wording"
+E089d8acb58,Ef31bbb74ad,Magnolia Fla: index p215 Sept 24 vs chronology p436 Sept 23 1864
+Efab17f20a8,E356cdb215f,Atchafalaya La.: index p535 Oct 6 vs p577/p60 Oct 5 1864
+E5cee317825,E3105d96a6d,Gittrell's Ranch Colo.: chronology p1133 Jan 15 vs Colo. index p1119 and p160 and Part III Jan 25 1865
+E95e703ba1a,E7e234d2dbc,Moore's Ranch Colo.: chronology p1133 Jan 25 vs index p1119/p230 and Part III Jan 26 1865
+E6d0e157b79,E089e271a9e,Lillian Springs Ranch Colo.: chronology p1133 Jan 26 vs index p1119/p206 and Part III Jan 27 1865
+E23bb80651a,Eb1c7f1cb84,"'Station No. 4' Feb 13 1865 (2nd USCT) = Action at Station Four, near Cedar Keys, Feb 13"
+Eb0631e3edb,Eced709a143,"Bluff Springs Fla: place index p81 'Action May 25, 1865' is the Mch 25 1865 skirmish (chronology p438); no May 1865 fight there"
+E86f49f3eb2,E9259c154c8,'Surrender of Port Hudson' date_raw 'July 9' (110th/114th/116th NY) = Surrender of Port Hudson July 9 1863; the 1865-04-26 date is a misassigned year
+E7654216731,E200cc63135,"Fort Rice Dak. June 2 1865: place index p151/p274 'Affair' = chronology p1120 entry, same date and place"
+E2b8cc3fee3,E65045951e9,"Bayou Vidal Apr 7 1863 (index p69) = Skirmish at Dunbar's Plantation, Bayou Vidal Apr 7"
+Efdff7cd5c9,E405fc7378c,"Bayou Vidal Apr 15 1863 (index p69) = Dunbar's Plantation, Bayou Vidal Apr 15"
+E3eadf5a2d0,Ef4c6c2080e,Edward's Ferry Sept 3-4: Part III p661 1st Md Cav dates it 1861 but Part II (p582/588) lists 1st Md Cav at Edwards Ferry Sept 3-4 1862 and has no 1861 entry; year misprint
+Ed9aa092be5,E23dba41729,Operations about Dams 4 and 5 Dec 17-20 1861; same DYER2 p123 entry OCR'd as 'Dam 4-5'
+Ea4727994bb,Ea0527a169c,'Battles outh Mountain' Sept 14 1862 (p1376 1st Ohio Bty) = Battle of South Mountain
+Eae10d86240,Ea0527a169c,Boonesborough (Turner's) Gap Sept 14 1862 (DYER2 p83 Illinois table) = South Mountain
+E9d6cd384ba,E5f582efd92,Boonsborough Sept 15 1862; both carry 8th Ill Cav (p83 vs p21/p581)
+E879cccb4bd,Eecc7429ae6,Boonsborough Sept 7 1862; p83 index form of same Part II entry
+E029a7c1b92,E37673f7b8e,near Boonsboro Sept 10 1862; p662 1st Md Cav = Part II p581 1st Md Cav detachment
+Eae5cc9090e,Ec2e4c7bed8,Sept 19 1862 action Sharpsburg/Shepherdstown and Blackford's (Boteler's) Ford; all 54 participants are in Shepherdstown Ford engagement
+E0642d03d90,Ec2e4c7bed8,Boteler's Ford Sept 19 1862 (DYER2 p83) = Shepherdstown (Blackford's/Boteler's) Ford
+E33a77aefe7,Ec2e4c7bed8,'Shephardstown Ford' Sept 19 1862 Part III spelling; 5/5 participants shared
+E9a381212c7,E5518e285b5,Boonsboro July 8 1863; 24 shared participants
+E331ca60ef6,E78bf937740,"'Pa., Pa.' July 2-4 1863: p702 1st Mass Bty reads 'Battle of Gettysburg. Pa., July 2-4'"
+Eba12c3d4c7,E2a362e9156,New York draft riots July 13-16 1863; Part III form of Part II 'Riots
+Ebbf23bb16b,E961315e378,Charlestown (Charleston) and Berryville Pike Oct 18 1863 (p787 6th Mich Cav) = Engagement at Charlestown W.Va. Oct 18
+Ed145797663,E9d800ec731,Woodstock/Edenburg/Mt Jackson Nov 16 1863 (p787) = Skirmish at Woodstock Va. Nov 16; mis-stated PA
+Ed53dacedc8,Eadfb5a8457,Hoke's Run = Falling Waters July 2 1861; variant 'Action Falling Water Hoke's Run' same PA units
+E3f01c93ab0,Edc2b217694,Belington July 7-12 1861 = Laurel Hill and Belington; same 7th Ind/14th Ohio
+E5b52df7f60,Effa867af62,Scarytown July 17 1861 = Scarry Creek (variant 'Scarry Creek Scarrytown'; Burdsall's cavalry)
+Eb5343985f1,E4b186dbee4,Point Mountain Turnpike Sept 11-12 1861; 17th Ind in both
+E65f67d35bf,E4c34ab921d,"Cheat Mountain engagement Oct 3-4 1861 (p106 index) = Greenbrier River ('Engagement, Greenbrier River, Cheat Mountain')"
+E665e3a26bf,E11366fd80a,Capture of Suttonville/Braxton C.H. 1st W.Va. Cav; Part II date Dec 29 1861 (p1842 'November 29' Part III)
+Eb92c7f6318,E35bf0f4c07,Charleston/Charlestown May 17 1862; 37th Ohio only unit in both
+Ec75e74533b,E8fba1f4b9c,'Wosdensville' OCR of Wardensville May 28 1862
+E33bed0c1ba,Ec0296e6c7b,near Cannelton 44th Ohio: Part III p1459 Sept 12 vs Part II p1102 Sept 11 1862; same unit and place
+Eb641c0d3fa,E3bfa8ab4f3,Shepherdstown and Martinsburg Oct 1 1862; Battery M 2d US in both
+E16e9a1dd3d,E42f7f4196c,Paw Paw Oct 4 1862 (54th Pa Co B) = Attack on Little Cacapon Bridge and Paw Paw Tunnel
+E80c5a4ddd3,Ed8260ae625,'Smithville' = Smithfield W.Va. reconnaissance Oct 16-17 1862; 9th Mass in both
+E4695d66b34,E4e3a290ee2,near Burlington/Purgitsville/Going's Ford Apr 6-7 1863 = Skirmishes at Burlington (variants Purgitsville/Going's Ford)
+E5f8f27147d,E0d7b31cc85,Reconnaissance toward Wardensville Apr 20 1863 (Part III) = Part II Reconnaissance to Wardensville
+Ed74796527a,E5705402708,Cheat Mt. Pass Sept 14 1863 (p106 index) = Cheat Mt. Summit Sept 14 1863 (p1109 list)
+E821db0b5c5,Eaae31472b6,Bell's Mills and on Elk River Aug 27 1863 = Ball's Mills (variant 'Ball's Mills and on Elk River')
+E4eebd7d73e,E60618ffbf7,Raid on Va and Tenn RR Dec 8-25 1863 (p1094 index) = Averell's expedition same dates
+E76f540d563,E5f8d9a7606,Scout Pocahontas County May 15-30 1864 = Scout from Beverly through Pocahontas Webster Braxton May 15-30
+E4111c433f5,E31455fb9e6,'Warfield' OCR of Winfield Oct 26 1864; 7th W.Va. Cav (1 Co.) in both
+E5118888b0d,Eb603c5def1,'Mostly captured' Jan 11 1865 (p1351 8th Ohio Cav) = capture at Beverly Jan 11 1865
+E006de6ec0e,E1bf6d27ef8,Scout Pocahontas County Apr 15-23 1865 already a variant of the Randolph County scout same dates
+E23ca9f2896,Ef228a4bebc,"DYER1 p352 3rd Kansas Battery organized with guns captured at Old Fort Wayne (Oct 27 is the organization date); the capture is the Old Fort Wayne action Oct 22, 1862"
+E0620d861a3,E3f3927118a,"Index entry (DYER2 p149/187) 'Fort Jackson, Ga. Seized Jan. 26, 1861' is the Part II entry 'Seizure of Oglethorpe Bks., Savannah and Fort Jackson' Jan. 26 (p443)"
+Edff9c48ce5,Eae2bb598f3,"DYER3 p1150 'Siege operations against Fort Pulaski, Feb.-Apr.' = Part II Operations against Fort Pulaski Jan. 28-Apr. 11, 1862"
+E780e366fca,Ec7d85a6ee1,"DYER3 p1195 'Wilmington and Whitmarsh Islands March 30-31' = Part II Affairs at Wilmington Island and Whitmarsh Island Mch. 30-31, 1862"
+Edc3ec61ddf,Ee20ec6caa5,"DYER3 p209 'Action at Lake Chicot, Ark., June 6. Defeat of Marmaduke.' - the defeat of Marmaduke is the Lake Chicot/Old River Lake fight June 6, 1864"
+Ec5cfdd8df1,E7c3aad6ee1,"DYER3 p533 same wording 'Reconnaissance from Grand River to Fort Gibson, Tahliquah and Park Hill, and skirmishes' printed June 14-17; Part II and p548 give July 14-17, 1862; only one such reconnaissance"
+Eb673166b7c,E86e39fde17,"Index-only (DYER2 p92) 'Cabin Creek, Engm't July 1-2, 1862' is a year misprint for Cabin Creek July 1-2, 1863; no 1862 Cabin Creek fight in Part II or Part III; no participants"
+E9afd8c1e2d,E77c26d9853,"DYER3 p856 'Defence of Fort Ridgly August 20-22' = Part II Actions at Fort Ridgely Aug. 20-22, 1862"
+E0eaf7b468f,Ea870a39513,"Index (DYER2 p148) 'Fort Gibson Action Mch. 28, 1863' is the only Mch. entry; Part II p1123 and Part III p2089 give the action March 27; date off by one"
+E5297c8c4e6,Ebb02bc0e92,"Fort Blount = Fort Gibson; DYER3 p2087 Fort Blount April 30 = Skirmish at Fort Gibson Apr. 30, 1863"
+E828f2550dd,E11de3f09b7,"Fort Blount = Fort Gibson; DYER3 p2089 Fort Blount June 19 = Skirmish at Fort Gibson June 19, 1863"
+E9ffbde0899,Ec64f2703d7,"DYER3 p530 'Elk Creek, near Honey Springs, July 12' is the Honey Springs/Elk Creek engagement July 17, 1863 (date misprint; no other Elk Creek fight)"
+Edf2700d3af,E9b8d6caf8b,"DYER3 p1402 'Cedar Creek, near Rome, May 3. Regiment captured' = capture of Streight's command near Rome May 3, 1863"
+E116ba09a55,E84c5592aa5,"DYER3 p1880 'Lane's Prairie, Marian [Maries] County, May 26' between Nov 1863 and June 1864 entries = Skirmish at Lane's Prairie, Mo., May 26, 1864; not Georgia"
+E1904d39e4c,E4f708a0e2c,"DYER3 p313 'New Haven October 29. Capture of 3rd Georgia Cavalry' - same fight as the New Haven, Ky. entry from that record"
+Ea68eb9e788,E72ba4c78f0,"Part III 'Action at Georgia Landing, near Labadieville, and at Thibodeauxville' (dated Oct 28, mis-stated GA) = Part II Action at Georgia Landing, near Labadieville, La., Oct. 27, 1862"
+E49cc25454c,Ec64f2703d7,"Honey Springs = Elk Creek, Ind. T., July 17, 1863 (same engagement; DYER3 p530 'Elk Creek, near Honey Springs'); E49cc carries the Honey Springs loss (13 k, 62 w) of the same fight"
+Ec72c5a16f5,E06fe6808d9,"Both Part III: 'Alpine September 9' (DYER3 p1788) and 'Winston's Gap, Alpine, September 9' (p1790) - same skirmish at Alpine, Ga., Sept 9, 1863"
+E232c30d4f5,E87546d9711,"DYER3 p335 'Davis Cross Rroads or Dug Gap September 21' is listed before 'Battle of Chickamauga September 19-20' - misprint for Davis Cross Roads/Dug Gap Sept 11, 1863"
+E4432fbb7d4,E8c7abe12bf,"DYER3 p296 'Pea Vine Creek September 18' = Part II Skirmish at Pea Vine Ridge Sept 18, 1863 (p298 'Pea Vine Ridge and Reed's Bridge, Chickamauga Creek, Sept 18')"
+E22c7f4c0a6,E5270d37050,DYER3 p370 'Vinyard's House September 19' is a position on the Chickamauga field on the first day of the battle
+E5ee66828d0,E84ee5fb81a,"DYER3 p1486 'Mission Ridge November 25. Pursuit to Graysville September 26-27' - month misprint for Pursuit to Graysville Nov 26-27, 1863"
+E9169dd1e1c,Ec16d5ecc82,"'Tunnel Hill, Mission Ridge, Ga.' Nov 24-25 1863 (21st Ky) = Actions at Tunnel Hill, terminus of Missionary Ridge, Tenn. (21st Ky listed); wrong state"
+E87748e90f3,E5f34b25945,"Part III 'Missionary Ridge and Shallow Ford Gap Sept 22' = Part II Skirmishes at Missionary Ridge and Shallow Ford Gap, Tenn., Sept 22, 1863 (name variant already on E5f34)"
+E06706acf13,E84ee5fb81a,"DYER3 p124 'Mission Ridge November 25. Pursuit November 26-27' - the pursuit after Missionary Ridge = Pursuit to Graysville Nov 26-27, 1863"
+E912e8adc39,E5d426b1cad,"DYER3 p2015/2016 'Graysville November 26; Pea Vine Creek November 27' vs p2011/2012 'Graysville November 26. Pea Vine Valley November 27' - same brigade, same day, same place; not a battle"
+Ea755609552,E2923ae7b23,"DYER3 p392 'Tunnel Hill June 6-7' listed before 'Rocky Faced Ridge May 8-13' - misprint for Tunnel Hill May 6-7, 1864"
+E31d8e1b03d,E349fef2911,"Index-only 'Mill Creek Gap, Combat May 8-9, 1864' (DYER2 p225) = Part II 'Combat, Buzzard's Roost Gap or Mill Creek' May 8-9"
+Eb861cab127,Ee190460935,'Mill Creek or Dug Gap May 8' (DYER3 p1279) = 'Dug Gap or Mill Creek May 8' (same words reversed)
+E2ea3e19e99,Ecfa719fbfd,"DYER3 p568 'Vernell Station May 11' (unit arrived Dalton May 11) = Action at Varnell Station May 12, 1864; spelling variant, date off by one"
+Eaa5918955b,Ec89f67d7bb,"'Snake Creek Gap and Sugar Valley, near Resaca, May 9-10' (DYER3 p526/1507) = Combat at Sugar Valley May 9, 1864 (McPherson's advance through Snake Creek Gap)"
+Ebb905377da,Ef9b88cd492,"DYER3 p227 'Ruff's or Vining Station July 4. Chattahoochie River May 5-17. Peach Tree Creek July 19-20' - month misprint for operations on line of the Chattahoochee July 5-17, 1864"
+E6ba9329f08,Ef9b88cd492,"'On line of the Chattahoochie' July 5-17, 1864 = Operations on line of the Chattahoochee River, Ga., July 5-17"
+Eb714d6e259,Edc37218479,"Part III 'Near Kingston May 19-22' = Combats near Kingston May 18-19, 1864 (variant 'Near Kingston May 19-22' already on Edc3)"
+E31b038bf02,Eb2bfd1808c,"DYER3 p346 'Statesborough May 23' (between Cassville May 19 and Burnt Hickory May 24) = Action at Stilesborough, Ga., May 23, 1864; OCR/spelling"
+E8ed58faded,E7dece483e2,"'Movements on Dallas May 18-25' = Advance on Dallas May 18-25, 1864 (variant 'Movement on Dallas' already on E7de)"
+E83dd3c07b4,E8be8f8bd3f,"DYER3 p198 'Brush Mountain June 1 / 5' is a line break in 'June 15'; = Combat of Brush Mountain June 15, 1864"
+Ea8c76b6e29,E8be8f8bd3f,"DYER3 p198 'Brush Mountain June 1 / 5' is a line break in 'June 15'; = Combat of Brush Mountain June 15, 1864"
+E05750eba4c,Eb91b81c1f7,"DYER3 p233 'Assault on Kenesaw June 27. On line of Nickajack Creek June 2-5. On line of the Chattahoochie July 5-17' - month misprint for Nickajack Creek July 2-5, 1864"
+Ee5067d588a,E7e026fd18f,"DYER3 p852 'About Dallas June 2-5' = the battles about Dallas, New Hope Church and Allatoona Hills May 25-June 5, 1864"
+E1a7f5f4680,E20efdf5e80,"DYER3 p427 'Nickajack Creek July 2-5. Rottenwood Creek June 4. Chattahoochie River July 5-17' - month misprint for Rottenwood Creek July 4, 1864 (p1337 has 'Rottenwood Creek July 4')"
+E438dfda429,Ef9b88cd492,"DYER3 p1481/p239/p296 'Ruff's Station July 4. Chattahoochie River June 5-17. Peach Tree Creek July 19-20' - month misprint for operations on line of the Chattahoochee July 5-17, 1864"
+E13cceee2a2,E7e026fd18f,"DYER3 p1042 'Operations on line of Pumpkin Vine Creek and battles about Dallas, New Hope Church and Allatoona Hills May 25-June 5' (dates mis-taken from the following Kenesaw entry) = E7e0"
+Ed6636bb50b,E5e91b851b3,"DYER3 p1364 'Near Cassville May 19. [Pine Hi]ll June 11-14' - the June 11-14 entry is Pine Hill, not Cassville"
+Ee598916394,E7adbe033d8,"DYER3 p1492 'Chattahoochie River July 5-17. Peach Tree Creek June 19-20. Siege of Atlanta July 22' - month misprint for Battle of Peach Tree Creek July 19-20, 1864"
+Edb0fd45264,E32ec6857bd,"DYER3 p1585 'Rossville Ferry July 5' = Skirmish at Rosswell's (Roswell) Ferry July 5, 1864; spelling variant"
+Ecf3e315f18,E24acedb24b,"DYER3 p478 'Ezra Chapel, Hood's second sortie, July 23' - Hood's second sortie is the Battle of Ezra Chapel July 28, 1864"
+E084180f066,E90adedcc54,"DYER3 p6 'Battle of Jonesboro ... Bolensville September 3. Rome September 6' = Part II Skirmish at Rollinsville, Ga., Sept 3, 1864; OCR spelling"
+E00f93d141f,E033c82b090,"Dyer has one action at Prior's/Pryor's Creek, Ind. T.: Part II p1124 lists it Sept 14, index p268 Sept 19, 1864; same place, no other such action; neither has participants"
+E275e4680f5,E86deb7effa,"DYER3 p160 14th/15th Ill. Battalion 'Big Shanty Oct 3, Ackworth Oct 4, Morris Station Oct 4 (Detachment)' = Skirmish at Moon's Station, Ga., Oct 4, 1864 (railroad station between Big Shanty and Ackworth)"
+E7708d1168d,Ef228a4bebc,"Index-only 'Old Fort Wayne, Ind. T. -- Action Oct. 22, 1864' (DYER2 p249) is a year misprint: the Part II Ind. T. tables list 'Oct. 22 Action, Old Fort Wayne, or Beattie's Prairie, near Maysville' under 1862; no 1864 action there"
+E524d723609,E7a30b30390,"DYER3 p178 'March to the sea Nov 15-Dec 10. Griswoldsville December 22. Siege of Savannah December 10-21' - month misprint for Engagement at Griswoldsville Nov 22, 1864"
+E6914b201ff,Eea2e9a05d8,"DYER3 p249 'Occupation of [Tuckum]'s Cross Roads October 26-29' (name truncated) = Expedition to Tuckum's Cross Roads Oct 26-29, 1864"
+E6d226466ad,E555cd0dbc5,"DYER3 p1337 'Rome October 10-11. Narrows November 11. Coosaville Road November 13. Near Summerville October 18' - month misprint; = Skirmish at Narrows Oct 11, 1864"
+E58dff1387e,Ed6f4f863fc,"DYER3 p1337 'Narrows November 11. Coosaville Road, near Rome, November 13. Near Summerville October 18' - month misprint; = Skirmish at Coosaville Road Oct 13, 1864"
+E4cfb8d7ed4,E62cfff9bda,"DYER3 p2054 'Potter's Expedition April 5-25. Dingle's Mills April 9. Statesboro April 15' = Skirmish at Statesburg, S.C., Apr. 15, 1865; not Georgia"
+Ed64383ed0e,E491f555b08,"'Columbia, Ga., April 16' (DYER3 p1350/371/427/887, Wilson's Raid) = Skirmish at Columbus, Ga., Apr. 16, 1865; no Columbia in Georgia on that raid"
+Efd77c621fb,E7d935333ce,"Part II 'Expedition, Coosawattee River' Apr 1-4, 1865 (DYER2 p441) = Expedition from Dalton to Coosawattie River and Spring Place Apr. 1-4, 1865"
+Ecf27800698,E7d935333ce,"Index-only 'Coosawattee River, Action Apr. 1-4, 1865' (DYER2 p116) = Expedition from Dalton to Coosawattie River and Spring Place and skirmishes Apr. 1-4, 1865"
+E3d11abc640,E8305270df7,"Index-only 'Summerville, Ga. Skir May 6, 1865' (DYER2 p307) = Part II 'May 5 Skirmish, Summerville' (p497); date off by one; no participants"
+E62fbf623b2,E9643507aa3,"'Edenton, Ga.' Nov 21, 1864 (index p134, DYER3 p1486 'Near Edenton') = Skirmish near Eatonton, Ga., Nov 21, 1864; no Edenton in Georgia"
+E62d0762604,E217882754b,"DYER3 p560 'Towallaga Bridge November 16' = Skirmish at Towalliga Bridge Nov 17, 1864; spelling variant, date off by one (Kilpatrick's crossing Nov 16-17)"
+E3a0fbd6887,Eb91b81c1f7,"'Operations at Nickajack Creek, Ga. July 2-5' dated 1865 is a year error; = Operations at Nickajack Creek July 2-5, 1864"
+Ec1247b91a6,Eb51ea69f41,"DYER3 p317 'Dumont's Expedition over Cumberland Mountains, June' = Dumont's Expedition over Cumberland Mountains June 11-19, 1862"
+Ed8ece6d6da,E408c897420,"Same text, same page (DYER3 p1114) 'Ordered to join Fremont in West Virginia, and pursuit of Jackson up the Valley, April and May' split in two by month"
+E3ffb3ff646,Eb55f050a38,"DYER3 p1511 'Defence of Cincinnati against Kirby Smith's threatened attack' Aug-Sept 1862 = Defence of Covington, Ky., and Cincinnati, Ohio, Sept 4-12, 1862"
+Ec7926622dc,Eb55f050a38,"DYER3 p1466 'Defence of Cincinnati, Ohio, against Kirby Smith's threatened attack' (undated) = Defence of Covington and Cincinnati Sept 4-12, 1862"
+E875ac79ce1,E3223c47c7f,"DYER3 p819 'Cover Pope's retreat from Bull Run to Washington' (undated) = Cover retreat of Pope's Army to Washington Aug 31-Sept 2, 1862"
+E6ccc1f25bf,E3223c47c7f,"DYER3 p365 'In works at Centreville and cover Pope's retreat to Washington Aug 29-Sept 2' = Cover retreat of Pope's Army to Washington Aug 31-Sept 2, 1862"
+E4dcba57ba8,Eb6d648bb32,"DYER3 p866 'Scouts in Calloway County September 4 ... Portland October 16. Broken up November 11, 1862' - truncated 'Portl' = Affair at Portland, Mo., Oct. 16, 1862 (year wrong as 1863)"
+E699cd366a6,E0addbf4621,"'Seizure at Apalachicola Arsenal' Jan 6, 1861 (no state) = Seizure of U.S. Arsenal at Appalachicola, Fla., Jan. 6, 1861"
+Ec1bc43e9e1,E92c5fa2ef9,"Garbled 'Skirmish at Operations in Owens River Valley' Apr 24-May 26, 1863 = Operations in Owens Valley, Cal., from Apr 24, 1863"
+E3c65bfc24c,E9274f7c3a4,"truncated 'Ky., in pursuit of Bragg' Aug 21-Sep 25 1862 = March to Louisville in pursuit of Bragg"
+E32e53518a0,Eabf4ed4508,"Same accident Sept 17, 1861: Ohio & Mississippi R. R. bridge No. 48 over Beaver Creek, train carrying 19th Illinois (DYER3 p140 and p167)"
+Ef6e1c9c354,E39665995a7,"'Battles of the seven days before Richmond' June 25-July 1, 1862 = Seven Days Battles before Richmond, Va."
+Ec212e77934,E636b187843,"'Steele's march through Florida to Mobile' from Mar 20, 1865 = Steele's Expedition [from Pensacola] to Mobile, Ala., Mar 20, 1865"
+E2d53fb1a9b,E84ee5fb81a,"DYER3 p376 'Pursuit to Graysville East Tennessee till February 1864' is two entries run together: Pursuit to Graysville (Nov 26-27, 1863) and [operations in] East Tennessee till Feb 1864"
+E182fc556de,E3d4f1b689d,"DYER3 p878 'Old River L[a.] May 22' = Action at Old River, La., May 22, 1864 (Red River campaign); 'Lake' read from the 'La.' abbreviation"
+Efa90cb5720,Ec04fe5a259,"'Rapidan Campaign May-June, Battles of the Wilderness' dated May 5-7, 1864 = Battle of the Wilderness May 5-7, 1864"
+E996a8d9dd2,E6348635692,"'Ringgold-Chattanooga Campaign' Nov 23-27, 1863 = Chattanooga-Ringgold Campaign Nov 23-27, 1863 (words reversed)"
+E64b021f4f7,E37d2db05ed,"DYER3 p1604 'Winchester January 3, 1864' = Reconnaissance to Winchester, Va., Jan. 3, 1864 (variant 'Skirmish, Winchester, Va.' already on E37d)"
+E2ec16c62b6,Ed97bc72094,"Index-only 'Allatoona Pass, Engm't July 1-2, 1864' (DYER2 p56) is a month misprint: Part II (p468) lists 'June 1-2 Engagement, Allatoona Pass'; no July engagement there; no participants"
+E916075470b,Ef6804cbbad,"Loss-table entry 'May 2 -- Stone Church 3 k, 2 w' (DYER2 p15) = Skirmish at Stone Church, Ga., May 1, 1864 (only Stone Church fight in Part II); date off by one"
+Efe83e28984,E4586bfefad,"Whitmarsh Island is in Georgia (Savannah River), not S.C.; 'Skirmish at Whitmarsh Island Apr 16, 1862' = Skirmish at Wilmington and Whitmarsh Islands, Ga., Apr 16, 1862 (variant 'Whitmarsh and Wilmington Islands' already on Efe8)"
+Ea1c287c0b7,Ec7d85a6ee1,"Whitmarsh Island is in Georgia; index 'Whitmarsh Island, S. C., Affair Mch. 30-31, 1862' (DYER2 p330) = Affairs at Wilmington Island and Whitmarsh Island, Ga., Mch. 30-31, 1862"
+Ecedaaffd97,E5d426b1cad,"Part III 'Graysville November 26. Pea Vine Valley November 27' (DYER3 p2011/2012) = Part II Skirmish at Pea Vine Valley Nov 26, 1863 (only Pea Vine Valley entry; valley straddles the Tenn.-Ga. line)"
+E5f16ea9d06,E9268bc49b2,"DYER3 p1622 'Operations in North Georgia and East Tennessee January 31-April 24' = Operations in Northern Alabama and Eastern Tennessee Jan 31-Apr 24, 1865 (same named operation, identical dates)"
+E28ab142024,E9354456f60,"DYER3 p2089 'Fourteenmile Creek October 30' = Skirmish at 14-mile (Fourteen Mile) Creek, Ind. T., Oct 30, 1863"
+Ea6f3449b1f,E2cee8cddb4,"Index-only 'Operations of Cherokee Nation Sept. 11-25, 1864' (DYER2 p106) is a year misprint for Operations in Cherokee Nation Sept 11-25, 1863 (Part II p1122, Part III p530/533/539); no participants"
+E8d737d9b98,E0f0e7ad758,"Index 'Fort Gibson, Ind. T. -- Exp. to Dec 1862' (DYER2 p148) = Part II 'Expedition toward Fort Gibson' Dec 1862 (p1123)"
+E57ec8a47e0,E8ed62c71d3,"OCR spelling: 'Mesilia, N. M' Jul 25 1861 in NM loss table DYER2 p53 = Skirmish at Mesilla Jul 25 1861"
+E25ef504f51,E535d4dffab,Parajie/Peraje/Paraje N. Mex. May 21 1862: one affair (index DYER2 p253 lists single entry); spelling variants
+E3019e20d48,E535d4dffab,"'Parejie May 21' DYER3 p1944 = Affair at Peraje (Paraje) May 21 1862, same unit"
+Ea8aa6404a9,Ea3a9b8eaa2,"Fort Johnston = Fort Johnson, N.C. seized Jan 9 1861; index lists single entry (DYER2_004 'Fort Johnson, N. C. Seized Jan. 9, 1861')"
+Ec8857314d0,E788613bf28,"Occupation of Fort Gaines Jan 5 1861 (DYER2 p345) = Seizure of Fort Gaines Jan 5 1861; index lists only 'Seized Jan. 5, 1861'"
+Ee425faca24,E65435bd059,Occupation of Fort Morgan Jan 5 1861 (DYER2 p345) = Seizure of Fort Morgan Jan 5 1861; index lists only 'Seized'
+E7a1b89d0a7,E7a4124a74f,Occupation of Mt. Vernon Arsenal Jan 4 1861 (p348) = seizure of Mount Vernon Arsenal same day
+E35f70c6631,E21979c47ee,"'Engagement at Powell, Fort' Aug 5 1864 = Fort Powell evacuated Aug 5 1864; index lists only 'Fort Powell Evac Aug. 5, 1864'"
+E94f768e1cf,E34edec173e,Fort Macon seized Apr 15 1861 (index); p737 copy dated Apr 16 is same seizure
+E544ecdc939,Ef05c8461d7,"Bear River Utah 'Jan. 26' is the loss-table date (DYER2 p53, 63 casualties) of the Jan 29 1863 engagement; same 2 units; index lists only Engm't Jan 29"
+Ec769895777,E5e81411790,Monroe's Cross Roads: SC loss table DYER2 p33 dates it Mch 8 (183 casualties); index lists only Engmt Mch 10 1865; same units
+Ee83d36b4b0,Eb58784b33b,"'Ivy Creek Nov 7' (Battery D 1st Ohio, DYER3 p1365) = Engagement at Ivy Mountain Nov 8 1861, same battery; index lists only Ivy Mountain"
+E17debe7155,Eabb2e719cb,"'Joe Underwood Camo' index Oct 21 (DYER2 p189) vs chronology 'Oct. 24 Attack, Camp Joe Underwood' (DYER2_014); one attack"
+Efdb90c300c,E4c75678f02,"Near Russellsville Jul 3 1862 (1st Ohio Cav) = Skirmish near Russellville, Ala. Jul 3, same unit"
+E8d36b6b7f5,E0d81d18c2e,"'Action at Jennies' Jan 7 1862 truncated = Action at Jennie's Creek, Ky."
+Efef712e2b9,E5af3359c17,'Bear Wallow and near Munfordsville Dec 25' 12th Ky Cav = Action near Munfordsville Dec 25 1862 (12th Ky Cav listed)
+E8070e88382,E3d8c165c59,"Burksville Nov 8 = Skirmish at Burkesville Nov 8 1862, same unit 5th Ky Cav"
+E90be27a4fb,Ed0b1fe6660,"index-only 'Cross Road, Ky.' Oct 18 1862 (p120) = Nelson's Cross Roads Oct 18 (variant 'Skirmish, Cross Roads, Ky.')"
+E3244dd7b49,Ed5859cbc6a,"'Fayette, N. C., March 11' (23rd Mo, DYER3 p946) = Fayetteville, N.C. Mar 11 1865"
+Ec4a6deeec8,E54e3d2aadb,'Frankford Oct 9' 4th Ohio Cav = Skirmish at Frankfort Oct 9 1862 (4th Ohio Cav listed)
+E57a33e944d,Edb0ff93909,Action at Owensboro Sept 18 1862 (12th Ky Cav) = Skirmish at Owensborough same day same unit
+E99b7c9253b,E8cd470027b,"'Capture of Saulsbury' Apr 12 1865 = Engagement at Salisbury, N.C. Apr 12"
+E15aad389ef,Ec1a1af7d84,Index 'Expedition to Swansboro' Apr 29-30 1864 = Expedition from Newport Barracks to Swansborough Apr 29-30
+E90c183688f,Eadb0c84bb3,"'Woodbury, Ky.' Jul 5 1863 (26th Ky) = Skirmish at Woodburn Jul 5 1863, same unit"
+Ea228ae48f6,E7400304d8c,Surrender of Johnston's army Apr 26 1865 = Surrender of Johnston and his Army
+E7400304d8c,Edbccd9084b,"Surrender of Johnston and his army Apr 26 1865 = Surrender at Bennett's House Apr 26 (same day, near-identical unit lists; Dyer II: surrender at Bennett's House)"
+E95af3ef5ee,Ed4f679f788,bare 'Kinston March 14' 1865 = Occupation of Kinston Mar 14 1865
+E4f9d11c848,E20e909b71e,Battle of Goldsboro Dec 17 1862 = Engagement at Goldsborough Bridge Dec 17 (same units; index p162)
+Ef059648a49,E1199e2f842,"Advance on and capture of Decatur, Florence and Tuscumbia Apr 11-14 1862 = Advance on and capture of Decatur Apr 11-14"
+E6abc39836a,E7151c65a41,"junk name 'N. C.' Feb 22 1865 (107th Ill, DYER3 p279 'Capture of Wilmington, N. C., February 22') = Occupation of Wilmington"
+E145bc6c823,E45a36a699a,"'Cane Creek, Ala.' Feb 14 1862 (4th Iowa, DYER3 p485) is Crane Creek, Mo. Feb 14 1862 (4th Iowa was in Curtis' Missouri campaign)"
+E3bf782c00b,E1aedef48a3,"Action at Rogersville May 13 1862 (1st Wis, 38th Ind) = Expedition to Rodgersville, Ala. May 13-14; same units; wrongly TN"
+Ef359e908d3,Eb06f59455d,"'Purcellsville and Hamilton' Mar 21 1865 (12th Pa Cav, Loudoun Rangers) is Loudoun Co. Va. = Skirmish at Hamilton, Va.; NC state wrong"
+E445a80fe7c,E25825778d6,"Index p212 'Lyon County, Va. -- Skir Apr. 29, 1865' is the Lyon County, Ky. skirmish the same day (no Lyon County in Virginia)"
+Eeb2b4fdb94,Ef12a168986,"Union City Sept 2 1864 (7th Tenn Cav, 4th USCHA) = Skirmish at Union City, Tenn.; same units"
+E7bd3f205c6,Ed9aff37d10,"Lebanon Nov 11 1862 4th Mich Cav (KY list) = Skirmish at Lebanon, Tenn. Nov 11 1862, same unit"
+E53b44b97d2,E46a3338c2a,"index-only Little Osage River Oct 25 1864 = 'Engagement at Mine Creek, Little Osage River, Marais des Cygnes' (one Dyer entry)"
+E1b8af0db90,E46a3338c2a,index-only Marais des Cygnes Oct 25 1864 = same combined Mine Creek entry
+Eeb4207459e,E00c5b914fd,Two League Cross Roads near Lexington: chronology Feb 16 vs index/unit records Feb 15 1865; same units
+E07837ebd26,E00c5b914fd,"index-only 'Lexington, S.C.' Feb 15 1865 = Two League Cross Roads near Lexington Feb 15 (chronology variant 'Skirmish, Lexington')"
+E1208d3cbe8,E0820e18694,"Morrisville and occupation of Raleigh Apr 13 1865 (2nd/3rd Ky Cav) = Skirmish at Morrisville Apr 13, same units"
+E4220cd252a,Eeb3b7933ff,Reconnaissance of Mobile Jan 20 1864 = Reconnaissance of Mobile Bay Jan 20 1864
+E8a4506dbe9,Ea3122aa98e,"same Part III line 'Actions on James Island July 2, 9 and 10' split into two events"
+E3d1361af5b,E266cf1c098,undated 'Occupation of Goldsboro and Raleigh' = dated event of same name
+E934e918c35,E7821de0517,Expedition to Kinston Mar 3-14 1865 (2nd Mass HA) = Advance on Kinston Mar 4-14 1865
+E4f9a337bcc,Ea54f540292,"Jackson's Mills, Southwest Creek Jun 22 1864 (132nd NY) = Skirmish at Southwest Creek Jun 22 (132nd NY listed, row 'Jackson's Mills June 22')"
+E261fc98f22,Ebb1efdf665,"Vincent's Cross Roads and Bay Springs Oct 26 1863 (1st Ala Cav) = Skirmish at Vincent's Cross Roads near Bay Springs, Miss.; AL wrong"
+E0cdb1f469d,E3fe1f3a5de,Occupation of Decatur (24th Ill) Apr 16 copy (p353); index p125 lists only Apr 13 1862; same unit
+E87c12ac9f8,Efcb912aaff,"Harrellsville Jan 22 (NC chronology p730) vs Jan 20 1864 (index, unit records); identical 5 units"
+Ef311910bf1,Eae8142c0a0,'Battery captured' (Battery D 1st Ohio) text says captured September 17 = Siege of Munfordsville Sept 14-17 1862; Oct 1-15 dates wrong
+E2bfeb2830f,E4666730bd2,80th Illinois 'Surrendered to vastly superior forces under Forest' = capture of Streight's brigade May 3 1863
+E0d356d0254,E6daae3fc07,truncated 'Siege of Forts Wagner' (Battery H 3rd RI) = Siege of Fort Wagner
+E490ec4251b,Ed8b1c368d2,Core Creek 'Mch. 6-8' NC loss table DYER2 p31 = Skirmish at Core Creek Mch 7 1863; index lists none for 6-8
+E192b67e98c,Ef497f74bf8,"Reconnoissance to Monterey Apr 28-29 1862 = Skirmish at Monterey Apr 28-29; same dates, same units (2nd Iowa Cav, 2nd Mich Cav, 27th/39th/63rd Ohio, Bty C 1st Mich); DYER2 p817"
+E1fec2f7f5c,E621faadffb,"'Columbia and Kinderhook' Aug 11 1862 (3rd Ky Cav det., DYER3 p556) = Affair at Kinderhook Aug 11; 3rd Ky Cav already a participant"
+Ec3dab3350b,E3413144fdf,69th Ohio 'Expedition to Gallatin and action with Morgan Aug 13' (DYER3 p1492) = Skirmish at Gallatin Aug 13 1862 (69th Ohio already listed; variant 'Action with Morgan at Gallatin')
+E525de3867e,Edc7662ee24,"'Occupation of Tullahoma' row is really the Middle Tennessee or Tullahoma Campaign June 23-July 7 1863 (66 recs, all variants/texts are the campaign); fold into the campaign record"
+E28c0316498,E7eb1cc53af,"'Middletown and Hover' Jan 31 1863 (3rd Tenn Cav, DYER3 p1792) = OCR of Middleton and Rover; Skirmish at Unionville and Middleton Jan 31 already holds 3rd Tenn Cav 'Skirmish, Middleton'"
+E6326b03e6c,E8e4cfc0200,"Action at Anderson's (or Mountain Gap) near Smith's Cross Roads Oct 1 1863 (21st Ky, DYER3 p598) = Skirmish at Anderson's Gap Oct 1 1863 (DYER2 p775)"
+E5f47784109,E0775ebf3b5,"'West Harpeth River, Franklin' Nov 30 1864 (7th Ill Cav, DYER3 p91) is the cavalry fight on the Harpeth during the Battle of Franklin; 7th Ill Cav listed at Franklin DYER2 p872"
+E2c380b26ab,E4d4942a6ca,"Part II 'Dec 5-7 Demonstration on Murfreesboro' (DYER2 p873) = Part III 'Siege/Attack on Murfreesboro Dec 5-12 1864'; same units (61st Ill, 12th/13th Ind Cav, 174th-181st Ohio, 13th NY Bty)"
+E6a61c35767,E228380a238,"'Big Spring, near Rogersville' Dec 12 1864 (9th Tenn Cav, DYER3 p1799) = Action at Big Creek near Rogersville Dec 12 (DYER2 p873: TENNESSEE 8th, 9th, 13th Cav)"
+E7d4563ab37,E228380a238,"Index 'Rogersville, Tenn. -- Action Dec 12 1864' (DYER2 p279) refers to the single chronology entry 'Dec 12 Action, Big Creek, near Rogersville' (DYER2 p873)"
+E2a82ab3484,E25016da38e,"Part III 'Expedition from Bolivar to Grand Junction and LaGrange, and skirmishes Sept 20-22 1862' = Expedition from Bolivar Sept 20-22 (same units 2nd Ill Cav, Bty C 1st Mo)"
+E1cd98a5f91,Eec19634bb0,"'On road to Coosaville, Cumberland Mountain' Dec 9 1863 (9th Pa Cav, DYER3 p1588) = OCR of 'Skirmish on road to Crossville, Cumberland Mountains' Dec 9 1863 (DYER2 p858, 9th Pa Cav)"
+Ed64a3cb377,Eec19634bb0,"Index 'Cumberland Mts., Tenn. -- Skir Dec 9 1863' (DYER2 p121) = chronology 'Dec 9 Skirmish on road to Crossville, Cumberland Mountains' (DYER2 p858)"
+E7c3e397e7e,Ec9cca05d61,"'Franklin Pike, Curtis Creek and Rutherford Creek' Dec 19 1864 (9th Ill Cav, DYER3 p95) fragment of Action at Rutherford Creek Dec 19 (9th Ill Cav listed, DYER2 p875)"
+Eb8f02eaf3f,E84c2e37fab,"'Near Dandridge Dec 22-23 1863' (10th Ohio Cav, 15th Pa Cav) = 'Dec 22-23 Scouts near Dandridge, and Skirmish' (DYER2 p859), same two units"
+E5340cb2f4f,E1feede8b47,"Capture of Forts Henry and Heiman Feb 6 1862 (30th, 31st Ill, DYER3 p182/184) = Capture of Fort Henry Feb 6 1862"
+E2133dc1b8b,E08d31f4a3e,"Scout in Hardin County Feb 9 1864 (6th Tenn Cav, DYER3 p1796) = Skirmish, Hardin County Feb 9 1864 (DYER2 p863, 6th Tenn Cav)"
+E10e90d6aa4,E8c503c8376,"Scout near Knoxville Feb 13 1864 (111th Ohio det., DYER2 p863) = Skirmish near Knoxville Feb 13 1864 (111th Ohio)"
+E2ccb42f2f5,E7d722263b8,"'Near Marysville Feb 8 1864' (2nd Ind Cav, DYER3 p314) = 'Feb 8 Scout near Marysville' (DYER2 p863, 2nd Ind Cav)"
+E84486f0c13,Eaca53e2c1e,"Index 'Dec 15 Skirmish, Murfreesborough Pike' (DYER2 p796) = the only Dec 15 1862 chronology entry 'Skirmish near Murfreesborough, 4th Mich Cav' (DYER2 p825)"
+Eefb799167f,Ee98b665fc9,"72nd Ohio 'Reconnaissance from Nashville Dec 6 1864' (DYER3 p1496) = 'Dec 6 Action, Nashville, OHIO 72d Infantry' (DYER2 p873)"
+E2f8c70526e,E7c134debba,"119th Ill 'Company G captured at Rutherford Station ... Dec 21 1862' (DYER3 p292, blank state) = Affair at Rutherford's Station, Tenn. Dec 21 1862"
+Ede199505b9,Edd7f9cb0ba,"'Sequatchie Valley Sept 21-23 1863' (5th/6th Tenn Inf) = Scout in Sequatchie Valley Sept 21-23 1863 (DYER2 p846, 5th Tenn Inf)"
+Eb3109e2000,Eb9d2417596,"Index DYER2 p303 dates 'Stewart's Creek Bridge, Murfreesboro Pike' Dec 27 1863 by typo; chronology DYER2 p827 has it Dec 27 1862; no 1863 entry"
+E09f1058e4a,Ea69fc936ab,"'Wartrace Road June 13' 1863 (2nd Ky Cav, DYER3 p555) = Scout on Wartrace Road June 13 1863 (DYER2 p838, 2nd Ky Cav)"
+Ebab4386a3b,Ee07de47d80,"DYER2 p794 'June 22-24 Actions, Liberty Gap' is in the 1863 block of the Tennessee index (before the '1864.' line); = Actions at Liberty Gap June 1863; no 1864 fight"
+E498db4076a,E87de805ce2,"Index DYER2 p258 'Pillow Fort -- Engm't May 10, 1863' is a year typo; chronology has only 'May 10 [1862] Action, Fort Pillow' (DYER2 p817)"
+E1b2162d9bf,E3c0f4d3e33,"Index DYER2 p105 'Chattanooga -- Skirs June 7-8, 1863' is a year typo; chronology has June 8 1862 Skirmish, Chattanooga (DYER2 p818) and nothing in June 1863"
+Ea8b6d8c04e,E03dece0e0a,"Index DYER2 p110 'Clinch Mountain -- Skir Oct 27, 1864' year typo; chronology Oct 27 1863 (DYER2 p850), none Oct 27 1864"
+E8b1ea520df,E2b5bfd4a46,"Index DYER2 p110 'Clinch Mountain -- Skir Dec 6, 1864' year typo; chronology Dec 6 1863 (DYER2 p857)"
+Ea6713ddcee,E8297ba80f4,"Index DYER2 p111 'Clinton Road -- Skir Aug 27, 1863' year typo; chronology Aug 27 1864 (DYER2 p868, 2d Tenn Mtd Inf)"
+Ef4cbe25589,Ec851be6520,"Index DYER2 p134 'Edgeville Pike -- Op'ns June 4, 1864' year typo; chronology June 4 1863 (DYER2 p837)"
+Ea7200b8f9b,Ea0a3e331d6,"Index DYER2 p200 'La Vergne -- Skir Nov 23, 1863' year typo; chronology Nov 23 1862 (DYER2 p823)"
+Eaac68a7b21,Edd0db159b3,"Index DYER2 p200 'La Vergne -- Skir Nov 27, 1863' year typo; chronology Nov 27 1862 (DYER2 p824)"
+E623a3fed67,E950059f2fe,"Index DYER2 p269 'Pulaski -- Action Dec 25, 1863' year typo; no Dec 1863 action in chronology; = Dec 25 1864 action near Pulaski (DYER2 p876)"
+Ee60441d82a,E950059f2fe,"Index DYER2 p269 'Pulaski -- Action Dec 26, 1864'; chronology has only 'Dec 25 Action, King's or Anthony's Gap, near Pulaski' (DYER2 p876)"
+E0498193d50,E2dd9191028,"Index DYER2 p291 'Shelbyville -- Skir June 21, 1863' year typo; chronology June 21 1862 (DYER2 p818, 3d Ind Cav); no June 21 1863 entry"
+E794451a85c,E649d7c1b60,"Index 'Jan 28 Affair, Cornersville Pike' (DYER2 p782) = chronology 'Jan 28 [1864] Affair, Lee's House, Cornersville Pike, 81st Ohio det.' (DYER2 p862)"
+Efbd0e51e75,E649d7c1b60,"81st Ohio 'Cornersville Pike January 28 (Detachment)' (DYER3 p1507) is the Jan 28 1864 Affair at Lee's House, Cornersville Pike (DYER2 p862, 81st Ohio det.); year wrongly 1863"
+E9f2572eea8,E2c6e8a4478,"4th Tenn Inf 'Near Greenville Feb 21-22' (DYER3 p1812) dated 1864 in error; chronology 'Feb 21-22 [1865] Skirmishes near Greenville, TENNESSEE 4th Infantry' (DYER2 p876)"
+Ee17b6942f1,Ecdd4f9971b,"Skirmish at LaGrange Dec 13 from DYER2 p794 1863 block (OCR year) + 7th Ill Cav record; chronology 'Dec 13 [1863] Skirmish, La Grange, ILLINOIS 7th Cav' (DYER2 p858)"
+Ee97afbbb22,E163d98ee48,"DYER2 p794 'Sept 7-8 Skirmishes, Lookout Valley' lies in the 1863 block (index year line misread); = Lookout Valley Sept 7-8 1863"
+Ecf9b9815c6,Ead6d9d0e2a,"DYER2 p794 'Sept 27 Skirmish, Locke's Mill' in 1863 block; = Locke's Mill Sept 27 1863 (DYER2 p847)"
+E3e7ef128af,Ecc9a5ef5d4,"DYER2 p794 'Nov 5 Skirmish, LaFayette' in 1863 block; = La Fayette Nov 5 1863"
+E27b82a60b8,E6b0d7905a6,"DYER2 p794 'Dec 4 Skirmish, LaFayette' in 1863 block; = La Fayette Dec 4 1863 (DYER2 p857)"
+Eda2928462b,E760603fe3a,"DYER2 p794 'Dec 29 Skirmish, LaVergne' in 1863 block; = La Vergne Dec 29 1863"
+Eb861f4f385,E7244ad2f75,"DYER2 p794 'Nov 4 Skirmish, Little Tennessee River' in 1863 block; = Little Tenn. River Nov 4 1863 (DYER2 p851 Motley's Ford)"
+E20b6c1b374,Ee846dc7f54,"DYER2 p794 'Nov 15 Skirmish, Little River' in 1863 block; = Little River Nov 14-15 1863"
+Ee42d87fd86,Eab91ed5e05,"DYER2 p794 'July 16 Skirmish, LaGrange' in 1863 block; = La Grange July 16 1863 (DYER2 p842)"
+E7c99d10b67,Efabf9cfa71,"DYER2 p794 'Sept 8 Skirmish, Limestone Station' in 1863 block; chronology 'Sept 8 [1863] Skirmishes, Limestone and Telford Station' (DYER2 p845)"
+E86031d4890,Ec13c8126c2,"DYER2 p793 stray '1864..' line is OCR noise inside the 1863 block (Liberty Apr 3, Little Harpeth Mar 25 follow); 'March 8-12 Expedition from LaGrange' = 1863 (DYER2 p832)"
+Ec039f0cad8,E2a4fae730a,DYER2 p793 1863 block (stray '1864..' OCR line); 'March 10-16 Scout to LaFayette' = 1863 (DYER2 p833)
+Efd7f7236da,E0b7af8cb7d,"DYER2 p793 1863 block; 'March 15 Skirmish, LaFayette Depot' = 1863 (DYER2 p833)"
+Ee881e45284,Ef3460d7f59,"DYER2 p793 1863 block; 'March 19 Skirmish, Liberty' = 1863 (DYER2 p833)"
+Ee5125eff74,Eb020270f52,DYER2 p793 1863 block; 'March 21-22 Scout from LaGrange' = 1863 Scout from La Grange to Saulsbury (DYER2 p833)
+E19f417a013,E12b6c0b293,"DYER2 p793 1863 block; 'March 24 Skirmish near LaGrange' = 1863 'Skirmish, Davis Mill's Road, near La Grange' (DYER2 p833)"
+Ee95030ce4c,Ef24a9d3177,"DYER2 p793 1863 block; 'April 10 Skirmish, LaVergne' = 1863"
+Ecc10f6e648,E293b9d1745,DYER2 p793 1863 block; 'April 10-11 Scout from LaGrange' = 1863 (DYER2 p835)
+Ed015e51f56,Efc3832e15e,"DYER2 p793 1863 block; 'April 5-7 Scout from LaGrange' = 1863 'Scout from La Grange to Mt. Pleasant, Miss.' (DYER2 p835)"
+Ede381187eb,E47f0629324,"DYER2 p793 1863 block; 'April 1-8 Expedition to Lebanon and Liberty' = 1863 'Expedition from Murfreesborough to Lebanon, Carthage and Liberty' (DYER2 p834)"
+E6ba419888a,Ed51968fdb5,"DYER2 p793 1863 block; 'April 24 Action, Little Rock Landing' = 1863 (DYER2 p836)"
+E7e20cc52f6,E5f3442417d,"DYER2 p793 1863 block; 'April 26 Engagement, Little Hock [Rock] Landing' = 1863 (DYER2 p836)"
+E8a1497c9ba,E570ebeb8b1,"DYER2 p793 1863 block; row fuses 'April 17-May 2 Raid from LaGrange' (Grierson, already Ed46c5af9ef) with 'April 29-May 6 Scout from LaGrange'; its dates are the scout = 1863 Scout from La Grange into N. Miss. (DYER2 p836)"
+E4b496fc973,E338c91c0cc,"DYER2 p793 1863 block; 'May 11-15 Expedition from LaGrange' = 1863 'Expedition from La Grange to Panola, Miss.' (DYER2 p836)"
+Eae01f52e5b,E7a37c909ef,DYER2 p793 1863 block; 'May 19 Scouts from LaGrange' = 1863 (DYER2 p837)
+E537771dd3e,E00b69bf0a1,"DYER2 p793 1863 block; 'May 21-26 Expedition from LaGrange' = 1863 'Expedition from La Grange to Senatobia, Miss.' (DYER2 p837)"
+Eb01d5c1e9d,Ed2fb1366b1,"DYER2 p793 1863 block; 'June 16 Skirmish, Lebanon' = 1863 (DYER2 p839)"
+E91260d2000,Ef5789dd737,"DYER2 p793 1863 block 'June 16-24 Expedition' (read as Lebanon) = chronology 'June 16-24 Expedition from La Grange to Panola' (DYER2 p839), identical dates; no 1864 expedition"
+E71c95ad13e,E9a74c5f02a,"DYER2 p793 1863 block; 'June 17 Skirmish, LaGrange' = 1863 (DYER2 p839)"
+E670cbc7cc7,E4eff505100,"Index-only (DYER2 p179) Hoover's Gap June 22 1863; chronology has only 'June 23 Skirmish, Hoover's Gap' (DYER2 p840) before the June 24-26 actions"
+E89cb297231,E3e5434eacb,"Index-only (DYER2 p58) Antioch Jan 26 1863; chronology has only 'Jan 25 Affair, Antioch' (DYER2 p830)"
+E12c4433a22,Ed45a3f571d,"Index-only (DYER2 p123) Dandridge May 18 1864; chronology has only 'May 19 Skirmish, Dandridge' (DYER2 p865, 10th Mich Cav)"
+Eeffe870319,E436901aba5,"'Lawrenceburg' Oct 6/8 1862 (Btys A and E 1st Ohio, Army of the Ohio, DYER3 p1362/1368) is Lawrenceburg, Ky. (Perryville campaign) = Skirmish at Lawrenceburg, Ky. Oct 8 1862; wrongly TN"
+E130f3f57b7,Ec86d4dd0bd,"1st NY Marine Arty 'Near Shiloh Sept 20' 1862 (DYER3 p1105) is Shiloh, N.C. = Operations at Shiloh, N.C. Sept 17-20 1862; wrongly TN"
+Ea8bc8a1837,Ebe682f4799,"'Union and River March 4' (4th US Cav, DYER3 p1946) = garbled 'Unionville and Rover'; = Skirmish at Unionville Mar 4 1863"
+E8a040faf20,Efb20b5bc8b,"'Van Weft October 9' (5th Iowa Cav, DYER3 p474) = Van Wert, Ga. Oct 9-10 1864; wrongly TN"
+Ef2a25cd5de,E0acedf7611,"33rd Indiana 'Most of Regiment captured by Van Dorn's forces' (DYER3 p389, undated) = Thompson's Station/Spring Hill Mar 5 1863, where Coburn's brigade incl. 33rd Ind was captured"
+Eb6eb03e3b7,E4c1dcc21ec,Same Battery B 1st Ohio record (DYER3 p1363) 'Engaged by sections in Expeditions through Middle Tennessee [to] July 10'; undated duplicate of Expeditions through Middle Tennessee Jun 7-Jul 10 1862
+E09f13337eb,E36c6c47056,Undated 40th Ill 'March to relief of Knoxville' (DYER3 p198) = March to relief of Knoxville Nov 28-Dec 8 1863
+Ecbb84a5107,Ecc71c2639f,"Shutter's/Shuter's Hill picket affair July 1 1861, same fight (DYER2 p926 index vs p941 4th PA Co. E)"
+E0867daae14,E95c4b19766,"Battery A 1st Mich 'Battle of Camp Garnett, Rich Mountain, July 10-11' (DYER3 p795) = Battle of Rich Mountain W.Va. July 11; Battery A already a participant; place is in WV"
+E432c59118c,E76d755903f,"Affair at Vanderburg's House, Munson's Hill: Part III dates Sept 29, Part II p943 gives Sept 28 with same 69th PA firing into 71st PA (9 k, 25 w); same two units"
+E4a3c414ba7,E496d58b8f4,"3rd PA Cav Cos F,M Nov 26 1861: DYER2 lists both 'Hunter's Mill' and 'Vienna' with same troops; Part III p1576 calls it 'Hunter's Mills or Vienna' = one ambush"
+E5afe6a1329,E496d58b8f4,3rd PA Cav (Co F) 'Hunter's Mills or Vienna November 26' (DYER3 p1576) = Skirmish near Vienna Nov 26 1861
+E3c645934d9,Eead97840d8,"'Skirmish, Drainesville Nov 27' (DYER2 p896 VA place index) is the spelling variant of Action at Dranesville Nov 27 1861"
+E5be5ffa7a0,Eed3dc45b35,'Reconnoissance to Drainesville Dec 6' (DYER2 p896) = Reconnaissance to Dranesville Dec 6 1861
+E457f091ab5,Ec324976370,"'Reconnoissance, Drainesville Aug 31' (DYER2 p896) = Reconnaissance to Dranesville Aug 31 1862"
+E3b9d61bfef,E280709f3ea,index entry 'Rappahannock River -- Rec. to Apr 7 1862' (DYER2 p271) = Reconnoissance to Rappahannock April 7 (p947)
+Ef59b01e268,E58eb40b746,"index 'Lee's Mill, Warwick Co. -- Engmt Apr 16 1862' (DYER2 p203) = Engagement at Lee's Mills/Burnt Chimneys/Dam No. 1 Apr 16"
+E65ecffdbe0,E58eb40b746,"index 'Dam No. 1, Potomac River -- Engm't Apr 16 1862' (DYER2 p123): Dam No. 1 is a listed variant of Lee's Mills Apr 16; 'Potomac River' is an index error (Warwick River)"
+E28e140410e,E58eb40b746,"'April 6 Engagement, Dam No. 1' in VA place index (DYER2 p896): no Dam No. 1 fight Apr 6; the only one is Apr 16 (Lee's Mills); date misprint"
+E5b1d0fd1ff,E1a2a39192c,"index 'Lee's Mill, Warwick Co. -- Rec. to Apr 28 1862' (DYER2 p203) = Reconnaissance toward Lee's Mills Apr 28"
+E3d00598f23,E24590c2cbf,"index 'Lee's Mill, Warwick Co. -- Rec. to Apr 29 1862' (DYER2 p203) = Reconnaissance toward Lee's Mills Apr 29"
+E5ba587a963,E8215d32a56,"index 'Fort Darling -- Engm't May 16 1862' (DYER2 p147) = Engagement at Fort Darling (Drewry's Bluff) May 15, gunboats Galena/Monitor (p899, p124)"
+E9bcb592e9a,E857430ce69,"index 'Seven Pines -- Reconn June 2 1862' (no troops) = Reconnoissance beyond Seven Pines June 1-2 (2nd, 3rd Mich)"
+E7910993ead,E4f0e302e60,Battery C 1st RI 'Battles of Mechanicsvills June 26' (OCR) = Engagement at Mechanicsville June 26 1862
+E328710431d,Efcde5d20d5,3rd PA Cav 'Jones' Bridge and Jordan's Ford June 30' = Action at Jordan's Ford June 30 1862 (3rd PA Cav already a participant)
+E6030f05f21,E61d9571d2f,2nd NJ date_raw 'August 2 7.' is Aug 27 split by OCR: Action at Bull Run Bridge Aug 27 1862 (Taylor's NJ brigade)
+E0e244495f6,E61d9571d2f,2nd NJ date_raw 'August 2 7.' is Aug 27 split by OCR: Action at Bull Run Bridge Aug 27 1862
+E2dc4f45d7d,Ef9f2f53684,"'Battle of Gainesville [text lost]' (12th PA Reserves, DYER3 p1644) = Engagement at Gainesville Aug 28 1862; 12th PA Res already a participant"
+E40f530f38c,Ee4e0610f85,"'Battle of Groveton [text gap]' (30th NY, DYER3 p1182) = Battle of Groveton Aug 29 1862; 30th NY already a participant"
+E62fabc77b2,Eea2ee00f38,"identical name 'Retreat from the Peninsula and movement to Centreville', Aug 15/16-27/28 1862, same army movement (Maine vs Mass. regiments)"
+Ecdfc8178d0,E7e39a6ca6a,"'March to Fairfax Station December 10-14' 1862, same 12th Corps march (Battery F 4th US / 10th Maine)"
+Ebaea3e2e1b,E6a264034b7,index 'Loudoun Heights -- Rec. from Oct 4-6 1862' = Reconnoissance from Loudon Heights Oct 4-6 (p923)
+E0a6130b297,E30a0950d1d,index 'Beverly Ford -- Skir Aug 21 1862' (DYER2 p75) is the only Aug 1862 index entry; chronology has Aug 20 (and Actions Aug 20-23)
+Eeca0b51247,Efa0288c7d1,"index 'Rappahannock Bridge -- Skir Nov 7 1862' = Skirmishes, Rappahannock Station Nov 7-8 (same bridge/station)"
+E0112bf8750,Efa0288c7d1,"index 'Rappahannock Bridge -- Skir Nov 8 1862' = Skirmishes, Rappahannock Station Nov 7-8"
+E040858551c,E43c7d34499,"index 'Castleman's Ferry -- Skir Nov 3 1862' (p99) within 'Nov. 2-3 Skirmishes, Castleman's Ferry'"
+E2bc9712513,E5610ada587,13th Indiana 'Zuni Minor's Ford December 12' = Skirmish at Minor's Ford Dec 12 1862 (13th Ind already a participant)
+Ea48830732f,Ed2b049d4a0,index 'Dranesville -- Skirs Feb 18-14 1863' is Feb 13-14 misprinted; = Skirmish at Dranesville Feb 13 1863
+Ebc5eba0ca9,E35332fb167,"index 'Elk Run -- Skir Apr 16 1863' (p136) is the only April entry; chronology 'April 13 Skirmish, Elk Run' (16th PA Cav)"
+E23d61dc2fc,E29589841d1,"index 'Beverly Ford -- Skir Apr 14-15, 1861' (p75): no fighting in VA then; year misprint for Apr 14-15 1863 (Skirmish at Beverly Ford Apr 15 1863, Welford's Ford operations Apr 14-15)"
+E578ef041fa,E0d7b31cc85,Wardensville Apr 20 1863 (loss 7k 6w 14m) = Reconnoissance to Wardensville W.Va. same day; Wardensville is in Hardy Co. WV
+E1e25ec7dc4,E7e264d2992,index 'Welford's Ford -- Skir Aug 8 1863' (p328) is the only Aug entry; chronology Aug 9 (1st Mass/1st PA Cav)
+E9c681f977a,E5257f8c86a,"'Skirmish, Battle Mountain, near Newby's Cross Roads' July 24 1863: same Michigan brigade units listed under both"
+E82d6df77e2,Ec221175d69,4th NY Cav 'Bealton Station October 24-25' = Skirmish at Bealeton Oct 24 1863
+E752260f084,E5727e04809,Battery D PA 'Capture of Fredericksburg April 18' = 'Occupation of Fredericksburg April 18' 1862 (1st NH Battery)
+E5a02adf4b4,Ebdf1d22850,1st Minn 'Built Grape Vine Bridge May 27-28' belongs to 1862 (Chickahominy); year wrongly 1863; = Construction of Grapevine Bridge May 28-30 1862
+E22bbbc348b,E3206d06a32,"5th NY (DYER3 p1158) 'Expedition through Accomac and Northampton Counties, Va., [mov]ed to the Peninsula April 11, 1862': text gap fused the Nov 1861 expedition with the April move"
+E2261a642f4,E61491f4140,"115th NY 'Drury's Bluff May 14-16' is 1864 (Army of the James), wrongly 1863 = Battle of Drewry's Bluff May 14-16 1864"
+E64d2f67962,Ebb99efa2e0,"115th NY 'Bermuda Hundred May 16-28' is 1864, wrongly 1863 = Bermuda Hundred operations May 17-30 1864"
+E8f329e13bf,E1b0f3a6193,"115th NY 'Before Petersburg June 15-18' is 1864, wrongly 1863 = Assaults at Petersburg June 16-18 1864"
+E008af90dcb,Ec2e4c7bed8,"'Shepbardstown September 20' (2nd Me, 4th Mich, 5th NY, all already in Shepherdstown Ford Sept 19) = same fight Sept 19-20 1862, WV"
+Ee97c08b59a,Eacd1917013,"'Skirmish, Charleston, Va. Oct 16 1862' (loss list, 1k 8w) = Skirmish at Charlestown W.Va. Oct 16-17"
+Efa54e78a53,E30890b225b,Gregg's cavalry 'Shephardstown July 14-16' 1863 = Engagement at Shepherdstown W.Va. July 15-16
+E35b87cbf8b,E9a381212c7,"9th NY Cav 'Boonsbore July 8' = Boonsboro, Md. July 8 1863"
+Ecd50b7fd19,Ef1b1c3ca62,"2nd MD Potomac Home Brigade Oct 26 1861 'Springfield Station' (p943) = Skirmish at Springfield, W.Va. Oct 26 1861 (Hampshire Co., where the PHB served); same day"
+E2cd29aab74,Eb89ee284b4,Catlett's Station affair: state table p894 'April 15' vs chronology p1013/index p99 'Apr. 16'; index has a single Catlett's Station affair in April 1864
+E61491f4140,E68e6863d1b,Part III 'Battle of Drewry's Bluff May 14-16' = Part II Proctor's Creek/Drewry's Bluff/Fort Darling May 12-16 (index entries Drewry's Bluff and Fort Darling both point to it); earlier curation already folded 'Battle of Drury's Bluff' into E68e6863d1b
+E39c01d4b68,E68e6863d1b,"'Operations against Fort Darling May 12-16' = Part II index 'Fort Darling, Va. -- Battle May 12-16, 1864' (E68e6863d1b); earlier merge E22e9c29a3d already did the same for the Part II copy"
+E398cd7d279,E68e6863d1b,"'Operations against Fort Darling April 12-16' (DYER3 p693, p1675): month misread, Fort Darling operations were May 12-16, 1864 (cf. merge Ed0575e5499)"
+Ecf6dd94d34,E682114d961,"'Capture of Bermuda Hundred (and City Point) May 5' = 'Occupation of City Point and Bermuda Hundred May 5'; variants of both events cross over (Capture/Occupation of City Point and Bermuda Hundred), same day, same place"
+E5ff00f96e0,E4ec4507bb6,"Demonstration on Little River: index p208 May 26 vs chronology p1028 May 27; same three cavalry units (Ude07a5964b, U3a16358920, U2d1d014e52) in both; U12e9dea173 dates the same demonstration May 26"
+E8c3aa6d7b0,Ebdcc22029e,"'U.S. Ford May 21 (Detachment)' p1339 = 'Skirmish, United States Ford Road May 21'; same unit U774fffd826 detachment, same day"
+E17b26928d3,E008fc14d82,"'Haw's Church May 28' (p1575) = Engagement at Haw's Shop May 28 (Haw's Shop/Enon Church); same day, same place"
+E1e52d44d5c,E140009a954,"'Old Church and Mattadequin Creek May 30' = Part II 'Engagement, Old Church' / 'Action, Mattadequin Creek' May 30, whose variants already include 'Old Church and Mattadequin Creek'; units overlap (Udf7fcdec46, U47c23551d7)"
+Ef6d3888520,E140009a954,"'Old Church Tavern May 30' (p1077) = Old Church engagement May 30, same day and place"
+Eb71f1724ee,E140009a954,"Index-only 'Matadequin Creek -- Action May 30, 1864' (p219); E140009a954 already carries 'May 30 Action, Mattadequin Creek' from the chronology"
+E5f403ba917,E8a5cbc8db9,"'Crossing of James River June 15' is the end of 'Movement across James River to Petersburg June 12-15' (same movement, Army of the Potomac crossing)"
+E0af2c64ace,Eaceba4175b,'Kings and Queens Court House June 18' (p1077) = 'Skirmish at King and Queen C. H. June 18'; same place and day
+Ecea32209f0,E5356afbd3a,"'Black Creek or Tunstall's Station June 21' = Action at Black Creek June 21 (same fight, Part III wording)"
+E79ae2f73ee,E8248fc7a26,"'Sappony Church or Stony Creek June 28-29' = Engagement at Stony Creek June 28-29 (Sappony Church), same dates"
+E1ead8eb1a1,Ed63e19f754,"'Wilson's Raid on Station June 29' (p1981, garbled) is part of the Wilson-Kautz raid on the Danville and South Side railroads June 22-July 9"
+E57fe390e83,E770614475a,"Index p203 'Lee's Mill, Prince George County -- Skir. July 27, 1864' = chronology 'July 27 Skirmish, Lee's Mill' (p913); same day and place"
+E6eedea9031,Eef6343c80e,"Index p203 'Lee's Mill, Prince George County -- Skir. July 30, 1864' = Skirmish at Lee's Mills July 30"
+Ed7bf90c807,E47cab1d9ee,"Index p203 'Lee's Mill, Prince George Co. -- Skir Nov. 16, 1864' = 'Skirmish near Lee's Mills Nov 16' (p1062)"
+E3d4c35a41b,Efbca73b5e6,"'Mine Explosion, Petersburg' July 30, 1864 (p1302) = Explosion of Petersburg Mine and assault on the Crater July 30"
+Efcc7a49017,Edeb64f22c3,'Russell's Mills August 16' is a misreading of Fussell's Mills; Part II 'Combats at Fussell's Mills Aug 16-18'
+Ece3e049e43,E0b86a12338,"'Flusser's Mills August 14' (p662) = Fussell's Mill, Aug 14, opening day of Second Deep Bottom Aug 13-20"
+Ed5e3a7f526,Ef41f38c567,"Truncated 'Road October 1' (DYER3 p625, unit U4720d2c276); same unit's Part II list (p1057) gives 'Oct. 1 Skirmish, Duncan Road'"
+E54c9858dc1,Eaecf1c40cd,"'Johnston's Plantation October 29' (10th Conn., p48) = Skirmish at Johnson's Farm Oct 29 (X Corps units 11th Maine, 100th N.Y.); same day, spelling variant"
+E730afe4dbe,E1905115aa4,'Hood's Hill'/'Rood's Hill' Nov 22 = Action at Rude's Hill Nov 22 (variant summary 'Rood's Hill November 22')
+E3d075984d6,E2fce0f9112,"'Skirmish, Mt. Airey' Dec 17 = 'Skirmish at Mount Airy' Dec 17; shared unit Udb836f5f5e, spelling variant"
+Ea3d8d88d33,E8582c0cba5,"'Skirmish, Papinville' Dec 13 (p1064, unit U6e96d81a96 = 11th Mich. Cav. on Burbridge's raid) is a misreading of Paperville, Va., Dec 13"
+Ece9bf132c0,E551c778193,"Index p194 'Kernsville -- Exp. from Dec. 19-22, 1864' = Expedition from Kernstown Dec 19-22 (misspelling)"
+Ea1110f3574,Ef81df827c7,"'Waynesboro December 4' is Waynesborough, Ga. (Kilpatrick; variant 'Waynesboro, Ga.'); participants (9th Mich., 9th/10th Ohio, 9th Pa., 2nd/3rd/5th Ky. Cav., 92nd Ill.) match the GA event exactly"
+E38de3f2ed3,Efd076b7c5a,"'Repulse of attack on City Point by rebel ironclads January 24-25' (p38) = Part II 'Actions, Fort Brady Jan 23-24' (variant 'Repulse of rebel fleet at Fort Brady on James River')"
+E1bff2ebc6c,E76e568c0e9,Chronology p902 'Expedition to Fearnville Feb 11-15' = Expedition to Fearnsville and Smithfield Feb 11-15
+E601c997138,Ec91837e925,"Index p71 'Beaver Dam -- Exp. to Feb. 27-Mch. 19, 1865' = Sheridan's expedition from Winchester (index p336 gives the same span 'Feb. 27-Mch. 19, 1865')"
+E3305bd9bca,E232d0ce561,"Action at Wytheville: p1076 April 7 vs index p339 and chronology 'April 6'; same three units (Udb836f5f5e, U912684030d, U1bce621539)"
+E660f5c4e4f,E0357e124fb,"'March 26 Affair, Garrett's Farm' (p905) is a month slip; index has only 'Garrett's Farm -- Affair Apr. 26, 1865' (Booth's capture)"
+E0f0dc4f683,E4d87a71115,"'Grand Review May 23' was in Washington, D.C.; same as DC Grand Review May 23, 1865"
+Ea397c66b7f,E1b0f3a6193,"'Before Petersburg June 16-18' (p839) with the year read wrong as 1865 = Assaults at Petersburg June 16-18, 1864"
+E9c2cdda8bd,Ecd13032fdf,"'Before Petersburg June 19-22' is a siege-duty line, not a separate fight; part of the Siege of Petersburg"
+E0e5df35179,Ecd13032fdf,"'Siege near Petersburg June 29-July 12' is siege duty, part of the Siege of Petersburg and Richmond"
+E51b0b7e259,Ecd13032fdf,"'In the trenches as a Mortar Battery' June 1864-Jan 1865 is siege duty, part of the Siege of Petersburg and Richmond"

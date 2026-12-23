@@ -300,7 +300,7 @@ E41e02d671a,name,"Expedition from Baton Rouge, La.","normalize: expand Exp./fr, 
 E853d8c8b90,name,"Expedition to Clinton, La.","normalize: expand Exp./fr, collapse duplicated state suffix"
 E7a1f2eeb9c,name,"Expedition to Yazoo City, Miss.","normalize: expand Exp./fr, collapse duplicated state suffix"
 E76ce722b33,name,"Expedition to Pearl River, Miss.","normalize: expand Exp./fr, collapse duplicated state suffix"
-E220dbc6534,name,"Expedition to Natchez, Miss.","normalize: expand Exp./fr, collapse duplicated state suffix"
+E220dbc6534,name,"Expedition from Natchez to Woodville, Miss.",service texts read 'Expedition from Natchez to Woodville' (DYER2:p653)
 E7053ff6c5b,name,"Expedition to Goldsboro, N.C.","normalize: expand Exp./fr, collapse duplicated state suffix"
 E22b5f39186,name,"Expedition toward Kinston, N.C.","normalize: expand Exp./fr, collapse duplicated state suffix"
 E2f810d17ca,name,"Expedition from Batchelder's Creek, N.C.","normalize: expand Exp./fr, collapse duplicated state suffix"
@@ -1649,7 +1649,7 @@ E9cfd3305d4,state,VA,unit service context: preceding and following service items
 E2502912d86,state,VA,unit service context: preceding and following service items of every linked unit are in VA
 E222dc110f5,state,VA,unit service context: preceding and following service items of every linked unit are in VA
 Ee2e967463b,state,VA,unit service context: preceding and following service items of every linked unit are in VA
-E5190cdd69b,state,VA,unit service context: preceding and following service items of every linked unit are in VA
+E5190cdd69b,state,WV,"21st N.Y. Cav. with Hunter's retreat through W. Va., June 27 1864 (p1087)"
 Eeffa225bad,state,VA,unit service context: preceding and following service items of every linked unit are in VA
 E87e8b0af56,state,VA,unit service context: preceding and following service items of every linked unit are in VA
 E51b0b7e259,state,VA,unit service context: preceding and following service items of every linked unit are in VA
@@ -2602,7 +2602,7 @@ Ec9338bb638,state,CO,Fort Lyon (Colorado Territory) Colorado units (DYER3:p28)
 E91937f7f13,state,CA,Eel River Calif. California units (DYER3:p21)
 E668f9c6e01,state,CA,Eel River Calif. California units (DYER3:p21)
 E44c88f6c5b,state,NC,"Washington, N.C. March 1864 (location NC)"
-Eb726c439bf,state,TN,Lockhart's Mills and Salem Oct 1863 Tenn. (locations TN)
+Eb726c439bf,state,MS,"Lockhart's Mills and Salem Oct 8 1863 (9th Ill mtd inf vs Chalmers, DYER3 p152) are in Mississippi; cf. Skirmish at Lockhart's Mills, Miss. Oct 6"
 E632ff7758e,state,MS,Occupation of Corinth and pursuit to Booneville May 1862 Mississippi
 E17d0d27ca9,state,MS,Passage of Vicksburg and Warrenton batteries April 1863
 Ed765e05fea,state,TN,Loudon Tenn. Nov 1863
@@ -3037,8 +3037,8 @@ Ecb99cfdbdc,state,KY,state from surrounding service rows of linking regiments
 Ef806f79f15,state,VA,state from surrounding service rows of linking regiments
 E220fff46c1,state,VA,state from surrounding service rows of linking regiments
 E9f0558f1cf,state,WV,state from surrounding service rows of linking regiments
-E5e15e34b74,name,"Engagement at Faquier White Sulphur Springs, Va.","spot 169: DYER2 p965 ""Aug. 24 Engagement, Faquier White Sulphur Springs"""
-E29d348537d,name,"Action at Faquier White Sulphur Springs, Va.","spot 169: restored Aug. 23-24 Action (DYER2 p965 ""Action, Faquier White Sulphur Spring, Warrenton Springs"")"
+E5e15e34b74,name,"Engagement at Fauquier White Sulphur Springs, Va.",spelling 'Faquier'
+E29d348537d,name,"Action at Fauquier White Sulphur Springs, Va.",spelling 'Faquier'
 E29d348537d,event_class,combat,spot 169: restored event
 E29d348537d,campaign_id,pope-1862,"spot 169: restored event, same campaign as the Aug. 24 engagement"
 Ed1054da7cc,date_start,1865-02-01,"spot 217: Part III-only event built from unit records dated Feb. 1-5, 2-5, 3-5, 3-6; range widened to cover them all"
@@ -3057,3 +3057,458 @@ Ee272ceb8e3,union_units_raw,,"spot 15: ""Confederate Reports."" (DYER2 p561) is 
 E4c02b0124c,event_type,action,"spot 207: DYER2 p870 ""Nov. 11-13 Actions, Bull's Gap"""
 E4c02b0124c,name,"Actions at Bull's Gap and Morristown, Tenn.",spot 207: DYER2 p870 calls them Actions
 E7efb3f8fd2,name,"Expedition from Helena, Ark., to Friar's Point, Miss.","spot 215: DYER2 p416 ""Exp. from Helena to Friar's Point, Miss."""
+Ef18e8649e2,drop,1,"not an event: ""Relieved from active service October 31, 1864"" (DYER3 p866) is a unit status line"
+Ef7162d56f0,state,AR,"Chalk Bluff is in Ark. (St. Francis River, Clay Co.); index DYER2 p283 area: ""Chalk Bluff, Ark. Action Apr. 30-May 1, 1863"""
+Ef7162d56f0,name,"Action at Chalk Bluff, Ark.","index ""Chalk Bluff, Ark. -- Action Apr. 30-May 1, 1863""; DYER3 histories ""Chalk Bluff, St. Francis River"""
+Ef7162d56f0,event_type,action,index lists it as Action
+E04f8ba7bc8,state,AR,"""LaGrange September 11"" (DYER3 p468) follows ""Expedition from Clarendon to Lawrenceville and St. Charles Sept 11-13, 1862"": La Grange, Lee Co., Ark."
+E04f8ba7bc8,name,"Skirmish at La Grange, Ark.","place is La Grange, Ark. (DYER3 p468 context: Helena district)"
+E04f8ba7bc8,event_type,skirmish,bare place entry in a regimental history
+Eb03d91aa90,state,MO,"""Operations against Anderson's, Quantrell's... guerrillas in North Missouri"" (DYER3 p885) is in Missouri, not Tenn."
+Eab51626e0d,date_start,1862-03-07,"Bob's Creek: index ""Bob's Creek, Mo. Skir Mch. 7, 1862"", loss table ""Mch. 7 Bob's Creek 3""; unit (DYER3 p866) broken up Nov 1862"
+Eab51626e0d,date_end,1862-03-07,see date_start
+Eabdde4b17d,date_start,1863-10,"undated ""Pursuit of Shelby toward Warrensburg"" (DYER3 p537) sits between Baxter Springs Oct 10 and Harrisonville Oct 24, 1863"
+Eabdde4b17d,date_end,1863-10,see date_start
+Ea9fb18911c,date_start,1861-09,"undated ""Expedition to Paris, Palmyra and Hannibal"" (DYER3 p894, Loring's Co.) follows Shelbina Sept 4, 1861"
+Ea9fb18911c,date_end,1861-09,see date_start
+Efdcf52b133,date_start,1864-10,"undated ""Defence of Rolla against Price"" (DYER3 p965): Price's raid threatened Rolla Oct 1864; unit at Rolla till Dec 9, 1864"
+Efdcf52b133,date_end,1864-10,see date_start
+Eb786aa20fa,name,"Action at Marshall, Mo.","chronology p712 ""Oct. 13 Action, Marshall, Arrow Rock, Blackwater"""
+Eb786aa20fa,event_type,action,Dyer II calls it an Action (p712)
+E6e8848444b,name,"Riot at St. Louis, Mo.","p688 ""Riot, St. Louis. Fifth and Walnut Streets"""
+Ec261f49cda,name,"Skirmishes in Scotland and Boone Counties, Mo.","p703 ""Skirmishes in Scotland and Boone Counties"""
+E5a608f6b57,name,"Expedition to Cass, Johnson and Henry Counties, Mo.","p710 ""Exp. to Cass, Johnson and Henry Counties"""
+Eefd00831cb,name,"Skirmish at Shoal and Turkey Creeks, Mo.","p713 ""Skirmish, Shoal and Turkey Creeks"""
+E19370015bc,name,"Skirmishes at Mill and Honey Creeks, Mo.","p715 ""Skirmishes, Mill and Honey Creeks"""
+E37eb79279d,name,"Operations in Ray and Carroll Counties, Mo.","p718 ""Operations in Ray and Carroll Counties"""
+E305c03d35e,name,"Operations in Lafayette, Saline and Howard Counties, Mo.","DYER3 p29/p865 ""Operations in Lafayette, Saline and Howard Counties Aug. 13-22"""
+Eea746f75a4,name,"Skirmishes near Hornersville and Gayoso, Mo.","p720 ""Skirmishes near Homersville [Hornersville] and Gayoso"""
+E8df44a69e1,name,"Skirmishes at Shut-in Gap and Arcadia Valley, Mo.","p721 ""Skirmishes, Shut in Gap and Arcadia Valley"""
+E18132162fe,name,"Skirmishes at Arcadia and Ironton, Mo.","p721 ""Skirmishes, Arcadia and Ironton"""
+Ea38640029f,name,"Skirmishes at Leasburg or Harrison, Mo.","p721 ""Skirmishes, Leesburg or Harrison"""
+E9d3e0b8d1c,name,"Skirmishes at Merrill's Crossing and Dug Ford, Mo.","p712 ""Skirmishes, Merrill's Crossing and Dug Ford, near Jonesborough"""
+Ec863d36e9d,name,"Operations in Monroe and Ralls Counties, Mo.","p720 ""Operations in Monroe and Ralls Counties"""
+Eed45334343,name,"Scout in Ralls County, Mo.","OCR ""Rails"" for Ralls County"
+E27033b83b6,name,"Affairs in Jackson and LaFayette Counties, Mo.","p705 ""Affairs in Jackson and LaFayette Counties"""
+E6d2eac4c6f,name,"Scout in Phelps and Maries Counties, Mo.","p? chronology ""Scout in Phelps and Mafias [Marias/Maries] Counties July 30-Aug. 1"""
+Eda475d1043,name,"Scout from Creek Agency, I. T., to Jasper County, Mo.","DYER3 p541 ""Scout from Creek Agency to Jasper County, Mo."""
+Eb08d3e195a,name,Expedition into Southeast Missouri and Northern Arkansas,"DYER3 p869; stray ""at"" in name"
+Ef5003e37a6,name,Skirmish in Southwestern Missouri,"p726/index p299 ""Skirmish, Southwestern Missouri""; not a place name"
+E05af9a909c,name,"Skirmish near Waverly, Mo.","""Skirmish at Near Waverly"" garbled"
+Ebe1245a7a3,name,"Skirmish at Union Mills, Mo.","missing ""at"""
+Edd8512eddd,name,"Skirmish at Union Mills, Mo.","missing ""at"""
+Ed09c323971,name,"Skirmish at Union Mills, Mo.","bare place name; Dyer II ""Skirmish, Union Mills"""
+E78c17d1f2a,name,"Skirmish at Union Church, Mo.","missing ""at"""
+E622ff633fb,name,"Skirmish at Union, Mo.","missing ""at"""
+E2333d7ecb2,name,"Skirmish at Blue Mills Landing, Mo.","bare place name; p691 ""Skirmish, Blue Mills Landing"""
+E86baccf52c,name,"Skirmish between Glasgow and Booneville, Mo.",bare phrase; DYER3 p926
+E0a0d1ce52b,name,"Skirmish at Independence and Little Blue, Mo.",bare place names; DYER3 p534
+E396df67139,name,"Skirmish near Mount Pleasant, Mo.","DYER3 p915 ""Engaged near Mt. Pleasant March 3"""
+Ed5405a9736,name,"Skirmish at Georgetown, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Georgetown"" already present)"
+Ed5405a9736,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E7202808682,name,"Skirmish at Bloomfield, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Bloomfield"" already present)"
+E7202808682,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+Eb1c6121d02,name,"Skirmish at Hickman's Mill, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Hickman's Mill"" already present)"
+Eb1c6121d02,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E6f7230b748,name,"Skirmish at Caldwell Station, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Caldwell Station"" already present)"
+E6f7230b748,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E4f6b19a5e2,name,"Skirmish at Platte City, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Platte City"" already present)"
+E4f6b19a5e2,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+Ee872753194,name,"Skirmish at Musgrove Ferry, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Musgrove Ferry"" already present)"
+Ee872753194,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+Eec3f325bda,name,"Skirmish at Hagar's Woods, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Hagar's Woods"" already present)"
+Eec3f325bda,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E28061d0107,name,"Skirmish at Osage River, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Osage River"" already present)"
+E28061d0107,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E3deff07fc4,name,"Skirmish at Spring Hill, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Spring Hill"" already present)"
+E3deff07fc4,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E7325bd7c2d,name,"Skirmish at Clear Creek, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Clear Creek"" already present)"
+E7325bd7c2d,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E2a9457f4f0,name,"Skirmish at Butler, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Butler"" already present)"
+E2a9457f4f0,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E6d54484a1a,name,"Skirmish at Paris, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Paris"" already present)"
+E6d54484a1a,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E59a252324e,name,"Skirmish at Iatan, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Iatan"" already present)"
+E59a252324e,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+Eaedc3e9c59,name,"Skirmish at Dover, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Dover"" already present)"
+Eaedc3e9c59,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+Eab51626e0d,name,"Skirmish at Bob's Creek, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Bob's Creek"" already present)"
+Eab51626e0d,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E082795b235,name,"Skirmish at Walkerville, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Walkerville"" already present)"
+E082795b235,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+Eb1bcd40c0f,name,"Skirmish at Gum Slough, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Gum Slough"" already present)"
+Eb1bcd40c0f,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E4dee965b04,name,"Skirmish at Pink Hill, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Pink Hill"" already present)"
+E4dee965b04,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E0bdf3d92a7,name,"Skirmish at Ponder's Mills, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Ponder's Mills"" already present)"
+E0bdf3d92a7,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E6114742450,name,"Skirmish at Cross Timbers, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Cross Timbers"" already present)"
+E6114742450,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E306ab39637,name,"Skirmish at Forsyth, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Forsyth"" already present)"
+E306ab39637,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E2f6aa4eb56,name,"Skirmish at Warrensburg, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Warrensburg"" already present)"
+E2f6aa4eb56,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E0e90de61d1,name,"Skirmish at Booneville, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Booneville"" already present)"
+E0e90de61d1,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E6ec7858391,name,"Skirmish at Bush Bridge Road, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Bush Bridge Road"" already present)"
+E6ec7858391,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E7f5e5a84d5,name,"Skirmish at Lexington, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Lexington"" already present)"
+E7f5e5a84d5,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+Ec93a8b9d5c,name,"Skirmish at Sink Pole Woods, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Sink Pole Woods"" already present)"
+Ec93a8b9d5c,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E05b5ba4ea7,name,"Skirmish at Whitewater River, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Whitewater River"" already present)"
+E05b5ba4ea7,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E96d758d031,name,"Skirmish at Forsyth, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Forsyth"" already present)"
+E96d758d031,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E70cef20bc4,name,"Skirmish at Hickory Grove, Mo.","bare place name from a regimental history; given the standard type word (variant ""Skirmish at Hickory Grove"" already present)"
+E70cef20bc4,event_type,skirmish,was unspecified; bare place entry in a regimental history = skirmish
+E0a0d1ce52b,event_type,skirmish,was unspecified
+E396df67139,event_type,skirmish,was unspecified
+E50132082d6,drop,1,"'A detachment moved to Little Rock' (DYER3 p1602) is a unit movement note, not an event"
+Ec6b42cfdfb,state,NM,"Fort Thorn(e) is on the Rio Grande in New Mexico (cf. E31934ed4db 'Fort Thorn, N. Mex.'); DYER3 p15"
+E32bd2763b7,name,"Burning of Hopefield, Ark.",Hopefield (opposite Memphis) burned Feb 19 1863; 'Hopewell' is a misreading (index p179 'Affair Hopefield')
+E1533dca04d,name,"Expedition in Washington and Benton Counties, Ark.",DYER3 p8 and index p72 list Benton County with the same Aug 21-27 1864 expedition
+E85c7f76f0f,date_start,1862-07-28,index entries p174/p249/p313 and DYER3 p530 all give July 28-31 1862; '23' is OCR
+E1eaad91b8c,name,"Action at Bentonville, Ark.",doubled state suffix 'Bentonville Ark
+Ea545e01dd8,name,"Skirmish at Bentonville, Ark.",doubled state suffix
+E5edd07211f,name,"Skirmish at Bentonville, Ark.",doubled state suffix
+Ee62e5defda,name,"Skirmish at Bentonville, Ark.",doubled state suffix
+E8a9a6c7fe5,name,"Skirmish at Bentonville, Ark.",doubled state suffix
+E1490ad6d6f,name,"Skirmish at Bentonville, Ark.",doubled state suffix
+E9a450f357f,name,"Skirmishes at Bentonville, Ark.",doubled state suffix
+Ee7bcf600b7,name,"Skirmish at Bentonville, Ark.",doubled state suffix
+Ef47e38aaa2,name,"Skirmish at Bentonville, Ark.",doubled state suffix
+E24589662b8,name,"Skirmish at Mound City, Ark.",stray comma in place name
+Ee42c1bd84c,name,"Skirmish at Cherokee Bay, Ark.",stray comma in place name
+E49bd6a423c,name,"Skirmish at Fort Smith, Ark.",index inversion 'Smith
+Ee617ef8bae,name,"Affair at Fort Smith, Ark.",index inversion 'Smith
+Edef8b3a524,name,"Skirmish near Little Rock, Ark.",OCR 'Little Hock' (variant already reads Little Rock)
+E682de9418f,name,"Operations in Northeast Arkansas, Ark.",truncated region name
+E64b09ca675,name,"Operations in Northwest Arkansas, Ark.",truncated region name
+E654dce6b34,name,"Scout in Northern Arkansas, Ark.",truncated region name
+E0a0a1a21de,name,"Skirmish in Washington County, Ark.",missing preposition/capitalisation
+Edcc21edd08,name,"Expedition in Central Arizona, Ariz.",truncated region name
+Ebe2a2f687c,name,"Expedition in Central Arizona, Ariz.",truncated region name
+Ee1137af0d5,drop,1,"'Left Buffalo for Washington, D.C., October 16, 1861' (DYER3:p1113) is a unit movement, not an event"
+E29605a5434,drop,1,"'In Defences of Washington, D. C., June 6 to September' (DYER3:p1132) is a duty station, not a skirmish"
+E8ab9f340af,name,"Surrender of 8th U.S. Infantry company at San Antonio, Tex.","OCR fragment '\C\"" at San Antonio'; DYER3:p2004 'Co. \""C\"" at San Antonio April 22' surrendered"""
+E8990ea8742,state,TN,"Expedition from Savannah, Tenn. to Mobile & Ohio R.R. March 14-15 1862 (DYER3:p1345); not Ohio"
+E8990ea8742,name,"Expedition to Mobile & Ohio Railroad to destroy bridges, Tenn.","wrong ', Ohio' suffix from 'Mobile & Ohio'"
+E8118fd3073,name,"Skirmish at Barnett's Corners, Miss.",OCR 'Mtss.' (DYER2:p624)
+Ec3a8d68e62,date_end,1862-06-23,"'Expedition to Ripley June 22-23, and duty at Ripley till September' (DYER3:p1506): end belongs to duty"
+Ee52da9e514,event_type,operations,"Operating against Kirby Smith's threatened attack on Cincinnati (DYER3:p265) is defensive operations/escort, not an assault"
+Ee52da9e514,event_class,operation,same
+E1b4416c6b8,state,NC,"DYER3:p1105 'Swift Creek and Neuse River August 6, Washington August 6' 1862: Washington, N.C."
+E1b4416c6b8,name,"Skirmish at Washington, N.C.",same
+E70c92dbf61,state,VA,Occoquan is in Virginia (DYER3:p811)
+E70c92dbf61,name,"Reconnaissance to Occoquan, Va.",same
+E3223c47c7f,state,VA,Covering Pope's retreat from Centreville to Washington Aug 31-Sept 2 1862 was in Virginia
+E9d4867f0d3,name,"Wrecking Expedition on Mississippi River about Mt. Pleasant, Island No. 10 and New Madrid",OCR 'Mr. Pleasant' (DYER3:p916)
+E9d4867f0d3,state,MO,"New Madrid / Island No. 10 area, not Miss."
+E94a32069c8,state,LA,"Baxter's Bayou, Bayou Macon and Young's Point are in Louisiana (DYER3:p916)"
+E94a32069c8,name,"Engineer operations at Baxter's Bayou and Bayou Macon, La.",truncated name
+Ebc67342e3a,state,AR,"St. Charles and St. Francis Counties April 8 1863 (DYER3:p471), Helena-based unit: Arkansas"
+Ebc67342e3a,name,"Skirmish in St. Charles and St. Francis Counties, Ark.",same
+Ea14a8347e2,event_type,battle,Battle of Port Gibson has empty event_type
+E1bf8129299,name,"Skirmish at Big Sandy Creek, Miss.",stray period (DYER2:p632)
+E62a1d78df8,name,"Skirmish at Clinton, Miss.",stray period (DYER2:p602)
+E9afa384f0a,name,"Loudoun, Va.",same
+Eeb876d7f6b,name,"Assault at Mine Explosion (Fort Hill), Vicksburg, Miss.",'Skirmish at Mine Explosion' mislabel; June 25 1863 assault (DYER2:p321)
+E735455b8dd,state,MO,Phelps and Maries Counties are in Missouri (DYER3:p1878)
+E735455b8dd,name,"Scout in Phelps and Maries Counties, Mo.",same
+E30e359508f,state,TN,"Richland Creek and Lynnville Dec 24 1864 (Hood's retreat) are in Giles Co., Tenn.; DYER2 p875"
+E30e359508f,name,"Skirmish at Richland Creek and Lynnville, Tenn.",same
+E32e53518a0,state,IN,"Beaver Creek bridge No. 48 on Ohio & Mississippi R.R. (near Huron, Ind.)"
+E7aced6324d,name,"Ponchatoula, La.",OCR 'Pouchatoula' (12th Maine p646)
+E3e8a1fde20,name,"Expedition to Hermitage Landing, La.","Filed in Louisiana index p543/p556; Part III variant 'Hermitage Landing, La.'; 'Miss' suffix wrong"
+E47a7800eaf,state,MS,Haines' and Drumgould's Bluffs are on the Yazoo in Mississippi
+E901f3a9699,event_type,engagement,"Part II p1121/p52 'Engagement, Whitestone Hill'; loss table 20 killed 38 wounded"
+E901f3a9699,date_end,1863-09-05,Loss table and Part III: Sept 3-5 / Sept 3 and 5
+E901f3a9699,name,"Engagement at Whitestone Hill, Dak.",Part II wording 'Engagement'
+E2bc9dcff2a,name,"Actions at Trinity and Harrisonburg, La.",Part II 'Actions'; Harrisburg is Harrisonburg (p171)
+E2bc9dcff2a,event_type,action,"Part II 'Actions, Trinity and Harrisburg' Mch 1-4 1864"
+Ecdffa7ba50,name,"Donaldsonville, La.",OCR 'Donaidsville' (12th Maine p646)
+Ea3192d4158,name,"Pleasant Hill Landing, La.",Missing state suffix (Battery M 1st Mo LA p905)
+E1a5f75d9fc,name,"Skirmish at Bayou Tensas, La.","Doubled state 'La, La.'"
+E62a69f36a5,name,"Action at Bayou Tensas, La.","Doubled state 'La, La.'"
+E6f20359c1f,name,"Skirmish at Big Mound, Dak.",Garbled suffix 'D. T'
+E1a1e0a6e68,drop,1,"No place: 118th Ill p291 'Skirmishes March 26-28, April 1 and 5, May 15, June 13 and 17' is a list of unnamed dates, not an event"
+Eb19a358a9d,drop,1,Invented name for the same placeless 118th Ill p291 skirmish list
+E22dc3fa089,drop,1,Invented name for a date from the placeless 118th Ill p291 skirmish list
+E33db373e82,drop,1,Invented name for a date from the placeless 118th Ill p291 skirmish list
+E3989379c12,drop,1,Invented name for a date from the placeless 118th Ill p291 skirmish list
+E1a2b4d3f63,drop,1,"12th Ill Cav p100 'Arrived at New Orleans, La., June 1' is an arrival, not combat"
+Ed4c2fc996b,drop,1,"16th NH p1005 'Occupation of works till August 1' is a duty note (Port Hudson), not an event; no start date"
+E85dab5b89f,name,"Battle of Tah kah a kuty (Killdeer Mountain), Dak.",Garbled 'Tah-Kah-a-Kuty. D.T'; Part III 'Battle of Tah kah a kuty or Killdeer Mountain July 28'
+E85dab5b89f,event_type,battle,Part III 'Battle'; Sully's main fight of 1864
+E200cc63135,name,"Affair at Fort Rice, Dak.",Index p151/p274 calls it Affair
+E200cc63135,event_type,affair,Index p151/p274 calls it Affair; single-day fight
+E812ac455a5,name,"Skirmish at Mansura, La.","Text p575 'July 4 Skirmish, Mansura' (156th NY); not an engagement"
+E812ac455a5,event_type,skirmish,Text p575 'Skirmish'
+Ee68a2cafd1,name,"Skirmish at Bayou Tensas, La.",Garbled 'Bayou Tensas La'
+Ecd5d77a10f,name,"Skirmish at Bayou Tensas, La.","Doubled state 'La, La.'"
+Eef62e8640f,name,"Greenwell Springs Road, La.",Part III spelling 'Greenville'; place is Greenwell Springs Road (cf. Eae70fb6f75)
+Eeed14b217c,state,MS,Fort Adams is in Wilkinson Co. Miss.; Part II Expedition to Fort Adams Miss. Oct 5-8 1864 (Eac9f97a93b)
+Eeed14b217c,name,"Fort Adams, Miss.",Fort Adams is in Mississippi
+E7a8904176a,state,MS,Fort Adams is in Wilkinson Co. Miss. (same as Eeed14b217c)
+E7a8904176a,name,"Fort Adams, Miss.",Fort Adams is in Mississippi
+E033291c6c0,state,AL,"14th NY Cav p1082 'Davis Creek, near Mobile' Dec 22 1864 (Granger's expedition)"
+E033291c6c0,name,"Davis Creek, near Mobile, Ala.",Place is near Mobile Ala.
+Eb9f99c8f6c,state,MS,East Pascagoula is in Mississippi (14th NY Cav p1082)
+Eb9f99c8f6c,name,"Five Mile Creek, near East Pascagoula, Miss.",Place is in Mississippi
+E04d35de68b,state,MS,Ocean Springs is in Mississippi (11th NY Cav p1078)
+E04d35de68b,name,"Ocean Springs, Miss.",Place is in Mississippi
+E7794a7fa80,state,MS,East Pascagoula is in Mississippi (14th NY Cav p1082)
+E7794a7fa80,name,"Griffin's Mills, near East Pascagoula, Miss.",Place is in Mississippi
+E5074e9d364,state,KS,Fort Zarah is in Kansas (48th Wis p1939)
+E5074e9d364,name,"March to Fort Zarah, Kan.",Fort Zarah is in Kansas
+Ec9338bb638,name,"Skirmish at Fort Lyon, Colo.",Missing state suffix (1st Colo Cav p28)
+E45e501e3b3,name,Operations against Hood in North Georgia and North Alabama,"Trailing ', Ala.' wrong for a two-state operation"
+E89e487760f,name,"Skirmish at The Park, La.","Inverted index form 'Park, The'"
+E3d4f02c0e5,name,"Expedition from The Hermitage, La.","Inverted index form 'Hermitage, The'"
+E271871d74e,state,PA,Arendtsville is in Adams Co. Pa. (p1049)
+E271871d74e,name,"Skirmish near Arendtsville, Pa.",state suffix
+E39ca8df779,state,PA,Bendersville is in Adams Co. Pa. (p1049)
+E39ca8df779,name,"Bendersville, Pa.",state suffix
+E16c0c180a6,state,VA,Bull Run Mountain and Winchester are in Virginia (p1049)
+E16c0c180a6,name,"Skirmishes at Bull Run Mountain and near Winchester, Va.",wrong .Pa suffix
+E52bafaa72d,state,WV,Back Creek Valley is in Berkeley Co. W.Va. (p1050)
+E52bafaa72d,name,"Back Creek Valley, W. Va.",wrong Pa. suffix
+E1181da04ca,state,WV,Bloomery (Bloomer's) Gap is in Morgan/Hampshire Co. W.Va. (p1050)
+E1181da04ca,name,"Bloomer's Gap, W. Va.",wrong Pa. suffix
+Ecffd588ba1,state,VA,Harrisonburg Va. Sept 25 1864 Sheridan's Valley campaign (p1051)
+Ecffd588ba1,name,"Harrisonburg, Va.",wrong Pa. suffix
+E0b0f4b5024,state,VA,Occoquan Ferry is in Virginia (p1049)
+E0b0f4b5024,name,"Occoquan Ferry, Va.",wrong W.Va. suffix
+E6495e0dc9c,state,VA,Loudoun County is in Virginia (p1087)
+E6495e0dc9c,name,"Scout in Loudoun County, Va.",wrong W.Va. suffix
+E235cc894d4,state,VA,Staunton is in Virginia (p1755)
+E235cc894d4,name,"Expedition to Staunton, Va.",wrong W.Va. suffix
+Ea9e7f825b6,state,VA,Gordonsville and Keezletown Cross Roads Apr 26 1862 are in Rockingham Co. Va. (Banks' Valley advance)
+Ea9e7f825b6,name,"Skirmish at Gordonsville and Keezletown Cross Roads, Va.",wrong W.Va. suffix
+E6ef0931cbe,state,VA,Buffalo Gap June 6 1864 (Crook toward Staunton) is in Augusta Co. Va.; variant 'Buffalo Gap
+E6ef0931cbe,name,"Skirmish at Buffalo Gap, Va.",wrong W.Va. suffix
+E3b4993ca8a,event_type,march,"p710 9th Mass Bty 'To Frederick City, Md., June 27; to Middleburg...' is a march not a skirmish"
+E3b4993ca8a,event_class,movement,march
+E3b4993ca8a,name,"March to Frederick City, Md.",movement not skirmish
+Ecb66461176,event_type,march,p1266 'Join Army of the Potomac at Frederick' is a movement
+Ecb66461176,event_class,movement,movement
+E35dada1ca8,name,Operations of Witcher's command in W. Va.,"garbled from index 'Witcher's, in W. Va. -- Op'ns Sept. 17-28, 1864' (p337)"
+Ebae11467bd,name,"Skirmishes at Bath, W. Va.","'Bath, etc' truncation; index p1078 'Bath, W. Va. -- Skirs Jan. 3-4, 1862'"
+Efad0e10ec0,name,"Skirmish at LaBonte Creek, Idaho",state ID but name suffix Ind. T.; LaBonte Creek was Idaho Territory 1864
+E27945a6510,drop,1,DYER3 p442 (89th Indiana): 'saw June 27. Ruff's Station July 4. Chattahoochie December 5-8' is an OCR splice from another regiment's 1864 Atlanta record; 89th Ind. was at Memphis; not a real Dec 1862 fight in Indiana
+Ec808cb2725,event_type,march,"DYER3 p857 Sibley's march to relief of Fort Ridgly Aug 24-28 is a march, not a skirmish"
+Ec808cb2725,event_class,movement,DYER3 p857 march to relief
+E709a627978,state,GA,"DYER3 p1150 Action with Tattnall's flotilla Jan 28, 1862 during Fort Pulaski/Savannah River operations"
+E6d526f536b,state,GA,"DYER3 p1150 Battery Vulcan Feb 4, 1862, Savannah River, during Fort Pulaski operations"
+Ea2eb307cb2,state,LA,Forts St. Philip and Jackson are on the Mississippi below New Orleans
+E34c8aa5cc2,state,LA,Bayou Teche is in Louisiana; 'Ga.' wrong
+E34c8aa5cc2,name,"Expedition to Bayou Teche, La.",Bayou Teche is in Louisiana
+Ed0fb1172f3,state,IL,"Capture of steamers C. E. Hillman and J. D. Perry Apr 25, 1861 was at Cairo, Illinois"
+E5c645beb8d,state,MS,"DYER3 p83 'Grant's Central Mississippi Campaign ... Double Bridges November 18, About Oxford December 1-3' - Mississippi, 1862 not 1863"
+E5c645beb8d,date_start,1862-11-18,"DYER3 p83 within Grant's Central Mississippi Campaign Oct 31, 1862-Jan 10, 1863"
+E5c645beb8d,date_end,1862-11-18,DYER3 p83
+E5c645beb8d,name,"Double Bridges, Miss.","Mississippi, not Georgia (DYER3 p83)"
+E7759d73999,state,VA,"DYER3 p70 'Kautz's Raid on Petersburg & Weldon R. R. May 5-11, 1864. Double Bridges May 5' - Virginia"
+E7759d73999,name,"Double Bridges, Va.","Virginia, Kautz's raid (DYER3 p70)"
+E7759d73999,campaign_id,,"not in the Atlanta campaign; Kautz's raid, Virginia"
+Ea52a54fd67,name,"Etowah River, Ga.",DYER3 p568 'Eutaw River May 20' between Cassville and Dallas = Etowah River (OCR/spelling)
+E837e9b7fc7,state,SC,"U.S. transport Boston was destroyed in the Ashepoo River, South Carolina, May 26, 1864 (index DYER2 p83 files it under Ga.)"
+Ec7c4c751c5,state,OK,"DYER3 p12 Pursuit of Cabell to Perryville [Ind. T.] Aug 22-26, 1863 - Blunt's campaign"
+Ecb0d57dce7,name,"Action at Adairsville, Ga.",OCR 'Action. Adaireville'; variants on the record read Adairsville
+E4cd80e0d06,state,TN,"DYER3 p566 'Saltsville, Va., December 20-21. Jonesboro December 23. Clinch River December 24' - Stoneman's raid; Jonesborough, Tennessee"
+E4cd80e0d06,name,"Jonesborough, Tenn.","Tennessee, Stoneman's Saltville raid Dec 1864 (DYER3 p566)"
+Ea40407b6b2,name,"Capture of Jefferson Davis, Irwinsville, Ga.","duplicated state suffix in 'Irwinsville, Ga. (Capture of Jefferson Davis), Ga.'"
+E2ad007314a,state,GA,"Briar Creek Dec 4, 1864, March to the Sea (Waynesborough area), Georgia"
+E9f58fb945e,state,GA,"Altamaha Bridge Dec 17, 1864, Siege of Savannah period, Georgia"
+E75313fc0a4,state,GA,"Occupation of Macon Apr 20, 1865, Wilson's Raid, Georgia"
+Ecd7b6c9d7b,state,GA,"Spring Hill, Mimm's Mills, Tobesofkee Creek, Montpelier Springs Apr 20, 1865 near Macon, Georgia"
+Eeed9e4c1eb,state,GA,"Pursuit of Jefferson Davis May 6-10, 1865 ended at Irwinsville, Georgia"
+E0e803ae1b9,drop,1,"DYER3 p883 'Scout from 4 (Co. A)' - text lost in the source line; no place, no date; not recoverable"
+E7fbd2985cd,drop,1,"DYER3 p538 'Companies C and E to Fort Larned, February 1865' is a transfer to a duty station, not an engagement"
+E4fafc875de,state,VA,"DYER3 p35 'Attacks on the lines May 18-June 23, 1864' at Bermuda Hundred (north of the James), Virginia"
+E5bd92b4dfe,state,VA,"DYER3 p35 'Attacks on the lines May 18-June 23, 1864' at Bermuda Hundred (north of the James), Virginia"
+E2cba8f032c,state,VA,"DYER3 p35 'Attacks on the lines May 18-June 23, 1864' at Bermuda Hundred (north of the James), Virginia"
+E2f5eb722e8,state,VA,"DYER3 p35 'Attacks on the lines May 18-June 23, 1864' at Bermuda Hundred (north of the James), Virginia"
+E3395548d34,state,VA,"DYER3 p35 'Attacks on the lines May 18-June 23, 1864' at Bermuda Hundred (north of the James), Virginia"
+Ed5d36a40a4,state,VA,"DYER3 p35 'Attacks on the lines May 18-June 23, 1864' at Bermuda Hundred (north of the James), Virginia"
+Eabf4ed4508,state,IN,"The Beaver Creek bridge (No. 48) on the Ohio & Mississippi R. R. where the 19th Illinois train fell Sept 17, 1861 is near Huron, Indiana (30 miles west of Cincinnati is Indiana, not Ohio)"
+Eabf4ed4508,name,"Railroad accident, Beaver Creek bridge (No. 48), Ohio & Mississippi R. R., Ind.",bridge was in Indiana
+Ec6ccaddf0d,state,FL,"Florida Expedition Feb 5-22, 1864"
+Ede0d95bba6,state,FL,"Advance into Florida Feb 8-20, 1864"
+E38872679cf,state,AZ,"Gila River and Picacho Pass, Arizona, Apr 15, 1862"
+Efbf0d7dbc2,state,OK,"Operations in Indian Territory Sept 19-24, 1862 (DYER2 p1124 Ind. T. chronology)"
+Efbf0d7dbc2,name,Operations in Indian Territory,"duplicated suffix 'Indian Territory, Indian Territory'"
+Ee0459da13e,name,Operations in Indian Territory,"duplicated suffix 'Indian Territory, Indian Territory'"
+E4021c819cc,name,"Riot at Newburg, Ind.","DYER2 p1144 lists 'July 13 Riot, Newburg' (1862), distinct from the Raid on Newburg July 18; not a raid"
+E837e9b7fc7,campaign_id,,"U.S. transport Boston was lost in the Ashepoo River, S.C., May 26, 1864; not part of the Atlanta campaign"
+E535d4dffab,name,"Affair at Paraje, N. Mex.",Paraje is the place; variants Peraje/Parajie/Parejie are OCR/spelling
+Ea3a9b8eaa2,name,"Seizure of Fort Johnston, N.C.",Fort Johnston (Smithville) is correct name; index spells Johnson
+E3fec6eeed6,name,"Seizure of Fort Johnston, N.C.",same fort Apr 16 1861
+E7a4124a74f,name,"Seizure of Mount Vernon Arsenal, Ala.",'Seized at' not a type phrase
+E55df2906ea,state,NE,Fort Cottonwood is in Nebraska T. (7th Iowa Cav; parallel Ea8d3ee8852 NE)
+E55df2906ea,name,"Skirmish at Fort Cottonwood, Neb.",state suffix wrong (Kan.)
+E117cbe5443,state,GA,Whitmarsh Island is Georgia (parallel E1336bc1632 Ga. Feb 22 1864)
+E117cbe5443,name,"Expedition to Whitmarsh Island, Ga.",state suffix
+Ec9b502df3e,state,FL,Palatka is Florida (3rd NH in Florida Apr 1864; cf E16c6b656df)
+Ec9b502df3e,name,"Skirmish at Palatka, Fla.",state suffix
+Edcfb9888f6,state,TN,Cosby Creek is Cocke Co. Tenn. (1st Tenn Cav; cf E96cc22a597)
+Edcfb9888f6,name,"Skirmish at Cosby Creek, Tenn.",state suffix
+Ef19678e895,state,GA,Pleasant Hill and Double Bridges (Flint River) are Georgia (Wilson's raid; cf Ea03b0c6295/E0086ac79ad)
+Ef19678e895,name,"Skirmish at Pleasant Hill and Double Bridges, Ga.",state suffix + type
+Ee2fbfe41de,state,MO,Clintonville and the Pomme de Terre are Missouri (cf E6823bede2c/Ef4f6b67519 Oct 12-13 1861)
+Ee2fbfe41de,name,"Skirmishes near Clintonville and on the Pomme de Terre, Mo.",state suffix
+E58d70c2aba,event_type,movement,"'Regiment left State for Louisville' is a movement, not a skirmish"
+E58d70c2aba,event_class,movement,same
+E1feb29dfe8,drop,1,"'Arrived at Readville, Mass.' is a station arrival, not an event"
+E61be97c8f9,date_start,1863-09-11,DYER2 p794 'Sept 11-16 Expedition from LaGrange' is in the 1863 block; chronology DYER2 p845 Sept 11-16 1863 Expedition from La Grange to Toone's Station
+E61be97c8f9,date_end,1863-09-16,same as above
+E7b75868371,date_start,1863-03-28,DYER2 p793 1863 block (stray '1864..' OCR line); chronology DYER2 p834 'March 28-April 3 [1863] Expedition from La Grange to Moscow/Macon'
+E7b75868371,date_end,1863-04-03,same as above
+Eb3efbcfbc1,date_start,1863-12-27,"DYER2 p794 'Dec 27 Skirmish, LaFayette' in the 1863 block; DYER2 p859 'Loss included in LaFayette, Dec. 27' [1863]"
+Eb3efbcfbc1,date_end,1863-12-27,same as above
+Edb7de0ff29,date_start,1863-12-15,"Livingston skirmish cites DYER2 p858 'Dec 15 Skirmish near Livingston, 13th Ky Mtd Inf' (1863 chronology) and p794 1863 block; year 1864 wrong"
+Edb7de0ff29,date_end,1863-12-15,same as above
+E65520992b3,state,TN,"Campbellsville and Lynnville Nov 24 1864 are in Tennessee (DYER2 p871 Lynnville, Campbellsville)"
+E87748e90f3,state,TN,"Missionary Ridge and Shallow Ford Gap Sept 22 1863 are at Chattanooga, Tenn.; Part II lists both under Tennessee (DYER2 TN index). Its location links were moved to GA copies in an earlier round; re-check"
+Eea52653482,state,MS,"Raymond Road, Edwards Ferry, Champion's Hill, Baker's Creek, Bolton's Depot Feb 4 1864 (4th Iowa Cav, Meridian campaign, DYER3 p471) are in Mississippi"
+E6fc8ee46bd,state,MS,"Big Black River Bridge Feb 3 1864 (4th Iowa Cav, Meridian campaign, DYER3 p471) is in Mississippi"
+E0d087a6876,state,MS,"Louisville Road near Clinton and Brownsville Oct 18 1863 (4th Iowa Cav, Canton expedition, DYER3 p471) is in Mississippi"
+E2d0dacd162,state,MS,"Tallahatta Feb 13 1864 (4th Iowa Cav, Meridian campaign, DYER3 p472) is in Mississippi"
+Efe45bd9921,state,GA,"Kenesaw Mountain July 1 1864 (8th Mich Cav, DYER3 p790) is in Georgia"
+E355abee090,state,GA,"Sweetwater July 3 1864 (8th Mich Cav, Atlanta campaign, DYER3 p790) is Sweetwater Creek, Ga."
+E4bb28a4cb7,state,GA,"Eatonton Aug 1 1864 (8th Mich Cav, Stoneman's raid, DYER3 p790) is in Georgia"
+Edc0b07af73,state,GA,Sweetwater and Noyes Creek near Powder Springs Oct 1-3 1864 (Atlanta area) are in Georgia
+E1fd3afe3a1,state,AL,"Stone's Ferry, Tallapoosa River July 15 1864 (Rousseau's raid, DYER3 p799) is in Alabama"
+E6c7f1f60a6,state,VA,"Near Marion and Wytheville Dec 17-18 1864 (10th Mich Cav, Stoneman's raid, DYER3 p793) are in Virginia"
+Ee0e2f0f281,state,MD,"28th Pa Inf 'Knoxville October 2' 1861 (DYER3 p1653) is Knoxville, Md. (Banks' division on the upper Potomac); not Tennessee"
+E35646789c7,event_type,movement,"'A section sent to Fort Pillow, Feb 15 1864' (Memphis Bty, DYER3 p1805) is a detachment move, not a skirmish"
+E35646789c7,event_class,movement,same as above
+E736daba3fb,drop,1,"'Battery C left State October 30, 1863, for Chattanooga' (1st Wis H.A., DYER3 p1882) is a departure note, not an event"
+Ef57cd4fe51,drop,1,"'Tuscumbia quarters at Salisbury, Tenn., June 25 to October 31' (122nd Ill, DYER3 p294) is a duty station, not an event"
+E70fccb4146,drop,1,"'Scouting till May' (15th Pa Cav, DYER3 p1596) is a duty note with no place or date"
+E8cbbfda8d9,name,"Affair at Seven Pines, Va.","DYER2 index/chronology: 'Seven Pines -- Affair May 29, 1862'; not the battle of May 31 (separate event E2b4b9f56ad)"
+E8cbbfda8d9,event_type,affair,"'Affair, Seven Pines' May 29 1862 (2 k, 2 w)"
+E8215d32a56,name,"Engagement at Fort Darling, Va.","DYER2 p899/p124: 'Engagement, Fort Darling' May 15 1862 (gunboats, 12 k 14 w)"
+E8215d32a56,event_type,engagement,Part II calls it Engagement
+Ec621a4ff0a,state,WV,"Point Mountain Turnpike / Cheat Mountain Pass are in Randolph Co., W.Va. (cheat-mountain-1861)"
+Ec621a4ff0a,name,"Point Mountain Turnpike and Cheat Mountain Pass, W. Va.",state fix
+Eb94dba3f74,state,WV,"Wolf Creek (Monroe Co.) W.Va.; name already says W, Va."
+Eb94dba3f74,name,"Skirmish at Wolf Creek, W. Va.",OCR 'W
+E4e02219cbe,state,WV,"2nd W.Va. Cavalry at Wolf Creek July 10 1862 (Monroe Co., W.Va.)"
+E4e02219cbe,name,"Wolf Creek, W. Va.",state fix
+E1bd0942543,state,WV,"Charlestown (Jefferson Co.) W.Va., 8th NY Cav Sept 4 1862"
+E1bd0942543,name,"Skirmish near Charlestown, W. Va.",state fix
+Ecb7f45d2cd,state,WV,Summit Point (Jefferson Co.) W.Va.
+Ecb7f45d2cd,name,"Summit Point, W. Va.",state fix
+E74cf1c1a40,state,WV,Bolivar Heights (Harpers Ferry) W.Va.
+E74cf1c1a40,name,"Bolivar Heights, W. Va.",state fix
+Eaf762c9691,state,WV,"Harper's Ferry bridge, July 7 1863 (Maryland PHB units, 1st Mass HA): Harpers Ferry W.Va."
+Eaf762c9691,name,"Skirmish at Harper's Ferry Bridge, W. Va.",state fix
+E9972308f63,state,MD,"Hyattstown is in Montgomery Co., Md. (Sept 9-10 1862, Maryland campaign)"
+E9972308f63,name,"Hyattstown, Md.",state fix
+Ec3ae1a18c5,state,MD;PA,"Williamsport, Md. and Greencastle, Pa., Sept 15 1862"
+E6d124d94e8,state,MD,"Boonsboro, Md., July 11-12 1863 (pursuit after Gettysburg)"
+E6d124d94e8,name,"Boonsboro, Md.",state fix
+E21eb5d5a37,state,MD,"Smithsburg, Md., July 5 1863 (Kilpatrick)"
+E21eb5d5a37,name,"Smithsburg, Md.",state fix
+E21401af54b,state,MD,"Hagerstown and Williamsport, Md., July 6 1863"
+E21401af54b,name,"Hagerstown and Williamsport, Md.",state fix
+E4309b27921,state,MD,"Jones' Cross Roads and Hagerstown, Md., July 10-13 1863"
+E4309b27921,name,"Jones' Cross Roads and Hagerstown, Md.",state fix; OCR 'Reads'
+E4814e83e51,state,MD,"Hagerstown, Md., July 15 1863"
+E4814e83e51,name,"Hagerstown, Md.",state fix
+E0cd29aaa5a,state,MD,"Funkstown, Md., July 1863"
+E0cd29aaa5a,name,"Funkstown, Md.",state fix
+E84e2eff0ca,state,MD,"Barnesville, Md., June 28 1863 (Gettysburg campaign)"
+E84e2eff0ca,name,"Skirmish at Barnesville, Md.",state fix
+E3d434b067c,state,MD,"Cooksville, Md., June 29 1863 (Stuart's ride)"
+E3d434b067c,name,"Cooksville, Md.",state fix
+E32686843a6,state,MD,"Catoctin Valley, Md., June 27-28 1863"
+E32686843a6,name,"Reconnaissance up the Catoctin Valley, Md.",state fix
+Ee619b79d22,state,NC,"South Mills, Camden Co., N.C. (1st NY Mounted Rifles from Suffolk)"
+Ee619b79d22,name,"South Mills, N.C.",state fix
+E39ce09e0a5,state,NC,"South Mills, N.C."
+E39ce09e0a5,name,"South Mills, N.C.",state fix
+Ec16e46910c,state,NC,"Currituck, N.C."
+Ec16e46910c,name,"Currituck, N.C.",state fix
+E5189efc679,state,NC,"Currituck, N.C."
+E5189efc679,name,"Currituck, N.C.",state fix
+E4be3d4a3f1,state,NC,Chowan River is in N.C.
+E4be3d4a3f1,name,"Expedition down Chowan River, N.C.",OCR 'at down'; state fix
+E5149a2f750,state,NC,"Chowan River, N.C."
+E5149a2f750,name,"Operations on Chowan River, N.C.",state fix
+E9e892e8651,state,NC,Weldon is in N.C. (raid July 25-Aug 2 1863)
+E9e892e8651,name,"Raid to destroy railroad at Weldon, N.C.",state fix
+E606e5a064d,name,"Action at Woodstock, Va.",OCR 'WOOdStock'
+Ebb3b593d92,name,"Skirmish at Union Church, Va.",missing 'at'
+E36612a24be,name,"Action at Warrenton Junction, Va.",stray comma
+E9e76af70af,name,"Skirmish at Warrenton Junction, Va.",stray comma
+Ee8837c1d04,name,"Skirmish at Warrenton Junction, Va.",stray comma
+E721b83956f,name,"Skirmish at Warrenton Junction, Va.",stray comma
+Ee8fa59eab7,name,"Skirmish at Warrenton Junction, Va.",stray comma
+E30e1fe303c,name,"Expedition from Warrenton Junction, Va.",stray comma
+Ee7a87824d1,name,"Reconnaissance to Pohick Church and Flint Hill, Va.","OCR 'Pohick Church,Va., nt Hill' (DYER3 p1580, 5th PA Cav Feb 22 1862)"
+Ef5f82c64e1,name,"Reconnaissance to Pohick Church, Va.",OCR 'Pohick Church ula' (DYER3 p1676)
+E86b6d1fbb0,name,"Expedition from Dumfries to Fredericksburg and capture of stores, Va.",doubled state suffix
+E86b6d1fbb0,event_type,expedition,"an expedition (Excelsior Brigade March 18 1862) with capture of stores, not a capture fight"
+Ec28274ca68,name,"Action at the Chickahominy, Va.","'Action of Chickahominy, The'"
+E95e81cad72,name,"Skirmish at Ashby's Gap, Va.",OCR '. '
+Ef7aaa95840,name,"Skirmish at Union, Va.",missing 'at'
+Ee24fa606d1,name,"Skirmish at Annandale, Va.",missing comma
+Ee07772b5be,name,"Affair at Annandale, Va.","doubled 'Va, Va.'"
+E0cd02aaa4d,name,"Affair at Annandale, Va.","doubled 'Va, Va.'"
+E278eeb39cc,name,"Skirmish at Annandale, Va.","doubled 'Va, Va.'"
+E5bf37e4997,name,"Expedition to Beaver Dam Station, Va.",OCR 'Darn'
+Eeb5a034ca2,name,"Reconnaissance from Westover, Va.",stray apostrophe
+Ec6bc38da49,name,"Skirmish at Yorktown Road, Va.",stray comma
+E54449dc6d1,name,"Skirmish at Oak Grove (Westmoreland Co.), Va.",doubled state suffix
+Ea305416784,name,"Skirmish at South Quay Road, Suffolk, Va.","'Suffolk. South Quay' (Part III: South Quay Road, Suffolk, April 17 1863)"
+E832da0b1c1,name,"Germanna and Richard's Fords, Va.",OCR 'Germanis'
+E92ee3089cd,name,"Bealeton, Va.",spelling
+E02f3d4cc9c,name,"Descent on Salem, Va.",missing 'on' (Averell's raid Dec 16 1863)
+E3d9cfb19bd,name,"Actions at Fauquier White Sulphur Springs, Va.",spelling 'Faquier'
+Edfdd2952a3,name,"Scouts in Fauquier County, Va.",spelling 'Faquier'
+E6a264034b7,name,"Reconnaissance from Loudoun Heights, Va.",spelling 'Loudon'
+Ea8ce348f1b,name,"Operations in Loudoun County, Va.",spelling 'Loudon'
+E736b6b9d18,name,"Scout in Loudoun County, Va.",spelling 'Loudon'
+E83a8ab7e8f,name,"Operations in Loudoun, Fauquier and Rappahannock Counties, Va.",spelling 'Loudon'
+E1442948c0c,name,"Skirmish at Burnt Ordinary, Va.",missing type word
+E757d4b7e8f,name,"Skirmish at Burnt Ordinary, Va.","missing type word (Part II 'Jan. 19 Skirmish, Burnt Ordinary')"
+Ede43aad583,name,"Affair at Union Mills, Va.",missing type word
+E5727e04809,date_start,1862-04-18,Part III 'Occupation of Fredericksburg April 18 and duty there till May 25'; absorbs Capture of Fredericksburg Apr 18
+E675e4359f6,name,"Germania Ford, Va.",OCR 'Germanin' (Germania Ford May 5 1864)
+E4dc4b88e80,name,"Skirmish near Smithfield, W. Va.","name garbled ('(company ambushed), Va.'); 21st N.Y. Cav. (DYER3 p1087) was in Jefferson Co., W. Va., Jan 1864"
+E4dc4b88e80,state,WV,"21st N.Y. Cav. near Charlestown/Smithfield, W. Va., Jan 1864 (p1087)"
+Ea97e5a0c78,name,"Skirmish at Powhatan, Va.",capitalization 'PoWhatan'
+Eea004d6454,name,"Repulse of attack at Dutch Gap, Va.",truncated; p1756: 'Duty near Dutch Gap ... Repulse of attack November 19'
+E8c01b849a6,name,"Leetown and Martinsburg, W. Va.",both places in W. Va.
+E8c01b849a6,state,WV,Leetown and Martinsburg are in W. Va. (cf. Ed5598909a9 and Eefeec6388d same day)
+Ef8ee2038cc,name,"Bunker Hill and Martinsburg, W. Va.",both places in W. Va.
+Ef8ee2038cc,state,WV,Bunker Hill and Martinsburg are in W. Va. (cf. E57b2c045f7 Martinsburg July 25)
+Ee85c6d8104,name,"Bunker Hill, W. Va.",Bunker Hill (Berkeley Co.) is in W. Va.
+Ee85c6d8104,state,WV,Bunker Hill is in W. Va.
+Eabcaf669db,name,"Shepherdstown, W. Va.",spelling; Shepherdstown is in W. Va.
+Eabcaf669db,state,WV,Shepherdstown is in W. Va.
+E2ce4c9b5b2,name,"Kearneysville, W. Va.",Kearneysville is in W. Va.
+E2ce4c9b5b2,state,WV,Kearneysville is in W. Va.
+E318a822e48,name,"Kearneysville and near Shepherdstown, W. Va.",spelling; both places in W. Va.
+E318a822e48,state,WV,both places in W. Va. (cf. E4216874a6b Kearneysville Aug 25)
+E81c2e01592,name,"Smithfield and Leetown, W. Va.",both places in W. Va.
+E81c2e01592,state,WV,both places in W. Va. (cf. E993d531f07 Leetown Aug 28)
+Eb6abe13076,name,"Duffield Station, W. Va.",Duffield Station is in W. Va.
+Eb6abe13076,state,WV,Duffield Station is in W. Va.
+Ef8584e9302,name,"Duffield Station, W. Va.",Duffield Station is in W. Va.
+Ef8584e9302,state,WV,Duffield Station is in W. Va.
+Ecde5fc23af,name,"Darkesville, W. Va.",OCR 'Darkenville'; Darkesville is in W. Va.
+Ecde5fc23af,state,WV,Darkesville is in W. Va.
+E7c36cb5aa6,name,"Bucklestown, W. Va.",'Buckletown' = Bucklestown (Berkeley Co.) W. Va.
+E7c36cb5aa6,state,WV,Bucklestown is in W. Va.
+E7c52f8d00a,name,"Operations against guerrillas near Mt. Sterling, Ky.",Mt. Sterling is in Kentucky (11th Mich. Cav. p794)
+E7c52f8d00a,state,KY,Mt. Sterling is in Kentucky; 11th Mich. Cav. was in Kentucky Oct-Nov 1864
+Ef4b6835e09,name,"Expedition from Jacksonville to Cedar Creek, Fla.","75th Ohio Infantry (p1500) was in Florida, April 1864"
+Ef4b6835e09,state,FL,Jacksonville is in Florida (75th Ohio Inf.)
+E9b571b7df9,name,"Skirmish in Southwestern Missouri, Mo.","index p299 'Southwestern Missouri -- Skir Mch. 29, 1865'; Missouri, not Va."
+E9b571b7df9,state,MO,Missouri
+Ee0574a1cf9,date_start,1865-03-29,"index p269 says 'May 29, 1865' but the Part II chronology reads 'March 29 Skirmish, Quaker Road'"
+Ee0574a1cf9,date_end,1865-03-29,same as date_start
