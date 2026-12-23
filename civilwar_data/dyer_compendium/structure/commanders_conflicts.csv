@@ -1,8 +1,8 @@
 conflict_id,kind,node_id,person_id,assign_id,other_id,detail,sources
 K08e2c2cb1f,person_merge_review,,P805aa156bf,,Pac4035e38a,"Wallace, Lew ~ Wallace, W. H. L. score=0.700: initials suffix-compatible; same side; 1 shared command(s); service dates overlap; same geography: army of the tennessee,army tenn,dept of the missouri",
 K30c2fb8c08,person_merge_review,,P6acd45b221,,P30082f4f70,"Smith, James ~ Smith, A.J. score=0.400: initials suffix-compatible; same side; service dates overlap; same geography: gulf",
-K334bf4b96a,person_merge_review,,P910870b222,,P5935fa0786,"Wood, J., Jr. ~ Wood, J. score=0.890: initials equal; same side; 2 shared command(s); same geography: army of the cumberland,cumberland,twentieth; suffix on one name only (capped below auto-merge)",
 K3d4c6671d8,person_merge_review,,P6acd45b221,,Pc1b8d7c73c,"Smith, James ~ Smith, J.E. score=0.400: initials prefix-compatible; same side; service dates overlap",
+K3f12b6637f,person_merge_review,,P39dc8eb4b6,,Pfdb1191266,"Hamilton, S. ~ Hamilton, C.S. score=0.700: initials suffix-compatible; same side; 1 shared command(s); service dates overlap; same geography: army of the mississippi",
 K4a9320eb8c,person_merge_review,,P3c9f890a31,,Pf54440e0c7,"Putnam, H. ~ Putnam, H.S. score=0.400: initials prefix-compatible; same side; service dates overlap",
 K7bfabc5ceb,person_merge_review,,P8f6fe53b35,,Paba2c57db3,"Buell, C. ~ Buell, D.C. score=0.400: initials suffix-compatible; same side; service dates overlap; same geography: potomac",
 K7cd3bfa99d,person_merge_review,,Paeb502ca75,,P45ac50fdb9,"Williams, John ~ Williams, J.M. score=0.400: initials prefix-compatible; same side; service dates overlap",
@@ -12,9 +12,9 @@ Kb50eb9fadf,person_merge_review,,P0fd614baf2,,P3532d6651c,"Smith, M. ~ Smith, M.
 Kc257685544,person_merge_review,,P364be3dd58,,Pe9e011b9dd,"Barnes, Jos. H. ~ Barnes, James score=0.500: initials prefix-compatible; same side; service dates overlap; same geography: army of the potomac,potomac",
 Kd40695e9f5,person_merge_review,,P91267551f3,,P56ac962247,"Logan, J. ~ Logan, John A. score=0.400: initials prefix-compatible; same side; service dates overlap",
 Kd8ed7e146b,person_merge_review,,P910870b222,,P6b5fc63565,"Wood, J., Jr. ~ Wood, Thos. J. score=0.400: initials suffix-compatible; same side; service dates overlap; same geography: army of the cumberland,cumberland; suffix on one name only (capped below auto-merge)",
+Kdf5224c02d,person_merge_review,,P5935fa0786,,P910870b222,"Wood, J. ~ Wood, J., Jr. score=0.600: initials equal; same side; suffix on one name only (capped below auto-merge)",
 Ke6360c226d,person_merge_review,,P4ba7c8e5fa,,Pcbb3b10b52,"Harding, C. P. ~ Harding, Chester, Jr. score=0.400: initials prefix-compatible; same side; service dates overlap; suffix on one name only (capped below auto-merge)",
 Kef4d87ab89,person_merge_review,,P3aaa3de4cc,,P4a8451a7c0,"Hays, Wm. ~ Hays, W. H. score=0.400: initials prefix-compatible; same side; service dates overlap",
-Kfa64936194,person_merge_review,,P39dc8eb4b6,,Pfdb1191266,"Hamilton, S. ~ Hamilton, C.S. score=0.700: initials suffix-compatible; same side; 2 shared command(s); service dates overlap; same geography: army miss,army of the mississippi",
 K071b970d1b,rank_regression,,P2160cb8170,,,"Smith, Wm. F.: major_general from 1862-11-16 then major from 1864-06-22",DYER1:p242;DYER1:p740
 K15cb219eab,rank_regression,,P23fc491d3f,,,"Given, J.: colonel from 1864-07-05 then lieutenant_colonel from 1865-07-20",DYER1:p1125;DYER1:p184
 K1e7e38e25c,rank_regression,,P6dd23339bc,,,"Sumner, E.V.: major_general from 1862-03-13 then colonel from 1865-02-05",DYER1:p1107
@@ -22,16 +22,16 @@ K2705193b84,rank_regression,,P1d26c5da4f,,,"Rousseau, L.H.: major_general from 1
 K287032aad5,rank_regression,,P0f77eda198,,,"Ward, J. H.H.: brigadier_general from 1862-04 then colonel from 1862-05-30",DYER1:p255;DYER1:p678;DYER1:p756;DYER1:p762
 K2c7b145bf0,rank_regression,,Pfcad04945b,,,"Smith, G.A.: brigadier_general from 1862-11-12 then colonel from 1863-01-04",DYER1:p1426;DYER1:p241
 K2dc2815c91,rank_regression,,P13a361d088,,,"Mott, S.R.: colonel from 1863-06-24 then lieutenant_colonel from 1865-06-20",DYER1:p1426;DYER1:p220
+K43ed1729b1,rank_regression,,Pb04bdd0229,,,"Starr, S.H.: colonel from 1861-12 then major from 1863-06-09",DYER1:p244;DYER1:p850
 K488056623a,rank_regression,,P8f4dfe9a45,,,"Vandever, Wm.: brigadier_general from 1863-01-04 then colonel from 1863-05-24",DYER1:p1569;DYER1:p1577
 K5abbcc9461,rank_regression,,Pf4001043f4,,,"Jones, F.A.: colonel from 1863-01-19 then lieutenant_colonel from 1864-08-10",DYER1:p1301
 K5fd7bc377e,rank_regression,,Paea286ad1f,,,"Cobham, G. A., Jr.: colonel from 1863-05-07 then lieutenant_colonel from 1863-09-25",DYER1:p164;DYER1:p1286
-K88a7518618,rank_regression,,Pdd63e2cad1,,,"McDowell, Irwin: major_general from 1861-05-27 then brigadier_general from 1861-10-03",DYER1:p212;DYER1:p642;DYER1:p675;DYER1:p688;DYER1:p931;DYER3:p988;DYER3:p1177;DYER3:p1623;DYER3:p1776
+K7c91e5e9fb,rank_regression,,Pb097f4dcbf,,,"Sweeny, T. W.: brigadier_general from 1862-01-20 then colonel from 1862-03-29",DYER1:p248;DYER1:p1361;DYER1:p1364;DYER1:p1376;DYER1:p1389;DYER1:p1495
 K88d383b962,rank_regression,,P955414f43b,,,"Anderson, Robt.: brigadier_general from 1861-05-28 then lieutenant_colonel from 1862-08-30",DYER1:p147;DYER1:p730;DYER1:p950
+K909dd7031b,rank_regression,,Pdd63e2cad1,,,"McDowell, Irwin: major_general from 1861-05-27 then brigadier_general from 1861-10-03",DYER1:p212;DYER1:p642;DYER1:p688;DYER1:p931;DYER3:p988;DYER3:p1177;DYER3:p1623;DYER3:p1776
 K919a9d0db0,rank_regression,,Pc6278c041e,,,"Wilson, Wm.: colonel from 1862-09-22 then lieutenant_colonel from 1864-08-29",DYER1:p260;DYER1:p738
 Kb00bd7fc78,rank_regression,,Pf32229a1c1,,,"Stone, Roy: brigadier_general from 1863-02-16 then colonel from 1864-03-25",DYER1:p246;DYER1:p796
 Kd29dc7d83c,rank_regression,,P3122250f46,,,"Thomas, H.G.: colonel from 1864-05-04 then lieutenant_colonel from 1864-08",DYER1:p1041
-Kd81e666c75,rank_regression,,Pb097f4dcbf,,,"Sweeny, T. W.: brigadier_general from 1862-01-20 then colonel from 1862-03-29",DYER1:p1361;DYER1:p1364;DYER1:p1376;DYER1:p1389;DYER1:p1495
-Kf16aca754d,rank_regression,,Pb04bdd0229,,,"Starr, S.H.: colonel from 1861-12 then major from 1863-06-09",DYER1:p850
 K005cde6979,tenure_outside_node_validity,C28072a6f26,,A58a7e5f263,,1864-08-17..1865-05-18 vs node 1863-01-01..1864-11-30,DYER1:p1426;DYER1:p194
 K019f8e1955,tenure_outside_node_validity,C91a5647a96,,Aeb150d5ba6,,1863-11-08..1863-12-25 vs node 1863-08-01..1863-11-08,DYER1:p1299
 K01a6518268,tenure_outside_node_validity,C78fc6b4f01,,Af4f64b4222,,1861-03-13..1861-07-05 vs node 1862-01-01..1862-03-31,DYER1:p703;DYER1:p717
@@ -45,7 +45,6 @@ K0a5df8518f,tenure_outside_node_validity,Cda546bcf4d,,A098ff16f11,,1865-04-16..1
 K0b5601f1c2,tenure_outside_node_validity,C681237e7f5,,Adf6ec88bb2,,1865-06-05..1865-08-01 vs node 1863-07-01..1865-03-24,DYER1:p926
 K0be33bfa61,tenure_outside_node_validity,Cf2294963c4,,Aa026605b39,,1866-01-02..1866-01-08 vs node 1864-12-01..1865-05-31,DYER1:p1121;DYER1:p156
 K0e1a718e11,tenure_outside_node_validity,Ca14e217b41,,Adb7ffc5643,,1865-07-16..1865-08-02 vs node 1863-07-02..1864-05-31,DYER1:p1050
-K0eb344b677,tenure_outside_node_validity,C6283a1a6d8,,A44fff02faa,,1865-04..1865-07 vs node 1864-12-01..1865-01-31,DYER1:p1336
 K10087930bf,tenure_outside_node_validity,Ce0eb17f7c1,,A23e018bf06,,1863-03-06..1863-04-16 vs node 1863-01-01..1863-02-28,DYER1:p246;DYER1:p959
 K11f8b5e691,tenure_outside_node_validity,C38f0f6d6ab,,A1ccddee0b7,,1864-01-30..1864-12-09 vs node 1861-11-09..1862-03-11,DYER1:p1564;DYER1:p233;DYER1:p641
 K13abdcf915,tenure_outside_node_validity,C05cb1a750e,,Ae3620f17ee,,1864-08-22..1864-09-29 vs node 1864-05-01..1864-06-19,DYER1:p1104;DYER1:p175
@@ -54,25 +53,26 @@ K146bb0cd05,tenure_outside_node_validity,C1efdc25024,,A2dbb40d74d,,1865-02-18..1
 K149d722e54,tenure_outside_node_validity,Ce80bebae99,,A001a4f6ff1,,1862-06-08..1863-08-05 vs node 1863-06-01..1863-10-31,DYER1:p1268;DYER1:p255
 K1eefb65216,tenure_outside_node_validity,C5ee061fe08,,Ad4c69359b7,,1864-10-31..1864-11-01 vs node 1863-01-01..1863-09-30,DYER1:p1425
 K2042498369,tenure_outside_node_validity,C51725ddfef,,A78a96fc91f,,1865-01-15..1865-04-30 vs node 1864-01-01..1864-03-12,DYER1:p1673
-K20afb19105,tenure_outside_node_validity,Ce19d1d167d,,A87cef104fc,,1863-10-14..1865-06-27 vs node 1861-04-09..1861-07-25,DYER1:p638
 K212ffa17d2,tenure_outside_node_validity,Cadc13cc37a,,A420bf0d049,,1864-04..1864-06-20 vs node 1863-03-01..1864-03-31,DYER1:p1465
 K219819ae4b,tenure_outside_node_validity,C2aa24ad049,,Aac05846ab8,,1862-10-03..1862-11-01 vs node 1862-07-01..1862-09-30,DYER1:p1376
 K21a6b01756,tenure_outside_node_validity,Ce0eb17f7c1,,A8ce43bad03,,1863-04-16..1863-05-10 vs node 1863-01-01..1863-02-28,DYER1:p959
 K27972ef274,tenure_outside_node_validity,C614a79cee9,,A5f321c1359,,1865-06-24..1865-06-27 vs node 1862-03-15..1862-09-19,DYER1:p641
 K28c61d3a4c,tenure_outside_node_validity,C6b27a83ff7,,A1423617c2d,,1865-09..1865-10-12 vs node 1864-12-01..1865-05-31,DYER1:p1123;DYER1:p148
+K28dec8b1f0,tenure_outside_node_validity,Cd3ea071408,,Ad10914a7a4,,1862-11-13..1863-02-23 vs node 1862-03-01..1862-11-30,DYER1:p1581;DYER1:p170
 K2c07471d2f,tenure_outside_node_validity,C491af7e440,,A1157b7d256,,1865-04-10..1865-04-12 vs node 1863-09-01..1864-04-30,DYER1:p1487;DYER1:p262
 K2d49a3009f,tenure_outside_node_validity,C994587c236,,A83f60623dc,,1863-12-20..1864-04-13 vs node 1863-06-01..1863-12-31,DYER1:p855
 K2f35c77fd0,tenure_outside_node_validity,Cc936afb7d0,,A0584a4068d,,1864-06..1864-12-05 vs node 1863-03-22..1863-07-28,DYER1:p1451
 K2fae7b144b,tenure_outside_node_validity,C40413e8e59,,A72f27db59c,,1864-03-02..1864-04-28 vs node 1863-07-01..1864-01-25,DYER1:p1079
 K30c42d40c5,tenure_outside_node_validity,C51725ddfef,,Ac8883a1167,,1865-04-30..1865-05-07 vs node 1864-01-01..1864-03-12,DYER1:p1673;DYER1:p251
 K320228a914,tenure_outside_node_validity,C51725ddfef,,A87a22227a5,,1864-11-16..1864-11-26 vs node 1864-01-01..1864-03-12,DYER1:p152;DYER1:p1673
-K3766670562,tenure_outside_node_validity,Cc76430eb83,,Abf8bf78928,,1862-10-07..1863-06-08 vs node 1862-08-01..1862-08-31,DYER1:p1509
+K348eb7c05a,tenure_outside_node_validity,C51725ddfef,,Afb063cce22,,1864-09-25..1864-11-16 vs node 1864-01-01..1864-03-12,DYER1:p1673;DYER1:p246
 K38a40efb28,tenure_outside_node_validity,Ca14e217b41,,Aeb5758a23e,,1864-08-06..1864-10-06 vs node 1863-07-02..1864-05-31,DYER1:p1050
 K3ace669b8f,tenure_outside_node_validity,C6e4974760a,,A0466b5994d,,1865-06-03..1865-07-07 vs node 1864-12-01..1865-05-31,DYER1:p1121
 K3b83fd947b,tenure_outside_node_validity,C5ee061fe08,,A2cc9ea6d11,,1865-01-15..1865-06-06 vs node 1863-01-01..1863-09-30,DYER1:p1425
 K3ba91956e9,tenure_outside_node_validity,C5ee061fe08,,Acd7139b1c1,,1864-12-31..1865-01-15 vs node 1863-01-01..1863-09-30,DYER1:p1425
 K3e308b3570,tenure_outside_node_validity,C7430084e04,,A1037840780,,1864-10-20..1864-11-12 vs node 1863-05-01..1864-05-31,DYER1:p1048
 K3f1bf941ff,tenure_outside_node_validity,C7430084e04,,A1a3bfd8bb0,,1864-11-12..1864-12-16 vs node 1863-05-01..1864-05-31,DYER1:p1048
+K409e862870,tenure_outside_node_validity,Ce1bf428f3a,,A1a71ca0752,,1861-06-26..1861-12 vs node 1861-09-01..1861-10-31,DYER1:p212;DYER1:p888;DYER3:p851;DYER3:p1462
 K413d077d45,tenure_outside_node_validity,C91a5647a96,,A4425fcdbcc,,1864-02-20..1864-06-14 vs node 1863-08-01..1863-11-08,DYER1:p1300
 K414c30cf43,tenure_outside_node_validity,C994587c236,,A5a1bf199cf,,1865-05-22..1865-06-01 vs node 1863-06-01..1863-12-31,DYER1:p257;DYER1:p855
 K427a9b8eda,tenure_outside_node_validity,Cceb4d0c4f2,,A774dfaf4ad,,1864-04-30..1864-05-07 vs node 1863-01-01..1863-08-15,DYER1:p1611
@@ -82,12 +82,11 @@ K4707c95d9a,tenure_outside_node_validity,C5818da7d99,,A6e3cf11107,,1865-04-19..1
 K47a1faeba1,tenure_outside_node_validity,Cad7288ed6d,,A8fbc96aab8,,1865-06-23..1865-07-18 vs node 1863-01-01..1863-04-17,DYER1:p1245;DYER1:p188
 K4845bf59fb,tenure_outside_node_validity,C5818da7d99,,A39308ea257,,1863-09-28..1863-10-10 vs node 1862-03-22..1862-07-31,DYER1:p642
 K4926ff2c0b,tenure_outside_node_validity,C491af7e440,,A54829486ba,,1864-09-22..1865-03-26 vs node 1863-09-01..1864-04-30,DYER1:p1487;DYER1:p250
+K49da70968f,tenure_outside_node_validity,C8fa3800f5e,,A878bca3dd1,,1864-09-11..1865-05-21 vs node 1862-11-17..1865-02-28,DYER1:p1561;DYER1:p215
 K4ca11078ca,tenure_outside_node_validity,C7f17dab742,,A21f3a5aa4a,,1864-01-30..1864-12-22 vs node 1864-01-06..1864-05-07,DYER1:p245;DYER1:p644
 K4ebe4290e2,tenure_outside_node_validity,C7430084e04,,A22ea05d023,,1864-07-10..1864-08-22 vs node 1863-05-01..1864-05-31,DYER1:p1048
 K4f6a87e122,tenure_outside_node_validity,C51725ddfef,,Ac8c62d6690,,1864-11-26..1865-01-05 vs node 1864-01-01..1864-03-12,DYER1:p1673;DYER1:p251
-K51977c620a,tenure_outside_node_validity,C8fa3800f5e,,A878bca3dd1,,1864-09-11..1865-05-21 vs node 1862-11-17..1865-02-28,DYER1:p1561
 K51d72b0c16,tenure_outside_node_validity,C369bba3dca,,Adaa10597ad,,1862-10-01..1863-12-28 vs node 1862-10-01..1863-01-31,DYER1:p878
-K525b3ab0a4,tenure_outside_node_validity,Cd3ea071408,,Ad10914a7a4,,1862-11-13..1863-02-23 vs node 1862-03-01..1862-11-30,DYER1:p1581
 K53fc581324,tenure_outside_node_validity,C51725ddfef,,A082556c31e,,1865-05-07..1865-06-18 vs node 1864-01-01..1864-03-12,DYER1:p1674;DYER1:p176
 K549c9ed6dc,tenure_outside_node_validity,C5818da7d99,,Abb38126da2,,1863-10-10..1863-12-05 vs node 1862-03-22..1862-07-31,DYER1:p642
 K552b78aa69,tenure_outside_node_validity,Ca99b01b469,,A2fe49457d7,,1864-05-26..1864-07-18 vs node 1862-12-01..1864-02-29,DYER1:p1492;DYER1:p235
@@ -121,7 +120,6 @@ K714f415bb3,tenure_outside_node_validity,C72621d96e6,,A2c03d9454c,,1863-11-23..1
 K7154ddc2d7,tenure_outside_node_validity,C7430084e04,,A81bebea6d6,,1865-06-15..1865-06-30 vs node 1863-05-01..1864-05-31,DYER1:p1048
 K726d1c614c,tenure_outside_node_validity,Ca99b01b469,,A8b8f692111,,1864-07-18..1865-06-26 vs node 1862-12-01..1864-02-29,DYER1:p1492;DYER1:p228
 K73deb87af5,tenure_outside_node_validity,C6e4974760a,,A25dfe98074,,1865-07-07..1865-09-22 vs node 1864-12-01..1865-05-31,DYER1:p1121
-K7454c7173c,tenure_outside_node_validity,C51725ddfef,,A894723bb2e,,1864-09-25..1864-11-16 vs node 1864-01-01..1864-03-12,DYER1:p1673
 K7542adee4b,tenure_outside_node_validity,Cceb4d0c4f2,,Aabdda5b3ef,,1864-05-07..1864-06-27 vs node 1863-01-01..1863-08-15,DYER1:p1611
 K782b5ebdbb,tenure_outside_node_validity,C5818da7d99,,Afa267f4b3a,,1862-12-22..1863-08-10 vs node 1862-03-22..1862-07-31,DYER1:p236;DYER1:p642
 K78a5b6be50,tenure_outside_node_validity,Cb6423d279b,,A844651db4b,,1862-08..1863-02 vs node 1862-08-01..1862-10-31,DYER1:p865
@@ -130,21 +128,19 @@ K7a844f5c5f,tenure_outside_node_validity,Cceb4d0c4f2,,Afc9e283c77,,1864-07-02..1
 K7add0ffb8f,tenure_outside_node_validity,Ca14e217b41,,Adaa3b1c3c8,,1864-10-06..1865-06-28 vs node 1863-07-02..1864-05-31,DYER1:p1050
 K7bafa0e82e,tenure_outside_node_validity,Ccaae7ee6c0,,Ab18d7adb2f,,1865-06-01..1865-07 vs node 1862-07-01..1863-01-31,DYER1:p907
 K7cb42e003a,tenure_outside_node_validity,Cda546bcf4d,,A8dc72f003b,,1865-05..1865-06-27 vs node 1861-05-01..1863-07-15,DYER1:p249;DYER1:p639
-K7f6ffd1be0,tenure_outside_node_validity,C17dcef8ca6,,A4fa52ff002,,1864-05..1864-07 vs node 1864-05-01..1864-05-31,DYER1:p369
 K81138c4bf3,tenure_outside_node_validity,C51725ddfef,,Ae7197f1def,,1865-07-26..1865-08-01 vs node 1864-01-01..1864-03-12,DYER1:p1674
 K821fefaa99,tenure_outside_node_validity,C38f0f6d6ab,,Ab902d2c6c8,,1864-12-09..1865-07 vs node 1861-11-09..1862-03-11,DYER1:p173;DYER1:p641;DYER1:p1564
 K836868fe6d,tenure_outside_node_validity,C6b27a83ff7,,A481958c905,,1865-11-04..1866-01-08 vs node 1864-12-01..1865-05-31,DYER1:p1123;DYER1:p157
 K86e2472564,tenure_outside_node_validity,C1c65b305cc,,Ad58587904c,,1864-10-20..1865-04-22 vs node 1863-07-01..1864-08-04,DYER1:p1434;DYER1:p198
+K872390c7a7,tenure_outside_node_validity,C1f0f614336,,A7938c46b5f,,1864-12-01..1865-06-27 vs node 1861-04-27..1861-08-24,DYER1:p160;DYER1:p638
 K884b551b91,tenure_outside_node_validity,C6196cfe63d,,Ae8fb45cefe,,1862-09-22..1862-12-16 vs node 1862-12-16..1866-04-30,DYER1:p1596
 K89995bde73,tenure_outside_node_validity,Ca99b01b469,,A7737477174,,1865-07-09..1865-07-23 vs node 1862-12-01..1864-02-29,DYER1:p1492
-K8ad9e221e7,tenure_outside_node_validity,C1f0f614336,,A7938c46b5f,,1864-12-01..1865-06-27 vs node 1861-04-27..1861-08-24,DYER1:p638
 K8c1f916e49,tenure_outside_node_validity,C91a5647a96,,Af1b1494c07,,1864-06-14..1864-10-29 vs node 1863-08-01..1863-11-08,DYER1:p1300
 K8c67a7f286,tenure_outside_node_validity,Ca99b01b469,,A85f6de9468,,1865-06-26..1865-07-09 vs node 1862-12-01..1864-02-29,DYER1:p1492;DYER1:p195
 K8ca0dc9cdd,tenure_outside_node_validity,C6283a1a6d8,,A965ac03a03,,1865-03..1865-04 vs node 1864-12-01..1865-01-31,DYER1:p1335;DYER1:p1336
 K8f91f0fe94,tenure_outside_node_validity,Ce19d1d167d,,A7f84a89678,,1863-02-07..1863-10-14 vs node 1861-04-09..1861-07-25,DYER1:p195;DYER1:p638
 K92c2d90397,tenure_outside_node_validity,Cd9a3b1d8f9,,A7684537336,,1862-04-17..1863-04-21 vs node 1863-01-01..1865-07-31,DYER1:p1241;DYER1:p190
 K92ec9a54d4,tenure_outside_node_validity,C5c2701115e,,A2c1e8a4b54,,1865-07-06..1865-10-25 vs node 1864-12-01..1865-01-31,DYER1:p1124;DYER1:p234
-K945be98166,tenure_outside_node_validity,Ce1bf428f3a,,A1a71ca0752,,1861-06-26..1861-12 vs node 1861-09-01..1861-10-31,DYER1:p888;DYER3:p851;DYER3:p1462
 K94ada6ab7b,tenure_outside_node_validity,C9b5764658c,,Ad0a06073e8,,1862-03-18..1863-04-22 vs node 1863-03-01..1864-12-31,DYER1:p1459
 K9520040908,tenure_outside_node_validity,C75a336fbf3,,Afdcaf187c0,,1865-04-05..1865-08-01 vs node 1863-01-01..1864-11-30,DYER1:p1422
 K9557dc54d1,tenure_outside_node_validity,Cf289bd9e50,,A82cf34938a,,1863-02-02..1865-03-24 vs node 1863-05-01..1865-03-24,DYER1:p1039
@@ -170,9 +166,9 @@ Ka802e03cb3,tenure_outside_node_validity,C05c7e49add,,A16be13fce0,,1864-12-29..1
 Ka996782b6a,tenure_outside_node_validity,C5ee061fe08,,A0b4f25f3cd,,1864-03-08..1864-09-25 vs node 1863-01-01..1863-09-30,DYER1:p1424;DYER1:p255
 Kaa9eb07ca4,tenure_outside_node_validity,Cceb4d0c4f2,,Ae8a1d858b3,,1864-11-02..1864-12-12 vs node 1863-01-01..1863-08-15,DYER1:p1611
 Kab19617500,tenure_outside_node_validity,C8c72b18b1c,,Ad61154a271,,1864-05-04..1864-06-20 vs node 1863-07-01..1864-03-31,DYER1:p1466
+Kab4c44f84a,tenure_outside_node_validity,C6283a1a6d8,,A44fff02faa,,1865-04..1865-07 vs node 1864-12-01..1865-01-31,DYER1:p1336;DYER1:p200
 Kab66f427cb,tenure_outside_node_validity,Cad7288ed6d,,Add50177568,,1865-01-18..1865-06-23 vs node 1863-01-01..1863-04-17,DYER1:p1245;DYER1:p253
 Kadc99f4441,tenure_outside_node_validity,Cd3ea071408,,Ad0c847b390,,1863-07-20..1863-11-30 vs node 1862-03-01..1862-11-30,DYER1:p1581
-Kb14a390565,tenure_outside_node_validity,Cda546bcf4d,,A2e7a6404dd,,1865-01-31..1865-05 vs node 1861-05-01..1863-07-15,DYER1:p639;DYER1:p871
 Kb230d9d2e1,tenure_outside_node_validity,C6b27a83ff7,,A973ba06a32,,1865-05..1865-09 vs node 1864-12-01..1865-05-31,DYER1:p192;DYER1:p1123
 Kb53d36dda4,tenure_outside_node_validity,C19a1bea73e,,Abd23520f6e,,1862-01-20..1863-03-20 vs node 1863-01-01..1863-03-31,DYER1:p1452
 Kb73e7c11cf,tenure_outside_node_validity,Cf2294963c4,,A11149a4e08,,1865-10-05..1865-12-08 vs node 1864-12-01..1865-05-31,DYER1:p1121;DYER1:p189
@@ -186,6 +182,7 @@ Kbe9b0da72d,tenure_outside_node_validity,Ce3cb1200f8,,Adf798c47be,,1864-07-02..1
 Kbf29c0ea0d,tenure_outside_node_validity,C491af7e440,,Ae8b5ef64e8,,1865-04-12..1865-07-04 vs node 1863-09-01..1864-04-30,DYER1:p1487
 Kc052042ac5,tenure_outside_node_validity,C5818da7d99,,A4a28dd503c,,1863-08-10..1863-08-31 vs node 1862-03-22..1862-07-31,DYER1:p642
 Kc21e436bb9,tenure_outside_node_validity,C801a4a622f,,Aa86f3f6873,,1865-11-05..1866-01-08 vs node 1864-12-01..1865-01-31,DYER1:p1125;DYER1:p228
+Kc276c20f97,tenure_outside_node_validity,Cf6750dacaa,,A099ffe3d36,,1861-04-29..1861-08 vs node 1861-06-01..1861-08-31,DYER1:p181;DYER1:p677;DYER3:p849
 Kc287eac99e,tenure_outside_node_validity,C801a4a622f,,Ad7d03d6536,,1865-10-12..1865-11-05 vs node 1864-12-01..1865-01-31,DYER1:p1125;DYER1:p170
 Kc5125d23c8,tenure_outside_node_validity,C614a79cee9,,A2aa6e38507,,1865-05-14..1865-06-24 vs node 1862-03-15..1862-09-19,DYER1:p256;DYER1:p641
 Kc7afc3c806,tenure_outside_node_validity,C0d6daca307,,A5f62159b71,,1864-03..1864-04-25 vs node 1864-01-01..1864-02-29,DYER1:p1008
@@ -206,6 +203,7 @@ Kdae8b842e8,tenure_outside_node_validity,Cad7288ed6d,,Af35bc60263,,1863-10-10..1
 Kdba45d3535,tenure_outside_node_validity,Cd9e582084b,,Aba59f2bd5e,,1865-05..1865-07 vs node 1865-05-01..1865-05-31,DYER1:p1126
 Kdcbc25248e,tenure_outside_node_validity,C38f0f6d6ab,,A82444b9f7d,,1862-06-05..1862-09-24 vs node 1861-11-09..1862-03-11,DYER1:p1564
 Kdcbd6e5bb8,tenure_outside_node_validity,Cf2294963c4,,Abd2aff33c5,,1865-09-22..1865-10-05 vs node 1864-12-01..1865-05-31,DYER1:p1121
+Kdcbe29f407,tenure_outside_node_validity,Ce19d1d167d,,A87cef104fc,,1863-10-14..1865-06-27 vs node 1861-04-09..1861-07-25,DYER1:p148;DYER1:p638
 Kdccf922be8,tenure_outside_node_validity,Cc6174fb777,,A193d647367,,1862-02..1862-03 vs node 1863-01-01..1863-03-31,DYER1:p175;DYER1:p827
 Kdd42b0b21e,tenure_outside_node_validity,C51725ddfef,,A5f32f2e453,,1865-06-18..1865-07-26 vs node 1864-01-01..1864-03-12,DYER1:p151;DYER1:p1674
 Ke05d3edcca,tenure_outside_node_validity,C6e4974760a,,A3efbbf6439,,1865-12-28..1866-01-02 vs node 1864-12-01..1865-05-31,DYER1:p1121;DYER1:p226
@@ -215,8 +213,10 @@ Ke6d9bfe37c,tenure_outside_node_validity,C0c7926e4ec,,A8d40bef5b3,,1865-03-27..1
 Ke79c1957c5,tenure_outside_node_validity,C1c65b305cc,,Ae8b55b3751,,1865-04-26..1865-07 vs node 1863-07-01..1864-08-04,DYER1:p1434
 Ke8cc9e14b2,tenure_outside_node_validity,C7430084e04,,A4a81f89a19,,1865-04-27..1865-06-15 vs node 1863-05-01..1864-05-31,DYER1:p1048
 Ke9607225a1,tenure_outside_node_validity,C64a4d98180,,A421110c39e,,1862-08-11..1862-11-01 vs node 1862-03-01..1862-09-30,DYER1:p1359
+Keb13189179,tenure_outside_node_validity,Cc76430eb83,,Abf8bf78928,,1862-10-07..1863-06-08 vs node 1862-08-01..1862-08-31,DYER1:p1509;DYER1:p209
 Kece2238011,tenure_outside_node_validity,Caaf109694f,,Abb7cebc19a,,1862-10-30..1863-10-20 vs node 1861-08-15..1861-11-09,DYER1:p640
 Kf112a1276e,tenure_outside_node_validity,C5214449c8b,,Aedfcdaaa65,,1865-07-20..1865-08-01 vs node 1865-03-01..1865-06-30,DYER1:p225;DYER1:p980
+Kf1dd624b8b,tenure_outside_node_validity,Cda546bcf4d,,A2e7a6404dd,,1865-01-31..1865-05 vs node 1861-05-01..1863-07-15,DYER1:p223;DYER1:p639;DYER1:p871
 Kf294b7d1ec,tenure_outside_node_validity,Ca14e217b41,,Ae0ad598651,,1865-06-28..1865-07-16 vs node 1863-07-02..1864-05-31,DYER1:p1050
 Kf38e51b495,tenure_outside_node_validity,C7430084e04,,A3d65556045,,1864-09-28..1864-10-20 vs node 1863-05-01..1864-05-31,DYER1:p1048
 Kf52b24d5a3,tenure_outside_node_validity,C5818da7d99,,A565c1dac2f,,1863-12-05..1864-03-22 vs node 1862-03-22..1862-07-31,DYER1:p207;DYER1:p642
@@ -229,55 +229,55 @@ Kfe23f00be0,tenure_outside_node_validity,C6b27a83ff7,,A4de8e8f244,,1864-12-03..1
 Kff100f35da,tenure_outside_node_validity,C5818da7d99,,Aade1e2656a,,1864-03-22..1865-02-01 vs node 1862-03-22..1862-07-31,DYER1:p255;DYER1:p642
 K053d3f2e7d,tenure_overlap,C0b2febe1f1,,Afcdf9b0381,Af71e27c69c,"Miller, Madison 1863-01-18..1864-03-20 vs Bane, M.M. 1863-09-25..1864-01-18 (116d)",DYER1:p1455
 K077f3872a7,tenure_overlap,C596cc83f7b,,Ab9f2cb614f,Af0383bb180,"Slocum, H.W. 1862-05-18..1862-10-15 vs Wright, H.G. 1862-05-23..1863-12-16 (146d)",DYER1:p240;DYER1:p262;DYER1:p799;DYER1:p800
+K07ed9885de,tenure_overlap,Cc15798b463,,A680f2bc6dd,Aeda9206afc,"Crook, Geo. 1865-05-22..1865-06-27 vs Wells, Wm. 1865-06-01..1865-06-24 (24d)",DYER1:p168;DYER1:p848
+K0df13467d4,tenure_overlap,C8b6e6309a1,,Ab111c38629,Abad99ceefa,"Lander, F.W. 1861-10-03..1861-10-29 vs Dana, N. J.T. 1861-10-20..1862-03-13 (10d)",DYER1:p169;DYER1:p204;DYER1:p693
 K0e08c489af,tenure_overlap,C0b2febe1f1,,Afcdf9b0381,A100adae3cc,"Miller, Madison 1863-01-18..1864-03-20 vs Bane, M.M. 1863-03-18..1863-08-25 (161d)",DYER1:p1455
 K127d615d6c,tenure_overlap,Cd9a3b1d8f9,,Aaa9d350a4b,Abc1c0e7b1f,"Buell, G. P. 1864-01-17..1865-03-28 vs King, J.H. 1864-07-18..1864-08-07 (21d)",DYER1:p158;DYER1:p1242
 K199060b6bd,tenure_overlap,Cffc4d6dad1,,A98c132178d,Ac7479aba97,"Mersey, A. 1862-08-12..1863-09-12 vs Dodge, G.M. 1863-03-18..1863-08-12 (148d)",DYER1:p1454
 K1a30046515,tenure_overlap,C25836a0973,,Ad580b316f5,Aa68b89197e,"West, G.W. 1864-01-25..1865-02-15 vs Tannatt, T.R. 1864-05-29..1864-06-16 (19d)",DYER1:p248;DYER1:p258;DYER1:p746
-K1cef990c33,tenure_overlap,C90c179d498,,A7ad8e8c439,A89b193f704,"Sterl, C. W. 1864-01-13..1865-02-02 vs Love, S. P. 1864-09-22..1864-10-22 (31d)",DYER1:p1536
-K25a72da0e1,tenure_overlap,Cc15798b463,,Afc47c66496,A680f2bc6dd,"Torbert, A. T.A. 1864-08-06..1865-06-01 vs Crook, Geo. 1865-05-22..1865-06-27 (11d)",DYER1:p251;DYER1:p848
 K2784759c19,tenure_overlap,C25836a0973,,Ad580b316f5,A62d61d933d,"West, G.W. 1864-01-25..1865-02-15 vs Pierce, B.R. 1864-08-26..1865-01-25 (153d)",DYER1:p258;DYER1:p746
 K2ed90d2458,tenure_overlap,Cf83aa5b866,,Ac9a545276d,A9a8bfdbfd7,"Hancock, W.S. 1864-02-27..1865-06-27 vs Sheridan, P.H. 1864-08-06..1865-02-27 (206d)",DYER1:p190;DYER1:p239;DYER1:p644
-K4417fce72d,tenure_overlap,C90c179d498,,A7ad8e8c439,A70778ecae9,"Sterl, C. W. 1864-01-13..1865-02-02 vs Reeve, F.A. 1864-01-16..1864-04-03 (79d)",DYER1:p1536
-K4476a8dda2,tenure_overlap,Cc15798b463,,Afc47c66496,A127e509ba1,"Torbert, A. T.A. 1864-08-06..1865-06-01 vs Merritt, Wesley 1865-03-25..1865-05-22 (59d)",DYER1:p251;DYER1:p848
+K3011357c4d,tenure_overlap,C90c179d498,,A537ebcf999,A70778ecae9,"Sterl, O.W. 1864-01-13..1865-02-02 vs Reeve, F.A. 1864-01-16..1864-04-03 (79d)",DYER1:p1536
+K3b6a55048c,tenure_overlap,C90c179d498,,A537ebcf999,A89b193f704,"Sterl, O.W. 1864-01-13..1865-02-02 vs Love, S. P. 1864-09-22..1864-10-22 (31d)",DYER1:p1536
+K3f855de121,tenure_overlap,C90c179d498,,A537ebcf999,A847b65943c,"Sterl, O.W. 1864-01-13..1865-02-02 vs Doolittle, C.C. 1864-12-14..1865-01-13 (31d)",DYER1:p1536
 K48cf1c538d,tenure_overlap,C25836a0973,,A8aa66e959c,Ad580b316f5,"Powers, C.J. 1863-12-28..1864-02-13 vs West, G.W. 1864-01-25..1865-02-15 (20d)",DYER1:p258;DYER1:p746
-K4c9bd6ba5b,tenure_overlap,C8b6e6309a1,,Ab111c38629,Abad99ceefa,"Lander, F.W. 1861-10-03..1861-10-29 vs Dana, N. J.T. 1861-10-20..1862-03-13 (10d)",DYER1:p169;DYER1:p693
 K5a1b919f3b,tenure_overlap,C606b24711b,,A279710dad6,Ab872221612,"Howard, O.O. 1864-07-27..1866-05-19 vs Logan, John A. 1865-05-19..1865-08-01 (75d)",DYER1:p1384;DYER1:p1385
 K5ca77e474e,tenure_overlap,C89e1cc47eb,,A4c9f692638,A66b925449c,"Steedman, Jas. B. 1863-10-10..1863-10-28 vs Sherman, F.T. 1863-10-18..1864-03-04 (11d)",DYER1:p239;DYER1:p245;DYER1:p1273
 K5f963d47ee,tenure_overlap,C596cc83f7b,,Af0383bb180,A0f51dfea1f,"Wright, H.G. 1862-05-23..1863-12-16 vs Brooks, W. T.H. 1862-10-18..1863-05-23 (218d)",DYER1:p156;DYER1:p262;DYER1:p800
+K602afa4e8b,tenure_overlap,C90c179d498,,A537ebcf999,A5f8ecbaf33,"Sterl, O.W. 1864-01-13..1865-02-02 vs Reilly, J.W. 1864-04-03..1864-09-22 (173d)",DYER1:p1536
 K652e68bc72,tenure_overlap,C25836a0973,,Ad580b316f5,Aba10ab4d1f,"West, G.W. 1864-01-25..1865-02-15 vs Pierce, B.R. 1864-06-24..1864-07-22 (29d)",DYER1:p258;DYER1:p746
 K68e2a14ea1,tenure_overlap,C25836a0973,,Ad580b316f5,A4cf234e9b4,"West, G.W. 1864-01-25..1865-02-15 vs Smythe, Thos. A. 1864-02-13..1864-03-25 (42d)",DYER1:p258;DYER1:p746
 K70ab59371c,tenure_overlap,Ce7f067bfc3,,Ae5e50f440f,A0e38d16ae8,"Hambright, H. A. 1864-01-12..1864-03-28 vs Neibling, J.M. 1864-03-12..1864-05-03 (17d)",DYER1:p221;DYER1:p1243
 K7a04054333,tenure_overlap,C8ad1a74d4a,,Aa1165fb0a1,A1ab74e6abb,"Bassett, I.C. 1864-01-09..1865-01-31 vs Clarke, G. 1864-06-12..1864-07-08 (27d)",DYER1:p151;DYER1:p802
-K7b44c67750,tenure_overlap,Cc15798b463,,A680f2bc6dd,Aeda9206afc,"Crook, Geo. 1865-05-22..1865-06-27 vs Wells, Wm. 1865-06-01..1865-06-24 (24d)",DYER1:p848
 K7d01509152,tenure_overlap,C0b2febe1f1,,Afcdf9b0381,A8c7cc94454,"Miller, Madison 1863-01-18..1864-03-20 vs Hurlbut, F.J. 1863-08-25..1863-09-25 (32d)",DYER1:p1455
 K824b716853,tenure_overlap,Cd9a3b1d8f9,,Aaa9d350a4b,A3e6bc3963e,"Buell, G. P. 1864-01-17..1865-03-28 vs Moore, M.F. 1864-09-12..1864-09-30 (19d)",DYER1:p158;DYER1:p1242
 K892fc80177,tenure_overlap,Cd9a3b1d8f9,,Aaa9d350a4b,A00b3b9b3bf,"Buell, G. P. 1864-01-17..1865-03-28 vs Moore, M.F. 1864-07-04..1864-07-18 (15d)",DYER1:p158;DYER1:p1241;DYER1:p1242
 K8c470ff28c,tenure_overlap,C25836a0973,,Ad580b316f5,A98fda194e0,"West, G.W. 1864-01-25..1865-02-15 vs McAllister, R. 1864-06-16..1864-06-24 (9d)",DYER1:p211;DYER1:p258;DYER1:p746
 K8df1125f9f,tenure_overlap,Cd9a3b1d8f9,,Aaa9d350a4b,A1062fece26,"Buell, G. P. 1864-01-17..1865-03-28 vs Stoughton, W.L. 1864-06-13..1864-07-04 (22d)",DYER1:p158;DYER1:p247;DYER1:p1241;DYER1:p1242
 K9144ff6047,tenure_overlap,C8ad1a74d4a,,Aa1165fb0a1,Ae3191945b8,"Bassett, I.C. 1864-01-09..1865-01-31 vs Allen, Thos. S. 1864-12-21..1865-01-09 (20d)",DYER1:p151;DYER1:p802
+K9178da01b7,tenure_overlap,C1f0f614336,,A62857126bc,A11cba0f9e5,"Patterson, Robt. 1861-04-27..1861-08-24 vs Dix, John A. 1861-07-25..1861-08-24 (31d)",DYER1:p173;DYER1:p225;DYER1:p638;DYER1:p672
 K960cd1f850,tenure_overlap,Cd9a3b1d8f9,,A7684537336,A28ec06b6d4,"Hambright, H. A. 1862-04-17..1863-04-21 vs Beatty, J. 1863-01-09..1863-04-17 (99d)",DYER1:p152;DYER1:p190;DYER1:p1241
 K9938234742,tenure_overlap,C8ad1a74d4a,,Aa1165fb0a1,Afb647fb52e,"Bassett, I.C. 1864-01-09..1865-01-31 vs Russell, D.A. 1864-04-05..1864-05-09 (35d)",DYER1:p151;DYER1:p802
 K9bd6026364,tenure_overlap,Cf3a3705cab,,A9196edf2ef,A2bce215d19,"Kimball, N. 1864-08-05..1864-09-19 vs Whitaker, W. C. 1864-09-09..1864-11-28 (11d)",DYER1:p203;DYER1:p258;DYER1:p1270
-K9e4619b59e,tenure_overlap,C90c179d498,,A7ad8e8c439,A5f8ecbaf33,"Sterl, C. W. 1864-01-13..1865-02-02 vs Reilly, J.W. 1864-04-03..1864-09-22 (173d)",DYER1:p1536
-Ka65186bce5,tenure_overlap,C8253820b21,,A13e786a2a8,A0c4d25a28e,"Gibson, H.G. 1864-01-28..1865-02-10 vs Tillson, Davis 1864-04-10..1865-01-28 (294d)",DYER1:p183;DYER1:p1542
+K9c7c142c7d,tenure_overlap,Cc15798b463,,Afc47c66496,A680f2bc6dd,"Torbert, A. T.A. 1864-08-06..1865-06-01 vs Crook, Geo. 1865-05-22..1865-06-27 (11d)",DYER1:p168;DYER1:p251;DYER1:p848
 Ka883e9d66b,tenure_overlap,C8ad1a74d4a,,Aa1165fb0a1,Afc80d503f5,"Bassett, I.C. 1864-01-09..1865-01-31 vs Eustis, H.L. 1864-05-09..1864-06-12 (35d)",DYER1:p151;DYER1:p178;DYER1:p802
+Ka952e4e5b3,tenure_overlap,C8fa3800f5e,,A85ad73f63b,Ad0828f5d3e,"Boyle, J.T. 1862-11-17..1863-04-04 vs Wright, H.G. 1862-11-17..1863-04-04 (139d)",DYER1:p155;DYER1:p262;DYER1:p1518
 Kadd215c2b4,tenure_overlap,C13040033fb,,A3a279b5f8a,A1827f478cd,"Hurlbut, S.A. 1863-02-05..1864-04-17 vs Dana, N. J.T. 1863-10-15..1864-11-07 (186d)",DYER1:p170;DYER1:p1436
 Kae999e65cc,tenure_overlap,C63128b5637,,A9afe19a5ae,A20d44d44e5,"Reynolds, J.F. 1863-01-04..1863-07-01 vs Wadsworth, J.S. 1863-03-01..1863-03-09 (9d)",DYER1:p722
+Kb295aaeeb0,tenure_overlap,C8253820b21,,A13e786a2a8,A0c4d25a28e,"Gibson, H.G. 1864-01-28..1865-02-10 vs Tillson, Davis 1864-04-10..1865-01-28 (294d)",DYER1:p183;DYER1:p250;DYER1:p1542
 Kb2b51e8e61,tenure_overlap,C7f0cb5dc4e,,A693f7e01d6,Abf1f9af555,"Schofield, J.M. 1864-02-09..1864-11-17 vs Stoneman, Geo. 1864-11-08..1865-01-17 (10d)",DYER1:p639;DYER1:p1509
+Kb4a299ca9b,tenure_overlap,Cc15798b463,,Afc47c66496,A127e509ba1,"Torbert, A. T.A. 1864-08-06..1865-06-01 vs Merritt, Wesley 1865-03-25..1865-05-22 (59d)",DYER1:p216;DYER1:p251;DYER1:p848
 Kca27431a24,tenure_overlap,C5fb2cb051c,,A0c26b61659,A873f910f84,"Kimball, N. 1862-09-10..1862-12-13 vs Robertson, W.B. 1862-12-01..1863-02-01 (13d)",DYER1:p203;DYER1:p232;DYER1:p744
-Kcaea55f687,tenure_overlap,C8fa3800f5e,,A85ad73f63b,Ad0828f5d3e,"Boyle, J.T. 1862-11-17..1863-04-04 vs Wright, H.G. 1862-11-17..1863-04-04 (139d)",DYER1:p1518
-Kcbb7a16dbe,tenure_overlap,C90c179d498,,A7ad8e8c439,A37113b6165,"Sterl, C. W. 1864-01-13..1865-02-02 vs Reilly, J.W. 1864-10-22..1864-12-14 (54d)",DYER1:p1536
 Kd1611e971f,tenure_overlap,Cd9a3b1d8f9,,Aaa9d350a4b,A0bb6b247a7,"Buell, G. P. 1864-01-17..1865-03-28 vs Edie, J. R. 1864-08-07..1864-09-12 (37d)",DYER1:p158;DYER1:p176;DYER1:p1242
+Kd38ca5d8a2,tenure_overlap,C90c179d498,,A537ebcf999,A37113b6165,"Sterl, O.W. 1864-01-13..1865-02-02 vs Reilly, J.W. 1864-10-22..1864-12-14 (54d)",DYER1:p1536
 Kd4440cbefc,tenure_overlap,C4cf10c0d86,,A6ed8487fe9,Af97554da71,"Ramsey, John 1864-12-12..1865-06-07 vs McAllister, R. 1865-01-13..1865-06-07 (146d)",DYER1:p229;DYER1:p748
 Kdc7ae271af,tenure_overlap,C25836a0973,,Ad580b316f5,A23582893b8,"West, G.W. 1864-01-25..1865-02-15 vs Hays, Alex. 1864-03-25..1864-05-05 (42d)",DYER1:p194;DYER1:p258;DYER1:p746
 Kddc4ed4736,tenure_overlap,C25836a0973,,Ad580b316f5,A8bfd10b175,"West, G.W. 1864-01-25..1865-02-15 vs Crocker, J. S. 1864-05-05..1864-05-18 (14d)",DYER1:p167;DYER1:p258;DYER1:p746
-Kde04e80f90,tenure_overlap,C90c179d498,,A7ad8e8c439,A847b65943c,"Sterl, C. W. 1864-01-13..1865-02-02 vs Doolittle, C.C. 1864-12-14..1865-01-13 (31d)",DYER1:p1536
 Kdec1b61257,tenure_overlap,C25836a0973,,Ad580b316f5,Acde8016af0,"West, G.W. 1864-01-25..1865-02-15 vs Pulford, John 1864-08-16..1864-08-26 (11d)",DYER1:p229;DYER1:p258;DYER1:p746
 Ke912a32962,tenure_overlap,C25836a0973,,Ad580b316f5,Aa357b5d43a,"West, G.W. 1864-01-25..1865-02-15 vs Madill, H. J. 1864-07-28..1864-08-11 (15d)",DYER1:p209;DYER1:p258;DYER1:p746
 Kf3816dc304,tenure_overlap,Cd9a3b1d8f9,,Aaa9d350a4b,Af1c0db01c3,"Buell, G. P. 1864-01-17..1865-03-28 vs Brigham, J.H. 1864-11-13..1865-01-17 (66d)",DYER1:p156;DYER1:p158;DYER1:p1242
-Kf6c4b58759,tenure_overlap,C1f0f614336,,A62857126bc,A11cba0f9e5,"Patterson, Robt. 1861-04-27..1861-08-24 vs Dix, John A. 1861-07-25..1861-08-24 (31d)",DYER1:p638;DYER1:p672
 Kf870d84334,tenure_overlap,Cd9a3b1d8f9,,Ab3787cf59e,Aaa9d350a4b,"King, J.H. 1863-11-15..1864-06-13 vs Buell, G. P. 1864-01-17..1865-03-28 (149d)",DYER1:p158;DYER1:p1241;DYER1:p1242
-Kf9131860dd,tenure_overlap,Cda546bcf4d,,Afa83a42c30,A03b5b0f315,"Wool, John E. 1861-08-17..1862-06-17 vs Dix, John A. 1862-06-02..1863-07-15 (16d)",DYER1:p262;DYER1:p639;DYER1:p871
+Kfbc32fe305,tenure_overlap,Cda546bcf4d,,Afa83a42c30,A03b5b0f315,"Wool, John E. 1861-08-17..1862-06-17 vs Dix, John A. 1862-06-02..1863-07-15 (16d)",DYER1:p173;DYER1:p262;DYER1:p639;DYER1:p871
 K007efc14e4,unresolved_commander_row,,Pc26d798e95,,,name_raw='Burnside' 1862-02..1862-04 (no node),DYER3:p1953
 K01058aafa5,unresolved_commander_row,,P1b524ac514,,,name_raw='Steele' 1865-02..1865-06 (no node),DYER3:p2063
 K0127670001,unresolved_commander_row,,P20e8bdedbb,,,name_raw='Wright' 1861-12..1862-04 (no node),DYER3:p1707
@@ -311,6 +311,7 @@ K090f76afc3,unresolved_commander_row,,,,,"name_raw=""Baird's"" 1863-02..1863-06 
 K0929c2dc58,unresolved_commander_row,,P16da298ef5,,,name_raw='Ward' 1862-11..1862-12 (no node),DYER3:p424
 K093897314f,unresolved_commander_row,,P8d5930b67e,,,name_raw='Lane' ..1861-10 (no node),DYER1:p353
 K09521c09d7,unresolved_commander_row,,P79f6076b0c,,,"name_raw=""Porter's City Guard"" ..1862-03 (no node)",DYER3:p1999
+K098bf80697,unresolved_commander_row,,P8a7b2ba80d,,,name_raw='True' 1863-08..1863-11 (no node),DYER1:p347;DYER3:p211
 K09e97fd100,unresolved_commander_row,,Pe0cf834862,,,"name_raw=""Viele's"" ..1862-04 (no node)",DYER3:p991
 K0a22362f7c,unresolved_commander_row,,P6e490b5e44,,,name_raw='McCook' 1861-10..1862-03 (no node),DYER3:p1436
 K0a40897cb1,unresolved_commander_row,,P3f9203ca65,,,"name_raw=""Barton's Brigade"" .. (no node)",DYER3:p1786
@@ -324,7 +325,6 @@ K0b1d419b5f,unresolved_commander_row,,Pac4035e38a,,,name_raw='W. H. L. Wallace' 
 K0b2c4fc259,unresolved_commander_row,,P17c7d22f63,,,"name_raw=""Williams'"" .. (no node)",DYER3:p48
 K0c5da2c23d,unresolved_commander_row,,,,,"name_raw=""Landers'"" ..1862-03 (no person)",DYER3:p1487;DYER3:p1488;DYER3:p1489;DYER3:p1499;DYER3:p1585;DYER3:p1615;DYER3:p1616;DYER3:p1618;DYER3:p1623
 K0c8a7eb020,unresolved_commander_row,,Pd9130860a4,,,"name_raw=""Williams' 1st"" .. (no node)",DYER3:p1105;DYER3:p1240;DYER3:p1246;DYER3:p361;DYER3:p718;DYER3:p728
-K0ca4ce3499,unresolved_commander_row,,P8973867c57,,,name_raw='Banks' 1862-03..1862-04 (no node),DYER1:p369;DYER3:p1180;DYER3:p1697;DYER3:p196;DYER3:p382;DYER3:p775
 K0dcec31e8a,unresolved_commander_row,,P460587b71c,,,name_raw='Wessell' .. (no node),DYER3:p1242
 K0dd9eb583c,unresolved_commander_row,,P195b136ae5,,,"name_raw=""Hawkins'"" ..1862-07 (no node)",DYER3:p996
 K0ef8ec0b52,unresolved_commander_row,,Pd5c56964cf,,,name_raw='Sykes' 1862-05..1863-05 (no node),DYER3:p1158
@@ -334,6 +334,7 @@ K1048e47598,unresolved_commander_row,,P1b524ac514,,,"name_raw='[""S"", ""t"", ""
 K10a2ad40b5,unresolved_commander_row,,Pfdb1191266,,,"name_raw=""Hamilton's"" ..1862-03 (no node)",DYER3:p1012
 K10dc7b40d3,unresolved_commander_row,,Pea30f9173b,,,name_raw='Blake' 1862-03..1862-04 (no node),DYER3:p112
 K11ecc8c98e,unresolved_commander_row,,Pe2d38138ce,,,"name_raw=""Bayard's"" ..1862-10 (no node)",DYER3:p1007
+K121b71815a,unresolved_commander_row,,P3429e49fb0,,,name_raw='Bartlett' .. (no node),DYER3:p39
 K12e3a50965,unresolved_commander_row,,Pe41e7b745e,,,"name_raw=""Sherman's"" ..1863-01 (no node)",DYER3:p1004;DYER3:p1005;DYER3:p761
 K133b60cc21,unresolved_commander_row,,P5b58c198c7,,,name_raw='Kautz' 1864-06..1865-01 (no node),DYER3:p70
 K1343f897d9,unresolved_commander_row,,Pb85986a91f,,,name_raw='Baker' .. (no node),DYER3:p1137
@@ -352,7 +353,6 @@ K150c7608e8,unresolved_commander_row,,P238413b9f9,,,name_raw='Corcoran' 1863-07.
 K154adaa328,unresolved_commander_row,,P3aa1502127,,,name_raw='Davis' 1861-11..1862-03 (no node),DYER1:p372
 K1557113201,unresolved_commander_row,,P52d1207b42,,,name_raw='Doubleday' .. (no node),DYER3:p1105;DYER3:p1106;DYER3:p1231
 K163bdd405d,unresolved_commander_row,,P9e3d09703c,,,"name_raw=""Marston's"" ..1864-04 (no node)",DYER3:p1002;DYER3:p990
-K1658314507,unresolved_commander_row,,P17c7d22f63,,,name_raw='Williams' 1862-04..1862-06 (no node),DYER1:p372
 K1674760314,unresolved_commander_row,,P6bc8380deb,,,name_raw='Woodbury' 1861-10..1862-04 (no node),DYER3:p1152
 K16e811673c,unresolved_commander_row,,Pc349bdb023,,,name_raw='French' ..1863-07 (no node),DYER3:p1548
 K16ff306456,unresolved_commander_row,,P329e8184da,,,"name_raw=""DeRussy's"" ..1864-12 (no node)",DYER3:p1882
@@ -367,6 +367,7 @@ K19d208c9e7,unresolved_commander_row,,Pe2d7a9521a,,,name_raw='Cruft' 1862-08..18
 K19fdfd0d4e,unresolved_commander_row,,Pa5e1f6817d,,,name_raw='Spinola' ..1863-12 (no node),DYER3:p1749
 K1a04a2f6be,unresolved_commander_row,,P0ac13674a3,,,name_raw='DeCourcy' ..1863-10 (no node),DYER3:p1550
 K1a5a5af97c,unresolved_commander_row,,P05c75641f7,,,name_raw='Vogdes' ..1864-04 (no node),DYER3:p2049
+K1a73b54ff8,unresolved_commander_row,,Pfc90bbc00c,,,name_raw='Alvord' 1863-07..1864-02 (no node),DYER3:p1156
 K1a9cd66c00,unresolved_commander_row,,Pd9c1b6045f,,,name_raw='Howard' 1861-06-24..1861-08 (no node),DYER3:p637
 K1b4d6d7de4,unresolved_commander_row,,Pdd63e2cad1,,,name_raw='McDowell' 1861-06..1861-07 (no node),DYER3:p1632
 K1b56fb97e6,unresolved_commander_row,,Paa51b914af,,,"name_raw=""Casey's"" 1862-10..1863-02 (no node)",DYER3:p1627;DYER3:p1781
@@ -392,10 +393,8 @@ K210116311d,unresolved_commander_row,,,,,"name_raw=""Russy's"" 1864-07..1864-12 
 K2105e9a6ec,unresolved_commander_row,,P0036c82f5f,,,name_raw='Maltby' 1864-04..1864-06 (no node),DYER3:p164
 K213d80ff20,unresolved_commander_row,,P05c75641f7,,,"name_raw=""Vodge's"" ..1863-10 (no node)",DYER3:p769
 K2246c342bd,unresolved_commander_row,,Pcc7eeee733,,,name_raw='Butler' .. (no node),DYER3:p1101
-K22a780652d,unresolved_commander_row,,P2160cb8170,,,"name_raw=""Smith's"" 1861-10..1862-03 (no node)",DYER3:p639;DYER3:p640
 K22a91d6ee5,unresolved_commander_row,,P26159e1acc,,,name_raw='Stile' ..1862-03 (no node),DYER3:p382
 K230d18e962,unresolved_commander_row,,P329e8184da,,,"name_raw=""DeRussy's"" 1864-12..1865-06 (no node)",DYER3:p1882
-K23443c733e,unresolved_commander_row,,Pcab288a77e,,,name_raw='Keyes' 1861-06..1861-08 (no node),DYER1:p371;DYER3:p635
 K23691a17ea,unresolved_commander_row,,,,,"name_raw=""Courcy's"" ..1863-10 (no person)",DYER3:p1511;DYER3:p1512
 K2377c27797,unresolved_commander_row,,Pcb7d91f290,,,name_raw='Patterson' 1861-07-11..1861-07-29 (no node),DYER3:p1173
 K242f4ebdd3,unresolved_commander_row,,P28c6e3ce40,,,"name_raw=""Deitzler's Brigade"" 1861.. (no node)",DYER3:p545
@@ -409,9 +408,9 @@ K254f3a67c8,unresolved_commander_row,,P766b37675c,,,name_raw='Miles' 1861-06..18
 K25512fecaf,unresolved_commander_row,,P3de3156c7d,,,name_raw='Kimball' 1863-07..1863-11 (no node),DYER3:p218
 K25ffd43dcd,unresolved_commander_row,,P329e8184da,,,"name_raw=""DeRussy's"" 1863-12..1864-03 (no node)",DYER3:p1882
 K2622fea222,unresolved_commander_row,,,,,"name_raw=""Russy's"" 1864-05..1864-07 (no person)",DYER3:p1619;DYER3:p1625;DYER3:p1627
+K26dccfd668,unresolved_commander_row,,P44dd7d105c,,,name_raw='Tyler' 1864-05..1864-07 (no node),DYER1:p369
 K2703237afe,unresolved_commander_row,,P329e8184da,,,"name_raw=""DeRussy's"" 1864-06..1864-07 (no node)",DYER3:p1781;DYER3:p1954
 K276f348f75,unresolved_commander_row,,Pfd502e8a0c,,,"name_raw=""Hunter's"" ..1861-07 (no node)",DYER3:p1782
-K279f66f862,unresolved_commander_row,,P2c7d1cc941,,,name_raw='Dana' 1863-06..1863-07 (no node),DYER3:p1159;DYER3:p1168
 K2824308cef,unresolved_commander_row,,P56ac962247,,,"name_raw=""Logan's 3rd Division, 17th Army Corps"" 1863-05..1863-05 (no node)",DYER3:p575
 K287d9ba966,unresolved_commander_row,,Pcd4f260436,,,"name_raw=""Barry's"" ..1864-05 (no node)",DYER3:p1013
 K2a69d80515,unresolved_commander_row,,P5bdaf20c0b,,,name_raw='Farnsworth' 1862-07..1862-11 (no node),DYER3:p314
@@ -428,7 +427,6 @@ K2dafe38d46,unresolved_commander_row,,Pc87725a57d,,,name_raw='Richardson' ..1861
 K2ea09b1956,unresolved_commander_row,,P095b7ab752,,,name_raw='Slough' ..1863-01 (no node),DYER3:p55
 K2f5a29f661,unresolved_commander_row,,P323242be21,,,"name_raw=""Whipple's"" 1862-09..1862-10 (no node)",DYER3:p1856
 K2f73ae6970,unresolved_commander_row,,P3aec581891,,,name_raw='Gordon' 1863-08..1864-04 (no node),DYER3:p1686
-K2f77b55e79,unresolved_commander_row,,P02404546ab,,,name_raw='Tyler' 1861-06..1861-08 (no node),DYER1:p371;DYER3:p1166;DYER3:p1168
 K2f8bb4e392,unresolved_commander_row,,P2842b2b143,,,name_raw='Noye' 1862-10..1862-11 (no node),DYER3:p203
 K30294db7cd,unresolved_commander_row,,P44dd7d105c,,,name_raw='Tyler' .. (no node),DYER3:p1080;DYER3:p1092;DYER3:p1098
 K307bc1ff2d,unresolved_commander_row,,P98d09bcf87,,,name_raw='Blair' .. (no node),DYER3:p105
@@ -450,7 +448,6 @@ K33eaf7b905,unresolved_commander_row,,P23e8c0098a,,,name_raw='Benham' 1864-10..1
 K34541ce72f,unresolved_commander_row,,P9cf44e3db0,,,name_raw='Mansfield' 1862-06..1862-07 (no node),DYER3:p1156
 K34b28a76bb,unresolved_commander_row,,Pdd63e2cad1,,,name_raw='McDowell' 1861-06-24..1861-08 (no node),DYER3:p637
 K34b41d363f,unresolved_commander_row,,P4227d499c6,,,"name_raw=""Franklin's"" 1862-10.. (no node)",DYER3:p637;DYER3:p638
-K34bc8a29be,unresolved_commander_row,,P04580c92c7,,,name_raw='Smith' 1861-10..1862-03 (no node),DYER1:p372
 K34e165553c,unresolved_commander_row,,P9b74bbefc7,,,"name_raw=""Piatt's"" 1862-06..1862-09 (no node)",DYER3:p1480
 K35487d42e6,unresolved_commander_row,,P5628790825,,,"name_raw=""Clough's"" ..1865-03 (no node)",DYER3:p1005
 K36ef047774,unresolved_commander_row,,P386465cb9c,,,"name_raw=""Schenck's"" ..1862-03 (no node)",DYER3:p1473
@@ -476,17 +473,14 @@ K3bd8a2fa28,unresolved_commander_row,,Pc34a525112,,,"name_raw=""Willcox's Left W
 K3c12b36ec2,unresolved_commander_row,,Pc34a525112,,,name_raw='Willcox' 1863-10..1864-01 (no node),DYER3:p451;DYER3:p452
 K3c3542b058,unresolved_commander_row,,P427d70c713,,,name_raw='Wistar' .. (no node),DYER3:p1052;DYER3:p1139;DYER3:p1293
 K3c7d81773f,unresolved_commander_row,,P5b58c198c7,,,name_raw='Kautz' .. (no node),DYER3:p1062
-K3cc54ec7c6,unresolved_commander_row,,P26443a6bd9,,,name_raw='Arnold' 1862-05..1862-09 (no node),DYER3:p1160
 K3d512ae03d,unresolved_commander_row,,Paaa1f5d1ac,,,name_raw='Seymour' 1864-02..1864-04 (no node),DYER3:p2043
 K3d52d99b23,unresolved_commander_row,,P0eb4452eaa,,,"name_raw=""Grover's"" ..1865-03 (no node)",DYER3:p1004
 K3d69ab6419,unresolved_commander_row,,P3ca8ec019d,,,"name_raw=""Pope's"" 1861-10.. (no node)",DYER3:p1360
 K3dd0546493,unresolved_commander_row,,P427d70c713,,,name_raw='Wistar' ..1864-04 (no node),DYER3:p1052
 K3de4278282,unresolved_commander_row,,P0eb4452eaa,,,name_raw='Grover' ..1863-02 (no node),DYER3:p1004;DYER3:p655;DYER3:p758
 K3e11d9930d,unresolved_commander_row,,P164285ca77,,,"name_raw='[""C"", ""l"", ""a"", ""y"", ""t"", ""o"", ""n""]' 1864-05..1864-09 (no node)",DYER3:p101;DYER3:p880
-K3e1ad556ee,unresolved_commander_row,,P58a9194a83,,,name_raw='Bartlett' .. (no node),DYER3:p39
 K3e5246040e,unresolved_commander_row,,,,,"name_raw=""Cook's"" ..1861-12 (no person)",DYER3:p1621
 K3e88b65a25,unresolved_commander_row,,,,,"name_raw=""Gordon's"" 1863-07..1864-02 (no person)",DYER3:p1499
-K3e9ac68c46,unresolved_commander_row,,P2583b6b7bd,,,name_raw='Cox' ..1861-08 (no node),DYER3:p1427
 K3efefbaccf,unresolved_commander_row,,Pae053dd772,,,"name_raw=""Sherman's Yazoo"" .. (no node)",DYER3:p1222;DYER3:p1285;DYER3:p1520;DYER3:p1974;DYER3:p2008;DYER3:p368;DYER3:p411;DYER3:p724;DYER3:p916;DYER3:p923
 K3f38edf1b1,unresolved_commander_row,,P6580247a31,,,"name_raw=""Milroy's"" 1862-09..1862-10 (no node)",DYER3:p1865
 K409aad38d5,unresolved_commander_row,,Pd9c1b6045f,,,"name_raw=""Howard's"" 1861-11..1861-12 (no node)",DYER3:p1784
@@ -538,6 +532,7 @@ K4b6836bd2c,unresolved_commander_row,,P3ca8ec019d,,,name_raw='Pope' 1862-06..186
 K4b9d819e12,unresolved_commander_row,,Pe41e7b745e,,,name_raw='Sherman' 1861-08-31..1862-04 (no node),DYER3:p1712
 K4bbeea1d9e,unresolved_commander_row,,Pa5e1f6817d,,,name_raw='Spinola' ..1862-12 (no node),DYER3:p1747
 K4be1cf864d,unresolved_commander_row,,P5937abdb61,,,name_raw='McKenzie' .. (no node),DYER3:p1086;DYER3:p1085
+K4c5a0d94bf,unresolved_commander_row,,P35d4e72e16,,,name_raw='Dana' 1863-06..1863-07 (no node),DYER3:p1159;DYER3:p1168
 K4c61892e8c,unresolved_commander_row,,P6597567031,,,name_raw='Collins' 1865-03..1865-04 (no node),DYER3:p1725
 K4cdc7bdac5,unresolved_commander_row,,P10b8570c31,,,name_raw='Duffield' .. (no node),DYER3:p1584
 K4d671910b6,unresolved_commander_row,,Pf083cddfb6,,,"name_raw=""Stevens'"" 1861-10..1862-04 (no node)",DYER3:p820
@@ -552,22 +547,22 @@ K50168b420c,unresolved_commander_row,,P713fa81581,,,name_raw='King' 1862-03..186
 K50173c2b84,unresolved_commander_row,,P6e490b5e44,,,name_raw='McCook' 1861-09-19..1861-11 (no node),DYER3:p1692
 K5031799cd0,unresolved_commander_row,,P306544e93a,,,name_raw='Lee' 1863-05..1863-06 (no node),DYER3:p762;DYER3:p763
 K50685598b1,unresolved_commander_row,,Pe2d38138ce,,,name_raw='Bayard' 1862-05-12..1862-06 (no node),DYER3:p1645
-K507763ad6b,unresolved_commander_row,,P4227d499c6,,,"name_raw=""Franklin's"" 1861-04-29..1861-08 (no node)",DYER3:p849
 K51b7e92257,unresolved_commander_row,,Pfd502e8a0c,,,"name_raw=""Hunter's"" ..1861-08 (no node)",DYER3:p1179;DYER3:p1773;DYER3:p1782;DYER3:p1999;DYER3:p990
 K51ed70f0aa,unresolved_commander_row,,Pbadbc4df9f,,,"name_raw=""Montgomery's"" 1864-02..1864-02 (no node)",DYER3:p2055;DYER3:p2056;DYER3:p767
 K52184046b1,unresolved_commander_row,,Pcc7eeee733,,,name_raw='Butler' ..1862-03 (no node),DYER3:p646;DYER3:p998
 K524881754d,unresolved_commander_row,,P86dfb2b063,,,name_raw='Martindale' 1862-03..1862-05 (no node),DYER3:p1178
 K52b4e8d8d6,unresolved_commander_row,,P28fbd00f85,,,"name_raw=""Sturgis'"" 1862-07..1862-08 (no node)",DYER3:p1766
 K52cf60dfa1,unresolved_commander_row,,Pd415a83c76,,,"name_raw=""Hooker's"" ..1861-10 (no node)",DYER3:p990
+K52de64a1ce,unresolved_commander_row,,P531d5db678,,,name_raw='Arnold' 1862-05..1862-09 (no node),DYER3:p1160
 K52f9fc12c2,unresolved_commander_row,,P6473133252,,,name_raw='Coburn' 1863-02..1863-06 (no node),DYER3:p1921;DYER3:p388;DYER3:p438
 K532ba340ec,unresolved_commander_row,,P8973867c57,,,name_raw='Banks' 1862-03..1862-05 (no node),DYER3:p1338;DYER3:p1437;DYER3:p1438;DYER3:p1482;DYER3:p1722;DYER3:p1762;DYER3:p623;DYER3:p672
 K5333e3c987,unresolved_commander_row,,P74d8f39421,,,name_raw='Butterfield' 1861-07-11..1861-07-29 (no node),DYER3:p1173
 K539b37665a,unresolved_commander_row,,P265652007d,,,name_raw='Blenker' 1861-06..1861-08 (no node),DYER3:p1162
 K539b64e4f3,unresolved_commander_row,,P3aec581891,,,name_raw='Gordon' 1863-10..1863-12 (no node),DYER3:p1482;DYER3:p1698;DYER3:p1767;DYER3:p196
 K53b72e97c8,unresolved_commander_row,,Paa51b914af,,,name_raw='Casey' 1861-08..1861-11 (no node),DYER3:p1687
-K53ef6cf993,unresolved_commander_row,,Pd9c1b6045f,,,name_raw='Howard' 1861-06..1861-08 (no node),DYER1:p371
 K54335d0210,unresolved_commander_row,,Pbc81bcefb4,,,name_raw='Haskins' 1862-09..1863-02 (no node),DYER1:p370;DYER3:p629
 K5472eb29fe,unresolved_commander_row,,P5889613d59,,,name_raw='Keim' .. (no node),DYER3:p1099;DYER3:p1098
+K549b3c941b,unresolved_commander_row,,P2160cb8170,,,name_raw='Smith' 1861-10..1862-03 (no node),DYER1:p372;DYER3:p639;DYER3:p640
 K554c3cb8a8,unresolved_commander_row,,Pae053dd772,,,name_raw='Sherman' 1861-10..1862-02 (no node),DYER1:p372
 K555af17907,unresolved_commander_row,,P7a2301e325,,,name_raw='Runyon' ..1861-10 (no node),DYER3:p1017
 K5593154e1b,unresolved_commander_row,,P5ad51cf929,,,"name_raw=""Abbott's"" ..1865-03 (no node)",DYER3:p997
@@ -587,6 +582,7 @@ K59af60946a,unresolved_commander_row,,P752f0e944e,,,name_raw='Tyler' .. (no node
 K59da35398e,unresolved_commander_row,,Pcb7d91f290,,,name_raw='Patterson' 1861-07..1861-07 (no node),DYER3:p1158;DYER3:p1173
 K59ecb5ea24,unresolved_commander_row,,Pd415a83c76,,,"name_raw=""Hooker's"" 1861-10..1862-03 (no node)",DYER3:p1650;DYER3:p1954
 K5a8f72b40e,unresolved_commander_row,,P89acb32f05,,,"name_raw=""Dwight's"" 1865-05..1865-06 (no node)",DYER3:p634
+K5b944671fb,unresolved_commander_row,,P8a7b2ba80d,,,name_raw='True' 1863-08..1864-01 (no node),DYER3:p229
 K5b954846c5,unresolved_commander_row,,Pacf805d027,,,name_raw='Hobson' .. (no node),DYER3:p1559
 K5ca54bbe42,unresolved_commander_row,,P265652007d,,,name_raw='Blenker' 1862-04..1862-06 (no node),DYER3:p1163;DYER3:p1181;DYER3:p1686;DYER3:p1687
 K5cb8acc76e,unresolved_commander_row,,Pae053dd772,,,name_raw='Sherman' 1862-03..1862-04 (no node),DYER3:p1344
@@ -615,7 +611,6 @@ K631270dec3,unresolved_commander_row,,P52d3a7399a,,,name_raw='Dumont' 1862-11..1
 K637a496b6f,unresolved_commander_row,,Pdd63e2cad1,,,name_raw='McDowell' .. (no node),DYER3:p1015;DYER3:p1019;DYER3:p1056;DYER3:p1128;DYER3:p1236;DYER3:p1782;DYER3:p1956;DYER3:p1980;DYER3:p2018;DYER3:p372;DYER3:p38;DYER3:p39;DYER3:p717;DYER3:p721;DYER3:p726
 K63cbf50256,unresolved_commander_row,,,,,"name_raw=""Howell's"" 1863-10..1863-12 (no person)",DYER3:p1489
 K6402c18d32,unresolved_commander_row,,Pe2d38138ce,,,name_raw='Bayard' .. (no node),DYER3:p1056;DYER3:p1076;DYER3:p1973
-K6415216aa0,unresolved_commander_row,,P39d3e39a64,,,name_raw='Hawkins' 1862-04..1862-07 (no node),DYER3:p1163
 K6447a0bc64,unresolved_commander_row,,Pfaa36cccd1,,,"name_raw=""Turchin's"" 1863-06..1863-10 (no node)",DYER3:p843
 K647d19f612,unresolved_commander_row,,,,,"name_raw=""Hardins'"" 1865-04..1865-06 (no person)",DYER3:p1619;DYER3:p1625
 K6489d166fb,unresolved_commander_row,,Pcab288a77e,,,name_raw='Key' .. (no node),DYER3:p1150;DYER3:p1241;DYER3:p38;DYER3:p39;DYER3:p722
@@ -662,11 +657,9 @@ K6e06bd176c,unresolved_commander_row,,Pe8aa63eb16,,,"name_raw=""Abercrombie's"" 
 K6e9cbb74a6,unresolved_commander_row,,P5d31fed58a,,,name_raw='Shields' 1862-03..1862-04 (no node),DYER3:p1697;DYER3:p196
 K6ec0808539,unresolved_commander_row,,P94a3cd5909,,,"name_raw=""Fremont's Army"" .. (no node)",DYER3:p356;DYER3:p463;DYER3:p924
 K6f2afdec11,unresolved_commander_row,,Pd5c56964cf,,,"name_raw=""Sykes'"" ..1862-05 (no node)",DYER3:p2001
-K6f81bd6edb,unresolved_commander_row,,Pae053dd772,,,name_raw='Sherman' 1864-12..1865-06 (no node),DYER1:p348
 K6fffa81fa2,unresolved_commander_row,,P4227d499c6,,,name_raw='Franklin' 1861-08..1861-10 (no node),DYER3:p1172
 K70b78695c8,unresolved_commander_row,,P90ba4baf76,,,name_raw='Thomas' 1861-07-08..1861-11 (no node),DYER3:p174
 K70d6f9e643,unresolved_commander_row,,P6580247a31,,,"name_raw=""Milroy's Command"" .. (no node)",DYER3:p1048;DYER3:p352;DYER3:p363
-K71bb66458e,unresolved_commander_row,,P033cc8fe60,,,name_raw='Averill' 1863-03..1863-06 (no node),DYER3:p114;DYER3:p1359;DYER3:p1436;DYER3:p1859;DYER3:p1865;DYER3:p1867
 K71bbcfe0c7,unresolved_commander_row,,Pe8aa63eb16,,,name_raw='Abercrombie' .. (no node),DYER3:p1036;DYER3:p1039;DYER3:p1093;DYER3:p1140;DYER3:p1283;DYER3:p1284;DYER3:p361;DYER3:p367;DYER3:p37;DYER3:p39;DYER3:p718;DYER3:p728
 K723badd1b7,unresolved_commander_row,,Pa7cf4ea05e,,,"name_raw=""Wilkinson's"" 1863-06..1863-12 (no node)",DYER3:p1863;DYER3:p1868
 K7255a5899e,unresolved_commander_row,,P74d8f39421,,,"name_raw=""Butterfield's"" ..1862-03 (no node)",DYER3:p830
@@ -707,7 +700,6 @@ K7c4dc53cbb,unresolved_commander_row,,P323242be21,,,name_raw='Whipple' .. (no no
 K7cf0894d93,unresolved_commander_row,,Pc34a525112,,,name_raw='Willcox' 1863-07..1863-10 (no node),DYER3:p452
 K7dacf55bac,unresolved_commander_row,,P16da298ef5,,,"name_raw=""Ward's"" 1862-11..1863-06 (no node)",DYER3:p273;DYER3:p341
 K7dbaac066c,unresolved_commander_row,,P238413b9f9,,,name_raw='Corcoran' 1863-11..1863-12 (no node),DYER3:p1317;DYER3:p1321;DYER3:p1327
-K7e132a2dba,unresolved_commander_row,,P329e8184da,,,name_raw='DeRussy' 1864-05..1864-07 (no node),DYER1:p369;DYER3:p1619;DYER3:p667
 K7e22d01211,unresolved_commander_row,,Pafcb2598a0,,,"name_raw=""Foster's"" .. (no node)",DYER3:p1286;DYER3:p1748
 K7e4cb5d792,unresolved_commander_row,,Pe41e7b745e,,,"name_raw=""Sherman's"" 1861-10..1862-04 (no node)",DYER3:p641
 K7e4f8479a3,unresolved_commander_row,,P52d3a7399a,,,name_raw='Dumont' 1862-06..1862-06 (no node),DYER3:p317
@@ -725,7 +717,6 @@ K81b45031f0,unresolved_commander_row,,P07f5f66dc8,,,name_raw='Prentiss' 1861-04.
 K82092c6377,unresolved_commander_row,,Pfd502e8a0c,,,name_raw='Hunter' .. (no node),DYER3:p1087;DYER3:p1225;DYER3:p1782
 K82a70b18a9,unresolved_commander_row,,P0c679aa14c,,,name_raw='Hardin' 1864-08..1864-12 (no node),DYER3:p806
 K82d7c391f8,unresolved_commander_row,,P16da298ef5,,,name_raw='Ward' ..1863-10 (no node),DYER3:p1517
-K833463d692,unresolved_commander_row,,Pbc81bcefb4,,,name_raw='Haskins' 1863-02..1864-05 (no node),DYER1:p369;DYER3:p626
 K837419eaec,unresolved_commander_row,,Pbf51428896,,,name_raw='West' 1863-04..1863-06 (no node),DYER3:p1750
 K83f2c7d861,unresolved_commander_row,,P0eb4452eaa,,,name_raw='Grover' 1862-12..1863-01 (no node),DYER3:p1880;DYER3:p50
 K84d44a3545,unresolved_commander_row,,P15aee016f8,,,name_raw='Foster' .. (no node),DYER3:p993
@@ -735,6 +726,7 @@ K853419bcb6,unresolved_commander_row,,P3ca8ec019d,,,"name_raw=""Pope's"" ..1862-
 K858385fc02,unresolved_commander_row,,Pb347768df4,,,"name_raw=""Heintzelman's"" 1861-06..1861-07 (no node)",DYER3:p1632
 K858684fa0a,unresolved_commander_row,,Pdecf782915,,,"name_raw=""Schoepf's"" ..1861-12 (no node)",DYER3:p1363
 K85a774b791,unresolved_commander_row,,Pcfc4e27b5e,,,name_raw='Gorman' .. (no node),DYER3:p1239
+K85ac6393fc,unresolved_commander_row,,P9e2f36b341,,,name_raw='Pierce' .. (no node),DYER3:p1048
 K861edca583,unresolved_commander_row,,P18413fd685,,,name_raw='Reynolds' 1861-11..1862-03 (no node),DYER3:p1442
 K862a03ca00,unresolved_commander_row,,P6ffabd8ebd,,,name_raw='Emery' 1862-03..1862-07 (no node),DYER3:p1949
 K863295eabe,unresolved_commander_row,,P5b58c198c7,,,name_raw='Kautz' ..1865-04 (no node),DYER3:p1580
@@ -743,7 +735,6 @@ K86fac9a765,unresolved_commander_row,,P140a875106,,,"name_raw=""Bussy's Cavalry 
 K876c40fb2f,unresolved_commander_row,,Pccfddef850,,,"name_raw=""Brigg's"" ..1862-10 (no node)",DYER3:p1001
 K87b567cfa1,unresolved_commander_row,,P1b524ac514,,,"name_raw=""Steele's"" ..1862-07 (no node)",DYER3:p1876
 K87fd8009e5,unresolved_commander_row,,Pe0cf834862,,,name_raw='Viele' 1861-10..1862-04 (no node),DYER1:p372;DYER3:p641
-K88329b1b6b,unresolved_commander_row,,Pdd63e2cad1,,,name_raw='McDowell' 1861-06..1861-08 (no node),DYER1:p371;DYER3:p1162;DYER3:p1166;DYER3:p1168;DYER3:p635
 K884ad7e47c,unresolved_commander_row,,P0eb4452eaa,,,"name_raw=""Grover's"" 1861-10..1862-03 (no node)",DYER3:p1650
 K88757d0b3a,unresolved_commander_row,,P6ffabd8ebd,,,name_raw='Emory' ..1862-08 (no node),DYER3:p1582
 K88bb0512ec,unresolved_commander_row,,P8973867c57,,,name_raw='Banks' 1861-06..1861-08 (no node),DYER3:p1943
@@ -769,14 +760,13 @@ K8f420722ce,unresolved_commander_row,,Pb347768df4,,,name_raw='Heintzelman' 1861-
 K8fa0551f33,unresolved_commander_row,,Pcb7d91f290,,,name_raw='Patterson' 1861-06..1861-06 (no node),DYER3:p1943
 K8fdde24349,unresolved_commander_row,,P8c3c9cb10b,,,name_raw='Wadsworth' .. (no node),DYER3:p1029;DYER3:p1074;DYER3:p1108;DYER3:p1134;DYER3:p1231;DYER3:p1236
 K8fe0c5b2bf,unresolved_commander_row,,P94a3cd5909,,,name_raw='Fremont' 1861-07..1861-10 (no node),DYER3:p158
+K9058c1257f,unresolved_commander_row,,P8a7b2ba80d,,,name_raw='True' 1863-08..1863-09 (no node),DYER3:p147
 K906017027e,unresolved_commander_row,,P9b74bbefc7,,,name_raw='Piatt' 1862-06..1862-07 (no node),DYER3:p1442
 K90694685e0,unresolved_commander_row,,P3aec581891,,,name_raw='Gordon' 1861-10..1862-03 (no node),DYER3:p1180;DYER3:p670
 K915850d1ab,unresolved_commander_row,,,,,"name_raw=""Ward's"" ..1862-11 (no person)",DYER3:p1504
 K919989583f,unresolved_commander_row,,P4702c1cfeb,,,name_raw='McCunn' 1861-07-21..1861-08-04 (no node),DYER3:p1178
 K9254442032,unresolved_commander_row,,Pf868c02ba2,,,"name_raw=""Stoneman's"" ..1863-12 (no node)",DYER3:p1009
-K9315e4d17a,unresolved_commander_row,,Pf083cddfb6,,,name_raw='Stevens' 1861-10..1862-03 (no node),DYER1:p372
 K9323efda20,unresolved_commander_row,,P15aee016f8,,,"name_raw=""Foster's Brigade"" 1864-02..1864-02 (no node)",DYER3:p993
-K942c6da9ad,unresolved_commander_row,,Pb347768df4,,,name_raw='Heintzelman' 1861-06..1861-08 (no node),DYER1:p371
 K94411ef1d7,unresolved_commander_row,,P04580c92c7,,,name_raw='Smith' ..1862-03 (no node),DYER3:p1580
 K950737b9a0,unresolved_commander_row,,P8918392683,,,name_raw='Davies' ..1861-08 (no node),DYER3:p1170;DYER3:p1172
 K951b5e32d8,unresolved_commander_row,,Pd5c56964cf,,,name_raw='Sykes' 1862-05..1862-05 (no node),DYER3:p1158
@@ -840,7 +830,6 @@ Ka6b653caf7,unresolved_commander_row,,P033cc8fe60,,,"name_raw='[""A"", ""v"", ""
 Ka6b889e223,unresolved_commander_row,,P17c7d22f63,,,name_raw='Williams' ..1862-04 (no node),DYER3:p48
 Ka6eded470e,unresolved_commander_row,,P6bc8380deb,,,"name_raw=""Woodbury's"" .. (no node)",DYER3:p994
 Ka6fef17677,unresolved_commander_row,,P29128bf2cd,,,"name_raw='[""G"", ""r"", ""i"", ""e"", ""r"", ""s"", ""o"", ""n""]' 1862-12..1863-01 (no node)",DYER3:p86
-Ka71f8f3804,unresolved_commander_row,,P31422990b1,,,name_raw='Baird' 1863-02..1863-06 (no node),DYER3:p1447
 Ka794cacadb,unresolved_commander_row,,Pe2d38138ce,,,"name_raw=""Bayard's"" 1862-09..1863-01 (no node)",DYER3:p623
 Ka7e18a486a,unresolved_commander_row,,Pf10fdd1aae,,,"name_raw=""Stahel's"" 1861-10..1862-03 (no node)",DYER3:p1651
 Ka8394f3a7a,unresolved_commander_row,,Pdd63e2cad1,,,name_raw='McDowell' 1861-10..1862-03 (no node),DYER3:p1166;DYER3:p1175
@@ -889,6 +878,7 @@ Kb65c1f6638,unresolved_commander_row,,P0496d7c853,,,name_raw='McCune' 1861-07-30
 Kb6ac3d9ba2,unresolved_commander_row,,P38b54fc634,,,name_raw='Parke' ..1862-04 (no node),DYER3:p44
 Kb6e7eb73d2,unresolved_commander_row,,P78642f4f01,,,name_raw='Pleasanton' ..1862-11 (no node),DYER3:p1576;DYER3:p1577;DYER3:p1582
 Kb804311005,unresolved_commander_row,,P2583b6b7bd,,,name_raw='Cox' ..1861-10 (no node),DYER3:p1433;DYER3:p1445;DYER3:p1447
+Kb83d69fceb,unresolved_commander_row,,Pd9130860a4,,,name_raw='Williams' 1862-04..1862-06 (no node),DYER1:p372;DYER3:p643
 Kb86d862591,unresolved_commander_row,,P73e5f95b2f,,,name_raw='Price' 1862-09..1863-02 (no node),DYER3:p775
 Kb8812c57e4,unresolved_commander_row,,P140a875106,,,name_raw='Bussy' 1863-06..1863-08 (no node),DYER3:p1876;DYER3:p467
 Kb8c4511e45,unresolved_commander_row,,P713fa81581,,,"name_raw=""King's"" .. (no node)",DYER3:p1056;DYER3:p1133;DYER3:p1236;DYER3:p1308;DYER3:p2018;DYER3:p372;DYER3:p68;DYER3:p988
@@ -946,7 +936,6 @@ Kc4007ab9cd,unresolved_commander_row,,P1368153d47,,,name_raw='Reed' 1863-02..186
 Kc44ba8841a,unresolved_commander_row,,P17a3a218ae,,,name_raw='Couch' ..1861-10 (no node),DYER3:p1184
 Kc487b56d3c,unresolved_commander_row,,P8f4cd87d0d,,,name_raw='Carter' .. (no node),DYER3:p1118;DYER3:p1120
 Kc4b2589815,unresolved_commander_row,,P52b5706405,,,name_raw='Lyon' 1861-06..1861-08 (no node),DYER1:p343
-Kc4d2eab015,unresolved_commander_row,,Pae053dd772,,,name_raw='Sherman' 1864-12..1865-02 (no node),DYER1:p349
 Kc4d8e95b0b,unresolved_commander_row,,,,,name_raw='Banks' 1862-03..1862-05 (no person),DYER3:p1488
 Kc58d536736,unresolved_commander_row,,P02404546ab,,,name_raw='Tyler' ..1864-05 (no node),DYER3:p1747
 Kc5bbe6b2fe,unresolved_commander_row,,P1b524ac514,,,name_raw='Steele' 1862-04..1862-05 (no node),DYER3:p112
@@ -955,7 +944,6 @@ Kc66cf47943,unresolved_commander_row,,P79f6076b0c,,,"name_raw=""Porter's 1st Bri
 Kc73988ff0e,unresolved_commander_row,,P7192d8daed,,,name_raw='Newton' 1861-08..1862-03 (no node),DYER3:p1705
 Kc7a13fa63f,unresolved_commander_row,,P5b58c198c7,,,name_raw='Kautz' ..1865-03 (no node),DYER3:p1052
 Kc7a9b666a4,unresolved_commander_row,,Pb347768df4,,,"name_raw=""Heintzelman's"" .. (no node)",DYER3:p1048;DYER3:p1958;DYER3:p1962;DYER3:p721;DYER3:p726;DYER3:p809
-Kc7f4d03861,unresolved_commander_row,,Pbc81bcefb4,,,name_raw='Haskins' 1863-02..1864-02 (no node),DYER1:p370;DYER3:p629
 Kc8255dad0a,unresolved_commander_row,,P2160cb8170,,,"name_raw=""W. F. Smith's"" 1861-07-15..1861-10 (no node)",DYER3:p639
 Kc842df0021,unresolved_commander_row,,P3ca8ec019d,,,name_raw='Pope' .. (no node),DYER3:p1032;DYER3:p1092;DYER3:p1127
 Kc847e23c77,unresolved_commander_row,,Pb401c3bec5,,,name_raw='Curtis' .. (no node),DYER3:p93
@@ -975,7 +963,6 @@ Kcd5620f99f,unresolved_commander_row,,P9bbd0fd3bb,,,name_raw='Brooks' .. (no nod
 Kcd69a3aaee,unresolved_commander_row,,P7ceba3bd7c,,,"name_raw=""Herron's"" 1863-07..1863-07 (no node)",DYER3:p258
 Kcdea7d5a8a,unresolved_commander_row,,Pf868c02ba2,,,"name_raw='[""S"", ""t"", ""o"", ""n"", ""e"", ""m"", ""a"", ""n""]' 1862-05..1862-06 (no node)",DYER3:p91
 Kcdfe23f6ba,unresolved_commander_row,,P0a78ea4546,,,name_raw='Dix' 1862-05..1862-07 (no node),DYER3:p1161
-Kce04c423f2,unresolved_commander_row,,P2c08a5776e,,,name_raw='Alvord' 1863-07..1864-02 (no node),DYER3:p1156
 Kce12cce113,unresolved_commander_row,,P28fbd00f85,,,"name_raw=""Sturgis' Command"" ..1862-10 (no node)",DYER3:p2016
 Kce7410c780,unresolved_commander_row,,P329e8184da,,,name_raw='DeRussy' ..1864-08 (no node),DYER3:p1551;DYER3:p1553;DYER3:p1554;DYER3:p1558;DYER3:p1559
 Kce90435016,unresolved_commander_row,,P44dd7d105c,,,"name_raw=""Tyler's"" 1861-06..1861-08 (no node)",DYER3:p635
@@ -984,6 +971,8 @@ Kcf4f273a3a,unresolved_commander_row,,P02404546ab,,,"name_raw=""Tyler's"" .. (no
 Kd02471d4bb,unresolved_commander_row,,Pb347768df4,,,name_raw='Heintzelman' 1861-06-15..1861-08 (no node),DYER3:p636
 Kd070bcc578,unresolved_commander_row,,P5114907bc8,,,name_raw='Patrick' 1862-12..1863-01 (no node),DYER3:p1735
 Kd07ee22040,unresolved_commander_row,,P0a78ea4546,,,"name_raw=""Dix's"" ..1861-09 (no node)",DYER3:p1629
+Kd09cd527ba,unresolved_commander_row,,P02404546ab,,,name_raw='Tyler' 1861-06..1861-08 (no node),DYER3:p1166;DYER3:p1168
+Kd15c8af01c,unresolved_commander_row,,P195b136ae5,,,name_raw='Hawkins' 1862-04..1862-07 (no node),DYER3:p1163
 Kd16826791f,unresolved_commander_row,,P766b37675c,,,name_raw='Miles' ..1861-08 (no node),DYER3:p1170;DYER3:p1172;DYER3:p1651
 Kd19b270072,unresolved_commander_row,,P9b74bbefc7,,,name_raw='Piatt' ..1862-08 (no node),DYER3:p417
 Kd1ae65a304,unresolved_commander_row,,,,,"name_raw=""Schenck's"" 1862-03..1862-06 (no person)",DYER3:p1497
@@ -995,7 +984,6 @@ Kd32b436578,unresolved_commander_row,,,,,"name_raw=""Buell's"" 1861-11..1862-03 
 Kd3d02355b3,unresolved_commander_row,,P0a78ea4546,,,"name_raw=""Dix's"" .. (no node)",DYER3:p1066;DYER3:p1116;DYER3:p1969;DYER3:p732
 Kd3d800dd46,unresolved_commander_row,,,,,"name_raw=""Haskins'"" 1863-02..1864-03 (no person)",DYER3:p1610
 Kd3e1d6b884,unresolved_commander_row,,P238413b9f9,,,name_raw='Corcoran' 1862-12..1863-04 (no node),DYER3:p1317;DYER3:p1321;DYER3:p1327
-Kd4824a5b8e,unresolved_commander_row,,Pb347768df4,,,"name_raw=""Heintzelman's"" 1861-04-29..1861-08 (no node)",DYER3:p849
 Kd4d4774644,unresolved_commander_row,,P329e8184da,,,"name_raw=""DeRussy's"" 1863-04..1863-06 (no node)",DYER3:p1873;DYER3:p753;DYER3:p804
 Kd508248408,unresolved_commander_row,,Pd9c1b6045f,,,name_raw='Howard' 1861-06-15..1861-08 (no node),DYER3:p636
 Kd517c02626,unresolved_commander_row,,P6dd23339bc,,,"name_raw='[""S"", ""u"", ""m"", ""n"", ""e"", ""r""]' 1861-12..1862-03 (no node)",DYER3:p91
@@ -1004,6 +992,7 @@ Kd5fa203f5d,unresolved_commander_row,,Pa1d0a254cc,,,"name_raw=""Kelly's"" 1862-0
 Kd620f01203,unresolved_commander_row,,P3aec581891,,,name_raw='Gordon' .. (no node),DYER3:p1246;DYER3:p1285;DYER3:p39;DYER3:p718
 Kd677617808,unresolved_commander_row,,Pfc638d5e08,,,name_raw='Cooke' ..1862-03 (no node),DYER3:p1947
 Kd677dd1fbe,unresolved_commander_row,,P3ec5fde040,,,"name_raw=""Hatch's"" 1862-03..1862-05 (no node)",DYER3:p1762
+Kd68dd7e446,unresolved_commander_row,,P752f0e944e,,,name_raw='Tyler' 1861-06..1861-08 (no node),DYER1:p371
 Kd6a3aa2e97,unresolved_commander_row,,P9b74bbefc7,,,name_raw='Piatt' 1862-08..1862-10 (no node),DYER3:p417
 Kd6c9016b6f,unresolved_commander_row,,P323242be21,,,name_raw='Whipple' ..1862-11 (no node),DYER3:p1317;DYER3:p1628
 Kd6d5dbc137,unresolved_commander_row,,P3e4b93cde7,,,name_raw='Kilpatrick' 1864-04..1864-10 (no node),DYER3:p259;DYER3:p324
@@ -1022,7 +1011,6 @@ Kdae328471c,unresolved_commander_row,,P329e8184da,,,"name_raw=""DeRussy's"" 1864
 Kdb5a99a440,unresolved_commander_row,,,,,"name_raw=""Russy's"" 1864-05..1865-06 (no person)",DYER3:p1620
 Kdb6376d8b5,unresolved_commander_row,,Pf6ec0e6718,,,name_raw='Hancock' .. (no node),DYER3:p1128
 Kdbb9e35c69,unresolved_commander_row,,,,,"name_raw=""Shields'"" 1862-05..1862-06 (no person)",DYER3:p1487;DYER3:p1488;DYER3:p1641
-Kdbd4f79671,unresolved_commander_row,,Pdd63e2cad1,,,"name_raw=""McDowell's"" 1861-04-29..1861-08 (no node)",DYER3:p849
 Kdc1c6326d9,unresolved_commander_row,,P71568e7482,,,name_raw='Porter' ..1861-08 (no node),DYER3:p1179
 Kdc2b64cd73,unresolved_commander_row,,Pae053dd772,,,name_raw='Sherman' 1861-06..1861-08 (no node),DYER3:p1168
 Kdc4c1ebe86,unresolved_commander_row,,,,,"name_raw=""Thomas'"" .. (no person)",DYER3:p1648
@@ -1117,7 +1105,6 @@ Kf92d9abcf2,unresolved_commander_row,,P94a3cd5909,,,name_raw='Fremont' 1861-07-1
 Kf9588101a8,unresolved_commander_row,,P752f0e944e,,,name_raw='Tyler' ..1861-08 (no node),DYER3:p811;DYER3:p812
 Kf9d7dc9755,unresolved_commander_row,,P080e2aac12,,,name_raw='McCall' ..1862-06 (no node),DYER3:p1577
 Kfa68511c56,unresolved_commander_row,,P39bae819eb,,,name_raw='Mahan' 1863-07..1863-10 (no node),DYER3:p452
-Kfac59e3f9c,unresolved_commander_row,,P3de3156c7d,,,name_raw='Kimball' 1863-07..1863-08 (no node),DYER3:p1429
 Kfaeaf503f3,unresolved_commander_row,,P033cc8fe60,,,name_raw='Averill' .. (no node),DYER3:p1963
 Kfb176b8eac,unresolved_commander_row,,P3aec581891,,,name_raw='Gordon' 1863-09..1864-01 (no node),DYER3:p1951
 Kfb6700f530,unresolved_commander_row,,P6ffabd8ebd,,,name_raw='Emory' ..1862-04 (no node),DYER3:p1581
@@ -1130,7 +1117,6 @@ Kfcc8ca1011,unresolved_commander_row,,P3ec5fde040,,,name_raw='Hatch' ..1862-06 (
 Kfd1efac1bc,unresolved_commander_row,,Pfe261fbbe5,,,"name_raw='Gilbert, James I.' .. (no node)",DYER3:p513
 Kfd3f598d92,unresolved_commander_row,,Pdd63e2cad1,,,name_raw='McDowell' ..1862-04 (no node),DYER3:p1572
 Kfd6d92c177,unresolved_commander_row,,P16da298ef5,,,"name_raw=""Ward's"" 1863-08..1864-01 (no node)",DYER3:p273
-Kfdd3c498fd,unresolved_commander_row,,P7911642e23,,,name_raw='Pierce' .. (no node),DYER3:p1048
 Kfe23a2c5de,unresolved_commander_row,,Pb85986a91f,,,name_raw='Baker' ..1862-03 (no node),DYER3:p1719
 Kfe73fe5e86,unresolved_commander_row,,Paa51b914af,,,name_raw='Casey' ..1862-10 (no node),DYER3:p1001;DYER3:p1627;DYER3:p52;DYER3:p993
 Kfe7f1e961a,unresolved_commander_row,,P9cf44e3db0,,,name_raw='Mansfield' .. (no node),DYER3:p1225;DYER3:p38;DYER3:p39

@@ -45,6 +45,7 @@ E03f4ac19ca,USA,4,17,,21,own_total,1,E03f4ac19ca
 E03f9e33b5b,USA,3,,,3,own_total,1,E03f9e33b5b
 E041572157f,USA,3,10,,13,own_total,1,E041572157f
 E042afe5cdd,USA,1,2,,3,own_total,1,E042afe5cdd
+E042ef7dfc5,USA,255,1272,280,1822,children_sum,8,E137fc34f3d;E1a2d660c9d;E3920517669;E49cbea654d;E6d8177c252;E7b904371e6;E80471e7061;Ed088141b2d
 E044690fcba,USA,1,,,1,own_total,1,E044690fcba
 E047086a91f,USA,,,7,7,own_total,1,E047086a91f
 E04d27031a7,USA,,40,,40,own_total,1,E04d27031a7
@@ -72,7 +73,6 @@ E07509ae5aa,USA,,1,16,17,own_total,1,E07509ae5aa
 E0762b77d2d,USA,5,36,60,101,own_total,1,E0762b77d2d
 E076d783898,USA,10,46,,56,own_total,1,E076d783898
 E0775ebf3b5,USA,189,1033,1104,2326,own_total,1,E0775ebf3b5
-E0776b4468a,USA,39,207,,246,own_total,1,E0776b4468a
 E079e0caa86,USA,8,21,3,32,own_total,1,E079e0caa86
 E07e3b09bde,USA,57,146,36,239,own_total,1,E07e3b09bde
 E07ef41abc8,USA,,2,,2,own_total,1,E07ef41abc8
@@ -290,6 +290,7 @@ E1f4eab240c,USA,1,1,,2,own_total,1,E1f4eab240c
 E1f514bbff2,USA,1,10,8,19,own_total,1,E1f514bbff2
 E1f61623b39,USA,723,3411,337,4471,children_sum,3,E421dbb0542;Ebb408add9b;Ed20b9e4117
 E1f7342cc71,USA,7,14,,21,own_total,1,E1f7342cc71
+E1fa6d8b06b,USA,56,223,186,465,children_sum,1,E80a0bf88c8
 E1fc3081010,USA,3,6,,9,own_total,1,E1fc3081010
 E1fd277cb8e,USA,4,,7,11,own_total,1,E1fd277cb8e
 E1fd35c9117,USA,0,0,7,7,children_sum,1,Ee734126cae
@@ -297,7 +298,6 @@ E1fe706a639,USA,4,7,139,150,own_total,1,E1fe706a639
 E2033cc4ad3,USA,1,5,,6,own_total,1,E2033cc4ad3
 E204a23d99e,USA,1,5,,6,own_total,1,E204a23d99e
 E2076d4073f,USA,,1,,1,own_total,1,E2076d4073f
-E20be1b75ec,USA,28,85,228,341,own_total,1,E20be1b75ec
 E20c292fb5e,USA,,2,,2,own_total,1,E20c292fb5e
 E20de637677,USA,7,2,3,12,own_total,1,E20de637677
 E2116927c66,USA,4,8,,12,own_total,1,E2116927c66
@@ -386,6 +386,7 @@ E2ba954cacb,USA,95,348,4000,4443,own_total,1,E2ba954cacb
 E2bc9dcff2a,USA,2,14,,16,own_total,1,E2bc9dcff2a
 E2c003ec03e,USA,26,144,926,1096,children_sum,3,E1997f5adf5;Ebc09ce9fb6;Ebf5647be93
 E2c179dca78,USA,,,,50,own_total,1,E2c179dca78
+E2c37a76c6a,USA,1,4,,5,own_total,1,E2c37a76c6a
 E2c7924afe2,USA,4,10,32,46,own_total,1,E2c7924afe2
 E2c895967d9,USA,587,3571,1619,5777,children_sum,7,E1a7d8309e3;E4326c11842;E48377f882e;E77e207d7db;Eaca14d02d6;Ec235f3e11e;Ed084c11f41
 E2ca4ace7e9,USA,,2,,2,own_total,1,E2ca4ace7e9
@@ -401,10 +402,10 @@ E2da4f9e43c,USA,,2,,2,own_total,1,E2da4f9e43c
 E2dae545f2c,USA,1,6,,7,own_total,1,E2dae545f2c
 E2db63bb40c,USA,49,274,30,353,own_total,1,E2db63bb40c
 E2dbd90cb16,USA,1,1,,2,own_total,1,E2dbd90cb16
-E2dc42eced0,USA,1,2,,3,own_total,1,E2dc42eced0
 E2de02357cc,USA,9,12,0,21,children_sum,1,Eece303ccad
 E2dec66810c,USA,6,9,50,65,own_total,1,E2dec66810c
 E2e1d2d3347,USA,,,3,3,own_total,1,E2e1d2d3347
+E2e351c5148,USA,0,1,0,1,children_sum,1,E890c31f7f3
 E2e462e50ad,USA,3,10,,13,own_total,1,E2e462e50ad
 E2e4790dc9a,USA,1,1,,2,own_total,1,E2e4790dc9a
 E2e4f9535f3,USA,15,32,2,49,own_total,1,E2e4f9535f3
@@ -738,7 +739,6 @@ E5531f75114,USA,,,2,2,own_total,1,E5531f75114
 E558624c92e,USA,1,7,,8,own_total,1,E558624c92e
 E559702f1c1,USA,,,27,27,own_total,1,E559702f1c1
 E55c17f0cf1,USA,,1,,1,own_total,1,E55c17f0cf1
-E55eca2da7d,USA,49,158,714,921,children_sum,1,Ec12b1ec34c
 E55ef4fdf77,USA,30,185,14,229,children_sum,5,E96f616ef35;Ed5fb90322b;Edeb0f901ee;Ee8916d0a67;Ef497f74bf8
 E55fd72e215,USA,,1,18,19,own_total,1,E55fd72e215
 E5611b995ef,USA,,10,,10,own_total,1,E5611b995ef
@@ -749,7 +749,6 @@ E56ab9b687a,USA,50,131,124,305,own_total,1,E56ab9b687a
 E56aef20e85,USA,,8,27,35,own_total,1,E56aef20e85
 E56be40c6f9,USA,1747,8452,4263,14462,own_total,1,E56be40c6f9
 E56c6e01e4c,USA,,15,,15,own_total,1,E56c6e01e4c
-E56e4aa5991,USA,,4,,4,own_total,1,E56e4aa5991
 E5707bbeaf8,USA,11,71,12,94,own_total,1,E5707bbeaf8
 E57214aa715,USA,1,3,,4,own_total,1,E57214aa715
 E5744e70cd8,USA,3,8,,11,own_total,1,E5744e70cd8
@@ -915,7 +914,6 @@ E6b3de565c7,USA,,1,1,2,own_total,1,E6b3de565c7
 E6b47a031d3,USA,25,129,562,716,own_total,1,E6b47a031d3
 E6b4fcfc01a,USA,12,1,,13,own_total,1,E6b4fcfc01a
 E6b5cbfbbcd,USA,,1,16,17,own_total,1,E6b5cbfbbcd
-E6b5f5645e8,USA,113,418,2,533,own_total,1,E6b5f5645e8
 E6b9c20cccb,USA,2,8,,10,own_total,1,E6b9c20cccb
 E6bec7bc2e6,USA,28,56,100,184,own_total,1,E6bec7bc2e6
 E6beda9579e,USA,,1,16,17,own_total,1,E6beda9579e
@@ -946,7 +944,7 @@ E6e25ea2f6b,USA,,1,,1,own_total,1,E6e25ea2f6b
 E6e2a7b90be,USA,,3,,3,own_total,1,E6e2a7b90be
 E6e45e784ee,USA,,1,,1,own_total,1,E6e45e784ee
 E6e54f5d2dc,USA,15,30,,45,own_total,1,E6e54f5d2dc
-E6e801bc596,USA,236,935,379,1550,children_sum,5,E3746d06cfa;E837e2ea216;E93dd24bd34;E96210b79a6;Eca666646d9
+E6e801bc596,USA,237,939,379,1555,children_sum,6,E2c37a76c6a;E3746d06cfa;E837e2ea216;E93dd24bd34;E96210b79a6;Eca666646d9
 E6e877c78eb,USA,1,1,6,8,own_total,1,E6e877c78eb
 E6e8969e9f1,USA,2,,28,30,own_total,1,E6e8969e9f1
 E6ed8e61d73,USA,,2,,2,own_total,1,E6ed8e61d73
@@ -1004,7 +1002,6 @@ E746b60c602,USA,,,6,6,own_total,1,E746b60c602
 E747e617d88,USA,16,28,,44,own_total,1,E747e617d88
 E7482579164,USA,2,2,5,9,own_total,1,E7482579164
 E74898ce0dc,USA,14,60,31,195,own_total,1,E74898ce0dc
-E74e99a9a39,USA,1,,,1,own_total,1,E74e99a9a39
 E74f41136e0,USA,,10,,10,own_total,1,E74f41136e0
 E750427c9e9,USA,43,269,35,347,children_sum,2,E6f43a9fa88;Eea7b744466
 E75146ad271,USA,20,60,100,180,own_total,1,E75146ad271
@@ -1228,11 +1225,10 @@ E8ef42f43eb,USA,,12,3,15,own_total,1,E8ef42f43eb
 E8efb94e944,USA,1,2,,3,own_total,1,E8efb94e944
 E8f0440c648,USA,7,93,200,300,own_total,1,E8f0440c648
 E8f096ea2c5,USA,4,9,146,159,own_total,1,E8f096ea2c5
-E8f5d165331,USA,432,1914,3191,5600,children_sum,15,E0e967c9152;E1d8384f59c;E297e604cdb;E423a9f67a1;E4846cbfc83;E4a46ed7b86;E4f57135832;E8fba1f4b9c;E94abfd2a4a;Ea9e1b119d6;Ecdd0f447cb;Ecfc9a0fe70;Ed01ddf8798;Eda29ce0bbc;Efe828d5091
+E8f5d165331,USA,432,1907,3191,5593,children_sum,14,E0e967c9152;E1d8384f59c;E297e604cdb;E423a9f67a1;E4846cbfc83;E4a46ed7b86;E4f57135832;E8fba1f4b9c;Ea9e1b119d6;Ecdd0f447cb;Ecfc9a0fe70;Ed01ddf8798;Eda29ce0bbc;Efe828d5091
 E8fa758bfd3,USA,1,,,1,own_total,1,E8fa758bfd3
 E8fba1f4b9c,USA,2,3,,5,own_total,1,E8fba1f4b9c
 E8fbea0689c,USA,2,,,2,own_total,1,E8fbea0689c
-E8fe6e9d2a0,USA,1,,,1,own_total,1,E8fe6e9d2a0
 E901f3a9699,USA,20,38,,58,own_total,1,E901f3a9699
 E902a6f58b3,USA,27,177,2,206,own_total,1,E902a6f58b3
 E905908d4c6,USA,1,7,,8,own_total,1,E905908d4c6
@@ -1271,7 +1267,6 @@ E944b012ae3,USA,27,112,505,644,own_total,1,E944b012ae3
 E9451322559,USA,1,3,,4,own_total,1,E9451322559
 E9467b48b71,USA,1,3,,4,own_total,1,E9467b48b71
 E946993be90,USA,,,,68,own_total,1,E946993be90
-E94abfd2a4a,USA,,7,,7,own_total,1,E94abfd2a4a
 E94bdf5af5a,USA,1,7,10,18,own_total,1,E94bdf5af5a
 E94cf584234,USA,7,28,,35,own_total,1,E94cf584234
 E94e08fe8de,USA,,6,,6,own_total,1,E94e08fe8de
@@ -1474,6 +1469,7 @@ Eaad12e94ce,USA,1,3,,4,own_total,1,Eaad12e94ce
 Eaae681a4dd,USA,140,529,2073,2742,own_total,1,Eaae681a4dd
 Eab3094b474,USA,,2,,2,own_total,1,Eab3094b474
 Eab4f874d44,USA,,,176,176,own_total,1,Eab4f874d44
+Eab51626e0d,USA,,3,,3,own_total,1,Eab51626e0d
 Eab57ad551b,USA,,,5,5,own_total,1,Eab57ad551b
 Eab916356cf,USA,1,3,,4,own_total,1,Eab916356cf
 Eabba4e922c,USA,1,1,18,20,own_total,1,Eabba4e922c
@@ -1508,7 +1504,6 @@ Eaeb40137c7,USA,32,75,35,142,own_total,1,Eaeb40137c7
 Eaf1e31fd37,USA,7,6,4,17,own_total,1,Eaf1e31fd37
 Eaf22672ad3,USA,1,4,,5,own_total,1,Eaf22672ad3
 Eaf290bd229,USA,,,21,21,own_total,1,Eaf290bd229
-Eaf41ab8e67,USA,1,4,,5,own_total,1,Eaf41ab8e67
 Eaf4a260466,USA,,1,,1,own_total,1,Eaf4a260466
 Eaf5070bf52,USA,,6,,6,own_total,1,Eaf5070bf52
 Eaf53746f73,USA,,,,1238,own_total,1,Eaf53746f73
@@ -1734,7 +1729,6 @@ Ec650f4bff7,USA,2,6,3,11,own_total,1,Ec650f4bff7
 Ec66a2ffd5b,USA,,,,20,own_total,1,Ec66a2ffd5b
 Ec671446c83,USA,3,11,,14,own_total,1,Ec671446c83
 Ec69031ec8d,USA,1,1,,2,own_total,1,Ec69031ec8d
-Ec6c9ddd633,USA,95,348,4000,4443,children_sum,1,E2ba954cacb
 Ec6e59c5b6f,USA,,,,1000,own_total,1,Ec6e59c5b6f
 Ec6fe0cca07,USA,1,,,1,own_total,1,Ec6fe0cca07
 Ec793586070,USA,1,,,1,own_total,1,Ec793586070
@@ -1801,6 +1795,7 @@ Ece4fa86d9f,USA,,6,,6,own_total,1,Ece4fa86d9f
 Ece7b8f62ed,USA,,1,3,4,own_total,1,Ece7b8f62ed
 Ece7ea45be8,USA,4,9,,13,own_total,1,Ece7ea45be8
 Ece85b3a2c4,USA,,3,3,6,own_total,1,Ece85b3a2c4
+Eceaea29158,USA,39,207,,246,own_total,1,Eceaea29158
 Eceb7410c1c,USA,2,2,,4,own_total,1,Eceb7410c1c
 Ecec62832e8,USA,,2,,2,own_total,1,Ecec62832e8
 Eced709a143,USA,2,10,,12,own_total,1,Eced709a143
@@ -1950,7 +1945,7 @@ Edfdce64fba,USA,2,16,,18,own_total,1,Edfdce64fba
 Ee008a1fe28,USA,1,2,,3,own_total,1,Ee008a1fe28
 Ee037cf4f00,USA,,1,,1,own_total,1,Ee037cf4f00
 Ee04f5e1fd3,USA,1,,450,451,own_total,1,Ee04f5e1fd3
-Ee0724d7cd2,USA,2716,11907,13777,28400,children_sum,18,E0f98c29c03;E1bee53dffb;E42556078ac;E4ce5d125bd;E5a8fb5e7b2;E5f582efd92;E6b5f5645e8;E6efa55a65e;E80c50c9e38;E86a0013c0c;E907fc6bd03;Ea0527a169c;Ec085998a14;Ec2e4c7bed8;Ed517e0ccde;Edde5c9ba97;Ee3e51eaa62;Ee860216852
+Ee0724d7cd2,USA,2603,11489,13775,27867,children_sum,17,E0f98c29c03;E1bee53dffb;E42556078ac;E4ce5d125bd;E5a8fb5e7b2;E5f582efd92;E6efa55a65e;E80c50c9e38;E86a0013c0c;E907fc6bd03;Ea0527a169c;Ec085998a14;Ec2e4c7bed8;Ed517e0ccde;Edde5c9ba97;Ee3e51eaa62;Ee860216852
 Ee07de47d80,USA,42,232,1,275,own_total,1,Ee07de47d80
 Ee08ed49179,USA,19,47,8,74,own_total,1,Ee08ed49179
 Ee093072357,USA,0,0,200,230,children_sum,1,E0210b0c975
@@ -1958,7 +1953,6 @@ Ee0c8ce95f1,USA,2,3,0,5,children_sum,1,E1387c31131
 Ee0ce4dd079,USA,,3,,3,own_total,1,Ee0ce4dd079
 Ee0f3e59af2,USA,210,1513,1130,2853,own_total,1,Ee0f3e59af2
 Ee10139711b,USA,2,5,,7,own_total,1,Ee10139711b
-Ee122baafd5,USA,255,1272,280,1822,children_sum,8,E137fc34f3d;E1a2d660c9d;E3920517669;E49cbea654d;E6d8177c252;E7b904371e6;E80471e7061;Ed088141b2d
 Ee126e0103a,USA,,3,,3,own_total,1,Ee126e0103a
 Ee12f211c40,USA,,,,200,own_total,1,Ee12f211c40
 Ee12ffc46c3,USA,2,18,,20,own_total,1,Ee12ffc46c3
@@ -2040,7 +2034,7 @@ Eea7b744466,USA,,2,,2,own_total,1,Eea7b744466
 Eeab6618b8f,USA,,8,5,13,own_total,1,Eeab6618b8f
 Eeabe857e23,USA,894,3107,2836,6837,own_total,1,Eeabe857e23
 Eead97840d8,USA,,2,,2,own_total,1,Eead97840d8
-Eeaf62e2d61,USA,1519,7061,706,9284,children_sum,27,E0b426b66a0;E10a2b84040;E113bd4eaeb;E224d71bb9a;E23234b2295;E2e57e18b23;E3a3aacdca4;E5452c731f1;E576e6570e2;E686c9471b7;E6c5ea67037;E754e0db0a9;E7f82cbf60a;E91ddd6b899;E9b1e4fd00f;Ea6009761a5;Ea8ec118e90;Eb443e1abdc;Eb683ae730e;Eb8eee84c1a;Ebeaa5c1564;Ec612716749;Ec9b5282820;Ef1450fa0d3;Ef469188826;Ef8dafd1a08;Efbef033bb1
+Eeaf62e2d61,USA,1519,7059,706,9284,children_sum,26,E0b426b66a0;E10a2b84040;E113bd4eaeb;E224d71bb9a;E23234b2295;E2e57e18b23;E3a3aacdca4;E5452c731f1;E576e6570e2;E686c9471b7;E6c5ea67037;E754e0db0a9;E7f82cbf60a;E91ddd6b899;E9b1e4fd00f;Ea6009761a5;Ea8ec118e90;Eb443e1abdc;Eb683ae730e;Eb8eee84c1a;Ebeaa5c1564;Ec612716749;Ec9b5282820;Ef1450fa0d3;Ef469188826;Ef8dafd1a08
 Eeb1ecb3697,USA,,1,,1,own_total,1,Eeb1ecb3697
 Eeb2fc50ea5,USA,1,3,51,55,own_total,1,Eeb2fc50ea5
 Eeb9152909d,USA,,3,3,6,own_total,1,Eeb9152909d
@@ -2171,7 +2165,6 @@ Efbac0a9d92,USA,,,,300,own_total,1,Efbac0a9d92
 Efbad91246b,USA,5,5,,10,own_total,1,Efbad91246b
 Efbca73b5e6,USA,504,1881,1413,3798,own_total,1,Efbca73b5e6
 Efbe556f665,USA,1,,,1,own_total,1,Efbe556f665
-Efbef033bb1,USA,,2,,,own_total,1,Efbef033bb1
 Efc07238cab,USA,1,1,,2,own_total,1,Efc07238cab
 Efc42ab5b52,USA,,,,100,own_total,1,Efc42ab5b52
 Efc4877ae69,USA,,22,,,own_total,1,Efc4877ae69

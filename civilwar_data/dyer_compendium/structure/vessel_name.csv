@@ -38,7 +38,7 @@ V189d80fa8e,Peosta,,,canonical,DYER2:p531
 V18a978423b,Freeborn,,,canonical,OR_S1V1:p15
 V19a4107ed1,Black Hawk,,,canonical,DYER2:p567
 V1b036d308b,Mist,,,canonical,DYER2:p610
-V1bc8bd936c,U.S.S. General Bragg,,,canonical,DYER3:p272
+V1bc8bd936c,General Bragg,,,canonical,DYER3:p272
 V1bce383eb3,Sangamon,,,canonical,DYER2:p992
 V1ebd4befd6,Vidette,,,canonical,DYER2:p737
 V1ebed7712c,USS Mohawk,,,canonical,OR_S1V1:p305
@@ -48,7 +48,7 @@ V1fe0539178,USS Wyandotte,,,canonical,OR_S1V1:p364
 V202e41c698,steam-flat,,,canonical,OR_S1V1:p299
 V22222e9b3d,General Jessup,,,canonical,DYER2:p1008
 V22b374d210,James Adger,,,canonical,OR_S1V1:p99
-V23e90f0ce3,CSS Alabama,,,canonical,DYER2:p1147
+V23e90f0ce3,Alabama,,,canonical,DYER2:p1147
 V2433840df7,Passaic,,,canonical,DYER2:p453
 V245ce4c4e8,George Washington,,,canonical,DYER2:p768
 V24be99e316,Itasca,,,canonical,DYER2:p360
@@ -260,7 +260,7 @@ Va60fc131ef,Lexington,,,canonical,DYER2:p352
 Va6b4f1d6b5,Diana,,,canonical,DYER2:p554
 Va70455fe7c,Richmond,,,canonical,DYER2:p360
 Va838d90bf0,Naugatuck,,,canonical,DYER2:p950
-Va874185b7e,Star of the South (transport),,,canonical,DYER3:p1180
+Va874185b7e,Star of the South,,,canonical,DYER3:p1180
 Va8e82fef4e,A. W. Baker,,,canonical,DYER2:p628
 Va9cdc0b5f6,Warner,,,canonical,DYER2:p572
 Vaa093842fb,Yankee,,,canonical,OR_S1V1:p15
@@ -335,7 +335,7 @@ Vd49d816ca5,Fulton,,,canonical,DYER3:p647
 Vd6a5c1a087,Marblehead,,,canonical,DYER2:p770
 Vd6e5a0bfc2,Granite City,,,canonical,DYER2:p572
 Vd6f0e90f18,Stone River,,,canonical,DYER3:p339
-Vd75d7ed36d,"Steamer ""Suwahnee",,,canonical,DYER3:p2050
+Vd75d7ed36d,Suwahnee,,,canonical,DYER3:p2050
 Vd85d454fa5,Eclipse,,,canonical,DYER3:p338
 Vd9ac7e698d,Arkansas,,,canonical,OR_S1V1:p714
 Vdae3013de6,Cayuga,,,canonical,DYER2:p882
@@ -343,7 +343,6 @@ Vdb241c42e3,Undine,,,canonical,DYER2:p533
 Vdc4485116e,John Warner,,,canonical,DYER2:p700
 Vdc78f2cb02,Guerrilla,,,canonical,DYER3:p765
 Vdca9218bb1,Cimarron,,,canonical,DYER2:p767
-Vddb710167e,Marmosa,,,canonical,DYER2:p627
 Vddf648c89c,USS Powhatan,,,canonical,OR_S1V1:p15
 Vdeabb010be,Adriatic,,,canonical,OR_S1V1:p402
 Vdecc1593b8,Arizona,,,canonical,OR_S1V1:p583
@@ -363,9 +362,8 @@ Ve59a048804,Kate Dale,,,canonical,DYER3:p715
 Ve684a864a0,New Ironsides,,,canonical,DYER2:p768
 Ve6a052e476,South Carolina guard-boat flotilla (generic),,,canonical,OR_S1V1:p7
 Ve6f4a01e79,Commodore Morris,,,canonical,DYER2:p1008
-Ve7650fd359,Morris,,,canonical,DYER2:p978
 Ve79916a5bc,South Carolina (steamer),,,canonical,OR_S1V1:p465
-Ve7b7250ad0,USS Kearsarge,,,canonical,DYER2:p1147
+Ve7b7250ad0,Kearsarge,,,canonical,DYER2:p1147
 Ve8b1bbe4e4,"Unnamed blockade runner (Fort Morgan, Oct. 12, 1863)",,,canonical,DYER2:p353
 Ve99d490a60,North Star,,,canonical,DYER3:p760
 Ve9c35e2f2f,New London,,,canonical,DYER2:p572
@@ -382,7 +380,7 @@ Vf09fbfc98c,Albemarle,,,canonical,DYER2:p270
 Vf15977ac4a,Darlington,,,canonical,DYER3:p1198
 Vf1c15f9a4d,Daylight,,,canonical,DYER2:p739
 Vf2674bf7c2,Southwester,,,canonical,OR_S1V1:p700
-Vf2fe5e1286,U.S.S. Rattler,,,canonical,DYER3:p272
+Vf2fe5e1286,Rattler,,,canonical,DYER3:p272
 Vf379d7fd83,Shetucket,,,canonical,DYER3:p761
 Vf465d35f5d,Illinois,,,canonical,DYER3:p765
 Vf48ca802fe,Pensacola floating battery,,,canonical,OR_S1V1:p470

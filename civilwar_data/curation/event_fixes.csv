@@ -287,7 +287,7 @@ Ef08c33e310,date_start,1864-09-25,"date_raw Sept. 25-Oct. 31, 1864"
 Ef08c33e310,date_end,1864-10-31,same
 E68bd12d40e,name,"Bombardment of Fort Wagner, S.C.",doubled type prefix + double state
 E523be3fe7b,name,"Bombardment of Legare's Point, S.C.",doubled type prefix + double state
-E9746814863,name,"Bombardment of Fort Sumpter, S.C.",doubled type prefix
+E9746814863,name,"Bombardment of Fort Sumter, S.C.",Sumpter is Dyer's misspelling; rule R4 normalizes it but the earlier curated name froze it
 Eeb16bfdc28,name,"Skirmish at Camden Court House, N.C.",stray comma + double state
 Efd4fb63645,name,"Expedition to Tupelo, Miss.","source: Exp. to Tupelo, Miss."
 E005a7602c5,name,"Expedition to Indiantown, N.C.",wrong second state
@@ -3375,7 +3375,7 @@ Eea52653482,state,MS,"Raymond Road, Edwards Ferry, Champion's Hill, Baker's Cree
 E6fc8ee46bd,state,MS,"Big Black River Bridge Feb 3 1864 (4th Iowa Cav, Meridian campaign, DYER3 p471) is in Mississippi"
 E0d087a6876,state,MS,"Louisville Road near Clinton and Brownsville Oct 18 1863 (4th Iowa Cav, Canton expedition, DYER3 p471) is in Mississippi"
 E2d0dacd162,state,MS,"Tallahatta Feb 13 1864 (4th Iowa Cav, Meridian campaign, DYER3 p472) is in Mississippi"
-Efe45bd9921,state,GA,"Kenesaw Mountain July 1 1864 (8th Mich Cav, DYER3 p790) is in Georgia"
+Efe45bd9921,state,GA,8th Michigan Cav 'Atlanta Campaign June 28-September 8. Kenesaw Mountain July 1' (DYER3 p790): Kenesaw Mountain is in Ga.
 E355abee090,state,GA,"Sweetwater July 3 1864 (8th Mich Cav, Atlanta campaign, DYER3 p790) is Sweetwater Creek, Ga."
 E4bb28a4cb7,state,GA,"Eatonton Aug 1 1864 (8th Mich Cav, Stoneman's raid, DYER3 p790) is in Georgia"
 Edc0b07af73,state,GA,Sweetwater and Noyes Creek near Powder Springs Oct 1-3 1864 (Atlanta area) are in Georgia
@@ -3516,3 +3516,233 @@ E20be1b75ec,union_killed,,"union figures 28/85/228/341 are the Meridian expediti
 E20be1b75ec,union_wounded,,"union figures 28/85/228/341 are the Meridian expedition's (DYER2:p645-646, loss row fcb4a0ae3531, relinked to Eec6924b559 by loss_fixes_loss2); the Grand Gulf entry has no loss line"
 E20be1b75ec,union_captured_missing,,"union figures 28/85/228/341 are the Meridian expedition's (DYER2:p645-646, loss row fcb4a0ae3531, relinked to Eec6924b559 by loss_fixes_loss2); the Grand Gulf entry has no loss line"
 E20be1b75ec,union_aggregate,,"union figures 28/85/228/341 are the Meridian expedition's (DYER2:p645-646, loss row fcb4a0ae3531, relinked to Eec6924b559 by loss_fixes_loss2); the Grand Gulf entry has no loss line"
+E7a6989e61d,name,"Skirmish at Utica, Mo.","3rd Iowa Infantry 'March into Missouri July 1-12, 1861. Skirmish at Utica July 3' (DYER3:p483); this is Utica, Mo., not Miss."
+E7a6989e61d,state,MO,Utica is in Missouri (DYER3:p483)
+E7a6989e61d,event_type,skirmish,text says 'Skirmish at Utica' (DYER3:p483)
+Ef16f53ba8c,name,"Expedition to Sutton, W. Va.",OCR 'Button' for Sutton: 17th Ohio 'Expedition to Button July 15-20. Duty at Button till August 3' after concentrating at Buckhannon (DYER3:p1421)
+Ef16f53ba8c,state,WV,Sutton is in W. Va. (DYER3:p1421)
+E8f48921cd8,name,"Skirmish at Seneca Mills, Md.","OCR 'Reneca' for Seneca Mills (DYER3:p1182; the variant already reads Seneca Mills, Md.)"
+E8f48921cd8,event_type,skirmish,a Part III battle-list entry
+E7ca7a69055,name,"Action at Clapp's Ford, Mo.",a Missouri Home Guard unit serving in Marion and nearby counties: 'Action at Clapp's Ford August 14' (DYER3:p974)
+E7ca7a69055,state,MO,DYER3:p974 (northeast Missouri counties)
+E6fce3f5564,name,"Skirmish at Silver Creek, Mo.","the unit was 'Operating against Bushwhackers of Price's Army, December 14-28. Silver Creek December 25. Capture of Columbia December 26' around Centralia, Mo. (DYER3:p234); not Georgia"
+E6fce3f5564,state,MO,DYER3:p234
+E6fce3f5564,event_type,skirmish,a Part III battle-list entry
+E7084aff14a,state,WV,"Martinsburg is in W. Va. (DYER3:p1166, p1180)"
+E7084aff14a,name,"Skirmish near Martinsburg, W. Va.",the state suffix should be W. Va.
+E49375d524c,state,WV,Martinsburg is in W. Va. (DYER3:p1173)
+E49375d524c,name,"Occupation of Martinsburg, W. Va.",the state suffix should be W. Va.
+E79bb478d63,name,"Reconnaissance to Hunter's Mills, Va.","the name had a detachment prefix ('Companies A, B, D, F and G on ...', DYER3:p1639); the detachment belongs on the service row"
+E55455fba12,state,VA,"Reconnaissance to Vienna, Va. (DYER3:p1826)"
+E682479f33c,state,WV,"Bath, Alpine Station and Slane's (Stone's) Cross Roads, Jan. 4, 1862 are in Morgan Co., W. Va. (DYER3:p661)"
+E25c68e7f06,state,MO,"an 11th Iowa unit at Jefferson City, Mo.: 'Expedition to Booneville December 8, 1861' (DYER3:p495)"
+E4db9e83c9f,state,MO,"'Expedition to Providence and Booneboro December 14' from Jefferson City, Mo. (DYER3:p495)"
+Eeeaddb0e98,state,MO,"Occupation of Lebanon Jan. 26, 1862, during Curtis' advance (DYER3:p863); Lebanon, Mo."
+Ef2335a8316,date_start,1861-12,"22nd Ky. 'Operations in Eastern Kentucky till March, 1862', then Garfield's campaign Dec 23 1861 (DYER3:p599)"
+Ef2335a8316,date_end,1862-03,"date_raw 'March, 1862'; stored end 1864-09 is wrong (DYER3:p599)"
+Ef2335a8316,state,KY,Eastern Kentucky
+E1fbc729504,date_start,1862-05-06,'Battle of Williamsburg May 5. Occupation of Williamsburg till May 24' 1862 (DYER3:p990)
+E4bc8bfe2ae,date_start,1861-07,"militia company mustered July 14 1861, out Oct 23 1861; skirmishes at Falls Church, Vienna, Lewinsville in that window (DYER3:p1091)"
+E4bc8bfe2ae,date_end,1861-10,see date_start
+E1916553142,date_start,1862-04-18,"after 'Movement to Winchester April 5-18', 'Operations in the Shenandoah Valley till June' (DYER3:p1204, p1208)"
+E1916553142,date_end,1862-06-17,'to June 17' (DYER3:p1117); stored 1862-08 is wrong
+E5c3f4d568f,date_start,1864-01,between Jan 4 and Berryville Ford Jan 22 1864 (DYER3:p1087)
+Eea48e5b046,date_start,1862-09,"during and after Antietam, before Rappahannock Campaign Nov 1862 (DYER3:p1152)"
+Eea48e5b046,date_end,1862-10,see date_start
+Ed9366b25a1,date_start,1862-10,"2nd Ohio Cav.: after Occupation of Newtonia Oct 4, before ordered to Columbus Dec 1862 (DYER3:p1339); misordered into 1864"
+Ed9366b25a1,date_end,1862-12,see date_start
+Ed9366b25a1,state,MO;AR,"Carthage, Cow Skin Prairie (Mo.), Maysville, White River (Ark.)"
+E0780b842a4,date_start,1862-10,"3rd Ohio Cav.: after Lexington Oct 17-18, before Nashville/Dec 26 1862 (DYER3:p1341); misordered into 1864"
+E21560bab74,date_start,1864-09,between Campbellsville Sept 5 and Pulaski Sept 26-27 1864 (DYER3:p1370)
+Ec6e469fcd0,date_start,1864-07-24,1st Ohio Battery: after Battle of Winchester (Kernstown) July 24 1864 (DYER3:p1376)
+Ec6e469fcd0,campaign_id,valley-ops-1864,"retreat after 2nd Kernstown July 1864, not Gettysburg 1863 (DYER3:p1376)"
+E7bd953c3f6,date_start,1861-07-21,"after Battle of Bull Run July 21, mustered out Aug 2 1861 (DYER3:p1398)"
+E7bd953c3f6,date_end,1861-07-22,see date_start
+E06891d0ad8,date_start,1864-06,"162nd Ohio cos. moved to Covington June 11 1864, duty there till September (DYER3:p1557)"
+Eef2a253cf5,date_start,1862-06,"after Port Republic June 9 1862, 'Scouting on the Rappahannock till August' (DYER3:p1763)"
+E7bc00d5837,date_start,1863-09-07,siege of Sumter/Charleston from Morris Island began after capture of Wagner Sept 7 1863; date_raw only gives the end; merged E81c296309b gives Sept 7 1863
+E0242fed073,date_start,1862-06,2nd Tenn. Cav. 'Operations about Cumberland Gap till September 1862' (DYER3:p1790); Gap occupied June 18 1862
+Efb340d4e51,date_start,1862-10,after the retreat to Greenupsburg Sept 17-Oct 3 1862 (DYER3:p1814)
+Ebfda2cbb26,date_start,1864-06,"28th USCT, between June 21 and July 1864 siege (DYER3:p2052): escort of Sheridan's return from Trevilian"
+Ebfda2cbb26,date_end,1864-06,see date_start
+Eb48d665424,date_start,1864-05,87th Ill. Marine Brigade service at Morganza May-Sept 1864 (DYER3:p255)
+Eb48d665424,date_end,1864-09,see date_start
+E6047b9f0da,event_type,operations,"index 'Charleston Harbor -- Op'ns Dec. 20, 1860-Apr. 14, 1861' (DYER2:p104) is an operations span, not a bombardment"
+E6047b9f0da,event_class,operation,see event_type
+E7860c0c8d3,event_type,scout,"'Scouting and skirmishing in Missouri and Arkansas February to June 1862' is a 4-month scouting duty line (DYER3:p311), not one combat"
+E7860c0c8d3,event_class,operation,see event_type
+E2f3e1397f7,campaign_id,,Gloucester Peninsula ops Aug 20 1862-June 4 1863 (DYER2:p161) are not part of Pope's campaign
+E1c5be55306,date_end,1863-10-09,"item joins two expeditions: 'Matthews County October 4-9, 1863, and to Gloucester Court House December 11-15' (DYER3:p1618); the Gloucester part is E5bba7951ad"
+E1c5be55306,name,"Expedition from Yorktown to Matthews County, Va.",4th USCT wording (DYER3:p2039); Gloucester C.H. part already exists as E5bba7951ad
+Ec6c9ddd633,date_end,1863-01-01,"date_raw 'December 28, 1862, to January 1, 1863' (DYER3:p1535); end 1863-06 is wrong"
+Ee411d108c4,date_end,1863-02-12,"'Occupation of Franklin, Tenn., February 12' (DYER3:p1523); 'till June' is the next duty row"
+E88d3490355,date_end,1863-05-28,'Scouts toward Hernando May 27-28 (Detachment)' (DYER3:p863); Aug 6 comes from a fused 'return to Cape Girardeau August 1-6'
+E48c45d6080,date_start,1864-01,"45th Ohio 'Operations about Dandridge [text lost]' between Blain's Cross Roads Dec 16-19 1863 and Mt. Sterling, Ky. (DYER3:p1460); the 'April 6' end belongs to the dismounting at Mt. Sterling"
+E48c45d6080,date_end,1864-01,see date_start
+Ebf5647be93,name,"Skirmish at Battle Creek, Tenn.","'Battle Creek' is the place; index DYER2 'Battle Creek, Tenn. -- Skir June 21, 1862'; Part II 'Skirmish, Battle Creek'"
+Ebf5647be93,event_type,skirmish,Dyer calls it a skirmish (index and Part II variants); 'battle' came from the place name
+Efc42ab5b52,name,"Skirmish at Mussel Fork, Mo.","DYER2:p674 'Skirmish, Mussel Fork, Chariton River'; index DYER2:p237 'Muscle Fork, Mo.'; Muscle Shoals is in Alabama"
+E2e351c5148,state,MO,"DYER3:p1339 'Expedition to Diamond Grove, Kan., April 15-May 7' from Fort Scott; Diamond Grove is in Jasper/Newton Co., Mo. (Skirmish at Diamond Grove, Mo., Apr 14 1862)"
+E2e351c5148,name,"Expedition to Diamond Grove, Mo.",Diamond Grove is in Missouri; see state fix
+E1eb3dc16a3,state,MD,"DYER3:p1576 'Battle of Antietam, Md., September 16-17. Sharpsburg September 19. Shepherdstown Ford September 19' - Sharpsburg, Md."
+E1eb3dc16a3,name,"Skirmish at Sharpsburg, Md.",blank-state bare place name; Part III variant 'Skirmish at Sharpsburg'
+E04402f5a80,state,KY,"DYER3:p425 'Duty ... along the Louisville & Nashville Railroad ... Skirmishes at Russellsville and Glasgow September 30' - Russellville and Glasgow, Ky."
+Ead6d07980e,name,Skirmish at Spring Creek,"DYER3:p1588 'Spring Creek May 14 (3rd Battalion)' - '(3rd Battalion)' is a unit note, not part of the name"
+Eca666646d9,event_class,combat,Battle of Prairie Grove is a battle (event_classes.csv already says combat/battle); master shows class 'campaign'
+Ef71c531b75,event_type,action,"name and class are 'Action at Pocotaligo Bridge' / combat (event_fixes round: Union loss 340), but event_type still 'expedition'"
+E1a83627230,date_end,1863-03-07,"date_raw 'Mch. 6-7'; Part II 'March 6-7 Skirmishes, Christiana and Middleton' (DYER2:p780)"
+E88c5e638c9,date_end,1862-12-30,"date_raw 'December 28-80, 1862' = Dec 28-30 (DYER3:p1469)"
+E88c5e638c9,event_type,garrison,"escort of ammunition trains to Stone's River, not a skirmish; same treatment as E64425bace3 'Escort trains to Murfreesboro'"
+E88c5e638c9,event_class,movement,"escort duty, not combat (DYER3:p1469)"
+Ee2a5984640,event_class,movement,"escort duty, not combat (DYER3:p252)"
+Ed483e3d456,name,"Movement to Cape Girardeau, Mo.",DYER3:p946-947: 'Moved to St. Genevieve and to Cape Girardeau March 8-12'; 'Girardeau' is the page-break fragment of Cape Girardeau
+Ed483e3d456,state,MO,Cape Girardeau is in Missouri (DYER3:p946-947)
+Ed483e3d456,event_type,movement,a move of the regiment (DYER3:p946-947); no fight
+Ed483e3d456,event_class,movement,a move of the regiment (DYER3:p946-947); no fight
+E8f8782a9bc,name,"Action at Arcadia, Fla.","DYER3:p650: regiment on duty at Pensacola, 'Action at Fifteen Mile House, Fla., February 25, 1863, and at Arcadia March 6'"
+E8f8782a9bc,state,FL,Arcadia near Pensacola (DYER3:p650)
+E4301b62071,drop,1,"not an event: 'Near Aquia Creek, Va., December 19 to January 20, 1863' is a duty station between moves (DYER3:p249); no skirmish"
+E6be6a53ca8,name,"Burnside's Second Campaign (""Mud March""), Va.","name garbled ('Campaign at Mud March, The, Va.'); Part II 'Jan. 20-24 Campaign, ""Mud March""', Part III 'Burnside's 2nd Campaign, ""Mud March,"" January 20-24, 1863'"
+E09d6af032a,name,"Movement to New Orleans and Baton Rouge, La.","name is a raw text fragment 'To New Orleans February 23, thence to Baton Rouge' (DYER3:p1881)"
+E7422982c09,state,GA,Sapelo River is on the Georgia coast (DYER3:p1198; part of the Nov 3-10 1862 Beaufort expedition to the Georgia/Florida coast)
+E28a700cb4f,name,"Capture of Union City, Tenn.","event_type capture but name lacks the type word; index 'Union City, Tenn. -- Cap. of Dec. 21, 1862'"
+Ef49baadeaf,name,"Skirmish at Insane Asylum Corners, Tenn.","lower-case/missing 'at': index 'Skirmish, Insane Asylum Corners, Tenn.' (DYER2:p790)"
+E0f8d5a1d8e,name,"Skirmish at Chapel Hill, Tenn.","stray comma 'Chapel, Hill'"
+Ef185cecb8d,name,"Action at Parker's Cross Roads, Tenn.","name is a run-on of a separate expedition: DYER3:p136 'Expedition from Fort Donelson, Tenn., to Clarksville, Tenn., Action at Parker's Cross Road March 8'; the date belongs to the action"
+Edc0cd46f31,state,VA,"1st N.Y. Cavalry 'Snicker's Ferry April 13. Berry's Ferry and Front Royal April 13. Paris April 14' (DYER3:p1049): Paris, Va., not Ky."
+Edc0cd46f31,name,"Paris, Va.",state suffix (DYER3:p1049)
+E67f057284c,state,VA,"1st N.Y. Cavalry 'Upperville May 28. Berryville June 5. Piedmont June 8. Goose Creek June 9' (DYER3:p1049): Piedmont, Va."
+E67f057284c,name,"Piedmont, Va.",state suffix (DYER3:p1049)
+E941ce90089,state,WV,"1st N.Y. Cavalry 'near Winchester August 14. Smithfield August 21. Berryville August 22' (DYER3:p1049): Smithfield, Jefferson Co., W. Va."
+E941ce90089,name,"Smithfield, W. Va.",state suffix (DYER3:p1049)
+Ee3c6f44f32,state,WV,"1st Md. Potomac Home Brigade, stationed at Harper's Ferry (DYER3:p664): Smithfield, Jefferson Co., W. Va."
+Ee3c6f44f32,name,"Smithfield, W. Va.",state suffix (DYER3:p664)
+Ed31caa4c1c,state,WV,1st N.Y. Cavalry 'Shepherdstown July 17 and 23. Martinsburg July 23' (DYER3:p1049)
+Ed31caa4c1c,name,"Shepherdstown, W. Va.",state suffix (DYER3:p1049)
+E298bad08fc,state,OK,"Honey Springs is in the Creek Nation, Ind. T. (battle of Honey Springs/Elk Creek, July 17); 3rd Kan. Battery (DYER3:p542)"
+E298bad08fc,name,"Honey Springs, Ind. T.",wrong Kan. suffix
+E68b3913c31,state,OK,"3rd Wis. Cavalry 'Honey Springs July 17 and August 22' (DYER3:p1879); July 17 is the battle of Honey Springs (Elk Creek), Ind. T.; Aug 22 is Blunt's advance on Perryville, C.N."
+E68b3913c31,name,"Skirmish at Honey Springs, Ind. T.",wrong Kan. suffix
+E9920770c80,state,MS,"Madison Station is on the Mississippi Central R.R. north of Jackson, Miss. (IX Corps, July 18-22; DYER3:p821)"
+E9920770c80,name,"Destruction of Mississippi Central Railroad at Madison Station, Miss.",state suffix
+E552b20d714,state,GA,"54th Mass. 'Expedition up Altamaha River June 10-11' (DYER3:p768): the Darien, Ga., raid"
+E552b20d714,name,"Expedition up Altamaha River, Ga.",state suffix
+E20cfab439b,state,GA,"Darien is in Georgia (cf. 'Affair at Darien, Ga.' June 11, DYER2:p453); Battery C 3rd R.I. H.A. (DYER3:p1768)"
+E20cfab439b,name,"Expedition to Darien, Ga.",wrong S.C. suffix
+E699619b87d,state,OH,"23rd Ohio 'Little Hocking River July 19' (DYER3:p1430), Morgan's raid, Washington Co., Ohio"
+E699619b87d,name,"Little Hocking River, Ohio",state suffix
+Ed26a68fa7e,state,WV,"'Operations against Jones and Imboden May 1-26' (1st, 4th, 7th, 8th Md., DYER3:p671-683) = the Jones-Imboden raid into W. Va."
+E78abb22253,state,KY,Battery M 2nd Ill. 'Expedition up Big Sandy Valley to Beaver Creek' (DYER3:p139): eastern Kentucky
+Ea73d30d603,state,MO,"'Operating against guerrillas in Northwest Missouri' (25th Mo., DYER3:p948)"
+Ed9f688d0b8,state,KY,"'Pursuit of Morgan in Kentucky April, 1863' (15th Ind. Battery, DYER3:p343)"
+E98d4eb0c16,state,MS,"131st Ill. 'Near Island No. 82, Mississippi River, May 11' (DYER3:p303)"
+Eef52a1ae87,state,AR,"3rd Indian Home Guard 'Near Maysville May 8' (DYER3:p2089): Maysville, Benton Co., Ark., on the Ind. T. line"
+Effe15595eb,name,"Forced march to relief of Beverly, W. Va.","OCR fused 'Scout to Leesburg [..] forced march to relief of Beverly July 2-3' (14th Pa. Cav, DYER3:p1594)"
+Effe15595eb,state,WV,Beverly is in W. Va. (DYER3:p1594)
+E336f9b3c81,name,"Scouting in the vicinity of Glasgow, Ky.","truncated 'till' (5th Ind. Cav., 'till June 22', DYER3:p321)"
+Ea2802363aa,name,"Scouting in the Shenandoah Valley, Va.","truncated 'till June 18' in name (Loudoun Rangers, DYER3:p1840)"
+Ed895bae5b5,name,"Expedition to Bayou Teche, La.","name holds a sentence fragment 'with bridge 300 feet long, which was placed across Bayou Teche' (42nd Mass., DYER3:p761)"
+Eb4ef2b8748,name,"Bridging of Bayou Pierrie, Miss.","name is a sentence: 'Took advance of Logan's 3rd Division ... and built bridge over Bayou Pierrie May 2-3' (Patterson's Engineers, DYER3:p575)"
+Ecb66461176,name,"March to join Army of the Potomac at Frederick, Md.","movement mislabelled 'Skirmish at Join Army...' (106th N.Y., DYER3:p1266)"
+E8b4f7e36db,name,March from Fairfax Court House to join Army of the Potomac,name is a sentence fragment 'Left Fairfax C. H. with Stahel's Division to join Army of the ...' (DYER3)
+Ebb02bc0e92,name,"Skirmish at Fort Gibson, Ind. T.",OCR capitalisation 'GibSon' (DYER2:p1136)
+E99892dc9ae,name,"Skirmish at Lambert's Run, W. Va.",missing s in Lambert' (DYER2:p1106 / variant 'Lambert's Run')
+Ebd253855b2,name,"Action at Middleburg, Va.",event_type already curated as action (index 'Action June 19'); name still says Skirmish
+E29da100f0d,name,"Action at Woodbury, Tenn.","102nd Ill. 'Action at Woodbury April 27, 1863' (DYER3:p273); state suffix missing"
+E9659be5782,name,"Capture of Battery C, Kentucky Light Artillery, at Lebanon, Ky.",name carries a parenthetical and a doubled state suffix (DYER1:p359)
+E4c24a78c77,name,"Streight's Raid from Tuscumbia toward Rome, Ga.","Part II 'Raid from Tuscumbia toward Rome, Ga. (Streight's)' Apr 26-May 3 (DYER2); now the hub of all Streight's raid rows"
+E4c24a78c77,event_type,raid,"Part II calls it 'Raid, Streight's' / 'Raid from Tuscumbia' (DYER2)"
+Ec8077be398,date_end,1863-05-28,absorbs 1st Mo. Cav 'Scouts toward Hernando May 27-28' (DYER3:p863)
+E5c7dedd648,state,TX,"'Expedition to Brazos Santiago, Texas, October 27-December 2. Expedition to Brownsville November 4-9. Occupation of Brownsville November 6' (DYER3 p897): Brownsville, Tex., not Ark."
+E5c7dedd648,name,"Expedition to Brownsville, Tex.",same evidence (DYER3 p897)
+E33d7537054,name,"Skirmish at Brazos Santiago, Tex.","'Brazos Santiago, November 4' (DYER3 p505) is one place name, not 'Brazos, Santiago'"
+E0d087a6876,name,"Skirmish at Louisville Road, near Clinton and Brownsville, Miss.",state is MS (curated); name suffix says Tenn. (4th Iowa Cav Canton expedition DYER3 p471)
+Ef351661702,state,WV,"1st Md PHB Cav DYER3 p664: 'Loudoun Valley and Summit Point October 7. Charleston October 7 (Co. B)' - Charlestown, W. Va., next to Summit Point"
+Ef351661702,name,"Skirmish at Charlestown, W. Va.",same evidence (DYER3 p664)
+Ed00d2c77fb,state,TN,"1st Tenn Cav DYER3 p1788 'Shelbyville and Farmington October 4' (Wheeler's raid, middle Tenn.)"
+E52c4395c96,state,GA,"Davis Cross Roads / Dug Gap Mountain is in Georgia (88th Ind DYER3 p441; cf. E87546d9711 'Davis Cross Roads, Dug Gap, Ga.')"
+E0cc7090c52,state,VA,"1st NY Cav DYER3 p1050 'Woodstock and Edenburg November 16. Mt. Jackson November 16. Middletown November 17' - Middletown, Shenandoah Valley, Va."
+Ec45d541967,state,VA,"1st NY Cav DYER3 p1049 'Bloomer's Gap September 2. Middletown September 5' - lower Shenandoah Valley, Va."
+E8f4890b2eb,state,KS,"'Arkansas Creek near Fort Larned' (3rd Wis Cav DYER3 p1880): Fort Larned, Kan."
+E11be16dffa,name,"Skirmish at Oak Hill, Va.","stray apostrophe (DYER2 p921 'Oct. 16 Skirmish, Oak Hill'); stays distinct from Oct 15 entry"
+Eb6cb4ad882,name,"Skirmish in Calhoun County, W. Va.","stray comma 'Calhoun, County'"
+Ea2720566ce,name,"Affair at Hudson Place, Salt Works, Ga.",OCR period for comma
+E682635a4d1,name,Expedition into Mississippi,junk 'at' in name; variant and DYER3 p293 read 'Expedition into Mississippi'
+E9746814863,date_start,1863-10-26,date_raw 'October 26-November 9' (DYER3 p1151/p1157/p1332)
+E8b14e20662,name,"Action at Kelly's Ford, Tenn.","Tenn. chronology 'Jan. 28 Action, Kelly's Ford' (DYER2 p862); index spelling 'Kelley's' only; Jan 27 twin is E2d50d38f7a"
+E6fc8ee46bd,name,"Big Black River Bridge, Miss.",wrong 'Tenn.' suffix; see DYER3:p471
+Ef71ced962d,drop,1,"not an event: DYER1:p1455 note that a brigade commander (Col. P. E. Burke) was killed, place not stated"
+Eb94e5384e1,state,TN,"DYER3:p418 63rd Ind 'Expedition toward Jonesboro and destruction of Tennessee & Virginia Railroad' Apr 23-28 1864: the E.T.&Va. RR runs through Jonesboro, Tenn. (cf. 10th Mich Cav 'Jonesboro and Johnsonville, Tenn.' Apr 25), not Georgia"
+E9df3c47cf7,state,LA,"DYER3:p291 118th Ill on duty at Port Hudson: 'Raid to Jackson March 3' = Jackson, La. (cf. Skirmish at Jackson, La. Mch 3 1864)"
+E46abf328f7,state,LA,"DYER3:p291 118th Ill on duty at Port Hudson, La.: 'Skirmish February 16'"
+E67cbc78b6b,state,FL,"DYER3:p1320 169th NY 'Ordered to Jacksonville, Fla., February 20... Expedition to Cedar Creek March 2'"
+E6d5677f520,state,TN,"DYER3:p833 20th Mich in East Tennessee; Chucky River is in Tenn. (cf. Skirmish at Chucky Bend, Tenn. Mar 12)"
+E54078cb9d8,state,LA,"DYER3:p1141 18th NY Battery 'Action at Comite Bridge' May 3 1864; Comite River is in La. (cf. Comite River, La. May 1)"
+E5ef1897b5c,state,LA,"DYER3:p954 same regiment and page as 'Expedition to Tensas River Feb 2-3, 1864' (LA); Tensas River, La."
+E6ca523efbc,state,TN,"DYER3:p103 14th Ill Cav 'Action at Cittico May 27' = Citico Creek, Monroe Co., Tenn."
+Eaceb16f9c2,state,VA,"DYER3:p1087 regiment near Harper's Ferry/Halltown/Charlestown: 'Paris February 20' = Paris, Va."
+E6b09fedc99,state,VA,"DYER3:p1050 Sigel's expedition, between 'Burnt Bridge May 15' and 'Salem May 17': Paris, Va."
+E2488286f63,state,VA,"DYER3:p1050 1st NY Cav 'Hunter's Raid to Lynchburg May 26-July 1. New Market May 26' = New Market, Va."
+E13cc47d221,state,VA,"DYER3:p1850/p1863 5th WV Inf, 7th WV Cav in Crook's raid on the Virginia & Tennessee RR, May 6 1864: Rocky Gap, Bland Co., Va."
+E4f74ac1b18,state,OK,"DYER3:p539 Kansas regiment 'duty at Fort Smith, Ark. till February 23, 1864. Expedition into Choctaw County February 1-21': the Choctaw Nation, Indian Territory"
+E3234bbbe6b,state,VA,"1st NY Veteran Cav, Hunter's Raid list 'Woodstock May 31. New Market June 1. Harrisonburg June 3-4' (DYER3 p1052): New Market, Va., not Mo."
+E3234bbbe6b,name,"New Market, Va.",add state suffix (DYER3 p1052)
+Efe45bd9921,name,"Kenesaw Mountain, Ga.",wrong state suffix (DYER3 p790)
+Ef652d12eb2,name,"Action at LaFayette, Tenn.","140th Illinois (100 days, Memphis) 'Action at LaFayette June 26 and August 8' (DYER3 p305); missing state suffix"
+Ecfab75d715,state,AL,"Rousseau's raid: Opelika, Chehaw Station, Auburn are in Alabama (DYER3 p1793, p1352, p324)"
+Ecfab75d715,name,"Opelika, Chehaw Station, and near Auburn, Ala.",'Opetika' is OCR for Opelika; add state suffix
+E8b444f8a19,state,AR,"11th Missouri Cav Co. M (DYER3 p888): Craighead and Lawrence Counties are in Arkansas, not Ala."
+E8b444f8a19,name,"Scout in Craighead and Lawrence Counties, Ark.",add state suffix
+E661b8bce73,state,LA,"31st Mass and 8th Vt (Dept. of the Gulf) 'Expedition to Tunica Bend June 19-21' (DYER3 p750, p1833); Tunica Bend is on the Mississippi in La."
+E661b8bce73,name,"Expedition to Tunica Bend, La.",add state suffix
+E7987f9ce7a,state,VA,"1st NY Cav 'Lovettsville and Hillsboro July 15' (DYER3 p1050), Loudoun County, Va."
+E7987f9ce7a,name,"Lovettsville and Hillsboro, Va.",add state suffix
+E62a5f8ab01,state,FL,"7th USCT 'Expedition to Florida & Gulf Railroad July 22-August 5' (DYER3 p2042), Jacksonville district"
+E4451efcf9c,state,AL,9th Ohio Cav 'Operations in District of North Alabama' (DYER3 p1352)
+E7665aa6939,name,"Skirmish near Holly Springs, Miss.",3rd Illinois Cav 'Near Holly Springs July 1' (DYER3 p82); missing state suffix
+E9b9a547470,name,"Action at Clinton, Ark.",126th Illinois 'Action at Clinton June 25-26' (DYER3 p299); missing state suffix (state already AR)
+E00f4ebda5a,name,"Burned Church, Ga.",1st Tenn Cav 'Burned Church May 30 and June 11' (DYER3 p1789); missing state suffix and type
+E1a19abba24,name,"Battle of Weldon Railroad, Va.","'Battle of Weldon, R. R' is a mangled form of 'Weldon Railroad'"
+E59923eaddc,drop,1,"'Operations in the Shenandoah Valley in charge of wagon trains till July' (160th Ohio, DYER3 p1557) is a duty note (wagon train guard), no place or date of an action"
+E6c7f1f60a6,name,"Skirmish near Marion and Wytheville, Va.",Marion and Wytheville are in Va. (state already VA); 'Tenn.' suffix wrong
+E11b7ab723f,event_type,skirmish,"Part II 'Sept. 29 Skirmish, Wyatt's Farm' (DYER2_028); 2 cavalry units; not a battle"
+E11b7ab723f,name,"Skirmish at Wyatt's Farm, Va.","Part II 'Skirmish, Wyatt's Farm, Va.'"
+Eac5f3b3f5f,state,MO,"2nd Colo Cav 'Skirmish near Pleasant Hill September 26. Regiment concentrated at Pleasant Hill October 1' (DYER3 p29) = Pleasant Hill, Mo."
+Eac5f3b3f5f,name,"Skirmish near Pleasant Hill, Mo.",state suffix added
+E3711efd145,state,TN,"1st Tenn Cav 'Pursuit of Forest Sept 25-Oct 10. Pulaski Sept 26-27. Franklin Sept 27' (DYER3 p1789) = Franklin, Tenn."
+E3711efd145,name,"Skirmish at Franklin, Tenn.",state suffix added
+E68db56b002,state,MD,"25th NY Cav 'Near Conrad's Ferry Oct 22' (DYER3 p1091); Conrad's Ferry is on the Potomac in Montgomery Co., Md."
+E68db56b002,name,"Skirmish near Conrad's Ferry, Md.",state suffix added
+E9d8f0635d5,state,GA,"9th Pa Cav (Kilpatrick, March to the Sea) 'Briar Creek December 7' (DYER3 p1589); Briar Creek is in Ga., no Miss. engagement"
+E9d8f0635d5,name,"Briar Creek, Ga.",state suffix corrected
+E35a047e351,state,MD,"1st Delaware Cav 'Operations in Montgomery County October 7-11, 1864' (DYER3 p63); regiment served in Montgomery Co., Md. (cf. E744ffefe5a)"
+E3c8a1b66d8,state,AR,"7th Mass Btty 'Expedition to White River and St. Charles' (DYER3 p709): White River/St. Charles, Ark."
+Eb9c35849f7,state,MS,"Expedition to Central Mississippi Railroad Nov 28-Dec 2 (cf. E909b89d837 Miss. Central R.R., Miss.)"
+E0fb637f077,state,VA,Charles City and Henrico Counties are in Va.
+E27f9e515db,state,NC,"Newport Barracks to Young's Cross Roads, Swansboro: N.C."
+E9a6c8b0ffe,state,CO,"Fort Lyon is in Colorado Territory (1st Colo Cav det.); Dyer's 'Ind. T.' is a slip (cf. Ec9338bb638 Fort Lyon, Colo.)"
+E0a972b0500,date_end,1864-10-05,"Cimarron River scout is Sept 18-Oct 5 (DYER2_030 l.1037; 1st Cal Inf DYER3 p20); Sept 18-Nov 5 belongs to the separate 'Scout, Northeastern New Mexico' (E9730d935b5)"
+E76c9c6969c,date_end,1864-12-02,WV list 'Nov. 28-Dec. 2 Expedition to Moorefield' (DYER2_029 l.1124) and record 'Nov 28-Dec 2' (DYER3 p1068); index 'Dec. 26' is a misprint
+Ed7ee6d46db,date_end,1864-11,record reads 'October and November' (DYER3 p1612); absorbs E7524cece46
+E05a97fd8e5,state,VA,"Martinsville on Stoneman's raid Apr 8 1865 is Martinsville, Va. (Henry C.H.; DYER3 p793 'Henry Court House, Va., April 8'); Dyer index p219 'N. C.' is wrong"
+E63098e2c36,state,AL,"Wetumpka is in Alabama (Elmore Co.), on Wilson's route Montgomery-Columbus Apr 13 1865; DYER2 p352 lists it in the Alabama state list; index 'Ga.' is a slip (cf. Ea70f2055de Wetumpka, Ala. May 4)"
+Ec9a7f97517,state,GA,"Montpelier Springs is near Macon, Ga.; Apr 20 1865 Wilson's raid (DYER3 combined entry 'Spring Hill, Mimm's Mills, Tobasofkee Creek, Montpelier Springs', GA; 17th Ind. MI DYER2 p367)"
+E4da96475af,state,SC,"Congaree and Savannah Creeks Feb 15 1865 (DYER3 p1462, p1742 'Red Bank and Congaree Creek'): before Columbia, S.C.; parallel SC events Ed24bf30510, Ee5a0d2ca07"
+E2114f2d5e3,state,SC,"Cuckwold Creek Feb 8 1865 (DYER3 p2079): same unit's neighbouring entries Singleton's Plantation, Dingle's Mills are S.C."
+Eb8bdbfea32,state,SC,"Lancaster Feb 27 1865 (DYER3 p557/p561): between 'About Columbia February 15-17' and 'Phillips' Cross Roads, N. C., March 4' = Lancaster, S.C."
+Ef67be1337a,state,NC,"Yadkin River Mar 29 1865 (DYER3 p1597): Stoneman's raid, between Boone, N.C. and Wilkesboro"
+E012ad46162,state,AL,"Red Hill Jan 14 1865 (DYER3 p1597): unit narrative 'Nauvoo, Ala., January 2. Thorn Hill January 3. Near Mt. Hope January 5. Pursuit of Lyon January 13-16. Red Hill January 14' (N. Alabama)"
+E34af7c42a6,state,NC,"DYER3 p1498 'Reconnaissance on Goldsboro Road, N. C., March 14'"
+E1d21115b1e,state,ND,"Fort Halleck, Dakota Territory (DYER3 p538 'Fort Halleck July 4 and 26'); parallel E410797bde0 'Fort Halleck, Dak.' is ND"
+E277f9ea904,date_start,1862-10-16,"DYER2 p292 index 'Shepherdstown Skirs Oct. 16-17, 1865' is out of war; sits among 1862 entries and matches the Oct 16-17 1862 reconnaissance/skirmishes at Kearneysville and Shepherdstown (Eb536f86672)"
+E277f9ea904,date_end,1862-10-17,see date_start
+Eedd19ecfa4,event_type,movement,"DYER3 p156 'To Dauphin Island, Ala., February 4-7' is a troop movement, not combat"
+Eedd19ecfa4,event_class,movement,see event_type
+Eedd19ecfa4,name,"Movement to Dauphin Island, Ala.",name was a bare fragment 'To Dauphin Island'
+E15c8f726de,name,"Skirmish at Benton, Ala.",missing comma/period in 'Benton Ala' (DYER2 p366 'Skirmish near Benton')
+E344de90d1d,name,"Skirmish at Hornsborough, S.C.","place is Hornsboro (Chesterfield Co., S.C.); 'Himsborough' is a misreading; DYER2 p179 gives Hornsborough"
+E16107cce8c,name,"Operations in East Tennessee, Tenn.","doubled state token in title ('East Tenn, Tenn.')"
+E39acd907fb,name,"Battle of Valverde, N. Mex.","doubled state suffix with stray period ('. N. M, N. Mex.')"
+E1b86123962,name,"Skirmish at Angley's Postoffice, S.C.","doubled state suffix with stray period ('. S. C, S.C.')"
+E7f3dd5e39c,name,"Battle of Bentonville, Ark.","doubled state token in title ('Bentonville Ark, Ark.')"
+Ed9ed83fb4b,name,"Wilkinsville, N.C.","doubled state token in title ('Wilkinsville N. C., N.C.')"

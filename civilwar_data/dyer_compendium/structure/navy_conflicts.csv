@@ -7,7 +7,6 @@ X084f2c59af,participation_role,Ncf01eb2b43|V661c734fd2,"Affair near Clarendon, A
 X089615a443,participation_role,Nfb93bf8240|Vbd2a67b473,"Expedition to Port Conway, and destruction of Gunboats ""Satellite"" and ""Release"", Va. / action_type=destruction / vessel Satellite (gunboat, CSN)",engaged;captured;destroyed;support;transport,DYER2:p993
 X0ac0942351,or_generic_vessel_skipped,SHP-0050,Collins Line steamers,,
 X0c5e568a22,participation_role,Nddae708461|V3638798ff1,"Capture of Steamer ""Gov. Milton"" near Hawkinsville, Fla. / action_type=capture / vessel Governor Milton (steamer, other)",engaged;captured;destroyed;support;transport,DYER3:p1661
-X0ddcc1750a,participation_role,Nba6eece197|Vc3ae74009a,"Affair on Mississippi River near Memphis, Tenn. / action_type=other / vessel Sultana (steamer, merchant)",engaged;captured;destroyed;support;transport,DYER2:p877
 X11076f4afb,or_naval_event_unlinked,NEV-0027,Cutter William Aiken Signal Station off Ship Channel,,
 X1252293a4f,assignment_candidate,potomac_flotilla_unnamed,"""3 Gunboats Potomac Flotilla"" 1864-04 (vessels unnamed)",S864909728c,DYER2:p594
 X168b171a24,or_generic_vessel_skipped,SHP-0101,Two steamers from Mobile (provisions for Judah & Le Baron),,
@@ -17,6 +16,7 @@ X1b3ceaeee9,or_vessel_match,SHP-0128,Arizona (Army/USA) name-matches Dyer vessel
 X1b8b2e9612,assignment_candidate,V3de7366ebd,"Ram ""Switzerland"" listed alongside Miss. Marine Brigade (1863-03..06); assignment not stated",Se35abf61da,DYER2:p561;DYER2:p629;DYER2:p634
 X205923cfbd,or_naval_event_unlinked,NEV-0050,Minnesota and Powhatan Ordered to Sea,,
 X23629969a9,or_naval_event_unlinked,NEV-0040,Steamers ordered to sail from New York (rumor),,
+X23b8aeac3d,participation_role,Nf97d9520af|Vbf10692083,"Destruction of Privateer Judah, Pensacola, Fla. / action_type=destruction / vessel Colorado (frigate, USN)",engaged;captured;destroyed;support;transport,DYER2:p14;DYER2:p430;DYER2:p432
 X23efed01b7,or_naval_event_unlinked,NEV-0091,U.S. warships reported off Cape Fear,,
 X2581689028,participation_role,Ndcd5f4218f|Vaffc58f107,"Capture, Butte la Rose, La. / action_type=capture / vessel Calhoun (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p558
 X269253ed69,or_generic_vessel_skipped,SHP-0026,Unnamed schooner,,

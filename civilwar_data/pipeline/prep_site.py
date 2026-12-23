@@ -4,8 +4,10 @@
 Usage: python3 -I prep_site.py <master_csv_dir> <site_dir>
 Writes <site>/core.json, <site>/tracks.json, <site>/orgs.json and <site>/d/u_XX.json, d/e_XX.json shards.
 """
-import csv, json, os, re, sys, collections, datetime
+import csv, json, os, re, sys, math, collections, datetime
 csv.field_size_limit(10**9)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_norm import norm_place, norm_fate, cname, same_state_variants
 M, SITE = sys.argv[1], sys.argv[2]
 os.makedirs(os.path.join(SITE, 'd'), exist_ok=True)
 def R(n): return list(csv.DictReader(open(os.path.join(M, n + '.csv'))))
@@ -56,7 +58,7 @@ ei = {}; events = []
 for e in sorted(E, key=lambda e: (e['date_start'] or '9', e['name'])):
     ei[e['event_id']] = len(events)
     est = e['state'] or next((locs[li[x]][1] for x in e['locations'].split(';') if x in li and locs[li[x]][1]), '')
-    events.append([e['event_id'], e['name'], e['event_type'], e['date_start'], e['date_end'], est,
+    events.append([e['event_id'], cname(e['name']), e['event_type'], e['date_start'], e['date_end'], est,
                    [li[x] for x in e['locations'].split(';') if x in li][:6],
                    num(e['union_killed']), num(e['union_wounded']), num(e['union_captured_missing']), num(e['union_aggregate']),
                    num(e['opp_aggregate']), int(e['n_records'] or 0), e['campaign'] or '',
@@ -75,7 +77,7 @@ vessels = [[v['name'], v['side'], v['vessel_type'], v['service'], v['vessel_id']
 vi = {v[4]: i for i, v in enumerate(vessels)}
 naval = [[n['name'], n['date_start'], n['date_end'], n['action_type'], [vi[x] for x in n['vessel_ids'].split(';') if x in vi], ei.get(n['event_id']), n['summary'][:300], pages(n['sources'])] for n in NE]
 core = dict(camps=camps, locs=locs, units=units, events=events, parts=parts, vessels=vessels, naval=naval,
-            stats=dict(service=len(S), attachments=len(A), participants=len(EP), commands=len(C), persons=len(P), movements=len(MV)))
+            stats=dict(generated_at=datetime.datetime.now().isoformat(timespec='seconds'), events=len(events), units=len(units), service=len(S), attachments=len(A), participants=len(EP), commands=len(C), persons=len(P), movements=len(MV)))
 json.dump(core, open(os.path.join(SITE, 'core.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
 # tracks: one station list per unit from its service record (+ movements), day offsets
@@ -84,6 +86,7 @@ for r in S:
     if r['unit_id'] not in ui or units[ui[r['unit_id']]][0].lower().startswith('unidentified'): continue
     ids = [x for x in r['location_ids'].split(';') if x in li and locs[li[x]][2] is not None]
     if not ids: continue
+    if r['event_id'] in ei and events[ei[r['event_id']]][14] == 3: continue  # campaign place lists are not stations
     t0 = day(r['date_start']); t1 = day(r['date_end']) or t0
     if t0 is None: continue
     st = r['service_type'] or ''
@@ -100,6 +103,19 @@ for m in MV:
         if a in li and locs[li[a]][2] is not None and t0 is not None: tr[u].append([t0, t0, li[a], 0])
         if b in li and locs[li[b]][2] is not None and (t1 or t0) is not None: tr[u].append([t1 or t0, t1 or t0, li[b], 0 if t1 else 1])
 tracks = {}
+def _mi(i, j):
+    a, b = locs[i], locs[j]
+    la1, la2 = math.radians(a[2]), math.radians(b[2]); dl = math.radians(b[3] - a[3])
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(dl / 2) ** 2
+    return 7918 * math.asin(min(1, math.sqrt(h)))
+def drop_jumps(pts, limit=150, days=3):
+    """Guard: drop a station more than `limit` miles from both neighbours that are each within `days` days."""
+    out = list(pts); i = 1
+    while i < len(out) - 1:
+        a, b, c = out[i - 1], out[i], out[i + 1]
+        if b[0] - a[1] <= days and c[0] - b[1] <= days and _mi(a[2], b[2]) > limit and _mi(b[2], c[2]) > limit: out.pop(i); continue
+        i += 1
+    return out
 for u, s in tr.items():
     s.sort(key=lambda x: (x[0], x[1]))
     out = []
@@ -107,6 +123,7 @@ for u, s in tr.items():
         if out and out[-1][2] == x[2] and x[0] <= out[-1][1] + 45: out[-1][1] = max(out[-1][1], x[1]); continue
         if out and x[0] < out[-1][1]: out[-1][1] = x[0]
         out.append(x)
+    out = drop_jumps(out)
     tracks[ui[u]] = [v for x in out for v in x]
 json.dump(tracks, open(os.path.join(SITE, 'tracks.json'), 'w'), separators=(',', ':'))
 
@@ -114,8 +131,8 @@ json.dump(tracks, open(os.path.join(SITE, 'tracks.json'), 'w'), separators=(',',
 def shard(id_): return id_[1:3]
 us = collections.defaultdict(dict)
 for u in U:
-    us[shard(u['unit_id'])][u['unit_id']] = dict(v=u['variants'][:400], nk=u['nicknames'], op=u['organized_place'], od=u['organized_date'], mi=u['mustered_in'],
-        mo=u['mustered_out'], mop=u['mustered_out_place'], tm=u['term'], f=u['fate'][:600], dc=u['designation_changes'][:600], cw=u['consolidated_with'][:300],
+    us[shard(u['unit_id'])][u['unit_id']] = dict(v=u['variants'][:400], nk=u['nicknames'], op=norm_place(u['organized_place'], u['state']), od=u['organized_date'], mi=u['mustered_in'],
+        mo=u['mustered_out'], mop=norm_place(u['mustered_out_place']), tm=u['term'], f=norm_fate(u['fate'])[:600], dc=u['designation_changes'][:600], cw=u['consolidated_with'][:300],
         lo=u['losses'][:600], src=pages(u['sources']), sv=[], at=[], ls=[])
 seen_sv = set()
 for r in sorted(S, key=lambda r: (r['unit_id'], r['date_start'] or '9', 0 if r['chunk'].startswith('DYER3') else 1, num(r['seq']) or 0)):
@@ -136,10 +153,19 @@ for l in LR:
     if d is not None: d['ls'].append([l['record_kind'], l['killed'], l['wounded'], l['captured_missing'], l['aggregate'], l['officers_killed'], l['enlisted_killed'], l['disease'], l['raw'][:200]])
 for k, v in us.items(): json.dump(v, open(os.path.join(SITE, 'd', f'u_{k}.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 es = collections.defaultdict(dict)
+def clean_summary(sm):
+    out, seen = [], set()
+    for x in (sm or '').split(';'):
+        x = re.sub(r'^\s*Index entry:\s*', '', x).strip()
+        x = re.sub(r'\s*\(?from Dyer.s battle-loss table\.?\)?\s*$', '', x, flags=re.I).strip(' .')
+        if re.match(r'Union loss(es)? in\b', x, re.I): continue
+        k = re.sub(r'\W+', '', x.lower())
+        if x and k not in seen and not any(k in s_ for s_ in seen): seen.add(k); out.append(x)
+    return '; '.join(out)
 for e in E:
     cl = lambda v: ';'.join(x for x in (v or '').split(';') if x and not re.match(r'^DYER\d_\d+-', x.strip()))
     es[shard(e['event_id'])][e['event_id']] = dict(uu=e['union_units_raw'][:2500], ou=e['opp_units_raw'][:800], uc=cl(e['union_commanders'])[:400], oc=cl(e['opp_commanders'])[:400],
-        sm=e['summary'][:1500], r=e['result'][:300], nv=e['name_variants'][:500], lr=e['losses_raw'][:500], src=pages(e['sources'], 20), ct=e['category'], pr=e['parts'])
+        sm=clean_summary(e['summary'])[:1500], r=e['result'][:300], nv=';'.join(dict.fromkeys(same_state_variants([x for x in e['name_variants'].split(';') if x], e['state'])))[:500], lr=e['losses_raw'][:500], src=pages(e['sources'], 20), ct=e['category'], pr=e['parts'])
 for k, v in es.items(): json.dump(v, open(os.path.join(SITE, 'd', f'e_{k}.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
 # orgs: commands with commanders and troops count

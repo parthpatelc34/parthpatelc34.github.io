@@ -1,7 +1,7 @@
 person_id,into_person_id,name,into_name,side,score,status,evidence
-P910870b222,P5935fa0786,"Wood, J., Jr.","Wood, J.",USA,0.890,review,"initials equal; same side; 2 shared command(s); same geography: army of the cumberland,cumberland,twentieth; suffix on one name only (capped below auto-merge)"
-P39dc8eb4b6,Pfdb1191266,"Hamilton, S.","Hamilton, C.S.",USA,0.700,review,"initials suffix-compatible; same side; 2 shared command(s); service dates overlap; same geography: army miss,army of the mississippi"
+P39dc8eb4b6,Pfdb1191266,"Hamilton, S.","Hamilton, C.S.",USA,0.700,review,initials suffix-compatible; same side; 1 shared command(s); service dates overlap; same geography: army of the mississippi
 P805aa156bf,Pac4035e38a,"Wallace, Lew","Wallace, W. H. L.",USA,0.700,review,"initials suffix-compatible; same side; 1 shared command(s); service dates overlap; same geography: army of the tennessee,army tenn,dept of the missouri"
+P5935fa0786,P910870b222,"Wood, J.","Wood, J., Jr.",USA,0.600,review,initials equal; same side; suffix on one name only (capped below auto-merge)
 P0fd614baf2,P3532d6651c,"Smith, M.","Smith, M.L.",USA,0.500,review,initials prefix-compatible; same side; service dates overlap; same geography: dept of the tennessee
 P364be3dd58,Pe9e011b9dd,"Barnes, Jos. H.","Barnes, James",USA,0.500,review,"initials prefix-compatible; same side; service dates overlap; same geography: army of the potomac,potomac"
 Pdfdd492b50,Pcf8ceee495,"Jones, Simeon","Jones, S.B.",USA,0.450,review,"initials prefix-compatible; same side; same geography: dept of the gulf,gulf"

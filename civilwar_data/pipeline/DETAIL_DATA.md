@@ -49,3 +49,35 @@ Each aggregate carries the ids behind it, or a filter `f` that the tables tabs c
 
 ## x/labels.json
 `{cols, rows}`. Each row is `[event_id, label, name, lon, lat, d0, d1, tier, union_aggregate, n_units, src]`. There are 150 combat events, ranked by Union aggregate + 40×units + a type bonus (battle 3000, siege 2000, assault 1000, engagement 600). Tiers: 1 is the top 25, 2 is the next 45, 3 is the rest. Short labels are deduplicated by (label, year).
+
+## Structure data (`x/s/`)
+Built by `prep_structure.py <work_structure_dir> <master_csv_dir> <site_dir>` (runs in `publish.sh` right after `prep_detail.py`) from the structure tables (`data_dictionary.md`, "Structure tables"; design in `STRUCTURE_DESIGN.md`). All files are lazy: nothing here is needed for first paint.
+- **src** extends the `x/` citation form: `1:5,7;3:35;OR:82` = DYER1:p5, DYER1:p7, DYER3:p35, OR_S1V1:p82 (up to 12 pages per part). Tokens that are not page refs (e.g. `CURATED:historical`) are kept verbatim; they are not Dyer facts and should be shown as such.
+- Shards `<sh>` use the same 64-way rule as `x/` (`int(id[1:3],16)%64`, two hex digits). Trailing empty array slots are cut. Dates are as in the data (`YYYY`, `YYYY-MM`, `YYYY-MM-DD`); month keys are `YYYY-MM`.
+- Ids: commands `C…`, units `U…`, OR/CSA nodes `N…`, persons `P…`, events `E…`, squadrons `S…`, vessels `V…`.
+
+### x/s/org/index.json and x/s/org/<shard>.json — org tree
+`index.json`: `{v, echelons[], bases[], shards:[[name, n_nodes, [[root_id, root_name], …]]], node:{node_id: shard}}`. Each node lives in the shard of its root (found by following the parent with the longest summed coverage). Shards: one per large army/department (≥150 nodes), `csa`, `misc-N` for packed small roots; each file < 1.5 MB.
+Shard: `{nodes, names, edges}`.
+- `nodes{id: [kind(c|u), echelon_idx, side, name, short_name, valid_from, valid_to, src, rep_node_id]}` (rep only when the node is a duplicate of another command row).
+- `names{id: [[name, name_kind, valid_from, valid_to, src]]}`: names other than the canonical one, or dated names.
+- `edges[[child, parent, valid_from, valid_to, basis_idx, confidence, detachment, src]]`, stored in the child's shard. Undated edges (Part I headers) hold for the parent's whole life.
+- **OOB on date D**: for each child, take the valid edges (`valid_from ≤ D ≤ valid_to`, month compare, empty = open); prefer the highest confidence, dated over undated, and non-detachment. An edge's parent may sit in another shard (look it up in `index.node`).
+
+### x/s/form/<sh>.json — formation pages `{command_id: {...}}`
+`n`, `sn`, `ec`, `sd`, `vf`/`vt`, `th`, `src`, `rep`, `nm` (names as above), `par` parents `[[id, name, from, to, basis_idx, detachment, src]]`, `comp` composition over time `[[child_id, name, echelon_idx, from, to, basis_idx, detachment, src]]` ordered by date, `cmd` commander succession in `succession` order then dated extras `[[person_id, name, role, rank, from, to, inferred(0|1), src, conflict_flag]]`, `lf`/`lt` lineage from/to `[[node_id, name, date, lineage_type, raw, n_units, share, src]]`.
+
+### x/s/chain/<sh>.json — chain of command `{unit_id: [[from_month, to_month, [parent, grandparent, …], src]]}`
+Contiguous months with the same chain are merged. The chain is resolved month by month with the edge rule above, up to 10 levels; `src` cites the first three edges.
+
+### x/s/events.json — event hierarchy
+`{v, levels[], roots[], ev{event_id: [name, level_idx, d0, d1, parent_id, relation, confidence, [child_ids by date], rollup, src]}}`. Only events in a part_of relation or with a rollup. One parent per child (highest confidence; only `high`/`curated` drive aggregation upstream). `rollup{side: [killed, wounded, captured_missing, aggregate, basis(own_total|children_sum), n_counted, src, counted_event_ids(children_sum only)]}`; a rollup never adds a parent total to its children.
+
+### x/s/oob/<sh>.json — order of battle per event `{event_id: {d, p, up, nm}}`
+`d` event month; `p[[unit_id, attach_node, role_idx, side(blank=USA), detachment, src, corroboration]]` (`attach_node` = `echelon_at_event_node_id`, else the unit's chain parent that month; role_idx into the sorted role list: `demonstration, detachment, engaged, garrison, pursuit, reserve, support, unknown`); `up{node: [parent, src]}` folds brigades into division/corps/army on that date; `nm{node: [name, echelon_idx]}`.
+
+### x/s/navy.json
+`sq{S…: [name, kind, side, service, from, to, basis, note, src]}` (the squadron list is curated, src `CURATED:historical`); `as[[vessel_id, squadron_id, from, to, basis, src, quote]]`; `ve{V…: {n, sd, sv, t, tr, g, tn, cm, f, fd, src, al:[[name, kind, from, to, src]], co:[[person_id, name, rank, from, to, src]], ev:[[event_id, naval_event_id, role, src]]}}`.
+
+### x/s/csa.json — Confederate opposing refs
+`ref{event_id: [[ref_kind, raw, cleaned, status(resolved|raw|ambiguous), person_id, node_id, confidence, opp_force_id, src]]}`, `person{P…: display_name}`, `node{N…: [name, org_shard]}`. CSA org nodes/edges (OR vol. 1) are in `org/csa.json`.

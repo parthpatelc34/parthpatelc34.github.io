@@ -8,6 +8,8 @@ Shard of an id = '%02x' % (int(id[1:3], 16) % 64)  (ids are a letter + hex).
 """
 import csv, json, os, re, sys, math, bisect, collections, datetime
 csv.field_size_limit(10**9)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_norm import norm_place, norm_fate, cname, same_state_variants
 M, SITE = sys.argv[1], sys.argv[2]
 X = os.path.join(SITE, 'x')
 for d in ('unit', 'event', 'person'): os.makedirs(os.path.join(X, d), exist_ok=True)
@@ -32,6 +34,18 @@ def pages(s, n=12):
 def dump(obj, *p):
     path = os.path.join(X, *p)
     json.dump(obj, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+def mi_(a, b):  # a, b = [lon, lat]
+    la1, la2 = math.radians(a[1]), math.radians(b[1]); dl = math.radians(b[0] - a[0])
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(dl / 2) ** 2
+    return 7918 * math.asin(min(1, math.sqrt(h)))
+def drop_jumps(pts, t, ll, limit=150, days=3):
+    """Drop track points more than `limit` miles from both neighbours that are each within `days` days."""
+    out = list(pts); i = 1
+    while i < len(out) - 1:
+        a, b, c = out[i - 1], out[i], out[i + 1]
+        if t(b) - t(a) <= days and t(c) - t(b) <= days and mi_(ll(a), ll(b)) > limit and mi_(ll(b), ll(c)) > limit: out.pop(i); continue
+        i += 1
+    return out
 def trim(l):
     while l and l[-1] in (None, '', []): l.pop()
     return l
@@ -90,7 +104,7 @@ eshards = collections.defaultdict(dict)
 for e in E:
     i = e['event_id']
     eshards[sh(i)][i] = {k: v for k, v in dict(
-        n=e['name'], t=e['event_type'], c=CLS.get(e['event_class'], 0), d0=e['date_start'], d1=e['date_end'], dr=e['date_raw'], st=e['state'],
+        n=cname(e['name']), t=e['event_type'], c=CLS.get(e['event_class'], 0), d0=e['date_start'], d1=e['date_end'], dr=e['date_raw'], st=e['state'],
         pl=[[l, lname.get(l, ''), xy.get(l)] for l in ids(e['locations'])][:8], xy=exy(e), cp=sorted(ecamp.get(i, ())), cpn=e['campaign'],
         uu=sorted(set(eunits.get(i, [])), key=lambda u: uname[u]), uk=trim([num(e['union_killed']), num(e['union_wounded']), num(e['union_captured_missing']), num(e['union_aggregate'])]),
         ok=trim([num(e['opp_killed']), num(e['opp_wounded']), num(e['opp_captured_missing']), num(e['opp_aggregate'])]), us=e['union_strength'], os=e['opp_strength'],
@@ -136,22 +150,33 @@ for u in U:
     except Exception: lo_ = None
     if isinstance(lo_, dict): lo_.pop('raw', None)
     ush[sh(u['unit_id'])][u['unit_id']] = {k: v for k, v in dict(
-        n=u['designation'], s=u['state'], a=u['arm'], ec=u['echelon'], td=u['type_detail'], tm=u['term'], op=u['organized_place'], od=u['organized_date'],
-        mi=u['mustered_in'], mo=u['mustered_out'], mop=u['mustered_out_place'], f=u['fate'][:600], dc=u['designation_changes'][:600] if u['designation_changes'] not in ('[]', '') else '', cw=u['consolidated_with'][:300] if u['consolidated_with'] not in ('[]', '') else '', lt=lo_, src=pages(u['sources'], 6),
+        n=u['designation'], s=u['state'], a=u['arm'], ec=u['echelon'], td=u['type_detail'], tm=u['term'], op=norm_place(u['organized_place'], u['state']), od=u['organized_date'],
+        mi=u['mustered_in'], mo=u['mustered_out'], mop=norm_place(u['mustered_out_place']), f=norm_fate(u['fate'])[:600], dc=u['designation_changes'][:600] if u['designation_changes'] not in ('[]', '') else '', cw=u['consolidated_with'][:300] if u['consolidated_with'] not in ('[]', '') else '', lt=lo_, src=pages(u['sources'], 6),
         sv=[], at=[], ls=[], ev=[], cp=sorted(ucamp.get(u['unit_id'], [])), tk=[]).items() if v not in (None, '')}
 def ud(i): return ush[sh(i)].get(i) if i else None
-seen = set(); trk = collections.defaultdict(list)
+seen = set(); twin = {}; svk = {}; trk = collections.defaultdict(list)
 for r in sorted(S, key=lambda r: (r['unit_id'], r['date_start'] or '9', 0 if r['chunk'].startswith('DYER3') else 1, num(r['seq']) or 0)):
     d = ud(r['unit_id'])
     if d is None: continue
     e_ = r['event_id'] if r['event_id'] in ev else None; txt = r['text']
     if e_ and (re.match(r'^[A-Z][A-Z .]+--', txt) or not r['chunk'].startswith('DYER3')): txt = ev[e_]['name']
     k = (r['unit_id'], r['date_start'], e_ or re.sub(r'\W+', '', txt.lower())[:40])
-    if k in seen: continue
+    k2 = (r['unit_id'], r['date_start'], r['service_type'], r['detachment'])
+    p3 = r['chunk'].startswith('DYER3')
+    if k in seen or (not p3 and k2 in twin):  # Part I summary twin of a Part III row: fold citations
+        tw = twin.get(k2) or svk.get(k)
+        if tw is not None:
+            pg = pages(r['sources'], 2)
+            if pg and pg not in tw[5]: tw[5] = ';'.join(x for x in (tw[5], pg) if x)
+        continue
     seen.add(k)
+    txt = re.sub(r'^Or(?:s|g)\.\s', 'Organized ', txt)
+    if not txt.strip() and not e_: continue  # nothing to show
     c = next((xy[l] for l in ids(r['location_ids']) if l in xy), None)
-    d['sv'].append(trim([r['date_start'], r['date_end'], '' if e_ and txt == ev[e_]['name'] else txt[:240], e_, c, pages(r['sources'], 2), r['service_type'], r['detachment'][:60]]))
-    if r['unit_id'] not in skip_u and r['date_start']:
+    row = [r['date_start'], r['date_end'], '' if e_ and txt == ev[e_]['name'] else txt[:240], e_, c, pages(r['sources'], 2), r['service_type'], r['detachment'][:60]]
+    d['sv'].append(row); svk[k] = row
+    if p3 and r['service_type']: twin.setdefault(k2, row)
+    if r['unit_id'] not in skip_u and r['date_start'] and not (e_ and ev[e_]['event_class'] == 'campaign'):  # a campaign's place list is not a station
         cs = [xy[l] for l in ids(r['location_ids']) if l in xy]
         if len(cs) > 1 and r['service_type'] in ('march', 'movement', 'moved', 'expedition', 'pursuit', 'raid', 'campaign', 'scout', 'reconnaissance') and day(r['date_end']):
             t0, t1 = day(r['date_start']), day(r['date_end'])
@@ -177,7 +202,9 @@ for u, t in trk.items():
             elif x[0][:7] != out[-1][0][:7]: out.append(x)
             continue
         out.append(x)
-    ud(u)['tk'] = out
+    ud(u)['tk'] = drop_jumps(out, lambda x: day(x[0]) or 0, lambda x: x[1:3])
+for v_ in ush.values():
+    for d in v_.values(): d['sv'] = [trim(x) for x in d['sv']]
 for a in sorted(A, key=lambda a: (a['unit_id'], a['date_from'])):
     d = ud(a['unit_id'])
     if d is not None: d['at'].append(trim([a['date_from'], a['date_to'], a['brigade'], a['division'], a['corps'], a['army'], a['department'], a['district_or_post'], a['other_command'], a['part'][-1:], pages(a['sources'], 2), a['detachment'][:60]]))
@@ -267,7 +294,7 @@ for u in U:
     rows.append(['u', u['unit_id'], u['designation'], extra(u['designation'], ids(u['variants']) + ids(u['nicknames'])), yr(u['organized_date']), len(uevents.get(u['unit_id'], []))])
 for e in E:
     w = int(e['n_records'] or 0) + len(eunits.get(e['event_id'], [])) + (num(e['union_aggregate']) or 0) // 10
-    rows.append(['e', e['event_id'], e['name'], extra(e['name'], ids(e['name_variants'])), yr(e['date_start']), w])
+    rows.append(['e', e['event_id'], cname(e['name']), extra(e['name'], ids(e['name_variants'])), yr(e['date_start']), w])
 for c in CP: rows.append(['c', c['campaign_id'], c['name'], extra(c['name'], ids(c['aliases'])), yr(c['start']), 1000 + int(c['n_units'] or 0)])
 for p in P: rows.append(['p', p['person_id'], p['name'], extra(p['name'], ids(p['variants'])), 0, len(psh[sh(p['person_id'])][p['person_id']].get('cmd', []))])
 for l in L:
@@ -278,8 +305,37 @@ dump(dict(v=1, cols=['type', 'id', 'name', 'tokens', 'year', 'weight'], abbr={k:
 # ---------------- stats ----------------
 def ym(s): return s[:7] if re.match(r'\d{4}-\d{2}', s or '') else None
 st = {}
-st['losses_by_state'] = {l['state']: dict(k=num(l['killed']), dis=num(l['disease']), pr=num(l['died_as_prisoners']), acc=num(l['accident']), oth=num(l['other_deaths']), agg=num(l['aggregate']),
-    src=pages(l['sources']), f=dict(t='units', state=l['state'])) for l in LR if l['record_kind'] == 'state_summary' and l['state']}
+def state_key(n):
+    n = re.sub(r'\s+', ' ', n.replace('U. S.', 'U.S.')).strip(); lo = n.lower()
+    if lo in ('total', 'recapitulation'): return None
+    if 'colored' in lo: return 'U.S. Colored Troops'
+    if 'veteran reserve' in lo: return 'Veteran Reserve Corps'
+    if 'veteran vol' in lo: return 'U.S. Veteran Volunteers'
+    if lo.startswith('general'): return 'Generals and Staff'
+    if 'sharpshooter' in lo: return 'U.S. Sharpshooters and Engineers'
+    if lo.startswith('u.s. vol'): return 'U.S. Volunteers'
+    if lo.startswith('miscellaneous'): return 'Miscellaneous (bands, etc.)'
+    if lo == 'washington': return 'WA'
+    return n
+def lrow_score(l):  # prefer the fullest row, then the p.7-9 summary table over the p.10+ state pages
+    return (sum(1 for f in ('killed', 'disease', 'died_as_prisoners', 'accident', 'other_deaths', 'aggregate') if num(l[f]) is not None),
+            1 if re.search(r'DYER1:p[789]\b', l['sources']) else 0)
+_bs = {}
+for l in LR:
+    if l['record_kind'] != 'state_summary' or not l['state']: continue
+    k = state_key(l['state'])
+    if k and (k not in _bs or lrow_score(l) > lrow_score(_bs[k])): _bs[k] = l
+st['losses_by_state'] = {k: dict(k=num(l['killed']), dis=num(l['disease']), pr=num(l['died_as_prisoners']), acc=num(l['accident']), oth=num(l['other_deaths']), agg=num(l['aggregate']),
+    src=pages(l['sources']), f=dict(t='units', state=l['state'])) for k, l in sorted(_bs.items())}
+# leaf engagements only: drop campaign/summary rows and any event whose part_of children carry losses
+_SUM_T = {'campaign', 'operations', 'operations-summary'}
+_hasloss = {e['event_id'] for e in E if (num(e['union_aggregate']) or num(e['union_killed']))}
+_parents = set()
+_po = os.path.join(M, '..', 'structure', 'event_part_of.csv')
+if os.path.exists(_po):
+    for r in csv.DictReader(open(_po, encoding='utf-8')):
+        if r['child_id'] in _hasloss and r['child_id'] != r['parent_id']: _parents.add(r['parent_id'])
+def is_leaf(e): return e['event_class'] != 'campaign' and e['event_type'] not in _SUM_T and e['event_id'] not in _parents
 bym = collections.defaultdict(lambda: [0, 0, 0, 0, []]); byy = collections.defaultdict(lambda: [0, 0, 0, 0, 0])
 bytype = collections.defaultdict(lambda: [0, 0, 0, 0, 0, []]); epm = collections.defaultdict(lambda: [0, 0, 0, 0, 0])
 for e in E:
@@ -289,7 +345,7 @@ for e in E:
     if lo_[3] or lo_[0]: t[5].append(e['event_id'])
     if m:
         epm[m][CLS.get(e['event_class'], 0)] += 1
-        if lo_[3] or lo_[0]:
+        if (lo_[3] or lo_[0]) and is_leaf(e):
             b = bym[m]; y = byy[m[:4]]
             for k in range(4): b[k] += lo_[k]; y[k] += lo_[k]
             b[4].append(e['event_id']); y[4] += 1
@@ -298,7 +354,7 @@ for m in months:
     for k in range(4): cum[k] += bym[m][k]
     ct.append([m] + cum[:])
 for m in months: bym[m][4].sort(key=lambda e: -(num(ev[e]['union_aggregate']) or 0))
-st['losses_by_month'] = dict(cols=['killed', 'wounded', 'captured_missing', 'aggregate', 'event_ids'], basis='union losses of events (Part II)', rows={m: bym[m] for m in months})
+st['losses_by_month'] = dict(cols=['killed', 'wounded', 'captured_missing', 'aggregate', 'event_ids'], basis='union losses of leaf engagements (Part II); campaign/summary rows and parents of counted events excluded', rows={m: bym[m] for m in months})
 st['losses_by_year'] = dict(cols=['killed', 'wounded', 'captured_missing', 'aggregate', 'n_events'], rows=dict(sorted(byy.items())), f='filter events by year')
 st['losses_by_event_type'] = dict(cols=['n_events', 'killed', 'wounded', 'captured_missing', 'aggregate', 'event_ids_with_losses'], rows=dict(sorted(bytype.items(), key=lambda x: -x[1][0])),
     f=dict(t='events', event_type='<key>'))
@@ -333,7 +389,7 @@ def short(n):
 used = set()
 for s, e in cand:
     if len(labels) >= 150: break
-    sn = short(e['name']); key = (sn.lower(), yr(e['date_start']))
+    sn = short(cname(e['name'])); key = (sn.lower(), yr(e['date_start']))
     if key in used: continue
     used.add(key); r = len(labels)
     labels.append([e['event_id'], sn, e['name'], exy(e)[0], exy(e)[1], e['date_start'], e['date_end'] or e['date_start'], 1 if r < 25 else 2 if r < 70 else 3,
