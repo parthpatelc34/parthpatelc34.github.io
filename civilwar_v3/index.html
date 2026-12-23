@@ -257,6 +257,7 @@ function buildMap(){
   $('#chap').innerHTML+=Object.entries(stc).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<option value="${k}">${esc(STN[k]||k)} (${n.toLocaleString()})</option>`).join('');
   $('#ulist').innerHTML=MOVERS.map(m=>`<option value="${esc(m.name)}">`).join('');
   proj=d3.geoAlbersUsa().scale(1300).translate([487.5,305]);
+  for(const m of MOVERS)for(const st of m.s)st[7]=proj([st[3],st[2]]);
   for(const[k,b]of Object.entries(ZB)){const p0=proj(b[0]),p1=proj(b[1]);if(!p0||!p1)continue;let x0=Math.min(p0[0],p1[0]),x1=Math.max(p0[0],p1[0]),y0=Math.min(p0[1],p1[1]),y1=Math.max(p0[1],p1[1]),w=(x1-x0)*1.1,h=(y1-y0)*1.1;if(w/h>975/610)h=w*610/975;else w=h*975/610;ZOOMS[k]=[(x0+x1)/2-w/2,(y0+y1)/2-h/2,w,h]}
   cv=document.getElementById('cv');ctx=cv.getContext('2d');
   fetch('states.json').then(r=>r.json()).then(t=>{stFeat=topojson.feature(t,t.objects.states).features;d3.select('#base').selectAll('path').data(stFeat).join('path').attr('class','st').attr('d',d3.geoPath(proj));size()});
@@ -275,7 +276,7 @@ function buildMap(){
   hc.addEventListener('pointerdown',ev=>{hj(ev);hc.setPointerCapture(ev.pointerId)});hc.addEventListener('pointermove',ev=>{if(ev.buttons)hj(ev)});
   const keys=ev=>{const k={ArrowRight:7,ArrowUp:7,ArrowLeft:-7,ArrowDown:-7,PageUp:30,PageDown:-30}[ev.key];if(k!=null){ev.preventDefault();setT(S.t+k)}else if(ev.key===' '){ev.preventDefault();play(!S.playing)}};
   hc.addEventListener('keydown',keys);cv.addEventListener('keydown',keys);
-  cv.addEventListener('mousemove',ev=>{const h=hit(ev),tp=document.getElementById('mvtip');if(!h){tp.hidden=true;return}tp.hidden=false;tp.innerHTML=h.html;const r=cv.getBoundingClientRect();tp.style.left=Math.min(ev.clientX-r.left+12,r.width-290)+'px';tp.style.top=(ev.clientY-r.top+12)+'px'});
+  cv.addEventListener('mousemove',ev=>{const h=hit(ev),tp=document.getElementById('mvtip');if(!h){tp.hidden=true;return}tp.hidden=false;tp.innerHTML=h.html??`<b>${esc(h.m.name)}</b><br>${esc(moveNote(h.m,h.t))}`;const r=cv.getBoundingClientRect();tp.style.left=Math.min(ev.clientX-r.left+12,r.width-290)+'px';tp.style.top=(ev.clientY-r.top+12)+'px'});
   cv.addEventListener('mouseleave',()=>document.getElementById('mvtip').hidden=true);
   cv.addEventListener('click',ev=>{const h=hit(ev);if(!h)return;if(h.ev)pickEv(h.ev.i);else if(h.m)openRec('unit',UN(h.m.u)[7]);else if(h.camp!=null)openRec('camp',D.camps[h.camp][0])});
   const zq=new URLSearchParams(location.hash.slice(1)).get('zoom');if(zq&&ZOOMS[zq]){$('#zoom').value=zq;setTimeout(()=>setVB(ZOOMS[zq]),0)}
@@ -292,7 +293,7 @@ function railPath(la,lo,lb,mb){const d=hav([la,lo],[lb,mb]);if(d<60)return null;
   const lim=1.5*d+40,dist=new Map([[s,0]]),prev=new Map(),Hp=[[0,s]];const push=x=>{Hp.push(x);let i=Hp.length-1;while(i){const p=(i-1)>>1;if(Hp[p][0]<=Hp[i][0])break;[Hp[p],Hp[i]]=[Hp[i],Hp[p]];i=p}},pop=()=>{const top=Hp[0],l=Hp.pop();if(Hp.length){Hp[0]=l;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<Hp.length&&Hp[a][0]<Hp[m][0])m=a;if(b<Hp.length&&Hp[b][0]<Hp[m][0])m=b;if(m===i)break;[Hp[m],Hp[i]]=[Hp[i],Hp[m]];i=m}}return top};
   while(Hp.length){const[du,u]=pop();if(u===t)break;if(du>dist.get(u)||du>lim)continue;const A=NADJ[u];for(let k=0;k<A.length;k+=2){const v=A[k],nd=du+A[k+1];if(nd<(dist.get(v)??1e9)){dist.set(v,nd);prev.set(v,u);push([nd,v])}}}
   if(!dist.has(t)||dist.get(t)>lim)return null;const N=NET.g.n,ids=[t];while(ids[ids.length-1]!==s)ids.push(prev.get(ids[ids.length-1]));ids.reverse();
-  const pts=[[la,lo],...ids.map(i=>[N[i][1],N[i][0]]),[lb,mb]],cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+hav(pts[i-1],pts[i]));return{pts,cum,len:cum[cum.length-1]}}
+  const pts=[[la,lo],...ids.map(i=>[N[i][1],N[i][0]]),[lb,mb]],cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+hav(pts[i-1],pts[i]));return{pts,cum,len:cum[cum.length-1],pp:pts.map(q=>proj([q[1],q[0]])||[0,0])}}
 function alongRail(r,f){const x=f*r.len;let i=1;while(i<r.cum.length-1&&r.cum[i]<x)i++;const a=r.pts[i-1],b=r.pts[i],seg=Math.max(1e-9,r.cum[i]-r.cum[i-1]),g=(x-r.cum[i-1])/seg;return[a[0]+(b[0]-a[0])*g,a[1]+(b[1]-a[1])*g]}
 function railFor(a,b){if(!S.rail||!NET)return null;const k=a[2]+','+a[3]+'>'+b[2]+','+b[3];if(!RAILC.has(k))RAILC.set(k,railPath(a[2],a[3],b[2],b[3]));return RAILC.get(k)}
 const MVHOLD=30,TSTEP=1,TDAYS=14,TJUMP=30,MAXGAP=150,TRAVEL=14;
@@ -304,21 +305,38 @@ function mvAt(s,t){let lo=0,hi=s.length-1,k=-1;while(lo<=hi){const m=(lo+hi)>>1;
   const dep=Math.max(a[1],b[0]-Math.max(TRAVEL,Math.min(gap,hav([a[2],a[3]],[b[2],b[3]])/15)));if(t<dep)return[a[2],a[3],.8,a[4]];
   const f=(t-dep)/Math.max(1,b[0]-dep),rl=railFor(a,b);if(rl){const q=alongRail(rl,f);return[q[0],q[1],1,b[4]]}return[a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f,1,b[4]]}
 function mvShape(g,m,x,y,r){if(m.arm==='cav'){r*=1.25;g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r,y+r*.8);g.lineTo(x-r,y+r*.8);g.closePath();g.fill();return}if(m.arm==='art'){g.beginPath();g.arc(x,y,r*1.05,0,7);g.fill();return}g.fillRect(x-r,y-r,2*r,2*r)}
-function drawMoves(t){ctx.lineCap='round';ctx.lineJoin='round';const n={inf:0,cav:0,art:0};const live=[];
-  for(const m of MOVERS){const q=mvAt(m.s,t);if(q)live.push([m,q])}
-  const tails=live.length<700||K>2.2,fol=S.follow;
-  for(const[m,q]of live){if(!S.mv&&m.u!==fol)continue;const p=proj([q[1],q[0]]);if(!p)continue;const x0=X(p),y0=Y(p);if(x0<-20||y0<-20||x0>W+20||y0>H+20){n[m.arm]++;continue}
-    const isF=m.u===fol,c=isF?COL.hl:COL.u,jx=((m.n*37)%7-3)*.8,jy=((m.n*61)%7-3)*.8,dim=S.sure&&q[3];ctx.strokeStyle=c;ctx.fillStyle=c;
-    if(tails||isF){const T=[[x0+jx,y0+jy]];let len=0;for(let d=TSTEP;d<=(isF?60:TDAYS);d+=TSTEP){const o=mvAt(m.s,t-d);if(!o)break;const pp=proj([o[1],o[0]]);if(!pp)break;const x2=X(pp)+jx,y2=Y(pp)+jy,l=T[T.length-1],g=Math.hypot(x2-l[0],y2-l[1]);if(g>TJUMP*Math.max(1,K)*(isF?4:1))break;if(g<.4)continue;T.push([x2,y2]);len+=g}
-      if(T.length>2&&len>2){const a0=(dim?.4:1)*(isF?.9:.4),n0=T.length-1,B=3;for(let b=0;b<B;b++){const i0=Math.floor(n0*b/B),i1=Math.floor(n0*(b+1)/B);if(i1<=i0)continue;ctx.globalAlpha=a0*(1-b/B)**1.5;ctx.lineWidth=(isF?3:1.5-.4*b)*Math.min(1.6,Math.max(1,K/1.3));ctx.beginPath();ctx.moveTo(T[i0][0],T[i0][1]);for(let i=i0+1;i<=i1;i++){const pm=T[i-1],pc=T[i];ctx.quadraticCurveTo(pm[0],pm[1],(pm[0]+pc[0])/2,(pm[1]+pc[1])/2)}ctx.lineTo(T[i1][0],T[i1][1]);ctx.stroke()}}}
-    const x=x0+jx,y=y0+jy,rr=(isF?3.4:1.7)*Math.min(2,Math.max(1,K/1.5));ctx.globalAlpha=dim?.15:.25+.55*q[2];mvShape(ctx,m,x,y,rr);
-    if(isF){ctx.globalAlpha=1;lab(m.name,p,rr+2,COL.ink,13)}
-    HITS.push({x,y,r:isF?8:4,m,html:`<b>${esc(m.name)}</b><br>${esc(moveNote(m,t))}`});n[m.arm]++}
-  ctx.globalAlpha=1;mvLegend(n,live.length)}
+/* same as mvAt but in projected map units (stations are projected once), so playback never calls the projection per unit */
+function alongRailXY(r,f){const x=f*r.len;let i=1;while(i<r.cum.length-1&&r.cum[i]<x)i++;const a=r.pp[i-1],b=r.pp[i],seg=Math.max(1e-9,r.cum[i]-r.cum[i-1]),g=(x-r.cum[i-1])/seg;return[a[0]+(b[0]-a[0])*g,a[1]+(b[1]-a[1])*g]}
+function mvXY(s,t){let lo=0,hi=s.length-1,k=-1;while(lo<=hi){const m=(lo+hi)>>1;if(s[m][0]<=t){k=m;lo=m+1}else hi=m-1}
+  if(k<0)return null;const a=s[k],pa=a[7];if(!pa)return null;if(t<=a[1])return[pa[0],pa[1],1,a[4]];const b=s[k+1];
+  if(!b)return t-a[1]<=MVHOLD?[pa[0],pa[1],.45,true]:null;
+  const gap=b[0]-a[1];if(gap>MAXGAP||!b[7])return t-a[1]<=MVHOLD?[pa[0],pa[1],.45,true]:null;
+  const dep=Math.max(a[1],b[0]-Math.max(TRAVEL,Math.min(gap,hav([a[2],a[3]],[b[2],b[3]])/15)));if(t<dep)return[pa[0],pa[1],.8,a[4]];
+  const f=(t-dep)/Math.max(1,b[0]-dep),rl=railFor(a,b),pb=b[7];if(rl){const q=alongRailXY(rl,f);return[q[0],q[1],1,b[4]]}return[pa[0]+(pb[0]-pa[0])*f,pa[1]+(pb[1]-pa[1])*f,1,b[4]]}
+function mvShapeP(P,arm,x,y,r){if(arm==='cav'){r*=1.25;P.moveTo(x,y-r);P.lineTo(x+r,y+r*.8);P.lineTo(x-r,y+r*.8);P.closePath();return}if(arm==='art'){P.moveTo(x+r*1.05,y);P.arc(x,y,r*1.05,0,7);return}P.rect(x-r,y-r,2*r,2*r)}
+function drawMoves(t){ctx.lineCap='round';ctx.lineJoin='round';const n={inf:0,cav:0,art:0};let nlive=0;const fol=S.follow,vx=VB[0],vy=VB[1];
+  /* draw in batches: one path per tail band and per marker opacity level, instead of one canvas call per unit */
+  const tailP=[[new Path2D(),new Path2D(),new Path2D()],[new Path2D(),new Path2D(),new Path2D()]],dotP=new Map(),B=3,step=K>2.2?1:2;
+  const ms=[];for(const m of MOVERS){const q=mvXY(m.s,t);if(q){ms.push(m,q);nlive++}}
+  const tails=nlive<1500||K>2.2,rr0=1.7*Math.min(2,Math.max(1,K/1.5));let folD=null;
+  for(let j=0;j<ms.length;j+=2){const m=ms[j],q=ms[j+1];if(!S.mv&&m.u!==fol)continue;const x0=(q[0]-vx)*K,y0=(q[1]-vy)*K;if(x0<-20||y0<-20||x0>W+20||y0>H+20){n[m.arm]++;continue}
+    const isF=m.u===fol,jx=((m.n*37)%7-3)*.8,jy=((m.n*61)%7-3)*.8,dim=S.sure&&q[3],x=x0+jx,y=y0+jy;
+    if(isF){folD=[m,q,x,y];n[m.arm]++;continue}
+    if(tails){const T=[x,y];let len=0;for(let d=step;d<=TDAYS;d+=step){const o=mvXY(m.s,t-d);if(!o)break;const x2=(o[0]-vx)*K+jx,y2=(o[1]-vy)*K+jy,lx=T[T.length-2],ly=T[T.length-1],g=Math.hypot(x2-lx,y2-ly);if(g>TJUMP*Math.max(1,K))break;if(g<.4)continue;T.push(x2,y2);len+=g}
+      const np=T.length/2;if(np>2&&len>2){const n0=np-1,tp=tailP[dim?1:0];for(let b=0;b<B;b++){const i0=Math.floor(n0*b/B),i1=Math.floor(n0*(b+1)/B);if(i1<=i0)continue;const P=tp[b];P.moveTo(T[2*i0],T[2*i0+1]);for(let i=i0+1;i<=i1;i++)P.lineTo(T[2*i],T[2*i+1])}}}
+    const al=dim?0:Math.round((.25+.55*q[2])*4),key=m.arm+al;let P=dotP.get(key);if(!P)dotP.set(key,P=new Path2D());mvShapeP(P,m.arm,x,y,rr0);
+    HITS.push({x,y,r:4,m,t});n[m.arm]++}
+  ctx.strokeStyle=COL.u;ctx.fillStyle=COL.u;const lwK=Math.min(1.6,Math.max(1,K/1.3));
+  for(let dm=0;dm<2;dm++)for(let b=0;b<B;b++){ctx.globalAlpha=(dm?.4:1)*.4*(1-b/B)**1.5;ctx.lineWidth=(1.5-.4*b)*lwK;ctx.stroke(tailP[dm][b])}
+  for(const[key,P]of dotP){const al=+key.slice(3);ctx.globalAlpha=al?al/4:.15;ctx.fill(P)}
+  if(folD){const[m,q,x,y]=folD,c=COL.hl;ctx.strokeStyle=c;ctx.fillStyle=c;const T=[[x,y]];for(let d=1;d<=60;d++){const o=mvXY(m.s,t-d);if(!o)break;const x2=(o[0]-vx)*K+x-((q[0]-vx)*K),y2=(o[1]-vy)*K+y-((q[1]-vy)*K),l=T[T.length-1];if(Math.hypot(x2-l[0],y2-l[1])>TJUMP*Math.max(1,K)*4)break;T.push([x2,y2])}
+    if(T.length>2){ctx.globalAlpha=.9;ctx.lineWidth=3*lwK;ctx.beginPath();ctx.moveTo(T[0][0],T[0][1]);for(const p of T)ctx.lineTo(p[0],p[1]);ctx.stroke()}
+    const rr=3.4*Math.min(2,Math.max(1,K/1.5));ctx.globalAlpha=1;mvShape(ctx,m,x,y,rr);lab(m.name,[q[0],q[1]],rr+2,COL.ink,13);HITS.push({x,y,r:8,m,t})}
+  ctx.globalAlpha=1;mvLegend(n,nlive)}
 function moveNote(m,t){const s=m.s;let k=-1;for(let i=0;i<s.length;i++){if(s[i][0]<=t)k=i;else break}if(k<0)return'';const a=s[k],b=s[k+1],la=LO(a[6]);
   if(t<=a[1]||!b)return`At ${la?la[0]:''}${la&&la[1]?', '+la[1]:''} · ${dshort(a[0])}${a[1]>a[0]?' – '+dshort(a[1]):''}`;const lb=LO(b[6]);return`${la?la[0]:''} → ${lb?lb[0]:''}, arriving ${dshort(b[0])}`}
 function mvLegend(n,tot){const sq=`<i style="background:${COL.u};border-radius:1px"></i>`,tri=`<i style="background:none;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid ${COL.u};border-radius:0"></i>`,ci=`<i style="background:${COL.u}"></i>`;
-  document.getElementById('mvkey').innerHTML=(S.mv?`<span>${sq}Infantry (${n.inf.toLocaleString()})</span><span>${tri}Cavalry (${n.cav.toLocaleString()})</span><span>${ci}Artillery (${n.art.toLocaleString()})</span>`:'')+`<span class="full">Each marker is a Union regiment, battery or company at the place its service record puts it on this date, moving between stations; the tail shows the last two weeks. Dyer records the Union side only. Type a regiment's name above to follow it.</span>`}
+  const htm=(S.mv?`<span>${sq}Infantry (${n.inf.toLocaleString()})</span><span>${tri}Cavalry (${n.cav.toLocaleString()})</span><span>${ci}Artillery (${n.art.toLocaleString()})</span>`:'')+`<span class="full">Each marker is a Union regiment, battery or company at the place its service record puts it on this date, moving between stations; the tail shows the last two weeks. Dyer records the Union side only. Type a regiment's name above to follow it.</span>`;if(htm!==mvLegend.last){mvLegend.last=htm;document.getElementById('mvkey').innerHTML=htm}}
 function lbHit(a,b,c,d){return LBOX.some(q=>a<q[2]&&c>q[0]&&b<q[3]&&d>q[1])}
 function lab(s,p,r,col,fs){ctx.font=`700 ${fs}px "Libre Franklin",sans-serif`;ctx.textBaseline='middle';const w=ctx.measureText(s).width,y=Y(p);let x=X(p)+r+6,al='start';
   const box=(x,al)=>al==='end'?[x-w,y-fs*.6,x,y+fs*.6]:[x,y-fs*.6,x+w,y+fs*.6];
@@ -345,11 +363,12 @@ function campPts(i){const c=D.camps[i];if(c.pts)return c.pts;const sts=(c[6]||''
   return c.pts=p}
 function campHull(pts,t){const P=[],r=Math.max(9,11*RZ);for(const o of pts){if(t!=null&&o.s>t)continue;const p=proj([o.lon,o.lat]);if(!p)continue;const x=X(p),y=Y(p);for(let a=0;a<12;a++)P.push([x+r*Math.cos(a*Math.PI/6),y+r*Math.sin(a*Math.PI/6)])}return P.length>2?d3.polygonHull(P):null}
 function hullPath(h){ctx.beginPath();h.forEach((q,k)=>k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath()}
-function campArea(i,sel){const pts=campPts(i),col=COL.cat[i%6],full=campHull(pts),now=campHull(pts,S.t);if(!full)return;
+function campFull(i){const c=D.camps[i],k=VB.join()+K+RZ;if(c.hk!==k){c.hk=k;c.hull=campHull(campPts(i))}return c.hull}
+function campArea(i,sel){const pts=campPts(i),col=COL.cat[i%6],full=campFull(i),now=campHull(pts,S.t);if(!full)return;
   ctx.lineJoin='round';hullPath(full);ctx.globalAlpha=sel?.06:.04;ctx.fillStyle=col;ctx.fill();ctx.globalAlpha=sel?.75:.45;ctx.setLineDash([6,5]);ctx.lineWidth=sel?2:1.3;ctx.strokeStyle=col;ctx.stroke();ctx.setLineDash([]);
   if(now){hullPath(now);ctx.globalAlpha=sel?.16:.1;ctx.fill();ctx.globalAlpha=sel?.9:.55;ctx.lineWidth=sel?2:1.3;ctx.stroke()}ctx.globalAlpha=1;
   HITS.push({poly:full,camp:i,html:`<b>${esc(D.camps[i][1])}</b><br>${range(D.camps[i][4],D.camps[i][5])}`})}
-function campLabel(i,sel){const c=D.camps[i],h=campHull(campPts(i));if(!h)return;let top=h[0],bot=h[0];for(const q of h){if(q[1]<top[1])top=q;if(q[1]>bot[1])bot=q}
+function campLabel(i,sel){const c=D.camps[i],h=campFull(i);if(!h)return;let top=h[0],bot=h[0];for(const q of h){if(q[1]<top[1])top=q;if(q[1]>bot[1])bot=q}
   const t=S.t,st=t<c.t0?'begins in '+Math.ceil(c.t0-t)+' days':t>c.t1+1?'ended '+dshort(c.t1):'day '+(Math.floor(t-c.t0)+1)+' of '+(Math.round(c.t1-c.t0)+1);
   const fs=Math.round(Math.max(12,Math.min(15,14*W/975))),nm=c[1].replace(/^(Operations|Campaign) (in|against|on|of) /,'');
   ctx.font=`800 ${fs}px "Libre Franklin",sans-serif`;const w1=ctx.measureText(nm).width;ctx.font=`600 ${fs-2}px "Libre Franklin",sans-serif`;const w=Math.max(w1,ctx.measureText(st).width);
