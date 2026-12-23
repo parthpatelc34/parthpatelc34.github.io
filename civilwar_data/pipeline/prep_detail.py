@@ -270,7 +270,8 @@ for v_ in ush.values():
 # DYER1 organization tables with a [parent < parent] gloss, DYER3 regiment history in full words), with dates a month apart and
 # longer or shorter chains of parent commands. attach_condense.condense() clusters a unit's rows into one group per distinct
 # assignment (rules in its docstring); one entry per group: the fullest chain (best_row), widest dates, all citations, parts unioned.
-from attach_condense import condense as _condense, best_row as _best_row
+from attach_condense import condense as _condense, best_row as _best_row, load_commanders as _load_commanders
+_load_commanders(M)   # round 29: named vs numbered brigades merge only when command_commanders confirms the commander
 _ATLOG = open(os.environ['ATLOG'], 'w') if os.environ.get('ATLOG') else None
 _clusters = collections.defaultdict(list)
 for a in A:
@@ -284,8 +285,9 @@ for u, rows in _clusters.items():
         if _ATLOG and len({attach_key(a['command_path_raw']) for a in g}) > 1:
             _ATLOG.write(u + '\t' + ' || '.join(f"{a['date_from']}-{a['date_to']} [{a['part']}|{a['detachment'][:25]}] {a['command_path_raw']}" for a in g) + '\n')
         best = _best_row(g)
-        df = min((a['date_from'] for a in g if a['date_from']), default='')
-        dt = max((a['date_to'] for a in g if a['date_to']), default='')
+        gd = [a for a in g if not a.get('_wide')] or g   # round 29: a row spanning another group's period does not widen the dates
+        df = min((a['date_from'] for a in gd if a['date_from']), default='')
+        dt = max((a['date_to'] for a in gd if a['date_to']), default='')
         pg = []
         for a in sorted(g, key=lambda a: a['sources']):
             for x in (pages(a['sources'], 4) or '').split(';'):

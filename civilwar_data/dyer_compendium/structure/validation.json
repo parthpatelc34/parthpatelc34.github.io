@@ -7,9 +7,9 @@
    "violations": 5
   },
   "V11_participation_echelon_coverage": {
-   "coverage_pct_combined_edges": 92.66,
-   "echelon_at_event_filled_pct": 63.94,
-   "rows": 71522,
+   "coverage_pct_combined_edges": 92.65,
+   "echelon_at_event_filled_pct": 63.9,
+   "rows": 71425,
    "status": "PASS"
   },
   "V12_unit_losses_le_event_total": {
@@ -77,7 +77,7 @@
    "violations": 280
   },
   "V9_event_tree": {
-   "checked": 3563,
+   "checked": 3562,
    "cycles": 0,
    "dangling": 0,
    "date_containment_violations_high_conf": 0,
@@ -94,7 +94,7 @@
   "attach_conflicts.csv": 960,
   "commanders_conflicts.csv": 1053,
   "csa_conflicts.csv": 94,
-  "events_conflicts.csv": 206,
+  "events_conflicts.csv": 202,
   "integration_conflicts.csv": 84,
   "lineage_conflicts.csv": 2569,
   "navy_conflicts.csv": 153,
@@ -128,13 +128,13 @@
   "csa_person_alias.csv": 1693,
   "csa_spotcheck.csv": 20,
   "csa_validation.csv": 11,
-  "event.csv": 13768,
+  "event.csv": 13757,
   "event_casualties.csv": 2025,
-  "event_casualty_rollup.csv": 2190,
-  "event_part_of.csv": 6418,
-  "event_participation.csv": 71530,
-  "event_participation_all.csv": 71625,
-  "events_conflicts.csv": 206,
+  "event_casualty_rollup.csv": 2191,
+  "event_part_of.csv": 6396,
+  "event_participation.csv": 71433,
+  "event_participation_all.csv": 71528,
+  "events_conflicts.csv": 202,
   "events_validation.csv": 6,
   "integration_conflicts.csv": 84,
   "lineage_conflicts.csv": 2569,

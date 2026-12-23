@@ -99,3 +99,31 @@ bash ../v4design/sync_data.sh                # copy v3 data -> civilwar_v4design
 - **Left:**
   - Row 4af4419de39e (U90313677e0): its muster-out row took the July 10, 1865 discharge date, but the regiment was mustered out June 26, 1863. Needs a curation fix.
   - The unit mini-map track (`trk`) has no guessed flag.
+
+### 2026-12-23: round 29 (spot check seed 777 + open items)
+- **Spot check seed 777.** 222/240 correct, 16 minor, 2 wrong (results: `work/clean/round29/spot777_results.json`). Fixed 16 of 18 against the page text (`work/clean/round29/*_spot777.csv`):
+  - Event names and types corrected to the Part II wording: Action at McMinnville, Actions at Murfreesboro, Action at Alexander's Bridge, Action at Lee's Mills, Affair at Rappahannock Station, Scout to Pickens County, Scout from Memphis / Cape Girardeau, Skirmish near Corinth, and the Vicksburg to Gaines' Landing and Bayou Macon expedition.
+  - Lee's Mills losses: 13 was the total, not captured.
+  - Four wrong unit links dropped and their service rows unlinked: 5th Maine Battery at Franklin's Crossing, 11th Illinois at Bayou Macon, 4th Tennessee at McMinnville, 2nd New Jersey Cavalry at Waterford.
+  - Stock Creek row moved to the 2nd Tennessee Mounted Infantry. 1st Battalion Nebraska Cavalry row redated to 1864.
+  - Places: Hatcher's Run row; "Assaults on Port Hudson" merged into Port Hudson; Daley's Ferry moved AZ to CA.
+  - **Same pattern, systematic:** 88 generated "Scout/Raid/Reconnaissance at|of X" names whose source title is "... from X" renamed (`event_fixes_r29_from_names.csv`).
+  - Not changed: #77 (70th Ohio at Vicksburg "from June 12" is a real partial participation) and #43 (the June 14 / May 27 split already exists).
+- **Muster-out vs discharge.** Row 07ed101038b1 dropped. Step U now dates 4af4419de39e from the June 26, 1863 muster-out. The same pattern was fixed in 4 more units: 189f7d3ee3de-2, dcc7430a2fab-2 and 0f39ea17c6cc dropped; 75fbe6eeff65 redated to 1865-09-30.
+- **83rd/88th USCT (Old).** Three 1865 attachment rows from the DYER1 Part I tables (p1484, p1672, p1685) belong to the New regiments, which already carry them. They were dropped from the Old units.
+- **attach_condense.py** (prep_detail.py now calls `load_commanders(M)`):
+  - Unassigned is treated the same as Unattached.
+  - Commander spellings are unified: Pleasanton/Pleasonton, Stephenson/Stevenson, Averill/Averell.
+  - A named group and a numbered group are joined only when all of these hold: they share the same dates (within a month); a dated command_commanders record shows the commander led that numbered brigade or division in that period; and no other level conflicts. About 143 joins, all spot-checked as correct.
+  - Consecutive printings never join across a different command between them (fixes the 47th USCT Vicksburg / XVI Corps / Vicksburg case). A row that spans another group's period is marked `_wide` and does not widen the dates shown. This produced about 95 splits, mostly VI Corps periods before and after the Shenandoah stint.
+  - Result: 40,137 rows condense to 20,023 entries (was 20,073).
+- **Locations:**
+  - Chimneys: coordinates moved to Fort Sedgwick, Petersburg ("before Fort Hell", approximate).
+  - Clover Hill, Va.: merged into Clover Hill (Appomattox C.H.).
+  - Webster, Mo.: coordinates moved to Washington Co. (approximate).
+- **Still open:**
+  - The 83rd/88th USCT (Old) still have the same three 1865 rows in `command_troops`. There is no troop-fix curation kind.
+  - Gaps left by the spot fixes: no event exists for the separate Dec. 13 skirmish near Murfreesboro, the Oct. 3-4 McMinnville skirmishes, or Fitzhugh's Crossing.
+  - Row 75fbe6eeff65 keeps date_end 1865-10-23 (the discharge date).
+  - Commander spelling variants beyond the three listed (e.g. Guppey/Guppy) are not handled.
+  - Named-vs-numbered duplicates that the commander tables don't cover remain.

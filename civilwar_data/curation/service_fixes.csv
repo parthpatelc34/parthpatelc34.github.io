@@ -3624,3 +3624,16 @@ fb9580e3a162,date_end,1861-09,r28 review: left_undated although bracketed by dat
 07c6635e6183,date_end,1861-09,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
 a15d93101ad4,date_start,1861-07,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
 a15d93101ad4,date_end,1861-08-18,r28 review: left_undated although bracketed by dated organization/move row and muster-out; same pattern elsewhere is inferred
+07ed101038b1,drop,1,"r29 HANDOFF: DYER3 p1178 'Mustered out June 26, 1863, and honorably discharged from service July 10, 1865' - July 10 is the discharge, not a second muster-out; base row 1f8640f517bd keeps June 26, 1863 (step U then dates the 'Three years men transferred' row 4af4419de39e from it)"
+189f7d3ee3de-2,drop,1,"r29 muster/discharge pattern: DYER3 p995 'Mustered out July 28, and discharged July 8, 1865' - the July 8 discharge is not a muster-out; base row keeps July 28"
+dcc7430a2fab-2,drop,1,"r29 muster/discharge pattern: DYER3 p1059 'Mustered out June 5 and honorably discharged from service June 23, 1865' - June 23 is the discharge; base row keeps June 5"
+0f39ea17c6cc,drop,1,"r29 muster/discharge pattern: DYER3 p1890 'Mustered out July 6 and honorably discharged July 20, 1865' - this half is the July 20 discharge; sibling 0f39ea17c6cc-2 keeps the July 6 muster-out"
+75fbe6eeff65,date_start,1865-09-30,"r29 muster/discharge pattern: DYER3 p392 'Mustered out September 30, 1865 Discharged at Indianapolis, Ind., October 23, 1865' - row dated with the discharge (DYER1 p328 also Sept. 30)"
+ffc2ce603c23,event_id,,spot777 #48: 'Operations at Fitzhugh's Crossing' (DYER3 p631) is not Franklin's Crossing (DYER2 p982 lists the 5th Maine Infantry there)
+beac1758ef28,event_id,,spot777 #122: 'Expedition to Gaines' Landing November 6-7' (DYER3 p156) is not the Nov. 6-8 Vicksburg-Bayou Macon expedition
+78010215fb24,event_id,,"spot777 #146: 'Action at McMinnville October 3 (Captured)' (DYER3 p1812) is the Oct. 3-4 skirmishes entry, not the Oct. 4 Action"
+c74de39fbfe3,event_id,,spot777 #171: 'Waterford August 19' (DYER3 p1009) is not the Aug. 16-17 skirmishes
+d10e9beed941,unit_id,U87334cd20b,"spot777 #30: DYER2 p852 'Nov. 15 Skirmish, Stock Creek ... TENNESSEE--2d Mounted Infantry' (2d Infantry is listed at Marysville)"
+bff1e305f0f7,date_start,1864,"spot777 #62: DYER3 p983 'Organized at Omaha January to August, 1864. Attached to District of Nebraska and operating against Indians' - begins 1864"
+bff1e305f0f7,date_end,1865-07,spot777 #62: DYER3 p983 duty ran till July 1865
+cfbd70279b01,location_ids,L44afdd5159;Lf335174cfb,"spot777 #50: DYER2 p1071 'line of Hatcher's and Gravelly Runs' - Hatcher's Run, not 'Hatcher's'"
