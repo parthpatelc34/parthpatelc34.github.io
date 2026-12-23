@@ -165,7 +165,8 @@ Changed: `events` gains `level`. `campaigns` is folded into events, and a compat
 ### 6.3 Re-extraction and curation files
 - **Re-extraction (targeted, Part I only):** capture `from_raw`/`to_raw` on troop lines and the "(Formerly …)" header qualifiers. About 14.8k lines, deterministic regex plus an LLM fallback for wrapped lines (lines wrap mid-token, as in "To 1-Brig. 1-Div. 20-\nCorps Cumb'd").
 - `curation/org_node_merge.csv` (node_a, node_b, reason)
-- `curation/org_edge_override.csv` (child, parent, from, to, action[add|drop|clip], source_page)
+- `curation/org_edge_override.csv` (child, parent, from, to, action[add|drop|clip], source_page, match_from)
+  - `match_from` (optional, YYYY-MM, round 23): an edge's *current* `valid_from` (before this row is applied). When set, `drop` and `clip` touch only the child->parent edge whose `valid_from` equals it, so a pair with several dated edges can be fixed one edge at a time. Blank keeps the old behaviour (every edge of the pair). Ignored by `add`. Rows apply in file order, so a later row must match the `valid_from` left by any earlier clip. Dedupe key for the file: (child, parent, action, match_from).
 - `curation/person_merge.csv` and `person_split.csv`
 - `curation/csa_commander_disambig.csv` (surname, theater, date range, person_id)
 - `curation/event_part_of.csv` (child, parent, relation)

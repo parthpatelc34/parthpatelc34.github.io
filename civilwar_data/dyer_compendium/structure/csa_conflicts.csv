@@ -8,88 +8,89 @@ CSA0006,ambiguous_commander,R471c5bf012,O963a64bfcf,E21990d8241,,,Pursuit of Lee
 CSA0007,ambiguous_commander,R49f203dc20,O963a64bfcf,E34dbb7b1aa,,,Pursuit of Lee [Lee] 1863-07 : ambiguous_missing_date_or_state  
 CSA0008,ambiguous_commander,R62747a5c38,O72f710829b,E87f7758462,,,Lee [Lee] 1863-07-08 : ambiguous_missing_date_or_state  
 CSA0009,ambiguous_commander,R7fe51a6418,O72f710829b,E34dbb7b1aa,,,Lee [Lee] 1863-07 : ambiguous_missing_date_or_state  
-CSA0010,master_person_fuses_leaders,,,,N772037063d,,"band leader merrick: master person ""Merrick (guerrilla leader)"" carries variants of two leaders; no assignment made"
-CSA0011,master_person_fuses_leaders,,,,N94d07c1084,,"band leader cash: master person ""Coleman (guerrilla leader)"" carries variants of two leaders; no assignment made"
-CSA0012,master_person_fuses_leaders,,,,Nb17a8bd3e1,,"band leader marchbank: master person ""Merrick (guerrilla leader)"" carries variants of two leaders; no assignment made"
-CSA0013,opp_units_army_out_of_validity,,,E58eb40b746,Nc671567850,,Lee and his army on 1862-04-16
-CSA0014,suspect_event_link,R011945d70d,Od204eb20fd,E64b31e1fad,,,Surrender of Johnston [Johnston] 1865-02-10 SC: no_evidence surname only as place name (1)
-CSA0015,suspect_event_link,R05b67bdf3c,Oaa805f9d9b,Ed20b9e4117,,,Jackson [Jackson] 1863-06-20 LA: no_evidence surname only as place name (9)
-CSA0016,suspect_event_link,R05df12e57a,Od72d99920f,E3c0a7173c1,,,Johnston [Johnston] 1865-04-07 VA: no_evidence surname not found in event text
-CSA0017,suspect_event_link,R0812cb4add,O72f710829b,Edbccd9084b,,,Lee [Lee] 1865-04-26 NC: no_evidence surname not found in event text
-CSA0018,suspect_event_link,R0d51b2bf92,O0ae8478476,E44fdeed153,,,Forrest [Forrest] 1863-03-25 TN: no_evidence surname not found in event text
-CSA0019,suspect_event_link,R22cdae381f,O0713326707,Ed5b7e09010,,,McCausland [McCausland] 1864-07-31 MD: no_evidence surname only as place name (1)
-CSA0020,suspect_event_link,R258312bdfb,Od72d99920f,E006c3bd794,,,Johnston [Johnston] 1861-09-11 WV: no_evidence surname not found in event text
-CSA0021,suspect_event_link,R25dc37804c,Oaa805f9d9b,Ec900026afa,,,Jackson [Jackson] 1862-04-17 VA: no_evidence surname only as place name (9)
-CSA0022,suspect_event_link,R28115047da,Od72d99920f,Ea715508c22,,,Johnston [Johnston] 1865-03-19 NC: no_evidence surname not found in event text
-CSA0023,suspect_event_link,R28c82ecf8e,Oaa805f9d9b,E60b59cf948,,,Jackson [Jackson] 1862-06-03 VA: no_evidence surname only as place name (8)
-CSA0024,suspect_event_link,R2914a98ac7,Oaa805f9d9b,Ed138f1aa3e,,,Jackson [Jackson] 1863-11-16 VA: no_evidence surname only as place name (11)
-CSA0025,suspect_event_link,R2b538769e4,O72f710829b,E24590c2cbf,,,Lee [Lee] 1862-04-29 VA: no_evidence surname only as place name (10)
-CSA0026,suspect_event_link,R2d06978905,O11b0af7172,Edf348edb05,,,Morgan [Morgan] 1863-07-14 IN: no_evidence surname not found in event text
-CSA0027,suspect_event_link,R3d43d3de7e,O11b0af7172,E5fe163c0c3,,,Morgan [Morgan] 1864-04-13 LA: no_evidence surname not found in event text
-CSA0028,suspect_event_link,R3e355eb8f1,Oe7c11201e4,E092484def9,,,Shelby [Shelby] 1863-03-06 TN: no_evidence surname not found in event text
-CSA0029,suspect_event_link,R3f6830e313,O11b0af7172,Ee83fe0dca6,,,Morgan [Morgan] 1862-12-28 KY: no_evidence surname not found in event text
-CSA0030,suspect_event_link,R45b52db4c0,O11b0af7172,E861b149df5,,,Morgan [Morgan] 1864-10-01 LA: no_evidence surname only as place name (3)
-CSA0031,suspect_event_link,R487229e020,Oaa805f9d9b,Ef505c1dbb0,,,Jackson [Jackson] 1863-12-19 VA: no_evidence surname only as place name (8)
-CSA0032,suspect_event_link,R547e05919a,O11b0af7172,E4a7c66627e,,,Morgan [Morgan] 1864-05-13 LA: no_evidence surname not found in event text
-CSA0033,suspect_event_link,R5b0ec800ff,Oe7c11201e4,E4ffd5e32ba,,,Shelby [Shelby] 1863-01-21 TN: no_evidence surname not found in event text
-CSA0034,suspect_event_link,R60c396b29e,Oe7c11201e4,E78424ad7d2,,,Shelby [Shelby] 1863-06-27 TN: no_evidence surname not found in event text
-CSA0035,suspect_event_link,R62734a88af,Oc53d853cde,Ed9585d954a,,,Scott's forces [Scott] 1862-05-01 AL: no_evidence surname not found in event text
-CSA0036,suspect_event_link,R67d45db2aa,O11b0af7172,E0ebe75a437,,,Morgan [Morgan] 1864-09-20 TN: no_evidence surname not found in event text
-CSA0037,suspect_event_link,R71004492a6,O11b0af7172,E4f37b243c7,,,Morgan [Morgan] 1864-09-16 LA: no_evidence surname not found in event text
-CSA0038,suspect_event_link,R741533ca6c,O1c893d2ede,E516f748400,,,Price [Price] 1864-09-24 : no_evidence surname not found in event text
-CSA0039,suspect_event_link,R76dd638a86,O72f710829b,Eef6343c80e,,,Lee [Lee] 1864-07-30 VA: no_evidence surname only as place name (9)
-CSA0040,suspect_event_link,R7e4d529ed4,O0ae8478476,E31108905d9,,,Forrest [Forrest] 1864-09-24 VA: no_evidence surname only as place name (10)
-CSA0041,suspect_event_link,R7e5344cd33,Oe7c11201e4,Ed69e53ff4f,,,Shelby [Shelby] 1863-10-07 TN: no_evidence surname not found in event text
-CSA0042,suspect_event_link,R8ddb971107,Od72d99920f,Eaca14d02d6,,,Johnston [Johnston] 1865-04-09 VA: no_evidence surname not found in event text
-CSA0043,suspect_event_link,R8e060bb003,O11b0af7172,E8a0a8f03c7,,,Morgan [Morgan] 1864-08-10 LA: no_evidence surname not found in event text
-CSA0044,suspect_event_link,R8eac398d62,Of1182a8941,Ea515482326,,,Van Dorn [Van Dorn] 1863-10-03 TN: no_evidence no person-like mention in event text
-CSA0045,suspect_event_link,R9dc5f0ef72,O72f710829b,Ee00680fb09,,,Lee [Lee] 1861-07-12 VA: no_evidence surname only as place name (1)
-CSA0046,suspect_event_link,Ra0cd3e6153,Oaaa4c0ddc0,E4234efb3ff,,,"Stand Watie (Stan Watie's Mill, Cherokee Nation) [Stand Watie] 1862-07-04 OK: no_evidence no person-like mention in event text"
-CSA0047,suspect_event_link,Ra1c9d0de4b,O11b0af7172,E813697bc69,,,Morgan [Morgan] 1864-12-13 LA: no_evidence surname only as place name (10)
-CSA0048,suspect_event_link,Ra361cd1ca5,O72f710829b,E19c70830b3,,,Lee [Lee] 1862-10-01 VA: no_evidence surname not found in event text
-CSA0049,suspect_event_link,Ra4833b4b17,O72f710829b,E51dc22e5fb,,,Lee [Lee] 1864-07-12 VA: no_evidence surname only as place name (6)
-CSA0050,suspect_event_link,Raa1bd24855,O11b0af7172,E87e2db84bb,,,Morgan [Morgan] 1863-09-29 LA: no_evidence surname not found in event text
-CSA0051,suspect_event_link,Rab0170a1d9,Oaa805f9d9b,E4f6c876339,,,Jackson [Jackson] 1864-02-07 FL: no_evidence surname not found in event text
-CSA0052,suspect_event_link,Rafaf6957b5,O27b6f793a4,Ed00526595f,,,Bragg [Bragg] 1862-10-10 KY: no_evidence surname only as place name (1)
-CSA0053,suspect_event_link,Rb24fa215b9,O11b0af7172,E3594b70026,,,Morgan [Morgan] 1863-10-12 KY: no_evidence surname only as place name (1)
-CSA0054,suspect_event_link,Rc458facfa9,O64590ca5b8,Ec98f44c4b3,,,Jenkins [Jenkins] 1864-04-30 AR: no_evidence surname only as place name (11)
-CSA0055,suspect_event_link,Rc880076267,Oafaceded35,E4234efb3ff,,,Stan Watie [Stan Watie] 1862-07-04 OK: no_evidence no person-like mention in event text
-CSA0056,suspect_event_link,Rd1f13ae1f1,O11b0af7172,E923eaa3505,,,Morgan [Morgan] 1863-09-05 LA: no_evidence surname not found in event text
-CSA0057,suspect_event_link,Rd26106453f,O1c893d2ede,E579886e432,,,Price [Price] 1861-08-07 MO: no_evidence surname only as place name (7)
-CSA0058,suspect_event_link,Rd5fde355bd,Od72d99920f,E7a61a3cd40,,,Johnston [Johnston] 1863-07-05 VA: no_evidence surname not found in event text
-CSA0059,suspect_event_link,Rd6cfb927d0,O0ae8478476,E2aef3cf329,,,Forrest [Forrest] 1862-03-16 TN: no_evidence surname only as place name (8)
-CSA0060,suspect_event_link,Rd7e6023fc7,O27b6f793a4,E9f324ca324,,,Bragg [Bragg] 1862-09-13 MO: no_evidence surname only as place name (11)
-CSA0061,suspect_event_link,Rdf6bec0fc6,Oaa805f9d9b,E3cf56c56aa,,,Jackson [Jackson] 1864-02-07 FL: no_evidence surname not found in event text
-CSA0062,suspect_event_link,Re3d38c1c45,O11b0af7172,E185f21299e,,,Morgan [Morgan] 1864-03-16 TN: no_evidence surname not found in event text
-CSA0063,suspect_event_link,Re585e9c516,O11b0af7172,E2078be338e,,,Morgan [Morgan] 1863-07-05 WV: no_evidence surname not found in event text
-CSA0064,suspect_event_link,Re6770f2d49,Oe7c11201e4,E412f1170d0,,,Shelby [Shelby] 1862-03-25 TN: no_evidence surname not found in event text
-CSA0065,suspect_event_link,Reae8338be5,O228d4c6944,E6a8ad6300d,,,Floyd [Floyd] 1862-12-04 KY: no_evidence surname only as place name (6)
-CSA0066,suspect_event_link,Rec69de401d,O0ae8478476,E28a700cb4f,,,Forrest [Forrest] 1862-12-21 TN: no_evidence surname not found in event text
-CSA0067,suspect_event_link,Rf528ced197,Oe7c11201e4,Ec851be6520,,,Shelby [Shelby] 1863-06-04 TN: no_evidence surname not found in event text
-CSA0068,suspect_event_link,Rfa78144eb4,O11b0af7172,E5df38c8e57,,,Morgan [Morgan] 1861-10-31 KY: no_evidence surname not found in event text
-CSA0069,unresolved_commander,R174a5128cf,O6bf9471468,E904b4d147f,,,Capt. Roberts' Command [Roberts] 1861-05-27 WV:  full name Roberts (Capt.) not unique in master
-CSA0070,unresolved_commander,R1b5a0f43ab,O72f710829b,E4156762610,,,Lee [Lee] 1863-09-16 GA: no_rule 
-CSA0071,unresolved_commander,R20082941e4,O89c77a7916,Ed8fa857b89,,,Hood [Hood] 1863-02-24 KY: no_rule 
-CSA0072,unresolved_commander,R21df476df0,O1645204343,E7970735f4a,,,against Jackson [Jackson] 1863-07-10 MS: no_rule 
-CSA0073,unresolved_commander,R2f0ea05412,Oc95e818d30,,,,Buckner [Buckner]  :  no linked event
-CSA0074,unresolved_commander,R615b78269f,O72f710829b,Ed1b8964f50,,,Lee [Lee] 1863-09-11 GA: no_rule 
-CSA0075,unresolved_commander,R672e8cd9bb,O11b0af7172,E97e22923aa,,,Morgan [Morgan] 1864-08-09 AL: no_rule 
-CSA0076,unresolved_commander,R88fc47bb0b,O72f710829b,E2d9c36585f,,,Lee [Lee] 1861-06-29 VA: no_rule 
-CSA0077,unresolved_commander,R8f5b5e6ab3,O72f710829b,E6b02beae92,,,Lee [Lee] 1863-04-04 SC: no_rule 
-CSA0078,unresolved_commander,R97a3e0d0b6,O4128d0a00c,E62324b612b,,,against Freeman [Freeman] 1861-11-01 MO: no_rule 
-CSA0079,unresolved_commander,R984721e933,Oaa805f9d9b,E7970735f4a,,,Jackson [Jackson] 1863-07-10 MS: no_rule 
-CSA0080,unresolved_commander,R9af1b615bd,O58f8578b91,E2078be338e,,,Loring [Loring] 1863-07-05 WV: no_rule 
-CSA0081,unresolved_commander,Ra6d29e21d5,O11b0af7172,Ebb6d1a27d4,,,Morgan [Morgan] 1864-10-30 KY: no_rule 
-CSA0082,unresolved_commander,Ra89e4f59da,O11b0af7172,E8b39e002c0,,,Morgan [Morgan] 1864-08-02 AL: no_rule 
-CSA0083,unresolved_commander,Ra96f45c11e,O11b0af7172,Eb0f361e6f1,,,Morgan [Morgan] 1864-08-23 AL: no_rule 
-CSA0084,unresolved_commander,Rabf4597d11,O89c77a7916,Ec8f66ad5db,,,Hood [Hood] 1862-10-01 KY: no_rule 
-CSA0085,unresolved_commander,Rb66dc5de6e,O873f8ca727,E4dc4b88e80,,,Lieutenant Washington [Lieutenant Washington] 1864-01-04 WV:  full name Washington (Lieutenant) not unique in master
-CSA0086,unresolved_commander,Rb7d760cb51,O72f710829b,E58eb40b746,,,Lee [Lee] 1862-04-16 VA: no_rule 
-CSA0087,unresolved_commander,Rb7ddf6a309,Oe764aa7dfe,,,,General Lee [Lee]  :  no linked event
-CSA0088,unresolved_commander,Rc1e7ffa10d,O1c893d2ede,E588e1225c6,,,Price [Price] 1865-03-17 AL: no_rule 
-CSA0089,unresolved_commander,Rc580f7cbaf,Ofa6747c678,,,,rear of Wise [Wise]  :  no linked event
-CSA0090,unresolved_commander,Rc62043c3a8,Oc500f84cc2,,,,"Stuart (raid into Pennsylvania, Oct. 1862) [Stuart]  :  no linked event"
-CSA0091,unresolved_commander,Rcdc80f69d0,O58f8578b91,Ee08ed49179,,,Loring [Loring] 1863-07-02 KY: no_rule 
-CSA0092,unresolved_commander,Rd919fab53c,Od72d99920f,E5d22fb40d7,,,Johnston [Johnston] 1864-07-03 SC: no_rule 
-CSA0093,unresolved_commander,Rdab6c42661,O8a37410b56,E5e20b38ed3,,,Green's [Green] 1864-05-24 AR: no_rule 
-CSA0094,unresolved_commander,Re40c793d40,Oaa805f9d9b,Ec500b1b32c,,,Jackson [Jackson] 1864-09-23 VA: no_rule 
+CSA0010,ambiguous_commander,R98f930a40e,O72f710829b,Ecd2fa37288,,,Lee [Lee] 1863-07-05 : ambiguous_missing_date_or_state  
+CSA0011,master_person_fuses_leaders,,,,N772037063d,,"band leader merrick: master person ""Merrick (guerrilla leader)"" carries variants of two leaders; no assignment made"
+CSA0012,master_person_fuses_leaders,,,,N94d07c1084,,"band leader cash: master person ""Coleman (guerrilla leader)"" carries variants of two leaders; no assignment made"
+CSA0013,master_person_fuses_leaders,,,,Nb17a8bd3e1,,"band leader marchbank: master person ""Merrick (guerrilla leader)"" carries variants of two leaders; no assignment made"
+CSA0014,opp_units_army_out_of_validity,,,E58eb40b746,Nc671567850,,Lee and his army on 1862-04-16
+CSA0015,suspect_event_link,R011945d70d,Od204eb20fd,E64b31e1fad,,,Surrender of Johnston [Johnston] 1865-02-10 SC: no_evidence surname only as place name (1)
+CSA0016,suspect_event_link,R05b67bdf3c,Oaa805f9d9b,Ed20b9e4117,,,Jackson [Jackson] 1863-06-20 LA: no_evidence surname only as place name (9)
+CSA0017,suspect_event_link,R05df12e57a,Od72d99920f,E3c0a7173c1,,,Johnston [Johnston] 1865-04-07 VA: no_evidence surname not found in event text
+CSA0018,suspect_event_link,R0812cb4add,O72f710829b,Edbccd9084b,,,Lee [Lee] 1865-04-26 NC: no_evidence surname not found in event text
+CSA0019,suspect_event_link,R0d51b2bf92,O0ae8478476,E44fdeed153,,,Forrest [Forrest] 1863-03-25 TN: no_evidence surname not found in event text
+CSA0020,suspect_event_link,R22cdae381f,O0713326707,Ed5b7e09010,,,McCausland [McCausland] 1864-07-31 MD: no_evidence surname only as place name (1)
+CSA0021,suspect_event_link,R258312bdfb,Od72d99920f,E006c3bd794,,,Johnston [Johnston] 1861-09-11 WV: no_evidence surname not found in event text
+CSA0022,suspect_event_link,R25dc37804c,Oaa805f9d9b,Ec900026afa,,,Jackson [Jackson] 1862-04-17 VA: no_evidence surname only as place name (9)
+CSA0023,suspect_event_link,R28115047da,Od72d99920f,Ea715508c22,,,Johnston [Johnston] 1865-03-19 NC: no_evidence surname not found in event text
+CSA0024,suspect_event_link,R28c82ecf8e,Oaa805f9d9b,E60b59cf948,,,Jackson [Jackson] 1862-06-03 VA: no_evidence surname only as place name (8)
+CSA0025,suspect_event_link,R2914a98ac7,Oaa805f9d9b,Ed138f1aa3e,,,Jackson [Jackson] 1863-11-16 VA: no_evidence surname only as place name (11)
+CSA0026,suspect_event_link,R2b538769e4,O72f710829b,E24590c2cbf,,,Lee [Lee] 1862-04-29 VA: no_evidence surname only as place name (10)
+CSA0027,suspect_event_link,R2d06978905,O11b0af7172,Edf348edb05,,,Morgan [Morgan] 1863-07-14 IN: no_evidence surname not found in event text
+CSA0028,suspect_event_link,R3d43d3de7e,O11b0af7172,E5fe163c0c3,,,Morgan [Morgan] 1864-04-13 LA: no_evidence surname not found in event text
+CSA0029,suspect_event_link,R3e355eb8f1,Oe7c11201e4,E092484def9,,,Shelby [Shelby] 1863-03-06 TN: no_evidence surname not found in event text
+CSA0030,suspect_event_link,R3f6830e313,O11b0af7172,Ee83fe0dca6,,,Morgan [Morgan] 1862-12-28 KY: no_evidence surname not found in event text
+CSA0031,suspect_event_link,R45b52db4c0,O11b0af7172,E861b149df5,,,Morgan [Morgan] 1864-10-01 LA: no_evidence surname only as place name (3)
+CSA0032,suspect_event_link,R487229e020,Oaa805f9d9b,Ef505c1dbb0,,,Jackson [Jackson] 1863-12-19 VA: no_evidence surname only as place name (8)
+CSA0033,suspect_event_link,R547e05919a,O11b0af7172,E4a7c66627e,,,Morgan [Morgan] 1864-05-13 LA: no_evidence surname not found in event text
+CSA0034,suspect_event_link,R5b0ec800ff,Oe7c11201e4,E4ffd5e32ba,,,Shelby [Shelby] 1863-01-21 TN: no_evidence surname not found in event text
+CSA0035,suspect_event_link,R60c396b29e,Oe7c11201e4,E78424ad7d2,,,Shelby [Shelby] 1863-06-27 TN: no_evidence surname not found in event text
+CSA0036,suspect_event_link,R62734a88af,Oc53d853cde,Ed9585d954a,,,Scott's forces [Scott] 1862-05-01 AL: no_evidence surname not found in event text
+CSA0037,suspect_event_link,R67d45db2aa,O11b0af7172,E0ebe75a437,,,Morgan [Morgan] 1864-09-20 TN: no_evidence surname not found in event text
+CSA0038,suspect_event_link,R71004492a6,O11b0af7172,E4f37b243c7,,,Morgan [Morgan] 1864-09-16 LA: no_evidence surname not found in event text
+CSA0039,suspect_event_link,R741533ca6c,O1c893d2ede,E516f748400,,,Price [Price] 1864-09-24 : no_evidence surname not found in event text
+CSA0040,suspect_event_link,R76dd638a86,O72f710829b,Eef6343c80e,,,Lee [Lee] 1864-07-30 VA: no_evidence surname only as place name (9)
+CSA0041,suspect_event_link,R7e4d529ed4,O0ae8478476,E31108905d9,,,Forrest [Forrest] 1864-09-24 VA: no_evidence surname only as place name (10)
+CSA0042,suspect_event_link,R7e5344cd33,Oe7c11201e4,Ed69e53ff4f,,,Shelby [Shelby] 1863-10-07 TN: no_evidence surname not found in event text
+CSA0043,suspect_event_link,R8ddb971107,Od72d99920f,Eaca14d02d6,,,Johnston [Johnston] 1865-04-09 VA: no_evidence surname not found in event text
+CSA0044,suspect_event_link,R8e060bb003,O11b0af7172,E8a0a8f03c7,,,Morgan [Morgan] 1864-08-10 LA: no_evidence surname not found in event text
+CSA0045,suspect_event_link,R8eac398d62,Of1182a8941,Ea515482326,,,Van Dorn [Van Dorn] 1863-10-03 TN: no_evidence no person-like mention in event text
+CSA0046,suspect_event_link,R9dc5f0ef72,O72f710829b,Ee00680fb09,,,Lee [Lee] 1861-07-12 VA: no_evidence surname only as place name (1)
+CSA0047,suspect_event_link,Ra0cd3e6153,Oaaa4c0ddc0,E4234efb3ff,,,"Stand Watie (Stan Watie's Mill, Cherokee Nation) [Stand Watie] 1862-07-04 OK: no_evidence no person-like mention in event text"
+CSA0048,suspect_event_link,Ra1c9d0de4b,O11b0af7172,E813697bc69,,,Morgan [Morgan] 1864-12-13 LA: no_evidence surname only as place name (10)
+CSA0049,suspect_event_link,Ra361cd1ca5,O72f710829b,E19c70830b3,,,Lee [Lee] 1862-10-01 VA: no_evidence surname not found in event text
+CSA0050,suspect_event_link,Ra4833b4b17,O72f710829b,E51dc22e5fb,,,Lee [Lee] 1864-07-12 VA: no_evidence surname only as place name (6)
+CSA0051,suspect_event_link,Raa1bd24855,O11b0af7172,E87e2db84bb,,,Morgan [Morgan] 1863-09-29 LA: no_evidence surname not found in event text
+CSA0052,suspect_event_link,Rab0170a1d9,Oaa805f9d9b,E4f6c876339,,,Jackson [Jackson] 1864-02-07 FL: no_evidence surname not found in event text
+CSA0053,suspect_event_link,Rafaf6957b5,O27b6f793a4,Ed00526595f,,,Bragg [Bragg] 1862-10-10 KY: no_evidence surname only as place name (1)
+CSA0054,suspect_event_link,Rb24fa215b9,O11b0af7172,E3594b70026,,,Morgan [Morgan] 1863-10-12 KY: no_evidence surname only as place name (1)
+CSA0055,suspect_event_link,Rc458facfa9,O64590ca5b8,Ec98f44c4b3,,,Jenkins [Jenkins] 1864-04-30 AR: no_evidence surname only as place name (11)
+CSA0056,suspect_event_link,Rc880076267,Oafaceded35,E4234efb3ff,,,Stan Watie [Stan Watie] 1862-07-04 OK: no_evidence no person-like mention in event text
+CSA0057,suspect_event_link,Rd1f13ae1f1,O11b0af7172,E923eaa3505,,,Morgan [Morgan] 1863-09-05 LA: no_evidence surname not found in event text
+CSA0058,suspect_event_link,Rd26106453f,O1c893d2ede,E579886e432,,,Price [Price] 1861-08-07 MO: no_evidence surname only as place name (7)
+CSA0059,suspect_event_link,Rd5fde355bd,Od72d99920f,E7a61a3cd40,,,Johnston [Johnston] 1863-07-05 VA: no_evidence surname not found in event text
+CSA0060,suspect_event_link,Rd6cfb927d0,O0ae8478476,E2aef3cf329,,,Forrest [Forrest] 1862-03-16 TN: no_evidence surname only as place name (8)
+CSA0061,suspect_event_link,Rd7e6023fc7,O27b6f793a4,E9f324ca324,,,Bragg [Bragg] 1862-09-13 MO: no_evidence surname only as place name (11)
+CSA0062,suspect_event_link,Rdf6bec0fc6,Oaa805f9d9b,E3cf56c56aa,,,Jackson [Jackson] 1864-02-07 FL: no_evidence surname not found in event text
+CSA0063,suspect_event_link,Re3d38c1c45,O11b0af7172,E185f21299e,,,Morgan [Morgan] 1864-03-16 TN: no_evidence surname not found in event text
+CSA0064,suspect_event_link,Re585e9c516,O11b0af7172,E2078be338e,,,Morgan [Morgan] 1863-07-05 WV: no_evidence surname not found in event text
+CSA0065,suspect_event_link,Re6770f2d49,Oe7c11201e4,E412f1170d0,,,Shelby [Shelby] 1862-03-25 TN: no_evidence surname not found in event text
+CSA0066,suspect_event_link,Reae8338be5,O228d4c6944,E6a8ad6300d,,,Floyd [Floyd] 1862-12-04 KY: no_evidence surname only as place name (6)
+CSA0067,suspect_event_link,Rec69de401d,O0ae8478476,E28a700cb4f,,,Forrest [Forrest] 1862-12-21 TN: no_evidence surname not found in event text
+CSA0068,suspect_event_link,Rf528ced197,Oe7c11201e4,Ec851be6520,,,Shelby [Shelby] 1863-06-04 TN: no_evidence surname not found in event text
+CSA0069,suspect_event_link,Rfa78144eb4,O11b0af7172,E5df38c8e57,,,Morgan [Morgan] 1861-10-31 KY: no_evidence surname not found in event text
+CSA0070,unresolved_commander,R174a5128cf,O6bf9471468,E904b4d147f,,,Capt. Roberts' Command [Roberts] 1861-05-27 WV:  full name Roberts (Capt.) not unique in master
+CSA0071,unresolved_commander,R1b5a0f43ab,O72f710829b,E4156762610,,,Lee [Lee] 1863-09-16 GA: no_rule 
+CSA0072,unresolved_commander,R20082941e4,O89c77a7916,Ed8fa857b89,,,Hood [Hood] 1863-02-24 KY: no_rule 
+CSA0073,unresolved_commander,R21df476df0,O1645204343,E7970735f4a,,,against Jackson [Jackson] 1863-07-10 MS: no_rule 
+CSA0074,unresolved_commander,R2f0ea05412,Oc95e818d30,,,,Buckner [Buckner]  :  no linked event
+CSA0075,unresolved_commander,R615b78269f,O72f710829b,Ed1b8964f50,,,Lee [Lee] 1863-09-11 GA: no_rule 
+CSA0076,unresolved_commander,R672e8cd9bb,O11b0af7172,E97e22923aa,,,Morgan [Morgan] 1864-08-09 AL: no_rule 
+CSA0077,unresolved_commander,R88fc47bb0b,O72f710829b,E2d9c36585f,,,Lee [Lee] 1861-06-29 VA: no_rule 
+CSA0078,unresolved_commander,R8f5b5e6ab3,O72f710829b,E6b02beae92,,,Lee [Lee] 1863-04-04 SC: no_rule 
+CSA0079,unresolved_commander,R97a3e0d0b6,O4128d0a00c,E62324b612b,,,against Freeman [Freeman] 1861-11-01 MO: no_rule 
+CSA0080,unresolved_commander,R984721e933,Oaa805f9d9b,E7970735f4a,,,Jackson [Jackson] 1863-07-10 MS: no_rule 
+CSA0081,unresolved_commander,R9af1b615bd,O58f8578b91,E2078be338e,,,Loring [Loring] 1863-07-05 WV: no_rule 
+CSA0082,unresolved_commander,Ra6d29e21d5,O11b0af7172,Ebb6d1a27d4,,,Morgan [Morgan] 1864-10-30 KY: no_rule 
+CSA0083,unresolved_commander,Ra89e4f59da,O11b0af7172,E8b39e002c0,,,Morgan [Morgan] 1864-08-02 AL: no_rule 
+CSA0084,unresolved_commander,Ra96f45c11e,O11b0af7172,Eb0f361e6f1,,,Morgan [Morgan] 1864-08-23 AL: no_rule 
+CSA0085,unresolved_commander,Rabf4597d11,O89c77a7916,Ec8f66ad5db,,,Hood [Hood] 1862-10-01 KY: no_rule 
+CSA0086,unresolved_commander,Rb66dc5de6e,O873f8ca727,E4dc4b88e80,,,Lieutenant Washington [Lieutenant Washington] 1864-01-04 WV:  full name Washington (Lieutenant) not unique in master
+CSA0087,unresolved_commander,Rb7d760cb51,O72f710829b,E58eb40b746,,,Lee [Lee] 1862-04-16 VA: no_rule 
+CSA0088,unresolved_commander,Rb7ddf6a309,Oe764aa7dfe,,,,General Lee [Lee]  :  no linked event
+CSA0089,unresolved_commander,Rc1e7ffa10d,O1c893d2ede,E588e1225c6,,,Price [Price] 1865-03-17 AL: no_rule 
+CSA0090,unresolved_commander,Rc580f7cbaf,Ofa6747c678,,,,rear of Wise [Wise]  :  no linked event
+CSA0091,unresolved_commander,Rc62043c3a8,Oc500f84cc2,,,,"Stuart (raid into Pennsylvania, Oct. 1862) [Stuart]  :  no linked event"
+CSA0092,unresolved_commander,Rcdc80f69d0,O58f8578b91,Ee08ed49179,,,Loring [Loring] 1863-07-02 KY: no_rule 
+CSA0093,unresolved_commander,Rd919fab53c,Od72d99920f,E5d22fb40d7,,,Johnston [Johnston] 1864-07-03 SC: no_rule 
+CSA0094,unresolved_commander,Rdab6c42661,O8a37410b56,E5e20b38ed3,,,Green's [Green] 1864-05-24 AR: no_rule 
+CSA0095,unresolved_commander,Re40c793d40,Oaa805f9d9b,Ec500b1b32c,,,Jackson [Jackson] 1864-09-23 VA: no_rule 

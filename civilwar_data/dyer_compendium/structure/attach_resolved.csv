@@ -4951,7 +4951,7 @@ Tabb5a61428,U1e7be876fc,1863-01,1863-09,XVII Corps,7th Division,2nd Brigade,,reg
 Te06e613d1e,U1e7be876fc,1863-01,1863-09,XVII Corps,7th Division,2nd Brigade,Army of the Tennessee,regimental_index;troop_table,,DYER1:p1499;DYER1:p522,resolved,brigade,Cf4c0815fb1,Cacd410d100,Ce9972331df,0.85,,confirms
 T8e0b9e59d4,U1e7be876fc,1863-09,1863-12,XVII Corps,2nd Division,2nd Brigade,,regimental_history,,DYER3:p1505,resolved,brigade,C7c34a10614,Cacd410d100,Cd574bce18c,0.85,,confirms
 Tac09797d47,U1e7be876fc,1863-09,1863-12,XVII Corps,2nd Division,2nd Brigade,Army of the Tennessee,regimental_index;troop_table,,DYER1:p1500;DYER1:p522,resolved,brigade,C7c34a10614,Cacd410d100,Cd574bce18c,0.85,,confirms
-Tf2e3935a48,U1e7be876fc,1863-12,1864-01,XVI Corps,7th Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1438,resolved,brigade,C38bb599b83,C13040033fb,Cd9ffe43cf5,0.85,,confirms
+Tf2e3935a48,U1e7be876fc,1863-12,1864-01,XVI Corps,7th Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1438,resolved,brigade,C38bb599b83,C13040033fb,Cd9ffe43cf5,0.85,,disagrees_part1
 T67b58fab1e,U1e7be876fc,1863-12,1865-04,XV Corps,3rd Division,2nd Brigade,,regimental_history;troop_table,,DYER1:p1430;DYER3:p1505,resolved,brigade,Cfd41269e83,C344ee66073,Cd67cacec0b,0.85,,confirms
 Tb2807b4da7,U1e7be876fc,1863-12,1865-04,XV Corps,3rd Division,2nd Brigade,Army of the Tennessee,regimental_index,,DYER1:p522,resolved,brigade,Cfd41269e83,C344ee66073,Cd67cacec0b,0.85,,confirms
 Tb6331d8b03,U1e7be876fc,1865-04,,,2nd Division,1st Brigade,,regimental_history,,DYER3:p1505,not_corps_rooted,,,,,,,
@@ -6014,7 +6014,7 @@ Tee716c324d,U255f2d5b71,1863-01,1863-09,XVII Corps,7th Division,2nd Brigade,,reg
 Teba0cd325d,U255f2d5b71,1863-01,1863-09,XVII Corps,7th Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1499,resolved,brigade,Cf4c0815fb1,Cacd410d100,Ce9972331df,0.85,,confirms
 T67837ca171,U255f2d5b71,1863-09,1863-12,XVII Corps,2nd Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p300;DYER3:p221,resolved,brigade,C7c34a10614,Cacd410d100,Cd574bce18c,0.85,,confirms
 T41f0fa4173,U255f2d5b71,1863-09,1863-12,XVII Corps,2nd Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1500,resolved,brigade,C7c34a10614,Cacd410d100,Cd574bce18c,0.85,,confirms
-T786ad206d5,U255f2d5b71,1863-12,1864-01,XVI Corps,7th Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1438,resolved,brigade,C38bb599b83,C13040033fb,Cd9ffe43cf5,0.85,,confirms
+T786ad206d5,U255f2d5b71,1863-12,1864-01,XVI Corps,7th Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1438,resolved,brigade,C38bb599b83,C13040033fb,Cd9ffe43cf5,0.85,,disagrees_part1
 Ta184e9a9c9,U255f2d5b71,1863-12,1865-04,XV Corps,3rd Division,2nd Brigade,,regimental_history;regimental_index;troop_table,,DYER1:p1430;DYER1:p300;DYER3:p221,resolved,brigade,Cfd41269e83,C344ee66073,Cd67cacec0b,0.85,,confirms
 Te8381cd096,U255f2d5b71,1865-04,1865-08,XV Corps,1st Division,2nd Brigade,,regimental_history,,DYER3:p221,resolved,brigade,C060b8ffc83,C344ee66073,C75a336fbf3,0.85,,disagrees_part1
 Tcd366c3268,U255f2d5b71,1865-04,1865-08,XV Corps,2nd Division,1st Brigade,,troop_table,,DYER1:p1427,resolved,brigade,Cf049b02168,C344ee66073,C28072a6f26,0.85,,confirms
@@ -19983,7 +19983,7 @@ Tc8b075fd9c,U81078ad877,1863-01,1863-11,XIX Corps,3rd Division,,,regimental_hist
 T6300157f17,U81078ad877,1863-01,1863-11,XIX Corps,3rd Division,,,regimental_index,,DYER1:p383,resolved,division,Ca67bf9c2d3,C83b73d06f0,Ca67bf9c2d3,0.85,,confirms_ancestor
 T3d0715a89e,U81078ad877,1863-01,1864-04,XIX Corps,3rd Division,,,troop_table,,DYER1:p1617,resolved,division,Ca67bf9c2d3,C83b73d06f0,Ca67bf9c2d3,0.85,,confirms_ancestor
 T14f597fae9,U81078ad877,1863-11,1864-02,,,,,troop_table,,DYER1:p1642,not_corps_rooted,,,,,,,
-T0fbb198412,U81078ad877,1863-11,1864-02,XIX Corps,,,,regimental_index,,DYER1:p383,resolved,corps,C83b73d06f0,C83b73d06f0,,0.85,,confirms_ancestor
+T0fbb198412,U81078ad877,1863-11,1864-02,XIX Corps,,,,regimental_index,,DYER1:p383,resolved,corps,C83b73d06f0,C83b73d06f0,,0.85,,disagrees_part1
 T94996c270f,U81078ad877,1863-11,1864-03,XIX Corps,1st Division,,,regimental_history,,DYER3:p705,ambiguous_contains,,,,,,C520074825f;C5a5c1a2972,
 T3097373497,U81078ad877,1864-02,1864-03,XIX Corps,1st Division,,,regimental_index,,DYER1:p383,ambiguous_contains,,,,,,C520074825f;C5a5c1a2972,
 Td49d0086a1,U81078ad877,1864-02,1864-03,XIX Corps,1st Division,,,troop_table,,DYER1:p1608,ambiguous_contains,,,,,,C520074825f;C5a5c1a2972,
@@ -22895,7 +22895,7 @@ T9924c799de,U95640691e7,1862-11,1863-05,III Corps,3rd Division,,Army of the Poto
 Tb34209045b,U95640691e7,1862-11,1863-05,III Corps,3rd Division,Artillery Brigade,Army of the Potomac,regimental_history,,DYER3:p1135,path_unresolved,corps,C4ba28821a7,,,,C4ba28821a7,
 T88b44194cc,U95640691e7,1863-05,1863-05,III Corps,,Artillery Brigade,Army of the Potomac,regimental_index,,DYER1:p456,resolved,brigade,Cdf64e0d8f4,C4ba28821a7,,0.85,,new
 T72fd13e18b,U95640691e7,1863-05,1863-05,III Corps,,Artillery Brigade,,regimental_history,,DYER3:p1135,resolved,brigade,Cdf64e0d8f4,C4ba28821a7,,0.85,,new
-T59c421c211,U95640691e7,1863-05,1863-06,III Corps,,Artillery Brigade,Army of the Potomac,troop_table,,DYER1:p764,resolved,brigade,Cdf64e0d8f4,C4ba28821a7,,0.85,,confirms
+T59c421c211,U95640691e7,1863-05,1863-06,III Corps,,Artillery Brigade,Army of the Potomac,troop_table,,DYER1:p764,resolved,brigade,Cdf64e0d8f4,C4ba28821a7,,0.85,,disagrees_part1
 T8ed8ed1cc9,U95640691e7,1863-05,1863-07,,,4th Volunteer Brigade,Army of the Potomac,troop_table,,DYER1:p715,not_corps_rooted,,,,,,,
 T14b1a30ffe,U95640691e7,1863-05,1864-01,,,,,regimental_index,,DYER1:p456,not_corps_rooted,,,,,,,
 T6d1cffb4ed,U95640691e7,1863-05,1864-01,,,4th Volunteer Brigade,Army of the Potomac,regimental_index,,DYER1:p456,not_corps_rooted,,,,,,,
@@ -27186,7 +27186,7 @@ T166a88bed4,Uaf7eb7de28,1863-01,1863-09,XVII Corps,7th Division,2nd Brigade,,reg
 Td2483a90d6,Uaf7eb7de28,1863-01,1863-09,XVII Corps,7th Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1499,resolved,brigade,Cf4c0815fb1,Cacd410d100,Ce9972331df,0.85,,confirms
 Td2344d8a3d,Uaf7eb7de28,1863-09,1863-12,XVII Corps,2nd Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p346;DYER3:p502,resolved,brigade,C7c34a10614,Cacd410d100,Cd574bce18c,0.85,,confirms
 Tf92c354eed,Uaf7eb7de28,1863-09,1863-12,XVII Corps,2nd Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1500,resolved,brigade,C7c34a10614,Cacd410d100,Cd574bce18c,0.85,,confirms
-T231e38737a,Uaf7eb7de28,1863-12,1864-01,XVI Corps,7th Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1438,resolved,brigade,C38bb599b83,C13040033fb,Cd9ffe43cf5,0.85,,confirms
+T231e38737a,Uaf7eb7de28,1863-12,1864-01,XVI Corps,7th Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1438,resolved,brigade,C38bb599b83,C13040033fb,Cd9ffe43cf5,0.85,,disagrees_part1
 T368f0655c3,Uaf7eb7de28,1863-12,1864-10,XV Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1430,resolved,brigade,Cfd41269e83,C344ee66073,Cd67cacec0b,0.85,,confirms
 T45f6a40d6e,Uaf7eb7de28,1863-12,1865-04,XV Corps,3rd Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p346;DYER3:p502,resolved,brigade,Cfd41269e83,C344ee66073,Cd67cacec0b,0.85,,confirms
 T75c859682d,Uaf7eb7de28,1865-01,1865-04,XV Corps,3rd Division,2nd Brigade,,troop_table,,DYER1:p1430,resolved,brigade,Cfd41269e83,C344ee66073,Cd67cacec0b,0.85,,confirms
@@ -29037,7 +29037,7 @@ T09f12d7264,Ubb577432b8,1863-01,1863-09,XVII Corps,7th Division,2nd Brigade,,reg
 T428a9846a3,Ubb577432b8,1863-01,1863-09,XVII Corps,7th Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1499,resolved,brigade,Cf4c0815fb1,Cacd410d100,Ce9972331df,0.85,,confirms
 Tcccef0b3ae,Ubb577432b8,1863-09,1863-12,XVII Corps,2nd Division,2nd Brigade,,regimental_history;regimental_index,,DYER1:p419;DYER3:p934,resolved,brigade,C7c34a10614,Cacd410d100,Cd574bce18c,0.85,,confirms
 T1f9c45face,Ubb577432b8,1863-09,1863-12,XVII Corps,2nd Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1500,resolved,brigade,C7c34a10614,Cacd410d100,Cd574bce18c,0.85,,confirms
-Te0aff4c3e5,Ubb577432b8,1863-12,1864-01,XVI Corps,7th Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1438,resolved,brigade,C38bb599b83,C13040033fb,Cd9ffe43cf5,0.85,,confirms
+Te0aff4c3e5,Ubb577432b8,1863-12,1864-01,XVI Corps,7th Division,2nd Brigade,Army of the Tennessee,troop_table,,DYER1:p1438,resolved,brigade,C38bb599b83,C13040033fb,Cd9ffe43cf5,0.85,,disagrees_part1
 T55dd950391,Ubb577432b8,1863-12,1864-10,XV Corps,3rd Division,2nd Brigade,,regimental_history;troop_table,,DYER1:p1430;DYER3:p934,resolved,brigade,Cfd41269e83,C344ee66073,Cd67cacec0b,0.85,,confirms
 Tb1b913ed5b,Ubb577432b8,1863-12,1864-10,XV Corps,3rd Division,2nd Brigade,,regimental_index,,DYER1:p419,resolved,brigade,Cfd41269e83,C344ee66073,Cd67cacec0b,0.85,,confirms
 T348dcd88d0,Ubb645f9f54,,1862-02,,,1st Brigade,,regimental_history,,DYER3:p110,not_corps_rooted,,,,,,,

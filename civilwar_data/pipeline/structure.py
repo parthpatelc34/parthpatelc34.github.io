@@ -111,6 +111,8 @@ def apply_edge_overrides(edges, nodes, ic):
                   child->parent edge already exists only fills in missing dates.
     action drop : remove every child->parent edge (parent '*' = every edge of the child).
     action clip : set valid_from/valid_to (non-empty values only) on the child->parent edges.
+    match_from  : optional (YYYY-MM). When set, drop/clip touch only the child->parent edge whose
+                  current valid_from equals it; blank keeps the all-edges behaviour.
     Returns (edges, {child: parent} for adds) so army conflicts can show chosen_parent.
     """
     p = os.path.join(CUR, 'org_edge_override.csv')
@@ -122,6 +124,10 @@ def apply_edge_overrides(edges, nodes, ic):
         if not c or not act:
             continue
         match = [e for e in edges if e['child_id'] == c and (par == '*' or e['parent_id'] == par)]
+        mf = (o.get('match_from') or '').strip()
+        if mf and act in ('drop', 'clip'):
+            # round 23: restrict drop/clip to the single edge whose current valid_from == match_from
+            match = [e for e in match if (e.get('valid_from') or '') == mf]
         if act == 'drop':
             ids = {e['edge_id'] for e in match}
             edges = [e for e in edges if e['edge_id'] not in ids]

@@ -750,15 +750,17 @@ def main():
     if os.path.exists(ovp):
         for o in rd(ovp):
             c, p, act = o.get('child', '').strip(), o.get('parent', '').strip(), (o.get('action') or 'add').strip()
+            mf = (o.get('match_from') or '').strip()   # round 23: optional valid_from selector
             if not c or not p:
                 continue
+            hit = lambda e: e['child_id'] == c and e['parent_id'] == p and (not mf or (e['valid_from'] or '') == mf)
             if act == 'drop':
                 before = len(edge_rows)
-                edge_rows[:] = [e for e in edge_rows if not (e['child_id'] == c and e['parent_id'] == p)]
+                edge_rows[:] = [e for e in edge_rows if not hit(e)]
                 n_ov['drop'] += before - len(edge_rows)
             elif act == 'clip':
                 for e in edge_rows:
-                    if e['child_id'] == c and e['parent_id'] == p:
+                    if hit(e):
                         e['valid_from'], e['valid_to'] = o.get('from', ''), o.get('to', '')
                         n_ov['clip'] += 1
             elif act == 'add':
@@ -878,7 +880,7 @@ def main():
        [dict(parent_raw=k, n_children=v, action='', note='') for k, v in miss.items()])
     ov = os.path.join(CUR, 'org_edge_override.csv')
     if not os.path.exists(ov):
-        wr(ov, ['child', 'parent', 'from', 'to', 'action', 'source_page'], [])
+        wr(ov, ['child', 'parent', 'from', 'to', 'action', 'source_page', 'match_from'], [])
     val['rows'] = dict(army_org_node=n1, army_org_node_name=n2, army_org_edge=n3, army_conflicts=n4,
                        org_node_merge_seed=n5,
                        command_edges=len(cmd_edges), troop_edges=n3 - len(cmd_edges))
