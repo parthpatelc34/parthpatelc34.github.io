@@ -19,7 +19,7 @@ def R(n): return list(csv.DictReader(open(os.path.join(M, n + '.csv'), encoding=
 LET = 'ABCDEFGHIKLMN'  # Dyer never uses J
 ORD = 'ABCDEFGHIKLMN'
 CO = r"""(?:Compan(?:y|ies)|Co\.?'s\.?|Co(?:'s|s)?\.?|Cos\.?|Co's\.?)(?:\s*,)?"""
-ITEM = r"""(?:["'\u201c\u201d\u2018\u2019]\s?)?(?:[A-HIK-N]|\d{1,2})\b(?:[.,]?["'\u201c\u201d\u2018\u2019]|\.(?!\s*(?!and\b|to\b)[a-z]))?"""
+ITEM = r"""(?:["'\u201c\u201d\u2018\u2019]\s?)?(?:[A-HIK-N]|\d{1,2})\b(?!\.[A-Z])(?:[.,]?["'\u201c\u201d\u2018\u2019]|\.(?!\s*(?!and\b|to\b)[a-z]))?"""
 Q = "[\"'\u201c\u201d\u2018\u2019]"
 SEP = r"""(?:\s*(?:,|\.|and|&|to|-|\band\b)\s*(?:and\s+)?|\s+(?=""" + Q + r""")|\s(?=[A-HIK-N]\b(?![.']\s*[a-z])))"""  # quoted lists may carry the comma inside the quotes: '"A," "F"'
 GROUP = re.compile(CO + r"""\s*(?P<l>""" + ITEM + r"""(?:""" + SEP + ITEM + r""")*)""")
@@ -51,6 +51,10 @@ def groups(s, first_only=False, skip_dest=True):
         # "Co. A" must look like a company: a bare 'Co.' followed by a digit is usually a county ('Co. 2'): require quotes or 'Company' for digits
         # "Co. C, 10th Ill. Infy." names the company of *another* regiment the unit came from
         if skip_dest and re.match(r'\s*,?\s*\d+(?:st|nd|rd|th)\b', s[m.end():]): continue
+        # 'Cos. "A" and "B," Thielman's Battalion' / 'Co. "C," Schambeck's Company': companies of another named unit
+        if re.match(r"""\s*[,"\u201d]*\s*(?:[A-Z][a-z]+(?:'s|s')\s+(?:Independent\s+)?(?:Battalion|Company|Regiment|Squadron|Battery|Cavalry|Infantry)|\d+(?:st|nd|rd|th|d)\s+(?:[A-Z][a-z]*\.?\s+){0,3}(?:Infy|Inf|Infantry|Cav|Cavalry|Arty|Artillery|Regiment|Regt|Militia|H\.\s*A)\b)""", s[m.end():]): continue
+        # 'attached to / assigned to / transferred to <unit> ... as Co. H': destination even when far back
+        if re.search(r'\b(?:attached|assigned|transferred|consolidated|merged|became|later)\b[^;()]{0,120}\bas\s*$', s[:m.start()], re.I): continue
         ls = letters(m['l'])
         if not ls: continue
         if any(x.isdigit() for x in ls) and not re.match(r'Compan', m.group(0)): continue
@@ -69,22 +73,55 @@ def label(det):
     if re.search(r'veteran', d): return 'veterans'
     if re.search(r'recruit', d): return 'recruits'
     if re.fullmatch(r'sections?', d.strip()): return 'section'
-    if re.search(r'\bdet(?:achments?|\.)?\b|\b\d+ co(?:s|\'s)?\b|\bcompan(?:y|ies)\b|\bbattalion\b', d): return 'detachment'
+    if re.search(r'\bdet(?:achments?|\.)?\b|\b\d+[ -]co(?:s|\'s)?\b|\bcompan(?:y|ies)\b|\bbattalion\b', d): return 'detachment'
     return ''
 
 def comps(det):
     if not det: return []
+    det = det.replace('*', '').replace("'\"", '"')  # OCR noise: Cos. '*H," "L"
     if ';' in det:  # '1 Co,;Cos. "D" and "F"': prefer the segment(s) that name letters over a bare count
         segs = [comps(p) for p in det.split(';') if p.strip()]
         named = [c for sg in segs for c in sg if c in ORD or c.isdigit()]
-        if named: return list(dict.fromkeys(named + [c for sg in segs for c in sg if c not in ORD and not c.isdigit() and c != 'detachment']))
-    ls = groups(det, first_only=len(det) > 60, skip_dest=False)
+        if named: return list(dict.fromkeys(named + [c for sg in segs for c in sg if c not in ORD and not c.isdigit()]))
+    ls = groups(det, skip_dest=False)
     if ls:
-        cs = ls[0][0] if len(det) > 60 else list(dict.fromkeys(x for g, _ in ls for x in g))
+        cs = list(dict.fromkeys(x for g, _ in ls for x in g))
         bn = re.search(r'\b(\d)(?:st|nd|rd|th)\s+battalion', det, re.I)  # 'Cos. "A" and "F" 1st Battalion': keep the battalion too
-        return cs + (['battalion ' + bn[1]] if bn else [])
+        wg = re.search(r'\b(right|left)\s+wing\b', det, re.I)
+        return cs + (['battalion ' + bn[1]] if bn else []) + ([wg[1].lower() + ' wing'] if wg else [])
+    od = ordinals(det)
+    if od: return od
     lb = label(det)
+    if lb == 'veterans' and re.search(r'recruit', det, re.I): return ['veterans', 'recruits']
     return [lb] if lb else []
+
+ORDCO = re.compile(r'\b(\d{1,2})(?:st|nd|rd|th|d)\s+Co(?:mpany|mpanies|\.|s\.?)?(?![a-z])(?!\.?\s*(?:[A-Z][a-z]*\.?\s*){0,2}(?:H\.\s*A|Heavy|Arty|Artillery|Mass|Me|N\.\s*H|Maine))')
+def ordinals(det):
+    """'1st Co.', '2d Company', '5th Company, 2nd Battalion' -> ['1st Co.'] (+ 'battalion 2')."""
+    out = []
+    ns = []
+    for m in ORDCO.finditer(det):
+        pre = re.search(r'((?:\d{1,2}(?:st|nd|rd|th|d)\s*(?:,|and|&)\s*)+)$', det[:m.start()])  # '6th, 7th and 8th Companies'
+        ns += (re.findall(r'(\d{1,2})(?:st|nd|rd|th|d)', pre[1]) if pre else []) + [m[1]]
+    for n in map(int, ns):
+        if not 0 < n <= 30: continue
+        out.append('%d%s Co.' % (n, 'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')))
+    if out:
+        bn = re.search(r'\b(\d)(?:st|nd|rd|th|d)\s+battalion', det, re.I)
+        if bn: out.append('battalion ' + bn[1])
+    return list(dict.fromkeys(out))
+
+BARE = re.compile(r"""(?<![\w"'])((?:["\u201c][A-HIK-N],?["\u201d]\s*(?:,|and|&)?\s*)+)(?=(?:at|to|on|in|moved|left|joined?|ordered|sent|garrison|march(?:ed)?)\s+[A-Z])""")
+def bare(txt):
+    """'"E" at Elmira, "F" at Rochester' / 'Cos. "B," "C" at X, "A" and "F" at Y': quoted letters only, followed by a place / movement verb,
+    and only when the sentence already speaks of companies (Co./Companies earlier) or the row opens with the list."""
+    out = []; ok = False
+    for m in BARE.finditer(txt):
+        if m.start() <= 2: ok = True
+        if not ok and not re.search(CO, txt[:m.start()]): continue
+        if re.search(r'\b(?:Battery|Batteries|Ship|Steamer|Fort)\s*$', txt[:m.start()]): continue
+        out += re.findall(r'[A-HIK-N]', m[1])
+    return list(dict.fromkeys(out))
 
 MONTHS = {m: i + 1 for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
 DRX = re.compile(r"""\b(Jan(?:uary|y)?|Feb(?:ruary|y)?|March|Mar|April|Apl|Apr|May|June|Jun|July|Jul|Aug(?:ust)?|Sept(?:ember)?|Sep|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s*(\d{1,2})?(?:st|nd|rd|th)?(?:,?\s*(1[86]\d\d))?""")
@@ -174,6 +211,10 @@ for r in S:
             if re.search(r'\d(?:st|nd|rd|th|d)\s*$', txt[:pm.start()]): continue  # '4th (Cos. "C," "E"), 5th Cavalry' names another regiment's companies
             g = groups(pm[1], skip_dest=False)
             if g and g[0][1].start() == 0: cs = list(dict.fromkeys(x for gg, _ in g for x in gg)); how = 'service_text'; break
+    if not det and k not in ADMIN and k not in ('transferred', 'consolidated'):  # quoted letter lists without 'Co.' before each ('"E" at Elmira, "F" at Rochester')
+        g = groups(txt) if re.search(CO, txt) else []
+        b = bare(txt)
+        if b: cs = list(dict.fromkeys(list(cs) + [x for gg, _ in g for x in gg] + b)); how = 'service_text'
     for c in cs:
         add(r['unit_id'], c, k, r['date_start'], r['date_end'], loc, r['event_id'], txt, r['row_id'], r['sources'], how)
 
@@ -186,7 +227,7 @@ for a in R('unit_attachments'):
 for p in R('event_participants'):
     e = EV.get(p['event_id'])
     if not e: continue
-    for c in comps(p['detachment'].split(';')[0]):
+    for c in comps(p['detachment']):
         if (p['unit_id'], c, p['event_id']) in have: continue
         have.add((p['unit_id'], c, p['event_id']))
         add(p['unit_id'], c, 'event', e['date_start'], e['date_end'], '', p['event_id'], e['name'], 'ep:' + p['event_id'] + ':' + p['unit_id'], p['sources'], 'participant')
@@ -197,14 +238,14 @@ for o in out:
     key = (o['unit_id'], o['company'], o['kind'], o['date_start'], o['event_id'] or re.sub(r'\W', '', o['text'].lower())[:50])
     if key in seen: continue
     seen.add(key); final.append(o)
-def ckey(c): return (0, ORD.index(c)) if c in ORD else (1, int(c)) if c.isdigit() else (2, c)
+def ckey(c): return (0, ORD.index(c)) if c in ORD else (1, int(c)) if c.isdigit() else (1, int(re.match(r'\d+', c)[0]) + 100) if re.match(r'\d+\w* Co\.$', c) else (2, c)
 final.sort(key=lambda o: (o['unit_id'], ckey(o['company']), o['date_start'] or '9', o['kind']))
 cols = ['unit_id', 'company', 'kind', 'date_start', 'date_end', 'place', 'location_id', 'event_id', 'text', 'source_row_id', 'sources', 'basis']
 with open(os.path.join(M, 'unit_companies.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, cols); w.writeheader(); w.writerows(final)
 units = {o['unit_id'] for o in final}
-lettered = {o['unit_id'] for o in final if o['company'] in ORD or o['company'].isdigit()}
+lettered = {o['unit_id'] for o in final if o['company'] in ORD or o['company'].isdigit() or o['company'].endswith(' Co.')}
 print('unit_companies rows', len(final), 'units', len(units), 'units with lettered companies', len(lettered))
 print('by kind', dict(collections.Counter(o['kind'] for o in final)))
 print('by basis', dict(collections.Counter(o['basis'] for o in final)))
-print('top non-letter labels', collections.Counter(o['company'] for o in final if o['company'] not in ORD and not o['company'].isdigit()).most_common(10))
+print('top non-letter labels', collections.Counter(o['company'] for o in final if o['company'] not in ORD and not o['company'].isdigit()).most_common(20))
