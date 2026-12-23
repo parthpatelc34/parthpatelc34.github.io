@@ -21,6 +21,7 @@ Ac11057e7dc,Pc0e4748fb9,C00991f4d38,commanding,Col.,colonel,,1864-06-27,1864-12-
 A9911bd1386,P6551a0e593,C00991f4d38,commanding,Col.,colonel,,1864-12-16,1865-05-25,day,False,DYER1:p1275;DYER1:p165,,1
 A6b1d83a86e,Pc0e4748fb9,C00991f4d38,commanding,Brigadier General,brigadier_general,,1865-05-25,1865-06-05,day,False,DYER1:p1275,,1
 Aae6e7c4432,Pa703cec64e,C00d159ae86,commanding,Colonel,colonel,,1862-11-05,1863-01-09,day,False,DYER1:p1228,,1
+A1edf4b1e5e,P5bf0c76c67,C00e04f2037,commanding,,,,,,,False,DYER1:p213,,1
 Af97da4813e,P0a44d72406,C00e04f2037,commanding,,,,,,,False,DYER1:p195,,1
 A58a302a143,P1f0adb6a2e,C00e061c1a0,commanding,,,,,,,False,DYER1:p172,,1
 A930a0bee78,Pcf8ceee495,C00e35793dc,commanding,,,,,,,False,DYER1:p200,,1
@@ -204,8 +205,6 @@ A68147c5e60,Pd1b0b5d96a,C0613605348,commanding,Col.,colonel,,1864-03-14,1864-04-
 Adae964393d,Pb3e323b4dd,C0613605348,commanding,Lt.-Col.,lieutenant_colonel,,1864-04-09,1864-04-19,day,False,DYER1:p156;DYER1:p1634,,1
 A8285148ac4,P8e15c8faec,C0613605348,commanding,Col.,colonel,,1864-04-19,1864-05-11,day,False,DYER1:p1634;DYER1:p225,,1
 A5299de5719,Pa624a07057,C0613605348,commanding,Col.,colonel,,1864-05-11,1864-06-11,day,False,DYER1:p163;DYER1:p1634,,1
-A532e95403f,Pa44e5611a1,C0621f39b5e,commanding,,,,,,,False,DYER1:p246,,1
-Aa610008544,Pedcc272450,C0621f39b5e,commanding,,,,,,,False,DYER1:p147,,1
 Aaa60f5a844,P3821c10c1a,C062cc4c3f9,commanding,Colonel,colonel,,1862-12-18,1863-01-25,day,False,DYER1:p1489;DYER1:p209,,1
 Af6abdcec50,Pb8f94c51f6,C062cc4c3f9,commanding,Brigadier General,brigadier_general,,1863-01-25,1863-04-23,day,False,DYER1:p1489;DYER1:p193,,1
 A248718b813,Pc1b8d7c73c,C062cc4c3f9,commanding,Brigadier General,brigadier_general,,1863-04-23,1863-06-03,day,False,DYER1:p1489;DYER1:p241,,1
@@ -338,10 +337,10 @@ A4da6d937f9,P604ddbe548,C0b158bd104,commanding,Colonel,colonel,,1865-02-01,1865-
 A5ffbb3a2d4,P7ddc1e8adb,C0b27d01ff7,commanding,Colonel,colonel,,,,,False,DYER1:p1053,,1
 A7ba91d2bc4,Pd17ae21782,C0b27d15455,commanding,,,,,,,False,DYER1:p196,,1
 A903f6da124,P90179b0dd5,C0b27d15455,commanding,,,,,,,False,DYER1:p249,,1
-Afcdf9b0381,P41db7ee610,C0b2febe1f1,commanding,Col.,colonel,,1863-01-18,1864-03-20,day,False,DYER1:p1455,overlap,1
-A100adae3cc,Pc519c2e8d4,C0b2febe1f1,commanding,Col.,colonel,,1863-03-18,1863-08-25,day,False,DYER1:p1455,overlap,1
-A8c7cc94454,P9227c1c51a,C0b2febe1f1,commanding,Lt.-Col.,lieutenant_colonel,,1863-08-25,1863-09-25,day,False,DYER1:p1455,overlap,1
-Af71e27c69c,Pc519c2e8d4,C0b2febe1f1,commanding,Col.,colonel,,1863-09-25,1864-01-18,day,False,DYER1:p1455,overlap,1
+A100adae3cc,Pc519c2e8d4,C0b2febe1f1,commanding,Col.,colonel,,1863-03-18,1863-08-25,day,False,DYER1:p1455,,1
+A8c7cc94454,P9227c1c51a,C0b2febe1f1,commanding,Lt.-Col.,lieutenant_colonel,,1863-08-25,1863-09-25,day,False,DYER1:p1455,,1
+Af71e27c69c,Pc519c2e8d4,C0b2febe1f1,commanding,Col.,colonel,,1863-09-25,1864-01-18,day,False,DYER1:p1455,,1
+A58897b5d0e,P41db7ee610,C0b2febe1f1,commanding,Col.,colonel,,1864-01-18,1864-03-20,day,False,DYER1:p1455,,1
 A5670990323,Pc519c2e8d4,C0b2febe1f1,commanding,Col.,colonel,,1864-03-20,1864-06-20,day,False,DYER1:p1456,,1
 Ac49d364984,P8f4dfe9a45,C0b2febe1f1,commanding,Brigadier General,brigadier_general,,1864-06-20,1864-08-02,day,False,DYER1:p1456,,1
 A3c490375c0,Pca2b72c67f,C0b2febe1f1,commanding,Col.,colonel,,1864-08-02,1864-08-15,day,False,DYER1:p1456,,1
@@ -602,7 +601,7 @@ A5fcd5cae0b,Pa9d3b84d79,C11221b73bc,commanding,Col.,colonel,,1862-02-17,1862-03,
 A476f693dd0,Pb5a84ea479,C11221b73bc,commanding,Col.,colonel,,1862-03,1862-04-06,mixed,False,DYER1:p1366,,1
 A84d6086bcf,Pd99d2a1fca,C11221b73bc,commanding,Brigadier General,brigadier_general,,1862-04-06,1862-07,mixed,False,DYER1:p1366,,1
 A92fc92f4e1,P83c30cd5b4,C11221b73bc,commanding,Col.,colonel,,1862-04-06,,day,False,DYER1:p1366,,1
-Ac516572955,P8c06936cbf,C112522c8a7,commanding,Brigadier General,brigadier_general,,,,,False,DYER1:p682;DYER3:p1019;DYER3:p1021,,2
+Ac516572955,P8c06936cbf,C112522c8a7,commanding,Brigadier General,brigadier_general,,,,,False,DYER1:p682;DYER3:p1019;DYER3:p1021;DYER3:p1965,,2
 A3da25bd72f,P9bbd0fd3bb,C1126d68022,commanding,Brigadier General,brigadier_general,,1864-04-28,1864-06-18,day,False,DYER1:p1098;DYER1:p156,,1
 A62fe4d71c0,P9e3d09703c,C1126d68022,commanding,Brigadier General,brigadier_general,,1864-06-18,1864-06-20,day,False,DYER1:p1098;DYER1:p210,,1
 A6b1b37b220,P2b12e58499,C1126d68022,commanding,Brigadier General,brigadier_general,,1864-06-20,1864-07-31,day,False,DYER1:p1098;DYER1:p244,,1
@@ -676,8 +675,8 @@ A6ee9ccef21,Pa214401d72,C12f57ec1a1,commanding,,,,,,,False,DYER1:p246,,1
 A76648d09e6,P901501d79c,C12fb655b38,commanding,,,,,,,False,DYER1:p215,,1
 A247b518125,P0b966b4f62,C13040033fb,commanding,Major General,major_general,,1862-12-22,1863-01-10,day,False,DYER1:p1436;DYER1:p198,,1
 A461f9e02df,Pfdb1191266,C13040033fb,commanding,Brigadier General,brigadier_general,,1863-01-10,1863-02-05,day,False,DYER1:p1436;DYER1:p190,,1
-A3a279b5f8a,P0b966b4f62,C13040033fb,commanding,Major General,major_general,,1863-02-05,1864-04-17,day,False,DYER1:p1436,overlap,1
-A1827f478cd,P35d4e72e16,C13040033fb,commanding,Major General,major_general,,1863-10-15,1864-11-07,day,False,DYER1:p1436;DYER1:p170,overlap,1
+A3a279b5f8a,P0b966b4f62,C13040033fb,commanding,Major General,major_general,,1863-02-05,1864-04-17,day,False,DYER1:p1436,,1
+A3c4fc696b5,P35d4e72e16,C13040033fb,commanding,Major General,major_general,,1864-10-15,1864-11-07,day,False,DYER1:p1436;DYER1:p170,,1
 A8cb471321c,P5d28b25156,C1309300f6d,commanding,Brigadier General,brigadier_general,,1863-07-06,1863-07-18,day,False,DYER1:p1001,,1
 A97a9e5bc9f,P07d02ccdb5,C130f008300,commanding,Brigadier General,brigadier_general,,1864-03-25,1864-05-06,day,False,DYER1:p169;DYER1:p795,,1
 Ad94a15b50f,P23ae0e6ba5,C130f008300,commanding,Colonel,colonel,,1864-05-06,1864-06-07,day,False,DYER1:p232;DYER1:p795,,1
@@ -967,7 +966,6 @@ A5f58854cfe,Pba0ef0079f,C1950f1d93d,commanding,Major General,major_general,,1865
 A6d9515153d,Pc6abeb16b7,C1951fcad7b,commanding,,,,,,,False,DYER1:p155,,1
 A1c431089d5,Pc33c68afc6,C19674bdaad,commanding,,,,,,,False,DYER1:p185,,1
 A9da4e6cd9c,P18413fd685,C19674bdaad,commanding,,,,,,,False,DYER1:p231,,1
-Abae4984628,P5bf0c76c67,C197e811009,commanding,,,,,,,False,DYER1:p213,,1
 A37569eab2f,Pc26d798e95,C199389388a,commanding,Major General,major_general,,1862-01-13,1862-07-06,day,False,DYER1:p953,,1
 A8f2c6327db,Pc26d798e95,C199389388a,commanding,Brigadier General,brigadier_general,,1862-01-13,1862-07-10,day,False,DYER1:p641,,1
 A37f85c3a0e,P48274e952b,C199389388a,commanding,Major General,major_general,,1862-07-06,1863-07-15,day,False,DYER1:p180;DYER1:p641;DYER1:p953,,2
@@ -1341,23 +1339,23 @@ A19f6a351f5,Pc959545908,C25836a0973,commanding,Col.,colonel,,1863-05-16,1863-08-
 A7f28fa0611,P31988a0a58,C25836a0973,temporary,Lt.-Col.,lieutenant_colonel,,1863-07-03,1863-07-04,day,False,DYER1:p227;DYER1:p746,,1
 A4904c38a87,Pc993feec5f,C25836a0973,commanding,Lt.-Col.,lieutenant_colonel,,1863-08-14,1863-09-03,day,False,DYER1:p171;DYER1:p746,,1
 A2241e42876,Pc959545908,C25836a0973,commanding,Col.,colonel,,1863-09-03,1863-12-28,day,False,DYER1:p746,,1
-A8aa66e959c,Pc277142a77,C25836a0973,commanding,Col.,colonel,,1863-12-28,1864-02-13,day,False,DYER1:p746,overlap,1
-Ad580b316f5,P21f32ddd68,C25836a0973,commanding,Col.,colonel,,1864-01-25,1865-02-15,day,False,DYER1:p258;DYER1:p746,overlap,1
-A4cf234e9b4,Pc959545908,C25836a0973,commanding,Col.,colonel,,1864-02-13,1864-03-25,day,False,DYER1:p746,overlap,1
-A23582893b8,Pf9e430ba82,C25836a0973,commanding,Brig. General,brigadier_general,,1864-03-25,1864-05-05,day,False,DYER1:p194;DYER1:p746,overlap,1
-A8bfd10b175,P46b29b65a9,C25836a0973,commanding,Col.,colonel,,1864-05-05,1864-05-18,day,False,DYER1:p167;DYER1:p746,overlap,1
-A9a67081640,P0880171592,C25836a0973,temporary,Col.,colonel,,1864-05-18,1864-05-23,day,False,DYER1:p255;DYER1:p746,,1
-Ab46cbee06f,Peab61118eb,C25836a0973,temporary,Col.,colonel,,1864-05-23,1864-05-29,day,False,DYER1:p227;DYER1:p746,,1
-Aa68b89197e,P31a22b7090,C25836a0973,commanding,Col.,colonel,,1864-05-29,1864-06-16,day,False,DYER1:p248;DYER1:p746,overlap,1
+A8aa66e959c,Pc277142a77,C25836a0973,commanding,Col.,colonel,,1863-12-28,1864-02-13,day,False,DYER1:p746,,1
+A4cf234e9b4,Pc959545908,C25836a0973,commanding,Col.,colonel,,1864-02-13,1864-03-25,day,False,DYER1:p746,,1
+A23582893b8,Pf9e430ba82,C25836a0973,commanding,Brig. General,brigadier_general,,1864-03-25,1864-05-05,day,False,DYER1:p194;DYER1:p746,,1
+A8bfd10b175,P46b29b65a9,C25836a0973,commanding,Col.,colonel,,1864-05-05,1864-05-18,day,False,DYER1:p167;DYER1:p746,,1
+A9a67081640,P0880171592,C25836a0973,commanding,Col.,colonel,,1864-05-18,1864-05-23,day,False,DYER1:p255;DYER1:p746,,1
+Ab46cbee06f,Peab61118eb,C25836a0973,commanding,Col.,colonel,,1864-05-23,1864-05-29,day,False,DYER1:p227;DYER1:p746,,1
+Aa68b89197e,P31a22b7090,C25836a0973,commanding,Col.,colonel,,1864-05-29,1864-06-16,day,False,DYER1:p248;DYER1:p746,,1
 A541574be3a,Paeb502ca75,C25836a0973,temporary,Major,major,,1864-06-16,,day,False,DYER1:p260;DYER1:p746,,1
 A975fea0153,Pe0c888a147,C25836a0973,temporary,Major,major,,1864-06-16,,day,False,DYER1:p175;DYER1:p746,,1
-A98fda194e0,Pe6080deedf,C25836a0973,commanding,Col.,colonel,,1864-06-16,1864-06-24,day,False,DYER1:p211;DYER1:p746,overlap,1
-Aba10ab4d1f,Peab61118eb,C25836a0973,commanding,Brig. General,brigadier_general,,1864-06-24,1864-07-22,day,False,DYER1:p746,overlap,1
-A2ec47525be,Pe8ec19491d,C25836a0973,temporary,Col.,colonel,,1864-07-22,1864-07-28,day,False,DYER1:p163;DYER1:p746,,1
-Aa357b5d43a,P4ff4d8a36c,C25836a0973,commanding,Col.,colonel,,1864-07-28,1864-08-11,day,False,DYER1:p209;DYER1:p746,overlap,1
-Ae19bc9c70c,Pc02f11d76a,C25836a0973,temporary,Col.,colonel,,1864-08-11,1864-08-16,day,False,DYER1:p167;DYER1:p746,,1
-Acde8016af0,P173964077d,C25836a0973,commanding,Col.,colonel,,1864-08-16,1864-08-26,day,False,DYER1:p229;DYER1:p746,overlap,1
-A62d61d933d,Peab61118eb,C25836a0973,commanding,Brig. General,brigadier_general,,1864-08-26,1865-01-25,day,False,DYER1:p746,overlap,1
+A98fda194e0,Pe6080deedf,C25836a0973,commanding,Col.,colonel,,1864-06-16,1864-06-24,day,False,DYER1:p211;DYER1:p746,,1
+Aba10ab4d1f,Peab61118eb,C25836a0973,commanding,Brig. General,brigadier_general,,1864-06-24,1864-07-22,day,False,DYER1:p746,,1
+A2ec47525be,Pe8ec19491d,C25836a0973,commanding,Col.,colonel,,1864-07-22,1864-07-28,day,False,DYER1:p163;DYER1:p746,,1
+Aa357b5d43a,P4ff4d8a36c,C25836a0973,commanding,Col.,colonel,,1864-07-28,1864-08-11,day,False,DYER1:p209;DYER1:p746,,1
+Ae19bc9c70c,Pc02f11d76a,C25836a0973,commanding,Col.,colonel,,1864-08-11,1864-08-16,day,False,DYER1:p167;DYER1:p746,,1
+Acde8016af0,P173964077d,C25836a0973,commanding,Col.,colonel,,1864-08-16,1864-08-26,day,False,DYER1:p229;DYER1:p746,,1
+A62d61d933d,Peab61118eb,C25836a0973,commanding,Brig. General,brigadier_general,,1864-08-26,1865-01-25,day,False,DYER1:p746,,1
+Aa04a71140c,P21f32ddd68,C25836a0973,commanding,Col.,colonel,,1865-01-25,1865-02-15,day,False,DYER1:p258;DYER1:p746,,1
 A2a611cc505,Peab61118eb,C25836a0973,commanding,Brig. General,brigadier_general,,1865-02-15,1865-06-28,day,False,DYER1:p746,,1
 A564d62823f,P71a8f05bda,C25836a0973,commanding,,,,,,,False,DYER1:p225,,1
 A7efd4114d5,Pd38c6bcda4,C25836a0973,commanding,,,,,,,False,DYER1:p169,,1
@@ -1604,7 +1602,7 @@ A5c85b07ca4,P920a2c776b,C2cf37cb257,commanding,,,,,,,False,DYER1:p214,,1
 Aae96dfa77b,P140a875106,C2d161212dd,commanding,Colonel,colonel,,,,,False,DYER1:p1575,,1
 A8c84f3ffe5,Pc08b8cd3ee,C2d198715ad,commanding,,,,,,,False,DYER1:p216,,1
 Ad12a9c71be,P2772b3c57e,C2d198715ad,commanding,Colonel,colonel,,,,,False,DYER1:p1202,,1
-A1ced46d941,Pf37e07c1c8,C2d3218f83b,commanding,Colonel,colonel,,,,,False,DYER1:p1624,,1
+A1ced46d941,Pf37e07c1c8,C2d3218f83b,commanding,,,,,,,False,DYER1:p1624;DYER1:p164,,1
 A14da20ec34,P63cdc9d965,C2d3cb70f63,commanding,,,,,,,False,DYER1:p252,,1
 A00e559eca0,Pa74bfe16e8,C2d3cf34e0f,commanding,,,,,,,False,DYER1:p200,,1
 A76e882f58e,P0d8cb5eef6,C2d3cf34e0f,commanding,,,,,,,False,DYER1:p233,,1
@@ -1766,7 +1764,6 @@ A3662973ee7,P7e005328f8,C321557f100,commanding,,,,,,,False,DYER1:p167,,1
 A4dd1614e64,Pf458816f7f,C321557f100,commanding,,,,,,,False,DYER1:p168,,1
 A08830bdf0b,Pbf51428896,C3219080eef,commanding,,,,,,,False,DYER1:p258,,1
 A5a0ef3033c,P1b524ac514,C3223c796a6,commanding,,,,,,,False,DYER1:p245,,1
-A45108fd6c8,P242d28abc7,C322433f3d9,commanding,,,,,,,False,DYER1:p228,,1
 A0c96bc0975,P92319e4f6f,C3229e3aaf4,commanding,,,,,,,False,DYER1:p263,,1
 A5d21d4cec9,P5bcc24a0d2,C3229e3aaf4,commanding,,,,,,,False,DYER1:p236,,1
 Ae92e563542,P3f9203ca65,C326a57cd92,commanding,,,,,,,False,DYER1:p151,,1
@@ -1846,7 +1843,9 @@ A9ce1c0783e,Pde26413b05,C35aad4cdc3,commanding,Colonel,colonel,,1863-12-14,1864-
 A3b98288d02,P44b1f1bc5d,C35b7320c92,commanding,Major General,major_general,,1864-08-06,1865-02-28,day,False,DYER1:p1127,,1
 A9b0383bcc2,Pc9afff5cb8,C35b7320c92,commanding,Major General,major_general,,1865-02-28,1865-03-07,day,False,DYER1:p1127,,1
 A1e5c46f886,Pf6ec0e6718,C35b7320c92,commanding,Major General,major_general,,1865-03-07,1865-06-27,day,False,DYER1:p1127,,1
+A0ddf02ad50,Pa44e5611a1,C35bc48f089,commanding,,,,,,,False,DYER1:p246,,1
 A76057c81f9,P2a514d895e,C35bc48f089,commanding,,,,,,,False,DYER1:p200,,1
+Ab14053bcd1,Pedcc272450,C35bc48f089,commanding,,,,,,,False,DYER1:p147,,1
 A7218a38ea8,Pacf805d027,C35cd1aaa09,commanding,,,,,,,False,DYER1:p196,,1
 A656fe3209c,Pfb94bee5b2,C3604f0c904,commanding,Colonel,colonel,,1864-04,1864-07,month,False,DYER1:p1066;DYER1:p258,,1
 A86a6deeabc,Pd77f665a18,C3604f0c904,commanding,Colonel,colonel,,1864-07,1865-01,mixed,False,DYER1:p199;DYER1:p1066,,2
@@ -2208,6 +2207,7 @@ Af2d95278f8,P43ca17a327,C40c93d81e5,commanding,,,,,,,False,DYER1:p256,,1
 A7d0d75e494,P29128bf2cd,C40e17c47d3,commanding,,,,,,,False,DYER1:p187,,1
 A65ad7a92e9,P28c6e3ce40,C40e46e0dda,commanding,,,,,,,False,DYER1:p171,,1
 A2736bdf2a3,P83c30cd5b4,C40ec4e64e4,commanding,,,,,,,False,DYER1:p229,,1
+A37d152808b,P2c6df9fa95,C410a156bd7,commanding,,,,,,,False,DYER1:p252,,1
 A720458713b,P312a2daaef,C410a156bd7,commanding,,,,,,,False,DYER1:p148,,1
 Ae730dde5b6,P3715004096,C411fe13078,commanding,Col.,colonel,,1863-01-09,1863-02-17,day,False,DYER1:p1260;DYER1:p191,,1
 Ae9f8dc9d6e,P0383c47b48,C411fe13078,commanding,Col.,colonel,,1863-02-17,1863-03-17,day,False,DYER1:p1260;DYER1:p239,,1
@@ -2295,7 +2295,7 @@ A48d7c72508,P0036c82f5f,C4383b9a2f1,commanding,Brigadier General,brigadier_gener
 A4cf898257e,P507637b592,C4383b9a2f1,commanding,Colonel,colonel,,1864-05-01,1864-09-22,day,False,DYER1:p1490;DYER1:p209,,1
 A399fda941e,P6c95a482db,C4383b9a2f1,commanding,Major,major,,1864-09-22,1864-10-12,day,False,DYER1:p1490;DYER1:p262,,1
 A6fb2c5a547,P4330b056d7,C4383b9a2f1,commanding,Lieutenant Colonel,lieutenant_colonel,,1864-10-12,1864-11-02,day,False,DYER1:p1490;DYER1:p237,,1
-A42284725fd,P1e3530acc6,C43873cf9b5,commanding,Col.,colonel,,1864-11-23,1864-12-17,day,False,DYER1:p1640,,1
+A42284725fd,P1e3530acc6,C43873cf9b5,commanding,Col.,colonel,,1864-11-23,1864-12-17,day,False,DYER1:p151;DYER1:p1640,,1
 A0d0944e89b,P39dc8eb4b6,C43b0508bd3,commanding,Brigadier General,brigadier_general,,1862-02-23,1862-03-04,day,False,DYER1:p1351;DYER1:p190,,1
 A8e8fa12ed2,P93a138dc3e,C43b0508bd3,commanding,Brigadier General,brigadier_general,,1862-03-04,1862-04-24,day,False,DYER1:p1351;DYER1:p244,,1
 A5f3f946f46,Pfc98155639,C43b0508bd3,commanding,Brigadier General,brigadier_general,,1862-04-24,1862-07-15,day,False,DYER1:p1351;DYER1:p224,,1
@@ -2455,7 +2455,6 @@ A579d8c6520,Pda96c889d7,C480e0a19fd,commanding,Colonel,colonel,,1863-03-06,1863-
 A45c3c9a388,P7ceba3bd7c,C4817b56b97,commanding,Major General,major_general,,1864-05-01,1864-06-09,day,False,DYER1:p1646;DYER1:p195,,1
 A47e974d8b7,Pf7fa56c255,C4817b56b97,commanding,Brigadier General,brigadier_general,,1864-06-09,1864-08-01,day,False,DYER1:p1646;DYER1:p256,,1
 A10c7efff59,P6e490b5e44,C481ddebced,commanding,,,,,,,False,DYER1:p1211;DYER1:p212,,1
-A8dfb0906f9,Pa214401d72,C484663e90c,commanding,,,,,,,False,DYER1:p246,,1
 A68caafa804,P2583b6b7bd,C4859580992,commanding,Brigadier General,brigadier_general,,1861-10-11,1862-03-11,day,False,DYER1:p893,,1
 Abe5e2a6c57,Pd5eeac935f,C487189b5c0,commanding,Col.,colonel,,1863-07-28,1863-08-07,day,False,DYER1:p1418,,1
 A8129f46334,P1a0ecb4cdc,C4873fa7065,commanding,Colonel,colonel,,1862-03-11,1863-03-13,day,False,DYER1:p1588,,1
@@ -2532,6 +2531,7 @@ A697441c48b,P89acb32f05,C4a368f630f,commanding,Brigadier General,brigadier_gener
 A36ab631788,Pf2fd7644d8,C4a368f630f,commanding,Colonel,colonel,,1864-02-25,1864-03-25,day,False,DYER1:p1605,,1
 A01b867a406,P89acb32f05,C4a368f630f,commanding,Brigadier General,brigadier_general,,1864-03-25,1864-04-18,day,False,DYER1:p1605,,1
 Ad193dd7177,Pb7e2f22df0,C4a368f630f,commanding,Colonel,colonel,,1864-04-18,1864-07-05,day,False,DYER1:p1605,,1
+A656bea8396,P16da298ef5,C4a3c72ea35,commanding,,,,,,,False,DYER1:p1239;DYER1:p255,,1
 Ae6891219ab,Pd1e85edbcb,C4a6aa98716,commanding,Col.,colonel,,1865-02-10,1865-07,mixed,False,DYER1:p1338,,1
 A61c0a936fc,P953d72075c,C4a6aa98716,commanding,Col.,colonel,,1865-07,1865-08,month,False,DYER1:p1338,,1
 A5e35b2777d,Pb67c88d34b,C4a7c2648d0,commanding,Brigadier General,brigadier_general,,1862-03-09,1862-05-27,day,False,DYER1:p1197;DYER1:p155,,1
@@ -2700,8 +2700,8 @@ A106ec15ee9,P58eed6023e,C4cf10c0d86,commanding,Brigadier General,brigadier_gener
 Ae1076e6842,Pe8ec19491d,C4cf10c0d86,commanding,Col.,colonel,,1864-06-18,1864-06-27,day,False,DYER1:p163;DYER1:p748,,1
 Af79b664ea1,P58eed6023e,C4cf10c0d86,commanding,Brigadier General,brigadier_general,,1864-06-27,1864-07-23,day,False,DYER1:p748,,1
 Ad698272f16,Pe6080deedf,C4cf10c0d86,commanding,Col.,colonel,,1864-07-23,1864-12-12,day,False,DYER1:p211;DYER1:p748,,1
-A6ed8487fe9,P2c19a272bc,C4cf10c0d86,commanding,Bvt. Brig. General,brigadier_general,brevet,1864-12-12,1865-06-07,day,False,DYER1:p229;DYER1:p748,overlap,1
-Af97554da71,Pe6080deedf,C4cf10c0d86,commanding,Col.,colonel,,1865-01-13,1865-06-07,day,False,DYER1:p748,overlap,1
+Aa6694557e6,P2c19a272bc,C4cf10c0d86,commanding,Bvt. Brig. General,brigadier_general,brevet,1864-12-12,1865-01-13,day,False,DYER1:p229;DYER1:p748,,1
+Af97554da71,Pe6080deedf,C4cf10c0d86,commanding,Col.,colonel,,1865-01-13,1865-06-07,day,False,DYER1:p748,,1
 Ac931379536,P01707b8e4a,C4cf10c0d86,commanding,Col.,colonel,,1865-06-07,1865-06-28,day,False,DYER1:p228;DYER1:p748,,1
 A178894c419,P8337bde7e8,C4cf10c0d86,commanding,,,,,,,False,DYER1:p220,,1
 A0109ed0655,Pff6706f32b,C4cf3f56dbe,commanding,,,,,,,False,DYER1:p215,,1
@@ -3017,7 +3017,6 @@ A55ec5a5995,Pf083cddfb6,C56f51c44d3,commanding,Brigadier General,brigadier_gener
 A6a2a17ff16,P25aaddd2dd,C56f7192325,commanding,Colonel,colonel,,1864-09-09,1864-10-31,day,False,DYER1:p1684,,1
 A4a97c460eb,P604ddbe548,C56f7192325,commanding,Colonel,colonel,,1864-10-31,1865-02-01,day,False,DYER1:p1684,,1
 Ab5b0b0cb1f,Pb449e2f004,C56f9ec5bf7,commanding,Colonel,colonel,,,,,False,DYER1:p1545,,1
-A19689ae7dd,P16da298ef5,C572d04378f,commanding,,,,,,,False,DYER1:p255,,1
 Ad3cd16ad28,P012a579b86,C57449136ee,commanding,Brigadier General,brigadier_general,,1864-01-02,1864-02-06,day,False,DYER1:p1287;DYER1:p243,,1
 A11c83e24b9,Pab14850e0e,C57449136ee,commanding,Col.,colonel,,1864-02-06,1864-03-07,day,False,DYER1:p1287;DYER1:p168,,1
 Adafde659ea,Pa816074a0a,C57449136ee,commanding,Col.,colonel,,1864-03-07,1864-04-14,day,False,DYER1:p1287;DYER1:p166,,1
@@ -3097,10 +3096,10 @@ A5a86e0899f,Pa19e98e206,C58f885a767,commanding,Col.,colonel,,1865-02-03,1865-03-
 A6cdd87783f,P1a124b984a,C59166fac2c,commanding,Major General,major_general,,1862-07,1862-10-20,mixed,False,DYER1:p1376,,1
 A40e1b2cbea,Pfdb1191266,C59166fac2c,commanding,Brigadier General,brigadier_general,,1862-10-20,1862-10-26,day,False,DYER1:p1376,,1
 A7e3e4d9231,Pa7c2a390c4,C5945d602a2,commanding,Brigadier General,brigadier_general,,,,,False,DYER1:p1211,,1
-Ab9f2cb614f,P95c37572e5,C596cc83f7b,commanding,Brigadier General,brigadier_general,,1862-05-18,1862-10-15,day,False,DYER1:p240;DYER1:p799,overlap,1
-Af0383bb180,P20e8bdedbb,C596cc83f7b,commanding,Brigadier General,brigadier_general,,1862-05-23,1863-12-16,day,False,DYER1:p262;DYER1:p800,overlap,1
-A43fea20b98,P7192d8daed,C596cc83f7b,temporary,Brigadier General,brigadier_general,,1862-10-15,1862-10-18,day,False,DYER1:p222;DYER1:p799,,1
-A0f51dfea1f,P9bbd0fd3bb,C596cc83f7b,commanding,Brigadier General,brigadier_general,,1862-10-18,1863-05-23,day,False,DYER1:p156;DYER1:p800,overlap,1
+Ab9f2cb614f,P95c37572e5,C596cc83f7b,commanding,Brigadier General,brigadier_general,,1862-05-18,1862-10-15,day,False,DYER1:p240;DYER1:p799,,1
+A43fea20b98,P7192d8daed,C596cc83f7b,commanding,Brigadier General,brigadier_general,,1862-10-15,1862-10-18,day,False,DYER1:p222;DYER1:p799,,1
+A0f51dfea1f,P9bbd0fd3bb,C596cc83f7b,commanding,Brigadier General,brigadier_general,,1862-10-18,1863-05-23,day,False,DYER1:p156;DYER1:p800,,1
+Ae18d87200c,P20e8bdedbb,C596cc83f7b,commanding,Brigadier General,brigadier_general,,1863-05-23,1863-12-16,day,False,DYER1:p262;DYER1:p800,,1
 A1fa0673412,P0870dc6bf4,C596cc83f7b,commanding,Brigadier General,brigadier_general,,1863-12-16,1864-03-25,day,False,DYER1:p234;DYER1:p800,,1
 A8095f7c28a,Pc9afff5cb8,C596cc83f7b,commanding,Brigadier General,brigadier_general,,1864-03-25,1864-04-23,day,False,DYER1:p251;DYER1:p800,,1
 A8fe675b48f,P20e8bdedbb,C596cc83f7b,commanding,Major General,major_general,,1864-04-23,1864-05-09,day,False,DYER1:p800,,1
@@ -3206,7 +3205,7 @@ A8164431136,P381964324f,C5c2701115e,commanding,Bvt. Brig. General,brigadier_gene
 A2c1e8a4b54,Pe813ae2a6a,C5c2701115e,commanding,Bvt. Brig. General,brigadier_general,brevet,1865-07-06,1865-10-25,day,False,DYER1:p1124;DYER1:p234,,1
 A1652ec3c8e,P8c44db985a,C5c2701115e,commanding,Lt.-Col.,lieutenant_colonel,,1865-10-25,1866-01-08,day,False,DYER1:p1124;DYER1:p259,,1
 Af58f526c02,P57361cd4e6,C5c4c07216f,commanding,Col.,colonel,,1862-10-24,1862-12-18,day,False,DYER1:p1390;DYER1:p216,,1
-A6e0b87cb60,Pae053dd772,C5c519593c5,commanding,,,,1862-12,1863-01,month,True,DYER1:p342;DYER1:p343;DYER1:p344;DYER1:p347;DYER1:p348;DYER1:p349;DYER1:p359;DYER1:p360;DYER1:p363;DYER3:p1456;DYER3:p1464;DYER3:p1472;DYER3:p1476;DYER3:p1477;DYER3:p158;DYER3:p1883;DYER3:p1922;DYER3:p266;DYER3:p477;DYER3:p484;DYER3:p492;DYER3:p574;DYER3:p912,,1
+A6e0b87cb60,Pae053dd772,C5c519593c5,commanding,,,,1862-12,1863-01,month,True,DYER1:p342;DYER1:p343;DYER1:p344;DYER1:p347;DYER1:p348;DYER1:p349;DYER1:p359;DYER1:p360;DYER1:p363;DYER3:p1419;DYER3:p1456;DYER3:p1464;DYER3:p1472;DYER3:p1476;DYER3:p1477;DYER3:p158;DYER3:p1883;DYER3:p1922;DYER3:p266;DYER3:p477;DYER3:p484;DYER3:p492;DYER3:p574;DYER3:p912,,1
 A602d10f940,P6b5fc63565,C5c7e74eeb2,commanding,Brigadier General,brigadier_general,,,,,False,DYER1:p1183,,1
 Aefc5e1dcda,P05b821dee6,C5c89ee7cc0,commanding,Brigadier General,brigadier_general,,,,,False,DYER1:p1372,,1
 A9fd6362079,Pf02ff50875,C5c9aa978bd,commanding,Colonel,colonel,,1865-01-06,1865-02-27,day,False,DYER1:p971,,1
@@ -3308,12 +3307,12 @@ A735a3b285d,P339a03ef12,C5f901f7d48,commanding,Colonel,colonel,,1862-03-21,1862-
 A3600456028,Pa60ba57d4b,C5f901f7d48,commanding,Brigadier General,brigadier_general,,1862-08-19,1862-08-23,day,False,DYER1:p1193;DYER1:p242,,1
 A8fe6225868,P339a03ef12,C5f901f7d48,commanding,Colonel,colonel,,1862-08-23,1862-09-29,day,False,DYER1:p1193,,1
 Ac985aef177,P89acb32f05,C5fa8f6f1c4,commanding,Brigadier General,brigadier_general,,,,,False,DYER1:p1038;DYER3:p1248;DYER3:p1289,,2
-A0c26b61659,P3de3156c7d,C5fb2cb051c,commanding,Brigadier General,brigadier_general,,1862-09-10,1862-12-13,day,False,DYER1:p203;DYER1:p744,overlap,1
-A873f910f84,P8c9aa059f3,C5fb2cb051c,commanding,Colonel,colonel,,1862-12-01,1863-02-01,day,False,DYER1:p232;DYER1:p744,overlap,1
+A0c26b61659,P3de3156c7d,C5fb2cb051c,commanding,Brigadier General,brigadier_general,,1862-09-10,1862-12-13,day,False,DYER1:p203;DYER1:p744,,1
+A6792d3aff4,P8c9aa059f3,C5fb2cb051c,commanding,Colonel,colonel,,1862-12,1863-02,month,False,DYER1:p232;DYER1:p744,,1
 Abbdc510506,Pe2046cfefd,C5fb2cb051c,temporary,Brigadier General,brigadier_general,,1862-12-13,,day,False,DYER1:p210;DYER1:p744,,1
-A3c297f5e57,P44eb5dc273,C5fb2cb051c,commanding,Colonel,colonel,,1863-02-01,1863-03-01,day,False,DYER1:p165;DYER1:p744,,1
-Afb51f1ab77,Pd844e0f69a,C5fb2cb051c,commanding,Colonel,colonel,,1863-03-01,1863-04-01,day,False,DYER1:p243;DYER1:p744,,1
-A4e9840f872,Pacbd95a7cc,C5fb2cb051c,commanding,Colonel,colonel,,1863-04-01,1863-07-01,day,False,DYER1:p162;DYER1:p744,,1
+A562db3d7a6,P44eb5dc273,C5fb2cb051c,commanding,Colonel,colonel,,1863-02,1863-03,month,False,DYER1:p165;DYER1:p744,,1
+Afd20c78afd,Pd844e0f69a,C5fb2cb051c,commanding,Colonel,colonel,,1863-03,1863-04,month,False,DYER1:p243;DYER1:p744,,1
+A9a631d2f45,Pacbd95a7cc,C5fb2cb051c,commanding,Colonel,colonel,,1863-04,1863-07,month,False,DYER1:p162;DYER1:p744,,1
 A28e5f7d2ff,Pd844e0f69a,C5fb2cb051c,commanding,Colonel,colonel,,1863-07,1863-09-07,mixed,False,DYER1:p744,,1
 Adeffc17ade,Pacbd95a7cc,C5fb2cb051c,commanding,Colonel,colonel,,1863-09-07,1864-03-24,day,False,DYER1:p744,,1
 Abcc16e65aa,P4325b9246d,C5fb2cb051c,commanding,Colonel,colonel,,1864-03-24,1864-04-20,day,False,DYER1:p176;DYER1:p744,,1
@@ -3346,8 +3345,8 @@ A5244c37295,Pd00be91b46,C606b24711b,commanding,Major General,major_general,,1862
 Ad39e5d7c68,Pae053dd772,C606b24711b,commanding,Major General,major_general,,1863-10-24,1864-03-26,day,False,DYER1:p1384,,1
 A56839cf895,P7df6863224,C606b24711b,commanding,Major General,major_general,,1864-03-26,1864-07-22,day,False,DYER1:p1384,,1
 A14c6be38c8,P56ac962247,C606b24711b,commanding,Major General,major_general,,1864-07-22,1864-07-27,day,False,DYER1:p1384,,1
-A279710dad6,Pd9c1b6045f,C606b24711b,commanding,Major General,major_general,,1864-07-27,1866-05-19,day,False,DYER1:p1384,overlap,1
-Ab872221612,P56ac962247,C606b24711b,commanding,Major General,major_general,,1865-05-19,1865-08-01,day,False,DYER1:p1385,overlap,1
+A857f2ca96d,Pd9c1b6045f,C606b24711b,commanding,Major General,major_general,,1864-07-27,1865-05-19,day,False,DYER1:p1384,,1
+Ab872221612,P56ac962247,C606b24711b,commanding,Major General,major_general,,1865-05-19,1865-08-01,day,False,DYER1:p1385,,1
 Aee2fed73a7,P738ba0b6e0,C606d4d934b,commanding,,,,,,,False,DYER1:p1215;DYER1:p194,,1
 A563ad485f2,Pe2d38138ce,C607cdf3f6f,commanding,,,,,,,False,DYER1:p151,,1
 A53baca6d26,P5a7500c640,C6086055f88,commanding,Colonel,colonel,,1863-07-06,1863-07-19,day,False,DYER1:p1001,,1
@@ -3382,7 +3381,7 @@ A2212c6f03f,Pac96cfd791,C61bfcd0668,commanding,,,,,,,False,DYER1:p182,,1
 A5e384dd7ee,P040065f363,C61d22af986,commanding,Col.,colonel,,1861-10-14,1862-02-01,day,False,DYER1:p1346,,1
 A27fe0a1334,P326872a916,C61d40c1d08,commanding,,,,,,,False,DYER1:p206,,1
 A90bafbb04f,Pf93bebfc54,C61ddfdcb5e,commanding,,,,,,,False,DYER1:p188,,1
-A847d8c2c0a,Pa214401d72,C6200989914,commanding,Brigadier General,brigadier_general,,,,,False,DYER1:p998;DYER3:p740,,2
+A847d8c2c0a,Pa214401d72,C6200989914,commanding,,,,,,,False,DYER1:p246;DYER1:p998;DYER3:p740,,2
 Ac96280d027,P66766757e0,C6203f122f6,commanding,,,,,,,False,DYER1:p174,,1
 Ab77e281bd5,Pb85986a91f,C62127ff42b,commanding,Colonel,colonel,,1861-10-03,1861-10-22,day,False,DYER1:p149;DYER1:p694,,1
 Ae36b5a043d,P939920888a,C62127ff42b,commanding,Brigadier General,brigadier_general,,1861-10-22,1862-03-13,day,False,DYER1:p158;DYER1:p694,,1
@@ -3823,7 +3822,7 @@ A372ad2a881,Pa4dc5c7afb,C6e6f6f0846,commanding,,,,,,,False,DYER1:p189,,1
 A545673f5d1,Pd00be91b46,C6e6f6f0846,commanding,,,,,,,False,DYER1:p186,,1
 Ac3135ab4a4,Pf162225f35,C6e6f6f0846,commanding,,,,,,,False,DYER1:p211,,1
 Ac9ddbc1a34,P600f3b72cc,C6e6f6f0846,commanding,,,,,,,False,DYER1:p237,,1
-A71a297560b,Pa8b8281bd8,C6e7cff59b2,commanding,Col.,colonel,,1864-11,1864-12,month,False,DYER1:p1334,,1
+A71a297560b,Pa8b8281bd8,C6e7cff59b2,commanding,Col.,colonel,,1864-11,1864-12,month,False,DYER1:p1334;DYER1:p161,,1
 A5af81a3f3e,P1bdbc5626f,C6e7cff59b2,commanding,Col.,colonel,,1864-12,1865-03-07,mixed,False,DYER1:p1335,,1
 A8b1c699912,Paa2f51c1fa,C6e7cff59b2,commanding,Col.,colonel,,1865-03-07,1865-06-01,day,False,DYER1:p1335,,1
 A4a021779cc,Pdf4ed8fbab,C6e7cff59b2,commanding,Col.,colonel,,1865-06,,month,False,DYER1:p1335,,1
@@ -4569,7 +4568,6 @@ A2def0c6b1a,P6a583573b5,C80c65cff61,commanding,,,,,,,False,DYER1:p148,,1
 Ab7da7f56a7,P5f47119d4f,C80e5a63b7b,commanding,,,,,,,False,DYER1:p180,,1
 A47c15a2ff9,P2583b6b7bd,C8110e284a5,commanding,,,,,,,False,DYER1:p167,,1
 A223b111245,P56ac962247,C818c65b8e2,commanding,,,,,,,False,DYER1:p207,,1
-Aaf67ede0f0,Pa8b8281bd8,C81c0e08383,commanding,,,,,,,False,DYER1:p161,,1
 A19a9873e7d,Pa44e5611a1,C81d5a4e1c7,commanding,Colonel,colonel,,1865-03-18,1865-04-02,day,False,DYER1:p974,,1
 Abe7132963d,P00a0fe24e5,C8204777d4c,commanding,,,,,,,False,DYER1:p183,,1
 Af9c4f3d290,P0721c90485,C821112e103,commanding,,,,,,,False,DYER1:p181,,1
@@ -4590,8 +4588,8 @@ A511f71cc14,Pacf805d027,C8253820b21,commanding,Brigadier General,brigadier_gener
 A9573edaa6b,Pb9e7f63b34,C8253820b21,commanding,Colonel,colonel,,1863-08-21,1863-08-28,day,False,DYER1:p1542;DYER1:p185,,1
 A63ddc7475c,Peebf0fa432,C8253820b21,commanding,Colonel,colonel,,1863-08-28,1863-10-17,day,False,DYER1:p1542;DYER1:p180,,1
 A3052eb577b,Pf6a1477d5d,C8253820b21,commanding,Lieutenant Colonel,lieutenant_colonel,,1863-10-17,1863-11-03,day,False,DYER1:p1542;DYER1:p155,,1
-A13e786a2a8,Pd1e85edbcb,C8253820b21,commanding,Colonel,colonel,,1864-01-28,1865-02-10,day,False,DYER1:p1542;DYER1:p183,overlap,1
-A0c4d25a28e,Pdaf3ac1c22,C8253820b21,commanding,Brigadier General,brigadier_general,,1864-04-10,1865-01-28,day,False,DYER1:p1542;DYER1:p250,overlap,1
+A0c4d25a28e,Pdaf3ac1c22,C8253820b21,commanding,Brigadier General,brigadier_general,,1864-04-10,1865-01-28,day,False,DYER1:p1542;DYER1:p250,,1
+A47e38cb2e0,Pd1e85edbcb,C8253820b21,commanding,Colonel,colonel,,1865-01-28,1865-02-10,day,False,DYER1:p1542;DYER1:p183,,1
 A7f2e51ef68,Pfc638d5e08,C825a0d0422,commanding,Brigadier General,brigadier_general,,1863-10-08,1864-05-02,day,False,DYER1:p1624;DYER1:p165,,1
 Ac13c198c4d,Pb06d1d5ba9,C825a0d0422,commanding,Brigadier General,brigadier_general,,1864-05-02,1864-05-25,day,False,DYER1:p1624,,1
 Ac9b84c7b58,Pfe52f45d11,C825a0d0422,commanding,Brigadier General,brigadier_general,,1864-05-25,1864-05-31,day,False,DYER1:p153;DYER1:p1624,,1
@@ -4871,7 +4869,6 @@ A7769b15099,Pa1b0ddbfdb,C8a611bfb99,commanding,Colonel,colonel,,1864-12-17,1865-
 A0ae7f2f42f,P43a9a3dae7,C8a79c2d3ac,commanding,,,,,,,False,DYER1:p196,,1
 A2856bbb6d4,P00ef579fc6,C8a79c2d3ac,commanding,,,,,,,False,DYER1:p191,,1
 A6c46fb2803,P6fe500ddea,C8a79c2d3ac,commanding,,,,,,,False,DYER1:p189,,1
-A7e0a73cb0a,P5d31fed58a,C8aa6b48762,commanding,,,,1862-05,1862-06,month,True,DYER3:p1438,,1
 A3bd4204e36,P3f7611c446,C8aa6b48762,commanding,Brigadier General,brigadier_general,,1862-05-10,1862-06-26,day,False,DYER1:p252;DYER1:p933,,1
 Ab0ae5ea559,Pc04bba6182,C8ab07570b7,commanding,Brigadier General,brigadier_general,,1862-03-26,1862-10-10,day,False,DYER1:p1200;DYER1:p219,,1
 A48b7f1e3a6,P8bbe44ca35,C8abcbf83f8,commanding,Brigadier General,brigadier_general,,1861-10-03,1862-03-13,day,False,DYER1:p695,,1
@@ -4886,12 +4883,13 @@ A0805e33e68,P67020e81c3,C8ad1a74d4a,commanding,Colonel,colonel,,1863-11-20,1863-
 Ac85f53105c,P0870dc6bf4,C8ad1a74d4a,commanding,Brigadier General,brigadier_general,,1863-12-05,1863-12-16,day,False,DYER1:p802,,1
 A7857bdfac2,P73f225ff49,C8ad1a74d4a,commanding,Lieutenant Colonel,lieutenant_colonel,,1863-12-16,1864-01,mixed,False,DYER1:p802,,1
 A65a1c7f6df,P9b8b394536,C8ad1a74d4a,commanding,Colonel,colonel,,1864-01,1864-02,month,False,DYER1:p146;DYER1:p802,,1
-Aa1165fb0a1,Pfbc57b4407,C8ad1a74d4a,commanding,Colonel,colonel,,1864-01-09,1865-01-31,day,False,DYER1:p151;DYER1:p802,overlap,2
 Abcd1797e58,Pa6c6a9379d,C8ad1a74d4a,commanding,Colonel,colonel,,1864-02,1864-04-05,mixed,False,DYER1:p158;DYER1:p802,,1
-Afb647fb52e,P0870dc6bf4,C8ad1a74d4a,commanding,Brigadier General,brigadier_general,,1864-04-05,1864-05-09,day,False,DYER1:p802,overlap,1
-Afc80d503f5,P2c48ccf177,C8ad1a74d4a,commanding,Brigadier General,brigadier_general,,1864-05-09,1864-06-12,day,False,DYER1:p178;DYER1:p802,overlap,1
-A1ab74e6abb,P73f225ff49,C8ad1a74d4a,commanding,Lieutenant Colonel,lieutenant_colonel,,1864-06-12,1864-07-08,day,False,DYER1:p802,overlap,1
-Ae3191945b8,P9b8b394536,C8ad1a74d4a,commanding,Colonel,colonel,,1864-12-21,1865-01-09,day,False,DYER1:p802,overlap,1
+Afb647fb52e,P0870dc6bf4,C8ad1a74d4a,commanding,Brigadier General,brigadier_general,,1864-04-05,1864-05-09,day,False,DYER1:p802,,1
+Afc80d503f5,P2c48ccf177,C8ad1a74d4a,commanding,Brigadier General,brigadier_general,,1864-05-09,1864-06-12,day,False,DYER1:p178;DYER1:p802,,1
+A1ab74e6abb,P73f225ff49,C8ad1a74d4a,commanding,Lieutenant Colonel,lieutenant_colonel,,1864-06-12,1864-07-08,day,False,DYER1:p802,,1
+A6f97abfb22,Pfbc57b4407,C8ad1a74d4a,commanding,Colonel,colonel,,1864-12-06,1864-12-21,day,False,DYER1:p151;DYER1:p802,,1
+Ae3191945b8,P9b8b394536,C8ad1a74d4a,commanding,Colonel,colonel,,1864-12-21,1865-01-09,day,False,DYER1:p802,,1
+Ab85882582f,Pfbc57b4407,C8ad1a74d4a,commanding,Colonel,colonel,,1865-01-09,1865-01-31,day,False,DYER1:p802,,1
 A9b951a3859,P7720733c46,C8ad1a74d4a,commanding,Colonel,colonel,,1865-01-31,1865-03-17,day,False,DYER1:p189;DYER1:p802,,1
 Aadab840134,P175931f9b5,C8ad1a74d4a,commanding,Colonel,colonel,,1865-03-17,1865-06-21,day,False,DYER1:p176;DYER1:p802,,1
 A72b1cca1c5,P33f37e832d,C8ad1a74d4a,commanding,Lieutenant Colonel,lieutenant_colonel,,1865-06-21,1865-06-28,day,False,DYER1:p217;DYER1:p802,,1
@@ -5071,13 +5069,13 @@ A02ec2e76f1,P6533f1aa5a,C90c179d498,commanding,Colonel,colonel,,1863-08-06,1863-
 A2a59f17d4c,P745729ca55,C90c179d498,commanding,Colonel,colonel,,1863-10-21,1863-12-14,day,False,DYER1:p1536,,1
 Adb6ab4bec9,P6533f1aa5a,C90c179d498,commanding,Colonel,colonel,,1863-12-14,1864-01-06,day,False,DYER1:p1536,,1
 A245be854ca,P745729ca55,C90c179d498,commanding,Colonel,colonel,,1864-01-06,1864-01-16,day,False,DYER1:p1536,,1
-A537ebcf999,P71213381c9,C90c179d498,commanding,Colonel,colonel,,1864-01-13,1865-02-02,day,False,DYER1:p1536,overlap,1
-A70778ecae9,P75cfe40556,C90c179d498,commanding,Colonel,colonel,,1864-01-16,1864-04-03,day,False,DYER1:p1536,overlap,1
-A5f8ecbaf33,P745729ca55,C90c179d498,commanding,Colonel,colonel,,1864-04-03,1864-09-22,day,False,DYER1:p1536,overlap,2
+A70778ecae9,P75cfe40556,C90c179d498,commanding,Colonel,colonel,,1864-01-16,1864-04-03,day,False,DYER1:p1536,,1
+A5f8ecbaf33,P745729ca55,C90c179d498,commanding,Colonel,colonel,,1864-04-03,1864-09-22,day,False,DYER1:p1536,,2
 A35e653d123,P03d80c4d55,C90c179d498,temporary,Colonel,colonel,,1864-05-26,1864-05-27,day,False,DYER1:p1536,,1
-A89b193f704,P1bc50592f4,C90c179d498,commanding,Colonel,colonel,,1864-09-22,1864-10-22,day,False,DYER1:p1536,overlap,1
-A37113b6165,P745729ca55,C90c179d498,commanding,Brigadier General,brigadier_general,,1864-10-22,1864-12-14,day,False,DYER1:p1536,overlap,1
-A847b65943c,P0f59a591ab,C90c179d498,commanding,Colonel,colonel,,1864-12-14,1865-01-13,day,False,DYER1:p1536,overlap,1
+A89b193f704,P1bc50592f4,C90c179d498,commanding,Colonel,colonel,,1864-09-22,1864-10-22,day,False,DYER1:p1536,,1
+A37113b6165,P745729ca55,C90c179d498,commanding,Brigadier General,brigadier_general,,1864-10-22,1864-12-14,day,False,DYER1:p1536,,1
+A847b65943c,P0f59a591ab,C90c179d498,commanding,Colonel,colonel,,1864-12-14,1865-01-13,day,False,DYER1:p1536,,1
+A7ce6c350cb,P71213381c9,C90c179d498,commanding,Colonel,colonel,,1865-01-13,1865-02-02,day,False,DYER1:p1536,,1
 A80070e717d,P71213381c9,C90c179d498,commanding,Colonel,colonel,,1865-02-09,1865-06-27,day,False,DYER1:p245;DYER1:p977,,1
 A21d2b3b8a2,Pbee026d397,C90c179d498,commanding,Colonel,colonel,,1865-06-27,1865-06-28,day,False,DYER1:p246;DYER1:p977,,1
 A68e19206b7,P0dfb400202,C90f62dc1d7,commanding,,,,,,,False,DYER1:p227,,1
@@ -6354,7 +6352,7 @@ A844651db4b,Pbc81bcefb4,Cb6423d279b,commanding,Lt. Col.,lieutenant_colonel,,1862
 Ac50a8ef4f8,P86e12a8294,Cb64695d5a2,commanding,,,,,,,False,DYER1:p234,,1
 Ac0d5bbe189,P2bcd5fe95e,Cb6571eea0a,commanding,,,,,,,False,DYER1:p243,,1
 A610a3959c4,P5b45a224ac,Cb65dec1c3c,commanding,,,,,,,False,DYER1:p205,,1
-A132f764211,P38b54fc634,Cb660c03731,commanding,Major General,major_general,,1863-06-14,1863-08-18,day,False,DYER1:p1503,,1
+A132f764211,P38b54fc634,Cb660c03731,commanding,Major General,major_general,,1863-06-14,1863-08-18,day,False,DYER1:p1503;DYER1:p225,,1
 A3a7a2c970b,P5c216ca709,Cb682d7f927,commanding,Colonel,colonel,,1863-07-08,1863-07-18,day,False,DYER1:p1053;DYER1:p251,,1
 A8b3944f3ea,Pcf10e338b3,Cb682d7f927,commanding,Colonel,colonel,,1863-07-18,1863-12,mixed,False,DYER1:p1053;DYER1:p180,,1
 A030101e139,P6ffabd8ebd,Cb686219469,commanding,,,,,,,False,DYER1:p177,,1
@@ -6728,12 +6726,10 @@ A446feffab2,Pf458816f7f,Cc317e8c7bd,commanding,Brigadier General,brigadier_gener
 A46fdd0a3c0,Pdb37ecd90f,Cc317e8c7bd,commanding,Brigadier General,brigadier_general,,,,,False,DYER1:p1514,,1
 A92b790e81f,Pc33c68afc6,Cc31cde1e98,commanding,,,,,,,False,DYER1:p185,,1
 A4bbde17f5d,P9657659791,Cc32e190d41,commanding,,,,,,,False,DYER1:p207,,1
-A66424554f8,P38b54fc634,Cc336ac3ad8,commanding,,,,,,,False,DYER1:p225,,1
 Ac21f682327,P90179b0dd5,Cc352af367f,commanding,,,,,,,False,DYER1:p1573;DYER1:p249,,1
 A48c23eeeff,Pb67c88d34b,Cc35cf050a0,commanding,Brigadier General,brigadier_general,,1861-12,,month,False,DYER1:p1185,,1
 Ae52a871939,P26dfb4c093,Cc364033ea6,commanding,Colonel,colonel,,1865-02-25,1865-03-18,day,False,DYER1:p968,,1
 A2230727ada,P9480fd2b51,Cc37075bd7b,commanding,,,,,,,False,DYER1:p192,,1
-A6fcab81c77,Pf37e07c1c8,Cc38be1c799,commanding,,,,,,,False,DYER1:p164,,1
 Aaf261b779d,Pdb226b0a1c,Cc3a1f85a41,commanding,,,,,,,False,DYER1:p1057;DYER1:p248,,1
 Ab443d8ec19,P26f9c724e0,Cc3cb5aec2a,commanding,,,,,,,False,DYER1:p249,,1
 A516fcafa45,P6ab44ced95,Cc3d26d24b7,commanding,Col.,colonel,,1863-06-08,1863-06-24,day,False,DYER1:p1266;DYER1:p252,,1
@@ -7394,22 +7390,22 @@ Ab0735107ed,Pe31d5c59a6,Cd99746c4f6,commanding,Brigadier General,brigadier_gener
 A4b6ca8b0ac,Pdce994c637,Cd99746c4f6,temporary,Colonel,colonel,,1862-12-31,,day,False,DYER1:p1225;DYER1:p255,,1
 Ae732ac10cb,P5500ecea35,Cd99746c4f6,commanding,Colonel,colonel,,1862-12-31,1863-01-09,day,False,DYER1:p1225;DYER1:p183,,1
 A707184ec21,Pc5b1ab8324,Cd99d50d0aa,commanding,,,,,,,False,DYER1:p223,,1
-A7684537336,Pc034ef33df,Cd9a3b1d8f9,commanding,Col.,colonel,,1862-04-17,1863-04-21,day,False,DYER1:p1241;DYER1:p190,overlap,1
-A28ec06b6d4,P8699b450e5,Cd9a3b1d8f9,commanding,Col.,colonel,,1863-01-09,1863-04-17,day,False,DYER1:p1241;DYER1:p152,overlap,1
+A28ec06b6d4,P8699b450e5,Cd9a3b1d8f9,commanding,Col.,colonel,,1863-01-09,1863-04-17,day,False,DYER1:p1241;DYER1:p152,,1
+A138442e960,Pc034ef33df,Cd9a3b1d8f9,commanding,Col.,colonel,,1863-04-17,1863-04-21,day,False,DYER1:p1241;DYER1:p190,,1
 Ad374c87ce1,Pf8ef0ca49c,Cd9a3b1d8f9,commanding,Col.,colonel,,1863-04-21,1863-06-15,day,False,DYER1:p1241;DYER1:p244,,1
 Ad271d62f65,Pc034ef33df,Cd9a3b1d8f9,commanding,Col.,colonel,,1863-06-15,1863-07-30,day,False,DYER1:p1241,,1
 A1672aaa2ab,Pf8ef0ca49c,Cd9a3b1d8f9,commanding,Brigadier General,brigadier_general,,1863-07-30,1863-09-28,day,False,DYER1:p1241,,1
 A0a5a986f5f,Pc034ef33df,Cd9a3b1d8f9,commanding,Col.,colonel,,1863-09-28,1863-10-09,day,False,DYER1:p1241,,1
 Ae725719010,P87f3fe3750,Cd9a3b1d8f9,commanding,Brigadier General,brigadier_general,,1863-10-09,1863-10-13,day,False,DYER1:p1241;DYER1:p203,,1
 A466087ed77,P31daad69f9,Cd9a3b1d8f9,commanding,Col.,colonel,,1863-10-13,1863-11-15,day,False,DYER1:p1241;DYER1:p219,,1
-Ab3787cf59e,P87f3fe3750,Cd9a3b1d8f9,commanding,Brigadier General,brigadier_general,,1863-11-15,1864-06-13,day,False,DYER1:p1241,overlap,1
-Aaa9d350a4b,P304d36d141,Cd9a3b1d8f9,commanding,Bvt. Brig. General,brigadier_general,brevet,1864-01-17,1865-03-28,day,False,DYER1:p1242;DYER1:p158,overlap,1
-A1062fece26,Pb09a132075,Cd9a3b1d8f9,commanding,Col.,colonel,,1864-06-13,1864-07-04,day,False,DYER1:p1241;DYER1:p247,overlap,1
-A00b3b9b3bf,P31daad69f9,Cd9a3b1d8f9,commanding,Col.,colonel,,1864-07-04,1864-07-18,day,False,DYER1:p1241,overlap,1
-Abc1c0e7b1f,P87f3fe3750,Cd9a3b1d8f9,commanding,Brigadier General,brigadier_general,,1864-07-18,1864-08-07,day,False,DYER1:p1242,overlap,1
-A0bb6b247a7,P2ecbe5860d,Cd9a3b1d8f9,commanding,Major,major,,1864-08-07,1864-09-12,day,False,DYER1:p1242;DYER1:p176,overlap,1
-A3e6bc3963e,P31daad69f9,Cd9a3b1d8f9,commanding,Col.,colonel,,1864-09-12,1864-09-30,day,False,DYER1:p1242,overlap,1
-Af1c0db01c3,P2b183ada93,Cd9a3b1d8f9,commanding,Lt.-Col.,lieutenant_colonel,,1864-11-13,1865-01-17,day,False,DYER1:p1242;DYER1:p156,overlap,1
+Ab3787cf59e,P87f3fe3750,Cd9a3b1d8f9,commanding,Brigadier General,brigadier_general,,1863-11-15,1864-06-13,day,False,DYER1:p1241,,1
+A1062fece26,Pb09a132075,Cd9a3b1d8f9,commanding,Col.,colonel,,1864-06-13,1864-07-04,day,False,DYER1:p1241;DYER1:p247,,1
+A00b3b9b3bf,P31daad69f9,Cd9a3b1d8f9,commanding,Col.,colonel,,1864-07-04,1864-07-18,day,False,DYER1:p1241,,1
+Abc1c0e7b1f,P87f3fe3750,Cd9a3b1d8f9,commanding,Brigadier General,brigadier_general,,1864-07-18,1864-08-07,day,False,DYER1:p1242,,1
+A0bb6b247a7,P2ecbe5860d,Cd9a3b1d8f9,commanding,Major,major,,1864-08-07,1864-09-12,day,False,DYER1:p1242;DYER1:p176,,1
+A3e6bc3963e,P31daad69f9,Cd9a3b1d8f9,commanding,Col.,colonel,,1864-09-12,1864-09-30,day,False,DYER1:p1242,,1
+Af1c0db01c3,P2b183ada93,Cd9a3b1d8f9,commanding,Lt.-Col.,lieutenant_colonel,,1864-11-13,1865-01-17,day,False,DYER1:p1242;DYER1:p156,,1
+Aa5dea7f4ec,P304d36d141,Cd9a3b1d8f9,commanding,Bvt. Brig. General,brigadier_general,brevet,1865-01-17,1865-03-28,day,False,DYER1:p1242;DYER1:p158,,1
 Aec27149e08,Peeb3e47eb3,Cd9a3b1d8f9,commanding,Lt.-Col.,lieutenant_colonel,,1865-03-28,1865-04-04,day,False,DYER1:p1242;DYER1:p179,,1
 Ade827d7d6f,P304d36d141,Cd9a3b1d8f9,commanding,Bvt. Brig. General,brigadier_general,brevet,1865-04-04,1865-07-18,day,False,DYER1:p1242,,1
 A7dd076282f,P7c7f928735,Cd9c2f3f1d4,commanding,Col.,colonel,,1862-11-12,1862-12-18,day,False,DYER1:p1387,,1
@@ -7479,7 +7475,7 @@ A68f225e5da,Pa7c2a390c4,Cdb7de44dc6,commanding,Brigadier General,brigadier_gener
 A75fdf12ae7,Pf9454ea49d,Cdb7de44dc6,commanding,Major General,major_general,,1864-08-22,1865-08-01,day,False,DYER1:p1240;DYER1:p171,,1
 A39b86d0f2c,P1a124b984a,Cdb7de44dc6,commanding,,,,,,,False,DYER1:p233,,1
 A8f35a15673,P597e64b201,Cdb80f53c9a,commanding,Colonel,colonel,,1863-03-27,1863-06-26,day,False,DYER1:p921,,1
-A9d2bbff9e5,P5d31fed58a,Cdba09a720c,commanding,Brigadier General,brigadier_general,,1862-05-10,1862-06-26,day,False,DYER1:p239;DYER1:p932,,1
+A9d2bbff9e5,P5d31fed58a,Cdba09a720c,commanding,Brigadier General,brigadier_general,,1862-05-10,1862-06-26,day,False,DYER1:p239;DYER1:p932;DYER3:p1438,,2
 A033ca170b8,P381964324f,Cdbc2e88254,commanding,Colonel,colonel,,1865-03-27,1865-07-06,day,False,DYER1:p151;DYER1:p981,,1
 A2db7bf3219,P57e92a0509,Cdbc2e88254,commanding,Colonel,colonel,,1865-07-06,1865-08-01,day,False,DYER1:p230;DYER1:p981,,1
 A1c77ac1280,P333d40a68c,Cdbd19574dc,commanding,Col.,colonel,,,1864-08-01,day,False,DYER1:p1647,,1
@@ -7558,7 +7554,6 @@ Ad674411537,P30082f4f70,Cddfcc6471f,commanding,,,,,,,False,DYER1:p241,,1
 A12cb465142,P15572bf78d,Cde020b449a,commanding,,,,,,,False,DYER1:p155,,1
 Ac2f8dec7b3,P9480fd2b51,Cde020b449a,commanding,,,,,,,False,DYER1:p192,,1
 Af767d174e6,Pfffa702c7d,Cde020b449a,commanding,,,,,,,False,DYER1:p196,,1
-Ac4c62140c5,Pdb37ecd90f,Cde0836d5a0,commanding,,,,1863-06,1863-12,month,True,DYER3:p1430,,1
 Aa81ebcd5ae,Pda19522e0f,Cde0836d5a0,commanding,,,,,,,False,DYER1:p1052;DYER1:p193,,1
 Aa642142a97,P3090aa0001,Cde1225dec9,commanding,Brigadier General,brigadier_general,,1862-11-05,1863-01-09,day,False,DYER1:p1229;DYER1:p221,,1
 A740356a6aa,P44b1f1bc5d,Cde12f73d09,commanding,Major General,major_general,,1863-01-09,1863-10-09,day,False,DYER1:p1257;DYER1:p238,,1
@@ -7589,7 +7584,7 @@ A91c5504487,Pc0a94a8502,Cdf056ba7d0,commanding,,,,,,,False,DYER1:p152,,1
 A4487564f57,Pae053dd772,Cdf22146c32,commanding,,,,,,,False,DYER1:p239,,1
 A52e595be9a,P7155f84e37,Cdf32c2a3ab,commanding,,,,,,,False,DYER1:p1184;DYER1:p147,,1
 A211791cf5a,P6580247a31,Cdf3acbd965,commanding,,,,,,,False,DYER1:p217,,1
-A7a94da50fc,Pdb37ecd90f,Cdf49650e83,commanding,,,,,,,False,DYER1:p1052;DYER1:p235,,1
+Ad0ec5ca76a,Pdb37ecd90f,Cdf49650e83,commanding,,,,1863-06,1863-12,month,True,DYER1:p235;DYER1:p1052;DYER3:p1430,,2
 A1df59c058f,P2570a403b0,Cdf969eb6d1,commanding,Brigadier General,brigadier_general,,1863-03-28,1863-07-28,day,False,DYER1:p1413;DYER1:p161,,1
 A3791582ddf,P2d9a8d3d27,Cdf9a45fb47,commanding,Col.,colonel,,1865-02-18,1865-05-28,day,False,DYER1:p1660,,1
 A8574d6456b,P1964491107,Cdf9a45fb47,commanding,Col.,colonel,,1865-05-28,1865-06-03,day,False,DYER1:p1660,,1
@@ -7783,7 +7778,6 @@ Ade54370128,P95bde2d3b8,Ce4ffc93e8b,commanding,Col.,colonel,,1864-07-15,1864-09-
 A091931c666,P473877f805,Ce4ffc93e8b,commanding,Col.,colonel,,1864-09-13,1865-06-09,day,False,DYER1:p1248;DYER1:p198,,1
 A97112ec345,P348613b5e1,Ce4ffc93e8b,commanding,Lt.-Col.,lieutenant_colonel,,1865-06-09,1865-07-18,day,False,DYER1:p1248;DYER1:p217,,1
 A254a2dbea2,P4a8451a7c0,Ce4ffc93e8b,commanding,,,,,,,False,DYER1:p194,,1
-A797f3ac78f,P1e3530acc6,Ce50390a11d,commanding,,,,,,,False,DYER1:p151,,1
 A11e78792bb,P26dfb4c093,Ce5263097c1,commanding,,,,,,,False,DYER1:p215,,1
 A384adb1d85,Pd3c6823fd5,Ce5296a9a28,commanding,,,,,,,False,DYER1:p175,,1
 A53f11d02a5,P877fc411ea,Ce531e2e270,commanding,,,,,,,False,DYER1:p193,,1
@@ -8020,7 +8014,6 @@ Ae29affe564,P67cd7e16f3,Cecbac77cd2,commanding,Col.,colonel,,1864-12-13,1865-01-
 A6cca6a138b,P2552871a3e,Cecbac77cd2,commanding,Col.,colonel,,1865-01-20,1865-08-01,day,False,DYER1:p1427,,1
 Aa3180be813,P28c6e3ce40,Cecc38dd8c8,commanding,Brigadier General,brigadier_general,,1863-01-20,1863-04-22,day,False,DYER1:p1497;DYER1:p171,,1
 Ac9dd26bbec,Pb053a8f2df,Cecc38dd8c8,commanding,Brigadier General,brigadier_general,,1863-04-22,1863-08-01,day,False,DYER1:p1497;DYER1:p230,,1
-Af7652278af,Pae053dd772,Cecf3038716,commanding,,,,1862-12,1863-01,month,True,DYER3:p1419,,1
 A12bd0c3c7a,P0ac13674a3,Cecf3038716,commanding,Col.,colonel,,,,,False,DYER1:p1405,,1
 A2b3c134329,Pf37e07c1c8,Ced08a60922,commanding,Col.,colonel,,,,,False,DYER1:p1631,,1
 A30122628c7,P2c5b89e69f,Ced30589566,commanding,,,,,,,False,DYER1:p149,,1
@@ -8108,7 +8101,6 @@ A2dc64b148b,P42e9b13939,Cf001802814,commanding,Colonel,colonel,,,1864-10,month,F
 A8d6c170409,P2fecf7461f,Cf001802814,commanding,Lieutenant Colonel,lieutenant_colonel,,,1864-11,month,False,DYER1:p1481,,1
 A33ce94c1ec,P2570a403b0,Cf02cddf56b,commanding,,,,,,,False,DYER1:p161,,1
 A9032aa82f4,Pf9454ea49d,Cf02cddf56b,commanding,,,,,,,False,DYER1:p170,,1
-A0879f41f2f,P2c6df9fa95,Cf0324f5ec1,commanding,,,,,,,False,DYER1:p252,,1
 A1eda89315b,Pfcad04945b,Cf049b02168,commanding,Col.,colonel,,1863-01-04,1863-07-20,day,False,DYER1:p1426;DYER1:p241,,1
 A2195d0e26a,P4cd3514841,Cf049b02168,commanding,Col.,colonel,,1863-07-20,1863-09-10,day,False,DYER1:p1426;DYER1:p154,,1
 A5b99b333cc,Pb82afd5e9f,Cf049b02168,commanding,Col.,colonel,,1863-09-10,1863-10-19,day,False,DYER1:p1426;DYER1:p251,,1
@@ -8126,7 +8118,7 @@ Afccff837d9,Pa1b0ddbfdb,Cf09db98b20,commanding,,,,,,,False,DYER1:p226,,1
 A3f53b9eab8,Pedcc272450,Cf0a6b074cc,commanding,,,,,,,False,DYER1:p147,,1
 Ac92b11f351,P3f7611c446,Cf0ab692158,commanding,,,,,,,False,DYER1:p252,,1
 A99ec2f0f68,P713fa81581,Cf0afcf2aed,commanding,Brigadier General,brigadier_general,,1861-10-03,1862-03-13,day,False,DYER1:p203;DYER1:p689,,1
-Af77fcb448e,P242d28abc7,Cf0c505286d,commanding,Brigadier General,brigadier_general,,1863-06-14,1863-08-18,day,False,DYER1:p1503,,1
+Af77fcb448e,P242d28abc7,Cf0c505286d,commanding,Brigadier General,brigadier_general,,1863-06-14,1863-08-18,day,False,DYER1:p1503;DYER1:p228,,1
 A1b28107571,Pf7c3b7c38a,Cf0d49b78a4,commanding,,,,,,,False,DYER1:p230,,1
 Af0ee94821e,P57e679dcba,Cf0e4ef3889,commanding,,,,,,,False,DYER1:p160,,1
 A14420089c2,Pc5d09365c2,Cf10944ee9f,commanding,Colonel,colonel,,1863-07-29,1863-08-06,day,False,DYER1:p1470,,1
@@ -8407,8 +8399,8 @@ A1a8e796f78,Pfdb1191266,Cf80ae5aa1f,commanding,Brigadier General,brigadier_gener
 A762477d211,P6fe500ddea,Cf82cbe68a3,commanding,Lt.-Col.,lieutenant_colonel,,1864-12-24,1865-03-25,day,False,DYER1:p1118,,1
 A33f5bb4634,P00ef579fc6,Cf82cbe68a3,commanding,Bvt. Brig. General,brigadier_general,brevet,1865-03-25,1865-04-27,day,False,DYER1:p1118,,1
 Abd4866325a,P43a9a3dae7,Cf82cbe68a3,commanding,Lt.-Col.,lieutenant_colonel,,1865-04-27,1865-06-01,day,False,DYER1:p1118,,1
-Ac9a545276d,Pf6ec0e6718,Cf83aa5b866,commanding,Major General,major_general,,1864-02-27,1865-06-27,day,False,DYER1:p190;DYER1:p644,overlap,1
-A9a8bfdbfd7,P44b1f1bc5d,Cf83aa5b866,commanding,Major General,major_general,,1864-08-06,1865-02-27,day,False,DYER1:p239;DYER1:p644,overlap,1
+A9a8bfdbfd7,P44b1f1bc5d,Cf83aa5b866,commanding,Major General,major_general,,1864-08-06,1865-02-27,day,False,DYER1:p239;DYER1:p644,,1
+A60703244da,Pf6ec0e6718,Cf83aa5b866,commanding,Major General,major_general,,1865-02-27,1865-06-27,day,False,DYER1:p190;DYER1:p644,,1
 A69d2222ad9,Pb449e2f004,Cf8442081e2,commanding,Colonel,colonel,,1863-11-03,1863-11-18,day,False,DYER1:p1545,,1
 A892a848318,Pc3289fc8fa,Cf8442081e2,commanding,Lieutenant Colonel,lieutenant_colonel,,1863-11-18,1864-04-08,day,False,DYER1:p1545,,1
 Ad39cbf859a,Pac96cfd791,Cf8442081e2,commanding,Colonel,colonel,,1864-04-08,1864-04-10,day,False,DYER1:p1545,,1
@@ -8662,8 +8654,8 @@ Afb9a7b4063,Pec81311784,Cffc141e4de,commanding,Brigadier General,brigadier_gener
 A85ab9239a8,Pec81311784,Cffc141e4de,commanding,Brigadier General,brigadier_general,,1864-12-06,1865-01-16,day,False,DYER1:p804,,1
 Acd8291c36e,Pa35f8d450f,Cffc141e4de,commanding,Brigadier General,brigadier_general,,1865-01-16,1865-02-11,day,False,DYER1:p804,,1
 Ab6a305b386,Pec81311784,Cffc141e4de,commanding,Bvt. Major General,major_general,brevet,1865-02-11,1865-06-28,day,False,DYER1:p804,,1
-A98c132178d,P57361cd4e6,Cffc4d6dad1,commanding,Col.,colonel,,1862-08-12,1863-09-12,day,False,DYER1:p1454,overlap,1
-Ac7479aba97,Pfe4362842e,Cffc4d6dad1,commanding,Brigadier General,brigadier_general,,1863-03-18,1863-08-12,day,False,DYER1:p1454,overlap,1
+Ac7479aba97,Pfe4362842e,Cffc4d6dad1,commanding,Brigadier General,brigadier_general,,1863-03-18,1863-08-12,day,False,DYER1:p1454,,1
+A44094bb639,P57361cd4e6,Cffc4d6dad1,commanding,Col.,colonel,,1863-08-12,1863-09-12,day,False,DYER1:p1454,,1
 A80b81d46bb,Pb097f4dcbf,Cffc4d6dad1,commanding,Brigadier General,brigadier_general,,1863-09-12,1864-07-25,day,False,DYER1:p1454,,1
 A5dccca96f4,Pd066c37e4f,Cffc4d6dad1,commanding,Brigadier General,brigadier_general,,1864-07-25,1864-07-26,day,False,DYER1:p1454,,1
 Ac8a44dc315,Pd7e58729c7,Cffc4d6dad1,commanding,Brigadier General,brigadier_general,,1864-07-26,1864-09-23,day,False,DYER1:p1454,,1

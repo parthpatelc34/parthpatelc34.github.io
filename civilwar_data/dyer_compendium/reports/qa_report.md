@@ -4,29 +4,29 @@
 
 | table | rows |
 |---|---|
-| campaign_events | 4,460 |
-| campaign_units | 13,606 |
+| campaign_events | 4,424 |
+| campaign_units | 13,607 |
 | campaigns | 117 |
-| citations | 255,443 |
-| command_commanders | 9,624 |
+| citations | 255,405 |
+| command_commanders | 9,589 |
 | command_troops | 14,825 |
-| commands | 4,075 |
+| commands | 4,065 |
 | conflicts | 26,521 |
 | crosswalk | 169,015 |
 | dropped_events | 304 |
-| event_participants | 71,545 |
-| events | 14,022 |
+| event_participants | 71,650 |
+| events | 13,852 |
 | issues | 4,269 |
-| locations | 11,713 |
-| loss_records | 4,860 |
+| locations | 11,714 |
+| loss_records | 4,858 |
 | movements | 17,400 |
 | naval_events | 219 |
 | opposing_forces | 389 |
-| persons | 2,236 |
+| persons | 2,225 |
 | sources | 3 |
 | statistics | 10,428 |
 | unit_attachments | 40,208 |
-| unit_service | 110,962 |
+| unit_service | 110,873 |
 | units | 3,967 |
 | vessels | 306 |
 
@@ -57,19 +57,19 @@
 
 | child.column | parent | non-empty | missing | unlinked (empty) |
 |---|---|---|---|---|
-| event_participants.event_id | events | 71,545 | 0 | 0 |
-| event_participants.unit_id | units | 71,545 | 0 | 0 |
-| unit_service.unit_id | units | 110,962 | 0 | 0 |
-| unit_service.event_id | events | 73,304 | 0 | 37,658 |
+| event_participants.event_id | events | 71,650 | 0 | 0 |
+| event_participants.unit_id | units | 71,650 | 0 | 0 |
+| unit_service.unit_id | units | 110,873 | 0 | 0 |
+| unit_service.event_id | events | 73,224 | 0 | 37,649 |
 | unit_attachments.unit_id | units | 40,208 | 0 | 0 |
-| command_commanders.command_id | commands | 8,779 | 0 | 845 |
-| command_commanders.person_id | persons | 9,573 | 0 | 51 |
+| command_commanders.command_id | commands | 8,769 | 0 | 820 |
+| command_commanders.person_id | persons | 9,587 | 0 | 2 |
 | command_troops.command_id | commands | 14,825 | 0 | 0 |
 | command_troops.unit_id | units | 14,820 | 0 | 5 |
-| loss_records.event_id | events | 2,006 | 0 | 2,854 |
-| loss_records.unit_id | units | 2,739 | 0 | 2,121 |
-| events.locations | locations | 22,049 | 0 | |
-| unit_service.location_ids | locations | 121,924 | 0 | |
+| loss_records.event_id | events | 2,004 | 0 | 2,854 |
+| loss_records.unit_id | units | 2,739 | 0 | 2,119 |
+| events.locations | locations | 21,848 | 0 | |
+| unit_service.location_ids | locations | 121,742 | 0 | |
 
 ## Cross-check: Part I (regimental index) vs Part III (regimental histories), corps by unit-month
 
@@ -78,25 +78,25 @@
 
 ## Cross-check: Part II (chronology, troops engaged) vs Part III (regimental service), unit-event links
 
-- links: 71,545; supported by Part II: 52,278; by Part III: 60,845; by both: 41,629
-- events found in both Part II and Part III: 7,615 of 14,022
+- links: 71,650; supported by Part II: 52,328; by Part III: 60,855; by both: 41,584
+- events found in both Part II and Part III: 7,621 of 13,852
 
 ## Geocoding
 
-- nominatim: 4,975
+- nominatim: 4,974
 - not_found: 3,457
-- no_state: 2,942
-- pending: 212
+- no_state: 2,940
+- pending: 216
 - curated: 100
 - curated_none: 27
-- events with ≥1 geocoded location: 10,524 of 14,022
+- events with ≥1 geocoded location: 10,374 of 13,852
 
 ## Event classes and campaigns
 
-- combat: 10,326 · operation: 3,048 · movement: 484 · administrative: 85 · campaign: 79
+- combat: 10,159 · operation: 3,042 · movement: 487 · administrative: 85 · campaign: 79
 - dropped as not events (fragments, unit names, OCR junk): 304 (dropped_events.csv)
-- campaigns: 117; combat events assigned to a campaign: 3,707 of 10,326
-- events classified by keyword rule only (new or re-merged ids awaiting agent review): 33
+- campaigns: 117; combat events assigned to a campaign: 3,672 of 10,159
+- events classified by keyword rule only (new or re-merged ids awaiting agent review): 37
 
 ## Independent spot check against the page text
 
@@ -116,4 +116,4 @@
 
 ## ID stability vs previous build
 
-- canonical ids that changed (merged into or split from another record): 61 — see id_changes.csv
+- canonical ids that changed (merged into or split from another record): 264 — see id_changes.csv

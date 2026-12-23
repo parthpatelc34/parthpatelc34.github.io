@@ -247,7 +247,7 @@ P1dacfce71f,brigadier_general,,1863-01-24,assignment,DYER1:p263;DYER1:p732
 P1dc054300f,colonel,,1863-09-28,assignment,DYER1:p1258;DYER1:p255
 P1e066502b7,lieutenant_colonel,,1865-07-01,assignment,DYER1:p237;DYER1:p818
 P1e2cb40273,colonel,,1862-10,assignment,DYER1:p248;DYER1:p1510;DYER1:p1513;DYER1:p1535
-P1e3530acc6,colonel,,1864-11-23,assignment,DYER1:p1626;DYER1:p1640
+P1e3530acc6,colonel,,1864-11-23,assignment,DYER1:p151;DYER1:p1626;DYER1:p1640
 P1e4c1f4f06,colonel,,1863-04-03,assignment,DYER1:p262;DYER1:p1430;DYER1:p1431;DYER1:p1449;DYER1:p1451
 P1edb65f896,colonel,,1863-05-14,assignment,DYER1:p250;DYER1:p1133;DYER1:p1606
 P1ee3862794,colonel,,1862-12-19,assignment,DYER1:p219;DYER1:p739;DYER1:p741;DYER1:p742
@@ -417,7 +417,7 @@ P30082f4f70,major_general,,1864-03-07,assignment,DYER1:p1331;DYER1:p1478;DYER1:p
 P3022c923a5,colonel,,1864-03-21,assignment,DYER1:p1681
 P3022c923a5,brigadier_general,,1864-12-03,assignment,DYER1:p1680
 P304d36d141,colonel,,1862-12-31,assignment,DYER1:p158;DYER1:p1234;DYER1:p1259;DYER1:p1312
-P304d36d141,brigadier_general,brevet,1864-01-17,assignment,DYER1:p158;DYER1:p1240;DYER1:p1242
+P304d36d141,brigadier_general,brevet,1865-01-17,assignment,DYER1:p158;DYER1:p1240;DYER1:p1242
 P30531e436f,colonel,,1864-01-27,assignment,DYER1:p234;DYER1:p1606;DYER1:p1634
 P306544e93a,colonel,,1863-05,assignment,DYER1:p964
 P30677be316,colonel,,1864-07-06,assignment,DYER1:p1029
@@ -612,7 +612,7 @@ P44b1f1bc5d,major_general,,1863-01-09,assignment,DYER1:p238;DYER1:p239;DYER1:p64
 P44d3565834,colonel,,1863-12-28,assignment,DYER1:p226;DYER1:p729;DYER1:p787
 P44d623d882,colonel,,1865-06-27,assignment,DYER1:p1310;DYER1:p218
 P44dd7d105c,brigadier_general,,1863-02-02,assignment,DYER1:p252;DYER1:p743;DYER1:p752;DYER1:p870;DYER1:p1027;DYER1:p1036;DYER1:p1044
-P44eb5dc273,colonel,,1863-02-01,assignment,DYER1:p165;DYER1:p744;DYER1:p748
+P44eb5dc273,colonel,,1863-02,assignment,DYER1:p165;DYER1:p744;DYER1:p748
 P45087e6a5b,colonel,,1863-02-12,assignment,DYER1:p202;DYER1:p856
 P452d0f296f,brigadier_general,,1861-10-03,assignment,DYER1:p221;DYER1:p696;DYER1:p701;DYER1:p759;DYER1:p768;DYER1:p771;DYER1:p875;DYER1:p957;DYER1:p959;DYER1:p995;DYER1:p1078
 P4541a3aac6,colonel,,1863-10-28,assignment,DYER1:p244;DYER1:p1485
@@ -752,7 +752,7 @@ P56d69fd889,colonel,,1864-11-01,assignment,DYER1:p171;DYER1:p979;DYER1:p1022;DYE
 P56f933372a,colonel,,1863-08-06,assignment,DYER1:p1332;DYER1:p1443;DYER1:p1458
 P57010569e4,lieutenant_colonel,,1863-08-06,assignment,DYER1:p1040;DYER1:p1050
 P57259223ae,colonel,,1865-03-28,assignment,DYER1:p1667
-P57361cd4e6,colonel,,1862-08-12,assignment,DYER1:p216;DYER1:p1377;DYER1:p1390;DYER1:p1436;DYER1:p1453;DYER1:p1454;DYER1:p1455;DYER1:p1496
+P57361cd4e6,colonel,,1862-10-03,assignment,DYER1:p216;DYER1:p1377;DYER1:p1390;DYER1:p1436;DYER1:p1453;DYER1:p1454;DYER1:p1455;DYER1:p1496
 P5757954ed9,colonel,,1864-03-12,assignment,DYER1:p214;DYER1:p1630;DYER1:p1631;DYER1:p1647;DYER1:p1658
 P575ff80425,colonel,,1863-03-31,assignment,DYER1:p1441;DYER1:p1466
 P57752d50d3,colonel,,1864-09-10,assignment,DYER1:p1673;DYER1:p220
@@ -810,7 +810,7 @@ P5cccf647ed,lieutenant_colonel,regular,1861-04-10,assignment,DYER1:p638
 P5cccf647ed,brigadier_general,,1862-02-01,assignment,DYER1:p1349
 P5cccf647ed,major_general,,1862-02-17,assignment,DYER1:p1363
 P5d28b25156,brigadier_general,,1863-06-13,assignment,DYER1:p997;DYER1:p1001
-P5d31fed58a,brigadier_general,,1862-03-06,assignment,DYER1:p239;DYER1:p775;DYER1:p894;DYER1:p928;DYER1:p932
+P5d31fed58a,brigadier_general,,1862-03-06,assignment,DYER1:p239;DYER1:p775;DYER1:p894;DYER1:p928;DYER1:p932;DYER3:p1438
 P5d4ce33076,brigadier_general,,1862-04-24,assignment,DYER1:p217;DYER1:p218;DYER1:p1224;DYER1:p1232;DYER1:p1296;DYER1:p1356;DYER1:p1689;DYER1:p1691
 P5df4e07c40,lieutenant_colonel,,1863-07-02,assignment,DYER1:p181;DYER1:p735
 P5df4e07c40,colonel,,1864-06-12,assignment,DYER1:p181;DYER1:p733;DYER1:p737;DYER1:p741
@@ -960,7 +960,7 @@ P708a3dfc2b,colonel,,1862-09-01,assignment,DYER1:p182;DYER1:p730;DYER1:p950
 P70eaa8c32a,brigadier_general,,1863-03-02,assignment,DYER1:p1035
 P70eaa8c32a,colonel,,,assignment,DYER1:p869
 P70f787cf9d,colonel,,1863-09-14,assignment,DYER1:p180;DYER1:p1625;DYER1:p1626;DYER1:p1637
-P71213381c9,colonel,,1864-01-13,assignment,DYER1:p245;DYER1:p977;DYER1:p1536
+P71213381c9,colonel,,1865-01-13,assignment,DYER1:p245;DYER1:p977;DYER1:p1536
 P712a041f6b,colonel,,1863-01-09,assignment,DYER1:p1221;DYER1:p1296;DYER1:p1297
 P712a041f6b,brigadier_general,,1864-10-29,assignment,DYER1:p1303;DYER1:p212
 P712b876c27,colonel,,1863-05-25,assignment,DYER1:p177;DYER1:p922;DYER1:p1063
@@ -1168,13 +1168,13 @@ P8bbe44ca35,brigadier_general,,1861-10-03,assignment,DYER1:p226;DYER1:p695;DYER1
 P8bbe44ca35,major_general,,1862-09-08,assignment,DYER1:p226;DYER1:p876;DYER1:p1085
 P8bcf78bb78,colonel,,1862-03-04,assignment,DYER1:p1357;DYER1:p168
 P8be8c6e38a,colonel,,1865-03-20,assignment,DYER1:p1109
-P8c06936cbf,brigadier_general,,1861-10-03,assignment,DYER1:p201;DYER1:p682;DYER1:p692;DYER1:p718;DYER1:p754;DYER1:p761;DYER1:p931;DYER3:p1019;DYER3:p1021
+P8c06936cbf,brigadier_general,,1861-10-03,assignment,DYER1:p201;DYER1:p682;DYER1:p692;DYER1:p718;DYER1:p754;DYER1:p761;DYER1:p931;DYER3:p1019;DYER3:p1021;DYER3:p1965
 P8c27c5854e,colonel,,1863-01-24,assignment,DYER1:p1594
 P8c3a80eef3,colonel,,1862-08-30,assignment,DYER1:p163;DYER1:p726;DYER1:p948
 P8c3c9cb10b,brigadier_general,,1861-10-03,assignment,DYER1:p254;DYER1:p689;DYER1:p720;DYER1:p722;DYER1:p794;DYER1:p858
 P8c44db985a,lieutenant_colonel,,1865-10-25,assignment,DYER1:p1124;DYER1:p259
 P8c785ee351,lieutenant_colonel,,1865-02-27,assignment,DYER1:p1626
-P8c9aa059f3,colonel,,1862-12-01,assignment,DYER1:p232;DYER1:p744
+P8c9aa059f3,colonel,,1862-12,assignment,DYER1:p232;DYER1:p744
 P8c9ccaec51,colonel,,1865-04-04,assignment,DYER1:p1689;DYER1:p171
 P8d166249eb,brigadier_general,,1862-06-26,assignment,DYER1:p187;DYER1:p777;DYER1:p778;DYER1:p779;DYER1:p780
 P8d166249eb,major_general,brevet,1865-01-04,assignment,DYER1:p778
@@ -1389,7 +1389,7 @@ Pa1d0a254cc,major_general,brevet,,assignment,DYER1:p1074
 Pa1e82ab159,colonel,,1863-08-02,assignment,DYER1:p1251;DYER1:p203
 Pa202deabc2,colonel,,1863-08-25,assignment,DYER1:p152;DYER1:p1596;DYER1:p1617
 Pa214401d72,colonel,,1862-04-02,assignment,DYER1:p246;DYER1:p954
-Pa214401d72,brigadier_general,,1863-01,assignment,DYER1:p246;DYER1:p815;DYER1:p959;DYER1:p961;DYER1:p995;DYER1:p996;DYER1:p997;DYER1:p998;DYER1:p1000;DYER1:p1002;DYER1:p1003;DYER3:p740
+Pa214401d72,brigadier_general,,1863-01,assignment,DYER1:p246;DYER1:p815;DYER1:p959;DYER1:p961;DYER1:p995;DYER1:p996;DYER1:p997;DYER1:p1000;DYER1:p1002;DYER1:p1003
 Pa220750cbf,colonel,,1863-12-12,assignment,DYER1:p1558;DYER1:p165
 Pa23adbb359,lieutenant_colonel,,1862-11-05,assignment,DYER1:p211;DYER1:p1220;DYER1:p1224
 Pa2df81367e,colonel,,1864-03-25,assignment,DYER1:p1281;DYER1:p149
@@ -1635,7 +1635,7 @@ Pbfd178db62,colonel,,1862-10-26,assignment,DYER1:p155;DYER1:p819;DYER1:p1503;DYE
 Pbff32049b7,lieutenant_colonel,,1864-07-22,assignment,DYER1:p259;DYER1:p1490
 Pc02ea886b1,colonel,,1864-08-16,assignment,DYER1:p1549
 Pc02f11d76a,colonel,,1864-08-11,assignment,DYER1:p167;DYER1:p746
-Pc034ef33df,colonel,,1862-04-17,assignment,DYER1:p190;DYER1:p1229;DYER1:p1241;DYER1:p1243
+Pc034ef33df,colonel,,1862-11-05,assignment,DYER1:p190;DYER1:p1229;DYER1:p1241;DYER1:p1243
 Pc04bba6182,brigadier_general,,1862-03-26,assignment,DYER1:p219;DYER1:p1200;DYER1:p1399;DYER1:p1405;DYER1:p1408;DYER1:p1517
 Pc06a3543e8,lieutenant_colonel,,1862-09-17,assignment,DYER1:p205;DYER1:p842
 Pc07447e62c,colonel,,1862-09-14,assignment,DYER1:p179;DYER1:p730;DYER1:p792;DYER1:p1028
@@ -1799,7 +1799,7 @@ Pd1b0b5d96a,colonel,,1862-10,assignment,DYER1:p253;DYER1:p1512;DYER1:p1634
 Pd1b55f8dd9,lieutenant_colonel,,1864-06-17,assignment,DYER1:p251;DYER1:p826
 Pd1c39f4309,colonel,,1863-07-09,assignment,DYER1:p180;DYER1:p855
 Pd1de33430d,lieutenant_colonel,,1864-02-27,assignment,DYER1:p228;DYER1:p856
-Pd1e85edbcb,colonel,,1864-01-28,assignment,DYER1:p183;DYER1:p1338;DYER1:p1542
+Pd1e85edbcb,colonel,,1865-01-28,assignment,DYER1:p183;DYER1:p1338;DYER1:p1542
 Pd2547877b0,lieutenant_colonel,,1864-09-20,assignment,DYER1:p1270;DYER1:p214
 Pd2549b3976,brigadier_general,,1864-04-20,assignment,DYER1:p195;DYER1:p1085;DYER1:p1102
 Pd26e98fd7b,colonel,,1863-04-30,assignment,DYER1:p189;DYER1:p1487;DYER1:p1491;DYER1:p1494;DYER1:p1497;DYER1:p1498
@@ -1846,7 +1846,7 @@ Pd7e58729c7,brigadier_general,,1863-08-27,assignment,DYER1:p166;DYER1:p1432;DYER
 Pd7f0c32bfb,colonel,,1863-01-24,assignment,DYER1:p184;DYER1:p1606;DYER1:p1616;DYER1:p1636;DYER1:p1637;DYER1:p1639
 Pd829d51bd2,colonel,,1863-06-06,assignment,DYER1:p163;DYER1:p1497;DYER1:p1498
 Pd829d51bd2,brigadier_general,,1863-09-14,assignment,DYER1:p163;DYER1:p1485;DYER1:p1487
-Pd844e0f69a,colonel,,1863-03-01,assignment,DYER1:p243;DYER1:p744
+Pd844e0f69a,colonel,,1863-03,assignment,DYER1:p243;DYER1:p744
 Pd864b56a91,brigadier_general,,1864-04-18,assignment,DYER1:p260;DYER1:p855;DYER1:p1139
 Pd864b56a91,major_general,brevet,1864-10-29,assignment,DYER1:p1303;DYER1:p260
 Pd8bd87e8f4,colonel,,1863-08-01,assignment,DYER1:p260;DYER1:p1423;DYER1:p1424;DYER1:p1425
@@ -2097,7 +2097,7 @@ Pf2fd7644d8,colonel,,1863-07-24,assignment,DYER1:p208;DYER1:p1132;DYER1:p1605;DY
 Pf31fcb9425,lieutenant_colonel,,1863-03-02,assignment,DYER1:p1036
 Pf32229a1c1,brigadier_general,,1863-02-16,assignment,DYER1:p246;DYER1:p729
 Pf32229a1c1,colonel,,1864-03-25,assignment,DYER1:p246;DYER1:p796
-Pf37e07c1c8,colonel,,1865-05-02,assignment,DYER1:p1624;DYER1:p1631;DYER1:p1665
+Pf37e07c1c8,colonel,,1865-05-02,assignment,DYER1:p1631;DYER1:p1665
 Pf38d095477,colonel,,1862-08-09,assignment,DYER1:p172;DYER1:p944
 Pf38fbe925d,brigadier_general,,1863-01-04,assignment,DYER1:p224;DYER1:p1408;DYER1:p1422;DYER1:p1570
 Pf38fbe925d,major_general,,1864-08-19,assignment,DYER1:p224;DYER1:p1422
@@ -2174,7 +2174,7 @@ Pfb425e25b8,colonel,,1864-01,assignment,DYER1:p149;DYER1:p804;DYER1:p811;DYER1:p
 Pfb904dc4cd,colonel,,1862-12-24,assignment,DYER1:p1224;DYER1:p261
 Pfb94bee5b2,colonel,,1863-03-05,assignment,DYER1:p258;DYER1:p924;DYER1:p1061;DYER1:p1066
 Pfbb6a0f776,colonel,,1863-08-06,assignment,DYER1:p990
-Pfbc57b4407,colonel,,1864-01-09,assignment,DYER1:p151;DYER1:p802;DYER1:p1128
+Pfbc57b4407,colonel,,1864-09-19,assignment,DYER1:p151;DYER1:p802;DYER1:p1128
 Pfc3d7b1d4c,brigadier_general,,1863-06,assignment,DYER1:p1588;DYER1:p1590
 Pfc638d5e08,brigadier_general,,1861-03-13,assignment,DYER1:p165;DYER1:p703;DYER1:p717;DYER1:p1624
 Pfc8414ad81,colonel,,1864-10-22,assignment,DYER1:p1139;DYER1:p250

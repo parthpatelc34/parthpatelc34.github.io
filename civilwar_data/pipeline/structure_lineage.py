@@ -10,6 +10,11 @@ Reads  <W>/../master/csv/{commands,command_troops,units}.csv and <W>/chunks/DYER
 Writes <W>/structure/lineage_troop_lines.csv, org_lineage.csv, lineage_formerly.csv,
        org_node_name_formerly.csv, lineage_conflicts.csv, lineage_validation.txt
        <W>/curation/structure/lineage_override.csv (seed, only if absent)
+Curation: <W>/curation/structure/lineage_override.csv rows (line_id, field from|to,
+       command_id, action, reason, source_page) are applied after automatic resolution:
+       action 'set' resolves that From/To to command_id (basis 'curated'); action 'clear'
+       marks it not-a-command (status 'curated_none'). Either removes the line's conflict.
+       Rows naming an unknown line_id or command_id are ignored (idempotent, re-runnable).
 Deterministic: no randomness, all outputs sorted.
 """
 import csv, os, re, sys, glob, collections, hashlib
@@ -468,6 +473,18 @@ def main():
             sorted({w for d, n, y, w in rej}))
         return '', '', why, [y['command_id'] for d, n, y, w in rej]
 
+    # LINEAGE_OVERRIDE: curated From/To targets (see docstring)
+    ov = {}
+    ovp = os.path.join(CUR, 'lineage_override.csv')
+    if os.path.exists(ovp):
+        with open(ovp, newline='', encoding='utf-8') as f:
+            for o in csv.DictReader(f):
+                a = (o.get('action') or 'set').strip()
+                if o.get('field') in ('from', 'to') and o.get('line_id') and (
+                        a == 'clear' or (a == 'set' and o.get('command_id') in commands)):
+                    ov[(o['line_id'], o['field'])] = (a, o.get('command_id', ''))
+    n_ov = 0
+
     rows, conflicts = [], []
     for r in matched:
         x = r['ct']
@@ -490,11 +507,15 @@ def main():
                               'raw': r['line_text'], 'candidates': '', 'sources': row['sources']})
         for which in ('from', 'to'):
             cid, basis, why, cands = resolve(r, which)
+            if (lid, which) in ov:
+                a, ocid = ov[(lid, which)]
+                cid, basis, why = (ocid, 'curated', '') if a == 'set' else ('', '', 'curated_none')
+                n_ov += 1
             row[which + '_command_id'] = cid
             row[which + '_node_id'] = node_id_for_command(cid)
             row[which + '_basis'] = basis
             row[which + '_status'] = 'resolved' if cid else (why or 'not_a_command')
-            if not cid and why and why != 'no_ct_row':
+            if not cid and why and why not in ('no_ct_row', 'curated_none'):
                 conflicts.append({'line_id': lid, 'kind': why.split(':')[0], 'field': which,
                                   'raw': r[which + '_raw'], 'candidates': ';'.join(cands),
                                   'detail': why, 'sources': row['sources'],
@@ -666,6 +687,7 @@ def main():
                 lo, hi = span.get(r['command_id'], (d, d))
                 span[r['command_id']] = (min(lo, d), max(hi, d))
     rep = []
+    rep.append('lineage_override rows applied: %d of %d' % (n_ov, len(ov)))
     n = len(rows)
     nct = sum(1 for r in rows if r['command_id'])
     rep.append('troop lines parsed: %d; matched to command_troops: %d of %d ct rows (%.1f%%)'

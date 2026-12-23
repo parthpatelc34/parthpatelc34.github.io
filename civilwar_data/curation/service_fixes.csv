@@ -399,7 +399,7 @@ c8c430df8f47,location_ids,L562feff67d;L562feff67d,"wrong-state place link: Flat 
 266cd79fc778,location_ids,Ld9f80bb600,"wrong-state place link: Leetown WV->AR (Ld9f80bb600, same-name; neighbours 903/898 mi from old) [DYER3:p892]"
 48e2ff9216cb,location_ids,L41ee24823a;L9b958e8b8a,"wrong-state place link: Leesburg VA->MO (L41ee24823a, same-name; neighbours 715/703 mi from old) [DYER3:p909]"
 2d3d2a8054a1,location_ids,Ldf4a2ef59d;Ldf4a2ef59d,"wrong-state place link: Booneville TN->MO (Ldf4a2ef59d, same-name; neighbours 408/506 mi from old) [DYER2:p722;DYER3:p909]"
-6d7d178d508d,location_ids,L41ee24823a;L371b2a4b82;L3cb490aa25,"wrong-state place link: Leesburg VA->MO (L41ee24823a, same-name; neighbours 710/703 mi from old) [DYER3:p910]"
+6d7d178d508d,location_ids,L41ee24823a;L371b2a4b82,r11 station review: wrong-state place link: Leesburg TN -> Leesburg MO (unit track: Leesburg MO; text: Leesburg and Harrison September 28-29.)
 0136d5199b12,location_ids,L182f8338a5;L182f8338a5,"wrong-state place link: Booneville MO->MS (L182f8338a5, same-name; neighbours 340/348 mi from old) [DYER2:p597;DYER2:p621;DYER3:p921]"
 800642f84a91,location_ids,Lfa292cfa12;Lfa292cfa12,"wrong-state place link: Columbia MS->TN (Lfa292cfa12, same-name; neighbours 343/367 mi from old) [DYER3:p921]"
 ecf0d1a63d9a,location_ids,L391985ca1d;L391985ca1d,"wrong-state place link: Tuscumbia MO->AL (L391985ca1d, same-name; neighbours 416/373 mi from old) [DYER3:p924]"
@@ -632,8 +632,8 @@ cec9abc7d477,location_ids,La2e17ec59e;Lcbb71c0a95,"wrong-state place link: Clear
 efebce08e121,location_ids,L3716c5be87,"wrong-state place link: Middleburg VA->TN (L3716c5be87, same-name; neighbours 707/707 mi from old) [DYER3:p1797]"
 1be6f8354fae,location_ids,Lb28682552e;Lb28682552e,"wrong-state place link: Spring Hill AL->TN (Lb28682552e, same-name; neighbours 375/351 mi from old) [DYER2:p875;DYER3:p1801]"
 16bf382cf0f9,location_ids,L47d8d8c9fc;L47d8d8c9fc,"wrong-state place link: Kingston AR->TN (L47d8d8c9fc, same-name; neighbours 521/495 mi from old) [DYER2:p839;DYER3:p1806]"
-5854ee37c658,location_ids,L81ee82e1a4;Lb28682552e,"wrong-state place link: Spring Hill GA->TN (Lb28682552e, same-name; neighbours 308/304 mi from old) [DYER3:p1813]"
-680427c5a57f,location_ids,L81ee82e1a4;Lb28682552e,"wrong-state place link: Spring Hill GA->TN (Lb28682552e, same-name; neighbours 308/304 mi from old) [DYER3:p1815]"
+5854ee37c658,location_ids,Lb28682552e,r11 station review: wrong-state place link: Spring Hill AL -> Spring Hill TN (unit track: Columbia TN | Franklin TN; text: Spring Hill November 29.)
+680427c5a57f,location_ids,Lb28682552e,r11 station review: wrong-state place link: Spring Hill AL -> Spring Hill TN (unit track: Columbia TN | Franklin TN; text: Spring Hill November 29.)
 b0d2dbc03acc,location_ids,Lfa292cfa12;L73e1be90e4;Lfa292cfa12,"wrong-state place link: Columbia GA->TN (Lfa292cfa12, same-name; neighbours 314/307 mi from old) [DYER2:p871;DYER3:p1817]"
 5e3393dbaa8d,location_ids,Lc334f1fdde,"wrong-state place link: Brownsville AR->TX (Lc334f1fdde, same-name; neighbours 724/724 mi from old) [DYER3:p1819]"
 1de488e9bb2e,location_ids,Lbda6bed066,"wrong-state place link: Vienna AL->VA (Lbda6bed066, same-name; neighbours 737/717 mi from old) [DYER3:p1826]"
@@ -651,7 +651,7 @@ ae1df86c89e3,location_ids,Lf0e6e33f43;Lf0e6e33f43,"wrong-state place link: Sprin
 7a2cf961cf20,location_ids,L3ebe5073f6;L3ebe5073f6,"wrong-state place link: Cedar Run FL->VA (L3ebe5073f6, same-name; neighbours 760/809 mi from old) [DYER2:p963;DYER3:p1862]"
 7452ebd4d6af,location_ids,L9f29868784;L9f29868784,"wrong-state place link: Lexington MO->VA (L9f29868784, same-name; neighbours 791/795 mi from old) [DYER2:p1034;DYER3:p1863]"
 176e98f11c12,location_ids,Laa52214dea;Lcfd04b2a0a;Ldb744a9ff1,"wrong-state place link: Portland MO->WV (Ldb744a9ff1, same-name; neighbours 559/661 mi from old) [DYER3:p1863]"
-58d536eea19c,location_ids,L7f732a247d;L8a701d7c58,"wrong-state place link: Harrison's Landing AR->VA (L8a701d7c58, same-name; neighbours 789/865 mi from old) [DYER3:p1864]"
+58d536eea19c,location_ids,L34a0d36e23;L8a701d7c58,"r11 station review: wrong-state place link: Alexandria LA -> Alexandria VA (unit track: Port Republic VA | Herring Creek VA; text: Moved to Alexandria June 29, thence to Harrison's Landing June 30-July 2.)"
 a9ea8a866ee8,location_ids,L4409bb4b56,"wrong-state place link: Germantown TN->VA (L4409bb4b56, same-name; neighbours 749/738 mi from old) [DYER3:p1864]"
 9483f5fd6c55,location_ids,L9f29868784,"wrong-state place link: Lexington MO->VA (L9f29868784, same-name; neighbours 737/816 mi from old) [DYER3:p1867]"
 78c38e37ec53,location_ids,L9f29868784;L9f29868784,"wrong-state place link: Lexington MO->VA (L9f29868784, same-name; neighbours 737/816 mi from old) [DYER2:p1034;DYER3:p1871]"
@@ -1307,7 +1307,7 @@ e44326ed51a1,location_ids,Lafb92e1325,"Huntsville (capture Apr. 11 1862, Buford'
 c8b596954acf,location_ids,Lafb92e1325,"Huntsville (capture Apr. 11 1862, Buford's attack 1864, etc.) is Huntsville, Ala.; only the Scott Co. 1862-08-13 and 1862-11-11 rows are Tenn."
 afdb57985bd1,location_ids,Lafb92e1325,"Huntsville (capture Apr. 11 1862, Buford's attack 1864, etc.) is Huntsville, Ala.; only the Scott Co. 1862-08-13 and 1862-11-11 rows are Tenn."
 f2e0f97c91c4,location_ids,Ldf4f4c9849;L71049a2248,"'Clinton and Macon July 30' 1864 (DYER2:p484) is Clinton, Ga. (already linked); the Tenn. Clinton is wrong"
-1fc7db191526,location_ids,Le12c9121a3;L539d3ee99d;L821a37965e,"Clinton near Jackson/Vernon/Livingston Road (Oct. 1863, Feb. 1864; DYER3:p471,p98,p85) is Clinton, Miss.; no Tenn. mention"
+1fc7db191526,location_ids,Le12c9121a3;L539d3ee99d,r11 station review: wrong-state place link: Clinton MO -> Clinton MS (unit track: Canton Road MS | Bogue Chitto Creek MS; text: Near Clinton and Vernon Cross Roads October 16.)
 caf891a3fb7f,location_ids,L3e9fce3b18;Le12c9121a3;L2feb7ac419;L821a37965e,"Clinton near Jackson/Vernon/Livingston Road (Oct. 1863, Feb. 1864; DYER3:p471,p98,p85) is Clinton, Miss.; no Tenn. mention"
 cb4f420f971b,location_ids,Lf0796b81ba;Ld05388daaf,"Bentonville 1863 (DYER3:p530, DYER2:p399-400) is Bentonville, Ark."
 1d8fdbee664f,location_ids,Lf0796b81ba,"Bentonville 1863 (DYER3:p530, DYER2:p399-400) is Bentonville, Ark."
@@ -1346,3 +1346,626 @@ ef5d5aab8af1,location_ids,L2b36a1e95e;L7d31014254,"Waynesboro Nov. 27-28 1864 is
 fd1e8e57cba5,date_start,1864-05-30,spot2 id38: DYER2 p1014 10th NY Hvy Arty (g) = from May 30
 8896be200ff4,location_ids,L92b3ca8842;L12af9415b6;L92aecfc4d3,"spot2 id206: DYER2 p841 Fosterville, Guy's Gap and Shelbyville"
 8565136578b0,date_end,1864-07-01,"spot2 id191: row covers only Cos. B, F, K mustered out July 1, 1864"
+c747a225300a,event_id,E49bd6a423c,"12th Kansas Infy row 'Sept. 11 Skirmish, Fort Smith' (DYER2 p414) dated 1864-09-11; was linked to the Sept. 1, 1864 Fort Smith skirmish. DYER2 p376 Arkansas list has separate Sept. 1 and Sept. 11 Fort Smith skirmishes"
+0a852c2161ca,event_id,E0ac6574088,"8th Illinois Cav row 'Warrenton or Sulphur Springs, Jeffersonton and Hazel River November 8' is Nov. 8, 1863; was linked to the Nov. 7 Warrenton affair. Nov. 8 Sulphur Springs skirmish (Jeffersonton index entry merged into it this round)"
+b09efebfc380,event_id,Ed088141b2d,"2nd Md. Eastern Shore Infy 'Liberty June 16' (Hunter's Raid, 1864) was linked to the June 19 Liberty skirmish; June 16 action is Otter Creek near Liberty (Liberty June 16 index entry merged into it this round)"
+d854f51694a6,location_ids,,"r11 station review: Magnolia near Fort Harrison, Va.; neither Fla. nor Md. place applies"
+88c8e4fab5ca,location_ids,L00782f7143,"r11 station review: wrong-state place link: Decatur GA -> Decatur TN (unit track: Courtland AL | Courtland AL; text: July 26 Skirmish, Decatur)"
+1b516c08cb7f,location_ids,L3716c5be87,"r11 station review: wrong-state place link: Middleburg VA -> Middleburg TN (unit track: Lebanon TN | Middle Tennessee TN; text: June 21 Skirmish, Middleburg)"
+d01f5c2820aa,location_ids,L0e3297314c;Ld228f66969;L68d8d563de;Lea7ebe353f;L93df476958;Lfe6b711157;L1c66da705d,r11 station review: wrong-state place link: Orange Grove VA -> Orange Grove LA (unit track: Tunica Bayou LA; text: )
+1ebd6d889447,location_ids,L5a380a19d9,r11 station review: wrong-state place link: Lewisburg WV -> Lewisburg AR (unit track: Dardanelle AR | Lewisburg AR; text: At Lewisburg till September.)
+eac59b1e202f,location_ids,L5a380a19d9,r11 station review: wrong-state place link: Lewisburg WV -> Lewisburg AR (unit track: Princeton AR | Lewisburg AR; text: Lewisburg June 10.)
+c518eeae0afa,location_ids,L5a380a19d9,r11 station review: wrong-state place link: Lewisburg WV -> Lewisburg AR (unit track: Ivey's Ford AR | Lewisburg AR; text: Duty at Lewisburg and operations against Guerrillas in that vicinity till August)
+803acfaf69dc,location_ids,L5a380a19d9,r11 station review: wrong-state place link: Lewisburg WV -> Lewisburg AR (unit track: Ivey's Ford AR | Lewisburg AR; text: Near Lewisburg February 12.)
+1244091f37ac,location_ids,,"r11 station review: Washington (Miss., near Natchez/Concordia) Mar 1864; neither NC nor Ala. place applies"
+83e744d1f013,location_ids,L7f732a247d,r11 station review: wrong-state place link: Alexandria VA -> Alexandria LA (unit track: Red River LA | Wilson's Landing LA; text: Actions at Alexandria April 28-May 5-8.)
+4a0170439f41,location_ids,Lfa292cfa12,r11 station review: wrong-state place link: Columbia MS -> Columbia TN (unit track: Nashville TN | Nashville TN; text: Action at Columbia September 9.)
+27730c3d0061,location_ids,L407c961d60;L3e9fce3b18,r11 station review: wrong-state place link: Dallas GA -> Dallas MO (unit track: Ironton MO; text: Prentiss' Expedition toward Dallas and Jackson August 29-September 8.)
+01fe458653a3,location_ids,Lbca57cbdd4,r11 station review: wrong-state place link: Columbus GA -> Columbus MO (unit track: Hannibal MO | Tipton MO; text: Advance toward Columbus August 29-September 8.)
+a21b7e723bd6,location_ids,Lbca57cbdd4,r11 station review: wrong-state place link: Columbus GA -> Columbus MO (unit track: Hannibal MO | Tipton MO; text: Advance toward Columbus August 29-September 8.)
+145342eb289e,location_ids,Le12c9121a3,r11 station review: wrong-state place link: Clinton AR -> Clinton MS (unit track: Meridian MS; text: Clinton February 5.)
+af55e08900c6,location_ids,L3c48e97e90;L9a649d3c54,"r11 station review: wrong-state place link: Black River LA -> Black River AR (unit track: Ironton MO | Pocahontas AR; text: Moved to Reeve's Station, on Black River, March 3-10, thence to Doniphan and Poc)"
+2efca7d21d58,location_ids,L7382039095,r11 station review: wrong-state place link: Winchester TN -> Winchester VA (unit track: Cedar Creek VA | Halltown WV; text: Winchester August 17.)
+12f1c9e23fe6,location_ids,L8aba5498d8,r11 station review: wrong-state place link: Columbia TN -> Columbia SC (unit track: Carolinas SC | Bentonville NC; text: Columbia February 15-17)
+ad34cd2b996e,location_ids,L8aba5498d8,r11 station review: wrong-state place link: Columbia TN -> Columbia SC (unit track: Carolinas SC | Bentonville NC; text: Columbia February 15-17)
+7dfb4026191c,location_ids,L8aba5498d8,r11 station review: wrong-state place link: Columbia TN -> Columbia SC (unit track: Carolinas SC | Cheraw SC; text: Columbia February 15-17)
+5899441392f0,location_ids,Lb28682552e,r11 station review: wrong-state place link: Spring Hill GA -> Spring Hill TN (unit track: Columbia TN | Franklin TN; text: Spring Hill November 29)
+c3f3212a0d14,location_ids,Lb28682552e,r11 station review: wrong-state place link: Spring Hill GA -> Spring Hill TN (unit track: Columbia TN | Franklin TN; text: Spring Hill November 29)
+75603813ac7d,location_ids,L8aba5498d8,r11 station review: wrong-state place link: Columbia TN -> Columbia SC (unit track: North Edisto River SC | Bentonville NC; text: Columbia February 15-17)
+e70825ab7a96,location_ids,Lb28682552e,r11 station review: wrong-state place link: Spring Hill GA -> Spring Hill TN (unit track: Columbia TN | Franklin TN; text: Spring Hill November 29)
+b358eed33df9,location_ids,L8aba5498d8,r11 station review: wrong-state place link: Columbia TN -> Columbia SC (unit track: North Edisto River SC | Fayetteville NC; text: Columbia February 15-17)
+6365b5aa0cfa,location_ids,Lfa292cfa12,r11 station review: wrong-state place link: Columbia AL -> Columbia TN (unit track: Nashville TN | Nashville TN; text: Action at Columbia September 10.)
+39833a7f6992,location_ids,Lc334f1fdde,"r11 station review: wrong-state place link: Brownsville AR -> Brownsville TX (unit track: Point Isabel TX | Brazos Santiago TX; text: March to Brownsville November 6-9, and frontier duty there till July 28, 1864.)"
+3d3f7c87b446,location_ids,Lc334f1fdde,"r11 station review: wrong-state place link: Brownsville AR -> Brownsville TX (unit track: Rio Grande TX; text: Moved to Brownsville November 5-9, and duty at Fort Brown till July 28, 1864.)"
+323814fb58b9,location_ids,Le12c9121a3,r11 station review: wrong-state place link: Clinton AR -> Clinton MS (unit track: Meridian MS | Meridian MS; text: Clinton February 5.)
+6e91e608d461,location_ids,Lc46453c68e;L3716c5be87,r11 station review: wrong-state place link: Middleburg VA -> Middleburg TN (unit track: Lebanon TN | Middle Tennessee TN; text: Upperville and Middleburg June 21.)
+1dee7634706e,location_ids,L964dfb5192,r11 station review: wrong-state place link: Centreville VA -> Centreville AL (unit track: Chickasaw AL | Montgomery AL; text: Centreville April 2.)
+3ba6ecb0690d,location_ids,L69f5a82dde,r11 station review: wrong-state place link: Wolf River MS -> Wolf River TN (unit track: Raleigh TN | Raleigh TN; text: Wolf River April 8.)
+ace2a504779b,location_ids,Lafb0485f3f,r11 station review: wrong-state place link: Raleigh TN -> Raleigh NC (unit track: Goldsboro NC; text: Raleigh April 13.)
+f20348cfe99c,location_ids,Le55fd069b8,r11 station review: wrong-state place link: Sugar Creek AR -> Sugar Creek TN (unit track: Lynnville TN | Gravelly Springs AL; text: Sugar Creek December 25-26.)
+b1a4a97c36c6,location_ids,Lfa292cfa12;L73e1be90e4;L14cb71184b,"r11 station review: wrong-state place link: Columbia GA -> Columbia TN (unit track: Columbia Ford TN; text: Columbia, Duck River, November 24-27.)"
+e683904c7bd4,location_ids,Lfa292cfa12;L73e1be90e4;L14cb71184b,"r11 station review: wrong-state place link: Columbia GA -> Columbia TN (unit track: Columbia Ford TN; text: Columbia, Duck River, November 24-27.)"
+4b9b7cc78025,location_ids,Lc9a6fcb444;L73765f1c6b,"r11 station review: wrong-state place link: Monticello AR -> Monticello KY (unit track: Monticello KY; text: Expedition to Monticello and operations in Southeast Kentucky April 25-May 12, 1)"
+07c6378b617c,location_ids,Lb8ee798438;Lc9a6fcb444;La01d97ddcf,"r11 station review: wrong-state place link: Monticello AR -> Monticello KY (unit track: Dutton's Hill KY; text: Dutton's Hill, Monticello, May 1.)"
+32d85c61feeb,location_ids,L79d470b9b2,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains August 14-18.)
+e10342588b8d,location_ids,Lfa292cfa12;L73e1be90e4,"r11 station review: wrong-state place link: Columbia GA -> Columbia TN (unit track: Spring Hill TN; text: Columbia, Duck River, November 24-27.)"
+6ef5785f623a,location_ids,L5f510c8b87,"r11 station review: 46th Ind.: return to Lexington, Ky. (after Smith's Mills, Ky.)"
+3c6f702cb43e,location_ids,Lfa292cfa12;L73e1be90e4,"r11 station review: wrong-state place link: Columbia GA -> Columbia TN (unit track: Franklin TN; text: Columbia, Duck River, November 24-27.)"
+e9fe44ce047e,location_ids,L8aba5498d8,r11 station review: wrong-state place link: Columbia TN -> Columbia SC (unit track: North Edisto River SC | Fayetteville NC; text: Columbia February 16-17.)
+8ab4cfcf3d20,location_ids,L8aba5498d8,r11 station review: wrong-state place link: Columbia TN -> Columbia SC (unit track: North Edisto River SC | Bentonville NC; text: Columbia February 16-17)
+3852d5eddb2b,location_ids,L8aba5498d8,r11 station review: wrong-state place link: Columbia TN -> Columbia SC (unit track: North Edisto River SC | Bentonville NC; text: Columbia February 16-17.)
+76107c48ed63,location_ids,L8aba5498d8,"r11 station review: wrong-state place link: Columbia TN -> Columbia SC (unit track: Fort McAllister GA | Bentonville NC; text: Columbia, S.C., February 15-17.)"
+d84a36389b10,location_ids,L6932676613;L68d4a5d490;L1f71f4f8bb;Le6c00ce554,"r11 station review: wrong-state place link: Lebanon MO -> Lebanon TN (unit track: Vaught's Hill TN | McMinnville TN; text: Expedition to Lebanon, Carthage and Liberty April 1-8.)"
+a90e76bb3df3,location_ids,Lfa292cfa12,r11 station review: wrong-state place link: Columbia GA -> Columbia TN (unit track: Franklin TN; text: In front of Columbia November 24-27.)
+9678eca6b382,location_ids,Lfa292cfa12,r11 station review: wrong-state place link: Columbia GA -> Columbia TN (unit track: Franklin TN; text: In front of Columbia November 24-27.)
+b367737236f6,location_ids,Lfa292cfa12,r11 station review: wrong-state place link: Columbia GA -> Columbia TN (unit track: Columbia Ford TN; text: In front of Columbia November 24-27.)
+b6b816be5ce6,location_ids,Lfa292cfa12,r11 station review: wrong-state place link: Columbia GA -> Columbia TN (unit track: Franklin TN; text: In front of Columbia November 24-27.)
+3efc758144ea,location_ids,Lfa292cfa12,r11 station review: wrong-state place link: Columbia GA -> Columbia TN (unit track: Columbia Ford TN; text: In front of Columbia November 24-27.)
+593036ea044e,location_ids,Lfa292cfa12,r11 station review: wrong-state place link: Columbia GA -> Columbia TN (unit track: Franklin TN; text: In front of Columbia November 24-27.)
+df4852d1bcf6,location_ids,Laa2c2dd764;L631ecfb5cf,"r11 station review: wrong-state place link: Huntsville AL -> Huntsville AR (unit track: Dripping Springs AR | Lake Springs MO; text: Expedition from Huntsville to Buffalo River January 9-12, 1863.)"
+3129ba87f662,location_ids,L182f8338a5,r11 station review: wrong-state place link: Booneville MO -> Booneville MS (unit track: Baldwyn MS | Booneville MS; text: Booneville May 29.)
+9f0319b6e1b1,location_ids,La10a0e448b,r11 station review: wrong-state place link: Salisbury NC -> Salisbury TN (unit track: Saulsbury TN | Memphis TN; text: Salisbury December 3.)
+bc50f912efa3,location_ids,La1156e3653,r11 station review: wrong-state place link: Franklin MS -> Franklin TN (unit track: Lawrenceburg TN | Nashville TN; text: Battles of Franklin November 30; Nashville December 15-16.)
+804abba61091,location_ids,L2bfd0a9599,r11 station review: wrong-state place link: Brown Springs MS -> Brown Springs MO (unit track: Florida MO | Fulton MO; text: Brown Springs July 27.)
+991a58ea33b2,location_ids,L15a3e80916;L93a15bcf1b;Le12c9121a3;L0881168f91,"r11 station review: wrong-state place link: Clinton MO -> Clinton MS (unit track: Robinson's Mill MS | Natchez MS; text: Louisville Road, near Clinton and Brownsville, October 18.)"
+39437d29a550,location_ids,L88d98a089b;Le43d865d44,"r11 station review: wrong-state place link: Heiman MO -> Heiman TN (unit track: Paris TN; text: Garrison duty at Forts Henry and Heiman till February 5, 1863.)"
+fabaeadbe00c,location_ids,L6932676613,r11 station review: wrong-state place link: Lebanon MO -> Lebanon TN (unit track: Lebanon TN | Middle Tennessee TN; text: Lebanon June 16.)
+63f3e58df854,location_ids,La4369f190a,r11 station review: wrong-state place link: Cassville GA -> Cassville MO (unit track: Rolla MO | Sugar Creek AR; text: Pursuit of Price to Cassville February 13-16.)
+803f7aa3325a,location_ids,L9556d0ca2c,r11 station review: wrong-state place link: Utica MS -> Utica MO (unit track: Hannibal MO | Monroe Station MO; text: Skirmish at Utica July 3.)
+e5184e67fda6,location_ids,L6910e93ed2,r11 station review: wrong-state place link: Richmond VA -> Richmond LA (unit track: Richmond LA; text: Richmond January 30.)
+2d2517d912a6,location_ids,L6910e93ed2,r11 station review: wrong-state place link: Richmond VA -> Richmond LA (unit track: Richmond LA; text: Richmond January 30.)
+d52330730000,location_ids,La4369f190a,"r11 station review: wrong-state place link: Cassville GA -> Cassville MO (unit track: Rolla MO | Prairie Grove AR; text: thence to Springfield, Mo., September 16, and to Cassville October 11.)"
+f92f1f41acd2,location_ids,Lc334f1fdde,r11 station review: wrong-state place link: Brownsville AR -> Brownsville TX (unit track: Rio Grande TX; text: Advance on Brownsville November 6)
+d36fc89d498d,location_ids,Lc334f1fdde,"r11 station review: wrong-state place link: Brownsville AR -> Brownsville TX (unit track: Rio Grande TX; text: Duty at Brownsville till July 31, 1864)"
+914a1be80fd2,location_ids,La4369f190a;L07d0846208,"r11 station review: wrong-state place link: Cassville GA -> Cassville MO (unit track: Cabin Creek OK | Bentonville AR; text: thence march to Fort Gibson, Cherokee Nation, August 11-21)"
+636605879139,location_ids,L7e6c96ad58,r11 station review: wrong-state place link: Fayetteville NC -> Fayetteville AR (unit track: Bentonville AR | Jenny Lind AR; text: Fayetteville August 23)
+8ac1fbe47ed7,location_ids,La2efd4192b,"r11 station review: wrong-state place link: Salem MO -> Salem KS (unit track: Republican River KS; text: Expedition from Salem to Mulberry Creek, Kansas, August 8-11, 1863)"
+1fd4bdf01a61,location_ids,L0462230382,"r11 station review: 7th Kan. Cav. in West Tenn. 1864: near Memphis, Tenn."
+ded09b7921ff,location_ids,Lb28682552e,r11 station review: wrong-state place link: Spring Hill GA -> Spring Hill TN (unit track: Columbia TN | Franklin TN; text: Spring Hill November 29.)
+fd254c43a750-2,location_ids,L76fdb83b1f,r11 station review: wrong-state place link: Summerville AL -> Summerville GA (unit track: Summerville GA | Chickamauga GA; text: Skirmishes at Summerville September 10 and 15.)
+11b70f43b7b1,location_ids,Lb28682552e,r11 station review: wrong-state place link: Spring Hill GA -> Spring Hill TN (unit track: Columbia TN | Franklin TN; text: Spring Hill November 29)
+9097df3ddf5e,location_ids,L267bc85d5e,r11 station review: wrong-state place link: Washington DC -> Washington LA (unit track: Barre Landing LA | Washington LA; text: Washington October 24 and 31)
+9097df3ddf5e-2,location_ids,L267bc85d5e,r11 station review: wrong-state place link: Washington DC -> Washington LA (unit track: Washington LA | Grand Coteau LA; text: Washington October 24 and 31)
+fe8cda5ef76a,location_ids,L2de5851e24,"r11 station review: 1st La.: Teche campaign, moved to Franklin, La."
+70c41ff1bd12,location_ids,L267bc85d5e,r11 station review: wrong-state place link: Washington DC -> Washington LA (unit track: Western Louisiana LA | Grand Coteau LA; text: Washington October 24 and 31)
+70c41ff1bd12-2,location_ids,L267bc85d5e,r11 station review: wrong-state place link: Washington DC -> Washington LA (unit track: Western Louisiana LA | Grand Coteau LA; text: Washington October 24 and 31)
+8f5ac4fb2bdf,location_ids,Ldbfa1c2fc3,r11 station review: wrong-state place link: Manchester TN -> Manchester VA (unit track: Winchester VA; text: at Manchester till April 14)
+6dd037e1576f,location_ids,L79d470b9b2,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Laurel Hill VA; text: Strawberry Plains August 14-18)
+44d47587ce51,location_ids,L79d470b9b2;L4485c9098a;L308536e35a;L3519cd9e05;Lbfe29f0b5e;L6ed5e904e4;L0c239643f1;Lb853562dcb;L62a2d3683e;Lf1187a27e3;Ldbf71e184c,"r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Deep Bottom VA; text: Strawberry Plains, Deep Bottom, August 14-18)"
+349103f6f00b,location_ids,Leaea8b6c4f,"r11 station review: wrong-state place link: Boston KY -> Boston MA (unit track: Lowell MA; text: Left State for Lowell, Mass., November 24, thence moved to Boston December 30 an)"
+89960dc70f65,location_ids,Lc334f1fdde,r11 station review: wrong-state place link: Brownsville AR -> Brownsville TX (unit track: Rio Grande TX | Aransas TX; text: Occupation of Brownsville November 6.)
+0181fe599f04,location_ids,L79d470b9b2,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains August 14-18.)
+db85bb579de7,location_ids,L79d470b9b2,"r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains, Deep Bottom, August 14-18.)"
+2d2a3525a4f9,location_ids,L79d470b9b2;L3519cd9e05;L4485c9098a;Lbfe29f0b5e;L6ed5e904e4;L0c239643f1;Lb853562dcb;L62a2d3683e;Lf1187a27e3;Ldbf71e184c,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Petersburg VA | Laurel Hill VA; text: Strawberry Plains August 14-18.)
+aeff8c924c1e,location_ids,Leaea8b6c4f,r11 station review: moved to Boston (Mass.) for muster out Oct 1864
+26fe0a206669,location_ids,Leaea8b6c4f,r11 station review: moved to Boston (Mass.) for muster out Sept 1864
+14783280c8af,location_ids,,"r11 station review: Gum Swamp, Charles City Co., Va. area Oct 1864; no matching gazetteer place"
+b1fb4d40e550,location_ids,L79d470b9b2;L4485c9098a,"r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Darbytown VA | Ream's Station VA; text: Strawberry Plains, Deep Bottom, August 14-18.)"
+bad07d3340e3,location_ids,L79d470b9b2,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Laurel Hill VA; text: Strawberry Plains August 14-18.)
+6c8cd987e436,location_ids,Leaea8b6c4f,"r11 station review: wrong-state place link: Boston KY -> Boston MA (unit track: Lowell MA; text: Moved to Boston January 2, 1862.)"
+eea7eae9c143,location_ids,L2a4361b044;Lddafa8933c;L007d50340c,"r11 station review: wrong-state place link: Jackson KY -> Jackson LA (unit track: Vicksburg MS; text: Operations against Forts St. Phillip and Jackson, Mississippi River, April 15-28)"
+1ad9b4fd3c3e,location_ids,Ldbfa1c2fc3,r11 station review: wrong-state place link: Manchester TN -> Manchester VA (unit track: Richmond VA; text: Moved to Manchester April 25 and provost duty there till June 16.)
+ee5bdb561698,location_ids,L31457d483f;L6bc378084c,"r11 station review: wrong-state place link: Black River LA -> Black River SC (unit track: Camden SC | Dingle's Mills SC; text: Destruction of Eppes' Bridge, Black River, April 7.)"
+bca87beeac3d,location_ids,Ld724a41970,r11 station review: wrong-state place link: Auburn VA -> Auburn TN (unit track: Dandridge TN | Vaught's Hill TN; text: Near Auburn February 15.)
+a59c6da8191a,location_ids,Lc50d5728fb;Lf14af0623e;L98342afbfc,"r11 station review: wrong-state place link: Waterford VA -> Waterford MS (unit track: Grand Junction TN | Oxford MS; text: Waterford, Lumpkin's Mills, November 29-30.)"
+d8a98761f019,location_ids,L79d470b9b2,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Laurel Hill VA; text: Strawberry Plains August 14-18.)
+8194101e2428,location_ids,L79d470b9b2,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains August 14-18.)
+47a481be831e,location_ids,Lc9b5485c34;L50f9c07b7a;L4cdb235094,"r11 station review: wrong-state place link: West Point GA -> West Point KY (unit track: Elizabethtown KY; text: Moved to Jeffersonville, Ind., October 25, thence to West Point and to Muldraugh)"
+60730632af8e,location_ids,L8aba5498d8,r11 station review: wrong-state place link: Columbia TN -> Columbia SC (unit track: North Edisto River SC | Bentonville NC; text: Columbia February 16-17.)
+17000eca1f98,location_ids,Lc9a6fcb444;L73765f1c6b,r11 station review: wrong-state place link: Monticello AR -> Monticello KY (unit track: Monticello KY; text: Expedition to Monticello and operations in Southeast Kentucky April 26-May 12.)
+15359796f0a9,location_ids,L79d470b9b2,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains August 14-18.)
+360bc7875613,location_ids,L79d470b9b2,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains August 14-18.)
+61a049118dbe,location_ids,L79d470b9b2,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains August 14-18.)
+90a264de8229,location_ids,L8cc6dd496b,r11 station review: wrong-state place link: Berryville VA -> Berryville AR (unit track: Sugar Creek AR | Elkhorn Tavern AR; text: Reconnaissance to Berryville March 3-7.)
+ec6970cf9e7a,location_ids,Ld9f80bb600,r11 station review: wrong-state place link: Leetown WV -> Leetown AR (unit track: Bentonville AR | Elkhorn Tavern AR; text: Leetown March 7.)
+f91900892e06,location_ids,La4369f190a,r11 station review: wrong-state place link: Cassville GA -> Cassville MO (unit track: Little Sni MO | Batesville AR; text: Moved to Cassville April 6-7.)
+90a264de8229-2,location_ids,L8cc6dd496b,r11 station review: wrong-state place link: Berryville VA -> Berryville AR (unit track: Sugar Creek AR | Elkhorn Tavern AR; text: Reconnaissance to Berryville March 3-7.)
+ec6970cf9e7a-2,location_ids,Ld9f80bb600,r11 station review: wrong-state place link: Leetown WV -> Leetown AR (unit track: Bentonville AR | Elkhorn Tavern AR; text: Leetown March 7.)
+a796fb61cee7,location_ids,L3839462124,r11 station review: wrong-state place link: Florence AL -> Florence MO (unit track: Camp Cole MO | Garden Hollow MO; text: Florence July 10.)
+d45e02b2c506,location_ids,L09b860c9ef,r11 station review: wrong-state place link: Russellville TN -> Russellville MO (unit track: Roanoke MO | Dover MO; text: Russellville October 9.)
+cb3e7fe642f1,location_ids,Ldf4a2ef59d,r11 station review: wrong-state place link: Booneville TN -> Booneville MO (unit track: Roanoke MO | Dover MO; text: Booneville October 9.)
+6ede321eeee5,location_ids,L9f8784312c;L1c5e4b09e4;Lc8d8c890ec,"r11 station review: wrong-state place link: Lebanon TN -> Lebanon MO (unit track: Hermitage MO; text: Duty at Lebanon, Neosho and Springfield till July, 1865.)"
+3a4e91ec98a2,location_ids,La4369f190a;Lc9e5494b63,r11 station review: Cassville and Keetsville (Mo.)
+d80b297b62df,location_ids,Lc334f1fdde,r11 station review: wrong-state place link: Brownsville AR -> Brownsville TX (unit track: Rio Grande TX | Brownsville TX; text: Expedition to Brownsville November 4-9.)
+6b0447678b44,location_ids,Lc334f1fdde,r11 station review: wrong-state place link: Brownsville AR -> Brownsville TX (unit track: Rio Grande TX; text: Occupation of Brownsville November 6.)
+ac158a66b567,location_ids,Lc334f1fdde,"r11 station review: wrong-state place link: Brownsville AR -> Brownsville TX (unit track: Rio Grande TX; text: Duty at Brownsville till July, 1864.)"
+7812d38c24b1,location_ids,L28b908dc89;Lc334f1fdde;L4c62480ad0,"r11 station review: wrong-state place link: Brownsville AR -> Brownsville TX (unit track: Rio Grande TX; text: Duty at Du Crow's Point and Brownsville till June, 1864.)"
+40d93b32bfb6,location_ids,La4369f190a,r11 station review: wrong-state place link: Cassville GA -> Cassville MO (unit track: Wilson's Creek MO; text: March to Cassville October 11-14.)
+351ff4571b4e,location_ids,L70b96fb1ec;Ldf4a2ef59d;L09b860c9ef,"r11 station review: wrong-state place link: Russellville TN -> Russellville MO (unit track: Rolla MO | Little Blue MO; text: California, Booneville and Russellville October 9.)"
+671733dcb42b,location_ids,L8aba5498d8,r11 station review: wrong-state place link: Columbia MS -> Columbia SC (unit track: North Edisto River SC | Bentonville NC; text: Columbia February 15-17.)
+20375e25ce10,location_ids,L8aba5498d8,r11 station review: wrong-state place link: Columbia MS -> Columbia SC (unit track: North Edisto River SC | Bentonville NC; text: Columbia February 16-17.)
+750beb4866b6,location_ids,Lb917d51297;Le12c9121a3,r11 station review: wrong-state place link: Clinton GA -> Clinton MS (unit track: Sunnyside Landing AR; text: Clinton February 5.)
+7afd470e522b,location_ids,L6101d05479,"r11 station review: wrong-state place link: Perryville KY -> Perryville MO (unit track: Dallas MO; text: Expedition to Perryville August 27-September 2, 1861.)"
+41acb445714e,location_ids,Lcd45077477;L57aaae2f84;L725a7eb768,r11 station review: wrong-state place link: Union Church MS -> Union Church MO (unit track: Chariton County MO | Brunswick MO; text: Chariton Road near Keytesville and Union Church July 30)
+2181ed990df0,location_ids,L34a0d36e23,r11 station review: wrong-state place link: Alexandria LA -> Alexandria VA (unit track: Petersburg VA; text: Moved to Alexandria April 20-27 and duty there till June.)
+3115a7f16f97-2,location_ids,L267bc85d5e,r11 station review: wrong-state place link: Washington NC -> Washington LA (unit track: Washington LA | Grand Coteau LA; text: Washington October 24 and 31.)
+91dee1d67ca5,location_ids,L9f29868784,r11 station review: wrong-state place link: Lexington MO -> Lexington VA (unit track: Staunton VA | Otter Creek VA; text: Lexington June 14)
+8376962e884b,location_ids,L4ae7dbeb1b;L3d50db6e91,r11 station review: wrong-state place link: Hillsboro AL -> Hillsboro MD (unit track: Frederick MD | Parker's Ford VA; text: Near Hillsboro July 15-16)
+ff7f336e7ce9,location_ids,L45882bbc70,r11 station review: wrong-state place link: Union Church MS -> Union Church VA (unit track: Strasburg VA | Cross Keys VA; text: Union Church June 5)
+2f0ba51c2a70,location_ids,L8a701d7c58,r11 station review: wrong-state place link: Harrison's Landing AR -> Harrison's Landing VA (unit track: Glendale VA | Centreville VA; text: Duty at Harrison's Landing till August 16.)
+90b538e2afc4,location_ids,Lbda6bed066;Ld37d994db4,"r11 station review: wrong-state place link: Vienna AL -> Vienna VA (unit track: Manassas VA; text: Expedition to Vienna and Flint Hill February 22, 1862)"
+6933c1c82862,location_ids,L8898ac2943,"r11 station review: wrong-state place link: Charleston PA -> Charleston SC (unit track: Fort Wagner SC; text: duty on Folly and Morris Islands, S.C., till June, 1865)"
+69f7c8f2aa20,location_ids,L79d470b9b2;L4485c9098a,"r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains, Deep Bottom, August 14-18.)"
+6030f329a822,location_ids,L79d470b9b2;L4485c9098a,"r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains, Deep Bottom, August 14-18.)"
+6347dd31a2e4,location_ids,L014e7e8ca9;L7f732a247d,r11 station review: wrong-state place link: Alexandria VA -> Alexandria LA (unit track: Alexandria LA; text: Moved from Carrollton to Alexandria April 15-18.)
+7ea450c81399,location_ids,L7f732a247d,r11 station review: wrong-state place link: Alexandria VA -> Alexandria LA (unit track: Alexandria LA | Alexandria LA; text: At Alexandria till May 13.)
+e86136071bac,location_ids,L79d470b9b2;L4485c9098a,"r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains, Deep Bottom, August 14-18.)"
+3066f2f9afd6,location_ids,Ldb7583bf42,r11 station review: wrong-state place link: Greenville TN -> Greenville NC (unit track: Washington NC; text: Near Greenville November 25 and December 30.); wrong-state place link: Greenville AL -> Greenville NC (unit track: Washington NC; text: Near Greenville November 25 and December 30.)
+38c7c702fbf2,location_ids,Ldb7583bf42,r11 station review: wrong-state place link: Greenville TN -> Greenville NC (unit track: Washington NC; text: Near Greenville November 25 and December 30.); wrong-state place link: Greenville AL -> Greenville NC (unit track: Washington NC; text: Near Greenville November 25 and December 30.)
+3a63d3ef1fee,location_ids,Le34878c1ac,r11 station review: wrong-state place link: Montevallo MO -> Montevallo AL (unit track: Chickasaw AL | Maplesville AL; text: Near Montevallo March 31.)
+8cec3254e65e,location_ids,L77c365782c,r11 station review: wrong-state place link: Charleston SC -> Charleston TN (unit track: Ringgold GA | Murphy TN; text: Charleston November 26.)
+ead4374412f5,location_ids,Lc9a6fcb444,r11 station review: wrong-state place link: Monticello AR -> Monticello KY (unit track: Monticello KY | Rocky Gap KY; text: Monticello May 1.)
+691ebaeb5190,location_ids,Ld8de702ccd;Lc9a6fcb444;L5c144eec14,"r11 station review: wrong-state place link: Monticello AR -> Monticello KY (unit track: Monticello KY | East Tennessee TN; text: Rocky Gap, Monticello, June 9.)"
+cf7607f79536,location_ids,Lb28682552e,r11 station review: wrong-state place link: Spring Hill GA -> Spring Hill TN (unit track: Columbia TN | Franklin TN; text: Spring Hill November 29)
+cb22cc0e9066,location_ids,Lb28682552e,r11 station review: wrong-state place link: Spring Hill GA -> Spring Hill TN (unit track: Columbia TN | Franklin TN; text: Spring Hill and Thompson's Station November 29.)
+3f7b8641cdeb,location_ids,L51f2d7429b,r11 station review: wrong-state place link: Elk River TN -> Elk River WV (unit track: Wytheville VA | Charleston WV; text: Elk River September 12.)
+3e0cdf252bca,location_ids,Lc9a6fcb444;L73765f1c6b,r11 station review: wrong-state place link: Monticello AR -> Monticello KY (unit track: Dutton's Hill KY | Monticello KY; text: Expedition to Monticello and operations in Southeastern Kentucky April 26- May 1)
+4808ec2003cc,location_ids,Lc9a6fcb444,r11 station review: wrong-state place link: Monticello AR -> Monticello KY (unit track: Monticello KY | Red Bird Creek KY; text: Monticello May 1.)
+fc39aadc03be,location_ids,Lb28682552e,r11 station review: wrong-state place link: Spring Hill GA -> Spring Hill TN (unit track: Columbia TN | Franklin TN; text: Spring Hill November 29.)
+9a9c90bc8e19,location_ids,Lfa292cfa12,"r11 station review: wrong-state place link: Columbia GA -> Columbia TN (unit track: Columbia TN | Franklin TN; text: Columbia, Duck River, November 24-27.)"
+45b6a941581b,location_ids,Le6b445b8a6;L315004bdfe,r11 station review: wrong-state place link: Buffalo MO -> Buffalo WV (unit track: Maysville KY | Buffalo WV; text: Raid up the Kanawha to Buffalo September 26-28.)
+8b8c77c2824c,location_ids,Le6b445b8a6,r11 station review: wrong-state place link: Buffalo MO -> Buffalo WV (unit track: Buffalo WV; text: Action at Buffalo September 27.)
+3cb443643ba7,location_ids,L2943b4ae8d;L3b657380f2,"r11 station review: wrong-state place link: Richmond MO -> Richmond KY (unit track: Frankfort KY; text: Moved to Richmond and Danville, Ky., in pursuit of Morgan December 6-26)"
+b7e0be4685cf,location_ids,Ldd66bd051a,"r11 station review: wrong-state place link: Alexandria LA -> Alexandria TN (unit track: Nashville TN | Woodbury TN; text: Expedition to Auburn, Liberty and Alexandria February 3-5)"
+3a950c1c4706,location_ids,L5afbc77ed5;Lbda6bed066;L85abc6f839,"r11 station review: wrong-state place link: Vienna AL -> Vienna VA (unit track: Springfield Station VA | Vienna VA; text: Hunter's Mills or Vienna November 26 (Co. ""F"").)"
+c868ca7ebd78,location_ids,L4ae7dbeb1b;L640e3a99c0;Lfa8c8896af;L3d50db6e91,r11 station review: wrong-state place link: Hillsboro AL -> Hillsboro MD (unit track: Hedgesville WV | Hedgesville WV; text: Hillsboro and Lovettsville Road October 21.)
+31ad069253d1,location_ids,L1c66da705d;Ld195a670f9,r11 station review: wrong-state place link: New Hope Church GA -> New Hope Church VA (unit track: Orange Court House VA | Brentsville VA; text: New Hope Church and Catlett's Station November 27.)
+064502356dcf,location_ids,L751d1987fc;L47f27b8e3f;L113220dcdd,"r11 station review: wrong-state place link: Jones' Cross Roads MS -> Jones' Cross Roads MD (unit track: Williamsport MD | Williamsport MD; text: Jones' Cross Roads, near Williamsport, July 10 and 13.)"
+b688d9c1b37f,location_ids,L751d1987fc;L47f27b8e3f;L113220dcdd,"r11 station review: wrong-state place link: Jones' Cross Roads MS -> Jones' Cross Roads MD (unit track: Jones' Cross Roads MD | Shepherdstown WV; text: Jones' Cross Roads, near Williamsport, July 10 and 13.)"
+1290a7dd69a0,location_ids,L6bee84c4f7,r11 station review: wrong-state place link: Union VA -> Union TN (unit track: Jonesville VA | Lewisburg TN; text: Union January 15.)
+0c23808821cb,location_ids,L4ae7dbeb1b;L3d50db6e91,r11 station review: wrong-state place link: Hillsboro AL -> Hillsboro MD (unit track: Bolivar Heights WV | Parker's Ford VA; text: Near Hillsboro July 15-16.)
+6885c723fd3d,location_ids,Lf35527dae1;Lc10988ec70;L7382039095,"r11 station review: wrong-state place link: Winchester KY -> Winchester VA (unit track: Cherry Run WV; text: Guard and garrison duty at Charlestown, covering railroad from Harper's Ferry to)"
+eeef87a844c7,location_ids,L79d470b9b2,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Gravel Hill VA | Ream's Station VA; text: Strawberry Plains August 16-18.)
+0a74e370da3e,location_ids,L7382039095,"r11 station review: wrong-state place link: Winchester KY -> Winchester VA (unit track: Winchester VA; text: Winchester March 22 and April 8, 1864.)"
+33eae57537bd,location_ids,L7382039095,"r11 station review: wrong-state place link: Winchester KY -> Winchester VA (unit track: Liberty Mills VA | Winchester VA; text: At Winchester till April, 1865.)"
+530e3f20062c,location_ids,L7382039095,"r11 station review: wrong-state place link: Winchester KY -> Winchester VA (unit track: Fisher's Hill, Strasburg Road VA | Faquier VA; text: Winchester November 16.)"
+2d98a5a7aee3,location_ids,L7382039095;L50009e57a8;L5af2df787d;L97c264497c,r11 station review: wrong-state place link: Winchester KY -> Winchester VA (unit track: Winchester VA | Winchester VA; text: Expedition from Winchester into Fauquier and Loudoun Counties November 28-Decemb)
+665d15a6af73,location_ids,L7382039095,r11 station review: wrong-state place link: Winchester KY -> Winchester VA (unit track: Winchester VA | Flowing Springs WV; text: Winchester August 15 and 17.)
+4453eefaa5ae,location_ids,L7382039095,"r11 station review: wrong-state place link: Winchester KY -> Winchester VA (unit track: Mt. Jackson VA | Harrisburg PA; text: Skirmish at Winchester January 3, 1864.)"
+7150c47644dc,location_ids,,"r11 station review: Columbia, Pa. (Gettysburg campaign); no Columbia, Pa. in gazetteer"
+7a10e94f490a,location_ids,Lee6e00736d,"r11 station review: wrong-state place link: Philadelphia TN -> Philadelphia PA (unit track: Philadelphia PA; text: Organized at Philadelphia January 8, 1862.)"
+08721f0c5e48,location_ids,Lee6e00736d,"r11 station review: wrong-state place link: Philadelphia TN -> Philadelphia PA (unit track: Philadelphia PA; text: Organized at Philadelphia January 5, 1862, to January 31, 1863.)"
+b529fcc350e0,location_ids,L78e7cb14ff,r11 station review: wrong-state place link: Sulphur Springs AR -> Sulphur Springs VA (unit track: Harrison's Landing VA | Antietam MD; text: Sulphur Springs August 26.)
+44c0435830b3,location_ids,Ldcfd249c51;L5f5310e629,"r11 station review: Fall of Petersburg, Va., Apr 2 1865"
+5420e8f94e7d,location_ids,L5812248b4a,"r11 station review: wrong-state place link: Perryville MD -> Perryville KY (unit track: Logan's Cross Roads KY; text: Battle of Perryville, Ky., October 8.)"
+fc07935c0f9e,location_ids,L8429d67d9f,"r11 station review: Crook's raid, near New River Bridge: Newport, Va."
+73f5efdcf3eb,location_ids,Lee6e00736d,r11 station review: wrong-state place link: Philadelphia TN -> Philadelphia PA (unit track: Williamsport MD; text: Duty at Philadelphia till June.)
+67a31bd156de,location_ids,L8898ac2943,r11 station review: text: duty at Charleston and other points in South Carolina; text: duty at Charleston and other points in South Carolina
+82e974b7b702,location_ids,L79d470b9b2,"r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains, Deep Bottom, August 14-18.)"
+6c55affb6504,location_ids,L79d470b9b2,"r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains, Deep Bottom, August 14-18.)"
+ec810c45272f,location_ids,L79d470b9b2,"r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA; text: Strawberry Plains, Deep Bottom, August 14-18.)"
+a2910274af54,location_ids,L79d470b9b2,"r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains, Deep Bottom, August 14-18.)"
+623fb6c21c28,location_ids,L7f732a247d;L90919d9104,r11 station review: wrong-state place link: Alexandria VA -> Alexandria LA (unit track: Washington LA | Merritt's Plantation LA; text: Expedition from Opelousas to Alexandria and Simsport May 5-18.)
+14882744ae96,location_ids,Lf4407b6534,r11 station review: wrong-state place link: Gainesville VA -> Gainesville FL (unit track: Florida R. R FL; text: Engagement at Gainesville August 17.)
+3bca1e271e40,location_ids,Ld724a41970;Le6c00ce554;L742d66fc9c;L68d4a5d490,"r11 station review: wrong-state place link: Auburn VA -> Auburn TN (unit track: Stone's River TN | Middleton TN; text: Reconnaissance to Auburn, Liberty and Cainsville January 21-22.)"
+10508dab27ef,location_ids,Ld724a41970;Le6c00ce554;L742d66fc9c,"r11 station review: wrong-state place link: Auburn VA -> Auburn TN (unit track: Stone's River TN | Cainsville TN; text: Reconnaissance to Auburn, Liberty and Cainesville January 20-22.)"
+545d25da1081,location_ids,Ld724a41970,r11 station review: wrong-state place link: Auburn VA -> Auburn TN (unit track: Woodbury TN | Vaught's Hill TN; text: Near Auburn March 8.)
+f528b17574b2,location_ids,Lc9a6fcb444;L4df019be6f,r11 station review: wrong-state place link: Monticello AR -> Monticello KY (unit track: East Tennessee TN; text: Expedition to Monticello and operations in Southeast Kentucky April 25-May 2.)
+c81817c6b325,location_ids,Lc9a6fcb444;Ld8de702ccd,r11 station review: wrong-state place link: Monticello AR -> Monticello KY (unit track: East Tennessee TN; text: Actions at Monticello and Rocky Gap June 9.)
+6fa9d1899c83,location_ids,Lc334f1fdde,r11 station review: wrong-state place link: Brownsville AR -> Brownsville TX (unit track: Brazos Santiago TX; text: Occupation of Brownsville November 6.)
+2d1dad61c813,location_ids,Lc334f1fdde,"r11 station review: wrong-state place link: Brownsville AR -> Brownsville TX (unit track: Brazos Santiago TX; text: Duty at Brownsville and on line of the Rio Grande till July, 1864.)"
+c7a975a69d02,location_ids,L773e539f08,"r11 station review: 2nd Vt. Battery organized at Brandon, Vt."
+dd7b552c51a3,location_ids,L34a0d36e23;L2c4ba2f5a1,"r11 station review: wrong-state place link: Alexandria LA -> Alexandria VA (unit track: Young's Mill VA; text: Moved to Alexandria March 10, thence to the Virginia Peninsula March 23-24.)"
+21cbf77f4d61,location_ids,L34a0d36e23;L412f096d39,"r11 station review: wrong-state place link: Alexandria LA -> Alexandria VA (unit track: Big Bethel VA; text: Moved to Alexandria March 10, 1862, thence to Fortress Monroe March 23-24.)"
+643f2682f67a,location_ids,Ldbfa1c2fc3;L09059a4375,"r11 station review: wrong-state place link: Manchester TN -> Manchester VA (unit track: Danville VA; text: Moved to Manchester May 18, thence march to Washington May 24-June 3.)"
+8d189f185164,location_ids,L34a0d36e23;L412f096d39,"r11 station review: wrong-state place link: Alexandria LA -> Alexandria VA (unit track: Warwick River VA; text: Moved to Alexandria March 10, thence to Fortress Monroe March 23-24.)"
+9bf22b4b1174,location_ids,L4ae7dbeb1b,r11 station review: wrong-state place link: Hillsboro AL -> Hillsboro MD (unit track: Upperville VA | Edwards Ferry VA; text: Hillsboro September 1.)
+98efe8ace6a5,location_ids,L0a6a49cee7;Lc57722ea6a;L3a9cd169ed,r11 station review: wrong-state place link: Big Springs TN -> Big Springs VA (unit track: Neersville VA; text: Scout to Leesburg and skirmish at Big Springs October 26.)
+862135612104,location_ids,L1308b5bfa3;L4ae7dbeb1b,"r11 station review: wrong-state place link: Hillsboro AL -> Hillsboro MD (unit track: Goresville VA; text: Paxton's Store, Hillsboro, December 1.)"
+7cf43e706ca6,location_ids,L1b90966aa1;L496327d2ac,"r11 station review: wrong-state place link: Liberty MO -> Liberty VA (unit track: Lexington VA | Diamond Hill VA; text: Otter Creek, near Liberty, June 16.)"
+92481a380ab0,location_ids,L4ce7712b85;L113220dcdd,r11 station review: wrong-state place link: Williamsport TN -> Williamsport VA (unit track: Franklin WV | Big Springs VA; text: Williamsport August 26.)
+8e6e9a7da775,location_ids,L057eb5c495;L8fb7ce03b8;L85d665dd7e,r11 station review: wrong-state place link: Brownsville AR -> Brownsville VA (unit track: Staunton VA | Lexington VA; text: Middlebrook and Brownsville June 10.)
+4f39652ae3f3,location_ids,L9f29868784,r11 station review: wrong-state place link: Lexington MO -> Lexington VA (unit track: Brownsville VA | Otter Creek VA; text: Lexington June 11.)
+74d689677556,location_ids,L057eb5c495;L8fb7ce03b8;L85d665dd7e,r11 station review: wrong-state place link: Brownsville AR -> Brownsville VA (unit track: Meadow Bluff WV | Lexington VA; text: Middlebrook and Brownsville June 10.)
+13598ebdfe8b,location_ids,L9f29868784,r11 station review: wrong-state place link: Lexington MO -> Lexington VA (unit track: Brownsville VA | Lexington VA; text: Lexington June 11-12.)
+123934d36833,location_ids,L6910e93ed2;L4efeae4366,r11 station review: wrong-state place link: Richmond VA -> Richmond LA (unit track: Mechanicsburg MS | Richmond LA; text: Expedition to Richmond June 14-16.)
+519f04629746,location_ids,L6910e93ed2,"r11 station review: 8th Wis.: expedition to Richmond, La. June 14-16 1863"
+e30b9c1c2a73,location_ids,L8aba5498d8,r11 station review: wrong-state place link: Columbia AL -> Columbia SC (unit track: North Edisto River SC | Bentonville NC; text: Columbia February 16-17.)
+3330511ee539,location_ids,La4369f190a,"r11 station review: wrong-state place link: Cassville GA -> Cassville MO (unit track: Rolla MO | Wilson's Creek MO; text: March to Springfield, Mo., September 10-24, 1862; thence to Cassville October 11)"
+c4106eede540,location_ids,Lc334f1fdde,"r11 station review: wrong-state place link: Brownsville AR -> Brownsville TX (unit track: Rio Grande TX | Brownsville TX; text: Moved to Brownsville, Texas, November 5-6.)"
+a24bbb4952a8,location_ids,Lb28682552e,r11 station review: wrong-state place link: Spring Hill GA -> Spring Hill TN (unit track: Columbia TN | Franklin TN; text: Spring Hill November 29.)
+34751da6c73e,location_ids,Lc334f1fdde,"r11 station review: 27th Wis. mustered out at Brownsville, Tex. Aug 1865"
+719d0f88fa36,location_ids,L79d470b9b2,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Ream's Station VA; text: Strawberry Plains August 14-18.)
+ab3edd382490,location_ids,L34a0d36e23,r11 station review: wrong-state place link: Alexandria LA -> Alexandria VA (unit track: Malvern Hill VA | Sugar Loaf Mountain MD; text: Movement to Alexandria August 15-26.)
+cde4fae9c562,location_ids,L4ae7dbeb1b,r11 station review: wrong-state place link: Hillsboro AL -> Hillsboro MD (unit track: Potomac River MD | Waterford VA; text: Hillsboro September 29.)
+8e6b07c4fd00,location_ids,Lc334f1fdde,r11 station review: wrong-state place link: Brownsville AR -> Brownsville TX (unit track: Brazos Santiago TX; text: At Brownsville till December.)
+8348e38a3103,location_ids,L79d470b9b2,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Gravel Hill VA | Ream's Station VA; text: Strawberry Plains August 16-18.)
+c44ca129873e,location_ids,Lbe5648c776;L74d607e60a;Lf240f0f7f6;Lbcbd8b2b3d,r11 station review: wrong-state place link: Maysville AR -> Maysville AL (unit track: Montevallo AL | Selma AL; text: Ebenezer Church near Maysville April 1.)
+be980ca822c6,location_ids,Lb28682552e,r11 station review: wrong-state place link: Spring Hill AL -> Spring Hill TN (unit track: Columbia TN | Franklin TN; text: Spring Hill November 29.)
+1e9932539441,location_ids,Lc14a32a38b,"r11 station review: wrong-state place link: Richmond LA -> Richmond VA (unit track: Appomattox VA; text: Occupation of Richmond April 3, 1865.)"
+6ddb7a5e10b3,location_ids,L2feb7ac419,r11 station review: Siege of Jackson (Miss.) July 1863
+5e2a12060c02,location_ids,L79d470b9b2,r11 station review: wrong-state place link: Strawberry Plains TN -> Strawberry Plains VA (unit track: Four Mile Run VA | Laurel Hill VA; text: Strawberry Plains August 14-18.)
+a69c2d319f4d,location_ids,Lccbb5d8895,r11 station review: wrong-state place link: Spring Creek GA -> Spring Creek AR (unit track: Maysville AR | Cabin Creek OK; text: Spring Creek June 6.)
+70cf53ac1ca7,location_ids,L9f8784312c;La4b0b6aa91,"r11 station review: march from Cassville toward Lebanon, Mo., Jan-Feb 1862"
+7e6586d3d8f8,location_ids,L267bc85d5e,"r11 station review: 2nd R.I. Cav. Teche campaign May 1863: near Washington, La."
+1f5efe4dca6d,location_ids,L3a9cd169ed,"r11 station review: Big Springs (Va.) near Williamsport/Bunker Hill, Aug 1864"
+6c76f44deb24,location_ids,Le34878c1ac,"r11 station review: Wilson's raid: near Montevallo, Ala., Mar 31 1865"
+069d245d4314,event_id,Eec6924b559,Text 'Expedition from Vicksburg to Meridian (Sherman's) Feb 3-Mar 2' was linked to Expedition to Grand Gulf (Feb 15-Mar 6); relinked to Meridian Campaign Feb 3-Mar 2 1864
+27e035bd049e,event_id,Eec6924b559,Text 'Expedition from Vicksburg to Meridian (Sherman's) Feb 3-Mar 2' was linked to Expedition to Grand Gulf (Feb 15-Mar 6); relinked to Meridian Campaign Feb 3-Mar 2 1864
+0c84c60d785a,event_id,Eec6924b559,Text 'Expedition from Vicksburg to Meridian (Sherman's) Feb 3-Mar 2' was linked to Expedition to Grand Gulf (Feb 15-Mar 6); relinked to Meridian Campaign Feb 3-Mar 2 1864
+3f44851635f2,event_id,E6635a38c89,'Occupation of Middle Tennessee till August 16' (1863) is not the Passage of the Cumberland Mountains (Aug 16-Sep 22); relinked to Occupation of Middle Tennessee
+41f4166a0405,event_id,E6635a38c89,'Occupation of Middle Tennessee till August 16' (1863) is not the Passage of the Cumberland Mountains (Aug 16-Sep 22); relinked to Occupation of Middle Tennessee
+7804ab4b5d37,event_id,E6635a38c89,'Occupation of Middle Tennessee till August 16' (1863) is not the Passage of the Cumberland Mountains (Aug 16-Sep 22); relinked to Occupation of Middle Tennessee
+dcc7deae285d,event_id,Eb57ab08198,"'Plymouth April 17-20' (DYER3 p1079) is the Siege of Plymouth Apr 17-20 1864, not the Apr 25 event"
+d997f3d555c9-2,event_id,,"8th NY Cav 'Snicker's Gap October 27' sits in the 1863 sequence (Bristoe Campaign, Bealeton Oct 24-26, DYER3 p1073); linked event is Oct 27 1862 and no 1863 event exists"
+716833e79713,event_id,,"'duty in the Defences of that city till March, 1862' was linked to Appomattox C.H. 1865"
+22184a440313,event_id,,"'duty on Folly Island, S.C., Sept 1863 to Aug 1864' was linked to Proctor's Creek, Va. May 1864"
+e03c2b288cb9,event_id,,"'picket duty on Folly and Black Islands, S.C., till Feb 1864' was linked to Capture of Cumberland Gap, Tenn."
+9adb9f2d9d71,event_id,Ecd13032fdf,"'On line [before Peter]sburg June 16, 1864, to April 2, 1865' is the siege, not the June 16 assaults"
+1289dda46ade,event_id,Edde5c9ba97,Surrender at Harper's Ferry Sept 15 1862 -> Siege and Defense of Harper's Ferry Sept 12-15 1862
+797dc3627dae,event_id,Edde5c9ba97,Surrender at Harper's Ferry Sept 15 1862 -> Siege and Defense of Harper's Ferry Sept 12-15 1862
+17d65031db61,event_id,Edde5c9ba97,Surrender at Harper's Ferry Sept 15 1862 -> Siege and Defense of Harper's Ferry Sept 12-15 1862
+fda1e53a9bbe,event_id,Edde5c9ba97,Surrender at Harper's Ferry Sept 15 1862 -> Siege and Defense of Harper's Ferry Sept 12-15 1862
+cba7ff719231,event_id,Edde5c9ba97,Surrender at Harper's Ferry Sept 15 1862 -> Siege and Defense of Harper's Ferry Sept 12-15 1862
+3315fa7f9f6d,event_id,Edde5c9ba97,Surrender at Harper's Ferry Sept 15 1862 -> Siege and Defense of Harper's Ferry Sept 12-15 1862
+cfd79be598a5,event_id,Efd7cc5eb6d,Unlinked row clearly matches existing event: Fall of Petersburg Apr 2 1865
+a639ad12abf2,event_id,Ea0605e4bc2,Unlinked row clearly matches existing event: Fort Stedman Mar 25 1865
+994d38c2704a,event_id,E2741a2f7e9,Unlinked row clearly matches existing event: Pickett's Mills May 27 1864
+5c478f6ff0e2,event_id,E2741a2f7e9,Unlinked row clearly matches existing event: Pickett's Mills May 27 1864
+a6dff650e08a,event_id,E86d0326f26,Unlinked row clearly matches existing event: Action at Dutch Gap Canal Aug 16 1864 (16th NY HA already a participant)
+42bab9b7a791,event_id,E020867d88e,Unlinked row clearly matches existing event: Neersville Sept 30 1863
+f7bfe610ed59,event_id,E961315e378,Unlinked row clearly matches existing event: Charlestown Oct 18 1863
+9caaabec4875,event_id,E74f9764a42,Unlinked row clearly matches existing event: Advance into Virginia May 23-24 1861 = Occupation of Arlington Heights; 25th NY S.M. listed in the event
+cc4db0bfcf86,event_id,Ec16d5ecc82,Unlinked row clearly matches existing event: Captured Nov 25 1863 at Tunnel Hill = Actions at Tunnel Hill Nov 24-25
+49dffedf7ab5,date_start,1864-05-12,'Fort Darling April 12-16' follows arrival at Bermuda Hundred May 8 (DYER3 p693); Dyer misprint for May 12-16 (Drewry's Bluff)
+49dffedf7ab5,date_end,1864-05-16,'Fort Darling April 12-16' follows arrival at Bermuda Hundred May 8 (DYER3 p693); Dyer misprint for May 12-16 (Drewry's Bluff)
+0b8094a44d30,date_start,1864-05-12,'Fort Darling April 12-16' sits between Swift Creek May 9-10 and Drewry's Bluff May 14-16 (DYER3 p1675); misprint for May
+0b8094a44d30,date_end,1864-05-16,'Fort Darling April 12-16' sits between Swift Creek May 9-10 and Drewry's Bluff May 14-16 (DYER3 p1675); misprint for May
+2bec5037f32c,date_start,1863-11-16,'Campbell's Station December 16' sits in the Knoxville Campaign before the siege of Nov 17; battle was Nov 16 1863
+2bec5037f32c,date_end,1863-11-16,'Campbell's Station December 16' sits in the Knoxville Campaign before the siege of Nov 17; battle was Nov 16 1863
+3d67a971dcf1,date_start,1863-10-09,'Bristoe Campaign November 9-22' precedes 'Auburn and Bristoe October 14' (DYER3 p1626); campaign was Oct 9-22 1863
+3d67a971dcf1,date_end,1863-10-22,'Bristoe Campaign November 9-22' precedes 'Auburn and Bristoe October 14' (DYER3 p1626); campaign was Oct 9-22 1863
+7dfa750e680d,date_start,1865-04-07,'High Bridge May 7' sits between Sailor's Creek Apr 6 and Appomattox Apr 9 (DYER3 p1129); misprint for April 7
+7dfa750e680d,date_end,1865-04-07,'High Bridge May 7' sits between Sailor's Creek Apr 6 and Appomattox Apr 9 (DYER3 p1129); misprint for April 7
+e1c9f45f770c,date_start,1862-09-03,"Part II (DYER2 p582/588) lists MARYLAND 1st Cavalry at Edwards Ferry skirmishes Sept 3-4, 1862; regimental '1861' is a misprint"
+e1c9f45f770c,date_end,1862-09-04,"Part II (DYER2 p582/588) lists MARYLAND 1st Cavalry at Edwards Ferry skirmishes Sept 3-4, 1862; regimental '1861' is a misprint"
+8f1ccf5472e0,date_start,1864-05-26,'Line of the Pamunkey June 26-28' sits between North Anna May 23-26 and Totopotomoy May 28-31; misprint for May
+8f1ccf5472e0,date_end,1864-05-28,'Line of the Pamunkey June 26-28' sits between North Anna May 23-26 and Totopotomoy May 28-31; misprint for May
+377a83e936cf,date_start,1862-05-05,Occupation of Williamsburg after battle of May 5 1862 till May 24; year was 1861
+377a83e936cf,date_end,1862-05-24,Occupation of Williamsburg after battle of May 5 1862 till May 24; year was 1861
+42981e208810,date_start,1864-12-11,Broadwater Ferry operations were Dec 11-19 1864 (event and DYER2 p1064); year was 1865
+42981e208810,date_end,1864-12-19,Broadwater Ferry operations were Dec 11-19 1864 (event and DYER2 p1064); year was 1865
+34ef0923b10b,date_start,1861-12-06,"Gunnell's Farm Dec 6 precedes Dranesville Dec 20, 1861 in the same sentence; year was 1862"
+34ef0923b10b,date_end,1861-12-06,"Gunnell's Farm Dec 6 precedes Dranesville Dec 20, 1861 in the same sentence; year was 1862"
+08aed6fb431b,date_start,1862-12-17,Occupation of Baton Rouge Dec 17 [1862] and duty till Mar 13 1863; start was the end date
+08aed6fb431b,date_end,1863-03-13,Occupation of Baton Rouge Dec 17 [1862] and duty till Mar 13 1863; start was the end date
+3263d7776daf,date_start,1862-05-10,Occupation of Norfolk May 10 1862 and duty till June 7; start was the end date
+3263d7776daf,date_end,1862-06-07,Occupation of Norfolk May 10 1862 and duty till June 7; start was the end date
+e07c08aba245,date_start,1862-05-25,Garbled 'May 2 5-29' = McDowell's advance on Richmond May 25-29 1862
+e07c08aba245,date_end,1862-05-29,Garbled 'May 2 5-29' = McDowell's advance on Richmond May 25-29 1862
+e47184a14baf,date_start,1864-08-25,In trenches before Petersburg (after Bermuda Hundred Aug 24-25) till Sept 25 1864; start was 1865-08-18
+e47184a14baf,date_end,1864-09-25,In trenches before Petersburg (after Bermuda Hundred Aug 24-25) till Sept 25 1864; start was 1865-08-18
+5a4f2f9aeda5,date_start,1864-08-25,Duty in trenches before Petersburg (after Bermuda Hundred Aug 24-25) till Sept 25 1864; start was 1865-08-25
+5a4f2f9aeda5,date_end,1864-09-25,Duty in trenches before Petersburg (after Bermuda Hundred Aug 24-25) till Sept 25 1864; start was 1865-08-25
+888e21fd08e7,date_start,1863-11-14,"'At Lenoir Station till November 14' (1863, before Campbell's Station Nov 16); start was 1863-12-23"
+888e21fd08e7,date_end,1863-11-14,"'At Lenoir Station till November 14' (1863, before Campbell's Station Nov 16); start was 1863-12-23"
+45ef2470d381,date_start,1863-04-26,'Picket duty Falmouth to Port Conway till April 26' precedes Chancellorsville Campaign Apr 26 1863 (DYER3 p1573); start was 1863-08-15 from a parenthetical
+45ef2470d381,date_end,1863-04-26,'Picket duty Falmouth to Port Conway till April 26' precedes Chancellorsville Campaign Apr 26 1863 (DYER3 p1573); start was 1863-08-15 from a parenthetical
+2015f2c0314a,date_start,1862-08-10,'March to Cedar Mountain March 10-11' sits in Aug 1862 (date_end already 1862-08-11); misprint for August
+2a65f357b324,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+804b19d7474c,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+2deb9744a80f,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+e9ac66988f78,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+a7c0e60c9949,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+08ebd029e582,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+1658b73e550c,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+7f74f7b56495,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+8302c5ff54e0,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+f6dde65f9aa1,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+46535863c040,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+c3ecc4c6b4f3,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+e86f647a8a1b,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+5aa3e2c8ae2d,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+d07a47d880c1,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+7b47bfa38bd3,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+fe37c9ab19a3,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+d3926d6edfbd,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+6c42dea44869,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+a43b44b23017,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+5abeb9afeffc,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+36968e08954d,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+df5ab55ef1ad,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+6ddfa3a7f124,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+cfef3d981e36,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+82a164e13f98,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+bf69f2a4b929,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+6b335f96ec8b,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+65cb6367f154,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+bfbf9b4fc669,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+ba22cde36d1b,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+1c8a5f422528,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+cd2df790cc4a,event_id,E20ec013689,"Row is the Yazoo Pass Expedition Feb 24-Apr 8 1863, which has its own event (Dyer text: ""Feb. 24-April 8 Expedition from Helena to Yazoo Pass, by Moo"")"
+a7837309dc23,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+14344c860423,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+406784b4d164,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+edb6b16cf876,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+6ed21fa9e1e2,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+e4334c523eed,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+5bc4e07f4b95,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+6faf9f7eadb6,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+a849266a9e81,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+df81d7961ed7,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+52a5c7a494b1,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+751c74af2131,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+c321325b4a24,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+d1e539764b49,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+746508de69c0,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+2982ae0ebcf3,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+ec802540fa5b,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+31a3d2096b0d,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+bf2667383523,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+e6087b0cd9fc,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+88c5efff1ddc,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+d962914ef1bb,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+d7d1fc78fd4c,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+6d57030b02c7,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+8aae2fe9b67d,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+b764e2075d40,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+317b5f94fe57,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+1d0f59eadc67,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+1289c2403bfe,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+f3bebef5c638,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+b4f151e761bc,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+74283dd11098,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+59b922ad8879,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+c318608245b6,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+30e0080e7669,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+276e9d409b8f,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+cb7dbe0ccde5,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+d889cbacfa74,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+1109bd0ec980,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+c98ead3c2c3b,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+f50ea89e6f6a,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+c13baaf17140,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+7e46120ab0dd,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+1e2a3c4deb25,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+1cb23d5d56f6,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+54d1c774509d,event_id,Eec6924b559,"Row is the Meridian Expedition (Feb 3-Mar 6 1864), not the Grand Gulf expedition (Dyer text: ""Expedition from Vicksburg to Meridian (Sherman's.), Miss."")"
+8fd8e93acc62,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10"")"
+8fd8e93acc62-2,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10"")"
+07319d7896a3,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10"")"
+2156b5b66e25,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10"")"
+c7a4f9c59158,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+bf768dcbe3bf,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+ad7876dcc799,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+d4ffab340585,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+303d731998a7,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+de1ee1db6f2b,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+3ba60dddd473,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+d79852148b9f,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+520de625d968,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+4da54f987bd4,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+4447cb8e7e65,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+6874740cd09f,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10"")"
+c679e0361582,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+9a986dfe8421,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+e56efe5a5a84,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+1a6af8811490,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10"")"
+69f33f3d87fb,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+ab719ed95e11,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+d66e4f137424,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+2518d33cf805,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+13e1c754b0ad,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+3f7c27277d27,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+5aee0393e591,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+b129a8d006d0,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+911377311976,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+a5065e4e0535,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+572bab6a2a94,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+656fbd98abe9,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+b33d9c703b7f,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+c92ced8471ce,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+53f09a8adb65,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+702fe04cd6f9,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+5801527ff9f8,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+341f6468d80f,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+cce58a5f18e4,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+51190f2b9c63,event_id,Ebe88513f45,"Row is the Advance on Bowling Green and Nashville (Feb 1862), not the occupation of Nashville (Dyer text: ""Advance on Nashville, Tenn., February 10-March 2."")"
+74811dc86a4b,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+70382894c169,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+b3ba1fd91644,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., May 4- 10."")"
+b14614a1c3ae,event_id,Ebe88513f45,"Row is the Advance on Bowling Green and Nashville (Feb 1862), not the occupation of Nashville (Dyer text: ""Advance on Nashville, Tenn., February 10-March 3, 1862."")"
+1b955e1583c0,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+263a943a4e6d,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+4dc6dc01ec75,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+9525c5d2634e,event_id,Ebe88513f45,"Row is the Advance on Bowling Green and Nashville (Feb 1862), not the occupation of Nashville (Dyer text: ""Advance on Nashville, Tenn., February 10-25, 1862."")"
+04c110e91b78,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+47f2bf3ca0bb,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+2c1f81c6ebbd,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+aad47370d9e6,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+a892aed2e2df,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+338a06eb62d3,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+158531ae5fb6,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+d53620bc49ee,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+a9a47dfdc384,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+68d50dab087d,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+084c829eebb5,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+abb64217a1dc,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+68b4083c0952,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson July 4-10."")"
+aacfeaf62800,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+df80367e95e5,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+75edcc58869a,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+740399812c40,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+369a88cec4cb,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+d612b65eafe0,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+16c9ed7c8e43,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+7a17b614cd1b,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+1195785f4052,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+49616c40640b,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+68142e6723f8,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson July 4-10."")"
+f26d0e1e6003,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+7b6382d43f38,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+80fa3c598eff,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+ed6d110bd90a,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+16fa9ee8f1d8,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+336c50a957df,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+22b3ef570f41,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+58911eb2acad,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+85745c7989b3,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+131323d8da71,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+9950056f1ddc,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+e93e110dfd35,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+5b11225bb380,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+12115174587f,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+9f78df8e1885,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+5f399f36ff36,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+20bdc4c1d1aa,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+4724c45998b4,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+1a975f9ebe70,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+db0c301721bc,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+809551b43570,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+71a8f53e41a3,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+0020f2fd2554,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+34bdecfc1888,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+1a97296999cf,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+83f3bf18181f,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+a5e485f850a6,event_id,Ebe88513f45,"Row is the Advance on Bowling Green and Nashville (Feb 1862), not the occupation of Nashville (Dyer text: ""Advance on Nashville, Tenn., February 14-25"")"
+62f5c287e084,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+36864e5305ae,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+c8f4397057eb,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+6816a73bdd19,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+d180bcbad3de,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+4078cb3a73b3,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+cc9930c275b6,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+46a95072dada,event_id,Ebe88513f45,"Row is the Advance on Bowling Green and Nashville (Feb 1862), not the occupation of Nashville (Dyer text: ""Advance on Nashville, Tenn., February 10-March 3, 1862."")"
+be9b23b7aab8,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+56c67818684a,event_id,Ebe88513f45,"Row is the Advance on Bowling Green and Nashville (Feb 1862), not the occupation of Nashville (Dyer text: ""Advance on Nashville, Tenn., February 14-28."")"
+b465075d7c18,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+dd01d1314213,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+7e2475894e6a,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+c41f3e4e0b8f,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+4605237aea5e,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jacksoon, Miss., July 4-10"")"
+d16e028547a6,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+23e1d71c2ac9,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+7d72465c63d9,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+4568e6de63de,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+5e15037c6923,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+81d471483fb6,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+dee38abc28c8,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+1ebea00ab88f,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+485917c1846c,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+ba4f5d9045f8,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+6aa51aa69962,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+754a1607559b,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+e4f45e90cb83,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+8fee5a4181ba,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+dc78016c27e6,event_id,Ebe88513f45,"Row is the Advance on Bowling Green and Nashville (Feb 1862), not the occupation of Nashville (Dyer text: ""Advance on Nashville, Tenn., February 10-25."")"
+49508933d460,event_id,Ebe88513f45,"Row is the Advance on Bowling Green and Nashville (Feb 1862), not the occupation of Nashville (Dyer text: ""Advance on Bowling Green, Ky., February 10-15, and on Nashvi"")"
+217020b16a57,event_id,Ebe88513f45,"Row is the Advance on Bowling Green and Nashville (Feb 1862), not the occupation of Nashville (Dyer text: ""Advance on Nashville, Tenn., February 14-25."")"
+249f30fcc5e1,event_id,Ebe88513f45,"Row is the Advance on Bowling Green and Nashville (Feb 1862), not the occupation of Nashville (Dyer text: ""Advance on Nashville, Tenn., February 14-25."")"
+bf49afb24625,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+c60bff6b3ac7,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+e801fe8d0477,event_id,Ebfe89ee09a,"Row is the Demonstration on Resaca May 8-13, separate from the battle May 14-15 (Dyer text: ""Demonstrations on Resaca May 8-13."")"
+5928fd373383,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+0bcb7d415e27,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+6d10dac14370,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+0408fbcd4ab6,event_id,Ebfe89ee09a,"Row is the Demonstration on Resaca May 8-13, separate from the battle May 14-15 (Dyer text: ""Demonstrations on Resaca May 8-13."")"
+196ba1ab0396,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+7d40e9c46568,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+184831c68dc7,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+723b9afae406,event_id,Ebfe89ee09a,"Row is the Demonstration on Resaca May 8-13, separate from the battle May 14-15 (Dyer text: ""Demonstrations on Resaca May 8-13."")"
+fda91c881350,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+d2a93fc146c7,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+7eea67f8b888,event_id,Ebfe89ee09a,"Row is the Demonstration on Resaca May 8-13, separate from the battle May 14-15 (Dyer text: ""Demonstrations on Resaca May 8-13."")"
+51dc31da0a3d,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+117b7df6c2da,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+ef604ecac828,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+21169d80ac5f,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+286f0858df1f,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+df611a6a4ea6,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+5677f666cd3d,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+238bf9bc82be,event_id,Ebfe89ee09a,"Row is the Demonstration on Resaca May 8-13, separate from the battle May 14-15 (Dyer text: ""Demonstrations on Resaca May 8-13."")"
+c7e93e9e8add,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+cba4c87b3e6f,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+ff9e5b91935e,event_id,Ebfe89ee09a,"Row is the Demonstration on Resaca May 8-13, separate from the battle May 14-15 (Dyer text: ""Demonstration on Resaca May 8 -13."")"
+c0e569dc5a19,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+42eb2242ef66,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+05945b30b792,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+622d5671a1bd,event_id,Ebfe89ee09a,"Row is the Demonstration on Resaca May 8-13, separate from the battle May 14-15 (Dyer text: ""Demonstrations on Resaca May 8-13."")"
+d8dc2fa9767b,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+f01b3f623ec3,event_id,E67534918e5,"Row is the Flank movement on Jonesboro Aug 25-30, a separate event from the battle Aug 31-Sep 1 (Dyer text: ""Flank movement on Jonesboro August 25-30."")"
+0644b54fc042,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+a37bab01ed9f,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+c80671b1395b,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+d54c049ac18c,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+1daaeb357445,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+40db1538472a,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+27de467fc6d4,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+eb5b030f31ac,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+f89697f6c3fb,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10"")"
+b904330eac7a,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10"")"
+703c0614e08a,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+ce2f97865530,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16"")"
+7369e3c48b7c,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10"")"
+d53446320941,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+6c2f05035419,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+c7dc519a03cd,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+46f0c1327296,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+4106ae74f924,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+5415379f8273,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+4faba08e26dd,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+9124ed75c45f,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+1d43458dd7f2,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+1f21881954c5,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+db624cfb3e17,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+3fb7566cc986,event_id,E6635a38c89,"Row is only the Occupation of Middle Tennessee (till Aug 16), not the Passage of the Cumberland Mountains (Dyer text: ""Occupation of Middle Tennessee till August 16."")"
+eca0be8239e5,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+bc4fc3723f69,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+7e495a0f3fe8,event_id,E2655563f39,"Row is the Advance on Jackson July 4-10; the siege (Jul 10-17) is a separate row/event (Dyer text: ""Advance on Jackson, Miss., July 4-10."")"
+66de50a34a0d,event_id,E7676d40589,"Row is the Reconnaissance from Corinth toward Tuscumbia Dec 9 1862 (event E7676d40589 Dec 9-14), not the Dec 13-19 expedition"
+96ea21ddab5e,event_id,E7676d40589,"Row is the Reconnaissance from Corinth toward Tuscumbia Dec 9 1862 (event E7676d40589 Dec 9-14), not the Dec 13-19 expedition"
+9ad35b84f440,event_id,E7676d40589,"Row is the Reconnaissance from Corinth toward Tuscumbia Dec 9 1862 (event E7676d40589 Dec 9-14), not the Dec 13-19 expedition"
+956b16261fb4,event_id,E7676d40589,"Row is the Reconnaissance from Corinth toward Tuscumbia Dec 9 1862 (event E7676d40589 Dec 9-14), not the Dec 13-19 expedition"
+691daf9d922d,event_id,E7676d40589,"Row is the Reconnaissance from Corinth toward Tuscumbia Dec 9 1862 (event E7676d40589 Dec 9-14), not the Dec 13-19 expedition"
+7205729ad392,date_start,1864-08-18,Kilpatrick's Raid around Atlanta was Aug 18-22 1864; Dyer's 'July' is a slip (event dated Aug 18-22)
+7205729ad392,date_end,1864-08-22,Kilpatrick's Raid around Atlanta was Aug 18-22 1864; Dyer's 'July' is a slip (event dated Aug 18-22)
+59922a20b59e,date_start,1864-08-18,Kilpatrick's Raid around Atlanta was Aug 18-22 1864; Dyer's 'July' is a slip (event dated Aug 18-22)
+59922a20b59e,date_end,1864-08-22,Kilpatrick's Raid around Atlanta was Aug 18-22 1864; Dyer's 'July' is a slip (event dated Aug 18-22)
+245cb6eda2eb,date_start,1862-11-18,"Double Bridges, Miss. was Nov 18 1862 (Tallahatchie march); year mis-inherited"
+2cbeb593f1b5,date_start,1863-10-04,Operations against Chalmers in N. Miss./W. Tenn. were Oct 4-17 1863; year mis-inherited
+2cbeb593f1b5,date_end,1863-10-17,Operations against Chalmers in N. Miss./W. Tenn. were Oct 4-17 1863; year mis-inherited
+cf9663d09655,date_start,1863-11-01,"Quinn and Jackson's Mill, Coldwater River was Nov 1-3 1863; year mis-inherited"
+cf9663d09655,date_end,1863-11-03,"Quinn and Jackson's Mill, Coldwater River was Nov 1-3 1863; year mis-inherited"
+00c3ba58dd9d,date_start,1862-03-06,Pea Ridge was March 6-8 1862; Dyer's 'May' is a slip
+00c3ba58dd9d,date_end,1862-03-08,Pea Ridge was March 6-8 1862; Dyer's 'May' is a slip
+0fc198f5ea12,date_start,1862-09-19,"Battle of Iuka was Sept 19 1862; text ""September 10"" is a slip"
+0fc198f5ea12,date_end,1862-09-19,"Battle of Iuka was Sept 19 1862; text ""September 10"" is a slip"
+6a4f2fce5190,date_start,1864-11-22,Griswoldsville was Nov 22 1864; 'December' is a slip
+6a4f2fce5190,date_end,1864-11-22,Griswoldsville was Nov 22 1864; 'December' is a slip
+93bc21df3337,date_start,1863-09-10,Bayou Fourche/capture of Little Rock was Sept 10 1863
+93bc21df3337,date_end,1863-09-10,Bayou Fourche/capture of Little Rock was Sept 10 1863
+9c12d92a9c10,date_start,1863-09-11,Davis Cross Roads/Dug Gap was Sept 11 1863 (event date); '21' is a slip
+9c12d92a9c10,date_end,1863-09-11,Davis Cross Roads/Dug Gap was Sept 11 1863 (event date); '21' is a slip
+eddf5af0929b,date_start,1864-05-06,"Tunnel Hill, Ga. was May 6-7 1864; 'June' is a slip"
+eddf5af0929b,date_end,1864-05-07,"Tunnel Hill, Ga. was May 6-7 1864; 'June' is a slip"
+097dee9b54a2,date_start,1864-07-04,Rottenwood Creek was July 4 1864; 'June' is a slip
+097dee9b54a2,date_end,1864-07-04,Rottenwood Creek was July 4 1864; 'June' is a slip
+5b1868158017,date_start,1864-07-19,Peach Tree Creek was July 19-20 1864; 'June' is a slip
+5b1868158017,date_end,1864-07-20,Peach Tree Creek was July 19-20 1864; 'June' is a slip
+ff1608e0f47c,date_start,1864-07-02,Nickajack Creek line was July 2-5 1864; 'June' is a slip
+ff1608e0f47c,date_end,1864-07-05,Nickajack Creek line was July 2-5 1864; 'June' is a slip
+84fa29558cd3,date_start,1862-07-28,Guntersville and Law's Landing was July 28 1862 (event date); 'August' is a slip
+b2fbd97276cd,date_start,1862-07-29,"Old Deposit Ferry was July 29 1862 (event date), day after Guntersville; 'August' is a slip"
+76b2ca82e2c9,date_start,1863-10-13,"Auburn, Va. was Oct 13 1863 (Bristoe campaign); 'October 3' is a slip"
+76b2ca82e2c9,date_end,1863-10-13,"Auburn, Va. was Oct 13 1863 (Bristoe campaign); 'October 3' is a slip"
+6d0445fe544f,date_start,1862-05-27,Grapevine Bridge over the Chickahominy was built May 1862; year mis-inherited
+6d0445fe544f,date_end,1862-05-28,Grapevine Bridge over the Chickahominy was built May 1862; year mis-inherited
+9f146e3b09e6,date_start,1862-09-01,Chantilly (and Flint Hill) was Sept 1 1862; year mis-inherited ('Flint River' = Flint Hill)
+d61e02405e93,date_start,1862-09-14,South Mountain/Antietam were Sept 14-17 1862; year mis-inherited
+d61e02405e93,date_end,1862-09-17,South Mountain/Antietam were Sept 14-17 1862; year mis-inherited
+1a00d19d4895,date_start,1861-12-19,Shawnee Mound/Milford/Blackwater was Pope's capture Dec 18-19 1861; year mis-inherited
+5b9abf8e87fd,date_start,1863-12-09,"Scout from Houston, Mo. Dec 9-19 1863 (event date); 1865 is a mis-parse (unit service ended before Dec 1865)"
+5b9abf8e87fd,date_end,1863-12-19,"Scout from Houston, Mo. Dec 9-19 1863 (event date); 1865 is a mis-parse (unit service ended before Dec 1865)"
+d97f13747105,date_start,1863-10-12,Merrill's Crossing and Dug Ford was Oct 12 1863 (Shelby's raid); 'September' is a slip
+d97f13747105,date_end,1863-10-12,Merrill's Crossing and Dug Ford was Oct 12 1863 (Shelby's raid); 'September' is a slip
+6c08d8b3a5c1,date_start,1865-03-10,Monroe's Cross Roads was March 10 1865; '16' is a slip
+0261638e5abd,date_start,1861-12-29,Capture of Suttonville (Braxton C. H.) was Dec 29 1861 (event date); November is a slip
+0261638e5abd,date_end,1861-12-29,Capture of Suttonville (Braxton C. H.) was Dec 29 1861 (event date); November is a slip
+2d7f13568247,date_start,1864-05-28,Totopotomoy was May 28-31 1864; 'May 8-31' drops a digit
+2d7f13568247,date_end,1864-05-28,Totopotomoy was May 28-31 1864; 'May 8-31' drops a digit
+7e7236d64188,date_start,1863-07-31,Kelly's Ford skirmishes were July 31-Aug 1 1863; 'July 3' drops a digit
+7e7236d64188,date_end,1863-07-31,Kelly's Ford skirmishes were July 31-Aug 1 1863; 'July 3' drops a digit
+832899e9296d,date_start,1863-04-24,'April 2:24' is OCR for April 24; the Expedition to Hernando event is dated Apr 24 1863
+832899e9296d,date_end,1863-04-24,'April 2:24' is OCR for April 24; the Expedition to Hernando event is dated Apr 24 1863
+677438404b7a,event_id,,"Text is a sharpshooter-company consolidation note (Feb 25 1865), not the Fort Stedman assault"
+356fa500e701,event_id,,'Strasburg March 27' (1862) is not the Reconnaissance to Strasburg Mar 18-21; no matching event

@@ -100,6 +100,56 @@ def echelon_ok(c, p):
         return True
     return rc < rp
 
+CUR = f'{ROOT}/work/curation/structure'
+
+def apply_edge_overrides(edges, nodes, ic):
+    """Apply curation/structure/org_edge_override.csv (child,parent,from,to,action,source_page).
+
+    action add  : new child->parent edge, basis 'curated', confidence 1.0; from/to default to the
+                  child node's validity. Skips the echelon-order gate (checked by hand against the
+                  source page) but not the dangling/self/cycle checks. Idempotent: an add whose
+                  child->parent edge already exists only fills in missing dates.
+    action drop : remove every child->parent edge (parent '*' = every edge of the child).
+    action clip : set valid_from/valid_to (non-empty values only) on the child->parent edges.
+    Returns (edges, {child: parent} for adds) so army conflicts can show chosen_parent.
+    """
+    p = os.path.join(CUR, 'org_edge_override.csv')
+    if not os.path.exists(p):
+        return edges, {}
+    added = {}
+    for o in rd(p):
+        c, par, act = o.get('child', '').strip(), o.get('parent', '').strip(), o.get('action', '').strip().lower()
+        if not c or not act:
+            continue
+        match = [e for e in edges if e['child_id'] == c and (par == '*' or e['parent_id'] == par)]
+        if act == 'drop':
+            ids = {e['edge_id'] for e in match}
+            edges = [e for e in edges if e['edge_id'] not in ids]
+        elif act == 'clip':
+            for e in match:
+                if o.get('from'):
+                    e['valid_from'] = o['from']
+                if o.get('to'):
+                    e['valid_to'] = o['to']
+        elif act == 'add':
+            if c not in nodes or par not in nodes:
+                ic.append({'kind': 'override_dangling', 'ref': c + '>' + par, 'detail': 'unknown node',
+                           'origin': 'curated'}); continue
+            n = nodes[c]
+            vf, vt = o.get('from') or n.get('valid_from', ''), o.get('to') or n.get('valid_to', '')
+            if match:
+                for e in match:
+                    e['valid_from'] = e['valid_from'] or vf
+                    e['valid_to'] = e['valid_to'] or vt
+            else:
+                edges.append({'edge_id': h('G', 'curated|' + c + '|' + par), 'child_id': c, 'parent_id': par,
+                              'valid_from': vf, 'valid_to': vt, 'precision': 'month' if vf else '',
+                              'basis': 'curated', 'confidence': '1.0', 'detachment': '',
+                              'sources': o.get('source_page', '') or n.get('sources', ''), 'superseded_by': '',
+                              'origin': 'curated'})
+            added[c] = par
+    return edges, added
+
 def integrate():
     ic = []   # integration conflicts
     # ---- nodes
@@ -142,6 +192,7 @@ def integrate():
     for f, origin in (('army_org_edge.csv', 'army'), ('attach_org_edge.csv', 'attach'), ('csa_org_edge.csv', 'csa')):
         for r in rd(f):
             r['origin'] = origin; edges.append(r)
+    edges, curated_children = apply_edge_overrides(edges, nodes, ic)
     kept = []
     seen_e = set()
     for e in edges:
@@ -155,7 +206,7 @@ def integrate():
         if e['child_id'] == e['parent_id']:
             ic.append({'kind': 'self_edge', 'ref': e['edge_id'], 'detail': e['child_id'], 'origin': e['origin']}); continue
         ok = echelon_ok(nodes[e['child_id']]['echelon'], nodes[e['parent_id']]['echelon'])
-        if ok is False:
+        if ok is False and e.get('basis') != 'curated':   # curated edges were checked against the source
             ic.append({'kind': 'echelon_order', 'ref': e['edge_id'],
                        'detail': f"{nodes[e['child_id']]['echelon']} {e['child_id']} under {nodes[e['parent_id']]['echelon']} {e['parent_id']}",
                        'origin': e['origin']}); continue
@@ -206,7 +257,8 @@ def integrate():
         r['origin'] = 'attach'; econf.append(r)
     for r in rd('army_conflicts.csv'):
         econf.append({'conflict_id': r['conflict_id'], 'child_id': r['child_id'], 'month': '',
-                      'candidate_parents': r['candidate_parents'], 'chosen_parent': r['chosen_parent'],
+                      'candidate_parents': r['candidate_parents'],
+                      'chosen_parent': r['chosen_parent'] or curated_children.get(r['child_id'], ''),
                       'rule': 'parent_raw:' + r['reason'], 'curator_note': r['parent_raw'], 'origin': 'army'})
     # ---- V4 queue: overlapping non-detachment parents of one unit (strict interior overlap)
     byc = collections.defaultdict(list)

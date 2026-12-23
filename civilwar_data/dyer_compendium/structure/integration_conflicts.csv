@@ -1,9 +1,81 @@
 conflict_id,kind,ref,detail,origin
+I03dbf10406,echelon_order,G300dacf0d7,brigade C22de1abfee under brigade C59c43a4998,army
 I0a54915282,echelon_order,G8a4d3ca930,division Ceaacd6f6e7 under division Cc3a1f85a41,army
 I0b803bb742,echelon_order,Gc659f518e9,brigade Cd343daffcd under brigade Cee7c152920,army
+I0c79d1fa41,echelon_order,G99fbd18f57,division Cc792b01026 under division C545768bf2a,army
+I130682a9f1,echelon_order,Ga26d565e49,division Cea1c7f50f5 under division C0017e6de52,army
 I13207c59dd,echelon_order,G8065af64df,division C721f642252 under division C1541c15067,army
+I1824acd090,echelon_order,Gc3d5bb89af,brigade Ca9e611085e under brigade C246eafd08c,army
+I1a4e436b69,echelon_order,Gf22fb5704f,division Cf7457c5b24 under division C61324e5c1b,army
+I2138a2e0fe,echelon_order,Gf4a3a2cb96,brigade C040f30db14 under brigade C246eafd08c,army
+I217ea395ec,echelon_order,Gc7715c9972,division C710343d33f under artillery_reserve C910b9d49f2,army
+I22ff18f880,echelon_order,Gbe3a3e0ff5,brigade Cb59d273a57 under brigade Cce9691eeae,army
+I23c2833360,echelon_order,G1806f10bc9,brigade C7c16659e51 under brigade Cd79577462e,army
+I27402f7479,echelon_order,Gadd6a6575f,army Cb433e577b4 under army C0cae004746,army
+I27aad97aa2,echelon_order,G3e5561cf75,division C3c7f398333 under division Cdf22146c32,army
+I29beee2d11,echelon_order,Gba52ae0412,division C254d5a1c8a under division Cdf22146c32,army
+I2b6e176fee,echelon_order,G7d964883c7,division C12f57ec1a1 under division C242e5746f5,army
+I2db3a897c1,echelon_order,G8ddb676dc7,brigade Cca411f3c66 under artillery_reserve Ccd51e1883b,army
 I2df75cb493,echelon_order,Gd3024ff7c8,cavalry_corps C12f54d8226 under corps C4ba6473d36,army
+I31297c1236,echelon_order,G384263ec5c,division C7c351c6c2a under division C91a898b763,army
+I35bd2dd644,echelon_order,Ge760e34aeb,division Cfdd0a24d22 under division Cdf22146c32,army
+I3627d25a64,echelon_order,Gc8bf4eb291,division C17fdfbc306 under division C0017e6de52,army
+I4678e4c85f,echelon_order,G610a9a1a09,brigade C25dc5c968f under brigade Cbcc381b1f8,army
 I4b1b8ec82f,echelon_order,G5f9db47100,brigade Cb1904daede under brigade Cee7c152920,army
+I4b7c5c8c66,echelon_order,G9f7b54f883,brigade C1cbc8df557 under brigade C37705c20ac,army
+I50b629dd4d,echelon_order,Ga545095432,division C9178bcbd9a under division Cdf22146c32,army
+I51cc1de420,echelon_order,G2f41de857b,brigade C0b13e74410 under artillery_reserve Cf539b79e21,army
+I529576d0ab,echelon_order,G1c11f8e73f,brigade C2b1321b6fd under artillery_reserve Cf539b79e21,army
+I56680c0783,echelon_order,Ga996afbd5a,brigade C68f17bab85 under brigade Cbcc381b1f8,army
+I6299ec3a1d,echelon_order,Gb14311959a,brigade C191b694ff0 under artillery_reserve Ccd51e1883b,army
 I6548621b3c,echelon_order,Gf88ceb38d5,brigade C4299ee41e3 under brigade Ce5ab4d3578,army
+I6778752fb3,echelon_order,Gac9b286d52,brigade C36ab8beac8 under artillery_reserve Cf539b79e21,army
+I6b8e5ba3a9,echelon_order,G1184fbaed2,division C1ef320d4c8 under division Cdf22146c32,army
+I6d1d4ed8a5,echelon_order,G57a815b236,brigade Cfa82ed270c under brigade C37705c20ac,army
+I7b4a0dafe1,echelon_order,G46b0717d44,brigade Cc969653108 under brigade Cd79577462e,army
+I7c12de3a3b,echelon_order,Gfad17edd5c,brigade C22f99d482e under artillery_reserve Ccd51e1883b,army
+I7e0a00bc5f,echelon_order,G96d6287530,brigade C7091261a51 under brigade Cce9691eeae,army
+I814023ed66,echelon_order,Gedae215756,brigade C5354cc0f2f under brigade C6a86de9d98,army
+I899387334e,echelon_order,Gc2125223d6,brigade C9532c04aba under artillery_reserve Ccd51e1883b,army
+I8ce37ff6cd,echelon_order,Gcb736dc21b,division C168635e2f0 under division C545768bf2a,army
+I913a76b60f,echelon_order,G02468936e7,brigade C390c5235f5 under artillery_reserve Ccd51e1883b,army
+I952fb7db03,echelon_order,Gfc86531061,division C0bc777188d under division C545768bf2a,army
+I95e581592b,echelon_order,G7a0d86ffab,brigade C3ba50ea608 under artillery_reserve Ccd51e1883b,army
+I96f2f8cec6,echelon_order,G006f79ce43,brigade Cea91f4e23b under artillery_reserve Cf539b79e21,army
+I96f8260ed7,echelon_order,Gdb62c4d450,division Cf8a7a14823 under division Cfb3d4a6670,army
+I99281c8299,echelon_order,G35e6ccb32e,division Cc862f4ace4 under division C91a898b763,army
+I9ebcaea744,echelon_order,Gd5dbbc1d72,brigade Ca7c673e458 under brigade C59c43a4998,army
+I9ee4a98601,echelon_order,G76b70370c9,brigade C66f2d800d2 under artillery_reserve Ccd51e1883b,army
 Ia46e472bdb,echelon_order,G6c2e751721,brigade Caa6ab124ea under brigade C37705c20ac,army
+Ia5f9fac5e6,echelon_order,Gfb864d9cf3,division Cf5f3830d5f under artillery_reserve C910b9d49f2,army
 Ia8e3ec4f9b,echelon_order,Gedb0ac952c,battery Ncebd17ace0 under company N99d3b1282f,csa
+Iaaf2607b7f,echelon_order,Gff972f7dc9,brigade C6d43f452b1 under brigade Cce9691eeae,army
+Iab3a4be26f,echelon_order,G271d143d4a,division C8455b1d0de under division C2b70019c30,army
+Ib39453e1fc,echelon_order,G0c882b33ca,brigade C7cfde43b6b under brigade Ce9d8e15474,army
+Ic51ca7dc01,echelon_order,G492456300b,division Cc0f5401523 under division C545768bf2a,army
+Icb61b3ad04,echelon_order,G28f89e2e39,brigade C0131856542 under artillery_reserve Cf539b79e21,army
+Ice53d4b08c,echelon_order,G15a01a2b97,division Cd4b6353560 under division Cfb3d4a6670,army
+Ice6ae3b0ee,echelon_order,Gdb1cc0cf21,brigade C885624d86e under brigade C634d147c70,army
+Id19bc704c2,echelon_order,G7a8de2e634,division C63398371b2 under division Cfb3d4a6670,army
+Id65fb002a0,echelon_order,Gdd8fc7d500,brigade C5d5410ee0d under brigade Ce9d8e15474,army
+Id6a44a9f34,echelon_order,G7b240b2cb8,division Cbc7a35a138 under division C0017e6de52,army
+Id765f5906f,echelon_order,Gcbad1c0af0,brigade Cf909a10289 under brigade Cce9691eeae,army
+Ie15f09b62a,echelon_order,G294364aacd,division Ca60d59ce94 under division C242e5746f5,army
+Ie21a3cc2a6,echelon_order,G5a56cf37dd,brigade C8e0b70d51f under brigade Cce9691eeae,army
+Ie5cc5dce71,echelon_order,Ge88f46dcd0,brigade C9e2f74c9b6 under brigade C246eafd08c,army
+Ie7400b8aac,echelon_order,G19d61aa7ec,brigade C12369c3ab3 under brigade Cce9691eeae,army
+If429796225,echelon_order,Gf4f7e88fb3,brigade C4c3030c5d4 under brigade Cbcc381b1f8,army
+Ifee2420b42,echelon_order,G7b34b6af49,brigade C4309916359 under artillery_reserve Ccd51e1883b,army
+I07ac30a487,override_dangling,C81c0e08383>C7931db57b6,unknown node,curated
+I11fe254eb4,override_dangling,Cc336ac3ad8>C0cae004746,unknown node,curated
+I21fd9c6978,override_dangling,Cf5df6e9ff2>C322433f3d9,unknown node,curated
+I4f4254935b,override_dangling,C709d7f3f59>C322433f3d9,unknown node,curated
+I549d4bbc21,override_dangling,C556195014e>Cc336ac3ad8,unknown node,curated
+I8a644d437d,override_dangling,C27727048a6>Cc336ac3ad8,unknown node,curated
+I9ace06d6ab,override_dangling,C0621f39b5e>C97515db624,unknown node,curated
+Ia9ec9ecc84,override_dangling,C322433f3d9>Cc336ac3ad8,unknown node,curated
+Ib51bb39ca9,override_dangling,Cf0c505286d>Cc336ac3ad8,unknown node,curated
+Ic501850b68,override_dangling,C484663e90c>Cac713c3336,unknown node,curated
+Ica1e082001,override_dangling,C197e811009>Cd598155505,unknown node,curated
+If5bfdc12cd,override_dangling,C95b2d42d5a>C322433f3d9,unknown node,curated
+Ife4fc87dd2,override_dangling,C572d04378f>C1c4962883e,unknown node,curated

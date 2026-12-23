@@ -5,7 +5,8 @@ Reads  master/csv/{commands,command_troops,command_commanders}.csv  (read-only)
 Writes work/structure/army_org_node.csv, army_org_node_name.csv, army_org_edge.csv,
        army_conflicts.csv, army_validation.json
        work/curation/structure/org_node_merge.csv (seed: duplicate command rows)
-       work/curation/structure/org_edge_override.csv (empty template, if absent)
+       work/curation/structure/org_edge_override.csv (empty template, if absent; rows are
+       applied as curated edges: action add/drop/clip, basis curated_override)
 
 Design notes
 - node_id = legacy id (command_id 'C…' / unit_id 'U…'); one versioned org_node per
@@ -706,8 +707,43 @@ def main():
                               confidence=0.9, detachment=t['detachment'], match='command_troops',
                               raw=t['unit_raw'], sources=t['sources'], superseded_by=''))
 
+    # ---------------- curated overrides (curation/structure/org_edge_override.csv)
+    # action add: new command edge (basis curated_override); drop: remove every edge child->parent;
+    # clip: set valid_from/valid_to of existing child->parent edges.  Idempotent; unknown ids skipped.
+    ovp = os.path.join(CUR, 'org_edge_override.csv')
+    n_ov = collections.Counter()
+    if os.path.exists(ovp):
+        for o in rd(ovp):
+            c, p, act = o.get('child', '').strip(), o.get('parent', '').strip(), (o.get('action') or 'add').strip()
+            if not c or not p:
+                continue
+            if act == 'drop':
+                before = len(edge_rows)
+                edge_rows[:] = [e for e in edge_rows if not (e['child_id'] == c and e['parent_id'] == p)]
+                n_ov['drop'] += before - len(edge_rows)
+            elif act == 'clip':
+                for e in edge_rows:
+                    if e['child_id'] == c and e['parent_id'] == p:
+                        e['valid_from'], e['valid_to'] = o.get('from', ''), o.get('to', '')
+                        n_ov['clip'] += 1
+            elif act == 'add':
+                if c not in byid or p not in byid or c == p:
+                    n_ov['add_skipped'] += 1
+                    continue
+                if any(e['child_id'] == c and e['parent_id'] == p for e in edge_rows):
+                    n_ov['add_dup'] += 1
+                    continue
+                f, t = o.get('from', ''), o.get('to', '')
+                edge_rows.append(dict(edge_id=eid('override', c, p, f, t), child_id=c, parent_id=p,
+                                      valid_from=f, valid_to=t, precision=prec(f) or prec(t),
+                                      basis='curated_override', confidence=0.95, detachment='',
+                                      match='org_edge_override', raw='', sources=o.get('source_page', ''),
+                                      superseded_by=''))
+                n_ov['add'] += 1
+
     # ---------------- validation
     val = {}
+    val['edge_overrides'] = dict(sorted(n_ov.items()))
     cmd_edges = [e for e in edge_rows if e['basis'] == 'part1_header']
     par = {e['child_id']: e['parent_id'] for e in cmd_edges}
     cyc = 0

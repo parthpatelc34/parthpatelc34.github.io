@@ -8,8 +8,8 @@
   },
   "V11_participation_echelon_coverage": {
    "coverage_pct_combined_edges": 93.0,
-   "echelon_at_event_filled_pct": 63.67,
-   "rows": 71630,
+   "echelon_at_event_filled_pct": 63.71,
+   "rows": 71642,
    "status": "PASS"
   },
   "V12_unit_losses_le_event_total": {
@@ -27,7 +27,7 @@
    "bad": 0,
    "status": "PASS",
    "status_counts": {
-    "ambiguous": 5,
+    "ambiguous": 4,
     "raw": 527,
     "resolved": 508
    }
@@ -38,20 +38,20 @@
    "status": "PASS"
   },
   "V2_echelon_order": {
-   "edges_dropped_to_queue": 8,
+   "edges_dropped_to_queue": 67,
    "status": "PASS",
-   "unchecked_edges": 5260,
+   "unchecked_edges": 5446,
    "violations": 0
   },
   "V3_edge_in_node_validity": {
-   "checked": 36102,
-   "rate": 0.0235,
+   "checked": 36548,
+   "rate": 0.0234,
    "status": "WARN",
-   "violations": 850
+   "violations": 857
   },
   "V4_single_parent_per_month": {
-   "child_months_with_multiple_parents": 3175,
-   "of_which_child_in_conflict_queue": 2850,
+   "child_months_with_multiple_parents": 3164,
+   "of_which_child_in_conflict_queue": 2847,
    "status": "WARN"
   },
   "V5_unit_parent_coverage": {
@@ -61,23 +61,23 @@
    "unit_months": 29850
   },
   "V6_single_commander": {
-   "day_overlaps": 71,
+   "day_overlaps": 31,
    "note": "overlaps >7d are queued in commanders_conflicts.csv / csa_conflicts.csv",
-   "overlaps_gt_7d": 53,
+   "overlaps_gt_7d": 14,
    "status": "WARN"
   },
   "V7_tenure_in_node_validity": {
-   "checked": 6237,
+   "checked": 6236,
    "status": "WARN",
-   "violations": 297
+   "violations": 295
   },
   "V8_lineage_timing": {
-   "checked_redesignations": 1153,
+   "checked_redesignations": 1202,
    "status": "WARN",
-   "violations": 227
+   "violations": 244
   },
   "V9_event_tree": {
-   "checked": 3521,
+   "checked": 3473,
    "cycles": 0,
    "dangling": 0,
    "date_containment_violations_high_conf": 0,
@@ -90,35 +90,36 @@
   }
  },
  "conflict_queues": {
-  "army_conflicts.csv": 742,
-  "attach_conflicts.csv": 905,
-  "commanders_conflicts.csv": 1126,
-  "csa_conflicts.csv": 93,
-  "events_conflicts.csv": 186,
-  "integration_conflicts.csv": 8,
-  "lineage_conflicts.csv": 5492,
+  "army_conflicts.csv": 737,
+  "attach_conflicts.csv": 907,
+  "commanders_conflicts.csv": 1057,
+  "csa_conflicts.csv": 92,
+  "events_conflicts.csv": 199,
+  "integration_conflicts.csv": 80,
+  "lineage_conflicts.csv": 4096,
   "navy_conflicts.csv": 153,
-  "org_edge_conflict.csv": 2841
+  "org_edge_conflict.csv": 2837
  },
  "hard_failures": [],
  "integration_conflicts": {
-  "echelon_order": 8
+  "echelon_order": 67,
+  "override_dangling": 13
  },
  "table_rows": {
-  "army_conflicts.csv": 742,
-  "army_org_edge.csv": 18062,
-  "army_org_node.csv": 6445,
-  "army_org_node_name.csv": 4087,
-  "attach_conflicts.csv": 905,
-  "attach_org_edge.csv": 806,
+  "army_conflicts.csv": 737,
+  "army_org_edge.csv": 18601,
+  "army_org_node.csv": 6435,
+  "army_org_node_name.csv": 4077,
+  "attach_conflicts.csv": 907,
+  "attach_org_edge.csv": 807,
   "attach_resolved.csv": 40208,
   "attach_unparsed_corps.csv": 252,
-  "command_assignment.csv": 8670,
-  "command_assignment_all.csv": 8893,
-  "commanders_conflicts.csv": 1126,
+  "command_assignment.csv": 8662,
+  "command_assignment_all.csv": 8885,
+  "commanders_conflicts.csv": 1057,
   "commanders_validation.csv": 7,
   "csa_command_assignment.csv": 223,
-  "csa_conflicts.csv": 93,
+  "csa_conflicts.csv": 92,
   "csa_event_participation.csv": 95,
   "csa_org_edge.csv": 235,
   "csa_org_node.csv": 293,
@@ -127,35 +128,35 @@
   "csa_person_alias.csv": 1693,
   "csa_spotcheck.csv": 20,
   "csa_validation.csv": 11,
-  "event.csv": 14102,
-  "event_casualties.csv": 2038,
-  "event_casualty_rollup.csv": 2202,
-  "event_part_of.csv": 6316,
-  "event_participation.csv": 71638,
-  "event_participation_all.csv": 71733,
-  "events_conflicts.csv": 186,
+  "event.csv": 13927,
+  "event_casualties.csv": 2031,
+  "event_casualty_rollup.csv": 2195,
+  "event_part_of.csv": 6267,
+  "event_participation.csv": 71650,
+  "event_participation_all.csv": 71745,
+  "events_conflicts.csv": 199,
   "events_validation.csv": 6,
-  "integration_conflicts.csv": 8,
-  "lineage_conflicts.csv": 5492,
+  "integration_conflicts.csv": 80,
+  "lineage_conflicts.csv": 4096,
   "lineage_formerly.csv": 36,
   "lineage_troop_lines.csv": 14691,
   "naval_org.csv": 15,
   "naval_participation.csv": 497,
   "navy_conflicts.csv": 153,
-  "opposing_ref.csv": 1040,
-  "org_edge.csv": 19095,
-  "org_edge_conflict.csv": 2841,
-  "org_lineage.csv": 5119,
-  "org_node.csv": 8330,
-  "org_node_name.csv": 4822,
+  "opposing_ref.csv": 1039,
+  "org_edge.csv": 19576,
+  "org_edge_conflict.csv": 2837,
+  "org_lineage.csv": 5458,
+  "org_node.csv": 8320,
+  "org_node_name.csv": 4812,
   "org_node_name_formerly.csv": 17,
-  "person.csv": 2236,
-  "person_alias.csv": 6937,
-  "person_alias_all.csv": 8630,
-  "person_all.csv": 2701,
+  "person.csv": 2225,
+  "person_alias.csv": 6936,
+  "person_alias_all.csv": 8629,
+  "person_all.csv": 2690,
   "person_unit_rank.csv": 589,
   "rank_held.csv": 2218,
-  "succession.csv": 6060,
+  "succession.csv": 6059,
   "vessel.csv": 402,
   "vessel_assignment.csv": 4,
   "vessel_command.csv": 32,

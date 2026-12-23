@@ -1,5 +1,5 @@
 check,result,detail
-V14 opposing_ref resolved or explicitly raw,PASS,"1040 refs: {'raw': 527, 'resolved': 508, 'ambiguous': 5}; bad=0"
+V14 opposing_ref resolved or explicitly raw,PASS,"1039 refs: {'raw': 527, 'resolved': 508, 'ambiguous': 4}; bad=0"
 V1 org_edge acyclic,PASS,"235 edges, cycles=0"
 V2 child echelon below parent,FAIL,violations=2 (queued in csa_conflicts)
 V3 edge inside node validity,PASS,violations=0
