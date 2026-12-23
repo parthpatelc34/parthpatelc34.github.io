@@ -1058,3 +1058,13 @@ f1e55e79b400-2,location_ids,L3f98c39835;L3f98c39835,"sibling of f1e55e79b400: wr
 aaa821abfbcb-2,location_ids,L3f98c39835;L3f98c39835,"sibling of aaa821abfbcb: wrong-state place link: Hurricane Creek AR->MS (L3f98c39835, same-name; neighbours 369/369 mi from old) [DYER3:p472]"
 aaa821abfbcb-3,location_ids,L3f98c39835;L3f98c39835,"sibling of aaa821abfbcb: wrong-state place link: Hurricane Creek AR->MS (L3f98c39835, same-name; neighbours 369/369 mi from old) [DYER3:p472]"
 3a32bb507f85-2,location_ids,L8a701d7c58,sibling of 3a32bb507f85: Harrison's Landing (James River) is Virginia: Le3ab05795f AR -> L8a701d7c58 VA [DYER3:p1578]
+7ae686ea3eb1,location_ids,Lec7c476870,spot 104: DYER3 p231 names only Iuka
+a884f758e7c6,location_ids,L09059a4375;Lc14a32a38b,"spot 208: DYER3 p796 ""March to Washington, D.C., via Richmond, Va."""
+825b84d4f5e2,location_ids,L7ca03ef7ae;L29dadfaa23,"spot 130: ""against Hood in North Georgia and North Alabama"": drop the mis-split places"
+4478f3bfbd33,location_ids,La5000795dc,"spot 146: DYER3 p265 ""Chickamauga (Ga.) Campaign"""
+b40c0fbc58bd,location_ids,L58a4f71ee0,"spot 187: DYER3 p1143 ""Expedition from New Berne, N. C., to Tarborg [Tarboro]"""
+9ebd69235f68,location_ids,L49db51da24;L5f510c8b87;L045934c802;L3b657380f2,"spot 53: all four places are Ky.; drop Lexington, Mo."
+a37872d6bd26,location_ids,L2d7e2fda6b,"spot 181: ""Occupation of Middle Tennessee till August 16"" names only Middle Tennessee"
+b3029d82e735,event_id,,"spot 225: 1st NY Cav ""Lexington June 13"" (DYER3 p1050) is not the June 11 Lexington action, which does not list the regiment"
+d0b360680858,date_start,1861-12-17,"spot 239: the Dec. 17-20, 1861 operations (Part II lists PENNSYLVANIA--29th Infantry); the printed date is lost in an OCR gap"
+d0b360680858,date_end,1861-12-20,spot 239: see date_start

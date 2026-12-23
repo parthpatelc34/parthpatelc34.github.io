@@ -3037,3 +3037,23 @@ Ecb99cfdbdc,state,KY,state from surrounding service rows of linking regiments
 Ef806f79f15,state,VA,state from surrounding service rows of linking regiments
 E220fff46c1,state,VA,state from surrounding service rows of linking regiments
 E9f0558f1cf,state,WV,state from surrounding service rows of linking regiments
+E5e15e34b74,name,"Engagement at Faquier White Sulphur Springs, Va.","spot 169: DYER2 p965 ""Aug. 24 Engagement, Faquier White Sulphur Springs"""
+E29d348537d,name,"Action at Faquier White Sulphur Springs, Va.","spot 169: restored Aug. 23-24 Action (DYER2 p965 ""Action, Faquier White Sulphur Spring, Warrenton Springs"")"
+E29d348537d,event_class,combat,spot 169: restored event
+E29d348537d,campaign_id,pope-1862,"spot 169: restored event, same campaign as the Aug. 24 engagement"
+Ed1054da7cc,date_start,1865-02-01,"spot 217: Part III-only event built from unit records dated Feb. 1-5, 2-5, 3-5, 3-6; range widened to cover them all"
+Ed1054da7cc,date_end,1865-02-06,spot 217: see date_start
+E939661db64,state,MD,"spot 10: DYER3 p1075 Emmettsburg July 18, 1863 (pursuit after Gettysburg); Emmitsburg is in Md."
+E939661db64,name,"Emmettsburg, Md.",spot 10: state corrected to Md.
+E405bd8c432,event_type,action,"spot 115: DYER2 p749 ""Feb. 22 Action, North East Ferry"""
+E405bd8c432,name,"Action at North East Ferry, N.C.",spot 115: DYER2 p749 calls it an Action
+E0762b77d2d,name,"Combat at Buzzard's Roost Gap, Ga.","spot 52: restored Oct. 13-14 Combat (DYER2 p491), carries the 5/36/60/101 loss"
+E0762b77d2d,event_type,action,"spot 52: Combat -> action, as the May 1864 Combat of Buzzard's Roost Gap"
+E0762b77d2d,event_class,combat,spot 52: restored event
+E0762b77d2d,campaign_id,hood-ops-1864,spot 52: same campaign as the Block House skirmish
+E0537e37689,name,"Battle of Bristoe Station, Va.","spot 238: DYER2 p999 ""Oct. 14 Battle of Bristoe Station"""
+E0537e37689,event_type,battle,spot 238: DYER2 p999 calls it a Battle
+Ee272ceb8e3,union_units_raw,,"spot 15: ""Confederate Reports."" (DYER2 p561) is a source note, not a union unit"
+E4c02b0124c,event_type,action,"spot 207: DYER2 p870 ""Nov. 11-13 Actions, Bull's Gap"""
+E4c02b0124c,name,"Actions at Bull's Gap and Morristown, Tenn.",spot 207: DYER2 p870 calls them Actions
+E7efb3f8fd2,name,"Expedition from Helena, Ark., to Friar's Point, Miss.","spot 215: DYER2 p416 ""Exp. from Helena to Friar's Point, Miss."""

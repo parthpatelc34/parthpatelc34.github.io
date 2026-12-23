@@ -1988,8 +1988,8 @@ E8bd682b492,Ea1d547f5a7,"same event as 'Skirmish at Slatersville, Va.' (1862-05-
 E23e3ce6a64,Ea1d547f5a7,"same event as 'Skirmish at Slatersville, Va.' (1862-05-09)"
 E6e66aa1bcf,Ea1d547f5a7,"same event as 'Skirmish at Slatersville, Va.' (1862-05-09)"
 E317b7074fe,Ea1d547f5a7,"same event as 'Skirmish at Slatersville, Va.' (1862-05-09)"
-E82a1edd083,E5e15e34b74,"same event as 'Engagement Sulphur Springs, Va.' (1862-08-24)"
-E29d348537d,E5e15e34b74,"same event as 'Engagement Sulphur Springs, Va.' (1862-08-24)"
+E82a1edd083,E29d348537d,"spot 169: ""Skirmishes, Faquier White Sulphur Springs, Aug. 23-24"" (DYER2 p899) is the Aug. 23-24 action, not the Aug. 24 engagement"
+E29d348537d,E29d348537d,spot 169: un-merge; the Aug. 23-24 Action at Faquier White Sulphur Spring/Warrenton Springs (DYER2 p965) is a separate entry from the Aug. 24 Engagement
 E7fe42c155e,E5e15e34b74,"same event as 'Engagement Sulphur Springs, Va.' (1862-08-24)"
 E0d781a2f01,E764f9340ba,"same event as 'Skirmish Warrenton Springs, Va.' (1862-08-25)"
 E0974313403,E82071dd458,"same event as 'Skirmish, Sulphur Springs, Va.' (1862-08-26)"
@@ -4054,7 +4054,7 @@ E26a86eb7d3,E629f566e51,"same event: 'Action, Varnell Station, Ga.' = 'Varnell's
 Efa939187db,Ebfe89ee09a,"same event: 'Demonstration on Resaca, Ga.' = 'Demonstration Resaca, Ga.'"
 E6c00b83f70,Efa085171cf,"same event: 'Demonstration on Rocky Faced Ridge and Dalton, Ga.' = 'Rocky Faced Ridge, Ga.'"
 E670405e222,Efa085171cf,"same event: 'Demonstrations on Rocky Faced Ridge and Dalton, Ga.' = 'Rocky Faced Ridge, Ga.'"
-E0762b77d2d,Ed601776869,"same event: 'Skirmish at Buzzard's Roost Gap, Ga.' = 'Skirmish of Buzzard's Roost Block House, Ga.'"
+E0762b77d2d,E0762b77d2d,spot 52: un-merge; Oct. 13-14 Combat at Buzzard's Roost Gap (with the loss) and Oct. 13 Skirmish at Buzzard's Roost Block House are separate DYER2 p491 entries
 E320479d812,E93a2bca3dc,"same event: 'Skirmish at Des Allemands Bayou, La.' = 'Skirmish at Bayou Des Allemands, La.'"
 E0b31efbac3,E4383422d25,"same event: 'Skirmish at Des Allemands Bayou, La.' = 'Skirmish at Bayou Des Allemands, La.'"
 E479d595392,Ed61a8ae87a,"same event: 'Skirmish at Lake Provident, La.' = 'Skirmish at Lake Providence, La.'"
@@ -8767,3 +8767,4 @@ E1a8bb0fcf7,E8ac2819061,"wrong state: Griffinsburg is in Culpeper Co., Va.; same
 Edeb87ac22c,E2af0ddacbf,wrong state (AR): Harrison's Landing is in Virginia; same reconnaissance 1862-07-11 (DYER3:p1578)
 Ecd772ef058,E49a7db93fa,"same battle: 'Battle of Bull Run, Va.' Aug 30 day row merged into the Part II Aug 29-30 entry"
 Ecc26eb5c20,E829ac2bae6,"same event: relief of Washington N.C. expedition from New Berne, Apr 7 1863 (split out of Gloucester expedition in round 7) = Part II Expedition from Newberne, N.C."
+Ec94d8a22f9,E23dba41729,"spot 239: 29th Pa. ""Operations about Dams 4 and 5 24-April 27"" (DYER3 p1655) has an OCR gap; it is the Dec. 17-20, 1861 operations, whose Part II entry lists PENNSYLVANIA--29th Infantry"

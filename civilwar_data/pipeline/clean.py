@@ -75,6 +75,8 @@ Order of operations
     - units.losses all-null JSON -> ''. statistics: one table name for the 50-killed list; exact duplicate rows dropped.
     - campaign_events with basis 'hint' whose event state is outside the campaign's states are removed (VA/WV and
       MD/VA/PA borders allowed), as classify.py now also does.
+ Round 8: event_fixes field union_units_raw; participant_fixes.csv (event_id,unit_id,field,value: drop / event_id) and
+ attachment_fixes.csv (unit_id,command_path_raw,date_from,date_to,field,value: drop / any column), applied last (R8).
  Round 4 (see PIPELINE.md 5d): event_fixes field 'locations'; vessel_merges.csv, opp_merges.csv, naval_fixes.csv (B5);
     canonical state suffix per state + state token anywhere in stateless names (C4); 'X Fort' -> 'Fort X', Reconnoissance/Sumpter
     (D1, before the D2 merge); DYER2-only and troop-list service rows fold into the DYER3 row whatever the detachment (D3a);
@@ -482,7 +484,7 @@ for r in CR('event_fixes') or []:
         CUR_LOCS[eid] = ';'.join(dict.fromkeys(ls))
         if e['locations'] != CUR_LOCS[eid]: e['locations'] = CUR_LOCS[eid]; log('B.event_fix.locations')
         continue
-    if f not in ('name', 'event_type', 'event_class', 'state', 'date_start', 'date_end'):
+    if f not in ('name', 'event_type', 'event_class', 'state', 'date_start', 'date_end', 'union_units_raw'):   # round 8: union_units_raw
         log('B.event_fix.bad_field'); continue
     if f == 'name': CURATED_NAME.add(eid)
     if f == 'event_type': CURATED_TYPE.add(eid)
@@ -2225,6 +2227,54 @@ for r in ce:
         if EV[r['event_id']].get('event_class') == 'combat': cmb[r['campaign_id']] += 1
 for c in T['campaigns']:
     c['n_events'] = str(cnt[c['campaign_id']]); c['n_combat'] = str(cmb[c['campaign_id']])
+
+# ---- R8 (round 8) row-level curation of links with no row id, applied last so every merge/dedupe has happened ----
+# participant_fixes.csv  event_id,unit_id,field,value,reason   field: drop (=1, removes the link) or event_id (moves it; a link that
+#   already exists at the target just absorbs basis/sources). Event ids are followed through merges, unit ids through unit merges.
+# attachment_fixes.csv   unit_id,command_path_raw,date_from,date_to,field,value,reason   key = the row's final values;
+#   field: drop (=1) or any unit_attachments column but unit_id/sources/chunk. A fix whose row already carries the value
+#   (a re-run on cleaned output, where the key column itself was changed) is logged as already applied.
+for fx in CR('participant_fixes') or []:
+    eid, uid_ = eres((fx.get('event_id') or '').strip(), persist=False), umap.get((fx.get('unit_id') or '').strip(), (fx.get('unit_id') or '').strip())
+    f, v = (fx.get('field') or '').strip(), (fx.get('value') or '').strip()
+    rs = [p for p in T['event_participants'] if p['event_id'] == eid and p['unit_id'] == uid_]
+    if f not in ('drop', 'event_id'): log('R8.participant_fix.bad_field'); continue
+    if not rs:
+        log('R8.participant_fix.already_applied_or_missing'); sample('R8.participant_fix.missing', [eid, uid_]); continue
+    if f == 'drop':
+        if v in ('1', 'true', 'True', 'yes'):
+            T['event_participants'] = [p for p in T['event_participants'] if not (p['event_id'] == eid and p['unit_id'] == uid_)]
+            log('R8.participant_fix.drop')
+        continue
+    y = eres(v, persist=False)
+    if y not in EV: log('R8.participant_fix.bad_value'); sample('R8.participant_fix.bad_value', [eid, uid_, v]); continue
+    tgt = [p for p in T['event_participants'] if p['event_id'] == y and p['unit_id'] == uid_]
+    if tgt:
+        for p in rs: tgt[0]['basis'] = ujoin(tgt[0]['basis'], p['basis']); tgt[0]['sources'] = srcjoin(tgt[0]['sources'], p['sources'])
+        T['event_participants'] = [p for p in T['event_participants'] if not (p['event_id'] == eid and p['unit_id'] == uid_)]
+    else:
+        for p in rs: p['event_id'] = y
+    log('R8.participant_fix.event_id')
+UA_FIX_COLS = [c for c in (HEAD.get('unit_attachments') or []) if c not in ('unit_id', 'sources', 'chunk')]
+for fx in CR('attachment_fixes') or []:
+    k = {c: (fx.get(c) or '').strip() for c in ('unit_id', 'command_path_raw', 'date_from', 'date_to')}
+    k['unit_id'] = umap.get(k['unit_id'], k['unit_id'])
+    f, v = (fx.get('field') or '').strip(), (fx.get('value') or '').strip()
+    if f != 'drop' and f not in UA_FIX_COLS: log('R8.attachment_fix.bad_field'); continue
+    rs = [r for r in T['unit_attachments'] if all(r.get(c, '') == x for c, x in k.items())]
+    if not rs:
+        k2 = dict(k, **({f: v} if f in k else {}))
+        done = f != 'drop' and any(all(r.get(c, '') == x for c, x in k2.items()) and r.get(f, '') == v for r in T['unit_attachments'])
+        log('R8.attachment_fix.already_applied' if done else 'R8.attachment_fix.skipped_missing')
+        if not done: sample('R8.attachment_fix.missing', list(k.values()))
+        continue
+    if f == 'drop':
+        if v in ('1', 'true', 'True', 'yes'):
+            gone_ = {id(r) for r in rs}; T['unit_attachments'] = [r for r in T['unit_attachments'] if id(r) not in gone_]
+            log('R8.attachment_fix.drop', len(rs))
+        continue
+    for r in rs:
+        if r.get(f, '') != v: r[f] = v; log(f'R8.attachment_fix.{f}')
 
 ids = {'event': set(EV), 'dropped': set(DROP), 'unit': {u['unit_id'] for u in T['units']}, 'location': {l['location_id'] for l in T['locations']},
        'person': {p['person_id'] for p in T['persons']}, 'command': {c['command_id'] for c in T['commands']},
