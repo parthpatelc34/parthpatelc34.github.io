@@ -1,8 +1,8 @@
 check,result,detail
 V6,WARN,28 day-precise commanding overlaps >1 day; 12 of them over 7d sent to conflicts; rest are 2-7 day handover overlaps
-V7,WARN,"4412 inside, 191 outside (queued), 4057 not checkable (undated or node has no validity)"
+V7,WARN,"4412 inside, 191 outside (queued), 4056 not checkable (undated or node has no validity)"
 FK node,PASS,0 assignments with unknown node_id
 FK person,PASS,0 assignments with unknown person_id
-assign_id unique,PASS,8660 ids
-dedupe,INFO,"9583 source rows (817 unresolved, queued) -> 8660 assignments; 964 duplicated pairs before, 894 pairs still multi-tenure (non-touching intervals or rank change)"
+assign_id unique,PASS,8659 ids
+dedupe,INFO,"9582 source rows (817 unresolved, queued) -> 8659 assignments; 964 duplicated pairs before, 894 pairs still multi-tenure (non-touching intervals or rank change)"
 surname-only merges,PASS,0 merges applied

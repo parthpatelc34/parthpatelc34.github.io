@@ -1232,8 +1232,8 @@ T815670b907,U083d09781a,1862-04,1862-06,,King's Division,1st Brigade,,regimental
 T65f759b747,U083d09781a,1862-06,1862-09,III Corps,1st Division,1st Brigade,Pope's Army of Virginia,regimental_history,,DYER3:p1177,resolved,brigade,C6d749b6357,C0033aa700f,C644cfe5fc8,0.85,,confirms
 T656266496d,U083d09781a,1862-06,1862-09,III Corps,1st Division,1st Brigade,Army of Virginia,regimental_index,,DYER1:p466;DYER1:p465,resolved,brigade,C6d749b6357,C0033aa700f,C644cfe5fc8,0.85,,confirms
 T25e214c61c,U083d09781a,1862-06,1862-09,"III Corps, Army of Virginia",1st Division,1st Brigade,Army of Virginia,troop_table,,DYER1:p947,resolved,brigade,C6d749b6357,C0033aa700f,C644cfe5fc8,0.85,,confirms
-T8ace032c2f,U083d09781a,1862-09,,I Corps,1st Division,1st Brigade,Army of the Potomac,troop_table,,DYER1:p723,resolved,brigade,C96481951c0,C63128b5637,Cf575512e3c,0.85,,new
-Tb4308e7a08,U083d09781a,1862-09,1863-05,I Corps,1st Division,1st Brigade,Army of the Potomac,regimental_history,,DYER3:p1177,resolved,brigade,C96481951c0,C63128b5637,Cf575512e3c,0.85,,confirms
+T7722f6e73a,U083d09781a,1862-09,1863-05,I Corps,1st Division,1st Brigade,Army of the Potomac,regimental_history,,DYER3:p1177,resolved,brigade,C96481951c0,C63128b5637,Cf575512e3c,0.85,,confirms
+T4ad15d2f96,U083d09781a,1862-09,1863-05,I Corps,1st Division,1st Brigade,Army of the Potomac,troop_table,,DYER1:p723,resolved,brigade,C96481951c0,C63128b5637,Cf575512e3c,0.85,,confirms
 Tcd9f209d46,U083d09781a,1862-09,1863-05,I Corps,1st Division,1st Brigade,Army of the Potomac,regimental_index,,DYER1:p466;DYER1:p465,resolved,brigade,C96481951c0,C63128b5637,Cf575512e3c,0.85,,confirms
 Tb7c7daf4dc,U086db60f39,1861-12,1862-03,,5th Division,,Army of the Ohio,regimental_history,,DYER3:p1380,not_corps_rooted,,,,,,,
 T4de1dfb78e,U086db60f39,1862-01,1862-03,,5th Division,,Army of the Ohio,regimental_index,,DYER1:p503,not_corps_rooted,,,,,,,
@@ -11067,9 +11067,9 @@ T934ddcdad3,U48b92726c5,1863-03,1863-05,XVI Corps,5th Division,3rd Brigade,,regi
 T6fad9aed0b,U48b92726c5,1863-03,1863-05,XVI Corps,I Cav. Div.,2nd Brigade,,regimental_index,1st and 2nd Battns.,DYER1:p496,path_unresolved,corps,C13040033fb,,,,C13040033fb,
 T98f50dd215,U48b92726c5,1863-03,1863-06,XVI Corps,2nd Division,Cavalry Brigade,Army of the Tennessee,troop_table,3d Bn,DYER1:p1457,resolved,brigade,Ced98e52a11,C13040033fb,Cffc4d6dad1,0.85,,detachment_skip
 Tb0ae30def5,U48b92726c5,1863-04,1863-08,XVI Corps,5th Division,4th Brigade,,regimental_history,1st and 2nd Battalions,DYER3:p1345,path_unresolved,corps,C13040033fb,,,,C13040033fb,
-Tb394f4a2bb,U48b92726c5,1863-05,1863-06,XVI Corps,5th Division,4th Brigade,,regimental_index,1st and 2nd Battns.,DYER1:p496,path_unresolved,corps,C13040033fb,,,,C13040033fb,
-T265dbaca5a,U48b92726c5,1863-05,1863-08,XVI Corps,,4th Brigade,Army of the Tennessee,troop_table,1 & 2 Battn.,DYER1:p1443,path_unresolved,corps,C13040033fb,,,,C13040033fb,
-Tf2b5db48b2,U48b92726c5,1863-05,1863-08,XVI Corps,1st Cavalry Division,3rd Brigade,,regimental_history,"3rd Battalion (Cos. ""E,"" ""H,"" ""I"" and ""K"")",DYER3:p1345,resolved,brigade,C8c72b18b1c,C13040033fb,C77d13be8fd,0.8,,detachment_skip
+Tf97c2d8ff0,U48b92726c5,1863-05,1863-08,XVI Corps,,4th Brigade,Army of the Tennessee,troop_table,1 & 2 Battn.,DYER1:p1443,path_unresolved,corps,C13040033fb,,,,C13040033fb,
+Tb963bfd4a7,U48b92726c5,1863-05,1863-08,XVI Corps,1st Cavalry Division,3rd Brigade,,regimental_history,"3rd Battalion (Cos. ""E,"" ""H,"" ""I"" and ""K"")",DYER3:p1345,resolved,brigade,C8c72b18b1c,C13040033fb,C77d13be8fd,0.8,,detachment_skip
+Tfe187cbdee,U48b92726c5,1863-05,1863-08,XVI Corps,5th Division,4th Brigade,,regimental_index,1st and 2nd Battns.,DYER1:p496,path_unresolved,corps,C13040033fb,,,,C13040033fb,
 Tb4f239951a,U48b92726c5,1863-06,1863-08,XVI Corps,1st Cavalry Division,3rd Brigade,,regimental_index,3rd Battn.,DYER1:p496,resolved,brigade,C8c72b18b1c,C13040033fb,C77d13be8fd,0.85,,detachment_skip
 T7e7c677ca2,U48b92726c5,1863-07,1863-08,XVI Corps,1st Cavalry Division,3rd Brigade,Army of the Tennessee,troop_table,3d Battn,DYER1:p1466,resolved,brigade,C8c72b18b1c,C13040033fb,C77d13be8fd,0.85,,detachment_skip
 T5699fa39c1,U48b92726c5,1863-08,1863-10,XVI Corps,1st Cavalry Division,1st Brigade,Army of the Tennessee,troop_table,3d B'n,DYER1:p1465,resolved,brigade,C66664fe47c,C13040033fb,C77d13be8fd,0.85,,detachment_skip
@@ -38757,7 +38757,7 @@ Tcb72d5a9c9,Uf668afd16c,1864-05,1865-10,,,,,regimental_history,,DYER3:p1772,not_
 Te157ea9faf,Uf6a4341e25,1862-04,1862-06,,,,,regimental_index,,DYER1:p370,not_corps_rooted,,,,,,,
 Td6ca620c3e,Uf6a4341e25,1862-04,1862-06,,,,,troop_table,,DYER1:p861,not_corps_rooted,,,,,,,
 Ta07a04095e,Uf6a4341e25,1862-06,1862-09,II Corps,2nd Division,,Army of Virginia,regimental_history;regimental_index,,DYER1:p370;DYER3:p630,resolved,division,Cf91c621dc0,Cb40e5f5bf9,Cf91c621dc0,0.85,,disagrees_part1
-Td70ec47843,Uf6a4341e25,1862-06,1862-09,"II Corps, Army of Virginia",,,Army of Virginia,troop_table,,DYER1:p945,resolved,corps,Cb40e5f5bf9,Cb40e5f5bf9,,0.85,,confirms_ancestor
+Td70ec47843,Uf6a4341e25,1862-06,1862-09,"II Corps, Army of Virginia",2nd Division,,Army of Virginia,troop_table,,DYER1:p945,resolved,division,Cf91c621dc0,Cb40e5f5bf9,Cf91c621dc0,0.85,,disagrees_part1
 Td70991f04a,Uf6a4341e25,1862-09,1862-10,XII Corps,2nd Division,,,regimental_index,,DYER1:p370,resolved,division,C4fa04ac8d8,Cb6d8f142a7,C4fa04ac8d8,0.85,,confirms_ancestor
 T89d7ab0b9c,Uf6a4341e25,1862-09,1862-12,XII Corps,2nd Division,,Army of the Potomac,troop_table,,DYER1:p844,resolved,division,C4fa04ac8d8,Cb6d8f142a7,C4fa04ac8d8,0.85,,confirms_ancestor
 T902a2c15da,Uf6a4341e25,1862-09,1863-05,III Corps,3rd Division,,Army of the Potomac,regimental_history,,DYER3:p630,resolved,division,C451aff361b,C4ba28821a7,C451aff361b,0.85,,disagrees_part1

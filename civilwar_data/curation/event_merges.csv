@@ -4015,7 +4015,6 @@ E1a92aad5e1,E5cdde18d25,same event: 'Expedition up Yazoo and operations about Fo
 Ed9964a23ff,E5cdde18d25,same event: 'Expedition to Fort Pemberton and Greenwood' = 'Operations against Fort Pemberton and Greenwood' (1863-03-10)
 Ec2cd545e39,E5cdde18d25,same event: 'Fort Pemberton near Greenwood' = 'Operations against Fort Pemberton and Greenwood' (1863-03-11)
 E7c8875a00d,E42afdb41f6,same event: 'Demonstration on Port Hudson' = 'Expedition against Port Hudson' (1863-03-07)
-E829ac9efae,E68183cf99f,same event: 'Big Cree k' = 'Expedition to Big and Little Creeks and skirmishes' (1863-03-09)
 E5131e38610,Ef9c8d19d8a,same event: 'Skirmish at Henderson's Mills and Rheatown' = 'Skirmish at Henderson's Mill and Rheatown' (1863-10-11)
 E9e73903d02,Ea0e15fc546,"same event: 'Little River Turnpike, near Lewinsville' = 'Reconnaissance to Lewinsville' (1861-10-10)"
 E2d7e52f5dd,Ef74e78339f,same event: 'Skirmish at Milledgeville' = 'Occupation of Milledgeville' (1864-11-22)
@@ -9999,3 +9998,7 @@ Ea52a54fd67,Eb4fe2eba2a,"'Eutaw River May 20' (12th Ky Cav, Part III) = Etowah R
 E0ea2abd60c,E4ef779162d,"Part II state list 'Nov. 8 Skirmish near Atlanta' gives same units (33d NJ, 66th Ohio, 28th/29th/73d Pa, Battery E Pa) as index skir near Atlanta Nov 9 (Whitehall Road)"
 Ece03f5cd06,Ef25cf2b7c2,"spot 26: same Action at Mt. Sterling, Ky., June 9, 1864 (DYER2 p532 'June 9 Action, Mount Sterling' KENTUCKY...MICHIGAN--11th Cavalry; DYER3 p573, p792, p794 'Mt. Sterling June 9' in Kentucky operations against Morgan); the copy had state TN"
 E9d466c0791,Ebd020cc42c,"spot 107: same Nov. 13-18, 1862 expedition; DYER2 p441 (Georgia list) 'Expedition to Doboy River' = DYER2 p768 'Expedition from Beaufort to Doboy River, Ga.'"
+E829ac9efae,E33082a60d6,"replaces deleted curation/event_merges.csv line 4018: Part III 'Big Cree k March 9' of 1st Bn MSM Cav (DYER3 p866, wrongly dated 1863) = DYER2 p696 'March 9 Skirmish on Big Creek' 1862, Missouri (E33082a60d6: same name, place L8d1621216a, state MO, Union loss 3 wounded). The battalion was broken up Nov 11 1862"
+E408c0ad434,E616fbebb72,"Part III 'Scouts in Calloway County September 4' of 1st Bn MSM Cav (DYER3 p866, dated 1863 a year late) = DYER2 p703 'Sept. 4 Scouts in Calloway County MISSOURI--1st Battalion State Militia Cavalry' 1862"
+E1144818c07,Ee98892570b,"Part III 'Prairie Station September 4' of 1st Bn MSM Cav (DYER3 p866; dated 1863 and placed in MS) = DYER2 p703 'Sept. 4 Skirmish, Prairie Chapel MISSOURI--1st Battalion State Militia Cavalry' 1862, Missouri; the battalion never left Missouri"
+E479f0d5682,E68183cf99f,"same event: DYER2 loss table p10 'Mch. 6-10 Exp. to Big and Little Creeks' / index 'Lick Creek, Ark. Exp. to Mch. 6-10, 1863' = DYER2 p398 'March 6-10 Expedition from Helena to Big and Little Creeks and Skirmishes' (E68183cf99f). NB loss table 1 k, 2 w, 2 m = 5 vs p398 1 w, 2 m = 3"

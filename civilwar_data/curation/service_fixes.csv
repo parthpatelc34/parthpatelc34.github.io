@@ -2089,7 +2089,7 @@ f10cb07aff6b,location_ids,L2400236ee0,"DYER3 p1319 'Join Army of the Potomac at 
 1ca4edc1e240,location_ids,L09059a4375,"sameName: no-state 'Washington' L8df6ede775 -> DC copy L09059a4375: linked event ""Cover retreat of Pope's Army to Washington, D.C.""; DYER3:p1211 prints Washington with state DC"
 5f05a5d4b6ad,location_ids,La5000795dc,"sameName: no-state 'Chickamauga' Lb67d7bfa69 -> GA copy La5000795dc: linked event ""Battle of Chickamauga, Ga.""; DYER3:p1492 prints Chickamauga with state GA"
 60690254b1fe,location_ids,Lbd9d6e2bd2,"sameName: no-state 'Atlanta' Lcdb13a28d1 -> GA copy Lbd9d6e2bd2: linked event ""Occupation of Atlanta, Ga.""; DYER3:p1742 prints Atlanta with state GA"
-c3af14b1e852,event_id,,"spot 83: 'Big Creek March 9' (DYER3 p866) is the Missouri skirmish of DYER2 p696, not the Arkansas expedition E68183cf99f"
+c3af14b1e852,event_id,E33082a60d6,"reverses round21 unlink: 'Big Cree k March 9' (DYER3 p866) = DYER2 p696 'March 9 Skirmish on Big Creek MISSOURI--1st Battalion State Militia Cavalry' (1862) = E33082a60d6 (E829ac9efae folds into it, see event_merges_r22)"
 ba65b9c05c68,date_start,1862-09,"spot 31: DYER1 p723 line '24th N.Y. Infy Sept., 1862 From 1-Brig. 1-Div. 3-Corps, A. Va. No change to Muster Out May, 186[3]'; in brigade from Sept. 1862"
 ba65b9c05c68,date_end,1863-05,"spot 31: printed 'May, 1862' is an OCR/typo for May 1863; regiment mustered out 1863-05-29 (units table, DYER1 p466)"
 8dc232d5ad54,location_ids,Lf08666a5ae,"spot 194: Siege of Savannah December 10-21 is Savannah, Ga. (March to the sea; DYER2 p495; DYER3:p178); removes Savannah, Tenn. Le3deeb2cc1"
@@ -2125,3 +2125,18 @@ cdf3fd7f6a0e,location_ids,L7a8854451a;Lc9bfdc2a73,"spot 187: 'Bunker Hill and Ma
 aa4e1df833ef,location_ids,L7a8854451a;Lc9bfdc2a73,"spot 187: 'Bunker Hill and Martinsburg July 25' (DYER3 p1852) = two places, Bunker Hill and Martinsburg, W. Va."
 3c82d8f15d81,location_ids,L7382039095;L7a8854451a;Lc9bfdc2a73,"spot 187 sweep: DYER3 p664 'Winchester, Bunker Hill and Martinsburg July 25' names three places"
 6c66194003ac,location_ids,L9f8784312c;Ld3d45b870b,"spot 15: Lebanon, Mo. into Northern Arkansas (DYER2 p714); drops junk 'Lebanon into North Alabama'"
+6d24ee4e6239,event_id,E7db36f37cf,DYER2 p398 'March 5-12 Exp. from Helena up St. Francis and Little Rivers' row; was on composite Ec468ce46a5
+c5ef51f15053,event_id,E7db36f37cf,DYER2 p398 'March 5-12 Exp. from Helena up St. Francis and Little Rivers' row; was on composite Ec468ce46a5
+edfd2724ece3,event_id,E7db36f37cf,DYER2 p398 'March 5-12 Exp. from Helena up St. Francis and Little Rivers' row; was on composite Ec468ce46a5
+28e354232f0d,event_id,E68183cf99f,DYER2 p398 'March 6-10 Expedition from Helena to Big and Little Creeks and Skirmishes' row; was on composite Ec468ce46a5
+51ceeced733e,event_id,E68183cf99f,DYER2 p398 'March 6-10 Expedition from Helena to Big and Little Creeks and Skirmishes' row; was on composite Ec468ce46a5
+2990d59e15c6,event_id,E68183cf99f,DYER2 p398 'March 6-10 Expedition from Helena to Big and Little Creeks and Skirmishes' row; was on composite Ec468ce46a5
+063064ffe98b,event_id,E20ec013689,DYER2 p398 Yazoo Pass expedition row (U.S. Gunboats Chillicothe and DeKalb); was on composite Ec468ce46a5
+c3af14b1e852,date_start,1862-03-09,"1st Bn MSM Cav (Krekel's) organized Mar 1862, broken up Nov 11 1862 (DYER3 p865-866); Part III row dated a year late; DYER2 p695-696 places it between New Madrid actions of March 1862"
+c3af14b1e852,date_end,1862-03-09,"1st Bn MSM Cav (Krekel's) organized Mar 1862, broken up Nov 11 1862 (DYER3 p865-866); Part III row dated a year late"
+c3af14b1e852,location_ids,L8d1621216a,"Big Creek, Mo. (DYER2 p696); was L0004658933 'Big Creek, near Pleasant Hill'"
+982b04a2982b,date_start,1862-03-07,"1st Bn MSM Cav (Krekel's) organized Mar 1862, broken up Nov 11 1862 (DYER3 p865-866); Part III row dated a year late; Bob's Creek Mar 7 1862 (DYER2 p695, index 'Bob's Creek, Mo. Skir Mch. 7, 1862'); event Eab51626e0d already 1862-03-07"
+bf8ef510a3ac,date_start,1862-09-04,"1st Bn MSM Cav (Krekel's) organized Mar 1862, broken up Nov 11 1862 (DYER3 p865-866); Part III row dated a year late; DYER2 p703 'Sept. 4 Scouts in Calloway County MISSOURI--1st Battalion State Militia Cavalry'"
+b683f22abfff,date_start,1862-09-04,"1st Bn MSM Cav (Krekel's) organized Mar 1862, broken up Nov 11 1862 (DYER3 p865-866); Part III row dated a year late; DYER2 p703 'Sept. 4 Skirmish, Prairie Chapel MISSOURI--1st Battalion State Militia Cavalry'"
+08b8804c458b,date_start,1862-10-16,"1st Bn MSM Cav (Krekel's) organized Mar 1862, broken up Nov 11 1862 (DYER3 p865-866); Part III row dated a year late; DYER2 p704 'Oct. 16 Affair, Portland MISSOURI--1st Battalion State Militia Cavalry'; event Eb6d648bb32 is 1862-10-16"
+f4d4a9f393a2,location_ids,L890ac3cbac,"Mt. Sterling, Ky. (DYER3 p794); was Lb2b8f342eb (VA)"

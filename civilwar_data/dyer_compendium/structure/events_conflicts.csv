@@ -49,7 +49,6 @@ X32cb332457,part_of_dates_outside,E5131106ed3,Ecd4ad676eb,child 1864-12-29..1864
 X3417467145,part_of_dates_outside,E41a8daa598,Eb9a8047db5,child 1864-11-05..1864-11-06 outside parent 1864-09-29..1864-11-03; demoted to medium
 X35eecc8bfa,part_of_dates_outside,Eff10be6778,E9552b42956,child 1865-04-22..1865-05-02 outside parent 1865-03-22..1865-04-24; demoted to medium
 X367c54e404,part_of_dates_outside,E52f961086f,Ed012b67485,child 1862-09..1862-11 outside parent 1862-10-03..1862-10-26; demoted to medium
-X36f372f440,loss_total_multiple,Ea0527a169c,2e971c23e80e;e50f8344edd0,"several event_losses totals ['1813', '533']"
 X37270d0bf3,casualty_children_exceed_parent,Eec6924b559,E10452ee7e0;E17860cf15a;E5e37eaf40c;E70a9f18bef;E70d5245355;E760312d8a5;E9d444faa76;Eb0dbafed3c;Ecc5f47341f;Edc0641f14a;Ee9518b4028,USA: children sum 411 > parent 341 x1.1; inclusive flag withheld
 X37ae26112a,part_of_dates_outside,Ee6e2dcb94b,Ecd4ad676eb,child 1864-12-15..1864-12-21 outside parent 1864-11-15..1864-12-10; demoted to medium
 X3b52dab109,part_of_dates_outside,Ea8294bda02,Ecd4ad676eb,child 1864-12-09..1865-01-19 outside parent 1864-11-15..1864-12-10; demoted to medium
@@ -137,6 +136,7 @@ Xaec3107b79,part_of_dates_outside,E74e1a9575d,E224aba7a07,child 1865-01-16..1865
 Xb0423cc40a,part_of_dates_outside,E403c4afb83,E76811c005e,child 1865-03-21..1865-04-25 outside parent 1865-03-20..1865-04-23; demoted to medium
 Xb2b34f1a8f,loss_total_disagree,E1997f5adf5,a2aa150d5cd8,events.union_aggregate=104 vs loss_records ['84']
 Xb33bb7f78d,ambiguous_container,E4714fad692,E90572fa89d;Ef7e7a5d479,name+date match to several unrelated containers; demoted to medium
+Xb7ee513acb,loss_total_multiple,E5fb1b02355,8d661b0da456;8f6c60ad525b,"several event_losses totals ['1867', '']"
 Xb86e210d9f,part_of_dates_outside,E8f269b33d1,Ee0724d7cd2,child 1862-09-04..1862-09-05 outside parent 1862-09-06..1862-09-22; demoted to medium
 Xba3fa315d1,part_of_dates_outside,E206564bb7c,E6c9c8b3cf2,child 1864-10-18..1865-02 outside parent 1864-01-01..1865-02-18; demoted to medium
 Xbc75957775,part_of_dates_outside,Eb48c8ecd03,Ea0b4b53d73,child 1863-09-12..1863-09-12 outside parent 1863-08-01..1863-09-10; demoted to medium

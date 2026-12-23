@@ -2733,6 +2733,56 @@ for x in T['unit_service']:
     log('P.unit_service.there_replaced'); sample('P.unit_service.there_replaced', [x['row_id'], x['text'], t_], 40)
     x['text'] = t_
 
+# round 21 (1): Part II troop lists copied into display text. A DYER2 state-table line ("Nov. 27-Dec. 6 March to relief of
+# Knoxville ILLINOIS--... INDIANA--...") gives every listed unit a service row whose text is the whole line. The text is cut
+# before the first 'STATE--' marker: one or more all-capital words of 2+ letters (or 'U. S.') followed by '--' (a space before
+# the dashes allowed), preceded by at least 4 characters of description holding a lower-case word. A ' --' left dangling is
+# dropped. Applied to unit_service.text and movements.text (original kept in text_raw) and to each ';' piece of events.summary
+# (original in summary_raw). events.union_units_raw is a troop list by design and is not touched; 'Index entry: X, N. C. --
+# Skir ...' pieces have no capital-word marker and are left.
+TROOP_MARK = re.compile(r'\s+(?:[A-Z]{2,}[A-Z\']*|U\.\s?S\.)(?:\s+(?:[A-Z]{2,}[A-Z\']*|U\.\s?S\.))*\s?-{2,}')
+def cut_troops(v):
+    m = TROOP_MARK.search(v or '')
+    if not m or m.start() < 4: return None
+    head = re.sub(r'[\s,;:]*-*\s*$', '', v[:m.start()]).rstrip()
+    if len(head) < 4 or not re.search(r'\b[a-z]{2,}', head) and not re.search(r'[A-Z][a-z]+', head): return None
+    return head
+for t_ in ('unit_service', 'movements'):
+    for x in T.get(t_, []):
+        h_ = cut_troops(x.get('text'))
+        if h_ and h_ != x['text']:
+            x['text_raw'] = x.get('text_raw') or x['text']
+            sample(f'R21.{t_}.troop_list_cut', [x.get('row_id') or x.get('movement_id'), x['text'][:200], h_])
+            x['text'] = h_; log(f'R21.{t_}.troop_list_cut')
+for e in T['events']:
+    v = e.get('summary') or ''
+    if not TROOP_MARK.search(v): continue
+    out = []
+    for pc in v.split(';'):
+        h_ = cut_troops(pc)
+        if h_ and h_ != pc: log('R21.events.summary.troop_list_piece_cut'); out.append(h_)
+        else: out.append(pc)
+    nv = ';'.join(out)
+    if nv != v:
+        e['summary_raw'] = e.get('summary_raw') or v; e['summary'] = nv; log('R21.events.summary.rows_cut')
+        sample('R21.events.summary.rows_cut', [e['event_id'], v[:300], nv[:300]])
+LOG['R21.left_with_marker.unit_service'] = sum(1 for x in T['unit_service'] if TROOP_MARK.search(x['text'] or ''))
+LOG['R21.left_with_marker.events.summary'] = sum(1 for e in T['events'] if TROOP_MARK.search(e.get('summary') or ''))
+
+# round 21 (2): service_type 'surrender' for rows that record the surrender of an enemy army or force the unit took part in
+# ("Surrender of Lee and his army", "Surrender of Johnston", "Surrender of Vicksburg July 4", "Received surrender of ...").
+# Only rows typed capture or other are retyped (a battle/siege/pursuit row that ends in a surrender keeps its type). Rows
+# where the unit itself surrendered ("Regiment surrendered", "Surrendered to Price", "Surrender of Lexington", Harper's Ferry,
+# Plymouth, Dalton, Part II 'Surrender, Russellville' lines) stay capture.
+SURR = re.compile(r"^\W*(?:[A-Z][\w'.]*(?:\s+[A-Z][\w'.]*)*\s+[A-Z][a-z]*\.?\s+\d{1,2},?\s+)?\(?(?:Surrender\)?\s+of\s+(?:Gen(?:eral|\.)?\s+)?"
+                  r"(?:Lee|Johnston|Johnson|Dick\s+Taylor|Kirby\s+Smith|Vicksburg|Port\s+Hudson|Fort\s+St\.?\s+Phill?ip|Fort\s+Gaines|Fort\s+Morgan|Morgan\s+near)\b"
+                  r"|Received\s+(?:the\s+)?surrender\s+of\b)", re.I)
+for x in T['unit_service']:
+    t_ = x['text'] or ''
+    if x['service_type'] in ('capture', 'other') and SURR.search(t_) and not re.search(r'\bsurrendered\b', t_, re.I):
+        log(f"R21.unit_service.service_type_surrender.from_{x['service_type']}"); x['service_type'] = 'surrender'
+        sample('R21.unit_service.service_type_surrender', [x['row_id'], t_[:150]])
+
 # round 20 (3): service_type 'discharged' for rows whose text starts with 'Discharged' (typed mustered_out before; the site's
 # prep_detail.py already shows them as DISCHARGED).
 for x in T['unit_service']:
@@ -2799,7 +2849,7 @@ for n, rows in T.items():
     for r in rows: r.pop('_i', None)
     if n == 'dropped_events' and HEAD.get(n) is not None and len(HEAD[n]) < 3 and T['events']:
         HEAD[n] = list(HEAD['events'])
-    W(n, rows, ('flag',) if n == 'loss_records' else ('text_raw',) if n == 'unit_service' else ('name_variants_raw', 'union_units_raw_orig', 'summary_raw') if n == 'events' else ())
+    W(n, rows, ('flag',) if n == 'loss_records' else ('text_raw',) if n in ('unit_service', 'movements') else ('name_variants_raw', 'union_units_raw_orig', 'summary_raw') if n == 'events' else ())
     LOG[f'rows_out.{n}'] = len(rows)
 # round 5: remember every merge made here (see PERSIST above), followed to the final survivor
 rm = dict(PERSIST); rm.update(ev_remap)

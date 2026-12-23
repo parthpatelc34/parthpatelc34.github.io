@@ -908,7 +908,7 @@ Le7df81113b,merge,L7d3715aecf,"""Garrison at"" prefix: ""Garrison at West Point"
 L047d63a19a,merge,Ldb6539ce39,"""Garrison duty at"" prefix: ""Garrison duty at Cumberland Gap"" = Cumberland Gap TN"
 L5cf3a55ffd,merge,Laf3f02f750,"""Provost duty at"" prefix: ""Provost duty at Culpeper"" = Culpeper PA"
 Lc431d8ecfe,merge,Ld21e064cc1,"""with Moseby at"" prefix: ""with Moseby at Seneca Mills"" = Seneca Mills MD"
-Lb2b8f342eb,rename,Mt. Sterling,"""guerrillas near"" prefix: ""guerrillas near Mt. Sterling"""
+Lb2b8f342eb,merge,L890ac3cbac,"stray VA copy of 'Mt. Sterling' (1 mention, DYER3 p794 11th Michigan Cavalry 'Operations against guerrillas near Mt. Sterling till November 17' after Saltsville; then Crab Orchard, Ky.) = Mt. Sterling, Ky.; used only by E7c52f8d00a and service row f4d4a9f393a2"
 Lda4e723281,merge,L73d86f0567,"battalion note: ""1 Battalion at Chattanooga"" = Chattanooga"
 Lb06b6fc1df,merge,Lafb92e1325,"""Garrison duty at"" prefix: ""Garrison duty at Huntsville"" = Huntsville AL"
 Le5368e5068,rename,Little Rock,"""Garrison duty at"" prefix: ""Garrison duty at Little Rock"""
@@ -10799,3 +10799,4 @@ Lbf05d3aca0,coords,,too broad: Cumberland Mountains
 L811015d490,coords,,too broad: Ozark Mountains
 L0e71b5a1f6,drop,,"spot 187: 'Bunker Hill and Martinsburg' is two places (L7a8854451a, Lc9bfdc2a73), DYER3 p1087, p1146, p1852"
 Lf3951786f7,drop,,"spot 15: 'Lebanon into North Alabama' is a text fragment, not a place (DYER3 p883)"
+Lb131cd28fd,merge,L890ac3cbac,"OCR 'Mr. Sterling' (stateless, 1 mention, DYER3 p754 'Moved to Paris April 1, and to Mr. Sterling April', Kentucky context) = Mt. Sterling, Ky."

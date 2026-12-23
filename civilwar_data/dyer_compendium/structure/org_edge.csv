@@ -857,7 +857,7 @@ G0b405c9d49,U021d64e2d8,C7bcbf94f18,1864-12,1865-07,month,part1_troop_line,0.9,,
 G0b40e2f879,U1e7be876fc,C7c34a10614,1863-09,1863-12,month,part1_troop_line,0.9,,DYER1:p1500,,army
 G0b48085586,Uabc54cfcb2,C3594046fba,1862-07,1862-11,month,part1_troop_line,0.9,,DYER1:p1379,,army
 G0b4a7179c0,C6c396349bb,Ca7c84ee472,,,,curated_override,0.95,,DYER1:p167,,army
-G0b4ed7cd6b,U462257557e,Cb07e9866bb,1861-12,1862-04,month,part1_troop_line,0.9,,DYER1:p952,,army
+G0b4ed7cd6b,U462257557e,Cb07e9866bb,1862-01,1862-04,month,part1_troop_line,0.9,,DYER1:p952,,army
 G0b5314a97f,Ud0baed00fa,C8f062361b0,1861-11,1861-12,month,part1_troop_line,0.9,,DYER1:p1182,,army
 G0b555f40e9,U83d31687d5,C51725ddfef,1864-05,1864-05,month,part3_history,0.6,,DYER3:p1429,,attach
 G0b5596cf8e,Ued17d7b4ff,Ccc5ccf7f17,1862-03,1863-07,month,part1_troop_line,0.9,,DYER1:p733,,army
@@ -2380,7 +2380,7 @@ G1e3a826e3e,C579d053e90,C1ea0250c1d,1862-04,1862-07,month,part1_header,0.95,,DYE
 G1e3acdfdb4,Cd280c363e2,C7571960830,1863-01,1863-02-04,month,part1_header,0.95,,DYER1:p1409;DYER1:p171,,army
 G1e47c1957a,Ub903ea2b87,C7422e97061,1864-07,1865-03,month,part1_troop_line,0.9,,DYER1:p1322,,army
 G1e4ad788a2,U77b3aa57bc,Cca75b6b47b,1864-01,1864-04,month,part1_troop_line,0.9,,DYER1:p1556,,army
-G1e4f0e6ea1,U70034b8f40,Ce6f96f1d56,1863-03,1864-01,month,part1_troop_line,0.9,,DYER1:p1447,,army
+G1e4f0e6ea1,U70034b8f40,Ce6f96f1d56,1863-04,1864-01,month,part1_troop_line,0.9,,DYER1:p1447,,army
 G1e4f45c7fa,Ud3e9cbfc5e,C961075d462,1863-11,1864-01,month,part1_troop_line,0.9,,DYER1:p1448,,army
 G1e51d94fc6,Uc2cea7efc5,C49e57bf4c8,1863-09,1864-08,month,part1_troop_line,0.9,,DYER1:p1486,,army
 G1e54527c5c,Ubad67f3a24,C5be273350b,1864-12,1865-04,month,part1_troop_line,0.9,,DYER1:p1144,,army
@@ -2563,7 +2563,7 @@ G207050f013,U949637ccaa,C13040033fb,1863-07,1863-10,month,curated,1.0,,DYER1:p30
 G2071a42e6a,Cfa702e5ebd,C97515db624,1864-05,1865-01-31,month,curated_override,0.95,,DYER1:p1110,,army
 G2075ad5184,U6de2951077,C51bb613ffd,1863-04,1863-07,month,part1_troop_line,0.9,,DYER1:p963,,army
 G2076b60369,U9190c69ff8,C28fa4dd181,1864-06,1864-07,month,part1_troop_line,0.9,,DYER1:p1048,,army
-G207880d861,U1a383abbd3,C184ca426ba,1862-03,1862-07,month,part1_troop_line,0.9,,DYER1:p1360,,army
+G207880d861,U1a383abbd3,C184ca426ba,1862-03,1862-06,month,part1_troop_line,0.9,,DYER1:p1360,,army
 G207d017f65,Ce0fdbbf96c,Ce68728c1df,1864-04,1864-11,month,part1_header,0.95,,DYER1:p1508,,army
 G207e2b8794,U520c4c11b2,C677967c4c4,1862-11,1863-01,month,part1_troop_line,0.9,,DYER1:p1230,,army
 G207f6239be,C105dce8d22,C42b8815545,1863-06,1865-07-01,month,part1_header,0.85,,DYER1:p162;DYER1:p230;DYER1:p246;DYER1:p977,,army
@@ -5635,7 +5635,7 @@ G47decdefb0,U7d36d5abb5,C4309916359,1863-07,1863-08,month,part1_troop_line,0.9,,
 G47e1889ffb,U0fb5d4f6bb,C0e740ba136,1863-03,1865-07,month,part1_troop_line,0.9,,DYER1:p1312,,army
 G47e5bc70fb,U295f9cee07,Cebc57cc5d2,1861-11,1861-12,month,part1_troop_line,0.9,,DYER1:p1185,,army
 G47f37136b8,Cb1a35763b1,C1f012590a6,1862-02,1862-07,month,part1_header,0.95,,DYER1:p1362,,army
-G47f58eb78c,U1dd4027255,Ce6f96f1d56,1863-05,1863-07,month,part1_troop_line,0.9,,DYER1:p1447,,army
+G47f58eb78c,U1dd4027255,Ce6f96f1d56,1863-08,1863-10,month,part1_troop_line,0.9,,DYER1:p1447,,army
 G47f5f6cfa9,Cc1dfc01e94,C0033aa700f,1862-06,1862-09-12,month,part1_header,0.95,,DYER1:p951,,army
 G47f9daf81f,U6e8ea095df,C5a4170cf88,1861-10,1862-03,month,part1_troop_line,0.9,,DYER1:p696,,army
 G47fb8949c3,Udc3056706a,C68681c478b,1862-12,1863-12,month,part1_troop_line,0.9,,DYER1:p1491,,army
@@ -6763,7 +6763,7 @@ G55737f531b,U00cedbe838,C4caf3356b4,1864-08,1864-12,month,part1_troop_line,0.9,,
 G557b2e367b,C68d96ce93b,C93d2d445a4,1863-05,1863-08-01,month,part1_header,0.95,,DYER1:p963,,army
 G557d11b708,C4a27d3d1b5,C4e4f29b71f,1864-08,1864-12,month,part1_header,0.95,,DYER1:p153;DYER1:p1649;DYER1:p185,,army
 G55846e20c4,Ce71b32e8f7,Cd25cdc7e2a,1863-01,1863-10-09,month,part1_header,0.95,,DYER1:p1259;DYER1:p150;DYER1:p158;DYER1:p181;DYER1:p192,,army
-G5584c517a2,U17f27684c2,Ca015be00bd,1862-10,1862-12,month,part1_troop_line,0.9,,DYER1:p1391,,army
+G5584c517a2,U17f27684c2,Ca015be00bd,1862-11,1862-12,month,part1_troop_line,0.9,,DYER1:p1391,,army
 G55867643fd,C95105fadbe,C1e28b1bf0f,1863-09,1864-03,month,part1_header,0.85,,DYER1:p1623,,army
 G55877f9787,U7683a2be86,C10c8837195,1865-03,1865-06,month,part1_troop_line,0.9,,DYER1:p851,,army
 G558a32ed2d,U079efee3aa,C535953a73b,1863-05,1863-07,month,part1_troop_line,0.9,,DYER1:p769,,army
@@ -7289,7 +7289,7 @@ G5bdff91188,U6f3e6ec66f,C6adb216b5d,1861-11,1861-12,month,part1_troop_line,0.9,,
 G5be1938e19,U26f4ff4971,Ca84dd168ae,1864-03,1865-03,month,part1_troop_line,0.9,,DYER1:p707,,army
 G5be638e3ff,U7f17a299a3,Cfe8a45cffa,1861-07,1861-08,month,part1_troop_line,0.9,,DYER1:p888,,army
 G5bef7350cd,Udb1cf91121,C06b7342a65,1862-12,1863-01,month,part1_troop_line,0.9,,DYER1:p954,,army
-G5bf03994bd,Ubf9f37b275,C72621d96e6,1863-07,1863-11,month,part1_troop_line,0.9,,DYER1:p1004,,army
+G5bf03994bd,Ubf9f37b275,C72621d96e6,1863-07,1863-08,month,part1_troop_line,0.9,,DYER1:p1004,,army
 G5bf563d601,Ue2eb423171,C2600a0c110,1861-09,1861-10,month,part1_troop_line,0.9,,DYER1:p889,,army
 G5bfe6c6f63,U575fd0473c,C8ad1a74d4a,1864-07,1864-07,month,part1_troop_line,0.9,,DYER1:p803,,army
 G5c040d65c2,U277dfae4f1,C74597f02d2,1864-12,1865-01,month,part1_troop_line,0.9,,DYER1:p1114,,army
@@ -8729,7 +8729,7 @@ G6de89f2416,U8156769e7c,C4c8d567bb7,1863-07,1863-07,month,part1_troop_line,0.9,,
 G6dec4e60c5,U412f32072f,C21c87a9e83,1863-07,1863-09,month,part1_troop_line,0.9,,DYER1:p836,,army
 G6dec93fe20,C092746e6e6,C7f17dab742,1864-01-06,1865-08-01,day,part1_header,0.95,,DYER1:p1669;DYER1:p1671;DYER1:p231;DYER1:p245,,army
 G6decce860f,U41cdd69325,C710ac3750e,1864-05,1864-06,month,part1_troop_line,0.9,,DYER1:p1104,,army
-G6ded3cfe5c,Uc47b6daad9,Ce45e58190f,1862-10,1862-12,month,part1_troop_line,0.9,,DYER1:p1391,,army
+G6ded3cfe5c,Uc47b6daad9,Ce45e58190f,1862-11,1862-12,month,part1_troop_line,0.9,,DYER1:p1391,,army
 G6df2dc5146,Ub36ebb09b5,Cfd625c51a1,1864-12,1865-01,month,part1_troop_line,0.9,,DYER1:p1336,,army
 G6df8f1856d,Ue533c63feb,Ce19d1d167d,1861-06,1861-07,month,curated,1.0,,DYER1:p371,,curated
 G6df8f7bf14,U0e3ed95957,Caec8177dcb,1864-12,1865-05,month,part1_troop_line,0.9,,DYER1:p1126,,army
@@ -8875,7 +8875,7 @@ G6fa73d5f5b,U4f5e728568,C91a5647a96,1863-11,1864-10,month,part1_troop_line,0.9,,
 G6fa96b27cc,U2bd3e61a0f,C22516014ab,1865-04,1865-06,month,part1_troop_line,0.9,,DYER1:p799,,army
 G6faa41d416,Cc3a1f85a41,C3c217b8230,1863-12,1864-12,month,part1_header,0.95,,DYER1:p1057;DYER1:p248,,army
 G6fab0cd9bf,Ua1d18fe150,Ca8e21df3cc,1862-10,1863-03,month,part1_troop_line,0.9,,DYER1:p824,,army
-G6fb294d6c9,Ufc512d3c0a,Cc651bfcd15,1864-03,1864-07,month,part1_troop_line,0.9,,DYER1:p1066,,army
+G6fb294d6c9,Ufc512d3c0a,Cc651bfcd15,1864-04,1864-07,month,part1_troop_line,0.9,,DYER1:p1066,,army
 G6fb98de8fb,U2df2a8fd8b,Ced98e52a11,1863-03,1863-06,month,part1_troop_line,0.9,,DYER1:p1457,,army
 G6fb9c1f8a3,U77b3aa57bc,C4c269b750c,1863-06,1863-08,month,part1_troop_line,0.9,,DYER1:p1503,,army
 G6fbb5f3399,Ufd679bb1a8,Ce9e5db0e60,1862-10,1863-02,month,part1_troop_line,0.9,,DYER1:p1512,,army
@@ -12965,7 +12965,7 @@ Ga25fff59bc,U83c3531a09,Cdca008a580,1863-07,1863-08,month,part1_troop_line,0.9,,
 Ga260193fde,U011dd5415c,C15d3dd4f79,1862-01,1862-01,month,part1_troop_line,0.9,,DYER1:p1188,,army
 Ga268461bac,C2d3cf34e0f,C0cae004746,,,,part1_header,0.95,,DYER1:p170;DYER1:p200;DYER1:p233,,army
 Ga26c14cad1,C8696f38c0c,Ce5cf9aa120,,,,part1_header,0.95,,DYER1:p209;DYER1:p241,,army
-Ga272bfc5be,U7683a2be86,C6b3cf7f2c7,1863-08,1864-08,month,part1_troop_line,0.9,,DYER1:p1035,,army
+Ga272bfc5be,U7683a2be86,C6b3cf7f2c7,1863-09,1864-08,month,part1_troop_line,0.9,,DYER1:p1035,,army
 Ga277136e87,Uf7b4bd1e48,Cfe8a45cffa,1861-09,1861-10,month,part1_troop_line,0.9,,DYER1:p888,,army
 Ga278b70a4e,U6096996c74,Ca592a62263,1864-11,1865-06,month,part1_troop_line,0.9,,DYER1:p1310,,army
 Ga27af56cf6,Uf2786992db,C74a7a09cc2,1863-11,1864-01,month,curated,1.0,,DYER1:p1275,,curated
@@ -15341,7 +15341,6 @@ Gc04cda1869,Cd51345e910,C445680f042,1862-03,1863-07-15,month,part1_header,0.95,,
 Gc05871be19,U32bce7c96a,Ce4ffc93e8b,1863-10,1865-06,month,part1_troop_line,0.9,,DYER1:p1248,,army
 Gc05a4496ba,Ub30ecc54b4,Ce7f067bfc3,1863-10,1863-10,month,part1_index,0.85,,DYER1:p555,,attach
 Gc05b47a228,Ce46365f0ce,Cc4a4266bd3,1864-10,1865-07-10,month,part1_header,0.85,,DYER1:p1019,,army
-Gc05f57daa0,U083d09781a,C96481951c0,1862-09,1862-09,month,troop_table,0.85,,DYER1:p723,,attach
 Gc06633ad99,Ud5f925c789,Cc936afb7d0,1864-06,1864-12,month,part1_troop_line,0.9,,DYER1:p1451,,army
 Gc06636348b,U72e8b30179,C1e260b3068,1861-08,1861-10,month,part1_troop_line,0.9,,DYER1:p682,,army
 Gc0667c0513,U2df2a8fd8b,C8c72b18b1c,1863-07,1863-08,month,part1_troop_line,0.9,,DYER1:p1466,,army
@@ -16700,7 +16699,7 @@ Gd1ba2e41ea,U797a1f8507,Ca99b01b469,1863-08,1864-02,month,part1_troop_line,0.9,,
 Gd1bc215c94,C4b1cf35f08,C84dae3b48b,1865-01,1865-03-27,month,curated_override,0.95,,DYER1:p969,,army
 Gd1bcadfdf8,U067d73ca92,Cba88cad92b,1862-12,1863-01,month,part1_troop_line,0.9,,DYER1:p1487,,army
 Gd1bf24c42d,Udf192c7d53,C580fc29033,1865-03,1865-03,month,part1_index,0.85,,DYER1:p566,,attach
-Gd1c85b3bdd,U010aac3919,C66f2d800d2,1863-10,1863-12,month,part1_troop_line,0.9,,DYER1:p714,,army
+Gd1c85b3bdd,U010aac3919,C66f2d800d2,1863-10,1863-11,month,part1_troop_line,0.9,,DYER1:p714,,army
 Gd1c87e39a1,U64035af504,Cfaa58632d2,1861-07,1861-07,month,part1_troop_line,0.9,,DYER1:p674,,army
 Gd1c8d5d894,Uf4462d94f3,Ccb495824c9,1864-04,1864-06,month,part1_troop_line,0.9,,DYER1:p1610,,army
 Gd1cbc4ebcb,U53001d122f,C1c08c387c4,1862-06,1862-09,month,part1_troop_line,0.9,,DYER1:p941,,army
@@ -17588,7 +17587,7 @@ Gdcde163147,Ua14a786a23,C9ca27d7352,1864-06,1864-07,month,part1_troop_line,0.9,,
 Gdce1540c61,U9b920d7411,C2bfa04ebbe,1862-11,1863-01,month,part1_troop_line,0.9,,DYER1:p1227,,army
 Gdce1ac4422,Uef1f3654c3,Cf195d0ea7e,1862-03,1862-06,month,part1_troop_line,0.9,,DYER1:p771,,army
 Gdce6727b12,Cc78530c0c6,Cb8f8e9ce20,1863-08-06,1865-06-28,day,part1_header,0.95,,DYER1:p1533;DYER1:p215;DYER1:p219;DYER1:p243;DYER1:p976,,army
-Gdcea683a16,U6d994f4015,Cefc893022a,1864-08,1865-04,month,part1_troop_line,0.9,,DYER1:p1573,,army
+Gdcea683a16,U6d994f4015,Cefc893022a,1864-08,1865-03,month,part1_troop_line,0.9,,DYER1:p1573,,army
 Gdcec61beb7,C94b8cd360b,C3a2683e944,1864-08,1865-03-20,month,part1_header,0.95,,DYER1:p1133;DYER1:p170;DYER1:p179;DYER1:p214;DYER1:p250,,army
 Gdcecd6c4b9,Uf434bf4d12,C28fa4dd181,1864-05,1864-07,month,part1_troop_line,0.9,,DYER1:p1047,,army
 Gdcef650773,U8b5ed21459,C8d6ed3cfe5,1865-01,1865-03,month,part1_troop_line,0.9,,DYER1:p970,,army
@@ -18369,7 +18368,7 @@ Ge6c0b1f748,C60dc53f426,C0f2d05a919,1862-12,1863-01,month,part1_header,0.85,,DYE
 Ge6c0ebbb7b,U3ea5216fdd,C2ee684d898,1864-08,1865-06,month,part1_troop_line,0.9,,DYER1:p710,,army
 Ge6c5eb17a1,Ua701672066,C3a22be7ec6,1864-08,1864-09,month,part1_troop_line,0.9,,DYER1:p790,,army
 Ge6c7d52901,U8647fdcb4a,Caf27ef6504,1863-01,1863-01,month,part1_troop_line,0.9,,DYER1:p1614,,army
-Ge6c8826aa3,U22b23afad5,Ce45e58190f,1862-10,1862-12,month,part1_troop_line,0.9,,DYER1:p1392,,army
+Ge6c8826aa3,U22b23afad5,Ce45e58190f,1862-11,1862-12,month,part1_troop_line,0.9,,DYER1:p1392,,army
 Ge6cd96c50c,U83ee28ac9f,C1de9838ced,1863-10,1864-01,month,part1_troop_line,0.9,,DYER1:p1559,,army
 Ge6d00b9166,U718e010698,C90c179d498,1863-08,1865-02,month,part1_troop_line,0.9,,DYER1:p1537,,army
 Ge6d1a6a780,U8d29ab9141,Cb9f8e4cd55,1865-02,1865-02,month,part1_troop_line,0.9,,DYER1:p1655,,army
@@ -18464,7 +18463,7 @@ Ge7e5c1c679,C631c2ce155,C7ba6af4f58,1862-07,1865-06-02,month,part1_header,0.95,,
 Ge7e9fa107f,C3e6939ecee,Cce2f6779fd,1865-03,1865-04,month,part1_header,0.85,,DYER1:p1142;DYER1:p179,,army
 Ge7ec46e96a,C50c7e2d629,C34ec8622ca,1861-10,1862-03,month,part1_header,0.85,,DYER1:p693,,army
 Ge7f507fc03,Cec77976739,C3e98323632,1864-03,1864-06,month,part1_header,0.95,,DYER1:p1645,,army
-Ge7f5fd264f,Uc5c5fb0d79,C2dbd141ad1,1863-08,1863-10,month,part1_troop_line,0.9,,DYER1:p1529,,army
+Ge7f5fd264f,Uc5c5fb0d79,C2dbd141ad1,1863-08,1863-09,month,part1_troop_line,0.9,,DYER1:p1529,,army
 Ge7f82d9bcf,Cafc1e7f64a,Cc4a4266bd3,1862-03,1862-09,month,part1_header,0.85,,DYER1:p988,,army
 Ge7fcc1e333,U67e363505c,Cb9742fc316,1862-09,1862-11,month,part1_troop_line,0.9,,DYER1:p1212,,army
 Ge7fe705fa9,U52edf1f989,Ce420e252d0,1864-01,1864-05,month,part1_troop_line,0.9,Det,DYER1:p1670,,army
