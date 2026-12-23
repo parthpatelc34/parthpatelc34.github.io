@@ -1,0 +1,95 @@
+# Civil War site — handoff notes
+
+This file is for the next agent (or person) picking up this project. Update it after every round.
+
+Last updated: 2026-12-23, after round 28 (undated service rows) and the v4design launch.
+
+## What exists
+
+| Path (repo) | What it is |
+|---|---|
+| `civilwar_v3/` | Live site, classic design. **Data changes go here first.** |
+| `civilwar_v4design/` | Same site and data, restyled with a system-font, neutral palette, frosted-nav design. The data is copied from v3. |
+| `civilwar_data/dyer_compendium/csv/` | Master dataset (units, unit_service, events, event_participants, unit_attachments, unit_companies, locations, commands, …). `dyer.sqlite.gz` holds the same data. |
+| `civilwar_data/curation/` | All hand and agent curation CSVs. The pipeline applies them on every rebuild, so this folder is the source of truth for fixes. |
+| `civilwar_data/pipeline/` | Python pipeline, prep scripts for the site, and workflow scripts. See `PIPELINE.md`, `SPEC.md`, `STRUCTURE_DESIGN.md`, `DETAIL_DATA.md`, `data_dictionary.md`. |
+| `civilwar_data/site_src/v3/`, `site_src/v4design/` | Front-end **source** for the two sites (head.html, body.html, app.js, modules/). `make.sh` assembles index.html. |
+| `civilwar_data/official_records_s1v1/` | Separate extraction of Official Records Series I Vol 1 (older work). |
+
+### Not in the repo, on purpose
+
+- **Raw Dyer page text (`text/`, `chunks/`).** It is not published; only structured data with citations is. Verification steps need it, so rebuild it from the Dyer PDFs (`pipeline/chunk.py`).
+- **Large extraction intermediates (`extract/` 575 MB, `merged/` 338 MB, `clean/round2` 90 MB).** They are too big for a Pages repo, and every fix they produced is already folded into `curation/`.
+- **`geocache.json`.** Nominatim cache. A copy sits in `pipeline/geocache.json`.
+
+## Working layout and rebuild
+
+Outside the repo, the pipeline expects a work directory (`<WORK>`) containing `pipeline/`, `curation/`, `text/`, `resolved/` and `clean/`. Copy `civilwar_data/pipeline` and `civilwar_data/curation` into it.
+
+```sh
+cd <WORK>
+python3 -I pipeline/resolve.py . && python3 -I pipeline/classify.py . curation && \
+python3 -I pipeline/clean.py . curation && python3 -I pipeline/structure.py && \
+python3 -I pipeline/build_master.py . <MASTER> pipeline/sources.json
+bash pipeline/publish.sh <WORK> <REPO>      # writes civilwar_v3 data + civilwar_data/
+cd <REPO>/civilwar_data/site_src/v3 && bash make.sh --site   # see note below on paths
+bash ../v4design/sync_data.sh                # copy v3 data -> civilwar_v4design
+```
+
+- **make.sh paths.** `make.sh` copies to `../site/civilwar_v3` (v4: `../site/civilwar_v4design`), measured from the build folder's parent. Change `SP` in make.sh if your layout differs.
+- **Rounds.** Fixes go in `clean/roundN/<kind>_*.csv`. The file name **must start with the curation kind**, or the file is skipped. Then run `pipeline/verify_sample.py`, then the `verify_round_workflow.js` workflow, then `pipeline/apply_round.py . clean/roundN <verify.json>`.
+- **Structure overrides.** These go in `curation/structure/org_edge_override.csv`. The file has CRLF line endings. Rows apply in order, so append at the end and remove older rows with the same key. `valid_to` is exclusive. Every structure proposal gets an independent per-row verification before it is applied.
+- **Spot check.** `SPOT_SEED=n python3 -I pipeline/spot_sample.py <MASTER>/csv . DYER`, then run `spot_workflow.js`.
+- **Geocoding.** Nominatim with User-Agent `historical-geocoder/1.0`, place names only, at most 1 request per second.
+
+## Done (recent rounds, newest first)
+
+- **Round 28: undated service rows.** 4,109 → 1,160 undated.
+  - 708 now have a real date, 950 were merged or dropped, and 1,291 have an estimated date (`date_precision='inferred'`).
+  - This is step "U" in clean.py, plus `curation/service_fixes.csv`.
+  - Verification against the source: 58 of 60 correct.
+- **Scroll flicker.** html now has a background, `content-visibility` is gone from table rows, and the blur is gone from sticky layers in v4.
+- **"Undated" label CSS.** The year column label no longer runs into the timeline dot.
+- **Round 27: locations.** 60 misgeocoded places fixed, including Seven Pines (it was in WV), Oak Grove, Rich Mountain and Brice's Cross Roads. They are in `curation/location_fixes.csv`, method `curated`.
+- **Map.**
+  - The theater views are Whole war, Eastern, Western, Trans-Mississippi, Lower Seaboard & Gulf, and Pacific & Far West.
+  - Choosing a view always reframes the map. The map fills the window. The theater dropdown shows the current theater.
+  - Bare URL → `#home`.
+- **Companies.** `pipeline/companies.py` writes `unit_companies.csv`, with 17,567 entries across 1,362 units.
+  - It handles quoted lists (`"A," "F"`), ranges, ordinals, wings and recruits, and excludes companies that belong to other units.
+  - Hand audit: 93% correct.
+- **Attachments as printed.** Condensed by `pipeline/attach_condense.py`, from 40,138 raw rows to 20,073 entries.
+  - Verified against the source: about 1% lost, about 6% wrong merges, about 13% duplicates remaining.
+- **A–Z bars** filter rather than jump. For units, the letter filters by state.
+- **Service splitting (step S).** Multi-event rows are split, for example "Moved to Savannah, June 1, thence to Georgetown, June 15".
+- **Round 26.** Spot check seed 3141 found 218/240 correct; 17 of the errors fixed. Cavalry Division, Gulf commanders re-pointed.
+- **v4design** created (design spec: `site_src/v4design/DESIGN_V4.md`).
+
+## Open / known issues
+
+1. **Attachments condensation.**
+   - About 13% of entries are still duplicates: named versus numbered brigades ("Martindale's Brigade" vs "2nd Brigade, Porter's Division"), and commander spellings (Pleasanton/Pleasonton).
+   - About 6% are wrong merges, mostly dates widened by one long or misprinted row.
+   - Example: 47th USCT, two District of Vicksburg periods merged across a XVI Corps stint.
+   - The 83rd and 88th USCT (Old) carry 1865 rows that probably belong to the "New" regiments.
+2. **Companies parsing, still missed:**
+   - lists that run across sentences;
+   - spelled-out ordinals ("Seventeenth Company");
+   - "4 Companies ordered to…" with no letters;
+   - "transferred to Ship 'Monticello'", which is treated as another unit.
+3. **Event IDs are not fully deterministic.** About 50 event IDs change between builds (`id_changes.csv`), and links to them can break. The cause is ordering in resolve/clean.
+4. **Locations not fixed (uncertain):** Chimneys, Va.; Webster, Mo.; Clover Hill, Va. Some curated coordinates are approximate: Mallory's Cross Roads, Sterling's, Porter's and David's Ferry plantations, Dog Walk, Hillsborough Ga., Sevier's Ford.
+5. **Structure.** 1,352 child-months still have more than one parent (V4 check).
+6. **service_fixes cannot change service_type.** Example: Elizabethtown, Ky. capture is still typed skirmish.
+7. **v4 at 1280px.** The map control selects show truncated labels.
+8. **Flicker** could not be reproduced headless. If it persists, get the user's browser and device.
+
+## In progress at time of writing
+
+- Showing estimated (inferred) dates as "c. Mar 1862" and fading guessed map positions.
+- Giving veterans and recruits transferred after muster-out the muster-out date.
+- Then two rounds of UI polish and data cleanup. Each round appends to the log below.
+
+## Round log
+
+<!-- Append one entry per round: date, what was done, counts, verification, what is left. -->

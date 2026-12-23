@@ -1,0 +1,140 @@
+/* apple.css (v4design): system-font, neutral, frosted-glass restyle layered over every module. Loaded last. */
+body{font-family:var(--ff-text);font-feature-settings:"kern";font-variant-numeric:normal}
+h1,h2,h3,h4{font-family:var(--ff-display);letter-spacing:var(--track-display);font-weight:600}
+h1,header h1{font-weight:700;letter-spacing:-.028em}
+.sc,small-caps{font-variant-caps:normal;letter-spacing:0}
+hr{border-top:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);font-family:var(--ff-text);color:var(--ink-2)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--focus) 60%,transparent);outline-offset:2px;border-radius:var(--r-sm)}
+::selection{background:color-mix(in srgb,var(--focus) 25%,transparent)}
+
+/* ---------- frosted sticky nav ---------- */
+.cw-top{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-bottom:1px solid light-dark(rgb(0 0 0/.08),rgb(255 255 255/.08));box-shadow:none}
+.cw-top-in{height:52px}
+.cw-wm{border-right:0}
+.cw-wm-t{font:600 var(--fs-l)/1.05 var(--ff-display);letter-spacing:-.02em}
+.cw-wm-s{font-variant-caps:normal;font-size:var(--fs-xs);letter-spacing:0;color:var(--ink-2)}
+.cw-g{font:400 var(--fs-s)/1 var(--ff-ui);color:light-dark(rgb(0 0 0/.8),rgb(255 255 255/.8));letter-spacing:-.01em}
+.cw-g:hover,.cw-g.on{color:var(--ink)}
+.cw-g::after{height:2px;border-radius:2px;background:var(--ink);left:14px;right:14px}
+.cw-sub{background:transparent;border-top:1px solid light-dark(rgb(0 0 0/.06),rgb(255 255 255/.06))}
+.cw-sub a,.cw-sub button{letter-spacing:-.01em}
+.cw-menu{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.tabs{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+
+/* ---------- buttons, inputs, selects: pills ---------- */
+button.btn,a.btn,select,input[type=search],input[type=date],input[type=text],.btn,.select,.input{border:0;border-radius:var(--r-pill);background-color:var(--fill);color:var(--ink);font-family:var(--ff-ui);font-weight:400;letter-spacing:-.01em;transition:background-color var(--dur-1) var(--ease-out),box-shadow var(--dur-1) var(--ease-out),transform var(--dur-1) var(--ease-out)}
+button.btn:hover,a.btn:hover,select:hover,.btn:hover{background-color:light-dark(rgb(118 118 128/.2),rgb(118 118 128/.34));border-color:transparent}
+button.btn:active,.btn:active{transform:scale(.97)}
+input[type=search],input[type=text],input[type=date]{background-color:var(--fill);box-shadow:none}
+input[type=search]:focus,input[type=text]:focus,select:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 45%,transparent)}
+select{padding-right:30px}
+.btn-primary,button.btn-primary,#play.mt-play,#v-map #play{background-color:var(--btn-bg);color:var(--btn-ink);font-weight:500}
+.btn-primary:hover,#v-map #play:hover{background-color:var(--btn-bg-h);color:var(--btn-ink)}
+.btn-quiet{background:transparent}
+.mt-transport>.btn{border-radius:var(--r-pill)!important;margin-left:4px!important}
+.mt-transport>.btn:first-child{margin-left:0!important}
+.btn.x,.btn-icon{border-radius:50%}
+kbd{border:0;background:var(--fill);border-radius:var(--r-xs)}
+
+/* ---------- segmented controls ---------- */
+.seg,.cwt-dens{background:var(--fill);border-radius:var(--r-md);padding:2px;gap:0;border:0}
+.seg-pill{background:var(--fill);border:0;border-radius:var(--r-pill);padding:2px}
+.seg-pill>button{border-radius:var(--r-pill);color:var(--ink-2);font-weight:500}
+.seg-pill>[aria-pressed=true],.seg-pill>[aria-selected=true],.seg-pill>.on{background:light-dark(#fff,#636366);color:var(--ink);box-shadow:0 2px 6px rgb(0 0 0/.12)}
+.seg>button,.seg>a{border-radius:8px;color:var(--ink);font-weight:400;transition:background-color var(--dur-2) var(--ease-out),box-shadow var(--dur-2) var(--ease-out)}
+.seg>button::after,.seg>a::after{display:none}
+.seg>[aria-selected=true],.seg>[aria-current=page],.seg>[aria-current=true],.seg>.on{background:light-dark(#fff,#636366);box-shadow:0 3px 8px rgb(0 0 0/.12),0 3px 1px rgb(0 0 0/.04);font-weight:600}
+
+/* ---------- pills, badges, chips ---------- */
+.badge,.pill,.dt-tag,.chip,.cwt-chip{font-variant-caps:normal;letter-spacing:0;font-weight:500;font-size:var(--fs-xs);border:0;background:var(--fill);color:var(--ink);border-radius:var(--r-pill);height:22px;padding:0 9px}
+.pill.u,.badge.u{background:var(--union-2);color:light-dark(#0055b3,#64b5ff)}
+.pill.c,.badge.c{background:var(--confed-2);color:light-dark(#6e5236,#e0c09c)}
+.kv dt,.dt-kv dt,.sides h4,.oob .ech,.stat span,header .kick,.kicker,.hm-kick{font-variant-caps:normal;letter-spacing:0;font-family:var(--ff-ui)}
+.cite-chip,.dt-cite{border-bottom:0;background:var(--fill);border-radius:6px;padding:0 6px;color:var(--ink-2)}
+a.cite-chip:hover,a.dt-cite:hover{background:var(--accent-2);color:var(--accent)}
+
+/* ---------- cards ---------- */
+.card,.hm-card,.dt-fact,.st-card,.warside .panel,.mt-legend,.pl-help-box,.pop{background:var(--paper-2);border:0;border-radius:var(--r-card);box-shadow:var(--shadow-1)}
+.card:hover,.hm-card:hover{box-shadow:var(--sh-3)}
+.hm-card,.card{transition:box-shadow var(--dur-3) var(--ease-out),transform var(--dur-3) var(--ease-out)}
+.hm-card:hover{transform:translateY(-2px)}
+.warside .panel{border-top:0;padding:18px 18px 14px}
+.warside .panel h3{font:600 var(--fs-l)/1.2 var(--ff-display);letter-spacing:-.02em}
+#panel h2{font:700 var(--fs-xl)/1.15 var(--ff-display);letter-spacing:-.025em}
+.sides>div{border-radius:var(--r-lg);padding:10px 12px}
+.raw{border-radius:var(--r-lg);background:var(--paper-3)}
+
+/* ---------- map ---------- */
+.bigdate{font:700 var(--fs-3xl)/1 var(--ff-display);letter-spacing:-.03em}
+.date{font-family:var(--ff-display);font-weight:700;letter-spacing:-.03em}
+.bigdate small{font-weight:400;color:var(--ink-2);letter-spacing:-.01em}
+#mapbox,.mapbox{border-radius:var(--r-card);overflow:hidden}
+.mapbox .st{stroke:light-dark(#d2d2d7,#3a3a3c)}
+.mt-legend{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);background:var(--glass)}
+.tipb,#tip,.tip,.mt-tip,.tl-tip,.mt-lg-tip{background:var(--tip-bg);color:var(--tip-ink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:var(--r-md);border:0;box-shadow:var(--sh-3);font-family:var(--ff-ui)}
+.ticker li{border-bottom:1px solid var(--rule);border-radius:0;padding:8px 6px}
+.ticker li:hover{background:var(--hover);border-radius:var(--r-sm)}
+.keys,.legend{font-family:var(--ff-ui);font-weight:400}
+.mt-pre{border-radius:var(--r-pill)}
+
+/* ---------- tables, pagers, A-Z ---------- */
+th{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);font-variant-caps:normal;letter-spacing:0;font-weight:600;font-size:var(--fs-xs);color:var(--ink-2);border-bottom:1px solid var(--rule);box-shadow:inset 0 -1px 0 var(--rule)}
+td{border-bottom:1px solid var(--rule)}
+tr:hover td{background:var(--hover)}
+.cwt-pg-b,.cwt-pg-n,.cwt-az a,.cwt-az button,.cwt-az-l{border-radius:var(--r-pill)}
+.cwt-pg-n[aria-current],.cwt-pg-n.on,.cwt-az .on,.cwt-az [aria-current]{background:var(--ink);color:var(--paper);border-color:transparent}
+
+/* ---------- detail pages, drawers, sheets, modals ---------- */
+#drawer,.sheet{background:var(--paper);border:0;box-shadow:var(--sh-3)}
+#drawer{border-radius:var(--r-sheet) 0 0 var(--r-sheet)}
+.sheet-bottom{border-radius:var(--r-sheet) var(--r-sheet) 0 0}
+.dt-title{font-family:var(--ff-display);font-weight:700;letter-spacing:-.03em}
+.dt-snav,.dt-mbar{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.dt-dot{box-shadow:0 0 0 3px var(--paper)}
+.dt-cobtn{border-radius:var(--r-pill);border:0;background:var(--fill)}
+.dt-cobtn:hover{background:var(--accent-2);color:var(--accent)}
+body::after{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.scrim{background:var(--overlay)}
+
+/* ---------- home ---------- */
+.hm-h1{font:700 var(--fs-hero)/1.05 var(--ff-display);letter-spacing:-.035em}
+.hm-lede{font-size:var(--fs-l);color:var(--ink-2);letter-spacing:-.015em}
+.hm-stat b,.stat b{font-family:var(--ff-display);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stats{border-top:1px solid var(--rule)}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:no-preference){.view.on:not(#v-map){animation:v4in var(--dur-3) var(--ease-out)}}
+@keyframes v4in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cw-top .tabs{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* home search: one pill, no inner field */
+.hm-search{border:0;border-radius:var(--r-pill);background:var(--paper-2);box-shadow:var(--shadow-1)}
+.hm-search:focus-within{outline:none;box-shadow:var(--shadow-1),0 0 0 3px color-mix(in srgb,var(--focus) 45%,transparent)}
+.hm-search input,.hm-search input[type=search],.hm-search input[type=text]{background:none!important;box-shadow:none!important;border-radius:0}
+.hm-cta>:first-child{background-color:var(--btn-bg);color:var(--btn-ink)}
+.hm-cta>:first-child:hover{background-color:var(--btn-bg-h);color:var(--btn-ink)}
+/* detail fact tiles: spaced cards */
+.dt-facts{gap:8px;border:0;padding:4px 0}
+.dt-fact{box-shadow:none;background:var(--paper-3);border-radius:var(--r-lg);border:0!important}
+/* desktop: map controls on one row; selects shrink first */
+@media (min-width:1025px){
+body.on-map .dhead{flex-wrap:nowrap;gap:12px}
+#v-map .mt-bar .bigdate{font-weight:700;font-size:var(--fs-2xl);flex:0 1 auto;min-width:9rem}
+#v-map .dhead .ctl{flex:1 1 auto!important;flex-wrap:nowrap!important;gap:6px;min-width:0;justify-content:flex-end}
+#v-map .mt-transport,#v-map .mt-speed{flex:0 0 auto}
+#v-map .mt-speed>button{padding:0 8px}
+#v-map .mt-filters{flex:0 1 auto;min-width:0;gap:6px}
+#v-map .mt-filters select.mt-sel{flex:0 1 auto;min-width:5.5rem;max-width:11rem;padding:0 24px 0 11px;background-position:right 7px center;font-size:var(--fs-s)}
+}
+@media (min-width:1025px){body.on-map .dhead .bigdate{overflow:hidden}body.on-map .dhead .bigdate small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* ---------- scroll stability: frosted glass only on the main nav ----------
+   backdrop-filter on sticky/fixed layers (table headers, sub-nav, section nav, legend, the full-viewport scrim)
+   re-samples the page under them every scroll frame; Safari/iOS blanks or flashes them white while scrolling.
+   Keep the frosted look on .cw-top (and its dropdown), use near-opaque fills elsewhere. */
+th,.tabs,.dt-snav,.dt-mbar,.mt-legend{-webkit-backdrop-filter:none;backdrop-filter:none}
+th{background:var(--paper)}
+.tabs,.dt-snav,.dt-mbar{background:var(--paper)}
+.mt-legend{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
+body::after{-webkit-backdrop-filter:none;backdrop-filter:none}

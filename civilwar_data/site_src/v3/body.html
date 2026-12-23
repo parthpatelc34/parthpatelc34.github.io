@@ -1,0 +1,96 @@
+<body class="on-map">
+<div class="cw-top" id="cw-top" role="banner">
+ <div class="cw-top-in">
+  <button type="button" class="cw-burger" id="cw-burger" aria-expanded="false" aria-controls="cw-menu" aria-label="Open menu"><span class="cw-burger-i" aria-hidden="true"></span></button>
+  <a class="cw-wm" href="#home" aria-label="Dyer's Compendium, home"><span class="cw-wm-t">Dyer&rsquo;s Compendium</span><span class="cw-wm-s">The Union Army, 1861&ndash;1865</span></a>
+  <nav class="cw-groups" id="cw-groups" aria-label="Sections"></nav>
+  <nav class="tabs" id="tabs">
+   <button data-v="home">Home</button><button data-v="map" class="on">Map</button><button data-v="timeline">Timeline</button><button data-v="events">Battles &amp; engagements</button><button data-v="camps">Campaigns</button><button data-v="ops">Expeditions &amp; raids</button><button data-v="moves">Troop movements</button><button data-v="units">Regiments</button>
+   <button data-v="cmds">Commands</button><button data-v="people">Commanders</button><button data-v="navy">Navy</button><button data-v="data">Data &amp; method</button>
+   <div class="cw-slot" data-slot="tabs-end"></div>
+  </nav>
+ </div>
+ <div class="cw-sub" id="cw-sub" hidden></div>
+</div>
+<div class="cw-menu" id="cw-menu" hidden></div>
+<main>
+<section class="view" id="v-home" aria-label="Home"></section>
+<section class="view" id="v-timeline" aria-label="Timeline"></section>
+<section class="view on" id="v-map">
+ <div class="stage">
+  <div class="mapcol">
+   <div class="dhead">
+    <div class="bigdate" id="date">September 17, 1862<small id="dnote">Loading…</small></div>
+    <div class="ctl">
+     <button class="btn" id="play" aria-pressed="false">Play</button>
+     <select id="zoom" aria-label="Map area"><option value="" hidden>Custom view</option><option value="all">Whole war</option><option value="east">Eastern Theater</option><option value="wt">Western Theater</option><option value="tm">Trans-Mississippi</option><option value="coast">Lower Seaboard &amp; Gulf</option><option value="pac">Pacific &amp; Far West</option></select>
+     <select id="speed" aria-label="Speed"><option value="1">1 day/sec</option><option value="3">3 days/sec</option><option value="7" selected>1 week/sec</option><option value="30">1 month/sec</option></select>
+     <span class="cw-slot" data-slot="map-controls"></span>
+     <select id="chap" aria-label="State"><option value="">All states</option></select>
+     <select id="campsel" aria-label="Campaign"><option value="">All campaigns under way</option></select>
+    </div>
+   </div>
+   <div class="mapbox" id="mapbox"><svg id="base" viewBox="0 0 975 610" aria-hidden="true"></svg><canvas id="ncv" aria-hidden="true"></canvas><canvas id="cv" tabindex="0" aria-label="Map of engagements and unit positions. Click a point for details; arrow keys step a week; space plays."></canvas><div id="mvtip" class="tipb" hidden></div><div class="cw-slot" data-slot="map-overlay"></div></div>
+   <canvas id="hist" tabindex="0" role="slider" aria-label="Date. Bars show engagements per week; click or drag to move in time"></canvas>
+   <div class="keys" id="mvkey"></div>
+   <p class="note fs-s">Drag along this chart to move through the war; each bar is one week of engagements. Arrow keys step a week, space plays.</p>
+   <div class="keys">
+    <label><input type="checkbox" id="f0" checked><i style="background:var(--red)"></i>Battles, engagements, actions, sieges</label>
+    <label><input type="checkbox" id="f1" checked><i style="background:var(--sk)"></i>Skirmishes and affairs</label>
+    <label><input type="checkbox" id="f2" checked><i style="background:var(--ex)"></i>Expeditions, scouts, raids</label>
+    <label><input type="checkbox" id="f3"><i style="background:var(--inc)"></i>Troop movements</label>
+    <span><i class="ring ring-ink"></i>Major (15+ records or 500+ Union losses)</span>
+   </div>
+   <div class="keys mt">
+    <label><input type="checkbox" id="gcp" checked> Campaign areas</label>
+    <label><input type="checkbox" id="gmv" checked> Regiments and batteries</label>
+    <label><input type="checkbox" id="grr" checked> Railroads and rivers, 1861</label>
+    <label><input type="checkbox" id="grail"> Moves follow the railroads (slower)</label>
+    <label><input type="checkbox" id="gsure"> Fade guessed positions</label>
+    <input type="search" id="ufind" hidden aria-hidden="true" tabindex="-1" list="ulist"><datalist id="ulist"></datalist>
+   </div>
+   <div class="cw-slot" data-slot="map-below"></div>
+  </div>
+  <aside class="warside">
+   <div class="cw-slot" data-slot="side-top"></div>
+   <div class="panel" id="panel" hidden></div>
+   <div class="panel" id="weekp"><h3>Fighting this week</h3><ul class="ticker" id="ticker"></ul></div>
+   <div class="cw-slot" data-slot="side-bottom"></div>
+  </aside>
+ </div>
+</section>
+<section class="view" id="v-events"><h2 class="v-title">Battles &amp; engagements</h2><p class="note">Fighting only: battles, engagements, actions, assaults, sieges, bombardments, skirmishes and affairs. Expeditions and raids, troop movements and campaigns have their own tabs.</p><div class="tblbar"><input type="search" placeholder="Search battles, places, states…" data-t="events"><select id="evcat"><option value="">All fighting</option><option value="0">Battles, engagements, actions, sieges</option><option value="1">Skirmishes and affairs</option></select><select id="evst"><option value="">All states</option></select><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-camps"><h2 class="v-title">Campaigns</h2><p class="note">Campaigns and major operations, each with the engagements fought within it and the Union units that took part. Pick one to see its reach on the map.</p><div class="tblbar"><input type="search" placeholder="Search campaigns…" data-t="camps"><select id="cth"><option value="">All theaters</option></select><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-ops"><h2 class="v-title">Expeditions &amp; raids</h2><p class="note">Expeditions, scouts, reconnaissances, raids and limited operations: Dyer records them alongside the fighting, but most were marches into enemy country that may or may not have met resistance.</p><div class="tblbar"><input type="search" placeholder="Search expeditions, scouts, raids…" data-t="ops"><select id="opst"><option value="">All states</option></select><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-moves"><h2 class="v-title">Troop movements</h2><p class="note">Marches, transfers, occupations, evacuations and pursuits named in the records, with no fighting implied. Day-to-day positions of every unit are on the map.</p><div class="tblbar"><input type="search" placeholder="Search movements…" data-t="moves"><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-units"><h2 class="v-title">Regiments</h2><div class="tblbar"><input type="search" placeholder="Search regiments, e.g. 20th Maine…" data-t="units"><select id="ust"><option value="">All states</option></select><select id="uarm"><option value="">All arms</option></select><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-cmds"><h2 class="v-title">Commands</h2><p class="note">Armies, departments, corps, divisions and brigades from Part I of the Compendium, with their commanders in order and the number of regiments assigned.</p><div class="tblbar"><input type="search" placeholder="Search commands…" data-t="cmds"><select id="ctype"><option value="">All types</option></select><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-people"><h2 class="v-title">Commanders</h2><div class="tblbar"><input type="search" placeholder="Search commanders…" data-t="people"><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-navy"><div class="two"><div><h2>Ships named</h2><div class="tblbar"><input type="search" placeholder="Search ships…" data-t="vessels"><span class="count"></span></div><div class="tw" id="tw-vessels"></div></div><div><h2>Naval actions</h2><div class="tblbar"><input type="search" placeholder="Search naval actions…" data-t="naval"><span class="count"></span></div><div class="tw" id="tw-naval"></div></div></div></section>
+<section class="view" id="v-data">
+  <h2>The data</h2>
+  <p class="note">Everything on this page comes from Frederick H. Dyer, <i>A Compendium of the War of the Rebellion</i> (Des Moines, 1908): Part I (statistics, the organization of every army, corps, division and brigade, and an index of every regiment's assignments), Part II (a chronological record of more than ten thousand engagements by state, with the troops engaged and losses) and Part III (a history of every Union regiment, battery and company). Download the tables and use them freely.</p>
+  <div class="dl" id="dl"></div>
+  <h3>How it was made</h3>
+  <ul class="note">
+    <li>The text of the three PDFs (4,945 pages) was split into 138 chunks at regiment and section boundaries. Two AI agents read each chunk independently and extracted every unit, assignment, service entry, engagement, command, commander, place, movement, ship and loss figure; a third compared the two against the text, settled each disagreement (logged in <code>conflicts.csv</code>) and made a further pass for anything both missed.</li>
+    <li>Units, engagements, places, commands and commanders were then merged across all three parts. A battle that appears in Part II's chronology and in hundreds of regimental histories is one row; every unit tied to it is in <code>event_participants</code>, marked by which part(s) attest it.</li>
+    <li>Cleaning: rule-based merging left many duplicates, because Dyer's chronology, his index and the regimental histories name the same fight differently. Two dedupe rounds (24 agents) proposed about 7,400 merges, taking the event list from 23,800 to 16,500. Six more cleanup rounds followed. Each round audited the data and had agents write curation files: further merges, renamed and re-dated events, fixed locations, merged units, people and commands, removed duplicate service and loss rows. The last round split apart records that had been wrongly fused, for example veteran or reorganized regiments that had been merged into the original regiment. In every round, separate agents checked a random sample against Dyer's pages, and any decision judged wrong or unsure was dropped (roughly 97–100% of each sample was right). The final data has <span data-stat="events">14,027</span> events, <span data-stat="units">3,967</span> units and <span data-stat="service">111,061</span> service records (as of <span data-stat="generated_at">2026-12-23</span>). Every decision is listed in <code>curation/</code>.</li>
+    <li>Classes and campaigns: agents sorted every event into fighting (battles, engagements, skirmishes, sieges), expeditions and raids, troop movements (marches, transfers, occupations, duty), campaigns and administrative entries; movements are off the map by default. 112 campaigns, built from Dyer's campaign entries and checked by a second agent, collect their battles when a record names the campaign, or when most of a fight's units belong to the campaign at that date.</li>
+    <li>Cross-checks: the corps assignment of a regiment in a given month agrees between Part I and Part III in 99.1% of 34,014 unit-months; 27,500 unit-battle links are attested by both Part II and Part III. See the QA report.</li>
+    <li>Places were geocoded with OpenStreetMap Nominatim, accepting a match only when it falls in the state the text gives; places Dyer names without a state took it from the engagement or from the neighbouring entries of the same regiment's record. A unit's position on the map is the place its record puts it, moving between stations.</li>
+    <li>Exploring the data: a search box (press <kbd>/</kbd>) finds units, battles, campaigns, commanders and places, and tolerates abbreviations and typos. Unit, battle, campaign and commander pages show a route map, a service timeline, attachments, losses and forces, with the Dyer page cited on every fact. On the map you can follow up to three regiments along their routes, read the names of major battles as the war reaches them, and jump to any date with the date picker, the month and year menus or the preset battles. A Statistics tab charts deaths by state, casualties by month and the bloodiest regiments, and every bar opens the records behind it. There is a light and a dark theme, keyboard shortcuts (press <kbd>?</kbd>) and a layout for phones. Detail data loads only when it is first needed.</li>
+    <li>Structure views: the Order of battle tab shows any army or department as a tree for a chosen month (synced with the map); formation pages, chain-of-command strips on unit pages, event orders of battle and casualty rollups, commands held by each commander, and the Navy tab's squadrons, vessels and opponents are built from Dyer's Part I organization tables, each line carrying its page citation (the squadron list is curated, not from Dyer).</li>
+    <li>Limits: Dyer is a Union compendium, so Confederate forces appear only as the opposing forces he names; machine extraction can err; check the cited page before relying on a fact.</li>
+  </ul>
+</section>
+</main>
+<div id="drawer"><button class="btn x" onclick="closeDrawer()" aria-label="Close"><svg class="dt-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><div class="cw-slot" data-slot="drawer-top"></div><div id="dbody"></div></div>
+<div id="tip"></div>
+<footer><div class="cw-slot" data-slot="footer"></div>Source: Frederick H. Dyer, <i>A Compendium of the War of the Rebellion</i> (1908). Extraction, map and data by Parth Patel. Also: <a href="../civilwar_data/official_records_s1v1/">Official Records, Vol. I dataset</a> · earlier versions <a href="../civilwar_v2/">v2</a> · <a href="../civilwar/">v1</a>.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="app.js"></script>
+<script>CW.loadModules('modules/manifest.json')</script>
+</body>
+</html>
