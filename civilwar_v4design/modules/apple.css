@@ -117,3 +117,14 @@ body::after{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 /* detail fact tiles: spaced cards */
 .dt-facts{gap:8px;border:0;padding:4px 0}
 .dt-fact{box-shadow:none;background:var(--paper-3);border-radius:var(--r-lg);border:0!important}
+/* desktop: map controls on one row; selects shrink first */
+@media (min-width:1025px){
+body.on-map .dhead{flex-wrap:nowrap;gap:12px}
+#v-map .mt-bar .bigdate{font-weight:700;font-size:var(--fs-2xl);flex:0 1 auto;min-width:9rem}
+#v-map .dhead .ctl{flex:1 1 auto!important;flex-wrap:nowrap!important;gap:6px;min-width:0;justify-content:flex-end}
+#v-map .mt-transport,#v-map .mt-speed{flex:0 0 auto}
+#v-map .mt-speed>button{padding:0 8px}
+#v-map .mt-filters{flex:0 1 auto;min-width:0;gap:6px}
+#v-map .mt-filters select.mt-sel{flex:0 1 auto;min-width:5.5rem;max-width:11rem;padding:0 24px 0 11px;background-position:right 7px center;font-size:var(--fs-s)}
+}
+@media (min-width:1025px){body.on-map .dhead .bigdate{overflow:hidden}body.on-map .dhead .bigdate small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
