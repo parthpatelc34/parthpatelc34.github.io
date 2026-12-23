@@ -18,6 +18,8 @@ civilwar_data/
     clean.py                  ← deterministic cleanup + curation overlays (step 5d)
     classify_batches.py / classify_workflow.js ← agent classification of new events
     geocode.py                ← Nominatim geocoder (cached, state-checked, 1 req/1.1 s)
+    structure.py              ← structural model (org tree, lineage, commanders, event tree, CSA, navy) + V1–V14 (step 6b)
+      structure_{army,lineage,attach,commanders,events,csa,navy}.py, structure_common.py ← its parts
     build_master.py           ← master CSV + SQLite + QA report + cross-checks
     prep_site.py              ← master → civilwar_v3 data files
     spot_sample.py / spot_workflow.js ← independent spot check against the page text
@@ -147,6 +149,10 @@ Work in a local folder, e.g. `~/Downloads/<SRC>/work/`, with `pipeline/` copied 
 6. **Geocode** the new places (most-referenced first; cache reused):
    `python3 -I pipeline/geocode.py <work>/resolved pipeline/geocache.json`
    Only "<place>, <State>, USA" is sent, with a generic User-Agent. A match is accepted only if its address is in that state (Virginia↔West Virginia and Dakota/Indian Territory equivalents are allowed). This runs at about one place per second; a few thousand places is an hour or two.
+
+6b. **Structure tables** (after clean.py, before build_master.py):
+   `python3 -I pipeline/structure.py`   (`--no-run` re-integrates and re-validates existing part outputs)
+   Runs the parts in order army (P1 command tree) → lineage (P2 From/To + "Formerly") → attach (P3 unit_attachments resolved top-down by date and reconciled by source priority) → commanders (P4) → events (P5) → csa (P7, also reads `OR_S1V1.sqlite`) → navy (P8), then integrates them into `org_node`, `org_node_name`, `org_edge`, `org_edge_conflict`, `person_all`, `person_alias_all`, `command_assignment_all`, `event_participation_all` and runs checks V1–V14 of `STRUCTURE_DESIGN.md` plus referential integrity, writing `<work>/structure/validation.json`. Exit code 1 on a hard failure (cycles, dangling ids, V14); the other checks are WARN with counts. Edges that break echelon order or close a cycle are dropped into `integration_conflicts.csv`. Every part writes a `*_conflicts.csv` review queue; curation seeds live in `<work>/curation/structure/`. The parts read `master/csv`, so they see the previous master build: rerun structure.py after a rebuild when the master changed a lot. `build_master.py` copies `<work>/structure/*.csv` and `validation.json` into `<master>/structure/` when the folder exists.
 
 7. **Build and QA the master:**
    `python3 -I pipeline/build_master.py <work> <repo>/civilwar_data/dyer_compendium pipeline/sources.json`

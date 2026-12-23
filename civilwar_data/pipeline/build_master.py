@@ -174,3 +174,12 @@ for t, c in [('events','event_id'),('units','unit_id'),('locations','location_id
 db.commit(); db.close()
 import shutil; shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data_dictionary.md'), os.path.join(OUT, 'reports', 'data_dictionary.md'))
 print('\n'.join(rep[:60]))
+
+# ------------- structure tables (optional; produced by structure.py) -------------
+_sdir = os.path.join(WORK, 'structure')
+if os.path.isdir(_sdir):
+    _sout = os.path.join(OUT, 'structure'); os.makedirs(_sout, exist_ok=True)
+    for _f in sorted(glob.glob(os.path.join(_sdir, '*.csv'))):
+        shutil.copy(_f, os.path.join(_sout, os.path.basename(_f)))
+    if os.path.exists(os.path.join(_sdir, 'validation.json')):
+        shutil.copy(os.path.join(_sdir, 'validation.json'), os.path.join(_sout, 'validation.json'))

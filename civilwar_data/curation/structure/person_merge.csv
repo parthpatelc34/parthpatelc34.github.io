@@ -1,0 +1,17 @@
+person_id,into_person_id,name,into_name,side,score,status,evidence
+P910870b222,P5935fa0786,"Wood, J., Jr.","Wood, J.",USA,0.890,review,"initials equal; same side; 2 shared command(s); same geography: army of the cumberland,cumberland,twentieth; suffix on one name only (capped below auto-merge)"
+P39dc8eb4b6,Pfdb1191266,"Hamilton, S.","Hamilton, C.S.",USA,0.700,review,"initials suffix-compatible; same side; 2 shared command(s); service dates overlap; same geography: army miss,army of the mississippi"
+P805aa156bf,Pac4035e38a,"Wallace, Lew","Wallace, W. H. L.",USA,0.700,review,"initials suffix-compatible; same side; 1 shared command(s); service dates overlap; same geography: army of the tennessee,army tenn,dept of the missouri"
+P0fd614baf2,P3532d6651c,"Smith, M.","Smith, M.L.",USA,0.500,review,initials prefix-compatible; same side; service dates overlap; same geography: dept of the tennessee
+P364be3dd58,Pe9e011b9dd,"Barnes, Jos. H.","Barnes, James",USA,0.500,review,"initials prefix-compatible; same side; service dates overlap; same geography: army of the potomac,potomac"
+Pdfdd492b50,Pcf8ceee495,"Jones, Simeon","Jones, S.B.",USA,0.450,review,"initials prefix-compatible; same side; same geography: dept of the gulf,gulf"
+P3aaa3de4cc,P4a8451a7c0,"Hays, Wm.","Hays, W. H.",USA,0.400,review,initials prefix-compatible; same side; service dates overlap
+P3c9f890a31,Pf54440e0c7,"Putnam, H.","Putnam, H.S.",USA,0.400,review,initials prefix-compatible; same side; service dates overlap
+P4ba7c8e5fa,Pcbb3b10b52,"Harding, C. P.","Harding, Chester, Jr.",USA,0.400,review,initials prefix-compatible; same side; service dates overlap; suffix on one name only (capped below auto-merge)
+P6acd45b221,P30082f4f70,"Smith, James","Smith, A.J.",USA,0.400,review,initials suffix-compatible; same side; service dates overlap; same geography: gulf
+P6acd45b221,Pc1b8d7c73c,"Smith, James","Smith, J.E.",USA,0.400,review,initials prefix-compatible; same side; service dates overlap
+P8f6fe53b35,Paba2c57db3,"Buell, C.","Buell, D.C.",USA,0.400,review,initials suffix-compatible; same side; service dates overlap; same geography: potomac
+P910870b222,P6b5fc63565,"Wood, J., Jr.","Wood, Thos. J.",USA,0.400,review,"initials suffix-compatible; same side; service dates overlap; same geography: army of the cumberland,cumberland; suffix on one name only (capped below auto-merge)"
+P91267551f3,P56ac962247,"Logan, J.","Logan, John A.",USA,0.400,review,initials prefix-compatible; same side; service dates overlap
+Paeb502ca75,P45ac50fdb9,"Williams, John","Williams, J.M.",USA,0.400,review,initials prefix-compatible; same side; service dates overlap
+Pcf349acdf1,Pc33c68afc6,"Granger, G. F.","Granger, Gordon",USA,0.400,review,initials prefix-compatible; same side; service dates overlap

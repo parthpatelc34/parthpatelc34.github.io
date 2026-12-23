@@ -1,0 +1,466 @@
+person_id,side,surname,given,initials,suffix,display_name,birth,death,wikidata_qid,branch,sources,origin,or_person_id,note
+P006b8d341b,CSA,Pitts,,,,Pitts,,,,militia,OR_S1V1:p620;OR_S1V1:p685,OR,PER-0678,Captain
+P00741465da,CSA,Baker,Bolling,B.,,"Baker, Bolling",,,,civil,OR_S1V1:p494,OR,PER-0039,
+P0085688412,CSA,Maclin,Sackfield,S.,,"Maclin, Sackfield",,,,army,OR_S1V1:p545;OR_S1V1:p590;OR_S1V1:p592;OR_S1V1:p595;OR_S1V1:p601;OR_S1V1:p648;OR_S1V1:p668;OR_S1V1:p677;OR_S1V1:p681;OR_S1V1:p686,OR,PER-0529,Colonel
+P008a5e083e,STATE-SC,McQueen,John,J.,,"McQueen, John",,,,civil,OR_S1V1:p139,OR,PER-0577,civil office
+P0094404414,STATE-AL,Baker,(Captain),,,"Baker, (Captain)",,,,volunteers,OR_S1V1:p490,OR,PER-0038,Captain
+P013ce8c943,STATE-SC,Huger,Hamilton (?),H.,,"Huger, Hamilton (?)",,,,artillery,OR_S1V1:p347,OR,PER-0431,
+P0226434071,CSA,Walker,Leroy Pope,L.P.,,"Walker, Leroy Pope",,,,civil,OR_S1V1:p33;OR_S1V1:p35;OR_S1V1:p69;OR_S1V1:p288;OR_S1V1:p289;OR_S1V1:p302;OR_S1V1:p328;OR_S1V1:p380;OR_S1V1:p484;OR_S1V1:p486;OR_S1V1:p487;OR_S1V1:p490;OR_S1V1:p491;OR_S1V1:p494;OR_S1V1:p496;OR_S1V1:p497;OR_S1V1:p498;OR_S1V1:p500;OR_S1V1:p502;OR_S1V1:p503;OR_S1V1:p504;OR_S1V1:p505;OR_S1V1:p508;OR_S1V1:p509;OR_S1V1:p510;OR_S1V1:p511;OR_S1V1:p513;OR_S1V1:p659;OR_S1V1:p661;OR_S1V1:p665;OR_S1V1:p677;OR_S1V1:p681;OR_S1V1:p706;OR_S1V1:p739;OR_S1V1:p740;OR_S1V1:p742,OR,PER-0892,civil office
+P026945a255,CSA,Hooper,Johnson Jones,J.J.,,"Hooper, Johnson Jones",,,,civil,OR_S1V1:p496,OR,PER-0414,civil office
+P026e2bbad4,CSA,Blake,F. D.,F.D.,,"Blake, F. D.",,,,volunteers,OR_S1V1:p49;OR_S1V1:p60;OR_S1V1:p62,OR,PER-0072,volunteer lieutenant
+P02b17a8c07,CSA,Lamar,Thomas G.,T.G.,,"Lamar, Thomas G.",,,,volunteers,OR_S1V1:p41;OR_S1V1:p46;OR_S1V1:p55;OR_S1V1:p297;OR_S1V1:p298;OR_S1V1:p300;OR_S1V1:p301,OR,PER-0490,Colonel
+P03bae8a6b1,STATE-SC,Touche,(unknown),U.,,"Touche, (unknown)",,,,volunteers,OR_S1V1:p65,OR,PER-0857,Private
+P04733701e5,STATE-SC,Mowry,(unknown),U.,,"Mowry, (unknown)",,,,army,OR_S1V1:p59,OR,PER-0615,Lieutenant
+P0492d9c350,STATE-SC,North,James H.,J.H.,,"North, James H.",,,,navy,OR_S1V1:p281;OR_S1V1:p282,OR,PER-0636,Captain
+P0585cff681,CSA,Reagan,John Henninger,J.H.,,"Reagan, John Henninger",,,,civil,OR_S1V1:p659;OR_S1V1:p660;OR_S1V1:p669;OR_S1V1:p676,OR,PER-0710,civil office
+P058ef0dd1f,CSA,Paul,(Lieutenant),L.,,"Paul, (Lieutenant)",,,,militia,OR_S1V1:p620;OR_S1V1:p688,OR,PER-0658,Lieutenant
+P059b46a20a,STATE-SC,Brownfield,(unknown) (Sergeant),U.S.,,"Brownfield, (unknown) (Sergeant)",,,,volunteers,OR_S1V1:p65,OR,PER-0115,Sergeant
+P0643a6475b,CSA,Lynch,Arthur,A.,,"Lynch, Arthur",,,,navy,OR_S1V1:p44;OR_S1V1:p50,OR,PER-0523,Surgeon
+P06f75d44aa,STATE-TX,Gord,M. Spalding,M.S.,,"Gord, M. Spalding",,,,militia,OR_S1V1:p593;OR_S1V1:p594,OR,PER-0327,First Lieutenant
+P0713be5e06,CSA,Rutledge,John,J.,,"Rutledge, John",,,,navy,OR_S1V1:p42;OR_S1V1:p55;OR_S1V1:p312,OR,PER-0754,Lieutenant
+P0720811ac7,STATE-TX,Willie,James,J.,,"Willie, James",,,,civil,OR_S1V1:p621;OR_S1V1:p688,OR,PER-0939,General
+P07b853ca79,CSA,Braggs,(Captain),,,"Braggs, (Captain)",,,,army,OR_S1V1:p497,OR,PER-0096,Captain
+P07c2d0d3fd,CSA,Lamb,(first name unknown),F.N.U.,,"Lamb, (first name unknown)",,,,volunteers,OR_S1V1:p54,OR,PER-0491,Lieutenant
+P07d340e190,STATE-SC,Mackay,(unknown),U.,,"Mackay, (unknown)",,,,volunteers,OR_S1V1:p65,OR,PER-0528,Private
+P08200eaf90,STATE-LA,Theard,Paul E.,P.E.,,"Theard, Paul E.",,,,militia,OR_S1V1:p531,OR,PER-0836,Major
+P0825a47816,CSA,Flemming,(first name unknown),F.N.U.,,"Flemming, (first name unknown)",,,,army,OR_S1V1:p47;OR_S1V1:p60;OR_S1V1:p61,OR,PER-0276,Second Lieutenant
+P08a17a4c7e,STATE-SC,De Saussure,Wilmot G.,W.G.,,"De Saussure, Wilmot G.",,,,army,OR_S1V1:p58;OR_S1V1:p66;OR_S1V1:p67,OR,PER-0226,Colonel
+P0a667703b6,STATE-GA,Glenn,Luther J.,L.J.,,"Glenn, Luther J.",,,,civil,OR_S1V1:p739,OR,PER-0321,civil office
+P0aab253aa8,STATE-SC,Sullivan (private),,S.,,Sullivan (private),,,,artillery,OR_S1V1:p342,OR,PER-0822,Private
+P0ba7ed68a7,STATE-SC,Mayor of Charleston (unnamed),,M.O.C.,,Mayor of Charleston (unnamed),,,,civil,OR_S1V1:p107,OR,PER-0553,civil office
+P0be47e9ad2,STATE-AR,Burgevin,Edmund,E.,,"Burgevin, Edmund",,,,militia,OR_S1V1:p704;OR_S1V1:p728;OR_S1V1:p729,OR,PER-0125,Adjutant-General of Arkansas
+P0c271f2920,CSA,Fuller,E. W.,E.W.,,"Fuller, E. W.",,,,militia,OR_S1V1:p55,OR,PER-0299,Sergeant
+P0ca2a171ce,CSA,Coltart,John G.,J.G.,,"Coltart, John G.",,,,volunteers,OR_S1V1:p509,OR,PER-0186,Colonel
+P0d70e8d241,CSA,Riley,(first name unknown),F.N.U.,,"Riley, (first name unknown)",,,,militia,OR_S1V1:p55,OR,PER-0729,Private
+P0e05e60837,STATE-AL,Todd,(Colonel),,,"Todd, (Colonel)",,,,militia,OR_S1V1:p358;OR_S1V1:p360,OR,PER-0850,Colonel
+P0eb85214a4,CSA,Reynolds,George N.,G.N.,,"Reynolds, George N.",,,,army,OR_S1V1:p59;OR_S1V1:p185,OR,PER-0719,Lieutenant
+P0eed2f4b6f,STATE-SC,Lucas,(first name unknown),F.N.U.,,"Lucas, (first name unknown)",,,,militia,OR_S1V1:p41;OR_S1V1:p287,OR,PER-0521,Colonel
+P10264cfa36,STATE-TX,Harris,,,,Harris,,,,volunteers,OR_S1V1:p685,OR,PER-0379,Captain
+P1050bc5c4e,STATE-SC,Boggs,William Robertson,W.R.,,"Boggs, William Robertson",,,,ordnance,OR_S1V1:p295;OR_S1V1:p296;OR_S1V1:p304;OR_S1V1:p305;OR_S1V1:p310,OR,PER-0081,Captain
+P108d12e86d,CSA,Ingraham,(Lieutenant),L.,,"Ingraham, (Lieutenant)",,,,marines,OR_S1V1:p412,OR,PER-0440,Lieutenant
+P10b431447c,STATE-SC,Allison,(unknown),U.,,"Allison, (unknown)",,,,volunteers,OR_S1V1:p65,OR,PER-0012,Private
+P1105c6707e,STATE-TX,Roberts,Oran Milo,O.M.,,"Roberts, Oran Milo",,,,civil,OR_S1V1:p555,OR,PER-0734,civil office
+P126a2595bc,CSA,LeBaron,(Mr.),M.,,"LeBaron, (Mr.)",,,,civil,OR_S1V1:p501,OR,PER-0502,
+P1591ff61c9,CSA,Tobin,,,,Tobin,,,,militia,OR_S1V1:p620;OR_S1V1:p685,OR,PER-0849,Captain
+P15c81a663b,CSA,McCaa,(first name unknown),F.N.U.,,"McCaa, (first name unknown)",,,,militia,OR_S1V1:p55,OR,PER-0554,Private
+P1622926513,CSA,Ferguson,Samuel Wragg,S.W.,,"Ferguson, Samuel Wragg",,,,army,OR_S1V1:p42;OR_S1V1:p44;OR_S1V1:p59;OR_S1V1:p253;OR_S1V1:p293;OR_S1V1:p295;OR_S1V1:p296;OR_S1V1:p297;OR_S1V1:p311;OR_S1V1:p326;OR_S1V1:p327,OR,PER-0271,Captain
+P16d1cce465,STATE-SC,Tracy,(unknown),U.,,"Tracy, (unknown)",,,,army,OR_S1V1:p62,OR,PER-0860,Private
+P172a79907e,STATE-FL,Marks,(Major),,,"Marks, (Major)",,,,militia,OR_S1V1:p367,OR,PER-0542,Major
+P18776650c0,STATE-TX,Tessier,D. E.,D.E.,,"Tessier, D. E.",,,,civil,OR_S1V1:p621;OR_S1V1:p688,OR,PER-0835,civil office
+P18a2f6faef,STATE-SC,Earle,(first name unknown),F.N.U.,,"Earle, (first name unknown)",,,,army,OR_S1V1:p41;OR_S1V1:p50,OR,PER-0255,First Lieutenant
+P19870b18ca,STATE-SC,Gillespie,(Captain),,,"Gillespie, (Captain)",,,,militia,OR_S1V1:p341;OR_S1V1:p342,OR,PER-0316,Captain
+P1a9dde4d5d,CSA,Huger,Thomas B.,T.B.,,"Huger, Thomas B.",,,,navy,OR_S1V1:p41;OR_S1V1:p338;OR_S1V1:p346;OR_S1V1:p347,OR,PER-0430,Lieutenant
+P1b5f4d63cf,STATE-FL,Ward,George T.,G.T.,,"Ward, George T.",,,,civil,OR_S1V1:p505;OR_S1V1:p510,OR,PER-0905,civil office
+P1d6bb06df2,STATE-GA,Jackson,Henry Rootes,H.R.,,"Jackson, Henry Rootes",,,,militia,OR_S1V1:p353,OR,PER-0442,Colonel
+P1dbd5c20ca,STATE-SC,Gaillard,(unknown),U.,,"Gaillard, (unknown)",,,,volunteers,OR_S1V1:p65,OR,PER-0302,Sergeant
+P1e8bb9735a,CSA,Farrand,Ebenezer,E.,,"Farrand, Ebenezer",,,,navy,OR_S1V1:p365;OR_S1V1:p368;OR_S1V1:p487,OR,PER-0268,Captain
+P1f09a9c46e,STATE-NC,Hedrick,(Mr.),M.,,"Hedrick, (Mr.)",,,,militia,OR_S1V1:p515,OR,PER-0397,
+P1f4b9144a8,STATE-MO,Green,(Captain),,,"Green, (Captain)",,,,militia,OR_S1V1:p743,OR,PER-0348,Captain
+P1f7e502844,CSA,Childs,Frederick Lynn,F.L.,,"Childs, Frederick Lynn",,,,army,OR_S1V1:p42;OR_S1V1:p55;OR_S1V1:p311;OR_S1V1:p327,OR,PER-0162,Captain
+P20408a1dac,CSA,Hemphill,John,J.,,"Hemphill, John",,,,civil,OR_S1V1:p481;OR_S1V1:p482;OR_S1V1:p483;OR_S1V1:p672;OR_S1V1:p674,OR,PER-0398,civil office
+P205dbabe81,CSA,Fry,,,,Fry,,,,militia,OR_S1V1:p620;OR_S1V1:p688,OR,PER-0297,Captain
+P208df6eea1,CSA,Calhoun,W. Ransom,W.R.,,"Calhoun, W. Ransom",,,,army,OR_S1V1:p6;OR_S1V1:p40;OR_S1V1:p44;OR_S1V1:p47;OR_S1V1:p48;OR_S1V1:p60;OR_S1V1:p62;OR_S1V1:p68,OR,PER-0137,Captain
+P20ce34e200,CSA,Phillips,(first name unknown),F.N.U.,,"Phillips, (first name unknown)",,,,volunteers,OR_S1V1:p57,OR,PER-0673,"(enlisted, presumed)"
+P210b6416d9,STATE-AR,Borland,Solon,S.,,"Borland, Solon",,,,militia,OR_S1V1:p703;OR_S1V1:p704,OR,PER-0086,Colonel
+P2187499067,CSA,Allston,"Charles, Jr.",C.J.,,"Allston, Charles, Jr.",,,,volunteers,OR_S1V1:p6;OR_S1V1:p20;OR_S1V1:p74;OR_S1V1:p75;OR_S1V1:p341;OR_S1V1:p342,OR,PER-0013,Colonel
+P21fcba2dac,STATE-SC,Mullings,Henry A.,H.A.,,"Mullings, Henry A.",,,,navy,OR_S1V1:p281,OR,PER-0618,
+P2277b6d79b,STATE-FL,Dunn,(Colonel),,,"Dunn, (Colonel)",,,,militia,OR_S1V1:p362,OR,PER-0248,Colonel
+P22d09266de,STATE-SC,Unnamed captain of Petrel,,U.O.,,Unnamed captain of Petrel,,,,navy,OR_S1V1:p320,OR,PER-0872,
+P23346c9a36,CSA,Valentine,Jacob,J.,,"Valentine, Jacob",,,,army,OR_S1V1:p6;OR_S1V1:p40;OR_S1V1:p43;OR_S1V1:p47;OR_S1V1:p61;OR_S1V1:p62,OR,PER-0878,Lieutenant
+P23b4cc292a,STATE-MS,Brown,Albert Gallatin,A.G.,,"Brown, Albert Gallatin",,,,civil,OR_S1V1:p481;OR_S1V1:p482;OR_S1V1:p483,OR,PER-0112,civil office
+P23b6aa674b,STATE-SC,Zalam,(unknown),U.,,"Zalam, (unknown)",,,,volunteers,OR_S1V1:p65,OR,PER-0963,Corporal
+P23ffc0fc26,CSA,Roman,Andre Bienvenu,A.B.,,"Roman, Andre Bienvenu",,,,civil,OR_S1V1:p307;OR_S1V1:p314;OR_S1V1:p332,OR,PER-0744,civil office
+P24625caddc,CSA,Ripley,Roswell Sabine,R.S.,,"Ripley, Roswell Sabine",,,,army,OR_S1V1:p6;OR_S1V1:p40;OR_S1V1:p43;OR_S1V1:p47;OR_S1V1:p59;OR_S1V1:p60;OR_S1V1:p72;OR_S1V1:p73;OR_S1V1:p249;OR_S1V1:p250;OR_S1V1:p291;OR_S1V1:p294;OR_S1V1:p298;OR_S1V1:p330;OR_S1V1:p342;OR_S1V1:p344,OR,PER-0731,Colonel
+P28732a1c4d,STATE-SC,Gist,States Rights,S.R.,,"Gist, States Rights",,,,militia,OR_S1V1:p41;OR_S1V1:p295;OR_S1V1:p300,OR,PER-0320,Major General
+P28ca2adcd5,CSA,Prescott,,,,Prescott,,,,volunteers,OR_S1V1:p620;OR_S1V1:p688,OR,PER-0689,Captain
+P291f8f3bf2,CSA,Pettigrew,James Johnston,J.J.,,"Pettigrew, James Johnston",,,,volunteers,OR_S1V1:p43;OR_S1V1:p298;OR_S1V1:p328,OR,PER-0670,Colonel
+P292e511dd5,STATE-GA,Iverson,Alfred,A.,,"Iverson, Alfred",,,,civil,OR_S1V1:p481;OR_S1V1:p482;OR_S1V1:p483,OR,PER-0441,civil office
+P295b75f972,STATE-TX,Dalrymple,William C.,W.C.,,"Dalrymple, William C.",,,,militia,OR_S1V1:p587;OR_S1V1:p588;OR_S1V1:p664,OR,PER-0207,Colonel
+P2963c1f8ca,STATE-AR,Word,A. H.,A.H.,,"Word, A. H.",,,,militia,OR_S1V1:p746,OR,PER-0950,Colonel
+P2a0286f0da,STATE-TX,Cave,Eber Worthington,E.W.,,"Cave, Eber Worthington",,,,civil,OR_S1V1:p555;OR_S1V1:p665,OR,PER-0153,civil office
+P2a8d18a73e,CSA,Jones,J. P.,J.P.,,"Jones, J. P.",,,,ordnance,OR_S1V1:p305,OR,PER-0460,Captain
+P2b9787ffd0,STATE-FL,Butler,(Colonel),,,"Butler, (Colonel)",,,,militia,OR_S1V1:p400,OR,PER-0133,Colonel
+P2c531b237e,CSA,Childs,(Lieutenant),L.,,"Childs, (Lieutenant)",,,,army,OR_S1V1:p487,OR,PER-0163,Lieutenant
+P2c810cdb74,STATE-SC,Hamilton,Paul,P.,,"Hamilton, Paul",,,,navy,OR_S1V1:p234,OR,PER-0369,esq. (commander)
+P2d15443a3b,CSA,Keils,(first name unknown),F.N.U.,,"Keils, (first name unknown)",,,,volunteers,OR_S1V1:p54,OR,PER-0473,Lieutenant
+P2d80a73a30,STATE-SC,Gourdin,Henry,H.,,"Gourdin, Henry",,,,civil,OR_S1V1:p185,OR,PER-0332,civil office
+P2d8c2fb6c4,CSA,Robertson,F. H.,F.H.,,"Robertson, F. H.",,,,army,OR_S1V1:p59,OR,PER-0735,Lieutenant
+P2f3501d986,CSA,Macbeth,(first name unknown),F.N.U.,,"Macbeth, (first name unknown)",,,,volunteers,OR_S1V1:p57,OR,PER-0527,"(enlisted, presumed)"
+P2f536ea7d5,CSA,Warley,(naval lieutenant),N.L.,,"Warley, (naval lieutenant)",,,,navy,OR_S1V1:p41;OR_S1V1:p54,OR,PER-0909,Lieutenant
+P2fb753af81,CSA,Jones,David Rumph,D.R.,,"Jones, David Rumph",,,,army,OR_S1V1:p6;OR_S1V1:p20;OR_S1V1:p39;OR_S1V1:p44;OR_S1V1:p58;OR_S1V1:p69;OR_S1V1:p75;OR_S1V1:p76;OR_S1V1:p296;OR_S1V1:p336;OR_S1V1:p340;OR_S1V1:p342;OR_S1V1:p349,OR,PER-0457,Major
+P2fba0d9cc2,STATE-TX,Tate,Fred.,F.,,"Tate, Fred.",,,,civil,OR_S1V1:p621;OR_S1V1:p688,OR,PER-0826,Judge
+P3167d0dd47,CSA,Howard,George Thomas,G.T.,,"Howard, George Thomas",,,,staff,OR_S1V1:p621;OR_S1V1:p667;OR_S1V1:p668;OR_S1V1:p688,OR,PER-0421,Major
+P32c11deeb8,STATE-MO,Jackson,Claiborne Fox,C.F.,,"Jackson, Claiborne Fox",,,,civil,OR_S1V1:p727;OR_S1V1:p743;OR_S1V1:p744;OR_S1V1:p745,OR,PER-0443,civil office
+P33a7fd78e8,STATE-SC,Elliott,Stephen,S.,,"Elliott, Stephen",,,,militia,OR_S1V1:p65,OR,PER-0261,Captain
+P33a85162d9,CSA,De Saussure,W. D.,W.D.,,"De Saussure, W. D.",,,,army,OR_S1V1:p40;OR_S1V1:p43;OR_S1V1:p44,OR,PER-0224,Major
+P33b1b5f316,STATE-TX,Robertson,John C.,J.C.,,"Robertson, John C.",,,,civil,OR_S1V1:p555,OR,PER-0738,civil office
+P35d11f6563,CSA,Michael,R. F.,R.F.,,"Michael, R. F.",,,,army,OR_S1V1:p55,OR,PER-0590,Lieutenant (M.D.)
+P35e6a09db8,STATE-TX,Callaghan,Charles,C.,,"Callaghan, Charles",,,,civil,OR_S1V1:p579;OR_S1V1:p580;OR_S1V1:p608,OR,PER-0139,civil office
+P3620a5ae08,CSA,Armstrong,Frank Crawford,F.C.,,"Armstrong, Frank Crawford",,,,army,curated,curated,,curated: in OR vol.1 as a USA lieutenant (PER-0024); CSA cavalry 1862
+P3718f8661a,CSA,Stevens,Walter Husted,W.H.,,"Stevens, Walter Husted",,,,engineers,OR_S1V1:p312;OR_S1V1:p443;OR_S1V1:p444;OR_S1V1:p662,OR,PER-0813,Captain
+P37989a9c4c,CSA,Legare,Joseph J.,J.J.,,"Legare, Joseph J.",,,,army,OR_S1V1:p42;OR_S1V1:p203;OR_S1V1:p204;OR_S1V1:p296,OR,PER-0510,First Lieutenant
+P37d64dbb9c,STATE-TX,Olden,C. S.,C.S.,,"Olden, C. S.",,,,volunteers,OR_S1V1:p685,OR,PER-0643,Captain
+P385101b57b,CSA,Haslett,R. E.,R.E.,,"Haslett, R. E.",,,,civil,OR_S1V1:p311,OR,PER-0391,
+P38b65b3e82,CSA,Carrington,W. F.,W.F.,,"Carrington, W. F.",,,,navy,OR_S1V1:p501,OR,PER-0150,Surgeon
+P397b6af98f,CSA,Jones,J.,J.,,"Jones, J.",,,,army,OR_S1V1:p42;OR_S1V1:p55,OR,PER-0458,Captain
+P39d8d30c08,STATE-TX,Ford,John Salmon,J.S.,,"Ford, John Salmon",,,,militia,OR_S1V1:p584;OR_S1V1:p620;OR_S1V1:p627;OR_S1V1:p651;OR_S1V1:p670;OR_S1V1:p683,OR,PER-0282,Colonel
+P3b5d8da2e8,STATE-TX,Waul,Thomas Neville,T.N.,,"Waul, Thomas Neville",,,,civil,OR_S1V1:p668,OR,PER-0914,civil office
+P3bd840a1d8,STATE-FL,McGehee,John C.,J.C.,,"McGehee, John C.",,,,civil,OR_S1V1:p482,OR,PER-0567,civil office
+P3d0a3a3581,STATE-TX,Holt,,,,Holt,,,,volunteers,OR_S1V1:p685,OR,PER-0413,Captain
+P3dcafdab17,STATE-SC,Rion,James Henry,J.H.,,"Rion, James Henry",,,,volunteers,OR_S1V1:p348,OR,PER-0730,Colonel
+P3e7ff5b20e,STATE-TX,Sherman,Sidney,S.,,"Sherman, Sidney",,,,militia,OR_S1V1:p662,OR,PER-0778,civil office
+P3ffdf21b10,CSA,Manning,John Laurence,J.L.,,"Manning, John Laurence",,,,volunteers,OR_S1V1:p6;OR_S1V1:p42;OR_S1V1:p44;OR_S1V1:p46;OR_S1V1:p71;OR_S1V1:p72;OR_S1V1:p73,OR,PER-0540,aide-de-camp
+P4008771791,STATE-SC,Buist,(Mr.),M.,,"Buist, (Mr.)",,,,civil,OR_S1V1:p185;OR_S1V1:p186,OR,PER-0124,civil office
+P40538e085a,STATE-TX,Scarborough,,,,Scarborough,,,,volunteers,OR_S1V1:p685,OR,PER-0763,Captain
+P41b2766d47,STATE-TX,Nolan,,,,Nolan,,,,volunteers,OR_S1V1:p684,OR,PER-0635,Captain
+P422340aaf0,CSA,Edgar,William M.,W.M.,,"Edgar, William M.",,,,militia,OR_S1V1:p593;OR_S1V1:p594;OR_S1V1:p620;OR_S1V1:p684;OR_S1V1:p685;OR_S1V1:p688,OR,PER-0259,Captain
+P43e7decab9,CSA,Duff,James,J.,,"Duff, James",,,,volunteers,OR_S1V1:p544;OR_S1V1:p601;OR_S1V1:p627;OR_S1V1:p643;OR_S1V1:p684;OR_S1V1:p688,OR,PER-0243,Lieutenant Colonel
+P441c4ee9d7,CSA,Teel,Trevanion T.,T.T.,,"Teel, Trevanion T.",,,,militia,OR_S1V1:p620,OR,PER-0832,Captain
+P458f59f780,CSA,Rooney,M. E.,M.E.,,"Rooney, M. E.",,,,army,OR_S1V1:p55,OR,PER-0745,Sergeant
+P45e40ecc63,CSA,Gregg,Maxcy,M.,,"Gregg, Maxcy",,,,volunteers,OR_S1V1:p32;OR_S1V1:p220;OR_S1V1:p299;OR_S1V1:p300;OR_S1V1:p303;OR_S1V1:p326;OR_S1V1:p327;OR_S1V1:p333;OR_S1V1:p337;OR_S1V1:p348,OR,PER-0351,Colonel
+P4606449695,CSA,Johnston,Albert Sidney,A.S.,,"Johnston, Albert Sidney",,,,army,curated,curated,,"curated: needed to split ""Johnston"""
+P4613420090,CSA,Dunovant,John,J.,,"Dunovant, John",,,,army,OR_S1V1:p51,OR,PER-0249,Major
+P4654b49d63,CSA,Muihr,(Captain),,,"Muihr, (Captain)",,,,army,OR_S1V1:p677,OR,PER-0616,Captain
+P46abe496f3,STATE-SC,Gregorie,(first name unknown),F.N.U.,,"Gregorie, (first name unknown)",,,,army,OR_S1V1:p34;OR_S1V1:p41,OR,PER-0352,Lieutenant
+P4713e517d7,CSA,Brooks,(first name unknown),F.N.U.,,"Brooks, (first name unknown)",,,,militia,OR_S1V1:p55,OR,PER-0105,Private
+P474b0ed5c1,STATE-AR,Johnson,Robert Ward,R.W.,,"Johnson, Robert Ward",,,,civil,OR_S1V1:p481;OR_S1V1:p482;OR_S1V1:p483;OR_S1V1:p736;OR_S1V1:p737;OR_S1V1:p738,OR,PER-0452,civil office
+P47e6e4aa4a,CSA,McCallister,(Captain),,,"McCallister, (Captain)",,,,militia,OR_S1V1:p623,OR,PER-0555,Captain
+P488b348757,CSA,Thomas,John P.,J.P.,,"Thomas, John P.",,,,militia,OR_S1V1:p41;OR_S1V1:p54;OR_S1V1:p57;OR_S1V1:p64,OR,PER-0839,Captain
+P48cd9fb51c,INDIAN-NATION,(Principal Chief,Choctaw Nation),C.N.,,"(Principal Chief, Choctaw Nation)",,,,civil,OR_S1V1:p737,OR,PER-0001,
+P48da86fa76,CSA,Northrop,Lucius Bellinger,L.B.,,"Northrop, Lucius Bellinger",,,,army,OR_S1V1:p305,OR,PER-0637,Captain
+P48ece673e5,CSA,Shea,D. D.,D.D.,,"Shea, D. D.",,,,army,OR_S1V1:p621;OR_S1V1:p688,OR,PER-0775,Captain
+P4926e84a9e,CSA,Grayson,John Breckinridge,J.B.,,"Grayson, John Breckinridge",,,,army,OR_S1V1:p513,OR,PER-0344,Brigadier-General
+P494cd9df94,STATE-SC,Miller (private),,M.,,Miller (private),,,,artillery,OR_S1V1:p342,OR,PER-0595,Private
+P4be83d725d,CSA,Bissell,(Sergeant),S.,,"Bissell, (Sergeant)",,,,volunteers,OR_S1V1:p57;OR_S1V1:p64;OR_S1V1:p65,OR,PER-0065,Sergeant
+P4bf6382b67,CSA,Murdock,Robert,R.,,"Murdock, Robert",,,,militia,OR_S1V1:p53;OR_S1V1:p67,OR,PER-0620,Private
+P4c98780457,CSA,Pender,William Dorsey,W.D.,,"Pender, William Dorsey",,,,artillery,OR_S1V1:p308;OR_S1V1:p309;OR_S1V1:p314,OR,PER-0663,Captain
+P4d5e365af2,CSA,Leadbetter,Danville,D.,,"Leadbetter, Danville",,,,army,OR_S1V1:p497,OR,PER-0501,Major
+P4f0f7e3ea1,CSA,Brewster,Henry Percy,H.P.,,"Brewster, Henry Percy",,,,civil,OR_S1V1:p305;OR_S1V1:p665;OR_S1V1:p677;OR_S1V1:p683,OR,PER-0101,civil office
+P4f716eb17b,CSA,Nelson,,,,Nelson,,,,militia,OR_S1V1:p620;OR_S1V1:p685,OR,PER-0629,Captain
+P4feddf9316,CSA,Young,Gourdin,G.,,"Young, Gourdin",,,,volunteers,OR_S1V1:p39;OR_S1V1:p46;OR_S1V1:p66;OR_S1V1:p70,OR,PER-0959,Private
+P507d865192,STATE-SC,Unnamed SC commander of Fort Moultrie,,U.S.C.O.F.,,Unnamed SC commander of Fort Moultrie,,,,militia,OR_S1V1:p135,OR,PER-0875,
+P50df3d7446,STATE-SC,Schnierle,John,J.,,"Schnierle, John",,,,militia,OR_S1V1:p11;OR_S1V1:p82;OR_S1V1:p116;OR_S1V1:p118;OR_S1V1:p122;OR_S1V1:p123,OR,PER-0765,Major General
+P51267dcfcf,STATE-SC,Robinson,(unknown),U.,,"Robinson, (unknown)",,,,volunteers,OR_S1V1:p65,OR,PER-0741,Corporal
+P512dfaeeae,STATE-TX,Rogers,James H.,J.H.,,"Rogers, James H.",,,,civil,OR_S1V1:p547;OR_S1V1:p556;OR_S1V1:p662;OR_S1V1:p673;OR_S1V1:p682,OR,PER-0743,General
+P51a3bda616,STATE-AL,Fitzpatrick,Benjamin,B.,,"Fitzpatrick, Benjamin",,,,civil,OR_S1V1:p174;OR_S1V1:p481;OR_S1V1:p482;OR_S1V1:p483,OR,PER-0275,civil office
+P51d60c09e9,STATE-SC,Presley,(unknown),U.,,"Presley, (unknown)",,,,civil,OR_S1V1:p113;OR_S1V1:p157,OR,PER-0690,civil office
+P520c05408e,STATE-SC,Hamilton,(Lieutenant-Colonel),L.,,"Hamilton, (Lieutenant-Colonel)",,,,volunteers,OR_S1V1:p299,OR,PER-0370,Lieutenant-Colonel
+P521281c70d,CSA,Blanding,(first name unknown),F.N.U.,,"Blanding, (first name unknown)",,,,army,OR_S1V1:p48;OR_S1V1:p60;OR_S1V1:p61,OR,PER-0074,Lieutenant
+P527f3b3808,STATE-SC,Gibbes,Robert Wilson,R.W.,,"Gibbes, Robert Wilson",,,,army,OR_S1V1:p6;OR_S1V1:p39;OR_S1V1:p40;OR_S1V1:p71;OR_S1V1:p76,OR,PER-0313,Surgeon General
+P5290d3a4f3,STATE-AR,Jett,Benjamin P.,B.P.,,"Jett, Benjamin P.",,,,militia,OR_S1V1:p744;OR_S1V1:p745,OR,PER-0447,Brigadier-General
+P52b8afb016,STATE-AR,Johnson,James B.,J.B.,,"Johnson, James B.",,,,volunteers,OR_S1V1:p736;OR_S1V1:p743,OR,PER-0454,
+P5329c241c3,STATE-NC,Ellis,John Willis,J.W.,,"Ellis, John Willis",,,,civil,OR_S1V1:p521,OR,PER-0262,civil office
+P5334422746,STATE-NC,Clingman,Thomas Lanier,T.L.,,"Clingman, Thomas Lanier",,,,civil,OR_S1V1:p526,OR,PER-0177,civil office
+P53577765e7,CSA,Joe (suspected Confederate spy),,J.S.C.,,Joe (suspected Confederate spy),,,,other,OR_S1V1:p436;OR_S1V1:p438;OR_S1V1:p439,OR,PER-0449,
+P5519e59e5b,CSA,Winder,(first name unknown),F.N.U.,,"Winder, (first name unknown)",,,,army,OR_S1V1:p42;OR_S1V1:p334,OR,PER-0941,Captain
+P554b65c2f8,CSA,Kampman,,,,Kampman,,,,volunteers,OR_S1V1:p620;OR_S1V1:p684,OR,PER-0469,Captain
+P55c870e3ca,STATE-SC,Pettigru,(unknown),U.,,"Pettigru, (unknown)",,,,army,OR_S1V1:p62,OR,PER-0671,Corporal
+P567290dccb,STATE-SC,Yeadon,Richard,R.,,"Yeadon, Richard",,,,civil,OR_S1V1:p185,OR,PER-0958,civil office
+P5681df772c,CSA,Twiggs,David Emanuel,D.E.,,"Twiggs, David Emanuel",,,,army,OR_S1V1:p287;OR_S1V1:p288;OR_S1V1:p402;OR_S1V1:p403;OR_S1V1:p428;OR_S1V1:p543;OR_S1V1:p544;OR_S1V1:p545;OR_S1V1:p553;OR_S1V1:p557;OR_S1V1:p558;OR_S1V1:p607;OR_S1V1:p628;OR_S1V1:p647;OR_S1V1:p651;OR_S1V1:p659;OR_S1V1:p661;OR_S1V1:p687,OR,PER-0866,Brevet Major-General
+P568a1f8511,CSA,Murdock,J. S.,J.S.,,"Murdock, J. S.",,,,militia,OR_S1V1:p53;OR_S1V1:p67,OR,PER-0619,Private
+P575edb2716,STATE-SC,Brailijon,(unknown),U.,,"Brailijon, (unknown)",,,,volunteers,OR_S1V1:p65,OR,PER-0097,Corporal
+P584f3db3fc,CSA,Nohrden,C.,C.,,"Nohrden, C.",,,,militia,OR_S1V1:p54,OR,PER-0634,Captain
+P5852852c71,CSA,Pryor,Roger Atkinson,R.A.,,"Pryor, Roger Atkinson",,,,volunteers,OR_S1V1:p6;OR_S1V1:p23;OR_S1V1:p34;OR_S1V1:p74;OR_S1V1:p76;OR_S1V1:p292;OR_S1V1:p293;OR_S1V1:p340,OR,PER-0697,Colonel
+P58f234ff30,STATE-AR,Brougnah,W. N.,W.N.,,"Brougnah, W. N.",,,,volunteers,OR_S1V1:p743,OR,PER-0108,
+P59b7efa311,STATE-TX,McDowell,,,,McDowell,,,,volunteers,OR_S1V1:p685,OR,PER-0564,Captain
+P5a685f6dcd,STATE-SC,Rawlins,(unknown),U.,,"Rawlins, (unknown)",,,,army,OR_S1V1:p62,OR,PER-0708,Private
+P5ab790e52a,CSA,Toombs,Robert,R.,,"Toombs, Robert",,,,civil,OR_S1V1:p307;OR_S1V1:p314;OR_S1V1:p316;OR_S1V1:p480;OR_S1V1:p481,OR,PER-0853,civil office
+P5b94fa34aa,STATE-TX,Houston,Samuel,S.,,"Houston, Samuel",,,,civil,OR_S1V1:p598;OR_S1V1:p632;OR_S1V1:p662;OR_S1V1:p667;OR_S1V1:p673;OR_S1V1:p677,OR,PER-0419,civil office
+P5b9983995c,STATE-SC,Lee,Francis D.,F.D.,,"Lee, Francis D.",,,,army,OR_S1V1:p41;OR_S1V1:p55;OR_S1V1:p295;OR_S1V1:p297;OR_S1V1:p298;OR_S1V1:p307;OR_S1V1:p308;OR_S1V1:p346,OR,PER-0504,Captain
+P5bb32c6e63,CSA,Russell,John,J.,,"Russell, John",,,,militia,OR_S1V1:p53;OR_S1V1:p67,OR,PER-0751,Captain
+P5bee4f4855,STATE-LA,St. Paul,(Henry),H.,,"St. Paul, (Henry)",,,,militia,OR_S1V1:p531,OR,PER-0807,Captain
+P5c2754f5c5,STATE-TX,Smith,J. M.,J.M.,,"Smith, J. M.",,,,militia,OR_S1V1:p632,OR,PER-0797,General
+P5c969cc9c4,CSA,Williams,L. C.,L.C.,,"Williams, L. C.",,,,army,OR_S1V1:p42;OR_S1V1:p55;OR_S1V1:p305,OR,PER-0935,Lieutenant
+P5d4b7c16b4,CSA,Yates,Joseph A.,J.A.,,"Yates, Joseph A.",,,,army,OR_S1V1:p40;OR_S1V1:p47;OR_S1V1:p51;OR_S1V1:p72;OR_S1V1:p73,OR,PER-0956,First Lieutenant
+P5dc6cb2551,CSA,Robinson,P. Gervais,P.G.,,"Robinson, P. Gervais",,,,army,OR_S1V1:p55,OR,PER-0740,Captain (M.D.)
+P5f49b488ac,CSA,Good,,,,Good,,,,militia,OR_S1V1:p620;OR_S1V1:p688,OR,PER-0326,Captain
+P5fc344ee25,CSA,Fayssoux,T. S.,T.S.,,"Fayssoux, T. S.",,,,army,OR_S1V1:p50,OR,PER-0270,Lieutenant
+P5fd0f1421f,STATE-SC,Litchfield,(Captain),,,"Litchfield, (Captain)",,,,militia,OR_S1V1:p341;OR_S1V1:p342,OR,PER-0515,Captain
+P60e8a14f2c,STATE-SC,Wheelis,(unknown),U.,,"Wheelis, (unknown)",,,,army,OR_S1V1:p62,OR,PER-0923,Private
+P60edd05c23,CSA,Galt,John M.,J.M.,,"Galt, John M.",,,,army,OR_S1V1:p354;OR_S1V1:p679,OR,PER-0305,Military Storekeeper of Ordnance
+P60fa81ed32,STATE-SC,Marshall,(unknown),U.,,"Marshall, (unknown)",,,,army,OR_S1V1:p61,OR,PER-0543,Corporal
+P60fd3b125b,CSA,Perkins,(Mr.),M.,,"Perkins, (Mr.)",,,,civil,OR_S1V1:p292;OR_S1V1:p293,OR,PER-0665,
+P613c382782,STATE-SC,Nelson,Patrick Henry,P.H.,,"Nelson, Patrick Henry",,,,volunteers,OR_S1V1:p348,OR,PER-0628,Brigadier General
+P624fe92f65,STATE-SC,Strawinski,Thaddeus S.,T.S.,,"Strawinski, Thaddeus S.",,,,volunteers,OR_S1V1:p185,OR,PER-0816,Private
+P62f559aef4,CSA,Oldham,Williamson Simpson,W.S.,,"Oldham, Williamson Simpson",,,,civil,OR_S1V1:p672,OR,PER-0644,civil office
+P631eebd070,STATE-SC,Boyce,William Waters,W.W.,,"Boyce, William Waters",,,,civil,OR_S1V1:p139,OR,PER-0089,civil office
+P63c80e5a6a,STATE-AR,Rector,Henry Massie,H.M.,,"Rector, Henry Massie",,,,civil,OR_S1V1:p691;OR_S1V1:p692;OR_S1V1:p696;OR_S1V1:p697;OR_S1V1:p738;OR_S1V1:p742;OR_S1V1:p744,OR,PER-0711,Commander-in-Chief
+P6463d24d49,CSA,Washington,Lewis Q.,L.Q.,,"Washington, Lewis Q.",,,,civil,OR_S1V1:p290;OR_S1V1:p292;OR_S1V1:p293,OR,PER-0911,civil office
+P6488e0ed5c,CSA,Anderson,Richard Heron,R.H.,,"Anderson, Richard Heron",,,,army,OR_S1V1:p43,OR,PER-0017,Colonel
+P650785a9cf,CSA,Hallonquist,James H.,J.H.,,"Hallonquist, James H.",,,,army,OR_S1V1:p6;OR_S1V1:p40;OR_S1V1:p44;OR_S1V1:p47;OR_S1V1:p60;OR_S1V1:p72;OR_S1V1:p342;OR_S1V1:p343,OR,PER-0364,Captain
+P654d51d318,STATE-TX,Hebert,,,,Hebert,,,,volunteers,OR_S1V1:p685,OR,PER-0396,Captain
+P65ebf8fc39,STATE-SC,Kay,G.,G.,,"Kay, G.",,,,army,OR_S1V1:p62,OR,PER-0471,Fourth Corporal
+P672dd42379,STATE-SC,Alrains,(unknown),U.,,"Alrains, (unknown)",,,,volunteers,OR_S1V1:p65,OR,PER-0015,Private
+P67749047f4,STATE-TX,Gordon,,,,Gordon,,,,volunteers,OR_S1V1:p685,OR,PER-0329,Captain
+P6896467f77,STATE-SC,Cummings,P.,P.,,"Cummings, P.",,,,army,OR_S1V1:p62,OR,PER-0202,First Sergeant
+P68c4353aa6,CSA,Clay,Clement Claiborne Jr.,C.C.J.,,"Clay, Clement Claiborne Jr.",,,,civil,OR_S1V1:p292;OR_S1V1:p481;OR_S1V1:p482;OR_S1V1:p483,OR,PER-0172,civil office
+P6974af384c,CSA,Adams,Warren,W.,,"Adams, Warren",,,,army,OR_S1V1:p43;OR_S1V1:p44,OR,PER-0005,First Lieutenant
+P697581494a,STATE-TX,Austin,William F.,W.F.,,"Austin, William F.",,,,militia,OR_S1V1:p677;OR_S1V1:p687,OR,PER-0032,
+P69dffd4534,STATE-SC,Cunningham,John,J.,,"Cunningham, John",,,,militia,OR_S1V1:p11;OR_S1V1:p13;OR_S1V1:p333;OR_S1V1:p348,OR,PER-0203,Colonel
+P6a13b9e3aa,CSA,O'Brien,(Lieutenant),L.,,"O'Brien, (Lieutenant)",,,,engineers,OR_S1V1:p305;OR_S1V1:p311,OR,PER-0638,Lieutenant
+P6a383eeaa9,CSA,Martin,Robert,R.,,"Martin, Robert",,,,army,OR_S1V1:p6;OR_S1V1:p41;OR_S1V1:p43;OR_S1V1:p47;OR_S1V1:p58;OR_S1V1:p72;OR_S1V1:p342;OR_S1V1:p343,OR,PER-0545,Captain
+P6a67759639,STATE-TX,Kyle,,,,Kyle,,,,volunteers,OR_S1V1:p685,OR,PER-0489,Captain
+P6c3a701096,CSA,Pringle,Robert,R.,,"Pringle, Robert",,,,army,OR_S1V1:p43;OR_S1V1:p44,OR,PER-0695,Second Lieutenant
+P6c3f51f42f,STATE-SC,Wheat,(unknown),U.,,"Wheat, (unknown)",,,,army,OR_S1V1:p61,OR,PER-0922,Sergeant
+P6c4b89b737,CSA,Evans,Nathan George,N.G.,,"Evans, Nathan George",,,,army,OR_S1V1:p40;OR_S1V1:p43;OR_S1V1:p44;OR_S1V1:p291;OR_S1V1:p294,OR,PER-0266,Major
+P6c550bc0cd,CSA,Parker,C. W.,C.W.,,"Parker, C. W.",,,,army,OR_S1V1:p6;OR_S1V1:p40;OR_S1V1:p48;OR_S1V1:p60;OR_S1V1:p67;OR_S1V1:p68,OR,PER-0652,Second Lieutenant
+P6c78268681,STATE-SC,Gwynn,Walter,W.,,"Gwynn, Walter",,,,army,OR_S1V1:p41;OR_S1V1:p50;OR_S1V1:p297;OR_S1V1:p300;OR_S1V1:p307,OR,PER-0358,Major
+P6c83bfdb4f,STATE-TX,Waller,H. B.,H.B.,,"Waller, H. B.",,,,civil,OR_S1V1:p582;OR_S1V1:p583;OR_S1V1:p608,OR,PER-0900,civil office
+P6cb31dccfe,STATE-TX,Maverick,Samuel Augustus,S.A.,,"Maverick, Samuel Augustus",,,,civil,OR_S1V1:p545;OR_S1V1:p553;OR_S1V1:p596;OR_S1V1:p661,OR,PER-0550,civil office
+P6d0d112d1d,STATE-TX,Stapp,,,,Stapp,,,,volunteers,OR_S1V1:p685,OR,PER-0809,Captain
+P6de2013274,CSA,Forsyth,John,J.,,"Forsyth, John",,,,civil,OR_S1V1:p305;OR_S1V1:p307;OR_S1V1:p316,OR,PER-0284,civil office
+P6e058bcf38,CSA,Carolan,John M.,J.M.,,"Carolan, John M.",,,,volunteers,OR_S1V1:p620;OR_S1V1:p688,OR,PER-0148,Major
+P6e0f60a826,STATE-TX,Clark,Edward,E.,,"Clark, Edward",,,,civil,OR_S1V1:p668;OR_S1V1:p674;OR_S1V1:p675;OR_S1V1:p679,OR,PER-0170,civil office
+P6e6dacb67d,CSA,Cobb,Howell,H.,,"Cobb, Howell",,,,civil,OR_S1V1:p283,OR,PER-0181,civil office
+P6f4997513b,CSA,Hubert,(unknown),U.,,"Hubert, (unknown)",,,,civil,OR_S1V1:p498,OR,PER-0426,civil office
+P6faad7a8ae,STATE-TX,Sheriden,(Sergeant),S.,,"Sheriden, (Sergeant)",,,,militia,OR_S1V1:p594,OR,PER-0777,Sergeant
+P70290a90bd,STATE-AL,Brooks,William M.,W.M.,,"Brooks, William M.",,,,civil,OR_S1V1:p481;OR_S1V1:p483,OR,PER-0107,civil office
+P702f675134,CSA,Holmes,C. R.,C.R.,,"Holmes, C. R.",,,,volunteers,OR_S1V1:p54;OR_S1V1:p56;OR_S1V1:p64,OR,PER-0410,First Lieutenant
+P709f14604e,CSA,Wilcox,John Allen,J.A.,,"Wilcox, John Allen",,,,volunteers,OR_S1V1:p601;OR_S1V1:p605;OR_S1V1:p620;OR_S1V1:p684;OR_S1V1:p688,OR,PER-0934,Colonel
+P7212ff9797,CSA,B. (unidentified Confederate agent),,B.U.C.,,B. (unidentified Confederate agent),,,,other,OR_S1V1:p422,OR,PER-0034,
+P721efb5856,STATE-TX,Luckett,Philip Nolan,P.N.,,"Luckett, Philip Nolan",,,,civil,OR_S1V1:p545;OR_S1V1:p573;OR_S1V1:p593;OR_S1V1:p596;OR_S1V1:p621;OR_S1V1:p661;OR_S1V1:p669;OR_S1V1:p684;OR_S1V1:p686;OR_S1V1:p688,OR,PER-0522,Colonel
+P72234101c5,STATE-TX,Pearson,,,,Pearson,,,,volunteers,OR_S1V1:p685,OR,PER-0660,Captain
+P7245a1b439,STATE-SC,Wright,(unknown),U.,,"Wright, (unknown)",,,,volunteers,OR_S1V1:p65,OR,PER-0953,Corporal
+P728493be8a,CSA,Wood,Sterling Alexander Martin,S.A.M.,,"Wood, Sterling Alexander Martin",,,,volunteers,OR_S1V1:p509,OR,PER-0947,Colonel
+P7299cbead0,CSA,Clayton,Henry DeLamar,H.D.,,"Clayton, Henry DeLamar",,,,volunteers,OR_S1V1:p509,OR,PER-0173,Colonel
+P72a0bbad7f,CSA,McLane,(first name unknown),F.N.U.,,"McLane, (first name unknown)",,,,volunteers,OR_S1V1:p57,OR,PER-0573,"(enlisted, presumed)"
+P72ba2cc328,STATE-SC,Pope,"J. J., Jr.","J.J.,.J.",,"Pope, J. J., Jr.",,,,artillery,OR_S1V1:p297;OR_S1V1:p298;OR_S1V1:p337;OR_S1V1:p338,OR,PER-0680,Captain
+P72ecf4f384,STATE-SC,Schaffer,(unknown),U.,,"Schaffer, (unknown)",,,,army,OR_S1V1:p62,OR,PER-0764,Sergeant
+P736e63da20,STATE-SC,Smith,(Major),,,"Smith, (Major)",,,,volunteers,OR_S1V1:p291,OR,PER-0790,Major
+P7469ceb510,STATE-SC,Duryea,(first name unknown),F.N.U.,,"Duryea, (first name unknown)",,,,militia,OR_S1V1:p41;OR_S1V1:p251,OR,PER-0251,Colonel
+P75a4108c98,STATE-AL,Clemens,Jeremiah,J.,,"Clemens, Jeremiah",,,,civil,OR_S1V1:p484,OR,PER-0175,civil office
+P7618973226,CSA,Crawford,Martin Jenkins,M.J.,,"Crawford, Martin Jenkins",,,,civil,OR_S1V1:p270;OR_S1V1:p271;OR_S1V1:p272;OR_S1V1:p292;OR_S1V1:p307;OR_S1V1:p314;OR_S1V1:p316;OR_S1V1:p319;OR_S1V1:p328,OR,PER-0198,civil office
+P7753895289,CSA,James,George S.,G.S.,,"James, George S.",,,,army,OR_S1V1:p38;OR_S1V1:p41;OR_S1V1:p69;OR_S1V1:p277;OR_S1V1:p326;OR_S1V1:p343;OR_S1V1:p344,OR,PER-0444,Captain
+P77f712f801,STATE-LA,Grivot,Maurice,M.,,"Grivot, Maurice",,,,militia,OR_S1V1:p532,OR,PER-0357,Adjutant and Inspector General
+P7842447a7c,STATE-SC,Lining,(unknown),U.,,"Lining, (unknown)",,,,volunteers,OR_S1V1:p58;OR_S1V1:p65,OR,PER-0514,Judge-Advocate
+P785dd5551e,STATE-TX,Nichols,Ebenezer B.,E.B.,,"Nichols, Ebenezer B.",,,,civil,OR_S1V1:p580;OR_S1V1:p583;OR_S1V1:p584;OR_S1V1:p608,OR,PER-0631,General
+P78fa1cc1f3,CSA,Scanlan,Charles,C.,,"Scanlan, Charles",,,,army,OR_S1V1:p51;OR_S1V1:p61,OR,PER-0762,acting military storekeeper
+P795756d24c,STATE-NC,Winslow,Warren,W.,,"Winslow, Warren",,,,civil,OR_S1V1:p519,OR,PER-0942,Aide-de-Camp
+P7ab7cfe1eb,STATE-TX,Tell,,,,Tell,,,,volunteers,OR_S1V1:p688,OR,PER-0833,Captain
+P7b20f69bf0,STATE-SC,Rhett,(unknown) (Corporal),U.C.,,"Rhett, (unknown) (Corporal)",,,,volunteers,OR_S1V1:p65,OR,PER-0724,Corporal
+P7d4bb5c937,STATE-SC,Webb,? (second sergeant),S.S.,,"Webb, ? (second sergeant)",,,,volunteers,OR_S1V1:p64;OR_S1V1:p65,OR,PER-0917,Sergeant
+P7d5262efa9,STATE-AR,Flournoy,Thompson B.,T.B.,,"Flournoy, Thompson B.",,,,volunteers,OR_S1V1:p743,OR,PER-0277,Colonel
+P7eda740d03,CSA,Perkins,"John, Jr.",J.J.,,"Perkins, John, Jr.",,,,civil,OR_S1V1:p657,OR,PER-0666,civil office
+P7f27f5338a,STATE-AL,Clark,(Captain),,,"Clark, (Captain)",,,,volunteers,OR_S1V1:p490,OR,PER-0169,Captain
+P7fddf7cd1a,CSA,Bartow,Francis Stebbins,F.S.,,"Bartow, Francis Stebbins",,,,civil,OR_S1V1:p287,OR,PER-0049,civil office
+P80b893ffdb,CSA,Kirkwood,W. D. H.,W.D.H.,,"Kirkwood, W. D. H.",,,,militia,OR_S1V1:p53;OR_S1V1:p67,OR,PER-0487,Lieutenant
+P80d426725d,STATE-AL,Gordon,A. C.,A.C.,,"Gordon, A. C.",,,,militia,OR_S1V1:p486,OR,PER-0328,General
+P828fe7c425,STATE-SC,Daggett,(Captain),,,"Daggett, (Captain)",,,,militia,OR_S1V1:p341;OR_S1V1:p342,OR,PER-0205,Captain
+P83077a5ff0,STATE-FL,Perry,Madison Starke,M.S.,,"Perry, Madison Starke",,,,civil,OR_S1V1:p350;OR_S1V1:p362;OR_S1V1:p481;OR_S1V1:p482;OR_S1V1:p483;OR_S1V1:p485;OR_S1V1:p508,OR,PER-0667,civil office
+P8321eeb1e3,STATE-GA,Basinger,William Starr,W.S.,,"Basinger, William Starr",,,,militia,OR_S1V1:p356,OR,PER-0050,Lieutenant
+P84102fd335,STATE-TX,Horton,A. C.,A.C.,,"Horton, A. C.",,,,volunteers,OR_S1V1:p685,OR,PER-0417,Captain
+P84271079ad,STATE-MO,Duke,(Captain),,,"Duke, (Captain)",,,,militia,OR_S1V1:p743,OR,PER-0244,Captain
+P8476b3857b,STATE-SC,Magrath,Andrew Gordon,A.G.,,"Magrath, Andrew Gordon",,,,civil,OR_S1V1:p163;OR_S1V1:p317;OR_S1V1:p318,OR,PER-0534,civil office
+P866ac4bfe0,STATE-TX,Thompson,L. A.,L.A.,,"Thompson, L. A.",,,,militia,OR_S1V1:p686,OR,PER-0842,Lieutenant Colonel
+P86aa304497,CSA,Chisolm,Alexander Robert,A.R.,,"Chisolm, Alexander Robert",,,,volunteers,OR_S1V1:p6;OR_S1V1:p23;OR_S1V1:p42;OR_S1V1:p46;OR_S1V1:p69;OR_S1V1:p71;OR_S1V1:p72;OR_S1V1:p253,OR,PER-0165,Colonel
+P871f152428,CSA,Brownfield,T. Sumter,T.S.,,"Brownfield, T. Sumter",,,,volunteers,OR_S1V1:p41;OR_S1V1:p54;OR_S1V1:p56;OR_S1V1:p64,OR,PER-0114,Lieutenant
+P87246f1e32,CSA,Pressley,J. G.,J.G.,,"Pressley, J. G.",,,,volunteers,OR_S1V1:p54,OR,PER-0691,Captain
+P87edbb4a41,CSA,Mallory,Stephen Russell,S.R.,,"Mallory, Stephen Russell",,,,civil,OR_S1V1:p174;OR_S1V1:p381;OR_S1V1:p386;OR_S1V1:p387;OR_S1V1:p388;OR_S1V1:p417;OR_S1V1:p418;OR_S1V1:p436;OR_S1V1:p438;OR_S1V1:p481;OR_S1V1:p482;OR_S1V1:p483;OR_S1V1:p488,OR,PER-0536,civil office
+P87f02d18ad,CSA,Wood,Robert C. Jr.,R.C.J.,,"Wood, Robert C. Jr.",,,,army,OR_S1V1:p394;OR_S1V1:p412;OR_S1V1:p443;OR_S1V1:p444;OR_S1V1:p489;OR_S1V1:p503,OR,PER-0946,Colonel
+P885b937da9,STATE-SC,Blocker,(unknown),U.,,"Blocker, (unknown)",,,,army,OR_S1V1:p59,OR,PER-0076,Lieutenant
+P88c7da7b94,STATE-TX,De Witt,(Colonel),,,"De Witt, (Colonel)",,,,militia,OR_S1V1:p685,OR,PER-0227,Colonel
+P89ff18b9d0,STATE-AL,Owens,H. E.,H.E.,,"Owens, H. E.",,,,civil,OR_S1V1:p486,OR,PER-0647,civil office
+P8a02738680,STATE-FL,Rutledge,(Lieutenant),L.,,"Rutledge, (Lieutenant)",,,,militia,OR_S1V1:p367,OR,PER-0755,Lieutenant
+P8a9c4ce632,STATE-AR,Merrick,T. D.,T.D.,,"Merrick, T. D.",,,,militia,OR_S1V1:p692;OR_S1V1:p693,OR,PER-0587,General
+P8adb083b0e,CSA,Jones,"(Captain, Fort Morgan)",",.F.M.",,"Jones, (Captain, Fort Morgan)",,,,army,OR_S1V1:p305,OR,PER-0459,Captain
+P8af7b91d4c,CSA,McIntosh,McQueen,M.,,"McIntosh, McQueen",,,,civil,OR_S1V1:p417;OR_S1V1:p419;OR_S1V1:p461;OR_S1V1:p462,OR,PER-0570,civil office
+P8c5362bf0b,STATE-TX,Searcy,,,,Searcy,,,,volunteers,OR_S1V1:p685,OR,PER-0770,Captain
+P8ca5e42222,STATE-TX,Burleson,A. B.,A.B.,,"Burleson, A. B.",,,,militia,OR_S1V1:p644,OR,PER-0126,Captain
+P8cdac2e026,STATE-LA,Adams,Daniel Weisiger,D.W.,,"Adams, Daniel Weisiger",,,,civil,OR_S1V1:p536,OR,PER-0008,civil office
+P8e1c82463b,STATE-SC,Rice,(unknown),U.,,"Rice, (unknown)",,,,army,OR_S1V1:p59,OR,PER-0727,Lieutenant
+P8e8d57221a,STATE-TX,Austin,(General),,,"Austin, (General)",,,,militia,OR_S1V1:p677,OR,PER-0031,General
+P90615df90d,STATE-LA,Moore,Thomas Overton,T.O.,,"Moore, Thomas Overton",,,,civil,OR_S1V1:p496;OR_S1V1:p530;OR_S1V1:p542;OR_S1V1:p661,OR,PER-0603,Commander-in-Chief Militia of Louisiana
+P9129ba8aed,CSA,Butler,William,W.,,"Butler, William",,,,army,OR_S1V1:p6;OR_S1V1:p38;OR_S1V1:p40;OR_S1V1:p43;OR_S1V1:p47;OR_S1V1:p59;OR_S1V1:p60;OR_S1V1:p73,OR,PER-0132,Captain
+P912c527cee,STATE-SC,Bonham,Milledge Luke,M.L.,,"Bonham, Milledge Luke",,,,civil,OR_S1V1:p139;OR_S1V1:p281;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p334;OR_S1V1:p338;OR_S1V1:p343;OR_S1V1:p348,OR,PER-0083,Major-General
+P915b937913,STATE-SC,Keen,(unknown),U.,,"Keen, (unknown)",,,,army,OR_S1V1:p62,OR,PER-0472,Private
+P9240111924,STATE-TX,Ransom,(Lieutenant),L.,,"Ransom, (Lieutenant)",,,,militia,OR_S1V1:p593,OR,PER-0704,Lieutenant
+P92c2e73476,CSA,Bruns,J. D.,J.D.,,"Bruns, J. D.",,,,army,OR_S1V1:p40;OR_S1V1:p43;OR_S1V1:p44;OR_S1V1:p50;OR_S1V1:p60;OR_S1V1:p61,OR,PER-0118,Captain
+P938b984d3b,CSA,Macbeth,J. Ravenel,J.R.,,"Macbeth, J. Ravenel",,,,army,OR_S1V1:p55,OR,PER-0526,Lieutenant
+P9408917f3e,STATE-MS,Russell,Daniel R.,D.R.,,"Russell, Daniel R.",,,,civil,OR_S1V1:p739,OR,PER-0753,civil office
+P9479fb12de,STATE-TX,Pyron,Charles L.,C.L.,,"Pyron, Charles L.",,,,militia,OR_S1V1:p620;OR_S1V1:p684,OR,PER-0700,Captain
+P94b2a9ab59,STATE-SC,Ward,(Captain),,,"Ward, (Captain)",,,,militia,OR_S1V1:p341;OR_S1V1:p342,OR,PER-0903,Captain
+P956210e026,STATE-TX,Chubb,(Captain),,,"Chubb, (Captain)",,,,navy,OR_S1V1:p685,OR,PER-0167,Captain
+P9685acfb8e,CSA,Bradfute,(William R.),W.R.,,"Bradfute, (William R.)",,,,army,OR_S1V1:p685;OR_S1V1:p688,OR,PER-0094,Captain
+P979b808b12,CSA,French,(Lieutenant),L.,,"French, (Lieutenant)",,,,volunteers,OR_S1V1:p627,OR,PER-0294,Lieutenant
+P97b1f47a83,STATE-SC,Arthur,Benjamin F.,B.F.,,"Arthur, Benjamin F.",,,,civil,OR_S1V1:p133;OR_S1V1:p319,OR,PER-0026,civil office
+P9820ae67d5,STATE-SC,Dwyer,(unknown) (Corporal),U.C.,,"Dwyer, (unknown) (Corporal)",,,,volunteers,OR_S1V1:p62;OR_S1V1:p65,OR,PER-0253,Corporal
+P9826d615c4,INDIAN-NATION,Ross,John,J.,,"Ross, John",,,,civil,OR_S1V1:p738,OR,PER-0746,civil office
+P999cc98d82,STATE-TX,Devine,Thomas Jefferson,T.J.,,"Devine, Thomas Jefferson",,,,civil,OR_S1V1:p545;OR_S1V1:p546;OR_S1V1:p621;OR_S1V1:p661;OR_S1V1:p668;OR_S1V1:p688,OR,PER-0232,Judge
+P99d8c77cf7,STATE-TX,Friend,W. R.,W.R.,,"Friend, W. R.",,,,volunteers,OR_S1V1:p685,OR,PER-0296,Captain
+P9cbcf9e49a,CSA,Parker,Edward L.,E.L.,,"Parker, Edward L.",,,,militia,OR_S1V1:p53;OR_S1V1:p67,OR,PER-0650,Lieutenant
+P9dbeec4161,STATE-TX,Barkley,,,,Barkley,,,,volunteers,OR_S1V1:p685,OR,PER-0043,Captain
+P9e4033befd,STATE-FL,Finegan,Joseph,J.,,"Finegan, Joseph",,,,civil,OR_S1V1:p480;OR_S1V1:p481,OR,PER-0273,civil office
+P9f238aee22,STATE-FL,McRory,(Captain),,,"McRory, (Captain)",,,,volunteers,OR_S1V1:p510,OR,PER-0579,Captain
+P9fe751ae18,STATE-TX,Crawford,John C.,J.C.,,"Crawford, John C.",,,,civil,OR_S1V1:p608,OR,PER-0199,civil office
+Pa0189ea3d6,STATE-TX,Gray,George Fairfax,G.F.,,"Gray, George Fairfax",,,,navy,OR_S1V1:p667;OR_S1V1:p668,OR,PER-0343,civil office
+Pa0275527f8,CSA,Gardner,[unknown],U.,,"Gardner, [unknown]",,,,other,OR_S1V1:p422,OR,PER-0307,
+Pa0401d764b,CSA,Walker,William Henry Talbot,W.H.T.,,"Walker, William Henry Talbot",,,,army,OR_S1V1:p508;OR_S1V1:p509,OR,PER-0897,General
+Pa056e5a9a4,STATE-TX,McCulloch,Benjamin,B.,,"McCulloch, Benjamin",,,,militia,OR_S1V1:p545;OR_S1V1:p560;OR_S1V1:p563;OR_S1V1:p593;OR_S1V1:p660;OR_S1V1:p669;OR_S1V1:p687;OR_S1V1:p688,OR,PER-0562,General
+Pa0a2d61147,CSA,Coxetter,Louis M.,L.M.,,"Coxetter, Louis M.",,,,navy,OR_S1V1:p380,OR,PER-0192,Captain
+Pa0a552b14a,CSA,Preston,(first name unknown),F.N.U.,,"Preston, (first name unknown)",,,,army,OR_S1V1:p48;OR_S1V1:p60,OR,PER-0692,First Lieutenant
+Pa11b8df527,CSA,Henery,John,J.,,"Henery, John",,,,army,OR_S1V1:p51,OR,PER-0400,acting military storekeeper
+Pa17a0ba181,STATE-LA,Capers,R.C.,R.C.,,"Capers, R.C.",,,,volunteers,OR_S1V1:p532,OR,PER-0147,Lieutenant
+Pa199f13ad6,STATE-TX,Benning,S. T.,S.T.,,"Benning, S. T.",,,,volunteers,OR_S1V1:p706,OR,PER-0057,Captain
+Pa1ce49719f,STATE-SC,O'Grady,(unknown),U.,,"O'Grady, (unknown)",,,,army,OR_S1V1:p61,OR,PER-0640,Sergeant
+Pa2c2b1f0f1,STATE-FL,Villepigue,T. S.,T.S.,,"Villepigue, T. S.",,,,civil,OR_S1V1:p362,OR,PER-0882,civil office
+Pa30997c69c,STATE-SC,Hatch,Lewis M.,L.M.,,"Hatch, Lewis M.",,,,militia,OR_S1V1:p41;OR_S1V1:p51;OR_S1V1:p171;OR_S1V1:p181;OR_S1V1:p201;OR_S1V1:p248;OR_S1V1:p249;OR_S1V1:p299;OR_S1V1:p300;OR_S1V1:p345,OR,PER-0392,Colonel
+Pa36d5bbe3d,STATE-AR,Burroughs,B.,B.,,"Burroughs, B.",,,,militia,OR_S1V1:p746,OR,PER-0129,Brigadier-General
+Pa42b478c3d,STATE-TX,Lubbock,Thomas S.,T.S.,,"Lubbock, Thomas S.",,,,civil,OR_S1V1:p555,OR,PER-0520,civil office
+Pa48cfc3929,CSA,Cooper,Samuel,S.,,"Cooper, Samuel",,,,army,OR_S1V1:p6;OR_S1V1:p8;OR_S1V1:p42;OR_S1V1:p80;OR_S1V1:p83;OR_S1V1:p87;OR_S1V1:p127;OR_S1V1:p176;OR_S1V1:p178;OR_S1V1:p179;OR_S1V1:p188;OR_S1V1:p214;OR_S1V1:p235;OR_S1V1:p238;OR_S1V1:p307;OR_S1V1:p309;OR_S1V1:p314;OR_S1V1:p322;OR_S1V1:p345;OR_S1V1:p351;OR_S1V1:p356;OR_S1V1:p363;OR_S1V1:p378;OR_S1V1:p489;OR_S1V1:p491;OR_S1V1:p492;OR_S1V1:p493;OR_S1V1:p494;OR_S1V1:p495;OR_S1V1:p500;OR_S1V1:p508;OR_S1V1:p515;OR_S1V1:p608;OR_S1V1:p621;OR_S1V1:p631;OR_S1V1:p676;OR_S1V1:p679;OR_S1V1:p683;OR_S1V1:p688;OR_S1V1:p689;OR_S1V1:p690;OR_S1V1:p691;OR_S1V1:p692;OR_S1V1:p698;OR_S1V1:p699,OR,PER-0189,Brigadier General
+Pa4939e192b,STATE-SC,Dwyer,(unknown),U.,,"Dwyer, (unknown)",,,,army,OR_S1V1:p62;OR_S1V1:p65,OR,PER-0252,Private
+Pa51408047f,STATE-SC,Jamison,David Flavel,D.F.,,"Jamison, David Flavel",,,,civil,OR_S1V1:p41;OR_S1V1:p133;OR_S1V1:p163;OR_S1V1:p170;OR_S1V1:p177;OR_S1V1:p201;OR_S1V1:p203;OR_S1V1:p204;OR_S1V1:p250;OR_S1V1:p280;OR_S1V1:p290;OR_S1V1:p298;OR_S1V1:p319;OR_S1V1:p335;OR_S1V1:p341,OR,PER-0446,General
+Pa5b9064539,STATE-FL,Hawkins,George S.,G.S.,,"Hawkins, George S.",,,,civil,OR_S1V1:p481;OR_S1V1:p482,OR,PER-0394,civil office
+Pa5d6f2ac11,CSA,Bugard,(first name unknown),F.N.U.,,"Bugard, (first name unknown)",,,,militia,OR_S1V1:p55,OR,PER-0122,Private
+Pa631f77992,CSA,Forney,John Horace,J.H.,,"Forney, John Horace",,,,army,OR_S1V1:p487;OR_S1V1:p489,OR,PER-0283,Colonel
+Pa6b547b41d,CSA,Dwyer,(Lieutenant),L.,,"Dwyer, (Lieutenant)",,,,militia,OR_S1V1:p620;OR_S1V1:p688,OR,PER-0254,Lieutenant
+Pa6df33a3a3,STATE-SC,Porcher,F. I.,F.I.,,"Porcher, F. I.",,,,civil,OR_S1V1:p185;OR_S1V1:p186,OR,PER-0683,civil office
+Pa77914b6db,CSA,Wagner,Thomas M.,T.M.,,"Wagner, Thomas M.",,,,army,OR_S1V1:p6;OR_S1V1:p40;OR_S1V1:p47;OR_S1V1:p48;OR_S1V1:p60;OR_S1V1:p61,OR,PER-0887,First Lieutenant
+Pa81bbaba68,CSA,Chambers,(Major),,,"Chambers, (Major)",,,,army,OR_S1V1:p498,OR,PER-0155,Major
+Pa8283961d3,STATE-SC,Walker,(first name unknown; commissary),F.N.U.C.,,"Walker, (first name unknown; commissary)",,,,army,OR_S1V1:p41,OR,PER-0893,Colonel
+Pa888f69539,STATE-FL,Randolph,Victor M.,V.M.,,"Randolph, Victor M.",,,,navy,OR_S1V1:p367;OR_S1V1:p371;OR_S1V1:p386,OR,PER-0703,Captain
+Pa8ab3ca2c3,CSA,Sitgreaves,(first name unknown),F.N.U.,,"Sitgreaves, (first name unknown)",,,,army,OR_S1V1:p48;OR_S1V1:p60,OR,PER-0784,Second Lieutenant
+Pa8fff5b9b5,STATE-TX,Ward,Thomas J.,T.J.,,"Ward, Thomas J.",,,,civil,OR_S1V1:p685;OR_S1V1:p688,OR,PER-0907,
+Pa912b2ef81,STATE-AL,Green,(General),,,"Green, (General)",,,,militia,OR_S1V1:p491,OR,PER-0346,General
+Pa9260e252c,STATE-SC,Cody,(unknown),U.,,"Cody, (unknown)",,,,army,OR_S1V1:p62,OR,PER-0183,Private
+Paa510a52a5,STATE-SC,Johnson,(Captain),,,"Johnson, (Captain)",,,,militia,OR_S1V1:p341;OR_S1V1:p342,OR,PER-0451,Captain
+Paa6cfa6b14,STATE-FL,Call,George W.,G.W.,,"Call, George W.",,,,militia,OR_S1V1:p480,OR,PER-0138,Colonel
+Pab67cbb04b,CSA,Green,Thomas,T.,,"Green, Thomas",,,,army,curated,curated,,"curated: Tom Green, Texas cavalry, La. 1863-64"
+Pab8087936e,CSA,King,"McMillan, Jr.",M.J.,,"King, McMillan, Jr.",,,,militia,OR_S1V1:p53;OR_S1V1:p67,OR,PER-0480,Corporal
+Paba35196aa,CSA,Duncan,Johnson Kelly,J.K.,,"Duncan, Johnson Kelly",,,,army,OR_S1V1:p305,OR,PER-0245,Major
+Pac4b52422f,CSA,Minter,J. F.,J.F.,,"Minter, J. F.",,,,army,OR_S1V1:p621;OR_S1V1:p685;OR_S1V1:p688,OR,PER-0597,Captain
+Pacb4e2a2dc,CSA,De Saussure,Wilmot Gibbes,W.G.,,"De Saussure, Wilmot Gibbes",,,,militia,OR_S1V1:p6;OR_S1V1:p40;OR_S1V1:p45;OR_S1V1:p51;OR_S1V1:p56;OR_S1V1:p178;OR_S1V1:p185;OR_S1V1:p248;OR_S1V1:p266;OR_S1V1:p268;OR_S1V1:p326;OR_S1V1:p330;OR_S1V1:p333;OR_S1V1:p339;OR_S1V1:p340;OR_S1V1:p348,OR,PER-0225,Colonel
+Pad7e9bc49c,STATE-SC,Trenholm,George Alfred,G.A.,,"Trenholm, George Alfred",,,,civil,OR_S1V1:p185,OR,PER-0862,civil office
+Padd9d1d6b3,STATE-GA,Harris,(Brigadier-General),B.,,"Harris, (Brigadier-General)",,,,militia,OR_S1V1:p354,OR,PER-0378,Brigadier-General
+Pae3056774d,CSA,Miles,William Porcher,W.P.,,"Miles, William Porcher",,,,civil,OR_S1V1:p6;OR_S1V1:p20;OR_S1V1:p44;OR_S1V1:p73;OR_S1V1:p74;OR_S1V1:p76;OR_S1V1:p139;OR_S1V1:p153;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p340,OR,PER-0593,Colonel
+Pae35243e30,CSA,Hamilton,(Sergeant),S.,,"Hamilton, (Sergeant)",,,,militia,OR_S1V1:p55,OR,PER-0366,Sergeant
+Paecf102753,CSA,Moore,John Creed,J.C.,,"Moore, John Creed",,,,artillery,OR_S1V1:p679,OR,PER-0606,Captain
+Paef5531bc7,CSA,Sayre,C. L.,C.L.,,"Sayre, C. L.",,,,army,OR_S1V1:p661,OR,PER-0761,
+Paf9f05d3d1,STATE-SC,Trapier,James Heyward,J.H.,,"Trapier, James Heyward",,,,army,OR_S1V1:p41;OR_S1V1:p50;OR_S1V1:p297;OR_S1V1:p334;OR_S1V1:p338;OR_S1V1:p347,OR,PER-0861,Major
+Pafb45968ab,STATE-MS,Pettus,John Jones,J.J.,,"Pettus, John Jones",,,,civil,OR_S1V1:p483;OR_S1V1:p536,OR,PER-0672,civil office
+Pb13efa3095,CSA,Mechling,W. T.,W.T.,,"Mechling, W. T.",,,,army,OR_S1V1:p621;OR_S1V1:p624;OR_S1V1:p684;OR_S1V1:p685;OR_S1V1:p688,OR,PER-0583,Acting Assistant Adjutant-General
+Pb192906e63,CSA,Wigfall,Louis Trezevant,L.T.,,"Wigfall, Louis Trezevant",,,,civil,OR_S1V1:p19;OR_S1V1:p28;OR_S1V1:p39;OR_S1V1:p45;OR_S1V1:p57;OR_S1V1:p66;OR_S1V1:p67;OR_S1V1:p70;OR_S1V1:p73;OR_S1V1:p74;OR_S1V1:p281;OR_S1V1:p286;OR_S1V1:p290;OR_S1V1:p303;OR_S1V1:p306;OR_S1V1:p338;OR_S1V1:p339;OR_S1V1:p340;OR_S1V1:p341;OR_S1V1:p481;OR_S1V1:p482;OR_S1V1:p483;OR_S1V1:p660,OR,PER-0931,General
+Pb213b19af5,CSA,Robertson,(Lieutenant),L.,,"Robertson, (Lieutenant)",,,,engineers,OR_S1V1:p305;OR_S1V1:p306;OR_S1V1:p311,OR,PER-0737,Lieutenant
+Pb2efd84e84,STATE-SC,Stewart,(unknown),U.,,"Stewart, (unknown)",,,,army,OR_S1V1:p62,OR,PER-0814,Private
+Pb42c311f9d,STATE-SC,McGill,(unknown),U.,,"McGill, (unknown)",,,,army,OR_S1V1:p62,OR,PER-0568,Private
+Pb4a2e9165b,CSA,Deas,George,G.,,"Deas, George",,,,army,OR_S1V1:p375;OR_S1V1:p486;OR_S1V1:p487;OR_S1V1:p488,OR,PER-0231,Acting Adjutant-General
+Pb50bce3516,CSA,Taylor,Walter,W.,,"Taylor, Walter",,,,volunteers,OR_S1V1:p50,OR,PER-0827,Assistant Surgeon
+Pb521b618d8,STATE-SC,McCrady,(first name unknown),F.N.U.,,"McCrady, (first name unknown)",,,,army,OR_S1V1:p41,OR,PER-0560,Lieutenant
+Pb52969b4bb,CSA,Chilton,Robert Hall,R.H.,,"Chilton, Robert Hall",,,,army,OR_S1V1:p512,OR,PER-0164,Assistant Adjutant-General
+Pb5c10ba48f,STATE-TX,Baylor,John Robert,J.R.,,"Baylor, John Robert",,,,militia,OR_S1V1:p620;OR_S1V1:p624;OR_S1V1:p688,OR,PER-0052,Lieutenant Colonel
+Pb5cb43af18,STATE-SC,Gourdin,(Mr.),M.,,"Gourdin, (Mr.)",,,,civil,OR_S1V1:p174,OR,PER-0331,
+Pb60f74041f,CSA,Chesnut,"James, Jr.",J.J.,,"Chesnut, James, Jr.",,,,volunteers,OR_S1V1:p6;OR_S1V1:p18;OR_S1V1:p19;OR_S1V1:p23;OR_S1V1:p45;OR_S1V1:p68;OR_S1V1:p69;OR_S1V1:p70;OR_S1V1:p71;OR_S1V1:p72,OR,PER-0160,Colonel
+Pb6498a6391,STATE-TX,Howard,H. P.,H.P.,,"Howard, H. P.",,,,civil,OR_S1V1:p621;OR_S1V1:p688,OR,PER-0422,civil office
+Pb69d97c4f9,STATE-LA,Slidell,John,J.,,"Slidell, John",,,,civil,OR_S1V1:p174;OR_S1V1:p192;OR_S1V1:p193;OR_S1V1:p386;OR_S1V1:p481;OR_S1V1:p482;OR_S1V1:p483;OR_S1V1:p536,OR,PER-0787,civil office
+Pb75ee99f9d,CSA,Alexander,J. A.,J.A.,,"Alexander, J. A.",,,,army,OR_S1V1:p511;OR_S1V1:p512;OR_S1V1:p513,OR,PER-0010,Lieutenant
+Pb8317b5545,STATE-SC,Webb,L. S.,L.S.,,"Webb, L. S.",,,,volunteers,OR_S1V1:p65,OR,PER-0916,Sergeant
+Pb83353dd72,STATE-TX,Phillips,,,,Phillips,,,,volunteers,OR_S1V1:p685,OR,PER-0675,Captain
+Pb9053e2dc2,CSA,Rhett,Alfred,A.,,"Rhett, Alfred",,,,army,OR_S1V1:p6;OR_S1V1:p40;OR_S1V1:p47;OR_S1V1:p48;OR_S1V1:p60;OR_S1V1:p62,OR,PER-0723,First Lieutenant
+Pbd2f953632,STATE-SC,Moore,(first name unknown),F.N.U.,,"Moore, (first name unknown)",,,,militia,OR_S1V1:p41,OR,PER-0601,Colonel
+Pbdc05acbdb,STATE-FL,Yulee,David Levy,D.L.,,"Yulee, David Levy",,,,civil,OR_S1V1:p380;OR_S1V1:p381;OR_S1V1:p480;OR_S1V1:p481;OR_S1V1:p482;OR_S1V1:p483,OR,PER-0962,civil office
+Pbe105fa97a,STATE-TX,Grace,(Lieutenant),L.,,"Grace, (Lieutenant)",,,,militia,OR_S1V1:p593,OR,PER-0334,Lieutenant
+Pbeedb2f5c6,CSA,Ingraham,Duncan Nathaniel,D.N.,,"Ingraham, Duncan Nathaniel",,,,navy,OR_S1V1:p282;OR_S1V1:p348;OR_S1V1:p501,OR,PER-0439,Captain
+Pbf8f66cb17,STATE-SC,Kershaw,Joseph Brevard,J.B.,,"Kershaw, Joseph Brevard",,,,volunteers,OR_S1V1:p333;OR_S1V1:p338;OR_S1V1:p348,OR,PER-0475,Colonel
+Pc074eedb43,STATE-GA,Lawton,Alexander Robert,A.R.,,"Lawton, Alexander Robert",,,,militia,OR_S1V1:p349;OR_S1V1:p355;OR_S1V1:p356,OR,PER-0498,Colonel
+Pc1fb78bdff,STATE-SC,Unknown,commander of S.C. warning vessel,C.O.S.C.W.V.,,"Unknown, commander of S.C. warning vessel",,,,navy,OR_S1V1:p271,OR,PER-0871,
+Pc213ba4328,STATE-AR,Bell,(Mr.),M.,,"Bell, (Mr.)",,,,civil,OR_S1V1:p700,OR,PER-0055,civil office
+Pc26608f063,STATE-SC,Pickens,Francis Wilkinson,F.W.,,"Pickens, Francis Wilkinson",,,,civil,OR_S1V1:p5;OR_S1V1:p12;OR_S1V1:p13;OR_S1V1:p31;OR_S1V1:p41;OR_S1V1:p75;OR_S1V1:p83;OR_S1V1:p123;OR_S1V1:p136;OR_S1V1:p161;OR_S1V1:p177;OR_S1V1:p192;OR_S1V1:p198;OR_S1V1:p211;OR_S1V1:p219;OR_S1V1:p247;OR_S1V1:p271;OR_S1V1:p280;OR_S1V1:p281;OR_S1V1:p283;OR_S1V1:p287;OR_S1V1:p310;OR_S1V1:p322;OR_S1V1:p323,OR,PER-0676,civil office
+Pc3ef60e941,STATE-TX,Fulkrod,,,,Fulkrod,,,,volunteers,OR_S1V1:p685,OR,PER-0298,Captain
+Pc4e1499afc,STATE-TX,Upton,,,,Upton,,,,volunteers,OR_S1V1:p685,OR,PER-0877,Captain
+Pc531cc5274,CSA,Lee,G. W.,G.W.,,"Lee, G. W.",,,,volunteers,OR_S1V1:p489,OR,PER-0506,Captain
+Pc64231ba13,CSA,Harleston,(first name unknown),F.N.U.,,"Harleston, (first name unknown)",,,,army,OR_S1V1:p48,OR,PER-0375,First Lieutenant
+Pc66d2ad3c1,STATE-SC,Grant,(unknown),U.,,"Grant, (unknown)",,,,army,OR_S1V1:p62,OR,PER-0338,Private
+Pc7349d9283,STATE-FL,Simmons,B. F.,B.F.,,"Simmons, B. F.",,,,militia,OR_S1V1:p494;OR_S1V1:p496,OR,PER-0781,civil office
+Pc8db4d6ff5,STATE-TX,Finlay,,,,Finlay,,,,volunteers,OR_S1V1:p685,OR,PER-0274,Captain
+Pc9d6ded231,STATE-SC,Billings,(unknown),U.,,"Billings, (unknown)",,,,army,OR_S1V1:p59,OR,PER-0064,Lieutenant
+Pcd257b6176,CSA,Grimball,John,J.,,"Grimball, John",,,,navy,OR_S1V1:p348,OR,PER-0355,
+Pcd33235c09,CSA,Armstrong,N.,N.,,"Armstrong, N.",,,,militia,OR_S1V1:p41;OR_S1V1:p54;OR_S1V1:p56;OR_S1V1:p64,OR,PER-0022,Lieutenant
+Pcda54b4084,STATE-AR,Thompson,John B.,J.B.,,"Thompson, John B.",,,,volunteers,OR_S1V1:p743,OR,PER-0844,Lieutenant-Colonel
+Pcdb78584d9,STATE-SC,Barnwell,Robert Woodward,R.W.,,"Barnwell, Robert Woodward",,,,civil,OR_S1V1:p132;OR_S1V1:p149,OR,PER-0045,civil office
+Pce7c49897a,STATE-SC,Bissell,"(unknown, 2nd)",U.N.,,"Bissell, (unknown, 2nd)",,,,volunteers,OR_S1V1:p65,OR,PER-0066,Second Sergeant
+Pce9280d4be,STATE-SC,Hagood,Johnson,J.,,"Hagood, Johnson",,,,volunteers,OR_S1V1:p338;OR_S1V1:p348,OR,PER-0360,Colonel
+Pcedeb2a2ff,CSA,Stevens,Peter Fayssoux,P.F.,,"Stevens, Peter Fayssoux",,,,militia,OR_S1V1:p6;OR_S1V1:p40;OR_S1V1:p51;OR_S1V1:p56;OR_S1V1:p57;OR_S1V1:p58;OR_S1V1:p64;OR_S1V1:p70;OR_S1V1:p210;OR_S1V1:p220;OR_S1V1:p303;OR_S1V1:p329;OR_S1V1:p330;OR_S1V1:p347,OR,PER-0812,Major
+Pcf6d46e140,STATE-TX,Littleton,,,,Littleton,,,,volunteers,OR_S1V1:p684,OR,PER-0516,Captain
+Pcf7651f68e,CSA,Hamilton,John Randolph,J.R.,,"Hamilton, John Randolph",,,,navy,OR_S1V1:p40;OR_S1V1:p47;OR_S1V1:p48;OR_S1V1:p72;OR_S1V1:p73;OR_S1V1:p210;OR_S1V1:p331;OR_S1V1:p342;OR_S1V1:p348;OR_S1V1:p500;OR_S1V1:p503,OR,PER-0367,Captain
+Pcf98afe736,CSA,Strohecker,J. P.,J.P.,,"Strohecker, J. P.",,,,militia,OR_S1V1:p53;OR_S1V1:p67,OR,PER-0818,Lieutenant
+Pd010bf9e3b,STATE-TX,Green,John A.,J.A.,,"Green, John A.",,,,civil,OR_S1V1:p555,OR,PER-0347,civil office
+Pd012f5868d,STATE-SC,Edwards,(unknown),U.,,"Edwards, (unknown)",,,,army,OR_S1V1:p62,OR,PER-0260,Sergeant
+Pd085e89ebc,CSA,Moore,(Captain),,,"Moore, (Captain)",,,,militia,OR_S1V1:p622,OR,PER-0605,Captain
+Pd134e78e87,STATE-FL,Spencer,S. W.,S.W.,,"Spencer, S. W.",,,,militia,OR_S1V1:p494;OR_S1V1:p496,OR,PER-0805,civil office
+Pd349d6b20d,CSA,Memminger,Christopher Gustavus,C.G.,,"Memminger, Christopher Gustavus",,,,civil,OR_S1V1:p402,OR,PER-0585,civil office
+Pd4bfd3ee2e,CSA,Nash,J. E.,J.E.,,"Nash, J. E.",,,,volunteers,OR_S1V1:p50,OR,PER-0624,civil office
+Pd67297ef2e,CSA,Booth,J. C.,J.C.,,"Booth, J. C.",,,,army,OR_S1V1:p488,OR,PER-0085,Captain
+Pd6f21b2fb2,STATE-AR,Gaines,J. J.,J.J.,,"Gaines, J. J.",,,,militia,OR_S1V1:p691;OR_S1V1:p738;OR_S1V1:p739,OR,PER-0304,Lieutenant-Colonel
+Pd76ee6cbf4,CSA,King,J. Gadsden,J.G.,,"King, J. Gadsden",,,,militia,OR_S1V1:p6;OR_S1V1:p41;OR_S1V1:p51;OR_S1V1:p53;OR_S1V1:p66;OR_S1V1:p67,OR,PER-0481,Captain
+Pd7fcc83a3f,CSA,Ashby,,,,Ashby,,,,militia,OR_S1V1:p620;OR_S1V1:p685,OR,PER-0027,Captain
+Pd833395b05,CSA,Yuell,E.,E.,,"Yuell, E.",,,,army,OR_S1V1:p379,OR,PER-0961,Captain
+Pd873dc259a,CSA,Tupper,S. Y.,S.Y.,,"Tupper, S. Y.",,,,volunteers,OR_S1V1:p47;OR_S1V1:p297,OR,PER-0865,Captain
+Pd88cab100b,STATE-VA,French,S. Bassett,S.B.,,"French, S. Bassett",,,,civil,OR_S1V1:p528,OR,PER-0293,Aide-de-Camp
+Pdaf79cf0e5,CSA,Allston,Benjamin,B.,,"Allston, Benjamin",,,,army,OR_S1V1:p42;OR_S1V1:p46;OR_S1V1:p334;OR_S1V1:p527,OR,PER-0014,Captain
+Pdb51447fc7,STATE-SC,Fullum,(unknown),U.,,"Fullum, (unknown)",,,,army,OR_S1V1:p62,OR,PER-0301,Corporal
+Pdbac21d903,STATE-FL,Owens,James B.,J.B.,,"Owens, James B.",,,,civil,OR_S1V1:p510,OR,PER-0648,civil office
+Pdbc2a205a5,STATE-FL,Milton,John,J.,,"Milton, John",,,,militia,OR_S1V1:p511;OR_S1V1:p512;OR_S1V1:p513,OR,PER-0596,General
+Pdbc7f61cba,CSA,Hardee,William Joseph,W.J.,,"Hardee, William Joseph",,,,army,OR_S1V1:p491;OR_S1V1:p492;OR_S1V1:p497,OR,PER-0373,Colonel
+Pdca837fa03,CSA,Lee,Charles C.,C.C.,,"Lee, Charles C.",,,,ordnance,OR_S1V1:p305,OR,PER-0505,Lieutenant (ex-officer)
+Pdd1a6fa663,STATE-TX,Hampton,,,,Hampton,,,,volunteers,OR_S1V1:p685,OR,PER-0372,Captain
+Pdeafc71d86,CSA,Bogges,,,,Bogges,,,,militia,OR_S1V1:p620;OR_S1V1:p685,OR,PER-0080,Captain
+Pdf8716dbe4,CSA,Simons,James,J.,,"Simons, James",,,,militia,OR_S1V1:p5;OR_S1V1:p39;OR_S1V1:p45;OR_S1V1:p47;OR_S1V1:p70;OR_S1V1:p334;OR_S1V1:p336;OR_S1V1:p338;OR_S1V1:p341;OR_S1V1:p343;OR_S1V1:p344;OR_S1V1:p348,OR,PER-0782,Brigadier General
+Pe0218b8686,STATE-SC,Keitt,Lawrence Massillon,L.M.,,"Keitt, Lawrence Massillon",,,,civil,OR_S1V1:p139;OR_S1V1:p153,OR,PER-0474,civil office
+Pe0e2a0f347,STATE-AR,Sparks,(Captain),,,"Sparks, (Captain)",,,,militia,OR_S1V1:p746,OR,PER-0803,Captain
+Pe102670ded,CSA,Burnet,B. S.,B.S.,,"Burnet, B. S.",,,,army,OR_S1V1:p48;OR_S1V1:p61;OR_S1V1:p62,OR,PER-0127,Lieutenant
+Pe2156ef1bc,STATE-TX,Fretwell,(Dr.),D.,,"Fretwell, (Dr.)",,,,other,OR_S1V1:p688,OR,PER-0295,civil office
+Pe27ef29951,CSA,Wells,John,J.,,"Wells, John",,,,volunteers,OR_S1V1:p50,OR,PER-0920,civil office
+Pe2af289e58,STATE-FL,Dunham,J. L.,J.L.,,"Dunham, J. L.",,,,militia,OR_S1V1:p494;OR_S1V1:p496,OR,PER-0246,civil office
+Pe2d349ae9c,STATE-SC,Dearing,(first name unknown),F.N.U.,,"Dearing, (first name unknown)",,,,militia,OR_S1V1:p41,OR,PER-0229,Colonel
+Pe2d3e429c9,STATE-NC,Cantwell,John,J.,,"Cantwell, John",,,,militia,OR_S1V1:p516;OR_S1V1:p517,OR,PER-0146,Colonel
+Pe2e2c0e356,CSA,Unnamed Confederate commander of Pensacola Navy Yard,,U.C.C.O.P.N.,,Unnamed Confederate commander of Pensacola Navy Yard,,,,navy,OR_S1V1:p416,OR,PER-0873,
+Pe32b9524f9,STATE-SC,Randall,(unknown),U.,,"Randall, (unknown)",,,,army,OR_S1V1:p62,OR,PER-0702,Private
+Pe354301802,CSA,Tyler,"John, Jr.",J.J.,,"Tyler, John, Jr.",,,,civil,OR_S1V1:p677;OR_S1V1:p744,OR,PER-0869,civil office
+Pe7173ff7f9,STATE-TX,Walker,,,,Walker,,,,militia,OR_S1V1:p620;OR_S1V1:p684,OR,PER-0898,Captain
+Pe7ae973e3f,STATE-TX,Samuel,W. G. M.,W.G.M.,,"Samuel, W. G. M.",,,,civil,OR_S1V1:p642,OR,PER-0757,civil office
+Pe80023d5d7,STATE-SC,Hayne,Isaac William,I.W.,,"Hayne, Isaac William",,,,civil,OR_S1V1:p5;OR_S1V1:p164;OR_S1V1:p174;OR_S1V1:p175;OR_S1V1:p188;OR_S1V1:p192;OR_S1V1:p282;OR_S1V1:p322,OR,PER-0395,Colonel
+Pe81c5dec04,CSA,Gonzales,(first name unknown),F.N.U.,,"Gonzales, (first name unknown)",,,,volunteers,OR_S1V1:p42,OR,PER-0325,aide
+Pe8449afc14,CSA,Oladowski,Hypolite,H.,,"Oladowski, Hypolite",,,,army,OR_S1V1:p487,OR,PER-0642,Captain
+Pea5baac130,STATE-GA,Brown,Joseph Emerson,J.E.,,"Brown, Joseph Emerson",,,,civil,OR_S1V1:p349;OR_S1V1:p352;OR_S1V1:p480;OR_S1V1:p502;OR_S1V1:p503,OR,PER-0109,Commander-in-Chief
+Peab2323eae,CSA,Buist,(first name unknown),F.N.U.,,"Buist, (first name unknown)",,,,volunteers,OR_S1V1:p54;OR_S1V1:p56;OR_S1V1:p64,OR,PER-0123,Lieutenant
+Pec1a71434c,STATE-SC,Manigault,Edward,E.,,"Manigault, Edward",,,,army,OR_S1V1:p41;OR_S1V1:p297;OR_S1V1:p298;OR_S1V1:p311,OR,PER-0538,Colonel
+Pec2e65936b,STATE-SC,Crakseys,(unknown),U.,,"Crakseys, (unknown)",,,,volunteers,OR_S1V1:p65,OR,PER-0195,Private
+Pec9efbca75,CSA,Campbell,(first name unknown),F.N.U.,,"Campbell, (first name unknown)",,,,volunteers,OR_S1V1:p57;OR_S1V1:p64,OR,PER-0141,"(enlisted, presumed)"
+Pedcb29a96e,STATE-AL,Moore,Andrew Barry,A.B.,,"Moore, Andrew Barry",,,,civil,OR_S1V1:p292;OR_S1V1:p358;OR_S1V1:p481;OR_S1V1:p483;OR_S1V1:p490;OR_S1V1:p491,OR,PER-0602,civil office
+Pedcbf3d491,INDIAN-NATION,Harris,Cyrus,C.,,"Harris, Cyrus",,,,civil,OR_S1V1:p701;OR_S1V1:p746,OR,PER-0381,civil office
+Pee555c24fc,STATE-SC,Harlan,(unknown),U.,,"Harlan, (unknown)",,,,army,OR_S1V1:p61,OR,PER-0374,Private
+Pef0a95977c,CSA,Hartstene,Henry Julius,H.J.,,"Hartstene, Henry Julius",,,,navy,OR_S1V1:p6;OR_S1V1:p36;OR_S1V1:p41;OR_S1V1:p44;OR_S1V1:p50;OR_S1V1:p74;OR_S1V1:p76;OR_S1V1:p234;OR_S1V1:p241;OR_S1V1:p322;OR_S1V1:p327;OR_S1V1:p330;OR_S1V1:p331;OR_S1V1:p340;OR_S1V1:p344;OR_S1V1:p468,OR,PER-0384,Captain
+Pefb0c1f745,CSA,Gaines,(Lieutenant),L.,,"Gaines, (Lieutenant)",,,,army,OR_S1V1:p395,OR,PER-0303,Lieutenant
+Pf04977f527,STATE-TX,Williams,,,,Williams,,,,volunteers,OR_S1V1:p685,OR,PER-0937,Captain
+Pf0671a25c8,STATE-FL,Griffin,J. J.,J.J.,,"Griffin, J. J.",,,,militia,OR_S1V1:p494;OR_S1V1:p496,OR,PER-0353,civil office
+Pf07442ab68,STATE-SC,Huguenin,(unknown),U.,,"Huguenin, (unknown)",,,,army,OR_S1V1:p59,OR,PER-0432,Lieutenant
+Pf07c744984,STATE-SC,Orr,James Lawrence,J.L.,,"Orr, James Lawrence",,,,civil,OR_S1V1:p132,OR,PER-0646,civil office
+Pf1ef96962d,CSA,Dunovant,Richard Gill Mills,R.G.M.,,"Dunovant, Richard Gill Mills",,,,army,OR_S1V1:p40;OR_S1V1:p42;OR_S1V1:p44;OR_S1V1:p50;OR_S1V1:p72;OR_S1V1:p210;OR_S1V1:p296;OR_S1V1:p297;OR_S1V1:p331;OR_S1V1:p343,OR,PER-0250,Brigadier General
+Pf1f0a2e089,STATE-LA,Benjamin,Judah Philip,J.P.,,"Benjamin, Judah Philip",,,,civil,OR_S1V1:p481;OR_S1V1:p482;OR_S1V1:p483;OR_S1V1:p536,OR,PER-0056,civil office
+Pf239c20836,CSA,Haskell,(Lieutenant),L.,,"Haskell, (Lieutenant)",,,,army,OR_S1V1:p307;OR_S1V1:p308;OR_S1V1:p309,OR,PER-0389,Lieutenant
+Pf30f5c1f4d,STATE-FL,Morton,Jackson,J.,,"Morton, Jackson",,,,civil,OR_S1V1:p510,OR,PER-0613,civil office
+Pf34bbd2748,STATE-AL,Yancey,William Lowndes,W.L.,,"Yancey, William Lowndes",,,,civil,OR_S1V1:p484,OR,PER-0955,
+Pf35a2407e7,STATE-FL,Holland,D. P.,D.P.,,"Holland, D. P.",,,,civil,OR_S1V1:p488,OR,PER-0409,civil office
+Pf36eeb478b,CSA,Maverick,,,,Maverick,,,,volunteers,OR_S1V1:p620;OR_S1V1:p684,OR,PER-0551,Captain
+Pf3e5ca9e90,STATE-TX,Young,William Cocke,W.C.,,"Young, William Cocke",,,,militia,OR_S1V1:p624;OR_S1V1:p706,OR,PER-0960,Colonel
+Pf4229dd562,STATE-TX,Jones,,,,Jones,,,,volunteers,OR_S1V1:p685,OR,PER-0466,Captain
+Pf46f232bac,STATE-SC,White,W. C.,W.C.,,"White, W. C.",,,,militia,OR_S1V1:p341;OR_S1V1:p342,OR,PER-0926,Major
+Pf47e9dd919,STATE-SC,Simonton,Charles H.,C.H.,,"Simonton, Charles H.",,,,militia,OR_S1V1:p249,OR,PER-0783,Captain
+Pf4971bb8ce,CSA,Green,A. J.,A.J.,,"Green, A. J.",,,,militia,OR_S1V1:p46;OR_S1V1:p54,OR,PER-0345,Captain
+Pf4ea28fcdf,STATE-SC,Washington,J. E. McPherson,J.E.M.,,"Washington, J. E. McPherson",,,,army,OR_S1V1:p67,OR,PER-0910,Second Lieutenant
+Pf599df5b84,STATE-TX,Howard,Richard A.,R.A.,,"Howard, Richard A.",,,,civil,OR_S1V1:p621;OR_S1V1:p651;OR_S1V1:p685;OR_S1V1:p688,OR,PER-0423,civil office
+Pf62c152a5e,STATE-SC,Adams,James Hopkins,J.H.,,"Adams, James Hopkins",,,,civil,OR_S1V1:p132,OR,PER-0006,civil office
+Pf7277c7bd5,STATE-TX,Ochiltree,William Beck,W.B.,,"Ochiltree, William Beck",,,,civil,OR_S1V1:p662,OR,PER-0641,civil office
+Pf72d9caf5b,STATE-SC,Vincent,Hugh E.,H.E.,,"Vincent, Hugh E.",,,,civil,OR_S1V1:p185,OR,PER-0883,civil office
+Pf759b25c13,STATE-SC,Means,Isaac H.,I.H.,,"Means, Isaac H.",,,,civil,OR_S1V1:p133,OR,PER-0582,civil office
+Pf76f33720a,CSA,Dilworth,William Scott,W.S.,,"Dilworth, William Scott",,,,volunteers,OR_S1V1:p510;OR_S1V1:p513,OR,PER-0234,Colonel
+Pf7ea0a0587,STATE-SC,Smith,(unknown),U.,,"Smith, (unknown)",,,,army,OR_S1V1:p61,OR,PER-0789,Corporal
+Pf7f02b54ce,STATE-SC,White,Edward B.,E.B.,,"White, Edward B.",,,,militia,OR_S1V1:p101,OR,PER-0925,Colonel
+Pf7f90caa00,STATE-SC,Unknown (lieutenant,SC harbor watch),S.H.W.,,"Unknown (lieutenant, SC harbor watch)",,,,militia,OR_S1V1:p210,OR,PER-0870,Lieutenant
+Pf926b82566,CSA,Hamilton,James,J.,,"Hamilton, James",,,,army,OR_S1V1:p51,OR,PER-0365,First Lieutenant
+Pf96fcec7fd,CSA,Pagan,(first name unknown),F.N.U.,,"Pagan, (first name unknown)",,,,army,OR_S1V1:p44,OR,PER-0649,Major
+Pfa53bce066,CSA,Mitchell,(first name unknown),F.N.U.,,"Mitchell, (first name unknown)",,,,army,OR_S1V1:p48;OR_S1V1:p60,OR,PER-0598,Second Lieutenant
+Pfa9df1182a,CSA,Huger,A. M.,A.M.,,"Huger, A. M.",,,,militia,OR_S1V1:p53;OR_S1V1:p67,OR,PER-0428,Lieutenant
+Pfcea176eca,CSA,Cuthbert,George B.,G.B.,,"Cuthbert, George B.",,,,volunteers,OR_S1V1:p6;OR_S1V1:p34;OR_S1V1:p40;OR_S1V1:p53;OR_S1V1:p54;OR_S1V1:p56;OR_S1V1:p58;OR_S1V1:p63;OR_S1V1:p66,OR,PER-0204,Captain
+Pfe8a244a43,CSA,Manigault,"(Captain, Beauregard staff)",",.B.S.",,"Manigault, (Captain, Beauregard staff)",,,,army,OR_S1V1:p42,OR,PER-0539,Captain
+Pff257fd150,CSA,Navarro,,,,Navarro,,,,volunteers,OR_S1V1:p620;OR_S1V1:p684,OR,PER-0626,Captain
+Pff2f512f22,STATE-FL,Chase,William Henry,W.H.,,"Chase, William Henry",,,,militia,OR_S1V1:p368;OR_S1V1:p386;OR_S1V1:p392;OR_S1V1:p396;OR_S1V1:p480;OR_S1V1:p482;OR_S1V1:p483,OR,PER-0159,Colonel

@@ -1,0 +1,40 @@
+source,type_raw,vessel_type_norm
+DYER,,
+DYER,bark,bark
+DYER,blockade runner,blockade_runner
+DYER,chartered merchant steamer,transport
+DYER,commerce raider,commerce_raider
+DYER,flagship (frigate),frigate
+DYER,frigate,frigate
+DYER,frigate/sloop,frigate_or_sloop
+DYER,gunboat,gunboat
+DYER,hospital boats,hospital_ship
+DYER,ironclad,ironclad
+DYER,ironclad ram,ironclad_ram
+DYER,monitor,monitor
+DYER,mortar schooner,mortar_schooner
+DYER,privateer,privateer
+DYER,ram,ram
+DYER,schooner (type not stated in text),schooner
+DYER,ship (transport),transport
+DYER,sloop,sloop
+DYER,sloop-of-war,sloop
+DYER,steam frigate/sloop,frigate_or_sloop
+DYER,steamer,steamer
+DYER,steamer (transport),transport
+DYER,steamer serving as gunboat,gunboat
+DYER,steamer transport,transport
+DYER,transport,transport
+DYER,tug,tug
+DYER,warship,warship
+OR,brig,brig
+OR,frigate,frigate
+OR,gunboat,gunboat
+OR,other,
+OR,revenue_cutter,revenue_cutter
+OR,schooner,schooner
+OR,sloop_of_war,sloop
+OR,steamer,steamer
+OR,steamship,steamer
+OR,transport,transport
+OR,tug,tug

@@ -1,0 +1,16 @@
+name,kind,side,service,valid_from,valid_to,note,sources
+Atlantic Blockading Squadron,squadron,USA,USN,1861-05,1861-09,split 1861-09-29 into North and South Atlantic BS,CURATED:historical
+Charleston Squadron,squadron,CSA,CSN,1862-11,1865-02,,CURATED:historical
+East Gulf Blockading Squadron,squadron,USA,USN,1862-01,1865-06,,CURATED:historical
+Gulf Blockading Squadron,squadron,USA,USN,1861-05,1862-02,split by order of 1862-01-20 into East and West Gulf BS,CURATED:historical;OR_S1V1:p466
+Home Squadron,squadron,USA,USN,,1861-05,pre-war Gulf/Caribbean squadron; vessels absorbed into blockading squadrons,CURATED:historical;OR_S1V1:p336;OR_S1V1:p496
+James River Squadron,squadron,CSA,CSN,1862-05,1865-04,,CURATED:historical
+Mississippi Marine Brigade,flotilla,USA,Army,1862-11,1864-08,Army rams/transports with embarked troops,CURATED:historical
+Mississippi Squadron,squadron,USA,USN,1862-10,1865-08,successor of Western Gunboat Flotilla,CURATED:historical;DYER3:p181
+Mobile Squadron,squadron,CSA,CSN,1862-01,1865-04,,CURATED:historical
+North Atlantic Blockading Squadron,squadron,USA,USN,1861-09,1865-06,formed 1861-09-29,CURATED:historical
+Potomac Flotilla,flotilla,USA,USN,1861-05,1865-07,,CURATED:historical;DYER2:p594
+South Atlantic Blockading Squadron,squadron,USA,USN,1861-09,1865-07,formed 1861-09-29,CURATED:historical
+United States Ram Fleet,flotilla,USA,Army,1862-03,1862-11,Ellet rams; reorganized into Mississippi Marine Brigade,CURATED:historical
+West Gulf Blockading Squadron,squadron,USA,USN,1862-01,1865-07,,CURATED:historical
+Western Gunboat Flotilla,flotilla,USA,Army,1861-05,1862-09,War Dept. flotilla on western rivers; transferred to Navy 1862-10-01,CURATED:historical

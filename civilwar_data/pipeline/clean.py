@@ -103,6 +103,18 @@ Order of operations
     when the two are at most 1 day apart and no guard applies (R6c, after R5c); DYER2 service rows that are only a troop-list fragment dropped or emptied (R6d); unit fate/mustered_out from a
     Part I 'No change to Muster Out' note replaced by the Part III statement, one-character nicknames removed (R6e);
     unit_attachments.army canonical names (R6f, before the duplicate merges); event loss sub-period rows flagged 'sub_period' (R6g).
+ Round 8u:
+    unit_fixes.csv takes any units column except unit_id/sources/chunks (term, organized_place, organized_date, mustered_in,
+    mustered_out, mustered_out_place, fate, side, echelon, ...; aliases organized, muster_out_date/mustered_out_date, mustered_in_date,
+    branch -> arm); date columns must be ISO 18xx; a curated fate/mustered_out is kept by R6e (B2b).
+    service_fixes.csv field unit_id (canonical id, followed through unit merges): moves the row; B4b then adds the (event, new unit)
+    participant if missing and removes the old unit's link only when no other service row of the old unit points at that event
+    (loss_fixes unit_id moves only add). loss_fixes.csv may key a row by 'raw|<raw text>' (stripped raw) instead of the row_id, which
+    survives a record_split that changes the row's unit (the row_id hash includes unit_id).
+    R8u: a Part I-only organizing/mustered_out (organized/mustered_in/muster_out) service row folds into the unit's one Part III row
+    of the same type with an equal date_start (or, a date missing, equal normalized text); sources merged, Part III text kept.
+    units.term / organized_* / mustered_* are not derived here: resolve.py fills them per run from the unit's own local records (first
+    non-empty), so a record_split remainder loses the split-off values on the next resolve.py run.
 """
 import csv, json, os, re, sys, collections
 
@@ -399,23 +411,39 @@ if umap:
         if r['table'] == 'unit': r['canonical_id'] = ur(r['canonical_id'])
     T['campaign_units'] = list({(r['campaign_id'], r['unit_id']): r for r in T['campaign_units']}.values())
 
-# ---- B2b (round 5) unit_fixes.csv: unit_id,field,value,reason  field: designation | state | arm | number | type_detail | drop ----
-# designation: the old designation goes to variants. drop = 1: the unit row is removed with its service rows, participants,
+# ---- B2b (round 5) unit_fixes.csv: unit_id,field,value,reason ----
+# field: any units column except unit_id / sources / chunks (round 8u: term, organized_place, organized_date, mustered_in,
+# mustered_out, mustered_out_place, fate, side, echelon, nicknames, ...), aliases organized -> organized_date,
+# muster_out_date / mustered_out_date -> mustered_out, mustered_in_date -> mustered_in, branch -> arm; or drop.
+# designation: the old designation goes to variants. Date columns take ISO or ''. JSON columns (losses, strength,
+# designation_changes, consolidated_with) must parse. A curated fate / mustered_out is not overwritten by R6e.
+# drop = 1: the unit row is removed with its service rows, participants,
 # attachments and campaign_units rows; command_troops/loss_records keep the row with unit_id blanked; movements lose the id.
-UNIT_FIELDS = {'designation', 'state', 'arm', 'number', 'type_detail', 'drop'}
+UNIT_ALIAS = {'organized': 'organized_date', 'muster_out_date': 'mustered_out', 'mustered_out_date': 'mustered_out', 'muster_out': 'mustered_out',
+              'mustered_in_date': 'mustered_in', 'branch': 'arm', 'term_of_service': 'term'}
+UNIT_FIELDS = {c for c in (HEAD.get('units') or []) if c not in ('unit_id', 'sources', 'chunks')} | {'drop'}
+UNIT_DATES = {'organized_date', 'mustered_in', 'mustered_out'}
+UNIT_JSON = {'losses', 'strength', 'designation_changes', 'consolidated_with'}
+ARMS = {u.get('arm') for u in T['units'] if u.get('arm')}
 udrop = set()
 for r in CR('unit_fixes') or []:
     uid, f, v = (r.get('unit_id') or '').strip(), (r.get('field') or '').strip(), (r.get('value') or '').strip()
+    f = UNIT_ALIAS.get(f, f)
     uid = umap.get(uid, uid)
     if uid not in UN or uid in umap: log('B.unit_fix.skipped_missing'); sample('B.unit_fix.missing', uid); continue
-    if f not in UNIT_FIELDS: log('B.unit_fix.bad_field'); continue
+    if f not in UNIT_FIELDS: log('B.unit_fix.bad_field'); sample('B.unit_fix.bad_field', [uid, f]); continue
     u = UN[uid]
     if f == 'drop':
         if v in ('1', 'true', 'True', 'yes'): udrop.add(uid)
         continue
-    if f == 'state' and v and not re.fullmatch(r'[A-Z]{2}', v): log('B.unit_fix.bad_value'); sample('B.unit_fix.bad_value', [uid, f, v]); continue
-    if f == 'number' and v and not re.fullmatch(r'\d+', v): log('B.unit_fix.bad_value'); sample('B.unit_fix.bad_value', [uid, f, v]); continue
-    if f == 'designation' and not v: log('B.unit_fix.bad_value'); continue
+    bad = ((f == 'state' and v and not re.fullmatch(r'[A-Z]{2}', v)) or (f == 'number' and v and not re.fullmatch(r'\d+', v))
+           or (f == 'designation' and not v) or (f in UNIT_DATES and v and not re.fullmatch(r'18\d\d(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?', v)))
+    if not bad and f in UNIT_JSON and v:
+        try: json.loads(v)
+        except Exception: bad = True
+    if bad: log('B.unit_fix.bad_value'); sample('B.unit_fix.bad_value', [uid, f, v]); continue
+    if f == 'arm' and v and v not in ARMS: log('B.unit_fix.new_arm_value'); sample('B.unit_fix.new_arm_value', [uid, v])
+    u.setdefault('_curf', set()).add(f)
     if u.get(f, '') != v:
         if f == 'designation': u['variants'] = ujoin(u['variants'], u['designation'])
         u[f] = v; log(f'B.unit_fix.{f}')
@@ -562,10 +590,13 @@ def _row_index(t, fn):
         ix[r['row_id']].append(r)
         k = fn(r)
         if k != rid_base(r['row_id']): ix[k].append(r)   # round 6: a '-2' sibling is not reached through its base formula
+        if t == 'loss_records' and r.get('raw'): ix['raw|' + r['raw'].strip()].append(r)   # round 8u: key by raw text
     return ix
 UNIT_IDS = {u['unit_id'] for u in T['units']}
 INTRE = re.compile(r'^\d+$')
-for t, cur, fn, fields in [('unit_service', 'service_fixes', service_rid, {'event_id', 'date_start', 'date_end', 'drop', 'location_ids'}),
+SVC_MOVES = []   # round 8u: (row, old unit_id) for service_fixes field unit_id
+LOSS_MOVES = []
+for t, cur, fn, fields in [('unit_service', 'service_fixes', service_rid, {'event_id', 'date_start', 'date_end', 'drop', 'location_ids', 'unit_id'}),
                            ('loss_records', 'loss_fixes', loss_rid, {'event_id', 'unit_id', 'killed', 'wounded', 'captured_missing', 'aggregate', 'drop'})]:
     rows = CR(cur)
     if not rows or HEAD.get(t) is None: continue
@@ -573,6 +604,7 @@ for t, cur, fn, fields in [('unit_service', 'service_fixes', service_rid, {'even
     for fx in rows:
         rid, f, v = (fx.get('row_id') or '').strip(), (fx.get('field') or '').strip(), (fx.get('value') or '').strip()
         rs = ix.get(rid)
+        if rs and rid.startswith('raw|'): log(f'B.{cur}.matched_by_raw')
         if not rs: log(f'B.{cur}.skipped_missing'); sample(f'B.{cur}.missing', rid); continue
         if len(rs) > 1: log(f'B.{cur}.row_id_shared_by_several_rows')
         if f not in fields: log(f'B.{cur}.bad_field'); continue
@@ -597,10 +629,32 @@ for t, cur, fn, fields in [('unit_service', 'service_fixes', service_rid, {'even
             for r in rs: r['_curloc'] = v
         if f in ('killed', 'wounded', 'captured_missing', 'aggregate') and v and not INTRE.match(v.replace(',', '')):
             log(f'B.{cur}.bad_value'); continue
+        if f == 'unit_id' and not v: log(f'B.{cur}.bad_value'); continue
         for r in rs:
             r['_cur'] = 1
-            if r.get(f, '') != v: r[f] = v; log(f'B.{cur}.{f}')
+            if r.get(f, '') != v:
+                if f == 'unit_id': (SVC_MOVES if t == 'unit_service' else LOSS_MOVES).append((r, r[f]))
+                r[f] = v; log(f'B.{cur}.{f}')
     if gone: T[t] = [r for r in T[t] if id(r) not in gone]
+
+# ---- B4b (round 8u) unit moves: keep event_participants consistent with service rows / loss rows moved to another unit.
+# The new unit gets the (event, unit) link if it has none (basis 'curated_move', side from the unit, detachment and sources from
+# the row). The old unit's link is removed only when no remaining service row of that unit points at the event (loss moves never
+# remove a link). Moved rows keep their row_id (curation keyed on it still reaches them). Idempotent: on a re-run the row is
+# already on the new unit, so nothing is recorded as moved; the link added on the first run is already there.
+if SVC_MOVES or LOSS_MOVES:
+    PX = {(p['event_id'], p['unit_id']): p for p in T['event_participants']}
+    svc_ev = collections.Counter((r['unit_id'], r['event_id']) for r in T['unit_service'] if r.get('event_id'))
+    for svc, (r, old) in [(1, m) for m in SVC_MOVES] + [(0, m) for m in LOSS_MOVES]:
+        e = r.get('event_id')
+        if not e or e not in EV: continue
+        if (e, r['unit_id']) not in PX:
+            p = {c: '' for c in HEAD['event_participants']}
+            p.update(event_id=e, unit_id=r['unit_id'], side=UN.get(r['unit_id'], {}).get('side', ''), detachment=r.get('detachment', ''),
+                     basis='curated_move', sources=r.get('sources', ''))
+            T['event_participants'].append(p); PX[(e, r['unit_id'])] = p; log('B4b.participant_added_for_new_unit')
+        if svc and svc_ev[(old, e)] == 0 and (e, old) in PX:
+            T['event_participants'].remove(PX.pop((e, old))); log('B4b.participant_removed_for_old_unit')
 
 # ---- B5 (round 4) vessels / opposing forces / naval events ----
 # naval_events.action_type: lower case, one small vocabulary (curated naval_fixes action_type below still wins)
@@ -2033,6 +2087,7 @@ for r in T['unit_service']:
         if k not in last_mo or s_ >= last_mo[k][0]: last_mo[k] = (s_, r)
 for u in T['units']:
     if not NOCH.match(u.get('fate') or ''): continue
+    if u.get('_curf', set()) & {'fate', 'mustered_out'}: log('R6.units.curated_fate_kept'); continue
     hit = last_mo.get(u['unit_id'])
     if not hit: log('R6.units.no_change_note_kept_no_part3'); continue
     r = hit[1]
@@ -2130,6 +2185,39 @@ for k, rows in byk.items():
         for f in ['date_end', 'event_id', 'commander_mentioned', 'event_name']:
             if not q.get(f) and r.get(f): q[f] = r[f]
         gone.add(id(r)); log('R5.unit_service.d1_index_row_folded_into_d3')
+T['unit_service'] = [r for r in T['unit_service'] if id(r) not in gone]
+
+# ---- R8u (round 8u) unit_service: Part I / Part III twins of one organizing or muster-out statement. A Part I-only row
+# ('Org. at Snow Hill, Md., Oct. 15, 1862.') whose unit has exactly one Part III row of the same service_type (organizing /
+# organized / mustered_in / mustered_out / muster_out) with the same date_start ('Organized at Snow Hill October 15, 1862.'),
+# or, when either date is missing, the same normalized text, folds into that Part III row: sources and location_ids merged,
+# blanks filled, Part III text and values kept. date_end, event_id and detachment must not disagree; curated rows are left.
+ORGMO = {'organizing', 'organized', 'mustered_in', 'mustered_out', 'muster_out'}
+byu = collections.defaultdict(list)
+for r in T['unit_service']:
+    if r['service_type'] in ORGMO: byu[(r['unit_id'], r['service_type'])].append(r)
+gone = set()
+for k, rows in byu.items():
+    d1 = [r for r in rows if parts_of(r['sources']) == {'DYER1'} and not r.get('_cur')]
+    d3 = [r for r in rows if 'DYER3' in parts_of(r['sources'])]
+    if not d1 or not d3: continue
+    for r in d1:
+        def same(q):
+            if r['date_start'] and q['date_start']: return r['date_start'] == q['date_start']
+            return bool(ntext(r['text'])) and ntext(r['text']) == ntext(q['text'])
+        c = [q for q in d3 if same(q) and (not r['date_end'] or not q['date_end'] or r['date_end'] == q['date_end'])
+             and (not r['event_id'] or not q['event_id'] or r['event_id'] == q['event_id'])
+             and ntext(r['detachment']) == ntext(q['detachment'])]
+        if len(c) != 1:
+            if c: log('R8u.unit_service.org_mo_twin_ambiguous')
+            continue
+        q = c[0]
+        sample('R8u.unit_service.org_mo_twin_folded', [r['unit_id'], r['service_type'], r['date_start'], r['text'][:50], q['text'][:50]])
+        q['sources'] = srcjoin(q['sources'], r['sources']); q['location_ids'] = ujoin(q['location_ids'], r['location_ids'])
+        if not q['date_start'] and r['date_start']: q['date_start'], q['date_precision'] = r['date_start'], r['date_precision']
+        for f in ['date_end', 'event_id', 'commander_mentioned', 'event_name', 'date_raw']:
+            if not q.get(f) and r.get(f): q[f] = r[f]
+        gone.add(id(r)); log('R8u.unit_service.org_mo_twin_folded')
 T['unit_service'] = [r for r in T['unit_service'] if id(r) not in gone]
 
 # ---- R5e (round 5) movements ----

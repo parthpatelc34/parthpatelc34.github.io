@@ -1,0 +1,720 @@
+node_id,name,name_kind,valid_from,valid_to,sources
+N0051c962a4,"Corpus Christi companies (artillery, infantry, cavalry)",informal,,,OR_S1V1:p682
+N0051c962a4,Corpus Christi home guard companies,official,1861-04-28,1861-04-28,OR_S1V1:p682
+N013feb74c4,Seventh Alabama,informal,,,OR_S1V1:p509
+N013feb74c4,7th Alabama Infantry,official,1861-08-08,1861-08-08,OR_S1V1:p509
+N01cae1207f,Governor's staff (S.C.),informal,,,OR_S1V1:p251
+N01cae1207f,Staff of the Governor of South Carolina,official,1861-03-26,1861-03-26,OR_S1V1:p251
+N03937dec2a,"Captain Gordon, Matagorda County",informal,,,OR_S1V1:p685
+N03937dec2a,"Gordon's Company, Texas Volunteers (Matagorda County)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+N04a295520f,Lieutenant Valentine's company,informal,,,OR_S1V1:p43
+N04a295520f,"Valentine's Company, 1st Infantry, S.C. Army (detached as artillerists)",official,1861-04-12,1861-04-21,OR_S1V1:p43
+N050012fcff,"Colonel De Witt's command, Gonzales",informal,,,OR_S1V1:p685
+N050012fcff,De Witt's command (Gonzales),official,1861-04,1861-05-03,OR_S1V1:p685
+N0504adf549,military at Saint Joe (battery of four cannon and about two hundred armed infantry),informal,,,OR_S1V1:p714;OR_S1V1:p730;OR_S1V1:p731
+N0504adf549,St Joseph secessionist militia,official,1861-04,1861-04-30,OR_S1V1:p714;OR_S1V1:p730;OR_S1V1:p731
+N07fe6b75df,armed body of men (Ship Island),informal,,,OR_S1V1:p359
+N07fe6b75df,Mississippi armed parties (Ship Island),official,1861-01-13,1861-01-30,OR_S1V1:p359
+N0abc2d3977,Cockrell's guerrillas,official,,,DYER3:p864
+N0aea246a61,"Captain Harris, Colonel De Witt's command, Gonzales",informal,,,OR_S1V1:p685
+N0aea246a61,"Harris's Company, Texas Volunteers (Colonel De Witt's command, Gonzales)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+N0d3f730e0a,Colonel Hagood's regiment,informal,,,OR_S1V1:p338;OR_S1V1:p348
+N0d3f730e0a,"Hagood's Regiment (1st SC Volunteers, Hagood)",official,1861-04-12,1861-04-15,OR_S1V1:p338;OR_S1V1:p348
+N0dbf946291,"Captain George S. James' company, Fort Johnson",informal,,,OR_S1V1:p326;OR_S1V1:p343;OR_S1V1:p344
+N0dbf946291,"James' Company, Fort Johnson (SC Artillery)",official,1861-04-09,1861-04-14,OR_S1V1:p326;OR_S1V1:p343;OR_S1V1:p344
+N0def459092,armed citizens of Arkansas at Little Rock,informal,,,OR_S1V1:p692;OR_S1V1:p694
+N0def459092,Armed Arkansas citizen companies at Little Rock,official,1861-01-28,1861-02-08,OR_S1V1:p692;OR_S1V1:p694
+N0e85761b55,"Military Board, New Orleans",informal,,,OR_S1V1:p536
+N0e85761b55,Military Board of the State of Louisiana,official,1861-01-10,1861-01-10,OR_S1V1:p536
+N0e9197bbaf,Coleman's guerrillas,official,,,DYER3:p467
+N1056c36601,Marion Artillery,informal,,,OR_S1V1:p41;OR_S1V1:p51;OR_S1V1:p66
+N1056c36601,Marion Artillery (S.C. Militia),informal,,,OR_S1V1:p41;OR_S1V1:p51;OR_S1V1:p66
+N1056c36601,"Marion Artillery, 1st Artillery S.C. Militia",informal,,,OR_S1V1:p41;OR_S1V1:p51;OR_S1V1:p66
+N1056c36601,Marion Artillery (1st Artillery S.C.M.),official,1861-04,1861-04-27,OR_S1V1:p41;OR_S1V1:p51;OR_S1V1:p66
+N10dee7caf1,Davis Guards,informal,,,OR_S1V1:p685
+N10dee7caf1,Davis Guards (De Witt Co.),official,1861-04-23,1861-05-03,OR_S1V1:p685
+N125ef4b946,Battery west of Fort Moultrie,informal,,,OR_S1V1:p173
+N125ef4b946,Battery 300 yds west of Fort Moultrie garrison,official,1860-12-29,1861-01-21,OR_S1V1:p173
+N1424848b74,four regiments of twelve-months' men,informal,,,OR_S1V1:p529
+N1424848b74,Four NC 12-month regiments,official,1861-05-17,1861-05-17,OR_S1V1:p529
+N1607632f48,"Captain Walker's company, Baylor's squadron",informal,,,OR_S1V1:p620;OR_S1V1:p684
+N1607632f48,Walker's,informal,,,OR_S1V1:p620;OR_S1V1:p684
+N1607632f48,"Walker's Company, Ford's Texas State Regiment",informal,,,OR_S1V1:p620;OR_S1V1:p684
+N1607632f48,"Walker's Company, Ford's Texas State troops",informal,,,OR_S1V1:p620;OR_S1V1:p684
+N1607632f48,"Walker's Company, Ford's Regiment",official,1861-05,1861-05-10,OR_S1V1:p620;OR_S1V1:p684
+N173f9474a3,Ponca,official,,,curated
+N17825c7cac,Iron battery,informal,,,OR_S1V1:p58;OR_S1V1:p63
+N17825c7cac,"Iron (Stevens) Battery, Cummings Point",official,1861-04,1861-04-17,OR_S1V1:p58;OR_S1V1:p63
+N17908dac07,"Teel's Company, Texas Artillery",informal,,,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p688
+N17908dac07,Tell's section of artillery,informal,,,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p688
+N17908dac07,a section of artillery under Captain Tell,informal,,,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p688
+N17908dac07,"a section of artillery, Captain Teel / Teel's company of artillery",informal,,,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p688
+N17908dac07,"Teel's Company (section), Texas Artillery",official,1861-05,1861-06-03,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p688
+N17aa022903,channel battery (Fort Moultrie),informal,,,OR_S1V1:p60;OR_S1V1:p61
+N17aa022903,"Channel Battery, Fort Moultrie",official,1861-04,1861-04-18,OR_S1V1:p60;OR_S1V1:p61
+N17cf6a5a22,South Carolina regiment (adjutant sought Foster's rolls),informal,,,OR_S1V1:p99
+N17cf6a5a22,Unidentified S.C. regiment,official,1860-11-28,1860-11-28,OR_S1V1:p99
+N18032f0189,detachment of about sixty horsemen landed at Cummings Point,informal,,,OR_S1V1:p277
+N18032f0189,Mounted detachment (~60) landed at Cummings Point,official,1861-04-09,1861-04-10,OR_S1V1:p277
+N188f50fb98,"Captain Hebert's company, Colorado",informal,,,OR_S1V1:p685
+N188f50fb98,"Hebert's company's Company, Texas Volunteers (Colorado)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+N189f0ae1ef,Sioux (Dakota),official,,,curated
+N18d209aa09,South Carolina forces around Charleston harbor (about two thousand men),informal,,,OR_S1V1:p170
+N18d209aa09,"South Carolina forces, Charleston Harbor (aggregate)",official,1860-12-28,1861-01-21,OR_S1V1:p170
+N1a524c0533,rifled cannon (Cummings Point),informal,,,OR_S1V1:p64
+N1a524c0533,Cummings Point Rifled Gun (Blakely),official,1861-04,1861-04-17,OR_S1V1:p64
+N1b6a0dbf25,"Sumter battery, Fort Moultrie",informal,,,OR_S1V1:p60
+N1b6a0dbf25,"Sumter Battery, Fort Moultrie",official,1861-04,1861-04-17,OR_S1V1:p60
+N1c48f1cc23,Confederate Troops near Pensacola (Army of Pensacola),informal,,,OR_S1V1:p394;OR_S1V1:p397;OR_S1V1:p413;OR_S1V1:p428;OR_S1V1:p451;OR_S1V1:p453;OR_S1V1:p455;OR_S1V1:p457;OR_S1V1:p486;OR_S1V1:p487;OR_S1V1:p489;OR_S1V1:p492;OR_S1V1:p499
+N1c48f1cc23,Confederate forces near Pensacola,informal,,,OR_S1V1:p394;OR_S1V1:p397;OR_S1V1:p413;OR_S1V1:p428;OR_S1V1:p451;OR_S1V1:p453;OR_S1V1:p455;OR_S1V1:p457;OR_S1V1:p486;OR_S1V1:p487;OR_S1V1:p489;OR_S1V1:p492;OR_S1V1:p499
+N1c48f1cc23,Confederate troops near Pensacola (Bragg's command),informal,,,OR_S1V1:p394;OR_S1V1:p397;OR_S1V1:p413;OR_S1V1:p428;OR_S1V1:p451;OR_S1V1:p453;OR_S1V1:p455;OR_S1V1:p457;OR_S1V1:p486;OR_S1V1:p487;OR_S1V1:p489;OR_S1V1:p492;OR_S1V1:p499
+N1c48f1cc23,"Troops C.S. near Pensacola / Provisional Forces, Pensacola Harbor",informal,,,OR_S1V1:p394;OR_S1V1:p397;OR_S1V1:p413;OR_S1V1:p428;OR_S1V1:p451;OR_S1V1:p453;OR_S1V1:p455;OR_S1V1:p457;OR_S1V1:p486;OR_S1V1:p487;OR_S1V1:p489;OR_S1V1:p492;OR_S1V1:p499
+N1c48f1cc23,Troops of Confederate States near Pensacola,informal,,,OR_S1V1:p394;OR_S1V1:p397;OR_S1V1:p413;OR_S1V1:p428;OR_S1V1:p451;OR_S1V1:p453;OR_S1V1:p455;OR_S1V1:p457;OR_S1V1:p486;OR_S1V1:p487;OR_S1V1:p489;OR_S1V1:p492;OR_S1V1:p499
+N1c48f1cc23,Troops of Confederate States near Pensacola (General Bragg),informal,,,OR_S1V1:p394;OR_S1V1:p397;OR_S1V1:p413;OR_S1V1:p428;OR_S1V1:p451;OR_S1V1:p453;OR_S1V1:p455;OR_S1V1:p457;OR_S1V1:p486;OR_S1V1:p487;OR_S1V1:p489;OR_S1V1:p492;OR_S1V1:p499
+N1c48f1cc23,Confederate troops near Pensacola (Bragg's Army of Pensacola),official,1861-01-18,1861-07-24,OR_S1V1:p394;OR_S1V1:p397;OR_S1V1:p413;OR_S1V1:p428;OR_S1V1:p451;OR_S1V1:p453;OR_S1V1:p455;OR_S1V1:p457;OR_S1V1:p486;OR_S1V1:p487;OR_S1V1:p489;OR_S1V1:p492;OR_S1V1:p499
+N1c759acd1a,Anderson's guerrillas,official,,,DYER3:p885;DYER3:p960
+N1ddf935164,company of troops at Galveston (Captain Moore),informal,,,OR_S1V1:p622
+N1ddf935164,"Moore's Company, Galveston batteries",official,1861-06,1861-06-03,OR_S1V1:p622
+N1de2cf2cf8,cavalry company,informal,,,OR_S1V1:p513
+N1de2cf2cf8,Cavalry company (Fernandina),official,1861-08-19,1861-08-19,OR_S1V1:p513
+N207fe5729d,Battery at Fort Johnson,informal,,,OR_S1V1:p173
+N207fe5729d,Fort Johnson battery (3 guns) garrison,official,1860-12-29,1861-01-21,OR_S1V1:p173
+N215522f04c,Captain Prescott's company,informal,,,OR_S1V1:p620;OR_S1V1:p688
+N215522f04c,"Captain Prescott's company, Duff's battalion",informal,,,OR_S1V1:p620;OR_S1V1:p688
+N215522f04c,"Prescott's Company, Duff's San Antonio Battalion",informal,,,OR_S1V1:p620;OR_S1V1:p688
+N215522f04c,"Prescott's Company, Duff's Battalion",official,1861-05,1861-05-13,OR_S1V1:p620;OR_S1V1:p688
+N2323b21832,Davis' guerrillas,official,,,DYER3:p864
+N235967460d,"Second Brigade, C.S. Troops",informal,,,OR_S1V1:p508;OR_S1V1:p509
+N235967460d,"Second Brigade, C.S. Troops near Pensacola",official,1861-08,1861-08-08,OR_S1V1:p508;OR_S1V1:p509
+N24dc4d9f30,State forces of MO (state government / militia),official,,,
+N25020b251e,"Captain Kyle, Hays County",informal,,,OR_S1V1:p685
+N25020b251e,"Kyle's Company, Texas Volunteers (Hays County)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+N2680b06e38,two independent companies,informal,,,OR_S1V1:p509
+N2680b06e38,"Two independent companies, Second Brigade",official,1861-08-08,1861-08-08,OR_S1V1:p509
+N276658293b,Confederate forces at Charleston (Provisional Army C.S.),informal,,,OR_S1V1:p17;OR_S1V1:p35;OR_S1V1:p68;OR_S1V1:p74;OR_S1V1:p217;OR_S1V1:p219;OR_S1V1:p255;OR_S1V1:p276;OR_S1V1:p278;OR_S1V1:p288;OR_S1V1:p296;OR_S1V1:p307;OR_S1V1:p526
+N276658293b,Provisional Army (Charleston),informal,,,OR_S1V1:p17;OR_S1V1:p35;OR_S1V1:p68;OR_S1V1:p74;OR_S1V1:p217;OR_S1V1:p219;OR_S1V1:p255;OR_S1V1:p276;OR_S1V1:p278;OR_S1V1:p288;OR_S1V1:p296;OR_S1V1:p307;OR_S1V1:p526
+N276658293b,"Provisional Army C. S. / Provisional Forces, Charleston",informal,,,OR_S1V1:p17;OR_S1V1:p35;OR_S1V1:p68;OR_S1V1:p74;OR_S1V1:p217;OR_S1V1:p219;OR_S1V1:p255;OR_S1V1:p276;OR_S1V1:p278;OR_S1V1:p288;OR_S1V1:p296;OR_S1V1:p307;OR_S1V1:p526
+N276658293b,"Provisional Army Confederate States, Charleston",informal,,,OR_S1V1:p17;OR_S1V1:p35;OR_S1V1:p68;OR_S1V1:p74;OR_S1V1:p217;OR_S1V1:p219;OR_S1V1:p255;OR_S1V1:p276;OR_S1V1:p278;OR_S1V1:p288;OR_S1V1:p296;OR_S1V1:p307;OR_S1V1:p526
+N276658293b,"Provisional Army of the CSA, Charleston",informal,,,OR_S1V1:p17;OR_S1V1:p35;OR_S1V1:p68;OR_S1V1:p74;OR_S1V1:p217;OR_S1V1:p219;OR_S1V1:p255;OR_S1V1:p276;OR_S1V1:p278;OR_S1V1:p288;OR_S1V1:p296;OR_S1V1:p307;OR_S1V1:p526
+N276658293b,"Provisional Army of the Confederate States, Charleston",informal,,,OR_S1V1:p17;OR_S1V1:p35;OR_S1V1:p68;OR_S1V1:p74;OR_S1V1:p217;OR_S1V1:p219;OR_S1V1:p255;OR_S1V1:p276;OR_S1V1:p278;OR_S1V1:p288;OR_S1V1:p296;OR_S1V1:p307;OR_S1V1:p526
+N276658293b,"Provisional Army, C.S.A. / Provisional Forces, C.S.A. at Charleston",informal,,,OR_S1V1:p17;OR_S1V1:p35;OR_S1V1:p68;OR_S1V1:p74;OR_S1V1:p217;OR_S1V1:p219;OR_S1V1:p255;OR_S1V1:p276;OR_S1V1:p278;OR_S1V1:p288;OR_S1V1:p296;OR_S1V1:p307;OR_S1V1:p526
+N276658293b,"Provisional Forces C.S.A., Charleston",informal,,,OR_S1V1:p17;OR_S1V1:p35;OR_S1V1:p68;OR_S1V1:p74;OR_S1V1:p217;OR_S1V1:p219;OR_S1V1:p255;OR_S1V1:p276;OR_S1V1:p278;OR_S1V1:p288;OR_S1V1:p296;OR_S1V1:p307;OR_S1V1:p526
+N276658293b,"Provisional Forces of the Confederate States, Charleston Harbor",informal,,,OR_S1V1:p17;OR_S1V1:p35;OR_S1V1:p68;OR_S1V1:p74;OR_S1V1:p217;OR_S1V1:p219;OR_S1V1:p255;OR_S1V1:p276;OR_S1V1:p278;OR_S1V1:p288;OR_S1V1:p296;OR_S1V1:p307;OR_S1V1:p526
+N276658293b,"Provisional Forces, C. S. A.",informal,,,OR_S1V1:p17;OR_S1V1:p35;OR_S1V1:p68;OR_S1V1:p74;OR_S1V1:p217;OR_S1V1:p219;OR_S1V1:p255;OR_S1V1:p276;OR_S1V1:p278;OR_S1V1:p288;OR_S1V1:p296;OR_S1V1:p307;OR_S1V1:p526
+N276658293b,the forces here under the authority of the Confederation,informal,,,OR_S1V1:p17;OR_S1V1:p35;OR_S1V1:p68;OR_S1V1:p74;OR_S1V1:p217;OR_S1V1:p219;OR_S1V1:p255;OR_S1V1:p276;OR_S1V1:p278;OR_S1V1:p288;OR_S1V1:p296;OR_S1V1:p307;OR_S1V1:p526
+N276658293b,"Provisional Army of the Confederate States, Charleston (Provisional Forces C.S.A.)",official,1860-12-26,1861-05-01,OR_S1V1:p17;OR_S1V1:p35;OR_S1V1:p68;OR_S1V1:p74;OR_S1V1:p217;OR_S1V1:p219;OR_S1V1:p255;OR_S1V1:p276;OR_S1V1:p278;OR_S1V1:p288;OR_S1V1:p296;OR_S1V1:p307;OR_S1V1:p526
+N2972a1ba17,some companies from Mississippi,informal,,,OR_S1V1:p483
+N2972a1ba17,Mississippi volunteer companies at Pensacola,official,1861-01-08,1861-01-28,OR_S1V1:p483
+N29aa2a3b0c,Thompson's Legion (Whites and Cherokee Indians),official,,,curated
+N2b4438ee80,"South Carolina forces, Sullivan's Island / Fort Moultrie",informal,,,OR_S1V1:p72;OR_S1V1:p131;OR_S1V1:p136;OR_S1V1:p165;OR_S1V1:p174;OR_S1V1:p187;OR_S1V1:p188;OR_S1V1:p215;OR_S1V1:p297;OR_S1V1:p331
+N2b4438ee80,"South Carolina troops, Sullivan's Island",informal,,,OR_S1V1:p72;OR_S1V1:p131;OR_S1V1:p136;OR_S1V1:p165;OR_S1V1:p174;OR_S1V1:p187;OR_S1V1:p188;OR_S1V1:p215;OR_S1V1:p297;OR_S1V1:p331
+N2b4438ee80,Sullivan's Island Command,informal,,,OR_S1V1:p72;OR_S1V1:p131;OR_S1V1:p136;OR_S1V1:p165;OR_S1V1:p174;OR_S1V1:p187;OR_S1V1:p188;OR_S1V1:p215;OR_S1V1:p297;OR_S1V1:p331
+N2b4438ee80,Sullivan's Island command,informal,,,OR_S1V1:p72;OR_S1V1:p131;OR_S1V1:p136;OR_S1V1:p165;OR_S1V1:p174;OR_S1V1:p187;OR_S1V1:p188;OR_S1V1:p215;OR_S1V1:p297;OR_S1V1:p331
+N2b4438ee80,garrison on Sullivan's Island,informal,,,OR_S1V1:p72;OR_S1V1:p131;OR_S1V1:p136;OR_S1V1:p165;OR_S1V1:p174;OR_S1V1:p187;OR_S1V1:p188;OR_S1V1:p215;OR_S1V1:p297;OR_S1V1:p331
+N2b4438ee80,large military force / troops at Fort Moultrie,informal,,,OR_S1V1:p72;OR_S1V1:p131;OR_S1V1:p136;OR_S1V1:p165;OR_S1V1:p174;OR_S1V1:p187;OR_S1V1:p188;OR_S1V1:p215;OR_S1V1:p297;OR_S1V1:p331
+N2b4438ee80,the number of men there [Sullivan's Island],informal,,,OR_S1V1:p72;OR_S1V1:p131;OR_S1V1:p136;OR_S1V1:p165;OR_S1V1:p174;OR_S1V1:p187;OR_S1V1:p188;OR_S1V1:p215;OR_S1V1:p297;OR_S1V1:p331
+N2b4438ee80,Sullivan's Island command (S.C./C.S.),official,1860-12-27,1861-04-15,OR_S1V1:p72;OR_S1V1:p131;OR_S1V1:p136;OR_S1V1:p165;OR_S1V1:p174;OR_S1V1:p187;OR_S1V1:p188;OR_S1V1:p215;OR_S1V1:p297;OR_S1V1:p331
+N2b4ea712e5,three regiments from Tennessee and one from Arkansas,informal,,,OR_S1V1:p527
+N2b4ea712e5,TN/AR regiments rendezvousing at Lynchburg,official,1861-04-25,1861-04-25,OR_S1V1:p527
+N2bd73877d3,State forces of FL (state government / militia),official,,,
+N2c8b9ebe51,"Duff's Battalion, San Antonio infantry",informal,,,OR_S1V1:p620;OR_S1V1:p688
+N2c8b9ebe51,Duff's Infantry Battalion (San Antonio),informal,,,OR_S1V1:p620;OR_S1V1:p688
+N2c8b9ebe51,Lieutenant-Colonel Duff's battalion of infantry,informal,,,OR_S1V1:p620;OR_S1V1:p688
+N2c8b9ebe51,battalion of infantry raised for the occasion in San Antonio,informal,,,OR_S1V1:p620;OR_S1V1:p688
+N2c8b9ebe51,Duff's Battalion (San Antonio infantry),official,1861-05,1861-05-13,OR_S1V1:p620;OR_S1V1:p688
+N2d350aecc8,Littleton's,informal,,,OR_S1V1:p684
+N2d350aecc8,"Littleton's Company, Ford's Texas State Regiment",official,1861-05-02,1861-05-02,OR_S1V1:p684
+N2e1b8f0eb9,Island Guards,informal,,,OR_S1V1:p448
+N2e1b8f0eb9,Island Guards (Key West militia),official,1861-05-02,1861-05-20,OR_S1V1:p448
+N2e33a0c616,1st Regiment Texas Mounted Riflemen,informal,,,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p660;OR_S1V1:p661;OR_S1V1:p669
+N2e33a0c616,1st Texas Mounted Riflemen (CS),informal,,,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p660;OR_S1V1:p661;OR_S1V1:p669
+N2e33a0c616,Colonel McCulloch's cavalry / First Regiment of Texas Mounted Riflemen,informal,,,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p660;OR_S1V1:p661;OR_S1V1:p669
+N2e33a0c616,"regiment of mounted riflemen (CS, Texas)",informal,,,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p660;OR_S1V1:p661;OR_S1V1:p669
+N2e33a0c616,1st Texas Mounted Riflemen (H. E. McCulloch),official,1861-03-04,1861-06-03,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p660;OR_S1V1:p661;OR_S1V1:p669
+N300c370d3d,Sue Mundy's guerrillas,official,,,DYER3:p553;DYER3:p568
+N304ca1a494,"Captain A. C. Horton, Matagorda",informal,,,OR_S1V1:p685
+N304ca1a494,"A. C. Horton's Company, Texas Volunteers (Matagorda)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+N30a5ba8cd6,State forces of MS (state government / militia),official,,,
+N30b07569e9,Corps of Engineers (SC Engineer Bureau),informal,,,OR_S1V1:p34;OR_S1V1:p41;OR_S1V1:p203;OR_S1V1:p204;OR_S1V1:p300
+N30b07569e9,SC Engineer Bureau,informal,,,OR_S1V1:p34;OR_S1V1:p41;OR_S1V1:p203;OR_S1V1:p204;OR_S1V1:p300
+N30b07569e9,South Carolina Engineer Corps,informal,,,OR_S1V1:p34;OR_S1V1:p41;OR_S1V1:p203;OR_S1V1:p204;OR_S1V1:p300
+N30b07569e9,South Carolina Engineers,informal,,,OR_S1V1:p34;OR_S1V1:p41;OR_S1V1:p203;OR_S1V1:p204;OR_S1V1:p300
+N30b07569e9,South Carolina Engineer Corps / Bureau,official,1861-01-01,1861-04-27,OR_S1V1:p34;OR_S1V1:p41;OR_S1V1:p203;OR_S1V1:p204;OR_S1V1:p300
+N3133d3bace,State forces of SC (state government / militia),official,,,
+N32c75f412a,Three companies of artillery from Mississippi,informal,,,OR_S1V1:p498
+N32c75f412a,Mississippi artillery companies (3),official,1861-04-12,1861-04-12,OR_S1V1:p498
+N3301c83791,"First Brigade, First Division, Arkansas Militia",informal,,,OR_S1V1:p744;OR_S1V1:p745
+N3301c83791,"1st Brigade, 1st Division, Arkansas Militia",official,1861-05-01,1861-05-01,OR_S1V1:p744;OR_S1V1:p745
+N335a9e53fb,Northwestern Frontier of Texas (H. E. McCulloch),informal,,,OR_S1V1:p590
+N335a9e53fb,Texas Northwestern Frontier Command,official,1861-02-18,1861-02-28,OR_S1V1:p590
+N33774d1454,Todd's guerrillas,official,,,DYER3:p885
+N346ba956aa,Second battery near Fort Johnson,informal,,,OR_S1V1:p173
+N346ba956aa,Second Fort Johnson (mortar) battery garrison,official,1860-12-29,1861-01-21,OR_S1V1:p173
+N3755133bc3,Arapaho and Cheyenne,official,,,curated
+N37d253c5ba,Loyal Creeks (Opothleyahola),official,,,curated
+N37fbfb5cec,White's Command (35th Battalion Virginia Cavalry),official,,,curated
+N38179ce875,Quantrill's guerrillas,official,,,DYER3:p864
+N3914ce34f6,Middle Division Texas,informal,,,OR_S1V1:p593
+N3914ce34f6,"Middle Division, Texas State Troops",official,1861-03-03,1861-03-03,OR_S1V1:p593
+N395426df93,mortar battery (Hallonquist / Bruns),informal,,,OR_S1V1:p60;OR_S1V1:p61;OR_S1V1:p72;OR_S1V1:p73
+N395426df93,"Masked Mortar Battery near Enfilade Battery, Sullivan's Island",official,1861-04,1861-04-17,OR_S1V1:p60;OR_S1V1:p61;OR_S1V1:p72;OR_S1V1:p73
+N39ba7f7718,Florida militia at Fernandina (Colonel Butler),informal,,,OR_S1V1:p400
+N39ba7f7718,Florida militia at Fernandina,official,1861-04-02,1861-04-02,OR_S1V1:p400
+N3bb9379c9c,brigade of State Regulars,informal,,,OR_S1V1:p301
+N3bb9379c9c,Brigade of South Carolina State Regulars,official,1861-03-07,1861-03-08,OR_S1V1:p301
+N3bd2e683c1,"Surgeon-General's Department, South Carolina Army",informal,,,OR_S1V1:p76
+N3bd2e683c1,S.C. Surgeon-General's Department,official,1861-04,1861-04-16,OR_S1V1:p76
+N3f42ad4a5c,detachment of horse under Lieutenant Dwyer,informal,,,OR_S1V1:p620
+N3f42ad4a5c,Dwyer's Detachment of Horse,official,1861-05-09,1861-05-11,OR_S1V1:p620
+N3f9e41d7ab,Alabama Militia (Fort Morgan),informal,,,OR_S1V1:p358;OR_S1V1:p360
+N3f9e41d7ab,Militia of Alabama,informal,,,OR_S1V1:p358;OR_S1V1:p360
+N3f9e41d7ab,[Alabama troops at] Fort Morgan,informal,,,OR_S1V1:p358;OR_S1V1:p360
+N3f9e41d7ab,Alabama State troops at Fort Morgan,official,1861-01-05,1861-01-19,OR_S1V1:p358;OR_S1V1:p360
+N418258e730,"A. C. Guards / City Guards, Texas Service (Edgar's company)",informal,,,OR_S1V1:p593;OR_S1V1:p594
+N418258e730,"Alamo City Guards, Texas State Troops",official,1861-03-03,1861-03-16,OR_S1V1:p593;OR_S1V1:p594
+N41e3736eb9,"Captain Stapp, Indianola",informal,,,OR_S1V1:p685
+N41e3736eb9,"Stapp's Company, Texas Volunteers (Indianola)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+N423c2bdd65,"Captain Gillespie's company, Carolina Greys",informal,,,OR_S1V1:p341;OR_S1V1:p342
+N423c2bdd65,Carolina Greys (Gillespie's Company),official,1861-04-13,1861-04-13,OR_S1V1:p341;OR_S1V1:p342
+N42af0cb5e4,Colonel Anderson's regiment of the First Infantry (regulars),informal,,,OR_S1V1:p43;OR_S1V1:p187;OR_S1V1:p188
+N42af0cb5e4,South Carolina regular regiment (in formation,informal,,,OR_S1V1:p43;OR_S1V1:p187;OR_S1V1:p188
+N42af0cb5e4,raw recruits),informal,,,OR_S1V1:p43;OR_S1V1:p187;OR_S1V1:p188
+N42af0cb5e4,the regular regiment that they are forming,informal,,,OR_S1V1:p43;OR_S1V1:p187;OR_S1V1:p188
+N42af0cb5e4,"1st Regiment Infantry, South Carolina Army (regulars)",official,1861-01-31,1861-04-21,OR_S1V1:p43;OR_S1V1:p187;OR_S1V1:p188
+N43b2cbb694,"Captain Jones, Colonel De Witt's command, Gonzales",informal,,,OR_S1V1:p685
+N43b2cbb694,"Jones's Company, Texas Volunteers (Colonel De Witt's command, Gonzales)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+N445a1b1d29,"Executive Office, Department of War, Charleston",informal,,,OR_S1V1:p170;OR_S1V1:p177;OR_S1V1:p201;OR_S1V1:p249
+N445a1b1d29,"SC Executive Office, Department of War",informal,,,OR_S1V1:p170;OR_S1V1:p177;OR_S1V1:p201;OR_S1V1:p249
+N445a1b1d29,South Carolina Department of War,informal,,,OR_S1V1:p170;OR_S1V1:p177;OR_S1V1:p201;OR_S1V1:p249
+N445a1b1d29,South Carolina War Department,official,1861-01,1861-03-15,OR_S1V1:p170;OR_S1V1:p177;OR_S1V1:p201;OR_S1V1:p249
+N4496032e2d,Provisional Forces ... for the defense of Pensacola Harbor,informal,,,OR_S1V1:p487;OR_S1V1:p492
+N4496032e2d,"Provisional Forces, Pensacola Harbor (5,000 infantry requisition)",official,1861-03-14,1861-04-09,OR_S1V1:p487;OR_S1V1:p492
+N459e55688b,Confederate forces at Saluria (steamers with cotton-bale barricades),informal,,,OR_S1V1:p609;OR_S1V1:p611
+N459e55688b,Van Dorn's Expedition to Matagorda Bay,official,1861-04,1861-06-03,OR_S1V1:p609;OR_S1V1:p611
+N464e0106ea,brigade of infantry (Sullivan's Island),informal,,,OR_S1V1:p43;OR_S1V1:p44
+N464e0106ea,"Infantry brigade, Sullivan's Island (Dunovant)",official,1861-04-09,1861-04-21,OR_S1V1:p43;OR_S1V1:p44
+N4727fbacd9,"Fourth Military District, Missouri Militia",informal,,,OR_S1V1:p739;OR_S1V1:p745
+N4727fbacd9,"4th Military District, Missouri Volunteer Militia",official,1861-04-15,1861-05-06,OR_S1V1:p739;OR_S1V1:p745
+N47458898fb,McNeill's Rangers,official,,,DYER3:p1857
+N47d89a9271,Third Regiment Florida Volunteers,informal,,,OR_S1V1:p510
+N47d89a9271,3rd Florida Infantry,official,1861-08-05,1861-08-12,OR_S1V1:p510
+N481fd26359,Battery on Cummings Point,informal,,,OR_S1V1:p63;OR_S1V1:p173
+N481fd26359,Cummings Point mortar battery garrison,informal,,,OR_S1V1:p63;OR_S1V1:p173
+N481fd26359,mortar battery at Cummings Point,informal,,,OR_S1V1:p63;OR_S1V1:p173
+N481fd26359,Cummings Point Mortar Battery,official,1860-12-29,1861-04-17,OR_S1V1:p63;OR_S1V1:p173
+N48f384a7cb,oblique battery,informal,,,OR_S1V1:p60;OR_S1V1:p68
+N48f384a7cb,"Oblique Battery, Fort Moultrie",official,1861-04,1861-04-17,OR_S1V1:p60;OR_S1V1:p68
+N4a5af577ef,Gordon's guerrillas,official,,,DYER3:p547;DYER3:p553
+N4a87f84065,troops of the State of Georgia / Georgia troops,informal,,,OR_S1V1:p349;OR_S1V1:p356
+N4a87f84065,"Georgia State Troops (Savannah, under Col. Lawton)",official,1861-01-03,1861-01-28,OR_S1V1:p349;OR_S1V1:p356
+N4c4a6b64d6,"Texas State Troops (McCulloch's command), San Antonio",informal,,,OR_S1V1:p545;OR_S1V1:p560;OR_S1V1:p562;OR_S1V1:p596;OR_S1V1:p640
+N4c4a6b64d6,"Texas State troops (Committee of Public Safety forces), San Antonio",informal,,,OR_S1V1:p545;OR_S1V1:p560;OR_S1V1:p562;OR_S1V1:p596;OR_S1V1:p640
+N4c4a6b64d6,armed body of State troops ... under Colonel Ben McCulloch,informal,,,OR_S1V1:p545;OR_S1V1:p560;OR_S1V1:p562;OR_S1V1:p596;OR_S1V1:p640
+N4c4a6b64d6,forces of the State of Texas / State troops,informal,,,OR_S1V1:p545;OR_S1V1:p560;OR_S1V1:p562;OR_S1V1:p596;OR_S1V1:p640
+N4c4a6b64d6,"Texas State Troops (McCulloch / Committee of Public Safety), San Antonio",official,1861-02-16,1861-03-20,OR_S1V1:p545;OR_S1V1:p560;OR_S1V1:p562;OR_S1V1:p596;OR_S1V1:p640
+N4d0b9e79ec,one (company of artillery) from Georgia,informal,,,OR_S1V1:p498
+N4d0b9e79ec,Georgia artillery company,official,1861-04-12,1861-04-12,OR_S1V1:p498
+N4d55bff2f3,Captain Tobin's company,informal,,,OR_S1V1:p620;OR_S1V1:p685
+N4d55bff2f3,"Captain Tobin's company, McCulloch's cavalry",informal,,,OR_S1V1:p620;OR_S1V1:p685
+N4d55bff2f3,"Tobin's Company, McCulloch's Regiment",informal,,,OR_S1V1:p620;OR_S1V1:p685
+N4d55bff2f3,"Tobin's Company, 1st Texas Mounted Riflemen",official,1861-04,1861-05-13,OR_S1V1:p620;OR_S1V1:p685
+N4dddf42b92,four volunteer companies (Apalachicola) / Two companies of volunteers,informal,,,OR_S1V1:p486;OR_S1V1:p488
+N4dddf42b92,Apalachicola volunteer companies,official,1861-03-09,1861-03-14,OR_S1V1:p486;OR_S1V1:p488
+N4f05724254,Headquarters South Carolina Army,informal,,,OR_S1V1:p42;OR_S1V1:p67
+N4f05724254,South Carolina Army,informal,,,OR_S1V1:p42;OR_S1V1:p67
+N4f05724254,South Carolina Army (state regulars),official,1861-01,1861-04-21,OR_S1V1:p42;OR_S1V1:p67
+N4fcf2be6eb,State forces of GA (state government / militia),official,,,
+N5054ddce92,"Captain Pyron's company, Baylor's squadron",informal,,,OR_S1V1:p620;OR_S1V1:p684
+N5054ddce92,Pyron's,informal,,,OR_S1V1:p620;OR_S1V1:p684
+N5054ddce92,"Pyron's Company, Ford's Texas State Regiment",informal,,,OR_S1V1:p620;OR_S1V1:p684
+N5054ddce92,"Pyron's Company, Ford's Texas State troops",informal,,,OR_S1V1:p620;OR_S1V1:p684
+N5054ddce92,"Pyron's Company, Ford's Regiment",official,1861-05,1861-05-10,OR_S1V1:p620;OR_S1V1:p684
+N5116a2773d,"Mortar Battery Numbers 2, Sullivan's Island",informal,,,OR_S1V1:p59
+N5116a2773d,"Mortar Battery No. 2, Sullivan's Island",official,1861-04,1861-04-16,OR_S1V1:p59
+N514f85339a,Winder's company,informal,,,OR_S1V1:p334
+N514f85339a,Winder's Company (SC),official,1861-04-11,1861-04-11,OR_S1V1:p334
+N53bc084125,"Captain Phillips, Lavaca Town",informal,,,OR_S1V1:p685
+N53bc084125,"Phillips's Company, Texas Volunteers (Lavaca Town)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+N54088e3206,"Bogges's Company, McCulloch's Regiment",informal,,,OR_S1V1:p620;OR_S1V1:p685
+N54088e3206,Captain Bogges's company,informal,,,OR_S1V1:p620;OR_S1V1:p685
+N54088e3206,"Captain Bogges's company, McCulloch's cavalry",informal,,,OR_S1V1:p620;OR_S1V1:p685
+N54088e3206,"Bogges's Company, 1st Texas Mounted Riflemen",official,1861-04,1861-05-13,OR_S1V1:p620;OR_S1V1:p685
+N5501a08303,Ashby's Cavalry,official,,,curated
+N5607172cd3,"Captain Daggett's company, Waccamaw Light Artillery",informal,,,OR_S1V1:p341;OR_S1V1:p342
+N5607172cd3,Waccamaw Light Artillery (Daggett's Company),official,1861-04-13,1861-04-13,OR_S1V1:p341;OR_S1V1:p342
+N59205f5c20,First Alabama Regiment / First Regiment,informal,,,OR_S1V1:p509
+N59205f5c20,1st Alabama Infantry,official,1861-08-08,1861-08-08,OR_S1V1:p509
+N5a1af340fd,McCallister's company of infantry,informal,,,OR_S1V1:p623
+N5a1af340fd,"McCallister's Company, infantry",official,1861-05,1861-06-03,OR_S1V1:p623
+N5b7e161515,Captain Johnson's company,informal,,,OR_S1V1:p341;OR_S1V1:p342
+N5b7e161515,Johnson's Company (SC Militia),official,1861-04-13,1861-04-13,OR_S1V1:p341;OR_S1V1:p342
+N5d049cff70,Florida military command (Grayson),informal,,,OR_S1V1:p513
+N5d049cff70,CSA Department/command of Florida,official,1861-08-30,1861-08-30,OR_S1V1:p513
+N5d5ee695e6,"Lieutenant Colonel Thomas G. Lamar, with the volunteer detachment",informal,,,OR_S1V1:p55
+N5d5ee695e6,Lamar's volunteer detachment (channel battery),official,1861-04-12,1861-04-22,OR_S1V1:p55
+N5e900f22f8,second brigade (Morris Island),informal,,,OR_S1V1:p348
+N5e900f22f8,"2nd Brigade, Morris Island Division (Nelson)",official,1861-04-15,1861-04-15,OR_S1V1:p348
+N5f04f5863e,Louisiana militia force at Baton Rouge,informal,,,OR_S1V1:p530
+N5f04f5863e,Louisiana State forces at Baton Rouge,official,1861-01-10,1861-01-14,OR_S1V1:p530
+N5f2376888d,Nolan's,informal,,,OR_S1V1:p684
+N5f2376888d,"Nolan's Company, Ford's Texas State Regiment",official,1861-05-02,1861-05-02,OR_S1V1:p684
+N5f6b655137,Company A,informal,,,OR_S1V1:p48;OR_S1V1:p49;OR_S1V1:p60;OR_S1V1:p61;OR_S1V1:p291;OR_S1V1:p292;OR_S1V1:p342
+N5f6b655137,Company A (artillery battalion),informal,,,OR_S1V1:p48;OR_S1V1:p49;OR_S1V1:p60;OR_S1V1:p61;OR_S1V1:p291;OR_S1V1:p292;OR_S1V1:p342
+N5f6b655137,"Company A, Battalion of Artillery",informal,,,OR_S1V1:p48;OR_S1V1:p49;OR_S1V1:p60;OR_S1V1:p61;OR_S1V1:p291;OR_S1V1:p292;OR_S1V1:p342
+N5f6b655137,"Company A, Battalion of Artillery, S.C. Army",informal,,,OR_S1V1:p48;OR_S1V1:p49;OR_S1V1:p60;OR_S1V1:p61;OR_S1V1:p291;OR_S1V1:p292;OR_S1V1:p342
+N5f6b655137,"Company A, Battalion of Artillery, S.C. Regulars",informal,,,OR_S1V1:p48;OR_S1V1:p49;OR_S1V1:p60;OR_S1V1:p61;OR_S1V1:p291;OR_S1V1:p292;OR_S1V1:p342
+N5f6b655137,"Company A, 1st Artillery Battalion, S.C. Army",official,1861-03-05,1861-04-18,OR_S1V1:p48;OR_S1V1:p49;OR_S1V1:p60;OR_S1V1:p61;OR_S1V1:p291;OR_S1V1:p292;OR_S1V1:p342
+N5faa8aadc9,Trapper battery,informal,,,OR_S1V1:p66
+N5faa8aadc9,"Trapper Battery, Morris Island",official,1861-04,1861-04-13,OR_S1V1:p66
+N6115b60e2d,State militia (Colonel Todd's party),informal,,,OR_S1V1:p360
+N6115b60e2d,Alabama State militia detachment at Fort Gaines,official,1861-01-18,1861-01-19,OR_S1V1:p360
+N61b99deac0,Kirk's guerrillas,official,,,DYER3:p864
+N634879461c,German Artillery,informal,,,OR_S1V1:p54
+N634879461c,German Artillery (Charleston),official,1860-12-27,1861-04-22,OR_S1V1:p54
+N63a8d8ceb0,"troops in, and in the vicinity of, San Antonio",informal,,,OR_S1V1:p681
+N63a8d8ceb0,Troops at San Antonio,official,1861-04-21,1861-04-21,OR_S1V1:p681
+N64a9775da2,Alabama State Troops,official,,,curated
+N64fc13cc84,Garrison of Castle Pinckney,informal,,,OR_S1V1:p131;OR_S1V1:p154;OR_S1V1:p170;OR_S1V1:p173;OR_S1V1:p205;OR_S1V1:p208;OR_S1V1:p277;OR_S1V1:p327
+N64fc13cc84,South Carolina force seizing Castle Pinckney,informal,,,OR_S1V1:p131;OR_S1V1:p154;OR_S1V1:p170;OR_S1V1:p173;OR_S1V1:p205;OR_S1V1:p208;OR_S1V1:p277;OR_S1V1:p327
+N64fc13cc84,"South Carolina garrison, Castle Pinckney",informal,,,OR_S1V1:p131;OR_S1V1:p154;OR_S1V1:p170;OR_S1V1:p173;OR_S1V1:p205;OR_S1V1:p208;OR_S1V1:p277;OR_S1V1:p327
+N64fc13cc84,South Carolina troops seizing/garrisoning Castle Pinckney,informal,,,OR_S1V1:p131;OR_S1V1:p154;OR_S1V1:p170;OR_S1V1:p173;OR_S1V1:p205;OR_S1V1:p208;OR_S1V1:p277;OR_S1V1:p327
+N64fc13cc84,command at Castle Pinckney,informal,,,OR_S1V1:p131;OR_S1V1:p154;OR_S1V1:p170;OR_S1V1:p173;OR_S1V1:p205;OR_S1V1:p208;OR_S1V1:p277;OR_S1V1:p327
+N64fc13cc84,garrison of Castle Pinckney,informal,,,OR_S1V1:p131;OR_S1V1:p154;OR_S1V1:p170;OR_S1V1:p173;OR_S1V1:p205;OR_S1V1:p208;OR_S1V1:p277;OR_S1V1:p327
+N64fc13cc84,garrison of Castle Pinckney (SC),informal,,,OR_S1V1:p131;OR_S1V1:p154;OR_S1V1:p170;OR_S1V1:p173;OR_S1V1:p205;OR_S1V1:p208;OR_S1V1:p277;OR_S1V1:p327
+N64fc13cc84,troops of South Carolina (Castle Pinckney),informal,,,OR_S1V1:p131;OR_S1V1:p154;OR_S1V1:p170;OR_S1V1:p173;OR_S1V1:p205;OR_S1V1:p208;OR_S1V1:p277;OR_S1V1:p327
+N64fc13cc84,troops of the State of South Carolina at Castle Pinckney,informal,,,OR_S1V1:p131;OR_S1V1:p154;OR_S1V1:p170;OR_S1V1:p173;OR_S1V1:p205;OR_S1V1:p208;OR_S1V1:p277;OR_S1V1:p327
+N64fc13cc84,S.C./C.S. garrison of Castle Pinckney,official,1860-12-27,1861-04-10,OR_S1V1:p131;OR_S1V1:p154;OR_S1V1:p170;OR_S1V1:p173;OR_S1V1:p205;OR_S1V1:p208;OR_S1V1:p277;OR_S1V1:p327
+N65d50389be,Chippewa,official,,,curated
+N67b2eb5b43,Florida volunteers/State troops at Fort Barrancas,informal,,,OR_S1V1:p373;OR_S1V1:p386
+N67b2eb5b43,"Florida State troops occupying Forts Barrancas, McRee and Barrancas Barracks",official,1861-01-12,1861-02-05,OR_S1V1:p373;OR_S1V1:p386
+N6afabdd2cd,"1st Artillery Battalion, South Carolina Army",informal,,,OR_S1V1:p40;OR_S1V1:p43;OR_S1V1:p47;OR_S1V1:p60;OR_S1V1:p67;OR_S1V1:p291;OR_S1V1:p294;OR_S1V1:p296;OR_S1V1:p342
+N6afabdd2cd,"Battalion of Artillery (SC regular), Fort Moultrie / Artillery, S. I. and M. P.",informal,,,OR_S1V1:p40;OR_S1V1:p43;OR_S1V1:p47;OR_S1V1:p60;OR_S1V1:p67;OR_S1V1:p291;OR_S1V1:p294;OR_S1V1:p296;OR_S1V1:p342
+N6afabdd2cd,"Battalion of Artillery, S.C. Army (1st Artillery)",informal,,,OR_S1V1:p40;OR_S1V1:p43;OR_S1V1:p47;OR_S1V1:p60;OR_S1V1:p67;OR_S1V1:p291;OR_S1V1:p294;OR_S1V1:p296;OR_S1V1:p342
+N6afabdd2cd,"Battalion of Artillery, S.C. Regulars (Ripley's)",informal,,,OR_S1V1:p40;OR_S1V1:p43;OR_S1V1:p47;OR_S1V1:p60;OR_S1V1:p67;OR_S1V1:p291;OR_S1V1:p294;OR_S1V1:p296;OR_S1V1:p342
+N6afabdd2cd,"Battalion of Artillery, South Carolina Army",informal,,,OR_S1V1:p40;OR_S1V1:p43;OR_S1V1:p47;OR_S1V1:p60;OR_S1V1:p67;OR_S1V1:p291;OR_S1V1:p294;OR_S1V1:p296;OR_S1V1:p342
+N6afabdd2cd,First Artillery Battalion / First Battalion Artillery,informal,,,OR_S1V1:p40;OR_S1V1:p43;OR_S1V1:p47;OR_S1V1:p60;OR_S1V1:p67;OR_S1V1:p291;OR_S1V1:p294;OR_S1V1:p296;OR_S1V1:p342
+N6afabdd2cd,"1st Artillery Battalion, South Carolina Army (Ripley's)",official,1861-01-02,1861-04-27,OR_S1V1:p40;OR_S1V1:p43;OR_S1V1:p47;OR_S1V1:p60;OR_S1V1:p67;OR_S1V1:p291;OR_S1V1:p294;OR_S1V1:p296;OR_S1V1:p342
+N6c8192f035,"detachment of forty-seven men, of the Regiment of Rifles",informal,,,OR_S1V1:p298
+N6c8192f035,"Detachment, Regiment of Rifles, at Secessionville",official,1861-03-07,1861-03-07,OR_S1V1:p298
+N6e21308cf1,"Duff's Company, Texas State Troops",informal,,,OR_S1V1:p544;OR_S1V1:p627
+N6e21308cf1,Texas troops (Duff),informal,,,OR_S1V1:p544;OR_S1V1:p627
+N6e21308cf1,company of citizen volunteers,informal,,,OR_S1V1:p544;OR_S1V1:p627
+N6e21308cf1,"Duff's Company of Citizen Volunteers, San Antonio",official,1861-04,1861-04-23,OR_S1V1:p544;OR_S1V1:p627
+N6f20a792b2,S. C. Navy,informal,,,OR_S1V1:p234
+N6f20a792b2,South Carolina Navy,official,1861-03-01,1861-04-07,OR_S1V1:p234
+N6f6cc48684,State forces of AR (state government / militia),official,,,
+N714780c520,Loyal Delawares and Shawnees,official,,,curated
+N71f61a0d98,"a squadron of Colonel Ford's State troops, under Lieutenant-Colonel Baylor",informal,,,OR_S1V1:p620
+N71f61a0d98,"Baylor's squadron, Ford's regiment",official,1861-05-09,1861-05-11,OR_S1V1:p620
+N7216c82a56,"Captain McDowell, Lockhart",informal,,,OR_S1V1:p685
+N7216c82a56,"McDowell's Company, Texas Volunteers (Lockhart)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+N73748c6bae,Seventh Regiment Florida Militia,informal,,,OR_S1V1:p362
+N73748c6bae,7th Regiment Florida Militia,official,1861-01-05,1861-01-06,OR_S1V1:p362
+N7398fda586,"independent detachment of cavalry, Captain Goode",informal,,,OR_S1V1:p620
+N7398fda586,Goode's independent cavalry detachment,official,1861-05-09,1861-05-11,OR_S1V1:p620
+N73ac6ba3f9,party of the citizens of Smithville,informal,,,OR_S1V1:p514
+N73ac6ba3f9,Smithville/Wilmington citizens' party,official,1861-01-09,1861-01-14,OR_S1V1:p514
+N73ca76b1bb,Fort Johnson (post),informal,,,OR_S1V1:p69;OR_S1V1:p137;OR_S1V1:p174;OR_S1V1:p277
+N73ca76b1bb,Fort Johnson garrison,informal,,,OR_S1V1:p69;OR_S1V1:p137;OR_S1V1:p174;OR_S1V1:p277
+N73ca76b1bb,Garrison of Fort Johnson,informal,,,OR_S1V1:p69;OR_S1V1:p137;OR_S1V1:p174;OR_S1V1:p277
+N73ca76b1bb,"South Carolina garrison, Fort Johnson",informal,,,OR_S1V1:p69;OR_S1V1:p137;OR_S1V1:p174;OR_S1V1:p277
+N73ca76b1bb,garrison of Fort Johnson,informal,,,OR_S1V1:p69;OR_S1V1:p137;OR_S1V1:p174;OR_S1V1:p277
+N73ca76b1bb,one company and a half sent to Fort Johnson,informal,,,OR_S1V1:p69;OR_S1V1:p137;OR_S1V1:p174;OR_S1V1:p277
+N73ca76b1bb,S.C./C.S. garrison of Fort Johnson,official,1860-12-29,1861-04-13,OR_S1V1:p69;OR_S1V1:p137;OR_S1V1:p174;OR_S1V1:p277
+N74685c78a9,Captain Navarro's company,informal,,,OR_S1V1:p620;OR_S1V1:p688
+N74685c78a9,"Captain Navarro's company, Duff's battalion",informal,,,OR_S1V1:p620;OR_S1V1:p688
+N74685c78a9,"Navarro's Company, Duff's San Antonio Battalion",informal,,,OR_S1V1:p620;OR_S1V1:p688
+N74685c78a9,"Navarro's Company, Duff's Battalion",official,1861-05,1861-05-13,OR_S1V1:p620;OR_S1V1:p688
+N76c990d8df,"a force (Florida, to Saint Augustine)",informal,,,OR_S1V1:p350
+N76c990d8df,Florida State force sent to Fort Marion,official,1861-01-03,1861-01-07,OR_S1V1:p350
+N772037063d,Merrick's guerrillas,official,,,DYER3:p864
+N77f6a2ab1a,Seventeenth... detachment of select men (Cunningham),informal,,,OR_S1V1:p11;OR_S1V1:p13
+N77f6a2ab1a,Cunningham's armed detachment (SC militia),official,1860-12-29,1861-01-03,OR_S1V1:p11;OR_S1V1:p13
+N78aaf2beb5,detachment of Louisiana militia,informal,,,OR_S1V1:p531
+N78aaf2beb5,Louisiana militia detachment (Theard),official,1861-01-10,1861-01-11,OR_S1V1:p531
+N7bbafa80bb,Captain Kampman's company,informal,,,OR_S1V1:p620;OR_S1V1:p688
+N7bbafa80bb,"Captain Kampman's company, Duff's battalion",informal,,,OR_S1V1:p620;OR_S1V1:p688
+N7bbafa80bb,"Kampman's Company, Duff's San Antonio Battalion",informal,,,OR_S1V1:p620;OR_S1V1:p688
+N7bbafa80bb,"Kampman's Company, Duff's Battalion",official,1861-05,1861-05-13,OR_S1V1:p620;OR_S1V1:p688
+N7d37f8b666,"Captain C. S. Olden, Texana",informal,,,OR_S1V1:p685
+N7d37f8b666,"C. S. Olden's Company, Texas Volunteers (Texana)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+N7d61ba9b66,eight companies in a camp of instruction (Camp C. F. Jackson),informal,,,OR_S1V1:p745
+N7d61ba9b66,"Thompson's companies, Camp C. F. Jackson",official,1861-05-06,1861-05-06,OR_S1V1:p745
+N7e25c3ae1f,Charleston harbor guard-boat flotilla,informal,,,OR_S1V1:p182;OR_S1V1:p186;OR_S1V1:p198;OR_S1V1:p201;OR_S1V1:p210;OR_S1V1:p278;OR_S1V1:p327;OR_S1V1:p330;OR_S1V1:p331
+N7e25c3ae1f,Guard-boats / harbor steamers under Hartstene,informal,,,OR_S1V1:p182;OR_S1V1:p186;OR_S1V1:p198;OR_S1V1:p201;OR_S1V1:p210;OR_S1V1:p278;OR_S1V1:p327;OR_S1V1:p330;OR_S1V1:p331
+N7e25c3ae1f,South Carolina harbor guard-boats (harbor watch),informal,,,OR_S1V1:p182;OR_S1V1:p186;OR_S1V1:p198;OR_S1V1:p201;OR_S1V1:p210;OR_S1V1:p278;OR_S1V1:p327;OR_S1V1:p330;OR_S1V1:p331
+N7e25c3ae1f,guard-boats / harbor watch / night boats,informal,,,OR_S1V1:p182;OR_S1V1:p186;OR_S1V1:p198;OR_S1V1:p201;OR_S1V1:p210;OR_S1V1:p278;OR_S1V1:p327;OR_S1V1:p330;OR_S1V1:p331
+N7e25c3ae1f,South Carolina harbor guard-boat flotilla,official,1861-01-27,1861-04-14,OR_S1V1:p182;OR_S1V1:p186;OR_S1V1:p198;OR_S1V1:p201;OR_S1V1:p210;OR_S1V1:p278;OR_S1V1:p327;OR_S1V1:p330;OR_S1V1:p331
+N807c99563b,South Carolina military / militia,informal,,,OR_S1V1:p10
+N807c99563b,"South Carolina Militia (Charleston), Maj. Gen. Schnierle",official,1860-12-28,1861-01-03,OR_S1V1:p10
+N80d8f827de,Captain Edgar's battery of light artillery,informal,,,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p684;OR_S1V1:p685;OR_S1V1:p688
+N80d8f827de,Edgar's Light Battery,informal,,,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p684;OR_S1V1:p685;OR_S1V1:p688
+N80d8f827de,"a battery of light artillery, Captain Edgar / Edgar's battery",informal,,,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p684;OR_S1V1:p685;OR_S1V1:p688
+N80d8f827de,"Edgar's Battery, Texas Light Artillery",official,1861-04-23,1861-06-03,OR_S1V1:p620;OR_S1V1:p623;OR_S1V1:p684;OR_S1V1:p685;OR_S1V1:p688
+N80ffde3231,"Captain St. Paul, with his company of foot rifles",informal,,,OR_S1V1:p531
+N80ffde3231,St. Paul's Foot Rifles (La. militia),official,1861-01-10,1861-01-11,OR_S1V1:p531
+N82058d058f,Chickasaw Indians,informal,,,OR_S1V1:p706
+N82058d058f,Chickasaw Nation (caretakers Fort Arbuckle),official,1861-05-03,1861-05-14,OR_S1V1:p706
+N82ff2177c9,Mount Pleasant mortar battery,informal,,,OR_S1V1:p58
+N82ff2177c9,Mount Pleasant Mortar Battery,official,1861-04,1861-04-17,OR_S1V1:p58
+N843288a621,troops of the State of Alabama,informal,,,OR_S1V1:p358
+N843288a621,Alabama State troops,official,1861-01-04,1861-01-05,OR_S1V1:p358
+N84b434f248,"Captain Litchfield's company, All Saints' Riflemen",informal,,,OR_S1V1:p341;OR_S1V1:p342
+N84b434f248,All Saints' Riflemen (Litchfield's Company),official,1861-04-13,1861-04-13,OR_S1V1:p341;OR_S1V1:p342
+N84bef6e5d9,"1st Brigade, Morris Island Division (Simons)",informal,,,OR_S1V1:p42;OR_S1V1:p45;OR_S1V1:p336;OR_S1V1:p338;OR_S1V1:p348
+N84bef6e5d9,General Simons' brigade,informal,,,OR_S1V1:p42;OR_S1V1:p45;OR_S1V1:p336;OR_S1V1:p338;OR_S1V1:p348
+N84bef6e5d9,"Simons' Brigade, Morris Island",informal,,,OR_S1V1:p42;OR_S1V1:p45;OR_S1V1:p336;OR_S1V1:p338;OR_S1V1:p348
+N84bef6e5d9,first brigade (Morris Island),informal,,,OR_S1V1:p42;OR_S1V1:p45;OR_S1V1:p336;OR_S1V1:p338;OR_S1V1:p348
+N84bef6e5d9,"Simons' Brigade (1st Brigade), Morris Island",official,1861-04,1861-04-27,OR_S1V1:p42;OR_S1V1:p45;OR_S1V1:p336;OR_S1V1:p338;OR_S1V1:p348
+N86800717fb,Perry Artillery,informal,,,OR_S1V1:p494;OR_S1V1:p496
+N86800717fb,Perry Artillery (Apalachicola),official,1861-04-03,1861-04-08,OR_S1V1:p494;OR_S1V1:p496
+N86a70282c1,17th Regiment (SC),informal,,,OR_S1V1:p11;OR_S1V1:p58;OR_S1V1:p65;OR_S1V1:p327;OR_S1V1:p333;OR_S1V1:p348
+N86a70282c1,"17th Regiment Infantry, South Carolina Militia",informal,,,OR_S1V1:p11;OR_S1V1:p58;OR_S1V1:p65;OR_S1V1:p327;OR_S1V1:p333;OR_S1V1:p348
+N86a70282c1,"17th Regiment, S.C. Militia",informal,,,OR_S1V1:p11;OR_S1V1:p58;OR_S1V1:p65;OR_S1V1:p327;OR_S1V1:p333;OR_S1V1:p348
+N86a70282c1,Colonel Cunningham's regiment / the Seventeenth,informal,,,OR_S1V1:p11;OR_S1V1:p58;OR_S1V1:p65;OR_S1V1:p327;OR_S1V1:p333;OR_S1V1:p348
+N86a70282c1,Cunningham's Regiment (SC) [17th SC Militia?],informal,,,OR_S1V1:p11;OR_S1V1:p58;OR_S1V1:p65;OR_S1V1:p327;OR_S1V1:p333;OR_S1V1:p348
+N86a70282c1,"Seventeenth Reg. Inf., S. C. M.",informal,,,OR_S1V1:p11;OR_S1V1:p58;OR_S1V1:p65;OR_S1V1:p327;OR_S1V1:p333;OR_S1V1:p348
+N86a70282c1,Seventeenth Regiment,informal,,,OR_S1V1:p11;OR_S1V1:p58;OR_S1V1:p65;OR_S1V1:p327;OR_S1V1:p333;OR_S1V1:p348
+N86a70282c1,the Seventeenth,informal,,,OR_S1V1:p11;OR_S1V1:p58;OR_S1V1:p65;OR_S1V1:p327;OR_S1V1:p333;OR_S1V1:p348
+N86a70282c1,"17th Regiment, South Carolina Militia",official,1860-12-30,1861-04-17,OR_S1V1:p11;OR_S1V1:p58;OR_S1V1:p65;OR_S1V1:p327;OR_S1V1:p333;OR_S1V1:p348
+N86f23ead5d,"Company K, Infantry Battalion",informal,,,OR_S1V1:p61
+N86f23ead5d,"Company K, Infantry Battalion, S.C. Army",official,1861-04,1861-04-17,OR_S1V1:p61
+N87c92807ac,Galveston military command,informal,,,OR_S1V1:p687
+N87c92807ac,Galveston post command,official,1861-03-08,1861-05-07,OR_S1V1:p687
+N880060902b,General Flying Artillery (field battery),informal,,,OR_S1V1:p43
+N880060902b,Flying Artillery field battery attached to Pettigrew,official,1861-04-21,1861-04-21,OR_S1V1:p43
+N880e295f82,battalion of Louisiana Zouaves,informal,,,OR_S1V1:p489;OR_S1V1:p492
+N880e295f82,Louisiana Zouave Battalion,official,1861-03-19,1861-03-25,OR_S1V1:p489;OR_S1V1:p492
+N88f9955ab6,Davidson's,informal,,,OR_S1V1:p684
+N88f9955ab6,"Davidson's Company, Ford's Texas State Regiment",official,1861-05-02,1861-05-02,OR_S1V1:p684
+N89ad803eb5,"Cavalry troop, Sullivan's Island",informal,,,OR_S1V1:p43;OR_S1V1:p256
+N89ad803eb5,small troop of cavalry on Sullivan's Island,informal,,,OR_S1V1:p43;OR_S1V1:p256
+N89ad803eb5,Charleston Light Dragoons,official,1861-03-28,1861-04-21,OR_S1V1:p43;OR_S1V1:p256
+N89d6c757ff,Company G,informal,,,OR_S1V1:p48
+N89d6c757ff,"Company G, 1st Artillery Battalion, S.C. Army",official,1861-04-16,1861-04-16,OR_S1V1:p48
+N8a0fd6b0ef,Captain Butler's company,informal,,,OR_S1V1:p43
+N8a0fd6b0ef,"Butler's Company, 1st Infantry, S.C. Army (detached as artillerists)",official,1861-04-12,1861-04-21,OR_S1V1:p43
+N8a659860a3,State forces of LA (state government / militia),official,,,
+N8b8c16819f,two thousand troops raised under your requisition (Florida),informal,,,OR_S1V1:p505;OR_S1V1:p508
+N8b8c16819f,Florida troops raised under C.S. requisition,official,1861-05-10,1861-06-01,OR_S1V1:p505;OR_S1V1:p508
+N8ca9fc03de,CS Department of Texas,informal,,,OR_S1V1:p601;OR_S1V1:p620;OR_S1V1:p681;OR_S1V1:p683;OR_S1V1:p685
+N8ca9fc03de,Department of Texas (CS) / Troops in Texas,informal,,,OR_S1V1:p601;OR_S1V1:p620;OR_S1V1:p681;OR_S1V1:p683;OR_S1V1:p685
+N8ca9fc03de,"Headquarters Troops in Texas / Headquarters C.S. Army, San Antonio",informal,,,OR_S1V1:p601;OR_S1V1:p620;OR_S1V1:p681;OR_S1V1:p683;OR_S1V1:p685
+N8ca9fc03de,"Headquarters, C.S. Troops in Texas",informal,,,OR_S1V1:p601;OR_S1V1:p620;OR_S1V1:p681;OR_S1V1:p683;OR_S1V1:p685
+N8ca9fc03de,"Department of Texas (C.S.) / Headquarters, C.S. Troops in Texas",official,1861-04,1861-06-03,OR_S1V1:p601;OR_S1V1:p620;OR_S1V1:p681;OR_S1V1:p683;OR_S1V1:p685
+N8d4f6e7667,Florida troops / company of picked men (Colonel Dunn),informal,,,OR_S1V1:p362
+N8d4f6e7667,Florida State troops under Colonel Dunn (Apalachicola Arsenal seizure),official,1861-01-05,1861-01-06,OR_S1V1:p362
+N8e3ae1b534,troops of the State of Arkansas under Colonel S. Borland,informal,,,OR_S1V1:p703;OR_S1V1:p704
+N8e3ae1b534,Borland's Arkansas State expedition to Fort Smith,official,1861-04-23,1861-05-21,OR_S1V1:p703;OR_S1V1:p704
+N8f1dcbf3c5,First Regiment Louisiana Infantry,informal,,,OR_S1V1:p532
+N8f1dcbf3c5,1st Louisiana Infantry (State),official,1861-01-31,1861-01-31,OR_S1V1:p532
+N8fdf34342b,Greene's guerrillas,official,,,DYER3:p1875
+N900307b5ae,"Captain Fulkrod, Goliad",informal,,,OR_S1V1:p685
+N900307b5ae,"Fulkrod's Company, Texas Volunteers (Goliad)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+N900fa9f84a,Convention of the People of South Carolina,informal,,,OR_S1V1:p132
+N900fa9f84a,SC Secession Convention,official,1860-12-20,1861-01-09,OR_S1V1:p132
+N909a4217be,Porter's guerrillas,official,,,DYER3:p864
+N9208027dbf,Baton Rouge Arsenal,official,1861-03-16,1861-03-16,OR_S1V1:p488
+N923da7b4cc,body of armed men from this and the adjacent counties,informal,,,OR_S1V1:p702;OR_S1V1:p703
+N923da7b4cc,Clay County secessionists (Liberty),official,1861-04-20,1861-04-21,OR_S1V1:p702;OR_S1V1:p703
+N93f717e74e,"Eighth Brigade, First Division, Arkansas Militia",informal,,,OR_S1V1:p746
+N93f717e74e,"8th Brigade, 1st Division, Arkansas Militia",official,1861-05-08,1861-05-08,OR_S1V1:p746
+N94cd165f84,"Captain Barkley, Fayette",informal,,,OR_S1V1:p685
+N94cd165f84,"Barkley's Company, Texas Volunteers (Fayette)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+N94d07c1084,Cash's guerrillas,official,,,DYER3:p864
+N951dbc47cc,Sumter Guard,informal,,,OR_S1V1:p53;OR_S1V1:p67
+N951dbc47cc,Sumter Guards,informal,,,OR_S1V1:p53;OR_S1V1:p67
+N951dbc47cc,"Sumter Guards, S.C. Militia",informal,,,OR_S1V1:p53;OR_S1V1:p67
+N951dbc47cc,Sumter Guard (S.C.M.),official,1861-04,1861-04-22,OR_S1V1:p53;OR_S1V1:p67
+N952481f5e0,regiment stationed at the race-course,informal,,,OR_S1V1:p338
+N952481f5e0,"Regiment at the Race-course, Charleston",official,1861-04-12,1861-04-12,OR_S1V1:p338
+N956d4551ae,Louisiana Army,informal,,,OR_S1V1:p659;OR_S1V1:p661
+N956d4551ae,Louisiana State Army,official,1861-02,1861-02-25,OR_S1V1:p659;OR_S1V1:p661
+N9771de32a8,Battery on upper/east end of Sullivan's Island,informal,,,OR_S1V1:p173
+N9771de32a8,East-end Sullivan's Island battery (Maffitt Channel) garrison,official,1860-12-29,1861-01-21,OR_S1V1:p173
+N9822787c84,harbor police,informal,,,OR_S1V1:p489
+N9822787c84,Pensacola harbor police,official,1861-03-18,1861-04-20,OR_S1V1:p489
+N99d3b1282f,Company D,informal,,,OR_S1V1:p48;OR_S1V1:p60;OR_S1V1:p68;OR_S1V1:p291;OR_S1V1:p348
+N99d3b1282f,"Company D, Battalion (1st) Artillery, S.C. Army",informal,,,OR_S1V1:p48;OR_S1V1:p60;OR_S1V1:p68;OR_S1V1:p291;OR_S1V1:p348
+N99d3b1282f,"Company D, Battalion of Artillery, S.C. Regulars",informal,,,OR_S1V1:p48;OR_S1V1:p60;OR_S1V1:p68;OR_S1V1:p291;OR_S1V1:p348
+N99d3b1282f,"Company D, First Artillery, South Carolina Army",informal,,,OR_S1V1:p48;OR_S1V1:p60;OR_S1V1:p68;OR_S1V1:p291;OR_S1V1:p348
+N99d3b1282f,"Company D, of the Artillery battalion",informal,,,OR_S1V1:p48;OR_S1V1:p60;OR_S1V1:p68;OR_S1V1:p291;OR_S1V1:p348
+N99d3b1282f,"Company D, 1st Artillery Battalion, S.C. Army",official,1861-03-05,1861-04-17,OR_S1V1:p48;OR_S1V1:p60;OR_S1V1:p68;OR_S1V1:p291;OR_S1V1:p348
+N99f1110f49,Captain Maverick's company,informal,,,OR_S1V1:p620;OR_S1V1:p688
+N99f1110f49,"Captain Maverick's company, Duff's battalion",informal,,,OR_S1V1:p620;OR_S1V1:p688
+N99f1110f49,"Maverick's Company, Duff's San Antonio Battalion",informal,,,OR_S1V1:p620;OR_S1V1:p688
+N99f1110f49,"Maverick's Company, Duff's Battalion",official,1861-05,1861-05-13,OR_S1V1:p620;OR_S1V1:p688
+N9a3a8023be,Major Smith's battalion of the First South Carolina Volunteers,informal,,,OR_S1V1:p291
+N9a3a8023be,"Smith's Battalion, 1st South Carolina Volunteers",official,1861-03-05,1861-03-05,OR_S1V1:p291
+N9a5e0e2cf4,city police (Savannah),informal,,,OR_S1V1:p356
+N9a5e0e2cf4,Savannah City Police,official,1861-01-26,1861-01-27,OR_S1V1:p356
+N9ca33cd01a,"three small detachments of cavalry, under Captain Good, Lieutenants Paul and Dwyer",informal,,,OR_S1V1:p688
+N9ca33cd01a,"Detachments of cavalry (Good, Paul, Dwyer)",official,1861-05-03,1861-05-13,OR_S1V1:p688
+N9cba6906a1,"Department of Alabama, Mississippi and East Louisiana",official,1864-05-01,1865-05-08,curated
+N9ce76db304,"Ashby's Company, McCulloch's Regiment",informal,,,OR_S1V1:p620;OR_S1V1:p685
+N9ce76db304,Captain Ashby's company,informal,,,OR_S1V1:p620;OR_S1V1:p685
+N9ce76db304,"Captain Ashby's company, McCulloch's cavalry",informal,,,OR_S1V1:p620;OR_S1V1:p685
+N9ce76db304,"Ashby's Company, 1st Texas Mounted Riflemen",official,1861-04,1861-05-13,OR_S1V1:p620;OR_S1V1:p685
+N9d5b3cada4,Livingston's guerrillas,official,,,DYER3:p1879
+N9d8871cd96,Texas troops at Camp Cooper / commissioners' force (San Antonio Feb 25-26 armed body),informal,,,OR_S1V1:p568;OR_S1V1:p573
+N9d8871cd96,"Armed body under Texas commissioners, San Antonio offices",official,1861-02-25,1861-03-03,OR_S1V1:p568;OR_S1V1:p573
+N9dde61a614,Committee of public safety / commissioners of the Convention of the People of Texas,informal,,,OR_S1V1:p555
+N9dde61a614,"Committee of Public Safety, Texas Secession Convention",official,1861-02-04,1861-02-26,OR_S1V1:p555
+N9def1fc72a,Military Department of the Rio Grande (Texas),informal,,,OR_S1V1:p581;OR_S1V1:p582;OR_S1V1:p583;OR_S1V1:p584
+N9def1fc72a,Texas Military Department of the Rio Grande,informal,,,OR_S1V1:p581;OR_S1V1:p582;OR_S1V1:p583;OR_S1V1:p584
+N9def1fc72a,"Texas State Troops, Military Department of the Rio Grande (Ford)",informal,,,OR_S1V1:p581;OR_S1V1:p582;OR_S1V1:p583;OR_S1V1:p584
+N9def1fc72a,Texas troops (General Rusk expedition) under Colonel John S. Ford,informal,,,OR_S1V1:p581;OR_S1V1:p582;OR_S1V1:p583;OR_S1V1:p584
+N9def1fc72a,Texas Military Department of the Rio Grande (Ford),official,1861-02-20,1861-02-25,OR_S1V1:p581;OR_S1V1:p582;OR_S1V1:p583;OR_S1V1:p584
+Na0aa66321d,"Army of Missouri (Price, 1864)",official,1864-08-28,1864-12-02,curated
+Na2cb018bd9,Confederate States Army (Provisional Army / C.S. War Department),official,,,
+Na3e1e946a6,"2nd Artillery Battalion, South Carolina Army",informal,,,OR_S1V1:p40;OR_S1V1:p51;OR_S1V1:p326;OR_S1V1:p333;OR_S1V1:p340;OR_S1V1:p348
+Na3e1e946a6,De Saussure's Battalion of Artillery (SC),informal,,,OR_S1V1:p40;OR_S1V1:p51;OR_S1V1:p326;OR_S1V1:p333;OR_S1V1:p340;OR_S1V1:p348
+Na3e1e946a6,Lieutenant-Colonel De Saussure's battalion of artillery,informal,,,OR_S1V1:p40;OR_S1V1:p51;OR_S1V1:p326;OR_S1V1:p333;OR_S1V1:p340;OR_S1V1:p348
+Na3e1e946a6,"Second Artillery Battalion / Battalion of Artillery, Morris Island",informal,,,OR_S1V1:p40;OR_S1V1:p51;OR_S1V1:p326;OR_S1V1:p333;OR_S1V1:p340;OR_S1V1:p348
+Na3e1e946a6,"2nd Artillery Battalion, S.C. (De Saussure's), Morris Island",official,1861-04,1861-04-27,OR_S1V1:p40;OR_S1V1:p51;OR_S1V1:p326;OR_S1V1:p333;OR_S1V1:p340;OR_S1V1:p348
+Na5a57df72d,Poindexter's guerrillas,official,,,DYER3:p864
+Na804a308fb,Van Dorn's force at San Lucas Spring,informal,,,OR_S1V1:p616;OR_S1V1:p620
+Na804a308fb,"Van Dorn's Force, San Lucas Spring",official,1861-05-09,1861-05-12,OR_S1V1:p616;OR_S1V1:p620
+Na9f466b049,Wee Nee Riflemen,official,1861-04-12,1861-04-22,OR_S1V1:p54
+Naa297797a6,State troops now at Pensacola (Alabama),informal,,,OR_S1V1:p483;OR_S1V1:p490
+Naa297797a6,Alabama state troops at Pensacola,official,1861-01-08,1861-03-20,OR_S1V1:p483;OR_S1V1:p490
+Nab48095dd0,Fort Morgan,informal,,,OR_S1V1:p492;OR_S1V1:p497
+Nab48095dd0,Fort Morgan garrison,official,1861-03-23,1861-04-09,OR_S1V1:p492;OR_S1V1:p497
+Naba657d611,Florida men in the field at Pensacola,informal,,,OR_S1V1:p505
+Naba657d611,Florida troops at Pensacola,official,1861-05-10,1861-05-10,OR_S1V1:p505
+Nac739ea16b,De Witt Rifles,official,1861-04-23,1861-05-03,OR_S1V1:p685
+Nae73431ba1,Captain Nelson's company,informal,,,OR_S1V1:p620;OR_S1V1:p685
+Nae73431ba1,"Captain Nelson's company, McCulloch's cavalry",informal,,,OR_S1V1:p620;OR_S1V1:p685
+Nae73431ba1,"Nelson's Company, McCulloch's Regiment",informal,,,OR_S1V1:p620;OR_S1V1:p685
+Nae73431ba1,"Nelson's Company, 1st Texas Mounted Riflemen",official,1861-04,1861-05-13,OR_S1V1:p620;OR_S1V1:p685
+Naef266c497,South Carolina force seizing Fort Moultrie,informal,,,OR_S1V1:p131;OR_S1V1:p178;OR_S1V1:p205;OR_S1V1:p214
+Naef266c497,South Carolina garrison of Fort Moultrie,informal,,,OR_S1V1:p131;OR_S1V1:p178;OR_S1V1:p205;OR_S1V1:p214
+Naef266c497,armed force (landed at Fort Moultrie),informal,,,OR_S1V1:p131;OR_S1V1:p178;OR_S1V1:p205;OR_S1V1:p214
+Naef266c497,the troops of South Carolina (Fort Moultrie garrison),informal,,,OR_S1V1:p131;OR_S1V1:p178;OR_S1V1:p205;OR_S1V1:p214
+Naef266c497,S.C. garrison of Fort Moultrie,official,1860-12-27,1861-03-14,OR_S1V1:p131;OR_S1V1:p178;OR_S1V1:p205;OR_S1V1:p214
+Nb10d03a7cd,about fifty armed men (Kansas City),informal,,,OR_S1V1:p705
+Nb10d03a7cd,Armed party at Kansas City,official,1861-05-03,1861-05-04,OR_S1V1:p705
+Nb17a8bd3e1,Marchbank's guerrillas,official,,,DYER3:p864
+Nb27629deba,"Captain Pearson, Matagorda",informal,,,OR_S1V1:p685
+Nb27629deba,"Pearson's Company, Texas Volunteers (Matagorda)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+Nb2c70a1d33,"Army of the Mississippi (Bragg, 1862)",official,1862-03-05,1862-11-20,curated
+Nb2e19d9f67,recruits from Baltimore,informal,,,OR_S1V1:p311;OR_S1V1:p314;OR_S1V1:p322;OR_S1V1:p327
+Nb2e19d9f67,"Baltimore Recruits, C.S. Regular Army (Castle Pinckney)",official,1861-03-16,1861-04-09,OR_S1V1:p311;OR_S1V1:p314;OR_S1V1:p322;OR_S1V1:p327
+Nb2ff1bf8bb,Arkansas State Troops,official,,,curated
+Nb3d37e047f,2nd Texas Mounted Riflemen (Ford),informal,,,OR_S1V1:p620;OR_S1V1:p622;OR_S1V1:p623;OR_S1V1:p670;OR_S1V1:p683;OR_S1V1:p684
+Nb3d37e047f,2nd Texas Mounted Rifles / Ford's State Regiment,informal,,,OR_S1V1:p620;OR_S1V1:p622;OR_S1V1:p623;OR_S1V1:p670;OR_S1V1:p683;OR_S1V1:p684
+Nb3d37e047f,Colonel Ford's State troops / Second Regiment of Texas Mounted Riflemen,informal,,,OR_S1V1:p620;OR_S1V1:p622;OR_S1V1:p623;OR_S1V1:p670;OR_S1V1:p683;OR_S1V1:p684
+Nb3d37e047f,State regiment under Colonel Ford,informal,,,OR_S1V1:p620;OR_S1V1:p622;OR_S1V1:p623;OR_S1V1:p670;OR_S1V1:p683;OR_S1V1:p684
+Nb3d37e047f,2nd Texas Mounted Riflemen (Ford's State Regiment),official,1861,1861-06-04,OR_S1V1:p620;OR_S1V1:p622;OR_S1V1:p623;OR_S1V1:p670;OR_S1V1:p683;OR_S1V1:p684
+Nb43aaee35a,Amelia Island volunteer artillery company,informal,,,OR_S1V1:p510;OR_S1V1:p513
+Nb43aaee35a,Artillery company (Fernandina),informal,,,OR_S1V1:p510;OR_S1V1:p513
+Nb43aaee35a,artillery company (to be organized),informal,,,OR_S1V1:p510;OR_S1V1:p513
+Nb43aaee35a,volunteer artillery company on this island (McRory),informal,,,OR_S1V1:p510;OR_S1V1:p513
+Nb43aaee35a,Amelia Island / Fernandina artillery company,official,1861-08-12,1861-08-19,OR_S1V1:p510;OR_S1V1:p513
+Nb4d0bde0a3,Washington company,informal,,,OR_S1V1:p308
+Nb4d0bde0a3,Washington company (proposed volunteer company),official,1861-03-21,1861-03-21,OR_S1V1:p308
+Nb66b62e594,Stevens' guerrillas,official,,,DYER3:p885
+Nb7f2afc179,First Division of the Arkansas Militia,informal,,,OR_S1V1:p692;OR_S1V1:p693;OR_S1V1:p744;OR_S1V1:p746
+Nb7f2afc179,"1st Division, Arkansas Militia",official,1861-01-28,1861-05-08,OR_S1V1:p692;OR_S1V1:p693;OR_S1V1:p744;OR_S1V1:p746
+Nb8daddf8b9,State forces of TX (state government / militia),official,,,
+Nba8059192e,S.C. Militia guard detachment at Charleston Arsenal,informal,,,OR_S1V1:p82;OR_S1V1:p131;OR_S1V1:p154
+Nba8059192e,South Carolina militia force seizing Charleston Arsenal,informal,,,OR_S1V1:p82;OR_S1V1:p131;OR_S1V1:p154
+Nba8059192e,"Two SC companies, Charleston Arsenal",informal,,,OR_S1V1:p82;OR_S1V1:p131;OR_S1V1:p154
+Nba8059192e,Two companies (surrounding arsenal),informal,,,OR_S1V1:p82;OR_S1V1:p131;OR_S1V1:p154
+Nba8059192e,"guard, detachment of a lieutenant and twenty men (S. C. Militia)",informal,,,OR_S1V1:p82;OR_S1V1:p131;OR_S1V1:p154
+Nba8059192e,militia of South Carolina (arsenal),informal,,,OR_S1V1:p82;OR_S1V1:p131;OR_S1V1:p154
+Nba8059192e,two companies ordered to surround the arsenal,informal,,,OR_S1V1:p82;OR_S1V1:p131;OR_S1V1:p154
+Nba8059192e,S.C. militia force seizing/guarding Charleston Arsenal,official,1860-11-12,1861-01-09,OR_S1V1:p82;OR_S1V1:p131;OR_S1V1:p154
+Nbae436a6a6,Citadel Academy,informal,,,OR_S1V1:p40;OR_S1V1:p56;OR_S1V1:p64;OR_S1V1:p329
+Nbae436a6a6,Citadel Academy (South Carolina Military Academy) officers,informal,,,OR_S1V1:p40;OR_S1V1:p56;OR_S1V1:p64;OR_S1V1:p329
+Nbae436a6a6,Citadel Academy cadets/officers,informal,,,OR_S1V1:p40;OR_S1V1:p56;OR_S1V1:p64;OR_S1V1:p329
+Nbae436a6a6,Citadel Cadets,informal,,,OR_S1V1:p40;OR_S1V1:p56;OR_S1V1:p64;OR_S1V1:p329
+Nbae436a6a6,Citadel Cadets (SC Military Academy),informal,,,OR_S1V1:p40;OR_S1V1:p56;OR_S1V1:p64;OR_S1V1:p329
+Nbae436a6a6,Citadel Academy cadets (S.C. Military Academy),official,1861-04,1861-04-27,OR_S1V1:p40;OR_S1V1:p56;OR_S1V1:p64;OR_S1V1:p329
+Nbb345f1ce6,Army of Tennessee,official,1862-11-20,1865-04-26,curated
+Nbb437ae0a2,regiment raised by Flournoy,informal,,,OR_S1V1:p743
+Nbb437ae0a2,Flournoy's Arkansas regiment (proposed),official,1861-04-23,1861-04-25,OR_S1V1:p743
+Nbd095a6776,a Georgia battalion,informal,,,OR_S1V1:p509
+Nbd095a6776,Georgia infantry battalion (Pensacola),official,1861-08-08,1861-08-08,OR_S1V1:p509
+Nbd35f1969e,Dahlgren-gun battery,informal,,,OR_S1V1:p72;OR_S1V1:p73
+Nbd35f1969e,"Dahlgren Gun Battery, Sullivan's Island",official,1861-04-12,1861-04-15,OR_S1V1:p72;OR_S1V1:p73
+Nbd5bc36ff9,"Captain Hampton, Victoria",informal,,,OR_S1V1:p685
+Nbd5bc36ff9,"Hampton's Company, Texas Volunteers (Victoria)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+Nbdf4f70ea9,H. E. McCulloch's cavalry command,informal,,,OR_S1V1:p669;OR_S1V1:p684;OR_S1V1:p685;OR_S1V1:p688
+Nbdf4f70ea9,H.E. McCulloch's state frontier companies,informal,,,OR_S1V1:p669;OR_S1V1:p684;OR_S1V1:p685;OR_S1V1:p688
+Nbdf4f70ea9,McCulloch's command (5 cavalry companies),informal,,,OR_S1V1:p669;OR_S1V1:p684;OR_S1V1:p685;OR_S1V1:p688
+Nbdf4f70ea9,five companies on northwestern frontier,informal,,,OR_S1V1:p669;OR_S1V1:p684;OR_S1V1:p685;OR_S1V1:p688
+Nbdf4f70ea9,H. E. McCulloch's state frontier companies/cavalry command,official,1861-03,1861-05-13,OR_S1V1:p669;OR_S1V1:p684;OR_S1V1:p685;OR_S1V1:p688
+Nc0d23ec362,Confederate/S.C. forces on Morris Island,informal,,,OR_S1V1:p70;OR_S1V1:p143;OR_S1V1:p159;OR_S1V1:p174;OR_S1V1:p182;OR_S1V1:p197;OR_S1V1:p199;OR_S1V1:p218;OR_S1V1:p266;OR_S1V1:p268;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p333;OR_S1V1:p334;OR_S1V1:p336;OR_S1V1:p348
+Nc0d23ec362,Division of South Carolina Volunteers (Bonham's),informal,,,OR_S1V1:p70;OR_S1V1:p143;OR_S1V1:p159;OR_S1V1:p174;OR_S1V1:p182;OR_S1V1:p197;OR_S1V1:p199;OR_S1V1:p218;OR_S1V1:p266;OR_S1V1:p268;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p333;OR_S1V1:p334;OR_S1V1:p336;OR_S1V1:p348
+Nc0d23ec362,"Division, Morris Island (Bonham's)",informal,,,OR_S1V1:p70;OR_S1V1:p143;OR_S1V1:p159;OR_S1V1:p174;OR_S1V1:p182;OR_S1V1:p197;OR_S1V1:p199;OR_S1V1:p218;OR_S1V1:p266;OR_S1V1:p268;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p333;OR_S1V1:p334;OR_S1V1:p336;OR_S1V1:p348
+Nc0d23ec362,Morris Island command,informal,,,OR_S1V1:p70;OR_S1V1:p143;OR_S1V1:p159;OR_S1V1:p174;OR_S1V1:p182;OR_S1V1:p197;OR_S1V1:p199;OR_S1V1:p218;OR_S1V1:p266;OR_S1V1:p268;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p333;OR_S1V1:p334;OR_S1V1:p336;OR_S1V1:p348
+Nc0d23ec362,"South Carolina forces, Morris Island batteries",informal,,,OR_S1V1:p70;OR_S1V1:p143;OR_S1V1:p159;OR_S1V1:p174;OR_S1V1:p182;OR_S1V1:p197;OR_S1V1:p199;OR_S1V1:p218;OR_S1V1:p266;OR_S1V1:p268;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p333;OR_S1V1:p334;OR_S1V1:p336;OR_S1V1:p348
+Nc0d23ec362,South Carolina troops on Morris Island,informal,,,OR_S1V1:p70;OR_S1V1:p143;OR_S1V1:p159;OR_S1V1:p174;OR_S1V1:p182;OR_S1V1:p197;OR_S1V1:p199;OR_S1V1:p218;OR_S1V1:p266;OR_S1V1:p268;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p333;OR_S1V1:p334;OR_S1V1:p336;OR_S1V1:p348
+Nc0d23ec362,"South Carolina troops, Morris Island",informal,,,OR_S1V1:p70;OR_S1V1:p143;OR_S1V1:p159;OR_S1V1:p174;OR_S1V1:p182;OR_S1V1:p197;OR_S1V1:p199;OR_S1V1:p218;OR_S1V1:p266;OR_S1V1:p268;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p333;OR_S1V1:p334;OR_S1V1:p336;OR_S1V1:p348
+Nc0d23ec362,forces on Morris Island / batteries on Morris Island,informal,,,OR_S1V1:p70;OR_S1V1:p143;OR_S1V1:p159;OR_S1V1:p174;OR_S1V1:p182;OR_S1V1:p197;OR_S1V1:p199;OR_S1V1:p218;OR_S1V1:p266;OR_S1V1:p268;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p333;OR_S1V1:p334;OR_S1V1:p336;OR_S1V1:p348
+Nc0d23ec362,forces on Morris Island / division,informal,,,OR_S1V1:p70;OR_S1V1:p143;OR_S1V1:p159;OR_S1V1:p174;OR_S1V1:p182;OR_S1V1:p197;OR_S1V1:p199;OR_S1V1:p218;OR_S1V1:p266;OR_S1V1:p268;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p333;OR_S1V1:p334;OR_S1V1:p336;OR_S1V1:p348
+Nc0d23ec362,the companies on Morris Island / troops on Morris Island,informal,,,OR_S1V1:p70;OR_S1V1:p143;OR_S1V1:p159;OR_S1V1:p174;OR_S1V1:p182;OR_S1V1:p197;OR_S1V1:p199;OR_S1V1:p218;OR_S1V1:p266;OR_S1V1:p268;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p333;OR_S1V1:p334;OR_S1V1:p336;OR_S1V1:p348
+Nc0d23ec362,volunteer division of South Carolina,informal,,,OR_S1V1:p70;OR_S1V1:p143;OR_S1V1:p159;OR_S1V1:p174;OR_S1V1:p182;OR_S1V1:p197;OR_S1V1:p199;OR_S1V1:p218;OR_S1V1:p266;OR_S1V1:p268;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p333;OR_S1V1:p334;OR_S1V1:p336;OR_S1V1:p348
+Nc0d23ec362,Morris Island command / Division (Bonham's),official,1860-12-26,1861-04-15,OR_S1V1:p70;OR_S1V1:p143;OR_S1V1:p159;OR_S1V1:p174;OR_S1V1:p182;OR_S1V1:p197;OR_S1V1:p199;OR_S1V1:p218;OR_S1V1:p266;OR_S1V1:p268;OR_S1V1:p294;OR_S1V1:p295;OR_S1V1:p333;OR_S1V1:p334;OR_S1V1:p336;OR_S1V1:p348
+Nc19d85fdca,1st Regiment South Carolina Volunteers (Gregg's),informal,,,OR_S1V1:p32;OR_S1V1:p291;OR_S1V1:p299;OR_S1V1:p300;OR_S1V1:p333;OR_S1V1:p337;OR_S1V1:p348
+Nc19d85fdca,Colonel Gregg's regiment,informal,,,OR_S1V1:p32;OR_S1V1:p291;OR_S1V1:p299;OR_S1V1:p300;OR_S1V1:p333;OR_S1V1:p337;OR_S1V1:p348
+Nc19d85fdca,First Regiment S. C. Vols.,informal,,,OR_S1V1:p32;OR_S1V1:p291;OR_S1V1:p299;OR_S1V1:p300;OR_S1V1:p333;OR_S1V1:p337;OR_S1V1:p348
+Nc19d85fdca,Gregg's Regiment (1st South Carolina Volunteers),informal,,,OR_S1V1:p32;OR_S1V1:p291;OR_S1V1:p299;OR_S1V1:p300;OR_S1V1:p333;OR_S1V1:p337;OR_S1V1:p348
+Nc19d85fdca,1st South Carolina Volunteers (Gregg's),official,1861-03-05,1861-04-15,OR_S1V1:p32;OR_S1V1:p291;OR_S1V1:p299;OR_S1V1:p300;OR_S1V1:p333;OR_S1V1:p337;OR_S1V1:p348
+Nc1a8ccc6fa,"recruiting station / recruiting depot, Baltimore",informal,,,OR_S1V1:p306;OR_S1V1:p308;OR_S1V1:p309
+Nc1a8ccc6fa,"C.S. Recruiting Station, Baltimore",official,1861-03-16,1861-03-21,OR_S1V1:p306;OR_S1V1:p308;OR_S1V1:p309
+Nc292e90524,"One regiment, containing twelve companies (Columbia)",informal,,,OR_S1V1:p335;OR_S1V1:p336
+Nc292e90524,SC volunteer regiment (12 companies) concentrating at Columbia,official,1861-04-11,1861-04-11,OR_S1V1:p335;OR_S1V1:p336
+Nc3961a07f9,State troops (three troopers),informal,,,OR_S1V1:p386
+Nc3961a07f9,Florida State troops (mounted),official,1861-01-13,1861-01-23,OR_S1V1:p386
+Nc3ec724352,Captain Martin's company,informal,,,OR_S1V1:p43
+Nc3ec724352,"Martin's Company, 1st Infantry, S.C. Army (detached as artillerists)",official,1861-04-12,1861-04-21,OR_S1V1:p43
+Nc671567850,Army of Northern Virginia,official,1862-06-01,1865-04-12,curated
+Nc6b1efc627,"Quartermaster's Department, South Carolina Militia",informal,,,OR_S1V1:p171
+Nc6b1efc627,"Quartermaster-General's Department, SC Militia",official,1861-01-09,1861-01-19,OR_S1V1:p171
+Nc6bdf034d7,detachment of horse under Lieutenant Paul,informal,,,OR_S1V1:p620
+Nc6bdf034d7,Paul's Detachment of Horse,official,1861-05-09,1861-05-11,OR_S1V1:p620
+Ncb9430e903,Navajo,official,,,curated
+Nccbf67aaf7,Camp Texas Rangers / Captain Burleson's command,informal,,,OR_S1V1:p644
+Nccbf67aaf7,Burleson's Texas Rangers,official,1861-02,1861-02-27,OR_S1V1:p644
+Nce576c51e6,regiment of infantry requested (10 companies),informal,,,OR_S1V1:p526
+Nce576c51e6,NC infantry regiment for Virginia,official,1861-04-22,1861-04-22,OR_S1V1:p526
+Ncebd17ace0,Floating Battery,informal,,,OR_S1V1:p72;OR_S1V1:p73;OR_S1V1:p331;OR_S1V1:p342;OR_S1V1:p348
+Ncebd17ace0,"Floating Battery detachment (portion of Co. D, artillery battalion)",informal,,,OR_S1V1:p72;OR_S1V1:p73;OR_S1V1:p331;OR_S1V1:p342;OR_S1V1:p348
+Ncebd17ace0,floating Iron battery,informal,,,OR_S1V1:p72;OR_S1V1:p73;OR_S1V1:p331;OR_S1V1:p342;OR_S1V1:p348
+Ncebd17ace0,floating battery detachment (portion of Company D),informal,,,OR_S1V1:p72;OR_S1V1:p73;OR_S1V1:p331;OR_S1V1:p342;OR_S1V1:p348
+Ncebd17ace0,Floating Battery (Charleston Harbor),official,1861-04-10,1861-04-15,OR_S1V1:p72;OR_S1V1:p73;OR_S1V1:p331;OR_S1V1:p342;OR_S1V1:p348
+Ncf52a863f0,"A company from the post at Fort Clinch, with a 6-pounder",informal,,,OR_S1V1:p379
+Ncf52a863f0,Confederate company at Fort Clinch,official,1861-08-05,1861-08-06,OR_S1V1:p379
+Ncfa8628201,Patty's guerrillas,official,,,DYER3:p1879
+Nd06a1f6723,A company of volunteer soldiers (Saint Augustine),informal,,,OR_S1V1:p363
+Nd06a1f6723,Florida volunteer company at Saint Augustine,official,1861-01-07,1861-01-07,OR_S1V1:p363
+Nd10133e88b,"company of volunteers from Georgia (Captain G. W. Lee, of Atlanta)",informal,,,OR_S1V1:p489
+Nd10133e88b,Lee's Georgia volunteer company (artisans),official,1861-03-19,1861-03-19,OR_S1V1:p489
+Nd2fab470b2,"Captain Ward's company, Watchesaw Riflemen",informal,,,OR_S1V1:p341;OR_S1V1:p342
+Nd2fab470b2,Watchesaw Riflemen (Ward's Company),official,1861-04-13,1861-04-13,OR_S1V1:p341;OR_S1V1:p342
+Nd33017be37,Missouri State Guard,official,1861-05-14,1862-12-31,curated
+Nd3c6d58ca7,"First Battalion, Thirty-third Regiment, South Carolina Militia",informal,,,OR_S1V1:p341
+Nd3c6d58ca7,"1st Battalion, 33rd Regiment South Carolina Militia",official,1861-04-13,1861-04-13,OR_S1V1:p341
+Nd3d5249f45,"Captain Upton, Colorado",informal,,,OR_S1V1:p685
+Nd3d5249f45,"Upton's Company, Texas Volunteers (Colorado)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+Nd49d9d8026,Mosby's Rangers (43rd Battalion Virginia Cavalry),official,,,DYER3:p1840
+Nd4ddc555c7,Texas State troops (Young's regiment) in Indian Territory,informal,,,OR_S1V1:p624;OR_S1V1:p701;OR_S1V1:p705;OR_S1V1:p706
+Nd4ddc555c7,Texas State troops ... under command of Colonel Young,informal,,,OR_S1V1:p624;OR_S1V1:p701;OR_S1V1:p705;OR_S1V1:p706
+Nd4ddc555c7,Texas troops / large force of Texans,informal,,,OR_S1V1:p624;OR_S1V1:p701;OR_S1V1:p705;OR_S1V1:p706
+Nd4ddc555c7,"Young's Texas State troops, Red River",informal,,,OR_S1V1:p624;OR_S1V1:p701;OR_S1V1:p705;OR_S1V1:p706
+Nd4ddc555c7,Young's Texas State troops (Red River / Indian Territory),official,1861-04-16,1861-05-31,OR_S1V1:p624;OR_S1V1:p701;OR_S1V1:p705;OR_S1V1:p706
+Nd61e8743e3,four companies of volunteers for Mobile,informal,,,OR_S1V1:p357
+Nd61e8743e3,Mobile Volunteers (four companies),official,1861-01-04,1861-01-04,OR_S1V1:p357
+Nd62480424c,Battery on Morris Island (fired on Star of the West),informal,,,OR_S1V1:p173
+Nd62480424c,Morris Island Battery (Star of the West battery) garrison,official,1860-12-29,1861-01-21,OR_S1V1:p173
+Nd86c28ae17,Ballou's guerrillas,official,,,DYER3:p864
+Nd88be46459,"Florida State forces, Pensacola District",informal,,,OR_S1V1:p368;OR_S1V1:p387;OR_S1V1:p481
+Nd88be46459,"Florida state troops, West Florida",informal,,,OR_S1V1:p368;OR_S1V1:p387;OR_S1V1:p481
+Nd88be46459,Florida troops (ordered by Gov. Perry to occupy forts),informal,,,OR_S1V1:p368;OR_S1V1:p387;OR_S1V1:p481
+Nd88be46459,Forces of Florida / Pensacola District (Colonel Chase),informal,,,OR_S1V1:p368;OR_S1V1:p387;OR_S1V1:p481
+Nd88be46459,"Florida State forces, Pensacola / West Florida",official,1861-01-08,1861-04-12,OR_S1V1:p368;OR_S1V1:p387;OR_S1V1:p481
+Nd9934c62d4,Militia of North Carolina / troops of the State of North Carolina,informal,,,OR_S1V1:p516
+Nd9934c62d4,North Carolina State Troops,official,1861-04-15,1861-10-01,OR_S1V1:p516
+Ndb0ee24e8e,Captain Fry's company,informal,,,OR_S1V1:p620;OR_S1V1:p688
+Ndb0ee24e8e,"Captain Fry's company, McCulloch's cavalry",informal,,,OR_S1V1:p620;OR_S1V1:p688
+Ndb0ee24e8e,"Fry's Company, McCulloch's Regiment",informal,,,OR_S1V1:p620;OR_S1V1:p688
+Ndb0ee24e8e,"Fry's Company, 1st Texas Mounted Riflemen",official,1861-04,1861-05-13,OR_S1V1:p620;OR_S1V1:p688
+Nde054c90d7,"large re-enforcements at Savannah and Atlanta, ready to come up by rail",informal,,,OR_S1V1:p353
+Nde054c90d7,Georgia State troops (reserve reinforcements at Savannah and Atlanta),official,1861-02-15,1861-02-15,OR_S1V1:p353
+Nde31e84c7a,Colonel Kershaw's regiment,informal,,,OR_S1V1:p333;OR_S1V1:p338;OR_S1V1:p348
+Nde31e84c7a,"Kershaw's Regiment, SC Volunteers (2nd SC)",official,1861-04-11,1861-04-15,OR_S1V1:p333;OR_S1V1:p338;OR_S1V1:p348
+Nde4ba5afce,Victoria volunteer companies (Apr 23-24),informal,,,OR_S1V1:p685
+Nde4ba5afce,Texas volunteer companies at Victoria,official,1861-04-23,1861-04-25,OR_S1V1:p685
+Ndf2da84de1,Beaufort Artillery,informal,,,OR_S1V1:p65
+Ndf2da84de1,"Beaufort Artillery, S.C.",official,1861-04,1861-04-17,OR_S1V1:p65
+Ne01842b74a,First Regiment Infantry,informal,,,OR_S1V1:p491
+Ne01842b74a,1st C.S. Infantry (Regular),official,1861-03-21,1861-03-21,OR_S1V1:p491
+Ne019d411f6,Fanning County Company,informal,,,OR_S1V1:p706
+Ne019d411f6,"Fannin County Company (cavalry), Texas",official,1861-05,1861-05-14,OR_S1V1:p706
+Ne16a7ec4fe,Vigilant Rifles,informal,,,OR_S1V1:p47;OR_S1V1:p291
+Ne16a7ec4fe,Vigilant Rifles (SC),informal,,,OR_S1V1:p47;OR_S1V1:p291
+Ne16a7ec4fe,Vigilant Rifles (S.C.),official,1861-03-05,1861-04-16,OR_S1V1:p47;OR_S1V1:p291
+Ne32885176b,superior force of State troops (Augusta),informal,,,OR_S1V1:p353
+Ne32885176b,Georgia State Troops at Augusta,official,1861-01-23,1861-02-15,OR_S1V1:p353
+Ne3938eae1d,Apache,official,,,curated
+Ne3aad5cd97,company of foot artillery at Fort Bliss,informal,,,OR_S1V1:p622
+Ne3aad5cd97,"Foot artillery company, Fort Bliss",official,,,OR_S1V1:p622
+Ne49548717f,Prize crew of the Alvarado,informal,,,OR_S1V1:p380
+Ne49548717f,Prize crew from privateer Jeff. Davis aboard Alvarado,official,1861-08-05,1861-08-06,OR_S1V1:p380
+Ne500620358,battalion of Colonel Rion's regiment,informal,,,OR_S1V1:p348
+Ne500620358,Battalion of Rion's Regiment (SC Volunteers),official,1861-04-15,1861-04-15,OR_S1V1:p348
+Ne505231b4e,"Captain Holt, Fort Bend",informal,,,OR_S1V1:p685
+Ne505231b4e,"Holt's Company, Texas Volunteers (Fort Bend)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+Ne588070645,Snake (Northern Shoshone/Paiute),official,,,curated
+Ne85f6c4daa,troops on Saint Vincent's Island,informal,,,OR_S1V1:p511;OR_S1V1:p512
+Ne85f6c4daa,Garrison of St. Vincent's Island,official,1861-08-10,1861-08-16,OR_S1V1:p511;OR_S1V1:p512
+Ne936cf6709,Colonel Pettigrew's regiment of rifles,informal,,,OR_S1V1:p43;OR_S1V1:p298;OR_S1V1:p328
+Ne936cf6709,Pettigrew's Regiment of Rifles (1st South Carolina Rifles),informal,,,OR_S1V1:p43;OR_S1V1:p298;OR_S1V1:p328
+Ne936cf6709,Regiment of Rifles,informal,,,OR_S1V1:p43;OR_S1V1:p298;OR_S1V1:p328
+Ne936cf6709,"Regiment of Rifles (1st SC Rifles, Pettigrew)",informal,,,OR_S1V1:p43;OR_S1V1:p298;OR_S1V1:p328
+Ne936cf6709,1st South Carolina Rifles (Pettigrew's Regiment of Rifles),official,1861-03-06,1861-04-21,OR_S1V1:p43;OR_S1V1:p298;OR_S1V1:p328
+Nea26deccfa,naval department,informal,,,OR_S1V1:p41
+Nea26deccfa,Confederate/S.C. naval department at Charleston,official,1861-04,1861-04-27,OR_S1V1:p41
+Neaa6ac7d48,42-pounders (Cummings Point),informal,,,OR_S1V1:p64
+Neaa6ac7d48,Cummings Point 42-pounder Battery,official,1861-04,1861-04-17,OR_S1V1:p64
+Neaf08bfc11,"Captain Finlay, Lavaca Town",informal,,,OR_S1V1:p685
+Neaf08bfc11,"Finlay's Company, Texas Volunteers (Lavaca Town)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+Nec20a1f37f,one regiment of infantry of picked men (Georgia),informal,,,OR_S1V1:p503
+Nec20a1f37f,Georgia picked infantry regiment for Pensacola,official,1861-04-29,1861-04-29,OR_S1V1:p503
+Nec75c97be6,Company B,informal,,,OR_S1V1:p49;OR_S1V1:p60;OR_S1V1:p62;OR_S1V1:p291;OR_S1V1:p292
+Nec75c97be6,Company B (artillery battalion),informal,,,OR_S1V1:p49;OR_S1V1:p60;OR_S1V1:p62;OR_S1V1:p291;OR_S1V1:p292
+Nec75c97be6,"Company B, Battalion of Artillery",informal,,,OR_S1V1:p49;OR_S1V1:p60;OR_S1V1:p62;OR_S1V1:p291;OR_S1V1:p292
+Nec75c97be6,"Company B, Battalion of Artillery, S.C. Army",informal,,,OR_S1V1:p49;OR_S1V1:p60;OR_S1V1:p62;OR_S1V1:p291;OR_S1V1:p292
+Nec75c97be6,"Company B, Battalion of Artillery, S.C. Regulars",informal,,,OR_S1V1:p49;OR_S1V1:p60;OR_S1V1:p62;OR_S1V1:p291;OR_S1V1:p292
+Nec75c97be6,"Company B, 1st Artillery Battalion, S.C. Army",official,1861-03-05,1861-04-17,OR_S1V1:p49;OR_S1V1:p60;OR_S1V1:p62;OR_S1V1:p291;OR_S1V1:p292
+Necaa978196,enfilading battery,informal,,,OR_S1V1:p60;OR_S1V1:p61;OR_S1V1:p62
+Necaa978196,"Enfilade Battery, Sullivan's Island",official,1861-04,1861-04-17,OR_S1V1:p60;OR_S1V1:p61;OR_S1V1:p62
+Ned6c12cc9e,State forces of NC (state government / militia),official,,,
+Ned857637bc,Captain Pitts's company,informal,,,OR_S1V1:p620;OR_S1V1:p685
+Ned857637bc,"Captain Pitts's company, McCulloch's cavalry",informal,,,OR_S1V1:p620;OR_S1V1:p685
+Ned857637bc,"Pitts's Company, McCulloch's Regiment",informal,,,OR_S1V1:p620;OR_S1V1:p685
+Ned857637bc,"Pitts's Company, 1st Texas Mounted Riflemen",official,1861-04,1861-05-13,OR_S1V1:p620;OR_S1V1:p685
+Nedb936f2f8,Wilmington Light Infantry,informal,,,OR_S1V1:p516
+Nedb936f2f8,Wilmington Light Infantry (NC militia company),official,1861-04-16,1861-05-18,OR_S1V1:p516
+Nf0c5bf78b1,"Captain Williams, Lavaca County",informal,,,OR_S1V1:p685
+Nf0c5bf78b1,"Williams's Company, Texas Volunteers (Lavaca County)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+Nf0fb88831d,"Louisiana Militia, Adjutant-General's Office",informal,,,OR_S1V1:p531
+Nf0fb88831d,Louisiana Militia HQ,official,1861-01-10,1861-01-28,OR_S1V1:p531
+Nf16c78bc05,"Captain Searcy, Colorado",informal,,,OR_S1V1:p685
+Nf16c78bc05,"Searcy's Company, Texas Volunteers (Colorado)",official,1861-04-23,1861-05-03,OR_S1V1:p685
+Nf203b001a1,Columbia Artillery,informal,,,OR_S1V1:p46;OR_S1V1:p54;OR_S1V1:p185
+Nf203b001a1,Columbia Artillery (S.C. volunteers),informal,,,OR_S1V1:p46;OR_S1V1:p54;OR_S1V1:p185
+Nf203b001a1,Columbia Artillery (S.C.),official,1861-01,1861-04-23,OR_S1V1:p46;OR_S1V1:p54;OR_S1V1:p185
+Nf6ffc2a0f2,Fort Palmetto garrison,informal,,,OR_S1V1:p297;OR_S1V1:p337
+Nf6ffc2a0f2,"Garrison of Fort Palmetto, Stono Inlet (light artillery)",official,1861-03-07,1861-04-12,OR_S1V1:p297;OR_S1V1:p337
+Nf945279ea1,Battery toward Stono River,informal,,,OR_S1V1:p174
+Nf945279ea1,Stono River battery garrison,official,1860-12-29,1861-01-21,OR_S1V1:p174
+Nf96b6e2781,Palmetto Guard,informal,,,OR_S1V1:p34;OR_S1V1:p40;OR_S1V1:p51;OR_S1V1:p53;OR_S1V1:p58;OR_S1V1:p63;OR_S1V1:p347
+Nf96b6e2781,Palmetto Guard (South Carolina Infantry),informal,,,OR_S1V1:p34;OR_S1V1:p40;OR_S1V1:p51;OR_S1V1:p53;OR_S1V1:p58;OR_S1V1:p63;OR_S1V1:p347
+Nf96b6e2781,"Palmetto Guard, S.C. Volunteers (17th Regiment)",informal,,,OR_S1V1:p34;OR_S1V1:p40;OR_S1V1:p51;OR_S1V1:p53;OR_S1V1:p58;OR_S1V1:p63;OR_S1V1:p347
+Nf96b6e2781,Palmetto Guards,informal,,,OR_S1V1:p34;OR_S1V1:p40;OR_S1V1:p51;OR_S1V1:p53;OR_S1V1:p58;OR_S1V1:p63;OR_S1V1:p347
+Nf96b6e2781,Palmetto Guards (SC),informal,,,OR_S1V1:p34;OR_S1V1:p40;OR_S1V1:p51;OR_S1V1:p53;OR_S1V1:p58;OR_S1V1:p63;OR_S1V1:p347
+Nf96b6e2781,Palmetto Guard (17th Regt S.C.M.),official,1861-04,1861-04-27,OR_S1V1:p34;OR_S1V1:p40;OR_S1V1:p51;OR_S1V1:p53;OR_S1V1:p58;OR_S1V1:p63;OR_S1V1:p347
+Nfaf8e95286,State troops (Dalrymple),informal,,,OR_S1V1:p588;OR_S1V1:p664
+Nfaf8e95286,State troops and citizen soldiery near Camp Cooper (Dalrymple),informal,,,OR_S1V1:p588;OR_S1V1:p664
+Nfaf8e95286,Texas State Troops (Dalrymple),informal,,,OR_S1V1:p588;OR_S1V1:p664
+Nfaf8e95286,"Texas State Troops and Citizen Volunteers (Dalrymple), Camp Cooper",informal,,,OR_S1V1:p588;OR_S1V1:p664
+Nfaf8e95286,"Texas State Troops (Dalrymple), Camp Cooper / NW frontier",official,1861-02,1861-02-21,OR_S1V1:p588;OR_S1V1:p664
+Nfb1cfc97be,detachment of the First Regiment Louisiana Infantry,informal,,,OR_S1V1:p532
+Nfb1cfc97be,"Det., 1st Louisiana Infantry (Capers)",official,1861-01-28,1861-01-31,OR_S1V1:p532
+Nfb744d8812,State forces of AL (state government / militia),official,,,
+Nfd57e41caf,coast defenses (N.C.) / defenses of Cape Fear,informal,,,OR_S1V1:p526;OR_S1V1:p528
+Nfd57e41caf,"NC Coast Defenses, Wilmington",official,1861-04-22,1861-04-29,OR_S1V1:p526;OR_S1V1:p528
+Nfdbb9e2f1f,Alamo Rifles,informal,,,OR_S1V1:p605;OR_S1V1:p688
+Nfdbb9e2f1f,Alamo Rifles (Capt. Wilcox),informal,,,OR_S1V1:p605;OR_S1V1:p688
+Nfdbb9e2f1f,Captain Wilcox's company,informal,,,OR_S1V1:p605;OR_S1V1:p688
+Nfdbb9e2f1f,"Wilcox's Company, Duff's Battalion",informal,,,OR_S1V1:p605;OR_S1V1:p688
+Nfdbb9e2f1f,"Alamo Rifles (Wilcox's Company), Duff's Battalion",official,1861-04-23,1861-05-13,OR_S1V1:p605;OR_S1V1:p688
+U2714a5d14a,21st Mississippi Infantry (CSA),official,,,DYER3:p710
+U4c8e8b04b7,Davidson's Battery (Confederate),official,,,DYER3:p1743
+U7412c72cc0,23rd Georgia Infantry,official,,,DYER3:p366;DYER3:p374
+U9606f008e6,"Border Regiment, Texas Cavalry",official,,,DYER2:p883
+Ub2b59b29a0,3rd Georgia Cavalry,official,,,DYER2:p522;DYER3:p313;DYER3:p553
+Uef99b90aad,18th Alabama Infantry,official,,,DYER3:p159

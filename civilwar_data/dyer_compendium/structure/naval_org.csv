@@ -1,0 +1,16 @@
+node_id,kind,name,side,service,valid_from,valid_to,basis,note,sources
+S043c2e5402,squadron,North Atlantic Blockading Squadron,USA,USN,1861-09,1865-06,curated_historical,formed 1861-09-29,CURATED:historical
+S090829543f,squadron,Charleston Squadron,CSA,CSN,1862-11,1865-02,curated_historical,,CURATED:historical
+S2ddf8aba15,squadron,West Gulf Blockading Squadron,USA,USN,1862-01,1865-07,curated_historical,,CURATED:historical
+S3c22dbff25,squadron,James River Squadron,CSA,CSN,1862-05,1865-04,curated_historical,,CURATED:historical
+S5ae75207c7,squadron,East Gulf Blockading Squadron,USA,USN,1862-01,1865-06,curated_historical,,CURATED:historical
+S5e6aff154f,flotilla,United States Ram Fleet,USA,Army,1862-03,1862-11,curated_historical,Ellet rams; reorganized into Mississippi Marine Brigade,CURATED:historical
+S637ea64260,squadron,Mobile Squadron,CSA,CSN,1862-01,1865-04,curated_historical,,CURATED:historical
+S864909728c,flotilla,Potomac Flotilla,USA,USN,1861-05,1865-07,curated_historical,,CURATED:historical;DYER2:p594
+Sa268a5ab49,squadron,Home Squadron,USA,USN,,1861-05,curated_historical,pre-war Gulf/Caribbean squadron; vessels absorbed into blockading squadrons,CURATED:historical;OR_S1V1:p336;OR_S1V1:p496
+Sa91d32da02,squadron,Gulf Blockading Squadron,USA,USN,1861-05,1862-02,curated_historical,split by order of 1862-01-20 into East and West Gulf BS,CURATED:historical;OR_S1V1:p466
+Sb71c4a1950,squadron,South Atlantic Blockading Squadron,USA,USN,1861-09,1865-07,curated_historical,formed 1861-09-29,CURATED:historical
+Sb9153c12b4,squadron,Atlantic Blockading Squadron,USA,USN,1861-05,1861-09,curated_historical,split 1861-09-29 into North and South Atlantic BS,CURATED:historical
+Scb191193c8,flotilla,Western Gunboat Flotilla,USA,Army,1861-05,1862-09,curated_historical,War Dept. flotilla on western rivers; transferred to Navy 1862-10-01,CURATED:historical
+Se35abf61da,flotilla,Mississippi Marine Brigade,USA,Army,1862-11,1864-08,curated_historical,Army rams/transports with embarked troops,CURATED:historical
+Sfc08dc6c73,squadron,Mississippi Squadron,USA,USN,1862-10,1865-08,curated_historical,successor of Western Gunboat Flotilla,CURATED:historical;DYER3:p181

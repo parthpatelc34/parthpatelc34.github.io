@@ -1,0 +1,154 @@
+conflict_id,kind,ref,detail,candidates,sources
+X02034f4c30,participation_role,N7f11e74eff|V6ba775cebd,"Capture of Cherry Grove, Va. / action_type=capture / vessel Commodore Barney (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p1012
+X021f3a7238,or_generic_vessel_skipped,SHP-0052,Charleston tugs,,
+X059c493565,or_generic_vessel_skipped,SHP-0023,boat from U.S. fleet,,
+X060e57eee6,participation_role,Ndcd5f4218f|Vf8bfabb1eb,"Capture, Butte la Rose, La. / action_type=capture / vessel Estrella (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p558
+X084f2c59af,participation_role,Ncf01eb2b43|V661c734fd2,"Affair near Clarendon, Ark. / action_type=attack / vessel J. D. Perry (steamer, other)",engaged;captured;destroyed;support;transport,DYER2:p414
+X089615a443,participation_role,Nfb93bf8240|Vbd2a67b473,"Expedition to Port Conway, and destruction of Gunboats ""Satellite"" and ""Release"", Va. / action_type=destruction / vessel Satellite (gunboat, CSN)",engaged;captured;destroyed;support;transport,DYER2:p993
+X0ac0942351,or_generic_vessel_skipped,SHP-0050,Collins Line steamers,,
+X0c5e568a22,participation_role,Nddae708461|V3638798ff1,"Capture of Steamer ""Gov. Milton"" near Hawkinsville, Fla. / action_type=capture / vessel Governor Milton (steamer, other)",engaged;captured;destroyed;support;transport,DYER3:p1661
+X0ddcc1750a,participation_role,Nba6eece197|Vc3ae74009a,"Affair on Mississippi River near Memphis, Tenn. / action_type=other / vessel Sultana (steamer, merchant)",engaged;captured;destroyed;support;transport,DYER2:p877
+X11076f4afb,or_naval_event_unlinked,NEV-0027,Cutter William Aiken Signal Station off Ship Channel,,
+X1252293a4f,assignment_candidate,potomac_flotilla_unnamed,"""3 Gunboats Potomac Flotilla"" 1864-04 (vessels unnamed)",S864909728c,DYER2:p594
+X168b171a24,or_generic_vessel_skipped,SHP-0101,Two steamers from Mobile (provisions for Judah & Le Baron),,
+X184489c319,participation_role,N7b449ecd4b|Vd85d454fa5,"Explosion of Steamer ""Eclypse"" at Johnsonville / action_type=accident / vessel Eclipse (transport, Army)",engaged;captured;destroyed;support;transport,DYER3:p338
+X19a5902106,or_generic_vessel_skipped,SHP-0042,Lighter (women and children),,
+X1b3ceaeee9,or_vessel_match,SHP-0128,Arizona (Army/USA) name-matches Dyer vessel(s) with different side/service; kept separate,V5d1a794c4c:Arizona/USA/USN,OR_S1V1:p583;OR_S1V1:p642;OR_S1V1:p676
+X1b8b2e9612,assignment_candidate,V3de7366ebd,"Ram ""Switzerland"" listed alongside Miss. Marine Brigade (1863-03..06); assignment not stated",Se35abf61da,DYER2:p561;DYER2:p629;DYER2:p634
+X205923cfbd,or_naval_event_unlinked,NEV-0050,Minnesota and Powhatan Ordered to Sea,,
+X23629969a9,or_naval_event_unlinked,NEV-0040,Steamers ordered to sail from New York (rumor),,
+X23efed01b7,or_naval_event_unlinked,NEV-0091,U.S. warships reported off Cape Fear,,
+X2581689028,participation_role,Ndcd5f4218f|Vaffc58f107,"Capture, Butte la Rose, La. / action_type=capture / vessel Calhoun (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p558
+X269253ed69,or_generic_vessel_skipped,SHP-0026,Unnamed schooner,,
+X2766e2b98f,participation_role,Nc3c6671a09|V1478720a42,"Affair, Tallahatchie River, Miss. / action_type=affair / vessel Half Moon (steamer, merchant)",engaged;captured;destroyed;support;transport,DYER2:p626
+X2b1c5ae093,vessel_command_role,SHP-0096|PER-0588,"Mervine, William (navy, Flag Officer) on USS Mississippi: likely troop/expedition/squadron commander, not ship's captain",Pedca0d9285,OR_S1V1:p466
+X2de7d8577d,vessel_command_generic_vessel,SHP-0015|PER-0747,"commander Rowan, Stephen Clegg on generic vessel; skipped",,
+X2f582bfe64,or_generic_vessel_skipped,SHP-0102,Powhatan paddle-box boat with Dahlgren boat howitzer,,
+X2f64e53aa9,or_vessel_match,SHP-0006,Freeborn (Army/USA) name-matches Dyer vessel(s) with different side/service; kept separate,Vb9b285c0dd:Freeborn/USA/USN,OR_S1V1:p15
+X2f79480a72,or_generic_vessel_skipped,SHP-0051,New York tugs (Fox plan),,
+X3017984d6e,rename_candidate,SHP-0063,"Atlantic: variants=Atlantic;Atlantic (chartered troop-ship, ex-Collins line);Atlantic (steamship);U. S. transport / troop-ship Atlantic;U.S. Troop-ship Atlantic",,
+X302a9d8c6c,or_naval_event_unlinked,NEV-0051,Union fleet off Pensacola weathers easterly gale,,
+X3165e73457,participation_role,NEV-0053|SHP-0061,Petrel watch-vessel captain discharged / action_type=other / vessel Petrel,engaged;captured;destroyed;support;transport,OR_S1V1:p320
+X3409550380,or_vessel_match,SHP-0146,Arkansas (merchant/OTHER) name-matches Dyer vessel(s) with different side/service; kept separate,V7d4683787c:Arkansas/CSA/CSN,OR_S1V1:p714
+X36f4ba8b6a,participation_role,NEV-0075|SHP-0073,Powhatan stopped by Wyandotte off Pensacola bar / action_type=other / vessel USS Wyandotte,engaged;captured;destroyed;support;transport,OR_S1V1:p428;OR_S1V1:p432
+X38f56d5cae,or_naval_event_unlinked,NEV-0070,One United States ship arrives off Pensacola,,
+X39cd9d8dc8,or_generic_vessel_skipped,SHP-0123,unnamed revenue cutter (rumored),,
+X3ac3f6e4c5,participation_role,N7f43c5d2aa|Vca6f508683,"Skirmish, Thompson's Creek, La. / action_type=skirmish / vessel Starlight (steamer, other)",engaged;captured;destroyed;support;transport,DYER2:p560;DYER2:p550
+X3d27a24f2e,vessel_command_role,SHP-0138|PER-0483,"King, John Haskell (army, Captain) on First transport from Indianola: likely troop/expedition/squadron commander, not ship's captain",P571576368e,OR_S1V1:p597
+X3f62b7b1d1,or_generic_vessel_skipped,SHP-0016,unnamed seized revenue schooner (possibly Aiken),,
+X3f69a9280a,or_naval_event_unlinked,NEV-0037,Fort Moultrie barge swamped,,
+X413aa56551,participation_role,N157fcc7274|Vf561756446,"Capture of Fort Henry, Tenn. / action_type=capture / vessel Essex (warship, USN)",engaged;captured;destroyed;support;transport,DYER2:p814;DYER2:p785
+X414f62ad82,participation_role,NEV-0055|SHP-0021,Floating battery engages Fort Sumter / action_type=other / vessel Floating Battery (Charleston),engaged;captured;destroyed;support;transport,OR_S1V1:p22;OR_S1V1:p24;OR_S1V1:p72;OR_S1V1:p73;OR_S1V1:p342;OR_S1V1:p348
+X44eaf406a3,participation_role,N157fcc7274|Va60fc131ef,"Capture of Fort Henry, Tenn. / action_type=capture / vessel Lexington (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p814;DYER2:p785
+X453045f472,or_generic_vessel_skipped,SHP-0111,brig (obstruction),,
+X48d2df99c9,participation_role,NEV-0102|SHP-0114,Burning of the Alvarado by USS Vincennes off Amelia Island / action_type=other / vessel prize vessel burned off Amelia Island,engaged;captured;destroyed;support;transport,OR_S1V1:p379;OR_S1V1:p510
+X4a0d239dbc,or_naval_event_unlinked,NEV-0035,Pawnee Movements Philadelphia-Washington,,
+X4d30795e9e,or_vessel_match,SHP-0090,USS Niagara (USN/USA) name-matches Dyer vessel(s) with different side/service; kept separate,V17edb24cdf:Niagara/USA/Army,OR_S1V1:p453;OR_S1V1:p454;OR_S1V1:p455;OR_S1V1:p456
+X4de6a5021f,vessel_command_generic_vessel,SHP-0098|PER-0685,"commander Porter, David Dixon on generic vessel; skipped",,
+X4df9ed2fba,participation_role,N4f6d28a376|Vf9ce4a8a55,"Passage Vicksburg Batteries, Miss. / action_type=passage / vessel Moro (steamer, other)",engaged;captured;destroyed;support;transport,DYER2:p616;DYER2:p617;DYER2:p628
+X4f08705aa2,or_generic_vessel_skipped,SHP-0086,Unnamed chartered steamer at Fort Gaines,,
+X5205ea0cf0,or_naval_event_multi_link,NEV-0042,linked to EVT-0166;EVT-0161; used first,,
+X534f98518c,or_vessel_match,SHP-0120,Yankee (New Orleans steamboat) (other/OTHER) name-matches Dyer vessel(s) with different side/service; kept separate,V52080cdedf:Yankee/USA/USN,OR_S1V1:p531
+X550af6af28,participation_role,NEV-0075|SHP-0009,Powhatan stopped by Wyandotte off Pensacola bar / action_type=other / vessel USS Powhatan,engaged;captured;destroyed;support;transport,OR_S1V1:p428;OR_S1V1:p432
+X5835e269dc,or_naval_event_unlinked,NEV-0002,Rumor of James Adger bringing four companies,,
+X584729d8f6,vessel_command_role,SHP-0021|PER-0956,"Yates, Joseph A. (army, First Lieutenant) on Floating Battery (Charleston): likely troop/expedition/squadron commander, not ship's captain",P5d4b7c16b4,OR_S1V1:p22;OR_S1V1:p47;OR_S1V1:p72;OR_S1V1:p73;OR_S1V1:p196;OR_S1V1:p214;OR_S1V1:p217;OR_S1V1:p218;OR_S1V1:p219;OR_S1V1:p234;OR_S1V1:p235;OR_S1V1:p254;OR_S1V1:p278;OR_S1V1:p279;OR_S1V1:p342;OR_S1V1:p348;OR_S1V1:p500;OR_S1V1:p503
+X590d45f9bf,participation_role,NEV-0018|SHP-0073,Supply and Wyandotte withdraw from Pensacola Harbor / action_type=other / vessel USS Wyandotte,engaged;captured;destroyed;support;transport,OR_S1V1:p367;OR_S1V1:p369
+X5ef106d7e1,or_naval_event_unlinked,NEV-0038,Chesterfield landing dispute and arrest of master,,
+X5f83c44de8,or_generic_vessel_skipped,SHP-0033,Four hulks sunk in main ship channel,,
+X5fda226620,participation_role,Nd810a490fb|V7e0b82c8b2,"Collision of transports Horizon and Moderator / action_type=accident / vessel Horizon (transport, Army)",engaged;captured;destroyed;support;transport,DYER3:p135
+X63d4625c97,participation_role,NEV-0020|SHP-0073,Wyandotte sailors mount 10-inch columbiad at Fort Pickens / action_type=other / vessel USS Wyandotte,engaged;captured;destroyed;support;transport,OR_S1V1:p370
+X63eddc3459,participation_role,N15f2fc9cf8|V6bcfc061e0,"Affair, Waterproof, La. / action_type=affair / vessel Welcome (steamer, other)",engaged;captured;destroyed;support;transport,DYER2:p566;DYER2:p551
+X65815da15c,or_generic_vessel_skipped,SHP-0032,Schultz steam-tugs,,
+X65aa3e8ad4,or_naval_event_unlinked,NEV-0008,Brooklyn Errand,,
+X65ad9f4689,or_generic_vessel_skipped,SHP-0125,unidentified U.S. warships off Cape Fear,,
+X671c66ad00,participation_role,N3eb8da6e84|Ve8b1bbe4e4,"Affair, Fort Morgan, Ala. / action_type=affair / vessel Unnamed blockade runner (Fort Morgan, Oct. 12, 1863) (blockade_runner, merchant)",engaged;captured;destroyed;support;transport,DYER2:p356
+X69625aa1c6,or_generic_vessel_skipped,SHP-0110,dredging boat (obstruction),,
+X6aca097c07,or_generic_vessel_skipped,SHP-0070,US warships in New York Harbor (unnamed),,
+X6af1a523a7,or_generic_vessel_skipped,SHP-0087,Unnamed schooner from Pensacola,,
+X6cb00516fd,or_naval_event_unlinked,NEV-0017,Unidentified warship off bar,,
+X6f724daf1f,or_generic_vessel_skipped,SHP-0015,unnamed ice schooner,,
+X71a236285f,participation_role,N834e02c5f1|Vfb6d443dcd,"Attack on Royal Yacht, Galveston, Tex. / action_type=attack / vessel Royal Yacht (schooner, other)",engaged;captured;destroyed;support;transport,DYER2:p281;DYER2:p39;DYER2:p880;DYER2:p881
+X753ea95750,or_naval_event_unlinked,NEV-0066,Fire-hulks moored around Fort Sumter,,
+X7602c5be62,participation_role,N7f43c5d2aa|Vaa1c64c160,"Skirmish, Thompson's Creek, La. / action_type=skirmish / vessel Red Cloud (steamer, other)",engaged;captured;destroyed;support;transport,DYER2:p560;DYER2:p550
+X76e78895a0,or_naval_event_unlinked,NEV-0071,Proposal to arm Lady Davis with rifled cannon,,
+X77e187af64,participation_role,N0137d9e1e5|V6212743bc8,"Engagement at Mouth Potomac Creek, Va. / action_type=engagement / vessel Resolute (steamer, other)",engaged;captured;destroyed;support;transport,DYER2:p942
+X7a700bb169,or_naval_event_unlinked,NEV-0092,Planned capture of Fort Randall troops on steamer Omaha,,
+X7af2ac4282,vessel_command_role,SHP-0003|PER-0427,"Hudson, Edward McKeever (army, First Lieutenant) on Baltic: likely troop/expedition/squadron commander, not ship's captain",Pb2e4c0db56,OR_S1V1:p15;OR_S1V1:p30;OR_S1V1:p77;OR_S1V1:p234;OR_S1V1:p276;OR_S1V1:p337;OR_S1V1:p402
+X7b0a5c705f,participation_role,NEV-0004|SHP-0017,SC steamer lands troops at Castle Pinckney / action_type=seized / vessel South Carolina guard-boat flotilla (generic),engaged;captured;destroyed;support;transport,OR_S1V1:p7;OR_S1V1:p131
+X7bc3803d3b,or_naval_event_multi_link,NEV-0033,linked to EVT-0102;EVT-0103; used first,,
+X81a1625116,participation_role,N157fcc7274|V6efc48770d,"Capture of Fort Henry, Tenn. / action_type=capture / vessel Tyler (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p814;DYER2:p785
+X81ad023d1f,participation_role,NEV-0079|SHP-0145,"Seizure of steamboat Silver Lake No. 2 at Pine Bluff / action_type=seized / vessel Silver Lake, Numbers 2",engaged;captured;destroyed;support;transport,OR_S1V1:p700
+X81f92a171e,or_generic_vessel_skipped,SHP-0121,unnamed schooner (New Inlet obstruction),,
+X842b3d493a,participation_role,NEV-0024|SHP-0036,Grounding of Columbia / action_type=other / vessel Columbia,engaged;captured;destroyed;support;transport,OR_S1V1:p179;OR_S1V1:p182;OR_S1V1:p184;OR_S1V1:p185
+X8754939c04,or_generic_vessel_skipped,SHP-0116,Union steamers of relief expedition (unnamed),,
+X88458838c9,or_generic_vessel_skipped,SHP-0002,"unnamed steam-tug, Governor's Island",,
+X891ad199c7,or_naval_event_unlinked,NEV-0100,Arrival of Union transports with armament at Fort Pickens,,
+X9196b269fb,or_generic_vessel_skipped,SHP-0126,(light steamers reportedly prepared in New York),,
+X922ebadd88,participation_role,Ndcd5f4218f|Va47ba6134e,"Capture, Butte la Rose, La. / action_type=capture / vessel Clifton (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p558
+X939d7a9a92,or_naval_event_multi_link,NEV-0064,linked to EVT-0169;EVT-0170; used first,,
+X9635deeab6,participation_role,Nddae708461|Vfa569e9002,"Wreck of steamer Winfield Scott / action_type=accident / vessel Winfield Scott (transport, Army)",engaged;captured;destroyed;support;transport,DYER3:p1665
+X979cae6a63,participation_role,Ndcd5f4218f|V5d1a794c4c,"Capture, Butte la Rose, La. / action_type=capture / vessel Arizona (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p558
+X986b8c03d5,or_generic_vessel_skipped,SHP-0117,Unnamed naval steamer arriving Apr 17,,
+X9934f361f5,or_generic_vessel_skipped,SHP-0136,Lighter steamers at Indianola,,
+X9c711497bd,participation_role,N81cb55b90e|V099d17f439,"Affair near Pine Bluff, Arkansas River, Ark. / action_type=capture / vessel Miller (steamer, other)",engaged;captured;destroyed;support;transport,DYER2:p412
+X9dd68547b2,participation_role,NEV-0074|SHP-0122,Obstruction of New Inlet and extinguishing Cape Fear lights / action_type=scuttled / vessel Frying Pan Shoals Lightship,engaged;captured;destroyed;support;transport,OR_S1V1:p517
+X9e491cd5fd,participation_role,NEV-0057|SHP-0080,Worden's mission to USS Sabine / action_type=other / vessel USS Sabine,engaged;captured;destroyed;support;transport,OR_S1V1:p501
+X9f26c21d82,participation_role,NEV-0054|SHP-0063,Atlantic in gale off Hatteras / action_type=other / vessel Atlantic,engaged;captured;destroyed;support;transport,OR_S1V1:p429
+Xa01b2c46d3,or_generic_vessel_skipped,SHP-0148,steamers (Borland's expedition),,
+Xa0aef1831b,participation_role,NEV-0039|SHP-0044,Seized revenue cutters on station / action_type=seized / vessel Seized U.S. revenue cutters,engaged;captured;destroyed;support;transport,OR_S1V1:p221
+Xa1cd46826f,or_generic_vessel_skipped,SHP-0149,"boat (Miles' command, Omaha to Leavenworth)",,
+Xa452f752b5,or_generic_vessel_skipped,SHP-0034,Unidentified steamer off Charleston bar,,
+Xa4b1af8286,or_generic_vessel_skipped,SHP-0027,U.S. fleet off Charleston Bar,,
+Xa6f30391d4,participation_role,Naf04a06e5f|Vc9ad61dc02,"Capture of C.S. Ram Atlanta, Ga. / action_type=capture / vessel Weehawken (monitor, USN)",engaged;captured;destroyed;support;transport,DYER2:p270;DYER2:p448;DYER2:p453
+Xa7039e4d17,or_generic_vessel_skipped,SHP-0022,Fort Sumter barge,,
+Xa716810620,participation_role,NEV-0102|SHP-0077,Burning of the Alvarado by USS Vincennes off Amelia Island / action_type=other / vessel USS Vincennes,engaged;captured;destroyed;support;transport,OR_S1V1:p379;OR_S1V1:p510
+Xa8c6b2fc88,or_generic_vessel_skipped,SHP-0018,unnamed Charleston steamer,,
+Xa9582c53c8,participation_role,N157fcc7274|Vb9b9ca8660,"Capture of Fort Henry, Tenn. / action_type=capture / vessel Cincinnati (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p814;DYER2:p785
+Xa99353b1a0,participation_role,Nc08a61812a|V87339df148,"Destruction of Norfolk Navy Yard, Va. / action_type=destruction / vessel Pawnee (frigate_or_sloop, USN)",engaged;captured;destroyed;support;transport,DYER2:p940;DYER3:p719
+Xacb0e2ed8a,or_vessel_match,SHP-0096,USS Mississippi (USN/USA) name-matches Dyer vessel(s) with different side/service; kept separate,Ve007f5fead:Mississippi/USA/Army,OR_S1V1:p466
+Xaf23bcb21f,rename_candidate,SHP-0011,"William Aiken (seized revenue cutter): variants=Aiken (ex-U.S. revenue cutter, seized);William Aiken (cutter);cutter Aiken;cutter William Aiken",,
+Xb6535bb82a,or_vessel_match,SHP-0088,Philadelphia (Army/USA) name-matches Dyer vessel(s) with different side/service; kept separate,V1f7efeeac6:Philadelphia/USA/USN,OR_S1V1:p443;OR_S1V1:p444;OR_S1V1:p446
+Xb65437883e,or_naval_event_unlinked,NEV-0089,Lyon requests armed steamer Alton-Cairo,,
+Xb88d312f41,or_generic_vessel_skipped,SHP-0037,Unnamed New York line steamer,,
+Xb9bba0f05a,or_generic_vessel_skipped,SHP-0124,unnamed Smithville-Wilmington passenger schooner,,
+Xba4ff3d446,or_generic_vessel_skipped,SHP-0028,Unnamed supply boat,,
+Xba8458d757,participation_role,N4f6d28a376|Va8e82fef4e,"Passage Vicksburg Batteries, Miss. / action_type=passage / vessel A. W. Baker (steamer, other)",engaged;captured;destroyed;support;transport,DYER2:p616;DYER2:p617;DYER2:p628
+Xbc0e03d63d,participation_role,Ndea8974150|V9c53a18d6a,"Arrival off Pensacola, Fla. / action_type=other / vessel Brooklyn (sloop, USN)",engaged;captured;destroyed;support;transport,DYER2:p432
+Xbc17d08cff,vessel_command_generic_vessel,SHP-0023|PER-0541,"commander Marcy, (first name unknown) on generic vessel; skipped",,
+Xbea61442bd,participation_role,N4f6d28a376|Vbc978dc5c2,"Passage Vicksburg Batteries, Miss. / action_type=passage / vessel Berwick Bay (steamer, other)",engaged;captured;destroyed;support;transport,DYER2:p616;DYER2:p617;DYER2:p628
+Xc26417bd1a,or_generic_vessel_skipped,SHP-0071,Fernandina–Savannah mail-boat (unnamed),,
+Xc6b2f87bf9,participation_role,NEV-0034|SHP-0021,Launch of SC floating battery / action_type=other / vessel Floating Battery (Charleston),engaged;captured;destroyed;support;transport,OR_S1V1:p214
+Xc7f4c296dc,participation_role,NEV-0018|SHP-0074,Supply and Wyandotte withdraw from Pensacola Harbor / action_type=other / vessel USS Supply,engaged;captured;destroyed;support;transport,OR_S1V1:p367;OR_S1V1:p369
+Xcba62ed3e1,participation_role,NEV-0057|SHP-0073,Worden's mission to USS Sabine / action_type=other / vessel USS Wyandotte,engaged;captured;destroyed;support;transport,OR_S1V1:p501
+Xcbdf816b5d,or_generic_vessel_skipped,SHP-0118,US merchant vessels at Pensacola,,
+Xcedfe65b5c,or_vessel_match,SHP-0005,Yankee (Army/USA) name-matches Dyer vessel(s) with different side/service; kept separate,V52080cdedf:Yankee/USA/USN,OR_S1V1:p15
+Xd1e1abe42a,participation_role,Nab5b16d3f3|V0a65ce087d,"Massacre, Fort Pillow, Tenn. / action_type=capture / vessel New Era (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p865
+Xd493e76e26,participation_role,Nc29c605a26|V6212743bc8,"Affair near Clarendon on White River, Ark. / action_type=attack / vessel Resolute (steamer, other)",engaged;captured;destroyed;support;transport,DYER2:p415
+Xd8a4a60a42,or_generic_vessel_skipped,SHP-0098,Army-chartered pilot-boat schooner (unnamed),,
+Xd97659063f,or_naval_event_unlinked,NEV-0099,Planned seizure of steamer Salvor,,
+Xd9e03543d0,or_naval_event_unlinked,NEV-0031,Arrival of Arizona at Brazos Santiago,,
+Xe001c29820,participation_role,N157fcc7274|V6363a31f7a,"Capture of Fort Henry, Tenn. / action_type=capture / vessel Carondelet (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p814;DYER2:p785
+Xe02b17311b,or_generic_vessel_skipped,SHP-0046,Coast Survey steamers (proposed),,
+Xe0f3d7bffc,participation_role,N28b6b4ebe1|V86748e4b2a,"Skirmish, Barre Landing, Bayou Teche, La. / action_type=skirmish / vessel Louisiana Belle (steamer, other)",engaged;captured;destroyed;support;transport,DYER2:p560
+Xe200e99ce4,or_generic_vessel_skipped,SHP-0045,Fort Moultrie barge,,
+Xe258bc60b0,participation_role,Nfb93bf8240|Vb136920c2a,"Expedition to Port Conway, and destruction of Gunboats ""Satellite"" and ""Release"", Va. / action_type=destruction / vessel Reliance (gunboat, CSN)",engaged;captured;destroyed;support;transport,DYER2:p993
+Xe5e7942acf,or_vessel_match,SHP-0061,Petrel (state/STATE-SC) name-matches Dyer vessel(s) with different side/service; kept separate,V17d9fbdecd:Petrel/USA/USN,OR_S1V1:p320
+Xe78504bf0c,participation_role,NEV-0102|SHP-0078,Burning of the Alvarado by USS Vincennes off Amelia Island / action_type=other / vessel Alvarado,engaged;captured;destroyed;support;transport,OR_S1V1:p379;OR_S1V1:p510
+Xe8e9f0c569,or_vessel_match,SHP-0007,USRC Harriet Lane (USRMS/USA) name-matches Dyer vessel(s) with different side/service; kept separate,V4a417700f2:Harriet Lane/USA/USN,OR_S1V1:p15;OR_S1V1:p232;OR_S1V1:p256;OR_S1V1:p269;OR_S1V1:p305;OR_S1V1:p335;OR_S1V1:p336;OR_S1V1:p337;OR_S1V1:p344
+Xeb8a10a840,participation_role,N728e36cc07|V133cb3d4d9,"Skirmish, Milliken's Bend, La. / action_type=skirmish / vessel Fair Play (steamer, other)",engaged;captured;destroyed;support;transport,DYER2:p553
+Xf0d2418a39,or_vessel_match,SHP-0108,State of Georgia (Army/USA) name-matches Dyer vessel(s) with different side/service; kept separate,V93a60669a8:State of Georgia/USA/USN,OR_S1V1:p473
+Xf18016b723,participation_role,NEV-0084|SHP-0135,Capture of steamer Fashion at Powderhorn / action_type=captured / vessel steam propeller with cotton-bale barricade,engaged;captured;destroyed;support;transport,OR_S1V1:p613
+Xf2dd87e06a,or_generic_vessel_skipped,SHP-0133,unnamed cotton-clad steamers (3),,
+Xf2ddfa3c2e,or_naval_event_unlinked,NEV-0096,Water Witch voyage to Havana for sand bags,,
+Xf3d8c50d23,participation_role,N859a51317d|Vdb241c42e3,"Affair near Fort Heiman, Ky. / action_type=capture / vessel Undine (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p533
+Xf4f946aa9c,vessel_command_role,SHP-0009|PER-0685,"Porter, David Dixon (navy, Captain (courtesy)) on USS Powhatan: likely troop/expedition/squadron commander, not ship's captain",Pe65d036398,OR_S1V1:p15;OR_S1V1:p258;OR_S1V1:p269;OR_S1V1:p316;OR_S1V1:p402;OR_S1V1:p413;OR_S1V1:p416;OR_S1V1:p428;OR_S1V1:p429;OR_S1V1:p443;OR_S1V1:p453
+Xf5910cd0f8,participation_role,N157fcc7274|Vb4ff241d74,"Capture of Fort Henry, Tenn. / action_type=capture / vessel Conestoga (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p814;DYER2:p785
+Xf5fa302863,participation_role,Nd810a490fb|Vbac433ebd5,"Collision of transports Horizon and Moderator / action_type=accident / vessel Moderator (transport, Army)",engaged;captured;destroyed;support;transport,DYER3:p135
+Xf84ab663c1,or_naval_event_unlinked,NEV-0090,Flag-of-truce steamer abuses near Fort Pickens,,
+Xf8849e5d69,or_naval_event_unlinked,NEV-0015,Rumored Gulf squadron surprise,,
+Xf8cf42320f,or_naval_event_unlinked,NEV-0036,Rumored Crusader reinforcement,,
+Xf9f5535964,or_vessel_match,SHP-0140,Royal Yacht (state/STATE-TX) name-matches Dyer vessel(s) with different side/service; kept separate,Vfb6d443dcd:Royal Yacht/CSA/other,OR_S1V1:p685
+Xfb38c76c7c,participation_role,N157fcc7274|V74c18d46d5,"Capture of Fort Henry, Tenn. / action_type=capture / vessel St. Louis (gunboat, USN)",engaged;captured;destroyed;support;transport,DYER2:p814;DYER2:p785
+Xfe016f9b8c,participation_role,NEV-0076|SHP-0140,Capture of the Star of the West at Indianola/Saluria / action_type=seized / vessel Royal Yacht,engaged;captured;destroyed;support;transport,OR_S1V1:p433;OR_S1V1:p609;OR_S1V1:p611;OR_S1V1:p685
+Xfe5ff8a427,participation_role,NEV-0044|SHP-0021,Movement of Charleston floating battery / action_type=other / vessel Floating Battery (Charleston),engaged;captured;destroyed;support;transport,OR_S1V1:p254
+Xfedb5e74da,participation_role,NEV-0063|SHP-0008,Rowan seizes ice schooner for relief attempt / action_type=captured / vessel Pawnee,engaged;captured;destroyed;support;transport,OR_S1V1:p16

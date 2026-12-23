@@ -1,0 +1,81 @@
+rule_id,surname_key,theater,states,date_from,date_to,person_id,display_name,confidence,note
+R001,johnston,Western,KY;TN;MS;AL;AR;MO,1861-09-10,1862-04-06,P4606449695,"Johnston, Albert Sidney",medium,"A.S. Johnston, Western Dept until Shiloh"
+R002,johnston,Eastern,VA;WV;MD,1861-05-15,1862-05-31,Pd3bb72c2b9,"Johnston, Joseph E.",medium,"J.E. Johnston, Valley/Manassas/Peninsula until Seven Pines"
+R003,johnston,Western,MS;TN;AL;GA;LA,1862-11-24,1864-07-17,Pd3bb72c2b9,"Johnston, Joseph E.",medium,"J.E. Johnston, Dept of the West / Army of Tennessee"
+R004,johnston,Carolinas,NC;SC;VA,1865-02-22,1865-05-01,Pd3bb72c2b9,"Johnston, Joseph E.",high,"J.E. Johnston, Carolinas 1865"
+R005,jackson,Eastern,VA;WV;MD;PA,1861-06-01,1863-05-10,P6de87b68a4,"Jackson, Thomas Jonathan",medium,"T.J. Jackson; western ""Jackson"" (W.H. Jackson, the city of Jackson) left raw"
+R006,lee,Eastern,VA;WV,1861-07-28,1861-10-31,P8a29549f75,"Lee, Robert E.",medium,"R.E. Lee, western Virginia 1861"
+R007,lee,Lower Seaboard,SC;GA;FL,1861-11-05,1862-03-02,P8a29549f75,"Lee, Robert E.",medium,"R.E. Lee, coastal dept"
+R008,lee,Eastern,VA;WV;MD;PA;DC;NC,1862-06-01,1865-04-12,P8a29549f75,"Lee, Robert E.",high,"R.E. Lee, ANV"
+R009,lee,Western,AL;MS;TN,1863-01-01,1864-06-30,P894690b724,"Lee, Stephen D.",medium,"S.D. Lee cavalry, Miss./N. Ala. 1863-64"
+R010,morgan,Western,KY;TN;OH;IN;WV;VA,1862-04-01,1864-09-10,Pd7b890d64f,"Morgan, John Hunt",high,J.H. Morgan raids; killed 1864-09-04 (Dyer dates his death event 09-06)
+R011,price,Trans-Mississippi,MO;AR;KS;OK,1861-05-01,1865-06-02,Pd5de478a4b,"Price, Sterling",high,
+R012,price,Western,TN;MS,1862-04-01,1862-10-31,Pd5de478a4b,"Price, Sterling",medium,Iuka/Corinth
+R013,forrest,Western,TN;KY;MS;AL;GA,1862-02-01,1865-05-09,Pcbfdbdc12c,"Forrest, Nathan Bedford",high,
+R014,wheeler,Western,TN;AL;GA;KY;SC;NC,1862-07-01,1865-04-26,Pd56bf67a19,"Wheeler, Joseph",high,
+R015,hood,Western,GA;AL;TN;MS,1864-07-18,1865-01-23,P07e23cedc0,"Hood, John Bell",high,Hood commanding Army of Tennessee
+R016,bragg,Lower Seaboard,FL;AL,1861-03-01,1862-02-28,Pee9243c482,"Bragg, Braxton",medium,Pensacola
+R017,bragg,Western,KY;TN;GA;MS;AL,1862-06-17,1863-12-02,Pee9243c482,"Bragg, Braxton",high,Army of Mississippi / Tennessee
+R018,bragg,Lower Seaboard,NC,1864-10-15,1865-03-31,Pee9243c482,"Bragg, Braxton",medium,Wilmington
+R019,shelby,Trans-Mississippi,MO;AR;KS,1862-01-01,1865-06-02,P84d684828f,"Shelby, Joseph O.",high,
+R020,marmaduke,Trans-Mississippi,MO;AR,1862-01-01,1864-10-25,Pbbbfa3e587,"Marmaduke, John S.",high,
+R021,stuart,Eastern,VA;WV;MD;PA;DC,1861-07-01,1864-05-12,Pf78f453b20,"Stuart, J. E. B.",high,
+R022,mosby,Eastern,VA;WV;MD;PA;DC,1863-01-01,1865-04-21,Pae4d40d9c1,"Mosby, John S.",high,
+R023,early,Eastern,VA;WV;MD;PA;DC,1862-01-01,1865-03-31,P15bf13c162,"Early, Jubal Anderson",high,
+R024,longstreet,Eastern,VA;WV;MD;PA;DC;NC,1861-07-01,1865-04-09,P963419f830,"Longstreet, James",high,
+R025,longstreet,Western,TN;GA,1863-09-01,1864-04-30,P963419f830,"Longstreet, James",high,Chickamauga/Knoxville
+R026,vandorn,Western,MS;TN;AR;MO,1862-01-10,1863-05-07,P2ef7dcc648,"Van Dorn, Earl",high,
+R027,kirbysmith,Western,KY;TN;OH,1862-03-01,1862-12-31,P632728f439,"Smith, Edmund Kirby",high,
+R028,kirbysmith,Trans-Mississippi,LA;AR;TX;MO,1863-01-01,1865-06-02,P632728f439,"Smith, Edmund Kirby",high,
+R029,breckinridge,Western,TN;KY;MS;LA,1861-11-01,1864-02-28,P83099eb248,"Breckinridge, John C.",high,
+R030,breckinridge,Eastern,VA;WV;TN,1864-03-01,1865-02-06,P83099eb248,"Breckinridge, John C.",high,Dept of SW Virginia & E. Tenn.
+R031,whiting,Lower Seaboard,NC,1862-11-01,1865-01-15,P084e1ec201,"Whiting, W. H. C.",high,
+R032,hoke,Lower Seaboard,NC;VA,1864-01-01,1865-04-26,P1eda8d4a52,"Hoke, Robert F.",high,
+R033,roddey,Western,AL;TN;MS;GA,1862-01-01,1865-05-31,P2bb5939a48,"Roddey, Philip D.",high,
+R034,chalmers,Western,MS;TN;KY;AL,1862-01-01,1865-05-31,P5eff56ca22,"Chalmers, James Ronald",high,
+R035,pegram,Western,KY;TN,1862-10-01,1863-10-31,P9b22222f37,"Pegram, John",high,
+R036,biffle,Western,KY;TN,1862-01-01,1865-05-31,Pa4ce5036fa,"Biffle, Jacob B.",high,
+R037,newsom,Western,KY;TN,1862-01-01,1864-12-31,Pef5edb6547,"Newsom, John F.",medium,"master also has a bare ""Newsome"" person"
+R038,holmes,Trans-Mississippi,AR,1862-07-01,1864-03-31,P8a6ea48882,"Holmes, Theophilus H.",high,
+R039,green,Trans-Mississippi,MO,1861-06-01,1862-03-31,P9630504c28,"Green, Martin E.",medium,
+R040,green,Trans-Mississippi,LA;TX,1863-01-01,1864-04-12,Pab67cbb04b,"Green, Thomas",medium,"Tom Green, killed 1864-04-12"
+R041,taylor,Trans-Mississippi,LA;MS;AL,1862-07-01,1865-05-08,Pb43f20f0e4,"Taylor, Richard",high,
+R042,quantrill,Trans-Mississippi,MO;KS;KY;TX;AR;OK;TN,1861-12-01,1865-06-06,Pf4e542b10d,"Quantrill, William Clarke",high,
+R043,poindexter,Trans-Mississippi,MO,1861-01-01,1862-12-31,P51fac79a27,"Poindexter, J. A.",high,
+R044,porter,Trans-Mississippi,MO,1862-01-01,1863-02-28,P67dbeaa446,"Porter, Joseph C.",high,
+R045,coleman,any,,1862-01-01,1862-12-31,P16a7a3910f,Coleman (guerrilla leader),low,"master person also carries a ""Cash"" variant"
+R046,reeves,Trans-Mississippi,MO;AR,1862-01-01,1865-06-02,Pd00baf3e4b,"Reeves, Timothy",high,
+R047,coffee,Trans-Mississippi,MO;AR,1861-01-01,1864-12-31,P159dc25d81,"Coffee, John T.",high,
+R048,cockrell,Trans-Mississippi,MO,1862-01-01,1862-12-31,Pdfd6e1850f,"Cockrell, Jeremiah Vardaman",high,
+R049,cabell,Trans-Mississippi,AR;MO,1862-01-01,1865-06-02,P18635628b0,"Cabell, William L.",high,
+R050,watie,Trans-Mississippi,OK;AR;MO;KS,1861-07-01,1865-06-23,Pc4c984dca3,"Watie, Stand",high,
+R051,harris,Trans-Mississippi,MO,1861-05-01,1861-12-31,P5d5432367d,"Harris, Thomas A.",medium,Missouri State Guard
+R052,todd,Trans-Mississippi,MO;KS;TN;KY,1862-01-01,1864-10-21,P0b7c62af92,"Todd, George",medium,
+R053,adams,Western,KY,1864-01-01,1864-12-31,Paa128c1183,"Adams, (Confederate commander, western Ky. 1864)",medium,
+R054,armstrong,Western,TN;MS;AL,1862-07-01,1862-12-31,P3620a5ae08,"Armstrong, Frank Crawford",medium,Medon/Toone's Station Aug-Sep 1862
+R055,scott,Western,KY;TN;AL,1862-04-01,1863-12-31,Pf840a640a7,"Scott, John S.",medium,
+R056,lyon,Western,KY;TN;AL,1864-06-01,1865-02-28,P7518556dd1,"Lyon, Hylan B.",high,
+R057,buford,Western,AL;TN;KY;MS,1863-01-01,1865-05-31,Pbb9a58e508,"Buford, Abraham",high,
+R058,garnett,Eastern,WV;VA,1861-06-01,1861-07-13,P8571451d1f,"Garnett, Robert S.",high,killed at Corrick's Ford
+R059,floyd,Eastern,WV;VA,1861-07-01,1861-12-31,P3084108b6c,"Floyd, John Buchanan",high,
+R060,floyd,Western,TN;KY,1862-01-01,1862-02-28,P3084108b6c,"Floyd, John Buchanan",medium,Fort Donelson
+R061,loring,Eastern,WV;VA,1861-07-01,1862-12-31,Pd33e5e3eb9,"Loring, William W.",high,
+R062,loring,Western,MS,1863-01-01,1863-12-31,Pd33e5e3eb9,"Loring, William W.",medium,
+R063,rosser,Eastern,WV;VA,1864-01-01,1865-04-30,P526cfb58b7,"Rosser, Thomas L.",high,
+R064,imboden,Eastern,VA;WV;MD;PA;DC,1862-01-01,1865-04-30,P0c77dca63b,"Imboden, John D.",high,
+R065,mccausland,Eastern,VA;WV;MD;PA;DC,1862-01-01,1865-04-30,Peb561d8a73,"McCausland, John",high,
+R066,jenkins,Eastern,VA;WV;MD;PA;DC;OH,1861-06-01,1864-05-21,Pdc907acfa3,"Jenkins, Albert G.",medium,"A.G. Jenkins, died 1864-05-21"
+R067,jones,Eastern,VA;WV,1863-04-01,1863-05-31,Pd9f4318f2b,"Jones, William E.",low,Jones-Imboden raid only
+R068,williams,Western,KY,1861-09-01,1862-12-31,P16c982f18a,"Williams, John S.",medium,"""Cerro Gordo"" Williams, E. Ky."
+R069,cluke,Western,KY,1862-01-01,1863-12-31,P1c0087131e,"Cluke, Roy S.",high,
+R070,zollicoffer,Western,KY;TN,1861-07-01,1862-01-19,P5471bdcff3,"Zollicoffer, Felix K.",high,
+R071,beauregard,Lower Seaboard,SC;GA;FL,1861-03-01,1861-05-31,Pdc11bec430,"Beauregard, P. G. T.",high,
+R072,beauregard,Lower Seaboard,SC;GA;FL,1862-09-01,1864-04-30,Pdc11bec430,"Beauregard, P. G. T.",high,
+R073,wofford,Lower Seaboard,GA,1865-01-01,1865-06-30,Pbe69a02e8b,Wofford,medium,"Dyer ""Warford"" = W.T. Wofford, surrendered N. Ga. May 1865"
+R074,mcculloch,Trans-Mississippi,LA,1863-01-01,1863-12-31,P5b2b42a864,"McCulloch, Henry E.",medium,Milliken's Bend
+R075,rains,Trans-Mississippi,MO;AR,1861-05-01,1863-12-31,P01e9ece479,"Rains, James Spencer",high,
+R076,parsons,Trans-Mississippi,MO;AR,1861-05-01,1865-06-02,Pd786844d73,"Parsons, Mosby Monroe",high,
+R077,pridemore,any,,1865-04-01,1865-05-31,P3f5596cfc0,"Pridemore, Auburn L.",medium,"surrender of Cols. Pridemore, Slump, Richmond and Wicher"
+R078,slump,any,,1865-04-01,1865-05-31,P35f65b2c77,Slump (Col.),medium,
+R079,richmond,any,,1865-04-01,1865-05-31,Pac7105fa52,Richmond (Col.),medium,
+R080,witcher,Eastern,WV;VA,1864-01-01,1865-04-30,Pbab52fa557,"Witcher, Vincent A.",high,

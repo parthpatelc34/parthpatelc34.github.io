@@ -1,0 +1,500 @@
+event_id,naval_event_id,vessel_id,side,role,basis,note,sources
+E02d886541c,N3764d5b97c,V18427745a0,USA,destroyed,dyer_naval_event,,DYER2:p829
+E0aa61bc4ab,N8e25a7d10e,Ve294d88753,USA,engaged,dyer_naval_event,,DYER2:p364
+E0ae86ca91d,N91c0b3fad2,V96d840d87b,OTHER,transport,OR_naval_event,OR NEV-0028,OR_S1V1:p188;OR_S1V1:p190
+E0b1e558fc5,N379d8a9240,V59f2d93dc5,USA,transport,dyer_naval_event,,DYER2:p433;DYER2:p430
+E0d940a6c6d,N1390cc95f4,V22222e9b3d,USA,support,dyer_naval_event,,DYER2:p1012
+E0d940a6c6d,N1390cc95f4,Vef8a34ab1d,USA,support,dyer_naval_event,,DYER2:p1012
+E11aa7c18b5,Nf76477dc69,V10de0b80f6,USA,support,dyer_naval_event,,DYER2:p400
+E11aa7c18b5,Nf76477dc69,V333f9c3034,USA,support,dyer_naval_event,,DYER2:p400
+E11aa7c18b5,Nf76477dc69,Va60fc131ef,USA,support,dyer_naval_event,,DYER2:p400
+E12f5d7bc88,N29ef744f02,V5803af88e4,USA,support,dyer_naval_event,,DYER2:p572
+E12f5d7bc88,N29ef744f02,Vae8c6303f2,USA,transport,dyer_naval_event,,DYER2:p572
+E12f5d7bc88,N29ef744f02,Vd6e5a0bfc2,USA,support,dyer_naval_event,,DYER2:p572
+E12f5d7bc88,N29ef744f02,Ve9c35e2f2f,USA,support,dyer_naval_event,,DYER2:p572
+E131ba56a0f,Ndabba7eb7b,V133cb3d4d9,CSA,captured,dyer_naval_event,,DYER3:p1478;DYER3:p1501
+E1669e0d689,Na0ae0b53c5,V36893fd719,USA,engaged,dyer_naval_event,,DYER2:p742
+E166f0bc421,N81d11a8e41,V0f8b35a8d1,USA,engaged,dyer_naval_event,,DYER2:p432;DYER2:p429;DYER2:p430
+E166f0bc421,N81d11a8e41,V7e981cf2b7,USA,engaged,dyer_naval_event,,DYER2:p432;DYER2:p429;DYER2:p430
+E1720e406ad,Ne4f96e1a02,Va9cdc0b5f6,USA,destroyed,dyer_naval_event,,DYER3:p1475
+E176c3fac6a,N7242856ad9,V2d088e1f1e,USA,engaged,dyer_naval_event,,DYER2:p410
+E184c488620,N82da458d3c,Ve4ad2263d7,CSA,destroyed,OR_naval_event,OR NEV-0097,OR_S1V1:p453;OR_S1V1:p455;OR_S1V1:p458
+E18a397b1de,N389cb56cdf,V745e839f1a,USA,support,dyer_naval_event,,DYER2:p748
+E19d0a8a18b,N30f2bc4e4e,V3f171ff94e,CSA,engaged,dyer_naval_event,,DYER2:p549;DYER2:p554;DYER3:p1230;DYER3:p1313;DYER3:p1833;DYER3:p1951;DYER3:p331;DYER3:p50;DYER3:p616;DYER3:p627;DYER3:p708;DYER3:p818;DYER3:p998
+E19d0a8a18b,N30f2bc4e4e,V627d12ccb4,USA,engaged,dyer_naval_event,,DYER2:p549;DYER2:p554;DYER3:p1230;DYER3:p1313;DYER3:p1833;DYER3:p1951;DYER3:p331;DYER3:p50;DYER3:p616;DYER3:p627;DYER3:p708;DYER3:p818;DYER3:p998
+E19d0a8a18b,N30f2bc4e4e,Va6b4f1d6b5,USA,engaged,dyer_naval_event,,DYER2:p549;DYER2:p554;DYER3:p1230;DYER3:p1313;DYER3:p1833;DYER3:p1951;DYER3:p331;DYER3:p50;DYER3:p616;DYER3:p627;DYER3:p708;DYER3:p818;DYER3:p998
+E19d0a8a18b,N30f2bc4e4e,Vaffc58f107,USA,engaged,dyer_naval_event,,DYER2:p549;DYER2:p554;DYER3:p1230;DYER3:p1313;DYER3:p1833;DYER3:p1951;DYER3:p331;DYER3:p50;DYER3:p616;DYER3:p627;DYER3:p708;DYER3:p818;DYER3:p998
+E19d0a8a18b,N30f2bc4e4e,Vefd1584840,USA,engaged,dyer_naval_event,,DYER2:p549;DYER2:p554;DYER3:p1230;DYER3:p1313;DYER3:p1833;DYER3:p1951;DYER3:p331;DYER3:p50;DYER3:p616;DYER3:p627;DYER3:p708;DYER3:p818;DYER3:p998
+E1a4c674e10,N7eb1b50f24,V6efc48770d,USA,engaged,dyer_naval_event,,DYER2:p517
+E1a4c674e10,N7eb1b50f24,Va60fc131ef,USA,engaged,dyer_naval_event,,DYER2:p517
+E1a648352a8,N98638ab63a,Vaaca784cad,USA,captured,dyer_naval_event,,DYER2:p302
+E1c780a6b37,N888348be8e,V4f8f1df680,USA,engaged,dyer_naval_event,,DYER2:p1009
+E1c780a6b37,N888348be8e,Vcdf14bc631,USA,engaged,dyer_naval_event,,DYER2:p1009
+E1dba4c3d73,N21e3ae1662,Vbddd31ba62,OTHER,captured,OR_naval_event,OR NEV-0025,OR_S1V1:p355;OR_S1V1:p356
+E1f5568c449,Nbcb631d96e,V09e985e89d,USA,engaged,dyer_naval_event,,DYER2:p621;DYER2:p605
+E20387ff041,N529a5ceef0,Ve59a048804,USA,support,dyer_naval_event,,DYER3:p715
+E237277bc51,N943164bb8a,V48ddf2d407,USA,transport,dyer_naval_event,,DYER2:p549;DYER2:p550;DYER2:p571;DYER3:p1543
+E239d4fabed,N521e8707c5,V07cc62aafa,CSA,engaged,dyer_naval_event,,DYER2:p434
+E239d4fabed,N521e8707c5,V1249f3af8d,USA,engaged,dyer_naval_event,,DYER2:p434
+E25fa4f19f7,Nf150658870,V6efc48770d,USA,support,dyer_naval_event,,DYER2:p352
+E25fa4f19f7,Nf150658870,Va60fc131ef,USA,support,dyer_naval_event,,DYER2:p352
+E25fa4f19f7,Nf150658870,Vb4ff241d74,USA,support,dyer_naval_event,,DYER2:p352
+E26a0884ddb,Ne11eb632cd,V07353db422,USA,engaged,dyer_naval_event,,DYER2:p882;DYER2:p879
+E26a0884ddb,Ne11eb632cd,V344170985e,USA,engaged,dyer_naval_event,,DYER2:p882;DYER2:p879
+E26a0884ddb,Ne11eb632cd,V39ee99d9f7,USA,engaged,dyer_naval_event,,DYER2:p882;DYER2:p879
+E26a0884ddb,Ne11eb632cd,V4a417700f2,USA,engaged,dyer_naval_event,,DYER2:p882;DYER2:p879
+E26a0884ddb,Ne11eb632cd,V69aa4a1a1e,USA,engaged,dyer_naval_event,,DYER2:p882;DYER2:p879
+E26a0884ddb,Ne11eb632cd,Va47ba6134e,USA,engaged,dyer_naval_event,,DYER2:p882;DYER2:p879
+E28dcd37209,N6e2e4e5849,V3e500efb87,STATE-TX,support,OR_naval_event,OR NEV-0033,OR_S1V1:p582;OR_S1V1:p583;OR_S1V1:p642
+E28dcd37209,N6e2e4e5849,Vdecc1593b8,USA,support,OR_naval_event,OR NEV-0033,OR_S1V1:p582;OR_S1V1:p583;OR_S1V1:p642
+E2a73cd4f5b,Na301d52297,Va451a6306d,USA,support,dyer_naval_event,,DYER2:p978
+E2a73cd4f5b,Na301d52297,Ve7650fd359,USA,support,dyer_naval_event,,DYER2:p978
+E2bc9dcff2a,Nd0eb4ada1a,V333f9c3034,USA,support,dyer_naval_event,,DYER2:p566;DYER2:p547
+E2bc9dcff2a,Nd0eb4ada1a,V370e7446ef,USA,support,dyer_naval_event,,DYER2:p566;DYER2:p547
+E2bc9dcff2a,Nd0eb4ada1a,V92a36bbd48,USA,support,dyer_naval_event,,DYER2:p566;DYER2:p547
+E2bc9dcff2a,Nd0eb4ada1a,V92dc7d6a2d,USA,support,dyer_naval_event,,DYER2:p566;DYER2:p547
+E2bc9dcff2a,Nd0eb4ada1a,Va60fc131ef,USA,support,dyer_naval_event,,DYER2:p566;DYER2:p547
+E2bc9dcff2a,Nd0eb4ada1a,Vb4ff241d74,USA,support,dyer_naval_event,,DYER2:p566;DYER2:p547
+E2d747dbfcc,Ne7d7c173af,V7a7c4fa243,OTHER,captured,OR_naval_event,OR NEV-0072,OR_S1V1:p500
+E2dc0eb329f,Nebcaf09b24,V6c5dce9ff0,USA,engaged,dyer_naval_event,,DYER2:p362
+E2f0634badc,N0793a99065,V181f5c09d0,USA,engaged,dyer_naval_event,,DYER2:p738
+E2f0634badc,N0793a99065,V394375a1aa,USA,engaged,dyer_naval_event,,DYER2:p738
+E2f0634badc,N0793a99065,V556d9b7c16,USA,engaged,dyer_naval_event,,DYER2:p738
+E2f0634badc,N0793a99065,V745e839f1a,USA,engaged,dyer_naval_event,,DYER2:p738
+E2f0634badc,N0793a99065,V759662d94f,USA,engaged,dyer_naval_event,,DYER2:p738
+E2f0634badc,N0793a99065,V864b723fa6,USA,engaged,dyer_naval_event,,DYER2:p738
+E2f0634badc,N0793a99065,V88fdbad241,USA,engaged,dyer_naval_event,,DYER2:p738
+E2f0634badc,N0793a99065,V8d06ef31a5,USA,engaged,dyer_naval_event,,DYER2:p738
+E2f0634badc,N0793a99065,V985192eb1c,USA,engaged,dyer_naval_event,,DYER2:p738
+E2f0634badc,N0793a99065,Va451a6306d,USA,engaged,dyer_naval_event,,DYER2:p738
+E2f0634badc,N0793a99065,Vded04c30de,USA,engaged,dyer_naval_event,,DYER2:p738
+E2f0634badc,N0793a99065,Vee56df6b4d,USA,engaged,dyer_naval_event,,DYER2:p738
+E2f0634badc,N0793a99065,Vef049fc838,USA,engaged,dyer_naval_event,,DYER2:p738
+E2fbc082d76,Ne9d756ae44,V9c53a18d6a,USA,support,OR_naval_event,OR NEV-0094,OR_S1V1:p443;OR_S1V1:p444;OR_S1V1:p446
+E2fbc082d76,Ne9d756ae44,Vddf648c89c,USA,support,OR_naval_event,OR NEV-0094,OR_S1V1:p443;OR_S1V1:p444;OR_S1V1:p446
+E30f572eeb0,Nab1d195a1f,V06ec37f134,USA,engaged,dyer_naval_event,,DYER2:p973
+E30f572eeb0,Nab1d195a1f,V2c91ca9704,USA,engaged,dyer_naval_event,,DYER2:p973
+E30f572eeb0,Nab1d195a1f,V66014e7093,USA,engaged,dyer_naval_event,,DYER2:p973
+E30f572eeb0,Nab1d195a1f,V73e42ef0c1,USA,engaged,dyer_naval_event,,DYER2:p973
+E32d10394bd,N77ad06e0f2,V1ebed7712c,USA,support,OR_naval_event,OR NEV-0021,OR_S1V1:p379
+E32d10394bd,N77ad06e0f2,V6bca20a827,USA,transport,OR_naval_event,OR NEV-0021,OR_S1V1:p379
+E32d10394bd,N77ad06e0f2,Ve59993c4e9,USA,support,OR_naval_event,OR NEV-0021,OR_S1V1:p379
+E32d10394bd,N77ad06e0f2,Veef4eba015,USA,transport,OR_naval_event,OR NEV-0021,OR_S1V1:p379
+E32ff44f99b,N120967e943,V01f069ec09,USA,transport,dyer_naval_event,,DYER2:p24;DYER2:p294;DYER2:p615;DYER2:p645
+E339d022bc5,N076b2d7ffe,V16b8aea33b,USA,engaged,dyer_naval_event,,DYER2:p836
+E35bcfa425f,N71609a7178,V1bce383eb3,USA,support,dyer_naval_event,,DYER2:p992
+E35bcfa425f,N71609a7178,V6ba775cebd,USA,support,dyer_naval_event,,DYER2:p992
+E35bcfa425f,N71609a7178,Vf888838268,USA,support,dyer_naval_event,,DYER2:p992
+E35bcfa425f,N97e3038ee5,Vf544910702,USA,support,dyer_naval_event,,DYER2:p992
+E3629e32117,Nd5883bc89c,V09caa2df15,USA,support,dyer_naval_event,,DYER2:p640
+E3629e32117,Nd5883bc89c,V2f1be77e9c,USA,support,dyer_naval_event,,DYER2:p640
+E3629e32117,Nd5883bc89c,V7a2659e4db,USA,support,dyer_naval_event,,DYER2:p640
+E3629e32117,Nd5883bc89c,V9844c0ee36,USA,support,dyer_naval_event,,DYER2:p640
+E37183e5780,N4df0bb6113,V2433840df7,USA,engaged,dyer_naval_event,,DYER2:p453;DYER2:p443
+E37183e5780,N4df0bb6113,V37982afe0f,USA,engaged,dyer_naval_event,,DYER2:p453;DYER2:p443
+E37183e5780,N4df0bb6113,V76b36a2e3d,USA,engaged,dyer_naval_event,,DYER2:p453;DYER2:p443
+E37183e5780,N4df0bb6113,Va1d454b4b2,USA,engaged,dyer_naval_event,,DYER2:p453;DYER2:p443
+E37183e5780,N4df0bb6113,Va5b962df00,USA,engaged,dyer_naval_event,,DYER2:p453;DYER2:p443
+E37183e5780,N4df0bb6113,Vbaca129e99,USA,engaged,dyer_naval_event,,DYER2:p453;DYER2:p443
+E3779549dcc,N8c233711d6,Vc428016c07,USA,transport,dyer_naval_event,,DYER2:p765;DYER2:p763
+E3843da18d1,N6c1f9ac9f5,V43dbb7106f,USA,engaged,dyer_naval_event,,DYER2:p870
+E3843da18d1,N6c1f9ac9f5,Vbc83d0948a,USA,engaged,dyer_naval_event,,DYER2:p870
+E3843da18d1,N6c1f9ac9f5,Ve0a15a9da5,USA,engaged,dyer_naval_event,,DYER2:p870
+E39a9d864e4,Nfea5c137ab,V181f5c09d0,USA,engaged,dyer_naval_event,,DYER2:p743
+E39a9d864e4,Nfea5c137ab,V36893fd719,USA,engaged,dyer_naval_event,,DYER2:p743
+E3c4e867d23,Naf04a06e5f,Ve4e61a0ea4,CSA,captured,dyer_naval_event,,DYER2:p270;DYER2:p448;DYER2:p453
+E3c9d64ee1e,Nd8dd29fabe,V7a2659e4db,USA,engaged,dyer_naval_event,,DYER2:p397
+E3d28267db5,Nd7e2268449,Vb0a5b12d58,USA,transport,dyer_naval_event,,DYER2:p634
+E3e5033a88f,Ne51b457ec7,V5ea36c7ce2,USA,engaged,dyer_naval_event,,DYER2:p574
+E3e5033a88f,Ne51b457ec7,V8a4d04af33,USA,engaged,dyer_naval_event,,DYER2:p574
+E3e5033a88f,Ne51b457ec7,V92a36bbd48,USA,engaged,dyer_naval_event,,DYER2:p574
+E3e73c2f952,Nb467193b88,V04c229aa2e,USA,support,dyer_naval_event,,DYER2:p555;DYER2:p548
+E3e73c2f952,Nb467193b88,V09e985e89d,USA,support,dyer_naval_event,,DYER2:p555;DYER2:p548
+E3e73c2f952,Nb467193b88,V39ee99d9f7,USA,support,dyer_naval_event,,DYER2:p555;DYER2:p548
+E3e73c2f952,Nb467193b88,V47cbe944ef,USA,support,dyer_naval_event,,DYER2:p555;DYER2:p548
+E3e73c2f952,Nb467193b88,V53354166bc,USA,support,dyer_naval_event,,DYER2:p555;DYER2:p548
+E3e73c2f952,Nb467193b88,V70d011d2a9,USA,support,dyer_naval_event,,DYER2:p555;DYER2:p548
+E3e73c2f952,Nb467193b88,Va70455fe7c,USA,support,dyer_naval_event,,DYER2:p555;DYER2:p548
+E3e73c2f952,Nb467193b88,Vf561756446,USA,support,dyer_naval_event,,DYER2:p555;DYER2:p548
+E3ee8be0b90,N661e87495f,V2cab411ed0,USA,engaged,dyer_naval_event,,DYER2:p624;DYER2:p598
+E40ca555441,N71fca7cc2b,V8f75fa835c,OTHER,captured,OR_naval_event,OR NEV-0078,OR_S1V1:p700
+E41aecba188,Nb46ae04c1b,Va11c0415ec,USA,engaged,dyer_naval_event,,DYER2:p940
+E4349be623e,N8e870726b6,V52080cdedf,USA,engaged,dyer_naval_event,,DYER2:p940
+E43e76baae2,N757d0b9382,Ve6a052e476,STATE-SC,support,OR_naval_event,OR NEV-0005,OR_S1V1:p131
+E4496e0cf7c,Nd3ae3303d6,V59fb2c8765,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p764
+E44a1dca510,Ne92eae485b,V2f76289b37,USA,engaged,dyer_naval_event,,DYER2:p433;DYER2:p431
+E44a1dca510,Ne92eae485b,V53d15ad997,USA,engaged,dyer_naval_event,,DYER2:p433;DYER2:p431
+E4628cf058e,N8273cc32f5,V9c53a18d6a,USA,support,OR_naval_event,OR NEV-0023,OR_S1V1:p388;OR_S1V1:p389
+E4d344035e7,Ndf1de12b45,V370e7446ef,USA,engaged,dyer_naval_event,,DYER2:p570;DYER2:p548
+E4d344035e7,Ndf1de12b45,Va60fc131ef,USA,engaged,dyer_naval_event,,DYER2:p570;DYER2:p548
+E4d4f38251b,N570d6a711f,V0a61719bfd,USA,engaged,dyer_naval_event,,DYER2:p571
+E4d4f38251b,N570d6a711f,V67d32c58ee,USA,engaged,dyer_naval_event,,DYER2:p571
+E4d4f38251b,N570d6a711f,Vfb0a78b52f,USA,engaged,dyer_naval_event,,DYER2:p571
+E4d4f38251b,N6e5270c225,V333f9c3034,USA,engaged,dyer_naval_event,,DYER2:p571
+E4d4f38251b,N6e5270c225,V92a36bbd48,USA,engaged,dyer_naval_event,,DYER2:p571
+E4e89a7c1a5,Ncd099e2e3c,V2cab411ed0,USA,engaged,dyer_naval_event,,DYER2:p622;DYER2:p616
+E4e89a7c1a5,Ncd099e2e3c,V6363a31f7a,USA,engaged,dyer_naval_event,,DYER2:p622;DYER2:p616
+E4e89a7c1a5,Ncd099e2e3c,V6efc48770d,USA,engaged,dyer_naval_event,,DYER2:p622;DYER2:p616
+E4e89a7c1a5,Ncd099e2e3c,V7d4683787c,CSA,engaged,dyer_naval_event,,DYER2:p622;DYER2:p616
+E4e89a7c1a5,Ncd099e2e3c,Vf561756446,USA,engaged,dyer_naval_event,,DYER2:p622;DYER2:p616
+E5362996ed5,Nd64523d076,V1fe0539178,USA,support,OR_naval_event,OR NEV-0086,OR_S1V1:p436;OR_S1V1:p438;OR_S1V1:p439
+E5362996ed5,Nd64523d076,Vddf648c89c,USA,support,OR_naval_event,OR NEV-0086,OR_S1V1:p436;OR_S1V1:p438;OR_S1V1:p439
+E55f64996cd,N7a2d738742,Vc428016c07,USA,captured,OR_naval_event,OR NEV-0076,OR_S1V1:p433;OR_S1V1:p609;OR_S1V1:p611;OR_S1V1:p685
+E590c5cc4a3,N9388406e4d,V17d9fbdecd,USA,engaged,dyer_naval_event,,DYER3:p181
+E590c5cc4a3,N9388406e4d,V6efc48770d,USA,engaged,dyer_naval_event,,DYER3:p181
+E590c5cc4a3,N9388406e4d,Vefb0ad80e1,USA,engaged,dyer_naval_event,,DYER3:p181
+E59d3fd5fa3,N7bbaea7bb5,V56752b9b35,USA,engaged,dyer_naval_event,,DYER2:p979
+E59d3fd5fa3,N7bbaea7bb5,V6ba775cebd,USA,engaged,dyer_naval_event,,DYER2:p979
+E59d3fd5fa3,N7bbaea7bb5,Vc7146e9518,USA,engaged,dyer_naval_event,,DYER2:p979
+E59d3fd5fa3,N7bbaea7bb5,Ve5499d21fd,USA,engaged,dyer_naval_event,,DYER2:p979
+E5b5d386c50,N8c179d993e,Vd6a5c1a087,USA,engaged,dyer_naval_event,,DYER2:p770;DYER2:p762
+E5c28094d2c,Naf8e5b60fa,V08ad1b01f4,OTHER,support,OR_naval_event,OR NEV-0058,OR_S1V1:p15;OR_S1V1:p24;OR_S1V1:p337;OR_S1V1:p339;OR_S1V1:p344;OR_S1V1:p345;OR_S1V1:p346
+E5c28094d2c,Naf8e5b60fa,V18a978423b,USA,support,OR_naval_event,OR NEV-0058,OR_S1V1:p15;OR_S1V1:p24;OR_S1V1:p337;OR_S1V1:p339;OR_S1V1:p344;OR_S1V1:p345;OR_S1V1:p346
+E5c28094d2c,Naf8e5b60fa,V5d28cf2707,OTHER,support,OR_naval_event,OR NEV-0058,OR_S1V1:p15;OR_S1V1:p24;OR_S1V1:p337;OR_S1V1:p339;OR_S1V1:p344;OR_S1V1:p345;OR_S1V1:p346
+E5c28094d2c,Naf8e5b60fa,V636c248673,USA,support,OR_naval_event,OR NEV-0058,OR_S1V1:p15;OR_S1V1:p24;OR_S1V1:p337;OR_S1V1:p339;OR_S1V1:p344;OR_S1V1:p345;OR_S1V1:p346
+E5c28094d2c,Naf8e5b60fa,V87339df148,USA,support,OR_naval_event,OR NEV-0058,OR_S1V1:p15;OR_S1V1:p24;OR_S1V1:p337;OR_S1V1:p339;OR_S1V1:p344;OR_S1V1:p345;OR_S1V1:p346
+E5c28094d2c,Naf8e5b60fa,Vaa093842fb,USA,support,OR_naval_event,OR NEV-0058,OR_S1V1:p15;OR_S1V1:p24;OR_S1V1:p337;OR_S1V1:p339;OR_S1V1:p344;OR_S1V1:p345;OR_S1V1:p346
+E5c28094d2c,Naf8e5b60fa,Vb7286be8c7,USA,support,OR_naval_event,OR NEV-0058,OR_S1V1:p15;OR_S1V1:p24;OR_S1V1:p337;OR_S1V1:p339;OR_S1V1:p344;OR_S1V1:p345;OR_S1V1:p346
+E5c28094d2c,Naf8e5b60fa,Vbe3281b1c1,USA,support,OR_naval_event,OR NEV-0058,OR_S1V1:p15;OR_S1V1:p24;OR_S1V1:p337;OR_S1V1:p339;OR_S1V1:p344;OR_S1V1:p345;OR_S1V1:p346
+E5c28094d2c,Naf8e5b60fa,Vddf648c89c,USA,support,OR_naval_event,OR NEV-0058,OR_S1V1:p15;OR_S1V1:p24;OR_S1V1:p337;OR_S1V1:p339;OR_S1V1:p344;OR_S1V1:p345;OR_S1V1:p346
+E5c28094d2c,Naf8e5b60fa,Vf465d35f5d,USA,support,OR_naval_event,OR NEV-0058,OR_S1V1:p15;OR_S1V1:p24;OR_S1V1:p337;OR_S1V1:p339;OR_S1V1:p344;OR_S1V1:p345;OR_S1V1:p346
+E5c28094d2c,Naf8e5b60fa,Vf4aa9f514a,USA,support,OR_naval_event,OR NEV-0058,OR_S1V1:p15;OR_S1V1:p24;OR_S1V1:p337;OR_S1V1:p339;OR_S1V1:p344;OR_S1V1:p345;OR_S1V1:p346
+E5c28094d2c,Nb28b5fd4f6,V5deaf8f3c7,OTHER,support,OR_naval_event,OR NEV-0056,OR_S1V1:p335;OR_S1V1:p336
+E5c28094d2c,Nb28b5fd4f6,Vabc8a7b150,USA,support,OR_naval_event,OR NEV-0056,OR_S1V1:p335;OR_S1V1:p336
+E5d6e53024f,Nd40b94ef7a,V262def14f6,USA,engaged,dyer_naval_event,,DYER2:p566;DYER2:p551
+E5d76b6927e,N738365c6af,Va60fc131ef,USA,engaged,dyer_naval_event,,DYER2:p410
+E5e1c6995da,Ncc2e81378d,V24be99e316,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e1c6995da,Ncc2e81378d,V40e9e22c7d,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e1c6995da,Ncc2e81378d,V43fe082794,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e1c6995da,Ncc2e81378d,V47cbe944ef,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e1c6995da,Ncc2e81378d,V53354166bc,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e1c6995da,Ncc2e81378d,V5681d6fe66,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e1c6995da,Ncc2e81378d,V71cded2d0c,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e1c6995da,Ncc2e81378d,V9c53a18d6a,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e1c6995da,Ncc2e81378d,Va1e6f8ef2f,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e1c6995da,Ncc2e81378d,Va70455fe7c,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e1c6995da,Ncc2e81378d,Vb0bc40620b,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e1c6995da,Ncc2e81378d,Vbbc29936fc,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e1c6995da,Ncc2e81378d,Vd1e37acef6,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e1c6995da,Ncc2e81378d,Ve294d88753,USA,engaged,dyer_naval_event,,DYER2:p360;DYER2:p361;DYER2:p9
+E5e45f8978e,N4df05d862d,V59fb2c8765,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p763
+E5e9ab7a0ab,N21b43e7fed,V9ea3f5864f,USA,transport,dyer_naval_event,,DYER2:p870
+E5e9ab7a0ab,N21b43e7fed,Vdb241c42e3,USA,engaged,dyer_naval_event,,DYER2:p870
+E6348ddddfb,Nf5c90b5b35,V16b8aea33b,USA,engaged,dyer_naval_event,,DYER2:p817;DYER2:p795
+E6348ddddfb,Nf5c90b5b35,V2cab411ed0,USA,engaged,dyer_naval_event,,DYER2:p817;DYER2:p795
+E6348ddddfb,Nf5c90b5b35,V6363a31f7a,USA,engaged,dyer_naval_event,,DYER2:p817;DYER2:p795
+E6348ddddfb,Nf5c90b5b35,V6a5c58421e,USA,engaged,dyer_naval_event,,DYER2:p817;DYER2:p795
+E6348ddddfb,Nf5c90b5b35,V74c18d46d5,USA,engaged,dyer_naval_event,,DYER2:p817;DYER2:p795
+E6348ddddfb,Nf5c90b5b35,V8adc45753c,USA,engaged,dyer_naval_event,,DYER2:p817;DYER2:p795
+E6348ddddfb,Nf5c90b5b35,Vc35530c277,USA,engaged,dyer_naval_event,,DYER2:p817;DYER2:p795
+E65dc6cbcec,Nab32f58ba6,V16b8aea33b,USA,support,dyer_naval_event,,DYER2:p529
+E66af3e6065,N4e0814b790,V772caddcb7,USA,captured,dyer_naval_event,,DYER2:p1137
+E67001a3d50,Nf7fcc2cff3,V5ad69629f8,STATE-SC,support,OR_naval_event,OR NEV-0042,OR_S1V1:p41;OR_S1V1:p238;OR_S1V1:p276;OR_S1V1:p277;OR_S1V1:p278;OR_S1V1:p323;OR_S1V1:p327;OR_S1V1:p330;OR_S1V1:p331
+E67001a3d50,Nf7fcc2cff3,V5c0e33952e,STATE-SC,support,OR_naval_event,OR NEV-0042,OR_S1V1:p41;OR_S1V1:p238;OR_S1V1:p276;OR_S1V1:p277;OR_S1V1:p278;OR_S1V1:p323;OR_S1V1:p327;OR_S1V1:p330;OR_S1V1:p331
+E67001a3d50,Nf7fcc2cff3,Vb17da771dd,STATE-SC,support,OR_naval_event,OR NEV-0042,OR_S1V1:p41;OR_S1V1:p238;OR_S1V1:p276;OR_S1V1:p277;OR_S1V1:p278;OR_S1V1:p323;OR_S1V1:p327;OR_S1V1:p330;OR_S1V1:p331
+E67001a3d50,Nf7fcc2cff3,Ve124171a1f,STATE-SC,support,OR_naval_event,OR NEV-0042,OR_S1V1:p41;OR_S1V1:p238;OR_S1V1:p276;OR_S1V1:p277;OR_S1V1:p278;OR_S1V1:p323;OR_S1V1:p327;OR_S1V1:p330;OR_S1V1:p331
+E67001a3d50,Nf7fcc2cff3,Ve6a052e476,STATE-SC,support,OR_naval_event,OR NEV-0042,OR_S1V1:p41;OR_S1V1:p238;OR_S1V1:p276;OR_S1V1:p277;OR_S1V1:p278;OR_S1V1:p323;OR_S1V1:p327;OR_S1V1:p330;OR_S1V1:p331
+E682f2cbcd0,Nf9c46b3f0a,V7e144e533d,USA,support,OR_naval_event,OR NEV-0032,OR_S1V1:p210
+E68b34ed7f9,N47875fb4ad,V0a61719bfd,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,V19a4107ed1,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,V31e0f4d1ff,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,V333f9c3034,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,V3561771f21,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,V370e7446ef,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,V5ea36c7ce2,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,V6363a31f7a,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,V70974b9aae,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,V8a4d04af33,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,V8adc45753c,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,V92a36bbd48,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,V92dc7d6a2d,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,Va60fc131ef,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,Vc35530c277,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,Vc3eb5b993b,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,Vf561756446,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,Vf83553f280,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E68b34ed7f9,N47875fb4ad,Vff4c64feec,USA,support,dyer_naval_event,,DYER2:p567;DYER2:p549
+E69c9665700,Nc564d4cc71,V9494119c5d,USA,engaged,dyer_naval_event,,DYER2:p1044
+E6f9a2d7006,N8d1c24df57,Vc453034388,OTHER,transport,OR_naval_event,OR NEV-0013,OR_S1V1:p531
+E7004944632,Nf4f12bd31b,V04c229aa2e,USA,engaged,dyer_naval_event,,DYER2:p629
+E7004944632,Nf4f12bd31b,V3de7366ebd,USA,engaged,dyer_naval_event,,DYER2:p629
+E7004944632,Nf4f12bd31b,V53354166bc,USA,engaged,dyer_naval_event,,DYER2:p629
+E70435d5b48,N1641c7365d,V9e4c02ce4d,USA,captured,OR_naval_event,OR NEV-0084,OR_S1V1:p613
+E7057412088,N42ab978602,V23e90f0ce3,CSA,engaged,dyer_naval_event,,DYER2:p106;DYER2:p1145;DYER2:p1147
+E7057412088,N42ab978602,Ve7b7250ad0,USA,engaged,dyer_naval_event,,DYER2:p106;DYER2:p1145;DYER2:p1147
+E708ef30952,N5da8039a60,V1b036d308b,USA,destroyed,dyer_naval_event,,DYER2:p610;DYER2:p643
+E72143f100c,N0137d9e1e5,V52080cdedf,USA,engaged,dyer_naval_event,,DYER2:p942
+E725ba8acb7,N9a7da51655,V5d1a794c4c,USA,engaged,dyer_naval_event,,DYER2:p616;DYER2:p617;DYER2:p630
+E725ba8acb7,N9a7da51655,V905dd7f0b1,USA,transport,dyer_naval_event,,DYER2:p616;DYER2:p617;DYER2:p630
+E725ba8acb7,N9a7da51655,Vae67ec23c8,USA,transport,dyer_naval_event,,DYER2:p616;DYER2:p617;DYER2:p630
+E725ba8acb7,N9a7da51655,Vbac433ebd5,USA,transport,dyer_naval_event,,DYER2:p616;DYER2:p617;DYER2:p630
+E725ba8acb7,N9a7da51655,Vc77acc7faf,USA,transport,dyer_naval_event,,DYER2:p616;DYER2:p617;DYER2:p630
+E725ba8acb7,N9a7da51655,Veb1e586c20,USA,transport,dyer_naval_event,,DYER2:p616;DYER2:p617;DYER2:p630
+E730c7766ec,N702495cd2c,V48ddf2d407,USA,transport,dyer_naval_event,,DYER2:p550;DYER2:p574;DYER3:p79
+E766787d34d,N641441fe5a,V2cab411ed0,USA,engaged,dyer_naval_event,,DYER2:p624;DYER2:p612
+E77c5a1a7fc,Nba71816c9a,V74de997f39,USA,engaged,dyer_naval_event,,DYER2:p553
+E780556d62f,N6ff2a79bd5,V597c182bbe,USA,support,dyer_naval_event,,DYER2:p976
+E79dd6dd850,N4cc1a0e71a,V6efc48770d,USA,support,dyer_naval_event,,DYER2:p691;DYER2:p671
+E79dd6dd850,N4cc1a0e71a,Va60fc131ef,USA,support,dyer_naval_event,,DYER2:p691;DYER2:p671
+E79f85b4dea,Nf25e0cf10d,V6efc48770d,USA,support,dyer_naval_event,,DYER2:p619;DYER2:p603
+E7c15d581c1,N87d8d9f837,V3aaae3099c,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p758
+E7c15d581c1,N87d8d9f837,V451cd499c6,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p758
+E7c15d581c1,N87d8d9f837,V517abc4c28,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p758
+E7c15d581c1,N87d8d9f837,Vcda71e1337,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p758
+E7c15d581c1,N87d8d9f837,Vd1d0775a97,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p758
+E7c15d581c1,N87d8d9f837,Vf6ff87113d,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p758
+E7f11e2ad01,N54b7a92b94,V94e9c2a2d7,USA,engaged,dyer_naval_event,,DYER2:p1026
+E7f3a552d43,N07c770a0a8,V7a2659e4db,USA,support,dyer_naval_event,,DYER2:p397
+E802ad0eeb3,Nc656408a48,V16b8aea33b,USA,engaged,dyer_naval_event,,DYER2:p816;DYER2:p802;DYER2:p806
+E81405c70ce,Nc2eace3114,V31e0f4d1ff,USA,engaged,dyer_naval_event,,DYER2:p616;DYER2:p630;DYER3:p1478
+E81405c70ce,Nc2eace3114,V3561771f21,USA,engaged,dyer_naval_event,,DYER2:p616;DYER2:p630;DYER3:p1478
+E81405c70ce,Nc2eace3114,V6363a31f7a,USA,engaged,dyer_naval_event,,DYER2:p616;DYER2:p630;DYER3:p1478
+E81405c70ce,Nc2eace3114,V70974b9aae,USA,engaged,dyer_naval_event,,DYER2:p616;DYER2:p630;DYER3:p1478
+E81405c70ce,Nc2eace3114,V8adc45753c,USA,engaged,dyer_naval_event,,DYER2:p616;DYER2:p630;DYER3:p1478
+E81405c70ce,Nc2eace3114,Vc35530c277,USA,engaged,dyer_naval_event,,DYER2:p616;DYER2:p630;DYER3:p1478
+E81405c70ce,Nc2eace3114,Vefb0ad80e1,USA,engaged,dyer_naval_event,,DYER2:p616;DYER2:p630;DYER3:p1478
+E81405c70ce,Nc2eace3114,Vf83553f280,USA,engaged,dyer_naval_event,,DYER2:p616;DYER2:p630;DYER3:p1478
+E8180b9fe7b,Ncc8424b161,V1fe0539178,USA,support,OR_naval_event,OR NEV-0012,OR_S1V1:p365
+E8180b9fe7b,Ncc8424b161,V920bc8df1b,USA,support,OR_naval_event,OR NEV-0012,OR_S1V1:p365
+E8215d32a56,Nb53c70276e,V4fed79c9f3,USA,engaged,dyer_naval_event,,DYER2:p950
+E8215d32a56,Nb53c70276e,V5681d6fe66,USA,engaged,dyer_naval_event,,DYER2:p950
+E8215d32a56,Nb53c70276e,V98d8e77408,USA,engaged,dyer_naval_event,,DYER2:p950
+E8215d32a56,Nb53c70276e,Va838d90bf0,USA,engaged,dyer_naval_event,,DYER2:p950
+E8215d32a56,Nb53c70276e,Vb0bc40620b,USA,engaged,dyer_naval_event,,DYER2:p950
+E846e8715a0,Nf5db858f63,Vd3da74b6d9,USA,engaged,dyer_naval_event,,DYER2:p882;DYER2:p879
+E84c11276d9,Nd39673b27a,V87339df148,USA,support,OR_naval_event,OR NEV-0045,OR_S1V1:p256;OR_S1V1:p269
+E84c11276d9,Nd39673b27a,Vabc8a7b150,USA,support,OR_naval_event,OR NEV-0045,OR_S1V1:p256;OR_S1V1:p269
+E84c11276d9,Nd39673b27a,Vb7286be8c7,USA,support,OR_naval_event,OR NEV-0045,OR_S1V1:p256;OR_S1V1:p269
+E84c11276d9,Nd39673b27a,Vddf648c89c,USA,support,OR_naval_event,OR NEV-0045,OR_S1V1:p256;OR_S1V1:p269
+E84c11276d9,Nd39673b27a,Vf4aa9f514a,USA,support,OR_naval_event,OR NEV-0045,OR_S1V1:p256;OR_S1V1:p269
+E85adc654ea,Nd5e44c7209,V1fe0539178,USA,support,OR_naval_event,OR NEV-0062,OR_S1V1:p409;OR_S1V1:p422;OR_S1V1:p423;OR_S1V1:p428;OR_S1V1:p431;OR_S1V1:p499
+E85adc654ea,Nd5e44c7209,V2fada78662,USA,support,OR_naval_event,OR NEV-0062,OR_S1V1:p409;OR_S1V1:p422;OR_S1V1:p423;OR_S1V1:p428;OR_S1V1:p431;OR_S1V1:p499
+E85adc654ea,Nd5e44c7209,V74c18d46d5,USA,support,OR_naval_event,OR NEV-0062,OR_S1V1:p409;OR_S1V1:p422;OR_S1V1:p423;OR_S1V1:p428;OR_S1V1:p431;OR_S1V1:p499
+E85adc654ea,Nd5e44c7209,V9c53a18d6a,USA,support,OR_naval_event,OR NEV-0062,OR_S1V1:p409;OR_S1V1:p422;OR_S1V1:p423;OR_S1V1:p428;OR_S1V1:p431;OR_S1V1:p499
+E872d89cbc0,N4560437bac,Vebe9f42972,USA,captured,dyer_naval_event,,DYER2:p469
+E876e3a3bd2,N507ffcc27d,V22222e9b3d,USA,support,dyer_naval_event,,DYER2:p1012
+E876e3a3bd2,N507ffcc27d,V5cb4c9c742,USA,support,dyer_naval_event,,DYER2:p1012
+E876e3a3bd2,N507ffcc27d,V6fbd3975b3,USA,transport,dyer_naval_event,,DYER2:p1012
+E876e3a3bd2,N507ffcc27d,Va451a6306d,USA,support,dyer_naval_event,,DYER2:p1012
+E876e3a3bd2,N507ffcc27d,Vb53b73006d,USA,support,dyer_naval_event,,DYER2:p1012
+E876e3a3bd2,N507ffcc27d,Vef8a34ab1d,USA,support,dyer_naval_event,,DYER2:p1012
+E8783ad855b,Nbc13cda751,V19a4107ed1,USA,support,dyer_naval_event,,DYER2:p631
+E8783ad855b,Nef08d27f89,V6efc48770d,USA,engaged,dyer_naval_event,,DYER2:p631
+E8783ad855b,Nef08d27f89,V7a2659e4db,USA,engaged,dyer_naval_event,,DYER2:p631
+E8783ad855b,Nef08d27f89,Vc3eb5b993b,USA,engaged,dyer_naval_event,,DYER2:p631
+E87a49b4acf,Nfc6013e118,V7deae81ccb,CSA,captured,dyer_naval_event,,DYER2:p585;DYER2:p587;DYER3:p315
+E87de805ce2,N2424bafb09,V31e0f4d1ff,USA,engaged,dyer_naval_event,,DYER2:p817;DYER2:p785
+E87de805ce2,N2424bafb09,Vb9b9ca8660,USA,engaged,dyer_naval_event,,DYER2:p817;DYER2:p785
+E8820cb8e19,N786c092903,V2f1be77e9c,USA,engaged,dyer_naval_event,,DYER2:p572
+E8820cb8e19,N786c092903,V6ac43128d1,USA,engaged,dyer_naval_event,,DYER2:p572
+E8820cb8e19,N786c092903,Va9cdc0b5f6,USA,transport,dyer_naval_event,,DYER2:p572
+E8b2d37a247,Ncac0fa775e,V87339df148,USA,engaged,dyer_naval_event,,DYER2:p941
+E8b2d37a247,Ncac0fa775e,Vb9b285c0dd,USA,engaged,dyer_naval_event,,DYER2:p941
+E8bfc8c37b2,Nae7362f297,V0223a3b9de,CSA,engaged,dyer_naval_event,,DYER2:p40;DYER2:p945;DYER2:p950;DYER3:p1053;DYER3:p1155;DYER3:p1166;DYER3:p1259;DYER3:p1886;DYER3:p1988;DYER3:p374;DYER3:p65;DYER3:p747
+E8bfc8c37b2,Nae7362f297,V14666f6392,USA,engaged,dyer_naval_event,,DYER2:p40;DYER2:p945;DYER2:p950;DYER3:p1053;DYER3:p1155;DYER3:p1166;DYER3:p1259;DYER3:p1886;DYER3:p1988;DYER3:p374;DYER3:p65;DYER3:p747
+E8bfc8c37b2,Nae7362f297,V4f8f1df680,USA,engaged,dyer_naval_event,,DYER2:p40;DYER2:p945;DYER2:p950;DYER3:p1053;DYER3:p1155;DYER3:p1166;DYER3:p1259;DYER3:p1886;DYER3:p1988;DYER3:p374;DYER3:p65;DYER3:p747
+E8bfc8c37b2,Nae7362f297,V5f0fbcecd1,USA,engaged,dyer_naval_event,,DYER2:p40;DYER2:p945;DYER2:p950;DYER3:p1053;DYER3:p1155;DYER3:p1166;DYER3:p1259;DYER3:p1886;DYER3:p1988;DYER3:p374;DYER3:p65;DYER3:p747
+E8bfc8c37b2,Nae7362f297,V98d8e77408,USA,engaged,dyer_naval_event,,DYER2:p40;DYER2:p945;DYER2:p950;DYER3:p1053;DYER3:p1155;DYER3:p1166;DYER3:p1259;DYER3:p1886;DYER3:p1988;DYER3:p374;DYER3:p65;DYER3:p747
+E8cfd4d7c9b,Nc0546e5a6c,V1ebed7712c,USA,support,OR_naval_event,OR NEV-0098,OR_S1V1:p453;OR_S1V1:p454;OR_S1V1:p455;OR_S1V1:p456;OR_S1V1:p457
+E8cfd4d7c9b,Nc0546e5a6c,V35f6c466b9,USA,support,OR_naval_event,OR NEV-0098,OR_S1V1:p453;OR_S1V1:p454;OR_S1V1:p455;OR_S1V1:p456;OR_S1V1:p457
+E8cfd4d7c9b,Nc0546e5a6c,V74c18d46d5,USA,support,OR_naval_event,OR NEV-0098,OR_S1V1:p453;OR_S1V1:p454;OR_S1V1:p455;OR_S1V1:p456;OR_S1V1:p457
+E8cfd4d7c9b,Nc0546e5a6c,V9762ca3e33,USA,support,OR_naval_event,OR NEV-0098,OR_S1V1:p453;OR_S1V1:p454;OR_S1V1:p455;OR_S1V1:p456;OR_S1V1:p457
+E8cfd4d7c9b,Nc0546e5a6c,V9c53a18d6a,USA,support,OR_naval_event,OR NEV-0098,OR_S1V1:p453;OR_S1V1:p454;OR_S1V1:p455;OR_S1V1:p456;OR_S1V1:p457
+E8cfd4d7c9b,Nc0546e5a6c,Vddf648c89c,USA,support,OR_naval_event,OR NEV-0098,OR_S1V1:p453;OR_S1V1:p454;OR_S1V1:p455;OR_S1V1:p456;OR_S1V1:p457
+E8cfd4d7c9b,Nc0546e5a6c,Vebe9f42972,USA,support,OR_naval_event,OR NEV-0098,OR_S1V1:p453;OR_S1V1:p454;OR_S1V1:p455;OR_S1V1:p456;OR_S1V1:p457
+E9085eb6988,N2d4ae42cf8,V5c0e33952e,STATE-SC,transport,OR_naval_event,OR NEV-0068,OR_S1V1:p30;OR_S1V1:p34;OR_S1V1:p36;OR_S1V1:p77;OR_S1V1:p346
+E9085eb6988,N2d4ae42cf8,Va193493a2a,OTHER,transport,OR_naval_event,OR NEV-0068,OR_S1V1:p30;OR_S1V1:p34;OR_S1V1:p36;OR_S1V1:p77;OR_S1V1:p346
+E9085eb6988,N2d4ae42cf8,Vf4aa9f514a,USA,transport,OR_naval_event,OR NEV-0068,OR_S1V1:p30;OR_S1V1:p34;OR_S1V1:p36;OR_S1V1:p77;OR_S1V1:p346
+E9085eb6988,Nc644396f1c,V258da87aa3,OTHER,transport,OR_naval_event,OR NEV-0065,OR_S1V1:p71
+E9590fc942d,N29d5042e5d,V1326dcd88c,STATE-SC,engaged,OR_naval_event,OR NEV-0010,OR_S1V1:p14;OR_S1V1:p159;OR_S1V1:p160;OR_S1V1:p175;OR_S1V1:p190
+E9590fc942d,N29d5042e5d,Vc428016c07,USA,engaged,OR_naval_event,OR NEV-0010,OR_S1V1:p14;OR_S1V1:p159;OR_S1V1:p160;OR_S1V1:p175;OR_S1V1:p190
+E9590fc942d,N29d5042e5d,Ve6a052e476,STATE-SC,engaged,OR_naval_event,OR NEV-0010,OR_S1V1:p14;OR_S1V1:p159;OR_S1V1:p160;OR_S1V1:p175;OR_S1V1:p190
+E95c39b119d,N987bd2b469,V31e0f4d1ff,USA,engaged,dyer_naval_event,,DYER2:p392;DYER2:p386;DYER2:p389
+E95c39b119d,N987bd2b469,V74c18d46d5,USA,engaged,dyer_naval_event,,DYER2:p392;DYER2:p386;DYER2:p389
+E95c39b119d,N987bd2b469,Va60fc131ef,USA,engaged,dyer_naval_event,,DYER2:p392;DYER2:p386;DYER2:p389
+E95c39b119d,N987bd2b469,Vb4ff241d74,USA,engaged,dyer_naval_event,,DYER2:p392;DYER2:p386;DYER2:p389
+E96e0da5bb9,Ne93e82d979,V3de7366ebd,USA,engaged,dyer_naval_event,,DYER2:p616;DYER2:p629
+E97e22923aa,N19b9e37769,V24be99e316,USA,engaged,dyer_naval_event,,DYER2:p361
+E97e22923aa,N19b9e37769,V40e9e22c7d,USA,engaged,dyer_naval_event,,DYER2:p361
+E97e22923aa,N19b9e37769,V43fe082794,USA,engaged,dyer_naval_event,,DYER2:p361
+E97e22923aa,N19b9e37769,V47cbe944ef,USA,engaged,dyer_naval_event,,DYER2:p361
+E97e22923aa,N19b9e37769,V53354166bc,USA,engaged,dyer_naval_event,,DYER2:p361
+E97e22923aa,N19b9e37769,V5681d6fe66,USA,engaged,dyer_naval_event,,DYER2:p361
+E97e22923aa,N19b9e37769,V71cded2d0c,USA,engaged,dyer_naval_event,,DYER2:p361
+E97e22923aa,N19b9e37769,V9c53a18d6a,USA,engaged,dyer_naval_event,,DYER2:p361
+E97e22923aa,N19b9e37769,Va1e6f8ef2f,USA,engaged,dyer_naval_event,,DYER2:p361
+E97e22923aa,N19b9e37769,Va70455fe7c,USA,engaged,dyer_naval_event,,DYER2:p361
+E97e22923aa,N19b9e37769,Vb0bc40620b,USA,engaged,dyer_naval_event,,DYER2:p361
+E97e22923aa,N19b9e37769,Vbbc29936fc,USA,engaged,dyer_naval_event,,DYER2:p361
+E97e22923aa,N19b9e37769,Vd1e37acef6,USA,engaged,dyer_naval_event,,DYER2:p361
+E97e22923aa,N19b9e37769,Ve294d88753,USA,engaged,dyer_naval_event,,DYER2:p361
+E9a4c4c0d63,N28c095af35,V394375a1aa,USA,support,dyer_naval_event,,DYER2:p986
+E9b72145382,N15d7968961,Vaaca784cad,USA,captured,dyer_naval_event,,DYER2:p1112
+Ea1c69b8a40,Nb9fb9fb2e1,V4be8716408,USA,support,OR_naval_event,OR NEV-0095,OR_S1V1:p448;OR_S1V1:p449;OR_S1V1:p466
+Ea1c69b8a40,Nb9fb9fb2e1,Ve59993c4e9,USA,support,OR_naval_event,OR NEV-0095,OR_S1V1:p448;OR_S1V1:p449;OR_S1V1:p466
+Ea26bf9bb9d,N0ef2c916b7,V56752b9b35,USA,engaged,dyer_naval_event,,DYER2:p979
+Ea26bf9bb9d,N0ef2c916b7,Vc7146e9518,USA,engaged,dyer_naval_event,,DYER2:p979
+Ea26bf9bb9d,N0ef2c916b7,Ve5499d21fd,USA,engaged,dyer_naval_event,,DYER2:p979
+Ea59655c517,N93d0fe3211,V22222e9b3d,USA,support,dyer_naval_event,,DYER2:p1008
+Ea59655c517,N93d0fe3211,Vc2ed94bcbc,USA,support,dyer_naval_event,,DYER2:p1008
+Ea59655c517,N93d0fe3211,Vcdf14bc631,USA,support,dyer_naval_event,,DYER2:p1008
+Ea59655c517,N93d0fe3211,Ve6f4a01e79,USA,support,dyer_naval_event,,DYER2:p1008
+Ea91943837a,Nf2be6a5376,V2fb05d4187,USA,transport,dyer_naval_event,,DYER2:p997
+Eab63a55fc8,N7466bab3e5,V5ea36c7ce2,USA,engaged,dyer_naval_event,,DYER2:p574;DYER2:p550
+Eab63a55fc8,N7466bab3e5,V8a4d04af33,USA,engaged,dyer_naval_event,,DYER2:p574;DYER2:p550
+Eab63a55fc8,N7466bab3e5,V92a36bbd48,USA,engaged,dyer_naval_event,,DYER2:p574;DYER2:p550
+Eabba4e922c,Ndfe8bd3182,V2cab411ed0,USA,engaged,dyer_naval_event,,DYER2:p555
+Eac66282a0a,Nc26b0c4c49,V27428a7be3,USA,engaged,dyer_naval_event,,DYER2:p554
+Eac66282a0a,Nc26b0c4c49,V627d12ccb4,USA,engaged,dyer_naval_event,,DYER2:p554
+Eac66282a0a,Nc26b0c4c49,Va6b4f1d6b5,USA,engaged,dyer_naval_event,,DYER2:p554
+Eac66282a0a,Nc26b0c4c49,Vaffc58f107,USA,engaged,dyer_naval_event,,DYER2:p554
+Eac66282a0a,Nc26b0c4c49,Vefd1584840,USA,engaged,dyer_naval_event,,DYER2:p554
+Eace01b3379,N5d34a2403f,V16825a9fb8,OTHER,support,OR_naval_event,OR NEV-0082,OR_S1V1:p609;OR_S1V1:p611
+Eace01b3379,N5d34a2403f,V9e4c02ce4d,USA,support,OR_naval_event,OR NEV-0082,OR_S1V1:p609;OR_S1V1:p611
+Eace01b3379,N5d34a2403f,Vc0c554f025,USA,support,OR_naval_event,OR NEV-0082,OR_S1V1:p609;OR_S1V1:p611
+Eace01b3379,N5d34a2403f,Vedb8158331,USA,support,OR_naval_event,OR NEV-0082,OR_S1V1:p609;OR_S1V1:p611
+Eace01b3379,N8415e875b0,V5c8076c8b6,USA,transport,OR_naval_event,OR NEV-0088,OR_S1V1:p612
+Eace01b3379,Nf5c43daf01,Vd3c11e1276,STATE-TX,transport,OR_naval_event,OR NEV-0085,OR_S1V1:p685
+Eae012a4bd1,N28208625c6,V10de0b80f6,USA,engaged,dyer_naval_event,,DYER2:p400
+Eae012a4bd1,N28208625c6,V333f9c3034,USA,engaged,dyer_naval_event,,DYER2:p400
+Eae012a4bd1,N28208625c6,Va60fc131ef,USA,engaged,dyer_naval_event,,DYER2:p400
+Eaf53746f73,N9bfb422ece,Vc3ae74009a,USA,destroyed,dyer_naval_event,,DYER2:p306;DYER2:p39
+Eafd79ad222,Nfaf964998d,Vfc5023b08c,OTHER,captured,OR_naval_event,OR NEV-0043,OR_S1V1:p361;OR_S1V1:p491
+Eb071685c05,N951b02ceb6,V9909ccaede,USA,support,OR_naval_event,OR NEV-0048,OR_S1V1:p273;OR_S1V1:p275
+Eb071685c05,N951b02ceb6,Vaa340ce9b8,STATE-SC,support,OR_naval_event,OR NEV-0048,OR_S1V1:p273;OR_S1V1:p275
+Eb1d51dff55,Nc77703fbf3,V06ec37f134,USA,engaged,dyer_naval_event,,DYER2:p945
+Eb1d51dff55,Nc77703fbf3,V52080cdedf,USA,engaged,dyer_naval_event,,DYER2:p945
+Eb32d298474,Nb3aba76289,V957c64a477,STATE-SC,engaged,OR_naval_event,OR NEV-0029,OR_S1V1:p198;OR_S1V1:p200
+Eb32d298474,Nb3aba76289,Ve6a052e476,STATE-SC,engaged,OR_naval_event,OR NEV-0029,OR_S1V1:p198;OR_S1V1:p200
+Eb3d413b58e,N834e02c5f1,V42094ac251,USA,engaged,dyer_naval_event,,DYER2:p281;DYER2:p39;DYER2:p880;DYER2:p881
+Eb4c44ad12f,N2139cdc3e1,V9c53a18d6a,USA,support,OR_naval_event,OR NEV-0009,OR_S1V1:p159;OR_S1V1:p162
+Eb53215b8c4,Na97d05edb6,Va381decafd,USA,support,OR_naval_event,OR NEV-0030,OR_S1V1:p203;OR_S1V1:p207;OR_S1V1:p225
+Eb57ab08198,N8031450848,V4231d94ec1,USA,engaged,dyer_naval_event,,DYER3:p1611
+Eb65b1ec8b6,N8558c630e0,V06ec37f134,USA,support,dyer_naval_event,,DYER2:p963
+Ebb227a033f,N73bc7b72cb,V6ba775cebd,USA,engaged,dyer_naval_event,,DYER2:p980
+Ebc19f2b07b,Ne6dae891d8,V2433840df7,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebc19f2b07b,Ne6dae891d8,V27ac285f4e,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebc19f2b07b,Ne6dae891d8,V37982afe0f,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebc19f2b07b,Ne6dae891d8,V3aaae3099c,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebc19f2b07b,Ne6dae891d8,V76b36a2e3d,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebc19f2b07b,Ne6dae891d8,V96a9fc832b,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebc19f2b07b,Ne6dae891d8,Va1d454b4b2,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebc19f2b07b,Ne6dae891d8,Va40f6c48cb,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebc19f2b07b,Ne6dae891d8,Va5b962df00,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebc19f2b07b,Ne6dae891d8,Vc9ad61dc02,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebc19f2b07b,Ne6dae891d8,Vceadec01c6,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebc19f2b07b,Ne6dae891d8,Vcf7e105bd0,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebc19f2b07b,Ne6dae891d8,Ve251f8839b,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebc19f2b07b,Ne6dae891d8,Ve684a864a0,USA,engaged,dyer_naval_event,,DYER2:p768;DYER2:p760
+Ebcb4c519f3,Nfdbd704c0e,Va60fc131ef,USA,support,dyer_naval_event,,DYER2:p691;DYER2:p659;DYER2:p671
+Ebd1d0e4f22,N1609d7431b,V6efc48770d,USA,engaged,dyer_naval_event,,DYER2:p814;DYER2:p802
+Ebd1d0e4f22,N1609d7431b,Va60fc131ef,USA,engaged,dyer_naval_event,,DYER2:p814;DYER2:p802
+Ebd7c6b214e,N06da118281,V2ad94c35c4,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,V3ae9aecdc3,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,V40e9e22c7d,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,V4f8f1df680,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,V5945c9ee5e,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,V7273a94e1e,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,V7e981cf2b7,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,V87339df148,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,V87f80fcfb4,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,Va40f6c48cb,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,Va5259d8d72,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,Vb7286be8c7,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,Vc0d5f43ab4,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,Vc44124b6e0,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,Vc76048bcc8,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,Vd02b73b18b,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebd7c6b214e,N06da118281,Vf6ff87113d,USA,engaged,dyer_naval_event,,DYER2:p765;DYER2:p766;DYER2:p760;DYER2:p763
+Ebeaa5c1564,Nc206213be0,V31e0f4d1ff,USA,engaged,dyer_naval_event,,DYER2:p630
+Ebeaa5c1564,Nc206213be0,V6363a31f7a,USA,engaged,dyer_naval_event,,DYER2:p630
+Ebeaa5c1564,Nc206213be0,V70974b9aae,USA,engaged,dyer_naval_event,,DYER2:p630
+Ebeaa5c1564,Nc206213be0,V8adc45753c,USA,engaged,dyer_naval_event,,DYER2:p630
+Ebeaa5c1564,Nc206213be0,Vc35530c277,USA,engaged,dyer_naval_event,,DYER2:p630
+Ebeaa5c1564,Nc206213be0,Vefb0ad80e1,USA,engaged,dyer_naval_event,,DYER2:p630
+Ec046e7f250,Nc3d71661ee,Vbc83d0948a,USA,engaged,dyer_naval_event,,DYER2:p653
+Ec046e7f250,Nc3d71661ee,Vdb241c42e3,USA,engaged,dyer_naval_event,,DYER2:p653
+Ec3f6528b6d,Nf97d9520af,Va1d421aa91,CSA,destroyed,dyer_naval_event,,DYER2:p14;DYER2:p430;DYER2:p432
+Ec3f6528b6d,Nf97d9520af,Vbf10692083,USA,support,dyer_naval_event,,DYER2:p14;DYER2:p430;DYER2:p432
+Ec413c02d0b,N4f6d28a376,V2cab411ed0,USA,engaged,dyer_naval_event,,DYER2:p616;DYER2:p617;DYER2:p628
+Ec468ce46a5,N3ede3363de,V7a2659e4db,USA,support,dyer_naval_event,,DYER2:p398
+Ec468ce46a5,N3ede3363de,V8a4d04af33,USA,support,dyer_naval_event,,DYER2:p398
+Ec47b6ead6c,Nba5dd0bf78,V12d23e0f8d,USA,support,dyer_naval_event,,DYER2:p649
+Ec47b6ead6c,Nba5dd0bf78,V17d9fbdecd,USA,support,dyer_naval_event,,DYER2:p649
+Ec4c444e4a2,N0a7b3fd3d4,V6fbd3975b3,USA,transport,dyer_naval_event,,DYER2:p571
+Ec4dd7db178,N98985c0690,V5ddbcdf0cd,OTHER,captured,OR_naval_event,OR NEV-0101,OR_S1V1:p380
+Ec4dd7db178,N98985c0690,Vd3ee02e085,OTHER,captured,OR_naval_event,OR NEV-0101,OR_S1V1:p380
+Ec51f582cfd,Naba449be19,V3de7366ebd,USA,engaged,dyer_naval_event,,DYER2:p561
+Ec8b5082ef9,Na4d8d3f218,V6efc48770d,USA,support,dyer_naval_event,,DYER2:p816;DYER2:p806
+Ec9b5282820,N32e2941806,V3de7366ebd,USA,engaged,dyer_naval_event,,DYER2:p634
+Ecd049ad64e,N0ad52ff39a,Vaeec2eb4be,USA,engaged,dyer_naval_event,,DYER2:p554;DYER2:p548
+Ecf4a576d7f,Ndc8495a3fa,V0ef03421b8,STATE-SC,support,OR_naval_event,OR NEV-0003,OR_S1V1:p127;OR_S1V1:p128
+Ecf4a576d7f,Ndc8495a3fa,Ve6a052e476,STATE-SC,support,OR_naval_event,OR NEV-0003,OR_S1V1:p127;OR_S1V1:p128
+Ed04d8d8c89,Nc839f266fb,V181f5c09d0,USA,engaged,dyer_naval_event,,DYER2:p270;DYER2:p734;DYER2:p747
+Ed04d8d8c89,Nc839f266fb,V1f985354b7,USA,engaged,dyer_naval_event,,DYER2:p270;DYER2:p734;DYER2:p747
+Ed04d8d8c89,Nc839f266fb,V29423f283c,USA,engaged,dyer_naval_event,,DYER2:p270;DYER2:p734;DYER2:p747
+Ed04d8d8c89,Nc839f266fb,V2de5d16cdd,USA,engaged,dyer_naval_event,,DYER2:p270;DYER2:p734;DYER2:p747
+Ed04d8d8c89,Nc839f266fb,V36893fd719,USA,engaged,dyer_naval_event,,DYER2:p270;DYER2:p734;DYER2:p747
+Ed04d8d8c89,Nc839f266fb,V6c73e39671,USA,engaged,dyer_naval_event,,DYER2:p270;DYER2:p734;DYER2:p747
+Ed04d8d8c89,Nc839f266fb,V745e839f1a,USA,engaged,dyer_naval_event,,DYER2:p270;DYER2:p734;DYER2:p747
+Ed04d8d8c89,Nc839f266fb,V8d06ef31a5,USA,engaged,dyer_naval_event,,DYER2:p270;DYER2:p734;DYER2:p747
+Ed04d8d8c89,Nc839f266fb,Vf09fbfc98c,CSA,engaged,dyer_naval_event,,DYER2:p270;DYER2:p734;DYER2:p747
+Ed0fb1172f3,N705c9f9bef,V308568ae74,OTHER,captured,dyer_naval_event,,DYER3:p116
+Ed0fb1172f3,N705c9f9bef,V9155f10370,OTHER,captured,dyer_naval_event,,DYER3:p116
+Ed100581c63,N37785179e6,V2fbe8e0e9a,STATE-SC,support,OR_naval_event,OR NEV-0026,OR_S1V1:p186
+Ed100581c63,N37785179e6,Ve6a052e476,STATE-SC,support,OR_naval_event,OR NEV-0026,OR_S1V1:p186
+Ed376dca816,N85bee86450,V2ad94c35c4,USA,support,dyer_naval_event,,DYER2:p452
+Ed376dca816,N85bee86450,V30d902e376,USA,support,dyer_naval_event,,DYER2:p452
+Ed376dca816,N85bee86450,V31c1098119,USA,support,dyer_naval_event,,DYER2:p452
+Ed376dca816,N85bee86450,V3ae9aecdc3,USA,support,dyer_naval_event,,DYER2:p452
+Ed376dca816,N85bee86450,V7273a94e1e,USA,support,dyer_naval_event,,DYER2:p452
+Ed376dca816,N85bee86450,Vc44124b6e0,USA,support,dyer_naval_event,,DYER2:p452
+Ed376dca816,N85bee86450,Vce787472b9,USA,support,dyer_naval_event,,DYER2:p452
+Ed49da9b55a,N7125cc6bfc,V1ebed7712c,USA,support,OR_naval_event,OR NEV-0046,OR_S1V1:p669;OR_S1V1:p676
+Ed49da9b55a,N7125cc6bfc,V905dd7f0b1,USA,transport,OR_naval_event,OR NEV-0046,OR_S1V1:p669;OR_S1V1:p676
+Ed49da9b55a,N7125cc6bfc,V9e4c02ce4d,USA,transport,OR_naval_event,OR NEV-0046,OR_S1V1:p669;OR_S1V1:p676
+Ed49da9b55a,N7125cc6bfc,Vc428016c07,USA,transport,OR_naval_event,OR NEV-0046,OR_S1V1:p669;OR_S1V1:p676
+Ed49da9b55a,N7125cc6bfc,Vdecc1593b8,USA,transport,OR_naval_event,OR NEV-0046,OR_S1V1:p669;OR_S1V1:p676
+Ed49da9b55a,N7125cc6bfc,Ve59993c4e9,USA,support,OR_naval_event,OR NEV-0046,OR_S1V1:p669;OR_S1V1:p676
+Ed49da9b55a,Nb11f96edc6,Vf8713c6108,USA,transport,OR_naval_event,OR NEV-0047,OR_S1V1:p597
+Ed57ec1ce1e,N679a0c6ad6,Vdae3013de6,USA,engaged,dyer_naval_event,,DYER2:p882;DYER2:p880
+Ed57ec1ce1e,N679a0c6ad6,Ve9c35e2f2f,USA,engaged,dyer_naval_event,,DYER2:p882;DYER2:p880
+Ed59c9a359c,N73baf2c63f,V5c8076c8b6,USA,captured,OR_naval_event,OR NEV-0083,OR_S1V1:p613
+Ed622093010,N48e75a9d37,V189d80fa8e,USA,engaged,dyer_naval_event,,DYER2:p531
+Ed622093010,N48e75a9d37,Ve056fdcffe,USA,engaged,dyer_naval_event,,DYER2:p531
+Ed8b890baba,N12b0310cee,Ve6a052e476,STATE-SC,transport,OR_naval_event,OR NEV-0041,OR_S1V1:p235;OR_S1V1:p239
+Edcad221666,N6b524e2c78,V7e144e533d,USA,transport,OR_naval_event,OR NEV-0103,OR_S1V1:p577
+Edf21c7eeb2,N1501ce3b18,V2e4096d01d,OTHER,engaged,OR_naval_event,OR NEV-0049,OR_S1V1:p5;OR_S1V1:p266;OR_S1V1:p267;OR_S1V1:p268
+Edf21c7eeb2,N1501ce3b18,Vaa340ce9b8,STATE-SC,engaged,OR_naval_event,OR NEV-0049,OR_S1V1:p5;OR_S1V1:p266;OR_S1V1:p267;OR_S1V1:p268
+Ee483f063bc,Ne880e3e783,V6efc48770d,USA,support,dyer_naval_event,,DYER2:p816;DYER2:p776;DYER2:p795;DYER2:p802
+Ee483f063bc,Ne880e3e783,Va60fc131ef,USA,support,dyer_naval_event,,DYER2:p816;DYER2:p776;DYER2:p795;DYER2:p802
+Ee7bdf97656,N3b133b2411,V3de7366ebd,USA,engaged,dyer_naval_event,,DYER2:p561;DYER2:p550
+Eeabfa50c17,N3f967708b6,V2cab411ed0,USA,support,dyer_naval_event,,DYER2:p627
+Eeabfa50c17,N3f967708b6,V2f1be77e9c,USA,support,dyer_naval_event,,DYER2:p627
+Eeabfa50c17,N3f967708b6,V6a5c58421e,USA,support,dyer_naval_event,,DYER2:p627
+Eeabfa50c17,N3f967708b6,Vddb710167e,USA,support,dyer_naval_event,,DYER2:p627
+Eeabfa50c17,N3f967708b6,Vf83553f280,USA,support,dyer_naval_event,,DYER2:p627
+Eeb493e447b,Nc82bc006a7,V22222e9b3d,USA,support,dyer_naval_event,,DYER2:p1008
+Eeb493e447b,Nc82bc006a7,Vb53b73006d,USA,support,dyer_naval_event,,DYER2:p1008
+Eeb493e447b,Nc82bc006a7,Vc2ed94bcbc,USA,support,dyer_naval_event,,DYER2:p1008
+Eeb493e447b,Nc82bc006a7,Vcdf14bc631,USA,support,dyer_naval_event,,DYER2:p1008
+Eeb493e447b,Nc82bc006a7,Vef8a34ab1d,USA,support,dyer_naval_event,,DYER2:p1008
+Eec3c1bf265,N105fa7886d,V526558ae0b,USA,transport,dyer_naval_event,,DYER2:p20;DYER2:p550;DYER2:p575;DYER3:p2033
+Eef18852a1d,N96b06cbce2,V16b8aea33b,USA,engaged,dyer_naval_event,,DYER2:p814;DYER2:p785
+Eefeec25407,N49afbfb78e,V9494119c5d,USA,engaged,dyer_naval_event,,DYER2:p1044
+Ef107d1a438,N087d5c270a,Ve59993c4e9,USA,support,OR_naval_event,OR NEV-0067,OR_S1V1:p428
+Ef107d1a438,N1ce4d83531,V1fe0539178,USA,support,OR_naval_event,OR NEV-0073,OR_S1V1:p428;OR_S1V1:p431;OR_S1V1:p432;OR_S1V1:p502
+Ef107d1a438,N1ce4d83531,V2fada78662,USA,support,OR_naval_event,OR NEV-0073,OR_S1V1:p428;OR_S1V1:p431;OR_S1V1:p432;OR_S1V1:p502
+Ef107d1a438,N1ce4d83531,V74c18d46d5,USA,support,OR_naval_event,OR NEV-0073,OR_S1V1:p428;OR_S1V1:p431;OR_S1V1:p432;OR_S1V1:p502
+Ef107d1a438,N1ce4d83531,V9c53a18d6a,USA,support,OR_naval_event,OR NEV-0073,OR_S1V1:p428;OR_S1V1:p431;OR_S1V1:p432;OR_S1V1:p502
+Ef107d1a438,N1ce4d83531,Vddf648c89c,USA,support,OR_naval_event,OR NEV-0073,OR_S1V1:p428;OR_S1V1:p431;OR_S1V1:p432;OR_S1V1:p502
+Ef107d1a438,N1ce4d83531,Vf465d35f5d,USA,support,OR_naval_event,OR NEV-0073,OR_S1V1:p428;OR_S1V1:p431;OR_S1V1:p432;OR_S1V1:p502
+Ef107d1a438,Nd36e0ce6f6,V636c248673,USA,transport,OR_naval_event,OR NEV-0052,OR_S1V1:p405;OR_S1V1:p406;OR_S1V1:p410
+Ef21e3c45e5,Neb83c212e1,Vb4ff241d74,USA,engaged,dyer_naval_event,,DYER2:p517
+Ef2ad91b1a9,N5f9a825dc3,V7a2659e4db,USA,engaged,dyer_naval_event,,DYER2:p629
+Ef2ad91b1a9,N5f9a825dc3,V8a4d04af33,USA,engaged,dyer_naval_event,,DYER2:p629
+Ef2fcd0d93a,N86e153d2fd,V746aee96ff,USA,engaged,dyer_naval_event,,DYER2:p740
+Efe1c33dee0,N05a27dce37,Va6b4f1d6b5,USA,engaged,dyer_naval_event,,DYER2:p556;DYER2:p548
+Efeaddc65a9,Nb3a312d9ed,V47cbe944ef,USA,engaged,dyer_naval_event,,DYER2:p605;DYER2:p629
+Efeaddc65a9,Nb3a312d9ed,V53354166bc,USA,engaged,dyer_naval_event,,DYER2:p605;DYER2:p629
+Eff00950745,N66c6dfecff,V7273a94e1e,USA,engaged,dyer_naval_event,,DYER2:p453;DYER2:p443

@@ -1,0 +1,8 @@
+check,result,detail
+V6,WARN,68 day-precise commanding overlaps >1 day; 51 of them over 7d sent to conflicts; rest are 2-7 day handover overlaps
+V7,WARN,"4418 inside, 195 outside (queued), 4673 not checkable (undated or node has no validity)"
+FK node,PASS,0 assignments with unknown node_id
+FK person,PASS,0 assignments with unknown person_id
+assign_id unique,PASS,9286 ids
+dedupe,INFO,"10475 source rows (863 unresolved, queued) -> 9286 assignments; 1065 duplicated pairs before, 892 pairs still multi-tenure (non-touching intervals or rank change)"
+surname-only merges,PASS,0 merges applied

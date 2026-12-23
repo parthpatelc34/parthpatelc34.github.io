@@ -1,0 +1,12 @@
+check,result,detail
+V14 opposing_ref resolved or explicitly raw,PASS,"1058 refs: {'raw': 528, 'resolved': 524, 'ambiguous': 6}; bad=0"
+V1 org_edge acyclic,PASS,"235 edges, cycles=0"
+V2 child echelon below parent,FAIL,violations=2 (queued in csa_conflicts)
+V3 edge inside node validity,PASS,violations=0
+V6 one commanding assignment at a time (>7d overlap),FAIL,"overlaps=3 (flagged, queued)"
+V7 tenure inside node validity +-1 month,PASS,outside=0 (OR node validity = first/last seen in vol. 1; informational)
+person refs exist,PASS,opposing_ref + assignments
+node refs exist,PASS,participation + assignments
+event refs exist,PASS,participation
+OR CSA OOB loaded,PASS,"247 OR nodes, 235 OR edges"
+no USA side in output nodes,PASS,

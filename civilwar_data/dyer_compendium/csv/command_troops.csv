@@ -1,11 +1,11 @@
 command_id,unit_id,unit_raw,date_in,date_out,to_outcome,detachment,sources,chunk
-C91d72331a6,Uf5ebc9f35c,4-Co. Mass. S.S.,,,,,DYER1:p693,DYER1_019
+C91d72331a6,Ufe0363706b,4-Co. Mass. S.S.,,,,,DYER1:p693,DYER1_019
 Cd81b7fe797,Ucc0421d473,6th Penna. Infy,1861-06,1861-07,no_change_to_muster_out,,DYER1:p673,DYER1_019
 Cd81b7fe797,U9819ebcea2,17th Penna. Infy,1861-06,1861-07,no_change_to_muster_out,,DYER1:p673,DYER1_019
 Cd81b7fe797,Ub3f767a41c,21st Penna. Infy,1861-06,1861-07,no_change_to_muster_out,,DYER1:p673,DYER1_019
 Cd81b7fe797,Ud126d21225,23d Penna. Infy,1861-06,1861-07,no_change_to_muster_out,,DYER1:p673,DYER1_019
 Cd81b7fe797,Uad2e8f44f8,2d U.S. Cav,1861-06,1861-07,transfer,,DYER1:p673,DYER1_019
-Cd81b7fe797,U28335907d6,1st R. I. Batty. Arty,1861-06,1861-07,transfer,,DYER1:p673,DYER1_019
+Cd81b7fe797,U032dc96f79,1st R. I. Batty. Arty,1861-06,1861-07,transfer,,DYER1:p673,DYER1_019
 C8361d08b9b,Uffeb9f8aac,7th Penna. Infy,1861-06,1861-07,no_change_to_muster_out,,DYER1:p673,DYER1_019
 C8361d08b9b,Uf77a87f201,8th Penna. Infy,1861-06,1861-07,no_change_to_muster_out,,DYER1:p673,DYER1_019
 C8361d08b9b,U55473470aa,10th Penna. Infy,1861-06,1861-07,no_change_to_muster_out,,DYER1:p673,DYER1_019
@@ -71,7 +71,7 @@ C98f63df496,U16d20854f3,2d New Hanmpshire Infy.,1861-06,1861-08,transfer,,DYER1:
 C98f63df496,Ud025df2afd,1st Rhode Island Infy.,1861-06,1861-08,no_change_to_muster_out,,DYER1:p677,DYER1_019
 C98f63df496,U15f60029d3,2d Rhode Island Infy,1861-06,1861-08,transfer,,DYER1:p677,DYER1_019
 C98f63df496,Ufa5ea9ba39,71st N.Y. S. M. Infy,1861-06,1861-08,no_change_to_muster_out,,DYER1:p677,DYER1_019
-C98f63df496,Ud0e8f1ebd3,Batty. Arty. with 2d R.I.,1861-06,1861-08,transfer,,DYER1:p677,DYER1_019
+C98f63df496,Uba92fb0b21,Batty. Arty. with 2d R.I.,1861-06,1861-08,transfer,,DYER1:p677,DYER1_019
 C98f63df496,Ufa5ea9ba39,2-Howitzers with 71 N.Y.,1861-06,1861-08,no_change_to_muster_out,2 Howitzers,DYER1:p677,DYER1_019
 Cf6750dacaa,U2b1ce125b2,5th Massachusetts Infy.,1861-06,1861-08,no_change_to_muster_out,,DYER1:p677,DYER1_019
 Cf6750dacaa,U6e8ea095df,11th Massachusetts Infy.,1861-06,1861-08,transfer,,DYER1:p677,DYER1_019
@@ -110,9 +110,9 @@ Ce4cd77f5a9,U4a1d11bb15,28th New York Infy,1861-07,1861-08,transfer,,DYER1:p680,
 Ce4cd77f5a9,Uf902978592,2d Penna. Infy,1861-07,1861-08,no_change_to_muster_out,,DYER1:p680,DYER1_019
 Ce4cd77f5a9,U1482370634,28th Penna. Infy,1861-07,1861-08,transfer,,DYER1:p680,DYER1_019
 Ce4cd77f5a9,Ucb5b68e840,5th Conn. Infy,1861-07,1861-08,transfer,,DYER1:p680,DYER1_019
-Ce4cd77f5a9,U28335907d6,1st Rhode Island Batty.,1861-07,1861-08,no_change_to_muster_out,,DYER1:p680,DYER1_019
+Ce4cd77f5a9,U032dc96f79,1st Rhode Island Batty.,1861-07,1861-08,no_change_to_muster_out,,DYER1:p680,DYER1_019
 Ce4cd77f5a9,Uad2e8f44f8,2d U.S. Cavalry,1861-07,1861-08,transfer,,DYER1:p680,DYER1_019
-Ce4cd77f5a9,U1dd2abcdb2,Phila. Pa. City Troop,1861-07,1861-08,no_change_to_muster_out,,DYER1:p680,DYER1_019
+Ce4cd77f5a9,Ubf47ddbb90,Phila. Pa. City Troop,1861-07,1861-08,no_change_to_muster_out,,DYER1:p680,DYER1_019
 C094844e1b1,U069129a29b,2d Mass. Infy,1861-07,1861-08,transfer,,DYER1:p680,DYER1_019
 C094844e1b1,Ucc93d94e84,12th Mass. Infy,1861-07,1861-08,transfer,,DYER1:p680,DYER1_019
 C094844e1b1,U546a4297e5,12th Indiana Infy,1861-07,1861-08,transfer,,DYER1:p680,DYER1_019
@@ -461,7 +461,7 @@ C78c3dab4d9,U7fc4f635fa,"4th U.S. Cav. Cos. A, E.",1861-10,1862-03,transfer,"Cos
 C78c3dab4d9,U480e1ac446,"Batty. K, 5th U.S. Arty.",1861-10,1862-03,transfer,,DYER1:p703,DYER1_019
 Cc73d79f805,U38bc3f264c,88th Pennsylvania Infy.,1861-10,1862-03,transfer,,DYER1:p703,DYER1_019
 C679f3480fc,U4c2f537c0d,14th Massachusetts Infy.,1861-10,1862-03,transfer,,DYER1:p703,DYER1_019
-Cf9d744c0cb,U38def03a35,3gth New York Infy. H. I.,1861-10,1862-03,transfer,"H. I. (probably Cos. H, I)",DYER1:p703,DYER1_019
+Cf9d744c0cb,,3gth New York Infy. H. I.,1861-10,1862-03,transfer,"H. I. (probably Cos. H, I)",DYER1:p703,DYER1_019
 Cf9d744c0cb,U4de12cb0d6,Batty. D. 1st U.S. Arty.,1861-10,1861-11,transfer,,DYER1:p703,DYER1_019
 C8308edbddf,U8ad3c11f07,6th United States Cav,1861-10,1862-01,transfer,,DYER1:p703,DYER1_019
 C8308edbddf,U461edf1495,4th Penna. Cav,1861-10,1862-01,transfer,,DYER1:p703,DYER1_019
@@ -500,7 +500,7 @@ Cb967e8feaa,U2ced463db7,1st Maryland E. Shore,1861-10,1862-03,transfer,,DYER1:p7
 Cb967e8feaa,Uf927683c6f,2d Maryland E. Shore,1861-10,1862-03,transfer,,DYER1:p705,DYER1_019
 Cb967e8feaa,Ufde0b34dde,10th Maine Infy,1861-10,1862-03,transfer,,DYER1:p705,DYER1_019
 Cb967e8feaa,U165ea65a22,11th Penna. Infy,1861-11,1862-03,transfer,,DYER1:p705,DYER1_019
-Cb967e8feaa,U57a1a9955b,"Balto., Md., Light Infy.",1861-11,1862-03,transfer,,DYER1:p705,DYER1_019
+Cb967e8feaa,U5e1ad203c7,"Balto., Md., Light Infy.",1861-11,1862-03,transfer,,DYER1:p705,DYER1_019
 Cb967e8feaa,U39c9097e20,60th New York Infy,1861-11,1862-03,transfer,,DYER1:p705,DYER1_019
 Cb967e8feaa,U60cf7272c7,3d Maryland Infy,1862-02,1862-03,transfer,,DYER1:p705,DYER1_019
 C116fdcdec2,U24a15cd22b,"Batty. 1, 2d U.S. Arty",1861-07,1862-03,transfer,,DYER1:p705,DYER1_019
@@ -726,7 +726,7 @@ C390c5235f5,Uc458d07b21,"Batty. G, lst Penna. Arty.",1863-05,1863-07,transfer,,D
 C390c5235f5,U89e5a899a3,"Batty. C, 1st R. I. Arty.",1863-05,1863-06,transfer,,DYER1:p715,DYER1_020
 C390c5235f5,U010aac3919,"Batty. C, 1st W. Va. Arty.",1863-05,1863-08,transfer,,DYER1:p715,DYER1_020
 C390c5235f5,Uc566acd2ae,"Batty. H, 1st Ohio Arty.",1863-06,1863-08,transfer,,DYER1:p715,DYER1_020
-C390c5235f5,Ua8bbdff558,"Batty. A, 1st Md. Arty.",1863-07,1863-12,transfer,,DYER1:p715,DYER1_020
+C390c5235f5,U564ec46c73,"Batty. A, 1st Md. Arty.",1863-07,1863-12,transfer,,DYER1:p715,DYER1_020
 C390c5235f5,U5cb2e6771d,"Batty. K, 1st N.Y. Arty.",1863-07,1863-12,transfer,,DYER1:p715,DYER1_020
 C390c5235f5,U95640691e7,11th N.Y. Indpt. Batty.,1863-07,1863-12,transfer,,DYER1:p715,DYER1_020
 C390c5235f5,U434452ff8c,"Batty. A, 1st N.J. Arty.",1863-10,1863-12,transfer,,DYER1:p715,DYER1_020
@@ -738,7 +738,7 @@ C390c5235f5,U3ee8e337c2,"Batty. C, 1st N.Y. Arty.",1864-04,1864-05,transfer,,DYE
 C390c5235f5,U95640691e7,11th N.Y. Indpt. Batty.,1864-04,1864-05,transfer,,DYER1:p715,DYER1_020
 C390c5235f5,Uc566acd2ae,"Batty. H, 1st Ohio Arty",1864-04,1864-05,transfer,,DYER1:p715,DYER1_020
 C390c5235f5,Ua65a77ab58,"Batty. E, 5th U.S. Arty.",1864-04,1864-05,transfer,,DYER1:p715,DYER1_020
-Cca411f3c66,Ua8bbdff558,"Batty. A, 1st Md. Arty.",1863-05,1863-07,transfer,,DYER1:p715,DYER1_020
+Cca411f3c66,U564ec46c73,"Batty. A, 1st Md. Arty.",1863-05,1863-07,transfer,,DYER1:p715,DYER1_020
 Cca411f3c66,U5cb2e6771d,"Batty. K, 1st N.Y. Arty.",1863-05,1863-07,transfer,,DYER1:p715,DYER1_020
 Cca411f3c66,U95640691e7,11th N.Y. Indpt. Batty.,1863-05,1863-07,transfer,,DYER1:p715,DYER1_020
 Cca411f3c66,U5a6d989c4a,"Batty. G, 1st R. I. Arty.",1863-05,1863-07,transfer,,DYER1:p716,DYER1_020
@@ -748,7 +748,7 @@ Cca411f3c66,Uaed1e0e06f,"Batty. G, 1st N.Y. Arty.",1863-06,1863-07,transfer,,DYE
 Cca411f3c66,Uc566acd2ae,"Batty. H, 1st Ohio Arty.",1863-08,1863-10,transfer,,DYER1:p716,DYER1_020
 Cca411f3c66,U010aac3919,"Batty. C, 1st W. Va. Arty.",1863-08,1863-10,transfer,,DYER1:p716,DYER1_020
 Cca411f3c66,U7d36d5abb5,15th N.Y. Indpt. Batty.,1863-08,1863-10,transfer,,DYER1:p716,DYER1_020
-C06b915e330,Uec6c651528,"Batty. B, 1st Md. Arty.",1863-05,1863-06,transfer,,DYER1:p716,DYER1_020
+C06b915e330,Uba0b06899c,"Batty. B, 1st Md. Arty.",1863-05,1863-06,transfer,,DYER1:p716,DYER1_020
 C06b915e330,Uadf847a32b,12th Ohio Indpt. Batty.,1863-05,1863-06,transfer,,DYER1:p716,DYER1_020
 C06b915e330,U1d67896779,6th N.Y. Heavy Arty,1863-07,1863-08,transfer,,DYER1:p716,DYER1_020
 C06b915e330,Ua5e3b81c94,4th N.J. Infy,1863-07,1863-07,transfer,,DYER1:p716,DYER1_020
@@ -759,7 +759,7 @@ Cad4bb5cd21,U4f7b7f4bde,1st Conn. Heavy Arty.,1865-03,1865-05,transfer,,DYER1:p7
 Cad4bb5cd21,U59adecdc61,3d Conn. Indpt. Batty.,1865-03,1865-05,transfer,,DYER1:p716,DYER1_020
 C6913872145,U0ed705b08b,15th N.Y. Engineers,1862-03,1865-06,no_change_to_muster_out,,DYER1:p716,DYER1_020
 C6913872145,U473688ee83,50th N.Y. Engineers.,1862-03,1865-06,no_change_to_muster_out,,DYER1:p716,DYER1_020
-C6913872145,U04cec9fe30,Batt. U.S. Engineers.,1862-03,1865-06,transfer,,DYER1:p716,DYER1_020
+C6913872145,U2a6dd09311,Batt. U.S. Engineers.,1862-03,1865-06,transfer,,DYER1:p716,DYER1_020
 C6913872145,U458290dc36,8th Del. Infy,1864-10,1864-12,transfer,,DYER1:p716,DYER1_020
 C6913872145,U675c4d6616,61st Mass. Infy,1864-10,1865-03,transfer,,DYER1:p716,DYER1_020
 C6913872145,U2b790a2735,18th N. H. Infy.,1864-10,1864-12,transfer,,DYER1:p717,DYER1_020
@@ -953,7 +953,7 @@ Cf2c6b04650,Uea4e08f481,"Batty. B, 1st Pa. Arty.",1863-05,1864-03,transfer,,DYER
 Cf2c6b04650,Ud3ed648a48,"Batty. B, 4th U.S. Arty.",1863-05,1864-03,transfer,,DYER1:p731,DYER1_020
 Cf2c6b04650,U2bd3e61a0f,"Batty. E, 1st N.Y. Arty.",1863-06,1864-03,transfer,,DYER1:p731,DYER1_020
 Cf2c6b04650,U9fb7f08313,"Batty. H, 1st N.Y. Arty.",1863-10,1864-03,transfer,,DYER1:p731,DYER1_020
-Cf2c6b04650,Ua8bbdff558,"Batty. A, Md. Arty",1863-10,1864-03,transfer,,DYER1:p731,DYER1_020
+Cf2c6b04650,U564ec46c73,"Batty. A, Md. Arty",1863-10,1864-03,transfer,,DYER1:p731,DYER1_020
 Ccc5ccf7f17,Ued17d7b4ff,5th N. H. Infy,1862-03,1863-07,transfer,,DYER1:p733,DYER1_020
 Ccc5ccf7f17,U3e537bfba9,61st N.Y. Infy,1862-03,1865-07,no_change_to_muster_out,,DYER1:p733,DYER1_020
 Ccc5ccf7f17,U802c6a66cf,64th N.Y. Infy,1862-03,1862-06,transfer,,DYER1:p733,DYER1_020
@@ -1889,13 +1889,13 @@ C1b8e035051,Ue8388ce15b,15th N.J. Infy,1862-10,1864-07,transfer,,DYER1:p800,DYER
 C1b8e035051,U48305ba5aa,23d N.J. Infy,1862-10,1863-06,no_change_to_muster_out,,DYER1:p800,DYER1_022
 C1b8e035051,U239b02d221,10th N.J. Infy,1864-04,1864-07,transfer,,DYER1:p800,DYER1_022
 C1b8e035051,Uda86cf864f,1st. Del. Cav. Dismt'd,1864-05,1864-07,transfer,,DYER1:p800,DYER1_022
-C1b8e035051,U5e8c876e1a,1st N.J. Vet'n,1864-12,1865-06,no_change_to_muster_out,,DYER1:p800,DYER1_022
+C1b8e035051,Ubf6fed4454,1st N.J. Vet'n,1864-12,1865-06,no_change_to_muster_out,,DYER1:p800,DYER1_022
 C1b8e035051,U6d96911fd9,2d N.J. Vet'n. Infy,1864-12,1865-06,no_change_to_muster_out,,DYER1:p800,DYER1_022
 C1b8e035051,U94b746aa4b,40th N.J. Infy,1864-12,1865-06,no_change_to_muster_out,,DYER1:p800,DYER1_022
 C1b8e035051,Ua5e3b81c94,4th N.J. Infy,1864-12,1865-06,no_change_to_muster_out,,DYER1:p801,DYER1_022
 C1b8e035051,U239b02d221,10th N.J. Infy,1864-12,1865-06,no_change_to_muster_out,,DYER1:p801,DYER1_022
 C1b8e035051,Ue8388ce15b,15th N.J. Infy,1864-12,1865-07,no_change_to_muster_out,,DYER1:p801,DYER1_022
-C1b8e035051,U0ad17f8217,3d N.J. Vet'n. Infy,1864-12,1865-07,no_change_to_muster_out,,DYER1:p801,DYER1_022
+C1b8e035051,U323643a6da,3d N.J. Vet'n. Infy,1864-12,1865-07,no_change_to_muster_out,,DYER1:p801,DYER1_022
 C9285427b07,Uc858f243ca,5th Me. Infy,1862-05,1864-06,no_change_to_muster_out,,DYER1:p801,DYER1_022
 C9285427b07,U8b17f35e25,16th N.Y. Infy,1862-05,1863-05,no_change_to_muster_out,,DYER1:p801,DYER1_022
 C9285427b07,U5c2dbda11b,27th N.Y. Infy,1862-05,1863-05,no_change_to_muster_out,,DYER1:p801,DYER1_022
@@ -2150,7 +2150,7 @@ C9ca27d7352,U58f388359c,20th Mich. Infy,1864-09,1865-05,no_change_to_muster_out,
 C9ca27d7352,Uca14b5c69d,46th N.Y. Infy,1864-09,1865-07,no_change_to_muster_out,,DYER1:p819,DYER1_023
 C9ca27d7352,Ua94048e0b0,24th N.Y. Cav. Dismt'd.,1864-09,1864-10,transfer,,DYER1:p819,DYER1_023
 C9ca27d7352,Ubad6800fd5,50th Penna. Infy,1864-09,1865-07,no_change_to_muster_out,,DYER1:p819,DYER1_023
-C9ca27d7352,U072e084bf5,60th Ohio Infy.:,1864-09,1865-07,no_change_to_muster_out,,DYER1:p819,DYER1_023
+C9ca27d7352,U39c36ea75a,60th Ohio Infy.:,1864-09,1865-07,no_change_to_muster_out,,DYER1:p819,DYER1_023
 C9ca27d7352,U4a32ac76e5,8th Mich. Infy,1865-04,1865-07,no_change_to_muster_out,,DYER1:p819,DYER1_023
 C6b4c7d7165,U768e000f59,36th Mass. Infy,1862-09,1863-03,transfer,,DYER1:p820,DYER1_023
 C6b4c7d7165,U6b8d15ce42,45th Penna. Infy,1862-09,1863-03,transfer,,DYER1:p820,DYER1_023
@@ -2169,7 +2169,7 @@ Cd9ec1aba79,U2d01d75dad,2d N.Y. Mtd. Rifles,1864-05,1864-06,transfer,,DYER1:p820
 Cd9ec1aba79,Ud12593b0bc,14th N.Y. Heavy Arty.,1864-05,1864-06,transfer,,DYER1:p820,DYER1_023
 Cd9ec1aba79,Ua94048e0b0,24th N.Y. Cav. Dism'd.,1864-05,1864-06,transfer,,DYER1:p821,DYER1_023
 Cd9ec1aba79,Uff03e585bc,2d Penna. Prov'l. H. A,1864-05,1864-06,transfer,,DYER1:p821,DYER1_023
-C5273e8bc53,U9e86c18314,"Batty. L, 2d N.Y. Arty.",1862-09,1862-10,transfer,,DYER1:p821,DYER1_023
+C5273e8bc53,U7a6b5ba924,"Batty. L, 2d N.Y. Arty.",1862-09,1862-10,transfer,,DYER1:p821,DYER1_023
 C5273e8bc53,U13a116bf49,8th Mass. Indpt. Batty.,1864-09,,no_change_to_muster_out,,DYER1:p821,DYER1_023
 C5273e8bc53,Uba318694dd,"Batty. E, 2d U.S. Arty.",1862-09,1862-12,transfer,,DYER1:p821,DYER1_023
 C5273e8bc53,U399f38c918,Batty. D. 1st N.Y. Arty.,1862-12,1863-02,transfer,,DYER1:p821,DYER1_023
@@ -2216,7 +2216,7 @@ C69e7103e0a,Uc43d3c5598,179th N.Y. Infy,1864-09,1865-06,no_change_to_muster_out,
 C69e7103e0a,Ud1179b09d4,186th N.Y. Infy,1864-09,1865-06,no_change_to_muster_out,,DYER1:p824,DYER1_023
 Ca8e21df3cc,U00d22c9cc8,Indpt. Batty. D. Penna,1862-09,1863-03,transfer,,DYER1:p824,DYER1_023
 Ca8e21df3cc,U6520221427,"Batty. E, 4th U.S. Arty.",1862-09,1863-02,transfer,,DYER1:p824,DYER1_023
-Ca8e21df3cc,U9e86c18314,"Batty. L, 2d N.Y. Arty.",1862-10,1863-01,transfer,,DYER1:p824,DYER1_023
+Ca8e21df3cc,U7a6b5ba924,"Batty. L, 2d N.Y. Arty.",1862-10,1863-01,transfer,,DYER1:p824,DYER1_023
 Ca8e21df3cc,Ua1d18fe150,"Batty. D, 1st R. I. Arty.",1862-10,1863-03,transfer,,DYER1:p824,DYER1_023
 Ca8e21df3cc,U0fd2aaaeda,11th Mass. Indpt. Batty.,1864-04,1864-07,transfer,,DYER1:p824,DYER1_023
 Ca8e21df3cc,U7410c41771,19th N.Y. Indpt. Batty.,1864-04,1864-07,transfer,,DYER1:p824,DYER1_023
@@ -2253,7 +2253,7 @@ C631c2ce155,Uf01473708c,15th Conn. Infy,1862-12,1863-03,transfer,,DYER1:p826,DYE
 C631c2ce155,U424d849dd8,1st Mich. S. S,1864-04,1864-09,transfer,,DYER1:p826,DYER1_023
 C631c2ce155,U58f388359c,20th Mich. Infy,1864-04,1864-09,transfer,,DYER1:p826,DYER1_023
 C631c2ce155,Ub31d7cb50d,79th N.Y. Infy,1864-04,1864-09,transfer,,DYER1:p826,DYER1_023
-C631c2ce155,U072e084bf5,60th Ohio Infy,1864-04,1864-09,transfer,,DYER1:p827,DYER1_023
+C631c2ce155,U39c36ea75a,60th Ohio Infy,1864-04,1864-09,transfer,,DYER1:p827,DYER1_023
 C631c2ce155,Ubad6800fd5,50th Penna. Infy,1864-04,1864-09,transfer,,DYER1:p827,DYER1_023
 C631c2ce155,Ua3bedc3ed1,2d Md. Infy,1864-04,1864-09,transfer,,DYER1:p827,DYER1_023
 C631c2ce155,Uca14b5c69d,46th N.Y. Infy,1864-06,1864-09,transfer,,DYER1:p827,DYER1_023
@@ -2273,7 +2273,7 @@ Cc6174fb777,U5452f28b30,21st Conn. Infy,1863-01,1863-03,transfer,,DYER1:p827,DYE
 Cc6174fb777,U461b5a0e0b,25th N.J. Infy,1863-01,1863-03,transfer,,DYER1:p827,DYER1_023
 C256a06ca3f,U4ea45057d9,"Batty. A, 5th U.S. Arty.",1862-09,1863-03,transfer,,DYER1:p827,DYER1_023
 C256a06ca3f,Uba318694dd,"Batty. E, 2d U. S. Arty.",1862-09,1863-03,transfer,,DYER1:p828,DYER1_023
-C256a06ca3f,U9e86c18314,"Batty. L, 2d N.Y. Arty.",1862-12,1863-01,transfer,,DYER1:p828,DYER1_023
+C256a06ca3f,U7a6b5ba924,"Batty. L, 2d N.Y. Arty.",1862-12,1863-01,transfer,,DYER1:p828,DYER1_023
 C256a06ca3f,Ue7c9db5f10,"Batty. A, 1st Pa. Arty",1863-02,1863-03,transfer,,DYER1:p828,DYER1_023
 C256a06ca3f,Uc182fb5cf8,7th Me. Indpt. Batty,1864-04,1864-07,transfer,,DYER1:p828,DYER1_023
 C256a06ca3f,U7a6b5ba924,34th N.Y. Indpt. Batty.,1864-04,1864-07,transfer,,DYER1:p828,DYER1_023
@@ -2407,10 +2407,10 @@ Cf6cbbd3f55,Ubcd6dbf000,68th N.Y. Infy,1863-07,1863-09,transfer,,DYER1:p837,DYER
 Cf6cbbd3f55,Ufe16bbbfe0,141st N.Y. Infy,1863-07,1863-09,transfer,,DYER1:p837,DYER1_023
 Cd76cb3d3de,U257313f3e0,"Batty. I, 1st Ohio Arty.",1862-09,1863-05,transfer,,DYER1:p837,DYER1_023
 Cd76cb3d3de,U5cc179ac43,"Batty. I, 1st N. Y.",1862-09,1862-10,transfer,,DYER1:p837,DYER1_023
-Cd76cb3d3de,U0c1aa36c8d,"Batty. C, W. Va. Arty",1862-09,1863-03,transfer,,DYER1:p837,DYER1_023
+Cd76cb3d3de,U010aac3919,"Batty. C, W. Va. Arty",1862-09,1863-03,transfer,,DYER1:p837,DYER1_023
 C4cffdfff9e,Ue4354addf0,2d N.Y. Indpt. Batty.,1863-03,1863-05,transfer,,DYER1:p837,DYER1_023
 C4cffdfff9e,Ue2a1ede2d8,"Batty. K, 1st Ohio Arty.",1863-03,1863-05,transfer,,DYER1:p837,DYER1_023
-C4cffdfff9e,U0c1aa36c8d,"Batty. C, W. Va. Arty.",1863-03,1863-05,transfer,,DYER1:p837,DYER1_023
+C4cffdfff9e,U010aac3919,"Batty. C, W. Va. Arty.",1863-03,1863-05,transfer,,DYER1:p837,DYER1_023
 Cc8f859d8cf,U5cc179ac43,"Batty. I, 1st N.Y. Arty.",1863-05,1863-09,transfer,,DYER1:p837,DYER1_023
 Cc8f859d8cf,Ue4354addf0,2d N.Y. Indpt. Batty,1863-05,1863-06,no_change_to_muster_out,,DYER1:p837,DYER1_023
 Cc8f859d8cf,U5723b52c90,13th N.Y. Indpt. Batty.,1863-05,1863-09,transfer,,DYER1:p837,DYER1_023
@@ -2511,7 +2511,7 @@ C7f4ed4deb1,U6a82907722,8th Penna. Cav,1862-07,1862-09,transfer,,DYER1:p845,DYER
 C7f4ed4deb1,U1412f558a3,8th Ill. Cav.,1862-07,1862-09,transfer,,DYER1:p845,DYER1_023
 C7f4ed4deb1,U901f4daa13,1st U.S. Cav,1862-07,1862-09,transfer,,DYER1:p845,DYER1_023
 C7f4ed4deb1,U8ad3c11f07,6th U.S. Cav,1862-07,1862-09,transfer,,DYER1:p845,DYER1_023
-C26c1dd2b63,U46f546f9b2,Barker's Ill. Squad. Cav.,1862-07,1862-09,transfer,,DYER1:p845,DYER1_023
+C26c1dd2b63,Ua7fd615908,Barker's Ill. Squad. Cav.,1862-07,1862-09,transfer,,DYER1:p845,DYER1_023
 C26c1dd2b63,Udae0070c72,5th Penna Cav,1862-07,1862-09,transfer,,DYER1:p845,DYER1_023
 Cc5c569ffcf,Ud734dcdda0,5th U.S. Cav,1862-09,1862-11,transfer,,DYER1:p845,DYER1_023
 Cc5c569ffcf,U8ad3c11f07,6th U.S. Cav,1862-09,1862-11,transfer,,DYER1:p845,DYER1_023
@@ -2717,7 +2717,7 @@ Cd8b75875e9,Uba74e356c9,109th N.Y. Infy,1862-10,1862-10,transfer,,DYER1:p860,DYE
 Cd8b75875e9,U84c77bca3a,147th N.Y. Infy,1862-10,1862-12,transfer,,DYER1:p860,DYER1_024
 Cd8b75875e9,U9ffb75d7fa,2d N.Y. Heavy Arty,1862-03,1862-05,transfer,,DYER1:p860,DYER1_024
 Cd8b75875e9,Udb104f5617,4th N.Y. Heavy Arty,1862-03,1862-05,transfer,,DYER1:p860,DYER1_024
-Cd8b75875e9,U7ea5f51227,3d Battn. N.Y. H. Arty.,1862-03,1862-05,transfer,,DYER1:p860,DYER1_024
+Cd8b75875e9,U5dd2ff612e,3d Battn. N.Y. H. Arty.,1862-03,1862-05,transfer,,DYER1:p860,DYER1_024
 Cd8b75875e9,U97b8405eb8,N.Y. Rocket Battn,1862-03,1862-04,transfer,,DYER1:p860,DYER1_024
 Cd8b75875e9,U3ee8e337c2,"Batty. C, 1st N.Y. Arty.",1862-03,1862-09,transfer,,DYER1:p860,DYER1_024
 Cd8b75875e9,U5cb2e6771d,"Batty. K, 1st N.Y. Arty.",1862-03,1862-04,transfer,,DYER1:p860,DYER1_024
@@ -2726,7 +2726,7 @@ Cd8b75875e9,Uc81e246abf,9th N.Y. Indpt. Batty,1862-03,1863-02,transfer,,DYER1:p8
 Cd8b75875e9,U95640691e7,11th N.Y. Indpt. Batty.,1862-03,1862-05,transfer,,DYER1:p860,DYER1_024
 Cd8b75875e9,U4799b4ca8c,12th N.Y. Indpt. Batty.,1862-03,1862-05,transfer,,DYER1:p860,DYER1_024
 Cd8b75875e9,Ud1510856d6,16th N.Y. Indpt. Batty.,1862-03,1863-02,transfer,,DYER1:p860,DYER1_024
-Cd8b75875e9,U9e86c18314,"Batty. L, 2d N.Y. Arty.",1862-03,1862-05,transfer,,DYER1:p861,DYER1_024
+Cd8b75875e9,U7a6b5ba924,"Batty. L, 2d N.Y. Arty.",1862-03,1862-05,transfer,,DYER1:p861,DYER1_024
 Cd8b75875e9,U2caf059bf1,14th Mass. 1st H. A,1862-03,1862-05,transfer,,DYER1:p861,DYER1_024
 Cd8b75875e9,Uc1082ddfa9,1st Wis. H. A. Co. A,1862-03,1862-05,transfer,Co. A,DYER1:p861,DYER1_024
 Cd8b75875e9,U3f62457d17,2d Penna. Heavy Arty,1862-03,1862-08,transfer,,DYER1:p861,DYER1_024
@@ -2765,7 +2765,7 @@ C72036bf05c,U01114904f6,14th N.H. Infy,1862-10,1863-02,transfer,,DYER1:p862,DYER
 C72036bf05c,U24eafd6ffd,10th Vt. Infy,1862-10,1863-02,transfer,,DYER1:p862,DYER1_024
 C72036bf05c,Uca50fc6a15,39th Mass. Infy,1862-10,1863-02,transfer,,DYER1:p862,DYER1_024
 C72036bf05c,Ub5fe2f6b9e,10th Mass. Indpt. Batty,1862-10,1863-02,transfer,,DYER1:p862,DYER1_024
-Cfcc5b08a48,U8d58f3c0f7,1st Del. Batty,1862-10,1863-02,transfer,,DYER1:p862,DYER1_024
+Cfcc5b08a48,U7dfea0ec61,1st Del. Batty,1862-10,1863-02,transfer,,DYER1:p862,DYER1_024
 Cfcc5b08a48,U987bf27c0f,"Batty. I, 1st Mich. Arty",1862-10,1863-02,transfer,,DYER1:p862,DYER1_024
 Cfcc5b08a48,U4799b4ca8c,12th N.Y. Indpt. Batty,1862-10,1863-02,transfer,,DYER1:p863,DYER1_024
 Cfcc5b08a48,Uc804e96cac,loth N.Y. Indpt. Batty,1862-10,1863-02,transfer,,DYER1:p863,DYER1_024
@@ -2808,7 +2808,7 @@ C75cf737ad3,Ufa5ea9ba39,71st N.Y. S. M,1862-05,1862-09,no_change_to_muster_out,,
 C75cf737ad3,U70b0029b40,63d Ind. Infy,1862-05,1862-08,transfer,,DYER1:p864,DYER1_024
 C75cf737ad3,Ufcfe766616,17th U.S. Infy. Batt,1862-05,1862-10,transfer,Battalion,DYER1:p864,DYER1_024
 C75cf737ad3,U8f943a9176,19th U.S. Infy. Batt,1862-05,1862-10,transfer,Battalion,DYER1:p865,DYER1_024
-C75cf737ad3,U9e86c18314,Batty. L. 2d N.Y. Arty.,1862-05,1862-06,transfer,,DYER1:p865,DYER1_024
+C75cf737ad3,U7a6b5ba924,Batty. L. 2d N.Y. Arty.,1862-05,1862-06,transfer,,DYER1:p865,DYER1_024
 C75cf737ad3,U13a116bf49,8th Mass. Indpt. Batty.,1862-06,1862-08,transfer,,DYER1:p865,DYER1_024
 Cb6423d279b,Uc0b146ec5d,"17th Me., 1st H. A",1862-08,1862-10,transfer,,DYER1:p865,DYER1_024
 Cb6423d279b,Ua6663bf8ba,19th Me. Infy,1862-08,1862-10,transfer,,DYER1:p865,DYER1_024
@@ -2864,7 +2864,7 @@ C5179e95c5b,Ue7ac617682,2d Conn. Indpt. Batty.,1862-10,1863-02,transfer,,DYER1:p
 C5179e95c5b,Ud7103ac3b0,"Batty. H, 1st R. I. Arty.",1862-10,1863-02,transfer,,DYER1:p868,DYER1_024
 Cae2b8a79c3,U6c70eeca64,22d Me. Infy,1862-10,1862-12,transfer,,DYER1:p868,DYER1_024
 Cae2b8a79c3,U1ea2eb5fba,25th Me. Infy,1862-10,1862-12,transfer,,DYER1:p868,DYER1_024
-Cae2b8a79c3,U30e11a8427,36th Me. Infy,1862-10,1862-12,transfer,,DYER1:p868,DYER1_024
+Cae2b8a79c3,Ue3c88230a9,36th Me. Infy,1862-10,1862-12,transfer,,DYER1:p868,DYER1_024
 Cae2b8a79c3,U4c3b073f4e,27th Me. Infy,1862-10,1862-12,transfer,,DYER1:p868,DYER1_024
 Cae2b8a79c3,Ue1982575b4,11th Mass. Indpt. Batty.,1862-10,1863-02,transfer,,DYER1:p868,DYER1_024
 Cae2b8a79c3,Ufba027fe05,Keystone Pa. Batty,1862-10,1863-02,transfer,,DYER1:p868,DYER1_024
@@ -2905,7 +2905,7 @@ Ce8361bfa33,U4f7b7f4bde,1st Corm Heavy Arty,1862-10,1863-02,transfer,,DYER1:p870
 Ce8361bfa33,U0d36f889c7,"19th Conn., 2d H. A",1862-10,1863-02,transfer,,DYER1:p870,DYER1_024
 Ce8361bfa33,U2caf059bf1,"14th Mass, 1st H. A",1862-10,1863-02,transfer,,DYER1:p870,DYER1_024
 Ce8361bfa33,U9ffb75d7fa,2d New York Heavy A.,1862-10,1863-02,transfer,,DYER1:p870,DYER1_024
-Ce8361bfa33,U7ea5f51227,3d Battn. N.Y. Heavy A.,1862-10,1863-02,transfer,,DYER1:p870,DYER1_024
+Ce8361bfa33,U5dd2ff612e,3d Battn. N.Y. Heavy A.,1862-10,1863-02,transfer,,DYER1:p870,DYER1_024
 Ce8361bfa33,Uc1082ddfa9,1st Wis. Heavy A. Co. A.,1862-10,1863-02,transfer,Co. A,DYER1:p870,DYER1_024
 Ce8361bfa33,U04010910a8,34th Mass. Infy,1862-10,1863-02,transfer,,DYER1:p870,DYER1_024
 C389865b24e,Udf7fcdec46,1st Michigan Cav,1862-09,1863-02,transfer,,DYER1:p871,DYER1_024
@@ -2994,7 +2994,7 @@ C489ff4cd1d,U885e8befa6,2d N.Y. Infy,1862-07,1862-09,transfer,,DYER1:p876,DYER1_
 C489ff4cd1d,U32fdf59de2,4th N.Y. Infy,1862-07,1862-09,transfer,,DYER1:p876,DYER1_024
 C489ff4cd1d,Uacc2799f6a,5th Md. Infy,1862-09,1862-09,transfer,,DYER1:p876,DYER1_024
 C489ff4cd1d,U2a3e489462,13th N.Y. S. M. Infy,1862-09,1862-09,no_change_to_muster_out,,DYER1:p876,DYER1_024
-C489ff4cd1d,U29ea8cee7e,25th N.Y. S. M. Infy,1862-09,1862-09,no_change_to_muster_out,,DYER1:p876,DYER1_024
+C489ff4cd1d,Ua8111bb0e6,25th N.Y. S. M. Infy,1862-09,1862-09,no_change_to_muster_out,,DYER1:p876,DYER1_024
 C5df18d4ead,Uc6edefb879,85th N.Y. Infy,1862-09,1862-12,transfer,,DYER1:p876,DYER1_024
 C5df18d4ead,Udb1cf91121,92d N.Y. Infy,1862-09,1862-12,transfer,,DYER1:p876,DYER1_024
 C5df18d4ead,Uef1f3654c3,96th N.Y. Infy,1862-09,1862-12,transfer,,DYER1:p876,DYER1_024
@@ -3008,7 +3008,7 @@ C05bdbfeaf7,U97d56d984b,67th Ohio Infy,1862-09,1863-01,transfer,,DYER1:p877,DYER
 C05bdbfeaf7,U2af84feaed,174th Penna. Infy,1862-12,1863-01,transfer,,DYER1:p877,DYER1_024
 C05bdbfeaf7,Ud27362b329,176th Penna. Infy,1862-12,1863-01,transfer,,DYER1:p877,DYER1_024
 C906725f64e,Ueae241613c,13th Indiana Infy,1862-09,1863-04,transfer,,DYER1:p877,DYER1_024
-C906725f64e,U887493248d,6th Mass. Infy,1862-09,1863-04,transfer,,DYER1:p877,DYER1_024
+C906725f64e,U6ea84e3549,6th Mass. Infy,1862-09,1863-04,transfer,,DYER1:p877,DYER1_024
 C906725f64e,Ube3ef55d15,112th New York Infy,1862-09,1862-12,transfer,,DYER1:p877,DYER1_024
 C906725f64e,U0372329c66,130th New York Infy.,1862-09,1862-12,transfer,,DYER1:p877,DYER1_024
 C906725f64e,U0705e1c71f,58th Penna. Infy,1862-10,1862-12,transfer,,DYER1:p877,DYER1_024
@@ -3040,7 +3040,7 @@ C5d000da3fc,U959de4fa4a,167th Penna. Infy,1863-04,1863-07,transfer,,DYER1:p879,D
 C5d000da3fc,Udd77de33ae,11th Rhode Island Infy.,1863-04,1863-06,transfer,,DYER1:p879,DYER1_024
 C5d000da3fc,U9b4038f98f,26th Michigan Infy,1863-04,1863-07,transfer,,DYER1:p879,DYER1_024
 C2ac83c61e1,Ueae241613c,13th Indiana Infy,1863-04,1863-07,transfer,,DYER1:p879,DYER1_024
-C2ac83c61e1,U887493248d,6th Mass. Infy,1863-04,1863-07,no_change_to_muster_out,,DYER1:p879,DYER1_024
+C2ac83c61e1,U6ea84e3549,6th Mass. Infy,1863-04,1863-07,no_change_to_muster_out,,DYER1:p879,DYER1_024
 C2ac83c61e1,U1def21bc7d,165th Penna. Infy,1863-04,1863-07,no_change_to_muster_out,,DYER1:p879,DYER1_024
 C2ac83c61e1,Ua57bfa6456,166th Penna. Infy,1863-04,1863-07,no_change_to_muster_out,,DYER1:p879,DYER1_024
 C2ac83c61e1,Ube3ef55d15,112th New York Infy,1863-04,1863-07,transfer,,DYER1:p879,DYER1_024
@@ -3053,7 +3053,7 @@ C3cc870d3f0,Uf7962d7ddb,170th New York Infy,1863-04,1863-07,transfer,,DYER1:p880
 C3cc870d3f0,Ub48e70e5f2,182d New York Infy,1863-04,1863-07,transfer,,DYER1:p880,DYER1_024
 C20b5c63f40,U2cc744f65d,2d Wisconsin Batty,1863-05,1863-06,transfer,,DYER1:p880,DYER1_024
 C20b5c63f40,U872e624e03,4th Wisconsin Batty,1863-05,1863-06,transfer,,DYER1:p880,DYER1_024
-C20b5c63f40,U8d58f3c0f7,1st Delaware Batty,1863-06,1863-07,transfer,,DYER1:p880,DYER1_024
+C20b5c63f40,U7dfea0ec61,1st Delaware Batty,1863-06,1863-07,transfer,,DYER1:p880,DYER1_024
 C20b5c63f40,U7410c41771,19th N.Y. Indpt. Batty.,1863-06,1863-07,transfer,,DYER1:p880,DYER1_024
 C20b5c63f40,U78fa34f233,"Batty. D, 4th U.S. Arty.",1863-06,1863-07,transfer,,DYER1:p880,DYER1_024
 C20b5c63f40,U6812fccd30,"Batty. L, 4th U. S. Arty.",1863-06,1863-07,transfer,,DYER1:p880,DYER1_024
@@ -3088,7 +3088,7 @@ Cd2289e241b,U6fa6caaef4,7th Mass. Indpt. Batty.,1863-04,1863-06,transfer,,DYER1:
 Cd2289e241b,Ud1510856d6,16th N.Y. Indpt. Batty.,1863-04,1863-06,transfer,,DYER1:p882,DYER1_024
 Cd2289e241b,U7410c41771,19th N.Y. Indpt. Batty.,1863-04,1863-06,transfer,,DYER1:p882,DYER1_024
 Cd2289e241b,Ub8ae4b1e86,3d Penna. Heavy Arty.,1863-04,1863-07,transfer,,DYER1:p882,DYER1_024
-Cd2289e241b,U8d58f3c0f7,1st Delaware Batty,1863-04,1863-06,transfer,,DYER1:p882,DYER1_024
+Cd2289e241b,U7dfea0ec61,1st Delaware Batty,1863-04,1863-06,transfer,,DYER1:p882,DYER1_024
 Cd2289e241b,U2cc744f65d,2d Wisconsin Batty,1863-04,1863-05,transfer,,DYER1:p882,DYER1_024
 Cd2289e241b,U872e624e03,4th Wisconsin Batty.,1863-04,1863-05,transfer,,DYER1:p882,DYER1_024
 Cd2289e241b,U78fa34f233,"Batty. D, 4th U.S. Arty.",1863-04,1863-06,transfer,,DYER1:p882,DYER1_024
@@ -3125,28 +3125,28 @@ Cacaf026439,Udae0070c72,5th Penna. Cav,1862-12,1863-04,transfer,,DYER1:p884,DYER
 Cacaf026439,Ua362b05c6f,6th New York Cav. 2 Cos.,1862-12,1863-05,transfer,2 Cos,DYER1:p884,DYER1_024
 Cacaf026439,U7683a2be86,2d Mass. Cav. 1st Battn.,1863-02,1863-05,transfer,1st Battn.,DYER1:p884,DYER1_024
 C98dd7a1f19,Ue0548c1bac,1st W. Va. Infy.,1861-05,1861-08,no_change_to_muster_out,,DYER1:p885,DYER1_024
-C98dd7a1f19,U6f65c96ce3,14th Ohio Infy,1861-05,1861-08,no_change_to_muster_out,,DYER1:p885,DYER1_024
-C98dd7a1f19,Uf837dd8adf,16th Ohio Infy.,1861-05,1861-07,transfer,,DYER1:p885,DYER1_024
-C98dd7a1f19,U8f1e61c547,20th Ohio Infy,1861-05,1861-08,no_change_to_muster_out,,DYER1:p885,DYER1_024
+C98dd7a1f19,Uef7c62bce6,14th Ohio Infy,1861-05,1861-08,no_change_to_muster_out,,DYER1:p885,DYER1_024
+C98dd7a1f19,Ub119ee8011,16th Ohio Infy.,1861-05,1861-07,transfer,,DYER1:p885,DYER1_024
+C98dd7a1f19,U3ef4aada56,20th Ohio Infy,1861-05,1861-08,no_change_to_muster_out,,DYER1:p885,DYER1_024
 C98dd7a1f19,Uaa5fbca017,6th Ind. Infy,1861-05,1861-07,transfer,,DYER1:p885,DYER1_024
 C98dd7a1f19,Ua9bf353cc0,7th Ind. Infy,1861-05,1861-07,transfer,,DYER1:p885,DYER1_024
 C98dd7a1f19,Uef70a6a436,9th Ind. Infy,1861-05,1861-07,transfer,,DYER1:p885,DYER1_024
 C98dd7a1f19,U6afe27c6cf,Barnett's Ohio Batty.,1861-05,1861-07,transfer,,DYER1:p885,DYER1_024
 C8e359a5f56,Ua28681db1b,10th Ohio Infy.,1861-06,1861-07,transfer,,DYER1:p885,DYER1_024
-C8e359a5f56,Ud0baed00fa,17th Ohio Infy.,1861-06,1861-07,transfer,,DYER1:p885,DYER1_024
-C8e359a5f56,U3891d52864,19th Ohio Infy,1861-06,1861-08,no_change_to_muster_out,,DYER1:p885,DYER1_024
+C8e359a5f56,Ua630343c5c,17th Ohio Infy.,1861-06,1861-07,transfer,,DYER1:p885,DYER1_024
+C8e359a5f56,U594481f980,19th Ohio Infy,1861-06,1861-08,no_change_to_muster_out,,DYER1:p885,DYER1_024
 C8e359a5f56,Uf21de9e940,8th Ind. Infy,1861-06,1861-08,no_change_to_muster_out,,DYER1:p885,DYER1_024
 C8e359a5f56,Ud223e862da,10th Ind. Infy,1861-06,1861-08,no_change_to_muster_out,,DYER1:p885,DYER1_024
 C8e359a5f56,Ueae241613c,13th Ind. Infy,1861-06,1861-08,transfer,,DYER1:p885,DYER1_024
-C8e359a5f56,Ub49f56a63a,Burdsall's Ohio Cav,1861-06,1861-08,transfer,,DYER1:p885,DYER1_024
+C8e359a5f56,U430f614266,Burdsall's Ohio Cav,1861-06,1861-08,transfer,,DYER1:p885,DYER1_024
 Cd429f2e46e,Uaa5fbca017,6th Ind. Infy,1861-07,1861-08,no_change_to_muster_out,,DYER1:p886,DYER1_024
 Cd429f2e46e,Ua9bf353cc0,7th Ind. Infy,1861-07,1861-08,no_change_to_muster_out,,DYER1:p886,DYER1_024
 Cd429f2e46e,Uef70a6a436,9th Ind. Infy,1861-07,1861-08,no_change_to_muster_out,,DYER1:p886,DYER1_024
-Cd429f2e46e,U6f65c96ce3,14th Ohio Infy,1861-07,1861-08,no_change_to_muster_out,,DYER1:p886,DYER1_024
+Cd429f2e46e,Uef7c62bce6,14th Ohio Infy,1861-07,1861-08,no_change_to_muster_out,,DYER1:p886,DYER1_024
 Cd429f2e46e,U6afe27c6cf,Barnett's Ohio Batty,1861-07,1861-08,no_change_to_muster_out,,DYER1:p886,DYER1_024
 C20ae6cba76,Ub39344afc0,8th Ohio Infy,1861-07,1861-07,transfer,,DYER1:p886,DYER1_024
-C20ae6cba76,U7b5e2098fb,15th Ohio Infy,1861-07,1861-07,no_change_to_muster_out,,DYER1:p886,DYER1_024
-C20ae6cba76,Uf837dd8adf,16th Ohio Infy,1861-07,1861-07,no_change_to_muster_out,,DYER1:p886,DYER1_024
+C20ae6cba76,U3c0082b78b,15th Ohio Infy,1861-07,1861-07,no_change_to_muster_out,,DYER1:p886,DYER1_024
+C20ae6cba76,Ub119ee8011,16th Ohio Infy,1861-07,1861-07,no_change_to_muster_out,,DYER1:p886,DYER1_024
 C64fcf91354,Ue3543425ff,4th Ohio Infy,1861-07,1861-07,transfer,,DYER1:p886,DYER1_024
 C64fcf91354,Ub7ed928a96,9th Ohio Infy,1861-07,1861-07,transfer,,DYER1:p886,DYER1_024
 C64fcf91354,U2dab1cbe94,Batty. A. 1st Mich. Arty.,1861-07,1861-07,transfer,,DYER1:p886,DYER1_024
@@ -3159,10 +3159,10 @@ C0bfdfc4f47,Ue0548c1bac,1st W. Va. Infy,1861-07,1861-08,no_change_to_muster_out,
 C0bfdfc4f47,U53001d122f,2d W. Va. Infy,1861-07,1861-09,transfer,,DYER1:p887,DYER1_024
 C0bfdfc4f47,U2dab1cbe94,"Batty. A, 1st Mich. Arty.",1861-07,1861-09,transfer,,DYER1:p887,DYER1_024
 C0bfdfc4f47,Ua3e559251b,Bracken's Ind. Cav,1861-07,1861-09,transfer,,DYER1:p887,DYER1_024
-C0bfdfc4f47,Ub49f56a63a,Burdsall's Ohio Cav.,1861-07,1861-08,no_change_to_muster_out,,DYER1:p887,DYER1_024
+C0bfdfc4f47,U430f614266,Burdsall's Ohio Cav.,1861-07,1861-08,no_change_to_muster_out,,DYER1:p887,DYER1_024
 C740b6fc19b,Ua28681db1b,10th Ohio Infy,1861-07,1861-09,transfer,,DYER1:p887,DYER1_024
 C740b6fc19b,Ub73dcd7c19,13th Ohio Infy,1861-07,1861-09,transfer,,DYER1:p887,DYER1_024
-C740b6fc19b,Ud0baed00fa,17th Ohio Infy .,1861-07,1861-08,no_change_to_muster_out,,DYER1:p887,DYER1_024
+C740b6fc19b,Ua630343c5c,17th Ohio Infy .,1861-07,1861-08,no_change_to_muster_out,,DYER1:p887,DYER1_024
 C740b6fc19b,Uee715af678,28th Ohio Infy,1861-07,1861-09,transfer,,DYER1:p887,DYER1_024
 C740b6fc19b,U65b718d6be,Schambeck's Ill. Cav,1861-07,1861-09,transfer,,DYER1:p887,DYER1_024
 C740b6fc19b,U6520221427,Batty E. 4th U.S. Arty.,1861-07,1861-09,transfer,,DYER1:p887,DYER1_024
@@ -3174,9 +3174,9 @@ Cfe8a45cffa,U7a6de8ffb6,1st Ky. Infy,1861-07,1861-10,transfer,,DYER1:p887,DYER1_
 Cfe8a45cffa,U19ac4c9615,2d Ky. Infy,1861-07,1861-10,transfer,,DYER1:p887,DYER1_024
 Cfe8a45cffa,U32bce7c96a,11th Ohio Infy,1861-07,1861-10,transfer,,DYER1:p887,DYER1_024
 Cfe8a45cffa,U232bc10a9b,12th Ohio Infy,1861-07,1861-09,transfer,,DYER1:p887,DYER1_024
-Cfe8a45cffa,U588e853963,18th Ohio Infy,1861-07,1861-08,no_change_to_muster_out,,DYER1:p887,DYER1_024
-Cfe8a45cffa,U3891d52864,19th Ohio Infy.,1861-07,1861-08,no_change_to_muster_out,,DYER1:p887,DYER1_024
-Cfe8a45cffa,U83d31687d5,22d Ohio Infy,1861-07,1861-08,no_change_to_muster_out,,DYER1:p888,DYER1_024
+Cfe8a45cffa,U39d0fd202a,18th Ohio Infy,1861-07,1861-08,no_change_to_muster_out,,DYER1:p887,DYER1_024
+Cfe8a45cffa,U594481f980,19th Ohio Infy.,1861-07,1861-08,no_change_to_muster_out,,DYER1:p887,DYER1_024
+Cfe8a45cffa,U7f17a299a3,22d Ohio Infy,1861-07,1861-08,no_change_to_muster_out,,DYER1:p888,DYER1_024
 Cfe8a45cffa,U37bff18732,23d Ohio Infy,1861-07,1861-09,transfer,,DYER1:p888,DYER1_024
 Cfe8a45cffa,U5ec8b6c2f6,Cotter's Ohio Batty.,1861-07,1861-08,no_change_to_muster_out,,DYER1:p888,DYER1_024
 Cfe8a45cffa,U498d8cdf83,3d Indpt. Co. Ohio Cav.,1861-07,1861-10,transfer,,DYER1:p888,DYER1_024
@@ -3425,7 +3425,7 @@ C5818da7d99,U7239070a4c,111th Penna. Infy,1862-03,1862-05,transfer,,DYER1:p902,D
 C5818da7d99,U9f9021de54,2d Del. Infy,1862-03,1862-06,transfer,,DYER1:p903,DYER1_025
 C5818da7d99,Ua3bedc3ed1,2d Md. Infy,1862-03,1862-04,transfer,,DYER1:p903,DYER1_025
 C5818da7d99,U60cf7272c7,3d Md. Infy,1862-03,1862-05,transfer,,DYER1:p903,DYER1_025
-C5818da7d99,U57a1a9955b,"Balto. Md., Light Infy.",1862-03,1862-05,consolidated,,DYER1:p903,DYER1_025
+C5818da7d99,U5e1ad203c7,"Balto. Md., Light Infy.",1862-03,1862-05,consolidated,,DYER1:p903,DYER1_025
 C5818da7d99,U5eaa3f3153,67th Penna. Infy,1862-04,1862-07,transfer,,DYER1:p903,DYER1_025
 C5818da7d99,U20cd30184e,7th N.Y. State Militia.,1862-05,1862-07,transfer,,DYER1:p903,DYER1_025
 C5818da7d99,U2a3e489462,13th N.Y. State Militia.,1862-05,1862-07,transfer,,DYER1:p903,DYER1_025
@@ -3679,7 +3679,7 @@ Cc5eedd3e49,U8d94521630,10th Md. Infy,1863-12,1864-01,no_change_to_muster_out,,D
 Cc5eedd3e49,U23996d6cac,131st Ohio Infy,1864-05,1864-08,no_change_to_muster_out,,DYER1:p917,DYER1_025
 Cc5eedd3e49,U54cb1e9252,137th Ohio Infy,1864-05,1864-08,no_change_to_muster_out,,DYER1:p917,DYER1_025
 Cc5eedd3e49,U3fe2e76881,192d Penna. Infy,1864-07,1864-08,transfer,,DYER1:p917,DYER1_025
-Cc5eedd3e49,Ud2ce4822a3,5th Mass. Infy,1864-08,1864-11,no_change_to_muster_out,,DYER1:p917,DYER1_025
+Cc5eedd3e49,Ueb0c297ddf,5th Mass. Infy,1864-08,1864-11,no_change_to_muster_out,,DYER1:p917,DYER1_025
 Cc5eedd3e49,Uc408e6f231,"Battys. H & K, 2d U. S",1864-08,1865-08,other,,DYER1:p917,DYER1_025
 Cc5eedd3e49,U930f9a7b19,"Battys. H & K, 2d U. S",1864-08,1865-08,other,,DYER1:p917,DYER1_025
 Cc5eedd3e49,U2e84a78d08,91st N.Y. Infy,1864-10,1865-02,transfer,,DYER1:p917,DYER1_025
@@ -3720,8 +3720,8 @@ Cfa88a78f09,Uacc2799f6a,5th Md Infy. Det,1864-05,1864-06,transfer,Det,DYER1:p919
 Cfa88a78f09,U98d7e38521,144th Ohio Infy. Co. G.,1864-05,1864-08,no_change_to_muster_out,Co. G,DYER1:p919,DYER1_025
 Cfa88a78f09,U1acce15245,11th Md. Infy.,1864-06,1864-07,transfer,,DYER1:p919,DYER1_025
 Cfa88a78f09,Uec0ca5c9c7,7th Del. Infy,1864-07,1864-08,no_change_to_muster_out,,DYER1:p919,DYER1_025
-Cfa88a78f09,Ud2ce4822a3,5th Mass. Infy,1864-07,1864-08,transfer,,DYER1:p919,DYER1_025
-Cfa88a78f09,Ub504e20500,8th Mass. Infy,1864-07,1864-11,no_change_to_muster_out,,DYER1:p919,DYER1_025
+Cfa88a78f09,Ueb0c297ddf,5th Mass. Infy,1864-07,1864-08,transfer,,DYER1:p919,DYER1_025
+Cfa88a78f09,Ua1fcbba2e7,8th Mass. Infy,1864-07,1864-11,no_change_to_muster_out,,DYER1:p919,DYER1_025
 Cfa88a78f09,Ucaec61ad3b,193d Penna. Infy,1864-07,1864-11,no_change_to_muster_out,,DYER1:p919,DYER1_025
 Cfa88a78f09,U98e17cc0ed,194th Penna. Infy.,1864-07,1864-11,no_change_to_muster_out,,DYER1:p919,DYER1_025
 Cfa88a78f09,U03e2be9a68,196th Penna. Infy,1864-07,1864-08,transfer,,DYER1:p919,DYER1_025
@@ -3867,7 +3867,7 @@ Cba14f4b5c3,Ub5af4c8fb8,27th Indiana Infy,1862-04,1862-06,transfer,,DYER1:p928,D
 Cba14f4b5c3,U069129a29b,2d Mass. Infy,1862-04,1862-06,transfer,,DYER1:p928,DYER1_025
 Cba14f4b5c3,Ueec9fa02c6,29th Penna. Infy,1862-04,1862-06,transfer,,DYER1:p928,DYER1_025
 Cba14f4b5c3,Ud9b89ec6d2,3d Wis. Infy,1862-04,1862-06,transfer,,DYER1:p928,DYER1_025
-Cba14f4b5c3,U492bbd0747,Collis' Penna. Zouaves,1862-04,1862-06,transfer,,DYER1:p928,DYER1_025
+Cba14f4b5c3,U6c2604f93f,Collis' Penna. Zouaves,1862-04,1862-06,transfer,,DYER1:p928,DYER1_025
 C3f6a891030,U53afad79cd,"Batty. M, lst N.Y. Arty.",1862-04,1862-06,transfer,,DYER1:p928,DYER1_025
 C3f6a891030,Ue6dcacd775,"Indpt. Batty. E, Pa. Arty.",1862-04,1862-06,transfer,,DYER1:p928,DYER1_025
 C3f6a891030,Uf434bf4d12,"Indpt. Batty. F, Pa. Arty.",1862-04,1862-06,transfer,,DYER1:p928,DYER1_025
@@ -4053,7 +4053,7 @@ Ceecb38e2ef,Uf434bf4d12,"Indpt. Batty. F, Pa. Arty",1862-08,1862-09,transfer,,DY
 C39f00039a8,U4f8f81c938,54th N.Y. Infy,1862-06,1862-09,transfer,,DYER1:p941,DYER1_026
 C39f00039a8,U28b9261d0e,58th N.Y. Infy,1862-06,1862-09,transfer,,DYER1:p941,DYER1_026
 C39f00039a8,U65bc648195,75th Penna. Infy,1862-06,1862-09,transfer,,DYER1:p941,DYER1_026
-C39f00039a8,U9e86c18314,"Batty. L, 2d N.Y. Arty",1862-08,1862-09,transfer,,DYER1:p941,DYER1_026
+C39f00039a8,U7a6b5ba924,"Batty. L, 2d N.Y. Arty",1862-08,1862-09,transfer,,DYER1:p941,DYER1_026
 Cc78445ac3e,U257313f3e0,"Batty. I, 1st Ohio Arty",1862-06,1862-09,transfer,,DYER1:p941,DYER1_026
 C1c08c387c4,U53001d122f,2d West Va. Infy,1862-06,1862-09,transfer,,DYER1:p941,DYER1_026
 C1c08c387c4,U4a42db9b5f,3d West Va. Infy,1862-06,1862-09,transfer,,DYER1:p941,DYER1_026
@@ -4111,7 +4111,7 @@ Ce550e3ef48,Ub76816fc7e,6th Maine Indpt. Batty,1862-06,1862-09,transfer,,DYER1:p
 Ce550e3ef48,U5cb2e6771d,"Batty. K, 1st N.Y. Arty",1862-06,1862-09,transfer,,DYER1:p945,DYER1_026
 Ce550e3ef48,Uee30bff591,"Batty. L, 1st N.Y. Arty",1862-06,1862-06,transfer,,DYER1:p945,DYER1_026
 Ce550e3ef48,U53afad79cd,"Batty. M, 1st N.Y. Arty",1862-06,1862-09,transfer,,DYER1:p945,DYER1_026
-Ce550e3ef48,U9e86c18314,"Batty. L, 2d N.Y. Arty",1862-06,1862-08,transfer,,DYER1:p945,DYER1_026
+Ce550e3ef48,U7a6b5ba924,"Batty. L, 2d N.Y. Arty",1862-06,1862-08,transfer,,DYER1:p945,DYER1_026
 Ce550e3ef48,Uc804e96cac,10th N.Y. Indpt. Batty,1862-06,1862-09,transfer,,DYER1:p945,DYER1_026
 Ce550e3ef48,Ue6dcacd775,Indpt. Batty. E. Pa. A,1862-06,1862-09,transfer,,DYER1:p946,DYER1_026
 Ce550e3ef48,Uf434bf4d12,"Indpt. Batty. F, Pa. A",1862-06,1862-09,transfer,,DYER1:p946,DYER1_026
@@ -4232,10 +4232,10 @@ Cb31d254bda,U3b6fe20f26,24th Mass. Infy,1862-04,1863-01,transfer,,DYER1:p954,DYE
 Cb31d254bda,Ued8a953b19,27th Mass. Infy,1862-04,1862-07,transfer,,DYER1:p954,DYER1_026
 Cb31d254bda,Ueeee34b829,9th N.J. Infy,1862-07,1862-11,transfer,,DYER1:p954,DYER1_026
 Cb31d254bda,U71880add5d,5th R. I. Infy,1862-07,1863-01,transfer,,DYER1:p954,DYER1_026
-Cb31d254bda,Ub504e20500,8th Mass. Infy,1862-11,1862-12,transfer,,DYER1:p954,DYER1_026
+Cb31d254bda,Ufb8ea1336c,8th Mass. Infy,1862-11,1862-12,transfer,,DYER1:p954,DYER1_026
 Cb31d254bda,Uc484cacfa2,44th Mass. Infy,1862-11,1863-01,transfer,,DYER1:p954,DYER1_026
 Ce6ce10f4fb,Uc2a9f1978c,3d Maas. Infy,1862-11,1862-12,transfer,,DYER1:p955,DYER1_026
-Ce6ce10f4fb,Ud2ce4822a3,5th Maas. Infy,1862-11,1862-12,transfer,,DYER1:p955,DYER1_026
+Ce6ce10f4fb,U45882a0a9f,5th Maas. Infy,1862-11,1862-12,transfer,,DYER1:p955,DYER1_026
 Ce6ce10f4fb,Ued8a953b19,27th Mass. Infy,1862-11,1862-12,transfer,,DYER1:p955,DYER1_026
 Ce6ce10f4fb,U95600470f8,46th Mass. Infy,1862-11,1862-12,transfer,,DYER1:p955,DYER1_026
 Ce6ce10f4fb,Ueeee34b829,9th N.J. Infy,1862-11,1862-12,transfer,,DYER1:p955,DYER1_026
@@ -4257,12 +4257,12 @@ Cd2f72a3ca4,Ufeb3b8fc37,17th Mass. Infy,1862-12,1863-01,transfer,,DYER1:p956,DYE
 Cd2f72a3ca4,U7b3b4d8420,42d Mass. Infy,1862-12,1863-01,transfer,,DYER1:p956,DYER1_026
 Cd2f72a3ca4,U95600470f8,46th Mass. Infy,1862-12,1863-01,transfer,,DYER1:p956,DYER1_026
 Cd2f72a3ca4,Uc727493af9,51st Mass. Infy,1862-12,1863-01,transfer,,DYER1:p956,DYER1_026
-Cb6a0251d82,Ud2ce4822a3,5th Mass. Infy,1862-12,1863-01,transfer,,DYER1:p956,DYER1_026
+Cb6a0251d82,U45882a0a9f,5th Mass. Infy,1862-12,1863-01,transfer,,DYER1:p956,DYER1_026
 Cb6a0251d82,U4c14c42332,25th Mass. Infy,1862-12,1863-01,transfer,,DYER1:p956,DYER1_026
 Cb6a0251d82,Ued8a953b19,27th Mass. Infy,1862-12,1863-01,transfer,,DYER1:p956,DYER1_026
 Cb6a0251d82,U7b0b5fc86a,48th Mass. Infy,1862-12,1863-01,transfer,,DYER1:p956,DYER1_026
 Cea3e9d08ed,U069129a29b,2d Mass. Infy,1862-12,1863-01,transfer,,DYER1:p956,DYER1_026
-Cea3e9d08ed,Ub504e20500,8th Mass. Infy,1862-12,1863-01,transfer,,DYER1:p957,DYER1_026
+Cea3e9d08ed,Ufb8ea1336c,8th Mass. Infy,1862-12,1863-01,transfer,,DYER1:p957,DYER1_026
 Cea3e9d08ed,U83c3531a09,28d Mass Infy,1862-12,1863-01,transfer,,DYER1:p957,DYER1_026
 Cea3e9d08ed,Ueeee34b829,9th N.J. Infy,1862-12,1863-01,transfer,,DYER1:p957,DYER1_026
 Ce78324f32a,U021d64e2d8,11th Me. Infy,1862-12,1863-01,transfer,,DYER1:p957,DYER1_026
@@ -4289,7 +4289,7 @@ Cfad6b3400d,Ufeb3b8fc37,17th Mass. Infy,1863-01,1863-07,transfer,,DYER1:p958,DYE
 Cfad6b3400d,Uff63bc9f27,43d Mass. Infy,1863-01,1863-06,transfer,,DYER1:p958,DYER1_026
 Cfad6b3400d,U95600470f8,46th Mass. Infy,1863-01,1863-06,no_change_to_muster_out,,DYER1:p959,DYER1_026
 Cfad6b3400d,Uc727493af9,51st Mass. Infy,1863-01,1863-06,transfer,,DYER1:p959,DYER1_026
-Cc709e1c9ca,U887493248d,6th Mass. Infy,1863-01,1863-06,no_change_to_muster_out,,DYER1:p959,DYER1_026
+Cc709e1c9ca,U6ea84e3549,6th Mass. Infy,1863-01,1863-06,no_change_to_muster_out,,DYER1:p959,DYER1_026
 Cc709e1c9ca,U4c14c42332,25th Mass. Infy,1863-01,1863-07,transfer,,DYER1:p959,DYER1_026
 Cc709e1c9ca,Ued8a953b19,27th Mass. Infy,1863-01,1863-07,transfer,,DYER1:p959,DYER1_026
 Cc709e1c9ca,U95600470f8,46th Mass Infy,1863-01,1863-06,transfer,,DYER1:p959,DYER1_026
@@ -4325,7 +4325,7 @@ C7ab008bfa4,U0c107fbedc,158th Penna. Infy,1863-01,1863-03,transfer,,DYER1:p961,D
 C7ab008bfa4,U4614371093,171st Penna. Infy,1863-01,1863-03,transfer,,DYER1:p961,DYER1_026
 C7ab008bfa4,Ueeb92534e6,175th Penna. Infy,1863-01,1863-03,transfer,,DYER1:p961,DYER1_026
 C4dd20b4d38,Uc2a9f1978c,3d Mass. Infy,1863-01,1863-04,transfer,,DYER1:p961,DYER1_026
-C4dd20b4d38,Ub504e20500,8th Mass. Infy,1863-01,1863-04,transfer,,DYER1:p962,DYER1_026
+C4dd20b4d38,Ufb8ea1336c,8th Mass. Infy,1863-01,1863-04,transfer,,DYER1:p962,DYER1_026
 C4dd20b4d38,Uc4157425ae,158th N.Y. Infy,1863-01,1863-04,transfer,,DYER1:p962,DYER1_026
 C4dd20b4d38,U4d4f8441b1,168th Penna. Infy,1863-01,1863-04,transfer,,DYER1:p962,DYER1_026
 C4dd20b4d38,Udfd2479ce7,132d N.Y. Infy,1863-03,1863-04,transfer,,DYER1:p962,DYER1_026
@@ -4351,7 +4351,7 @@ C68d96ce93b,Uc6edefb879,85th N.Y. Infy,1863-05,1863-07,transfer,,DYER1:p963,DYER
 C68d96ce93b,Uef1f3654c3,96th N.Y. Infy,1863-05,1863-07,transfer,,DYER1:p963,DYER1_026
 C68d96ce93b,U5bbad4f67f,101st Penna. Infy,1863-05,1863-07,transfer,,DYER1:p963,DYER1_026
 C68d96ce93b,Uad679226ab,103d Penna. Infy,1863-05,1863-07,transfer,,DYER1:p963,DYER1_026
-C68d96ce93b,Ub504e20500,8th Mass. Infy (3 Co's),1863-05,1863-06,transfer,3 Cos.,DYER1:p963,DYER1_026
+C68d96ce93b,Ufb8ea1336c,8th Mass. Infy (3 Co's),1863-05,1863-06,transfer,3 Cos.,DYER1:p963,DYER1_026
 C68d96ce93b,Uab7c98d746,24th N.Y. Indpt. Batty,1863-05,1863-07,transfer,,DYER1:p963,DYER1_026
 C68d96ce93b,U51c519dac8,12th N.Y. Cav. (Co. E),1863-06,1863-07,transfer,Co. E,DYER1:p963,DYER1_026
 C68d96ce93b,U768f7b51d6,3d N.Y. Cav. (Co. D),1863-05,1863-06,transfer,Co. D,DYER1:p963,DYER1_026
@@ -4362,7 +4362,7 @@ C6214776b4c,U1f881cde3f,98th N.Y. Infy,1863-05,1863-08,transfer,,DYER1:p964,DYER
 C6214776b4c,U8e8e36d701,"Batty. C, 1st U.S. Arty",1863-05,1863-08,transfer,,DYER1:p964,DYER1_026
 C6214776b4c,U768f7b51d6,3d N.Y. Cav. (Co's B. C),1863-05,1863-06,transfer,"Cos. B, C",DYER1:p964,DYER1_026
 Cf35af11011,Uc2a9f1978c,3d Mass. Infy,1863-04,1863-06,no_change_to_muster_out,,DYER1:p964,DYER1_026
-Cf35af11011,Ub504e20500,8th Mass. Infy,1863-04,1863-06,transfer,,DYER1:p964,DYER1_026
+Cf35af11011,Ufb8ea1336c,8th Mass. Infy,1863-04,1863-06,transfer,,DYER1:p964,DYER1_026
 Cf35af11011,Uc4157425ae,158th N.Y. Infy,1863-04,1863-07,transfer,,DYER1:p964,DYER1_026
 Cf35af11011,U0705e1c71f,58th Penna. Infy,1863-04,1863-06,transfer,,DYER1:p964,DYER1_026
 Cf35af11011,Ueeee34b829,9th N.J. Infy,1863-06,1863-07,transfer,,DYER1:p964,DYER1_026
@@ -4516,7 +4516,7 @@ Cfae6f320c4,U17e09d3b9c,26th Ky. Infy,1865-02,1865-07,no_change_to_muster_out,,D
 Cfae6f320c4,U299ed68ee4,25th Mich. Infy,1865-02,1865-06,no_change_to_muster_out,,DYER1:p976,DYER1_027
 Cfae6f320c4,U5fb43e1ba7,52d Penna. Infy,1865-04,1865-07,no_change_to_muster_out,,DYER1:p976,DYER1_027
 Cfae6f320c4,Udfd2479ce7,132d N.Y. Infy,1865-04,1865-06,no_change_to_muster_out,,DYER1:p976,DYER1_027
-Cc78530c0c6,U6e002417c5,33d Mich. Infy,1865-02,1865-06,no_change_to_muster_out,,DYER1:p976,DYER1_027
+Cc78530c0c6,U237cb7c48b,33d Mich. Infy,1865-02,1865-06,no_change_to_muster_out,,DYER1:p976,DYER1_027
 Cc78530c0c6,U32bce7c96a,11th Ohio Infy,1865-02,1865-06,no_change_to_muster_out,,DYER1:p976,DYER1_027
 Cc78530c0c6,U1dc6530e0f,118th Ohio Infy,1865-02,1865-06,no_change_to_muster_out,,DYER1:p976,DYER1_027
 Cc78530c0c6,U63bb699221,80th Ind. Infy,1865-02,1865-06,no_change_to_muster_out,,DYER1:p976,DYER1_027
@@ -4800,7 +4800,7 @@ Ccb132901b1,Ud27362b329,176 Penna. Infy,1863-01,1863-02,transfer,,DYER1:p996,DYE
 Ca64c4485c4,U89a90caa19,"Batty. B, 3d N.Y. Arty",1863-01,1863-04,transfer,,DYER1:p996,DYER1_027
 Ca64c4485c4,U9e1a2fc293,"Batty. C, 3d N.Y. Arty",1863-01,1863-05,no_change_to_muster_out,,DYER1:p996,DYER1_027
 Ca64c4485c4,U15873d70d5,Batty 3d N.Y. Arty,1863-01,1863-04,transfer,,DYER1:p997,DYER1_027
-Ca64c4485c4,U540ac9a0f6,N.Y. Marine Arty. Det,1863-01,1863-03,broken_up,Det,DYER1:p997,DYER1_027
+Ca64c4485c4,Ued18dc3c96,N.Y. Marine Arty. Det,1863-01,1863-03,broken_up,Det,DYER1:p997,DYER1_027
 Ca64c4485c4,U8e8e36d701,"Batty. C, 1st U.S. Arty",1863-01,1863-04,transfer,,DYER1:p997,DYER1_027
 C293afde7ec,U41cdd69325,9th Me. Infy,1863-06,1863-07,transfer,,DYER1:p997,DYER1_027
 C293afde7ec,U40a60e317f,7th N. H. 5 Co's,1863-06,1863-07,transfer,5 Co's,DYER1:p997,DYER1_027
@@ -5248,7 +5248,7 @@ C846cfe0a37,U0d36f889c7,19th Conn. 2d H.,1863-02,1863-04,transfer,,DYER1:p1027,D
 Cdeac5945e3,U2caf059bf1,1st Mass. Heavy Arty,1863-02,1863-04,transfer,,DYER1:p1027,DYER1_028
 Cdeac5945e3,U3b6fe20f26,24th Mass. Infy,1863-02,1863-04,transfer,,DYER1:p1027,DYER1_028
 Cdeac5945e3,U9ffb75d7fa,2d N.Y. Heavy Arty,1863-02,1863-04,transfer,,DYER1:p1027,DYER1_028
-Cdeac5945e3,U7ea5f51227,3d Battn. N.Y. Heavy A.,1863-02,1863-04,transfer,,DYER1:p1027,DYER1_028
+Cdeac5945e3,U5dd2ff612e,3d Battn. N.Y. Heavy A.,1863-02,1863-04,transfer,,DYER1:p1027,DYER1_028
 Cdeac5945e3,Uc1082ddfa9,1st Wis. Heavy A. Co. A.,1863-02,1863-04,transfer,Co. A,DYER1:p1027,DYER1_028
 C496a22c65e,U9c2a3488be,1st Penna. Reserves,1863-02,1863-06,transfer,,DYER1:p1028,DYER1_028
 C496a22c65e,Ub30697e76d,2d Penna. Reserves,1863-02,1863-06,transfer,,DYER1:p1028,DYER1_028
@@ -5306,7 +5306,7 @@ C08b5aaee72,Uf62adcb992,Indpt. Batty H. Pa. Arty.,1863-02,1863-04,transfer,,DYER
 C08b5aaee72,U7410c41771,19th N.Y. Indpt. Batty.,1863-02,1863-04,transfer,,DYER1:p1031,DYER1_028
 C08b5aaee72,U3fbd1294ec,27th N.Y. Indpt. Batty.,1863-02,1863-07,transfer,,DYER1:p1031,DYER1_028
 C08b5aaee72,U4f925b87fa,"Batty. A, 1st W. Va. Arty.",1863-02,1863-07,transfer,,DYER1:p1031,DYER1_028
-C08b5aaee72,U8d58f3c0f7,1st Del. Batty,1863-02,1863-04,transfer,,DYER1:p1031,DYER1_028
+C08b5aaee72,U7dfea0ec61,1st Del. Batty,1863-02,1863-04,transfer,,DYER1:p1031,DYER1_028
 C08b5aaee72,Uba0b06899c,Batty. B. Md. Arty,1863-06,1863-07,transfer,,DYER1:p1031,DYER1_028
 C08b5aaee72,U9e9981bc2e,17th N.Y. Indpt. Batty.,1863-06,1863-07,transfer,,DYER1:p1031,DYER1_028
 C08b5aaee72,U135938d22f,30th N.Y. Indpt. Batty.,1863-06,1863-07,transfer,,DYER1:p1031,DYER1_028
@@ -5318,7 +5318,7 @@ C08b5aaee72,Ufba027fe05,Keystone Penna. Batty.,1863-06,1863-07,transfer,,DYER1:p
 C08b5aaee72,Ua3a36c61a4,"Batty. K, 1st Mich. Arty.",1863-06,1863-09,transfer,,DYER1:p1031,DYER1_028
 C08b5aaee72,Ue7ac617682,2d Conn. Indpt. Batty,1863-07,1863-08,transfer,,DYER1:p1031,DYER1_028
 C08b5aaee72,U7410c41771,19th N.Y. Indpt. Batty.,1863-07,1864-04,transfer,,DYER1:p1031,DYER1_028
-C08b5aaee72,U8d58f3c0f7,1st Del. Batty,1863-07,1863-08,transfer,,DYER1:p1031,DYER1_028
+C08b5aaee72,U7dfea0ec61,1st Del. Batty,1863-07,1863-08,transfer,,DYER1:p1031,DYER1_028
 C08b5aaee72,Uc804e96cac,10th N.Y. Indpt. Batty.,1863-07,1864-06,consolidated,,DYER1:p1032,DYER1_028
 C08b5aaee72,U6fa6caaef4,7th Mass. Indpt. Batty.,1863-07,1864-01,transfer,,DYER1:p1032,DYER1_028
 C08b5aaee72,U6b7e9b3e8e,Batty. F. 1st N.Y. Arty.,1863-07,1864-05,transfer,,DYER1:p1032,DYER1_028
@@ -5329,7 +5329,7 @@ C08b5aaee72,U0f16f14519,Batty. F. 1st W. Va. Arty.,1863-07,1863-12,transfer,,DYE
 C08b5aaee72,U1761545919,"Batty. I, 5th U. S. Arty.",1863-07,1863-11,transfer,,DYER1:p1032,DYER1_028
 C08b5aaee72,U9d027f697c,"Batty. L, 5th U. S. Arty.",1863-08,1864-07,transfer,,DYER1:p1032,DYER1_028
 C08b5aaee72,Ue7ac617682,2d Conn. Indpt. Batty,1863-10,1864-02,transfer,,DYER1:p1032,DYER1_028
-C08b5aaee72,U8d58f3c0f7,1st Del. Batty,1863-10,1864-02,transfer,,DYER1:p1032,DYER1_028
+C08b5aaee72,U7dfea0ec61,1st Del. Batty,1863-10,1864-02,transfer,,DYER1:p1032,DYER1_028
 C08b5aaee72,U865f2a0c11,3d N.J. Batty,1863-10,1864-05,transfer,,DYER1:p1032,DYER1_028
 C08b5aaee72,Uf884104e02,4th N.J. Batty,1863-10,1864-04,transfer,,DYER1:p1032,DYER1_028
 C08b5aaee72,U5ba389a444,5th N.J. Batty,1863-10,1864-04,transfer,,DYER1:p1032,DYER1_028
@@ -5486,7 +5486,7 @@ C18e2bd9dae,U25f7366cf9,143d Ohio Infy,1864-05,1864-06,transfer,,DYER1:p1040,DYE
 C18e2bd9dae,U4ce2f554f0,150th Ohio Infy,1864-05,1864-07,transfer,,DYER1:p1041,DYER1_028
 C18e2bd9dae,U842b94027d,13th Mich. Indpt. Batty.,1864-05,1864-07,transfer,,DYER1:p1041,DYER1_028
 C18e2bd9dae,U4236da37b7,"14th Mich, Indpt. Batty.",1864-05,1864-08,transfer,,DYER1:p1041,DYER1_028
-C18e2bd9dae,U0d2640a3f6,1st Penna. Arty. Battn.,1864-06,1864-09,no_change_to_muster_out,,DYER1:p1041,DYER1_028
+C18e2bd9dae,U8cbf47d02a,1st Penna. Arty. Battn.,1864-06,1864-09,no_change_to_muster_out,,DYER1:p1041,DYER1_028
 C18e2bd9dae,Ua1d18fe150,"Batty. D, 1st R. I. Arty.",1864-06,1864-07,transfer,,DYER1:p1041,DYER1_028
 C18e2bd9dae,Ufbe1f345fd,"Batty. A, 4th U.S. Arty.",1864-06,1864-07,transfer,,DYER1:p1041,DYER1_028
 C18e2bd9dae,Uadecb81490,151st Ohio Infy,1864-07,1864-08,no_change_to_muster_out,,DYER1:p1041,DYER1_028
@@ -5535,7 +5535,7 @@ Ce0204ea5be,U0063f27b56,9th Co. Mass. H. A,1864-05,1865-09,designation_changed,,
 Ce0204ea5be,Ufc4970b73e,10th Co. Mass. H. A,1864-05,1864-10,transfer,,DYER1:p1043,DYER1_028
 Ce0204ea5be,U158624a38e,11th Co. Mass. H. A,1864-05,1864-10,transfer,,DYER1:p1043,DYER1_028
 Ce0204ea5be,U76c13197a1,12th Co. Mass. H. A,1864-05,1864-10,transfer,,DYER1:p1043,DYER1_028
-Ce0204ea5be,U0d2640a3f6,1st Penna. L. A. Battn.,1864-05,1864-10,transfer,,DYER1:p1043,DYER1_028
+Ce0204ea5be,U8cbf47d02a,1st Penna. L. A. Battn.,1864-05,1864-10,transfer,,DYER1:p1043,DYER1_028
 Ce0204ea5be,Ud1f1ad18ac,"Batty. G, 3d U.S. Arty.",1864-06,1864-07,transfer,,DYER1:p1043,DYER1_028
 Ce0204ea5be,U8b9d471fc0,14th Co Mass. H. A,1864-06,1864-10,transfer,,DYER1:p1043,DYER1_028
 Ce0204ea5be,U4236da37b7,14th Mich. Indpt. Batty.,1864-12,1865-07,no_change_to_muster_out,,DYER1:p1043,DYER1_028
@@ -5549,10 +5549,10 @@ C8bca884228,Ud1f1ad18ac,"Batty. G, 3d U.S. Arty.",1864-12,1865-04,transfer,,DYER
 C8bca884228,Uc458d07b21,"Batty. G, 1st Penna. Arty.",1865-04,1865-06,no_change_to_muster_out,,DYER1:p1044,DYER1_028
 C1d63a96f29,U2caf059bf1,1st Mass. Heavy Arty,1863-04,1864-04,transfer,,DYER1:p1044,DYER1_028
 C1d63a96f29,U9ffb75d7fa,2d N.Y. Heavy Arty,1863-04,1864-04,transfer,,DYER1:p1044,DYER1_028
-C1d63a96f29,U7ea5f51227,3d Battn. N.Y. H. A,1863-04,1863-06,transfer,,DYER1:p1044,DYER1_028
+C1d63a96f29,U5dd2ff612e,3d Battn. N.Y. H. A,1863-04,1863-06,transfer,,DYER1:p1044,DYER1_028
 C1d63a96f29,Uc1082ddfa9,"1st Wis. H. A., Co. A",1863-04,1863-05,transfer,Co. A,DYER1:p1044,DYER1_028
 C1d63a96f29,Udb104f5617,4th N.Y. Heavy Arty,1863-04,1863-05,transfer,,DYER1:p1044,DYER1_028
-C1d63a96f29,Ud3f05ea3b5,10th Mich. Batty,1863-04,1863-06,transfer,,DYER1:p1044,DYER1_028
+C1d63a96f29,Ua3a36c61a4,10th Mich. Batty,1863-04,1863-06,transfer,,DYER1:p1044,DYER1_028
 C1d63a96f29,U7c76662fd2,"5th N.Y. H. A., I, K, L, M.",1863-05,1863-11,transfer,"Cos. I, K, L, M",DYER1:p1044,DYER1_028
 C1d63a96f29,Ua986caa8e4,47th N.Y. S. M,1863-06,1863-07,transfer,,DYER1:p1044,DYER1_028
 C1d63a96f29,U3f62457d17,2d Penna. Heavy Arty.,1864-03,1864-06,transfer,,DYER1:p1044,DYER1_028
@@ -5569,7 +5569,7 @@ C1d63a96f29,Uc458d07b21,"Batty. G, 1st Penna. Arty.",1864-05,1864-07,transfer,,D
 C1d63a96f29,Uee0c2a952b,"Batty. H, 1st Penna. Arty.",1864-05,1865-06,no_change_to_muster_out,,DYER1:p1045,DYER1_028
 C1d63a96f29,Uddf59e0972,"Batty. D, Md. Arty",1864-06,1864-08,transfer,,DYER1:p1045,DYER1_028
 C1d63a96f29,Uaa26573b64,"Batty. G, 2d U.S. Arty.",1864-06,1865-08,other,,DYER1:p1045,DYER1_028
-C1d63a96f29,Ucd6b869cf4,6th Mass. S. M. Infy,1864-07,1864-08,transfer,,DYER1:p1045,DYER1_028
+C1d63a96f29,Ub4252db2d7,6th Mass. S. M. Infy,1864-07,1864-08,transfer,,DYER1:p1045,DYER1_028
 C1d63a96f29,U99ff3c2711,18th Mass. Co,1864-07,1864-11,no_change_to_muster_out,,DYER1:p1045,DYER1_028
 C1d63a96f29,U2ad71c1c51,84th N.Y. Infy. S. M,1864-07,1864-08,transfer,,DYER1:p1045,DYER1_028
 C1d63a96f29,U393516f17a,"Penna. Battn, 2 Co's",1864-07,1864-11,no_change_to_muster_out,2 Co's,DYER1:p1045,DYER1_028
@@ -5601,7 +5601,7 @@ C28fa4dd181,U4f7b7f4bde,1st Conn. Heavy Arty,1863-04,1863-05,transfer,,DYER1:p10
 C28fa4dd181,U0d36f889c7,19th Conn. 2d H. A.,1863-04,1864-02,transfer,,DYER1:p1047,DYER1_028
 C28fa4dd181,U04010910a8,34th Mass. Infy,1863-04,1863-05,transfer,,DYER1:p1047,DYER1_028
 C28fa4dd181,U7dd42b3679,16th West Va. Infy,1863-04,1863-06,no_change_to_muster_out,,DYER1:p1047,DYER1_028
-C28fa4dd181,U7ea5f51227,3d Battn. N.Y. H. Arty.,1863-05,1864-01,designation_changed,,DYER1:p1047,DYER1_028
+C28fa4dd181,U5dd2ff612e,3d Battn. N.Y. H. Arty.,1863-05,1864-01,designation_changed,,DYER1:p1047,DYER1_028
 C28fa4dd181,U4f7b7f4bde,1st Conn. Heavy Arty,1863-12,1864-03,transfer,,DYER1:p1047,DYER1_028
 C28fa4dd181,U2caf059bf1,1st Mass. Heavy Arty.,1864-04,1864-05,transfer,,DYER1:p1047,DYER1_028
 C28fa4dd181,U9ffb75d7fa,2d N.Y. Heavy Arty,1864-04,1864-05,transfer,,DYER1:p1047,DYER1_028
@@ -5684,7 +5684,7 @@ Ca14e217b41,U6ee131bc40,12th Vet. Res. Corps,1864-08,1864-08,transfer,,DYER1:p10
 Ca14e217b41,Uc1082ddfa9,1st Wis. Heavy Arty,1864-10,1865-06,no_change_to_muster_out,,DYER1:p1051,DYER1_028
 Ca14e217b41,U4833681518,10th N.Y. H. Arty. Det.,1864-10,1864-12,transfer,Det.,DYER1:p1051,DYER1_028
 C6497afcc87,U0d6de68412,16th Ind. Batty,1863-02,1864-05,transfer,,DYER1:p1051,DYER1_029
-C6497afcc87,U7e0830e7fc,"Co. A, Me. Coast Guard.",1864-03,1865-05,no_change_to_muster_out,,DYER1:p1051,DYER1_029
+C6497afcc87,U438ea3050e,"Co. A, Me. Coast Guard.",1864-03,1865-05,no_change_to_muster_out,,DYER1:p1051,DYER1_029
 Cde0836d5a0,U37bff18732,23 Ohio Infy,1863-06,1863-12,transfer,,DYER1:p1052,DYER1_029
 Cde0836d5a0,Uf3f2644eef,5th West Va. Infy,1863-06,1863-12,transfer,,DYER1:p1052,DYER1_029
 Cde0836d5a0,U2aca020497,9th West Va. Infy,1863-06,1863-08,transfer,,DYER1:p1052,DYER1_029
@@ -5704,7 +5704,7 @@ Cb682d7f927,Uc21dd35012,2d West Va. Cav,1863-07,1863-12,transfer,,DYER1:p1053,DY
 C15eb8f5084,Ufb9f7143ae,54th Penna. Infy,1863-06,1863-12,transfer,,DYER1:p1053,DYER1_029
 C15eb8f5084,Ue0548c1bac,1st West Va. Infy,1863-06,1863-12,transfer,,DYER1:p1053,DYER1_029
 C15eb8f5084,U30d8603173,Lafayette Penna. Cav,1863-06,1863-12,transfer,,DYER1:p1053,DYER1_029
-C15eb8f5084,Udc1e9da8ef,Washington Pa. Cav,1863-06,1863-12,transfer,,DYER1:p1053,DYER1_029
+C15eb8f5084,Ufce67ed6c2,Washington Pa. Cav,1863-06,1863-12,transfer,,DYER1:p1053,DYER1_029
 C15eb8f5084,U2b861508c9,Ringgold Penna. Cav,1863-06,1863-12,transfer,,DYER1:p1053,DYER1_029
 C15eb8f5084,U152b114fac,"Batty. E, 1st W. Va. Arty.",1863-06,1863-12,transfer,,DYER1:p1053,DYER1_029
 C15eb8f5084,Uaa0afe1543,15th West Va. Infy,1863-07,1863-12,transfer,,DYER1:p1053,DYER1_029
@@ -5826,7 +5826,7 @@ C75c05fcd96,U0939a07b47,2d Md. Pot. Home Brig.,1863-12,1864-04,transfer,,DYER1:p
 C75c05fcd96,Ue0548c1bac,1st W. Va. Infy,1863-12,1864-04,transfer,,DYER1:p1060,DYER1_029
 C75c05fcd96,U58bb35adf4,14th W. Va. Infy,1863-12,1864-04,transfer,,DYER1:p1060,DYER1_029
 C75c05fcd96,U30d8603173,Lafayette Pa. Cav,1863-12,1864-02,consolidated,,DYER1:p1060,DYER1_029
-C75c05fcd96,Udc1e9da8ef,Washington Pa. Cav,1863-12,1864-02,consolidated,,DYER1:p1060,DYER1_029
+C75c05fcd96,Ufce67ed6c2,Washington Pa. Cav,1863-12,1864-02,consolidated,,DYER1:p1060,DYER1_029
 C75c05fcd96,U2b861508c9,Ringgold Pa. Cav,1863-12,1864-02,consolidated,,DYER1:p1060,DYER1_029
 C75c05fcd96,U88c0b85128,"Batty. L, 1st Ill. Arty",1863-12,1864-04,transfer,,DYER1:p1060,DYER1_029
 C75c05fcd96,Ub44113c347,"Batty. D, 1st W. Va. Arty.",1863-12,1864-04,transfer,,DYER1:p1060,DYER1_029
@@ -6305,7 +6305,7 @@ C90854cdff3,Uc28f0aec22,1st Conn. Batty,1864-04,1864-08,transfer,,DYER1:p1092,DY
 C90854cdff3,U5ba389a444,5th N.J. Batty.,1864-04,1864-08,transfer,,DYER1:p1092,DYER1_030
 C90854cdff3,U0e3ed95957,"Batty. M, 1st U. S. Arty",1864-05,1864-05,transfer,,DYER1:p1092,DYER1_030
 C90854cdff3,U5f7bae3f7e,"Batty. E, 3d U.S. Arty.",1864-05,1864-06,transfer,,DYER1:p1092,DYER1_030
-C90854cdff3,U3de03eda09,"Batty. C, 3d R. I. Arty.",1864-06,1864-08,transfer,,DYER1:p1092,DYER1_030
+C90854cdff3,U7493fc90ca,"Batty. C, 3d R. I. Arty.",1864-06,1864-08,transfer,,DYER1:p1092,DYER1_030
 C90854cdff3,U140686b843,"Batty. E, 3d N.Y. Arty.",1864-06,1864-08,transfer,,DYER1:p1092,DYER1_030
 Cc935b13996,Ue662fe8252,40th Mass. Infy,1864-04,1864-05,transfer,,DYER1:p1092,DYER1_030
 Cc935b13996,U998cfec1fe,3d N.Y. Infy,1864-04,1864-05,transfer,,DYER1:p1092,DYER1_030
@@ -6375,7 +6375,7 @@ Caac5bdabf0,U88ce7c86d2,8th U.S. Col'd Infy,1864-10,1864-12,transfer,,DYER1:p109
 Caac5bdabf0,Ub457753809,46th U.S. Col'd Infy,1864-10,1864-12,transfer,,DYER1:p1096,DYER1_030
 Caac5bdabf0,U9ddc4276e1,41st U.S. Col'd Infy,1864-11,1864-12,transfer,,DYER1:p1096,DYER1_030
 Caac5bdabf0,U1301dfe523,127th U.S. Col'd Infy,1864-11,1864-12,transfer,,DYER1:p1096,DYER1_030
-C37ff365e89,U3de03eda09,"Batty. C, 3d R. I. Arty.",1864-04,1864-05,transfer,,DYER1:p1097,DYER1_030
+C37ff365e89,U7493fc90ca,"Batty. C, 3d R. I. Arty.",1864-04,1864-05,transfer,,DYER1:p1097,DYER1_030
 C37ff365e89,U579065e9a7,33d N.Y. Indpt. Batty,1864-04,1864-05,transfer,,DYER1:p1097,DYER1_030
 C37ff365e89,U5f7bae3f7e,"Batty. E, 3d U.S. Arty.",1864-04,1864-05,transfer,,DYER1:p1097,DYER1_030
 C37ff365e89,U0e3ed95957,"Batty. M, 1st U.S. Arty.",1864-05,1864-08,transfer,,DYER1:p1097,DYER1_030
@@ -6389,7 +6389,7 @@ C898882fb5f,Ud1510856d6,16th N.Y. Indpt. Batty.,1864-08,1864-10,transfer,,DYER1:
 C898882fb5f,U579065e9a7,33d N.Y. Indpt. Batty.,1864-08,1864-12,transfer,,DYER1:p1097,DYER1_030
 C898882fb5f,Ue7c9db5f10,"Batty. A, 1st Penna. Arty.",1864-08,1864-10,transfer,,DYER1:p1097,DYER1_030
 C898882fb5f,Ue1c2dbe8c2,Batty. E 1st Penna. Arty.,1864-08,1864-12,transfer,,DYER1:p1097,DYER1_030
-C898882fb5f,U3de03eda09,Batty. C 3d R. I. Arty.,1864-08,1864-12,transfer,,DYER1:p1097,DYER1_030
+C898882fb5f,U7493fc90ca,Batty. C 3d R. I. Arty.,1864-08,1864-12,transfer,,DYER1:p1097,DYER1_030
 C898882fb5f,U4de12cb0d6,Batty. D 1st U.S. Arty.,1864-08,1864-12,transfer,,DYER1:p1097,DYER1_030
 C898882fb5f,U0e3ed95957,"Batty. M, 1st U.S. Arty.",1864-08,1864-12,transfer,,DYER1:p1097,DYER1_030
 C898882fb5f,U5f7bae3f7e,Batty. E 3d U.S. Arty.,1864-08,1864-12,transfer,,DYER1:p1097,DYER1_030
@@ -6399,7 +6399,7 @@ C51ab8faf4e,Ua5d745fd53,"4th Mass. Cav (Co's E, F, G, H.)",1864-04,1864-05,trans
 C51ab8faf4e,U132c409265,"1st N.Y. Engrs., 8 Co's.",1864-04,1864-06,transfer,8 Co's,DYER1:p1097,DYER1_030
 C51ab8faf4e,Uf884104e02,4th N.J. Batty,1864-05,1864-06,transfer,,DYER1:p1098,DYER1_030
 C51ab8faf4e,U579065e9a7,33d N.Y. Indpt; Batty,1864-05,1864-06,transfer,,DYER1:p1098,DYER1_030
-C51ab8faf4e,U3de03eda09,"Batty. C, 3d R. I. Arty.",1864-05,1864-06,transfer,,DYER1:p1098,DYER1_030
+C51ab8faf4e,U7493fc90ca,"Batty. C, 3d R. I. Arty.",1864-05,1864-06,transfer,,DYER1:p1098,DYER1_030
 C51ab8faf4e,U4de12cb0d6,"Batty. D, 1st U.S. Arty.",1864-05,1864-06,transfer,,DYER1:p1098,DYER1_030
 C51ab8faf4e,Ufd1e27bb17,37th U.S. Col'd Infy,1864-06,1864-07,transfer,,DYER1:p1098,DYER1_030
 C51ab8faf4e,Ua02185429e,37th N.J. Infy,1864-06,1864-07,transfer,,DYER1:p1098,DYER1_030
@@ -6786,7 +6786,7 @@ Caec8177dcb,Uf884104e02,4th New Jersey Batty,1864-12,1865-06,no_change_to_muster
 Caec8177dcb,U5ba389a444,5th New Jersey Batty,1864-12,1865-06,no_change_to_muster_out,,DYER1:p1126,DYER1_030
 Caec8177dcb,U21b53eefb8,16th N.Y. Heavy Arty Det.,1864-12,1865-07,transfer,Det,DYER1:p1126,DYER1_030
 Caec8177dcb,Ue1c2dbe8c2,"Batty. E, 1st Penna. Arty.",1864-12,1865-07,no_change_to_muster_out,,DYER1:p1126,DYER1_030
-Caec8177dcb,U3de03eda09,"Batty. C, 3d R. I. Arty",1864-12,1865-06,no_change_to_muster_out,,DYER1:p1126,DYER1_030
+Caec8177dcb,U7493fc90ca,"Batty. C, 3d R. I. Arty",1864-12,1865-06,no_change_to_muster_out,,DYER1:p1126,DYER1_030
 Caec8177dcb,U4de12cb0d6,"Batty. D, 1st U.S. Arty.",1864-12,1865-05,transfer,,DYER1:p1126,DYER1_030
 Caec8177dcb,U0e3ed95957,"Batty, M, 1st U.S. Arty.",1864-12,1865-05,transfer,,DYER1:p1126,DYER1_030
 Caec8177dcb,U5f7bae3f7e,"Batty. E, 3d U.S. Arty.",1864-12,1865-01,transfer,,DYER1:p1126,DYER1_030
@@ -7703,7 +7703,7 @@ Ca8ce75d0f9,U4c9a8cca44,5th Tennessee Cav,1862-09,1862-11,transfer,,DYER1:p1222,
 Ca8ce75d0f9,U36e5c9c3b6,11th Indiana Batty,1862-09,1862-11,transfer,,DYER1:p1222,DYER1_032
 Ca8ce75d0f9,Udbd205c7c5,12th Indiana Batty.,1862-09,1862-11,transfer,,DYER1:p1222,DYER1_032
 Ca8ce75d0f9,U44c9c98c6f,"Batty. E, 1st Mich. Arty.",1862-09,1862-11,transfer,,DYER1:p1222,DYER1_032
-Ca8ce75d0f9,U5471a3a4b8,"Batty. A, Tenn. Arty.",1862-09,1862-11,transfer,,DYER1:p1222,DYER1_032
+Ca8ce75d0f9,U3201fbb7ea,"Batty. A, Tenn. Arty.",1862-09,1862-11,transfer,,DYER1:p1222,DYER1_032
 C48f70c127a,U923312f16f,Anderson Penna. Troop.,1862-11,1863-01,transfer,,DYER1:p1223,DYER1_032
 Cc3f3a3edc0,Ua28681db1b,10th Ohio Infy,1862-11,1863-01,transfer,,DYER1:p1223,DYER1_032
 Ccecba3e33a,Ud757bbcc27,"Co B, 36th Ill. Infy",1862-11,1862-12,designation_changed,Co. B,DYER1:p1223,DYER1_032
@@ -7978,7 +7978,7 @@ Cb596638c79,Ubeb9e9c55a,16th U.S. Infy,1863-01,1863-04,transfer,,DYER1:p1244,DYE
 Cb596638c79,U37c5e30b64,18th U.S. Infy,1863-01,1863-04,transfer,,DYER1:p1244,DYER1_033
 Cb596638c79,U8f943a9176,19th U.S. Infy,1863-01,1863-04,transfer,,DYER1:p1244,DYER1_033
 Cf9724041ef,U2dab1cbe94,"Batty. A, 1st Mich",1863-01,1864-04,transfer,,DYER1:p1244,DYER1_033
-Cf9724041ef,U5f92142304,"Batty. A, 1st Ky. Arty.",1863-01,1863-10,transfer,,DYER1:p1244,DYER1_033
+Cf9724041ef,U1989cbbc9a,"Batty. A, 1st Ky. Arty.",1863-01,1863-10,transfer,,DYER1:p1244,DYER1_033
 Cf9724041ef,Ub30f3356f9,"Batty. H, 5th U.S. Arty.",1863-01,1863-11,transfer,,DYER1:p1244,DYER1_033
 Cf9724041ef,U447711e452,4th Ind. Batty,1863-06,1863-10,transfer,,DYER1:p1244,DYER1_033
 Cf9724041ef,U7a18e1aa22,"Batty. C, 1st Ill. Arty.",1863-10,1864-07,transfer,,DYER1:p1244,DYER1_033
@@ -8261,7 +8261,7 @@ C08393da268,U9adf3516d5,96th Ill. Infy,1863-06,1863-10,transfer,,DYER1:p1265,DYE
 C08393da268,Ud3645edd4a,115th Ill. Infy,1863-06,1863-10,transfer,,DYER1:p1265,DYER1_033
 C08393da268,Uc2dbb4a408,84th Ind. Infy,1863-06,1863-10,transfer,,DYER1:p1266,DYER1_033
 C08393da268,Ua3d1760bc6,40th Ohio Infy,1863-06,1863-10,transfer,,DYER1:p1266,DYER1_033
-C08393da268,U27fad7af64,32d Mich. Infy,1863-09,1863-10,transfer,,DYER1:p1266,DYER1_033
+C08393da268,U4daefe1a7e,32d Mich. Infy,1863-09,1863-10,transfer,,DYER1:p1266,DYER1_033
 C08393da268,U52f0530c7d,89th Ohio Infy,1863-09,1863-10,transfer,,DYER1:p1266,DYER1_033
 C8434e198c4,U6352cac914,78th Ill. Infy,1863-06,1863-10,transfer,,DYER1:p1266,DYER1_033
 C8434e198c4,U9ab6057e9d,98th Ohio Infy,1863-06,1863-10,transfer,,DYER1:p1266,DYER1_033
@@ -8297,7 +8297,7 @@ C988445cc63,Uc137972972,83d Ill. Infy,1863-06,1863-10,transfer,,DYER1:p1268,DYER
 C988445cc63,U87ee442184,28th Ky. Infy,1863-06,1863-10,transfer,,DYER1:p1268,DYER1_033
 C988445cc63,Uc7547a3ed5,"Batty. C, 2d Ill. Arty",1863-06,1863-10,transfer,,DYER1:p1268,DYER1_033
 C988445cc63,Udac76884c6,"Batty. H, 2d Ill. Arty",1863-06,1863-10,transfer,,DYER1:p1268,DYER1_033
-C988445cc63,U78d683a5f7,"Batty. A, 1st Tenn. Arty.",1863-06,1863-08,transfer,,DYER1:p1268,DYER1_033
+C988445cc63,U3201fbb7ea,"Batty. A, 1st Tenn. Arty.",1863-06,1863-08,transfer,,DYER1:p1268,DYER1_033
 Ce80bebae99,U47a301c964,102d Ill. Infy,1863-06,1863-10,transfer,,DYER1:p1268,DYER1_033
 Ce80bebae99,Ub78fc5bb17,105th Ill. Infy,1863-06,1863-10,transfer,,DYER1:p1268,DYER1_033
 Ce80bebae99,Ub8e863d4d4,129th Ill. Infy,1863-06,1863-10,transfer,,DYER1:p1268,DYER1_033
@@ -8759,7 +8759,7 @@ Cd9a90acd91,Ub09b9fb620,9th Ill. Mtd. Infy,1864-09,1864-10,transfer,,DYER1:p1302
 C41ee48be22,U6c090e1531,2d Tenn. Cav,1864-04,1864-10,transfer,,DYER1:p1302,DYER1_034
 C41ee48be22,U938ecb4b54,3d Tenn. Cav,1864-04,1864-10,transfer,,DYER1:p1302,DYER1_034
 C41ee48be22,Ua9cbcb38e5,4th Tenn. Cav,1864-04,1864-10,transfer,,DYER1:p1302,DYER1_034
-C41ee48be22,U5471a3a4b8,"Batty. A, Tenn. Arty",1864-04,1864-10,transfer,,DYER1:p1302,DYER1_034
+C41ee48be22,U3201fbb7ea,"Batty. A, Tenn. Arty",1864-04,1864-10,transfer,,DYER1:p1302,DYER1_034
 Cf79aaa7fac,U4c9a8cca44,5th Tenn. Cav,1864-04,1864-10,transfer,,DYER1:p1302,DYER1_034
 Cf79aaa7fac,Ub602884a9a,10th Tenn. Cav,1864-04,1864-10,transfer,,DYER1:p1302,DYER1_034
 Cf79aaa7fac,Ucc721ef9d5,12th Tenn. Cav,1864-04,1864-10,transfer,,DYER1:p1302,DYER1_034
@@ -8859,7 +8859,7 @@ Ce4fc76deca,U2df2a8fd8b,10th Missouri Cav,1865-05,1865-07,no_change_to_muster_ou
 C17215928df,Udb836f5f5e,8th Tennessee Cav,1864-10,1864-11,transfer,,DYER1:p1309,DYER1_034
 C17215928df,U912684030d,9th Tennessee Cav,1864-10,1864-11,transfer,,DYER1:p1309,DYER1_034
 C17215928df,U1bce621539,13th Tennessee Cav,1864-10,1864-11,transfer,,DYER1:p1309,DYER1_034
-C0e83a04590,U5471a3a4b8,"Batty. A, Tenn. Arty.",1864-10,1864-11,transfer,,DYER1:p1309,DYER1_034
+C0e83a04590,U3201fbb7ea,"Batty. A, Tenn. Arty.",1864-10,1864-11,transfer,,DYER1:p1309,DYER1_034
 C0e83a04590,U21a65c752c,"Batty. I, 4th U.S. Arty.",1865-02,1865-08,other,,DYER1:p1309,DYER1_034
 C7f0984597d,U6743fb7e1e,3d Illinois Cav,1864-11,1865-05,transfer,,DYER1:p1309,DYER1_034
 C7f0984597d,U8451bfc7e4,7th Illinois Cav,1864-11,1864-11,transfer,,DYER1:p1309,DYER1_034
@@ -8891,7 +8891,7 @@ C1d55f5b65c,Ua97225dbcb,5th Iowa Cav,1864-12,1865-02,transfer,,DYER1:p1311,DYER1
 C1d55f5b65c,Ub68424a41b,14th Illinois Cav,1865-06,1865-07,no_change_to_muster_out,,DYER1:p1311,DYER1_034
 C8908432c92,U461bd66ae2,15th Penna. Cav,1864-11,1865-03,transfer,,DYER1:p1311,DYER1_034
 C8908432c92,Uf8053d9841,6th Tennessee Cav,1864-11,1865-03,transfer,,DYER1:p1311,DYER1_034
-C557c91c3dc,U78d683a5f7,"Batty. A, Tenn. Arty",1864-11,1865-03,transfer,,DYER1:p1311,DYER1_035
+C557c91c3dc,U3201fbb7ea,"Batty. A, Tenn. Arty",1864-11,1865-03,transfer,,DYER1:p1311,DYER1_035
 C557c91c3dc,U21a65c752c,"Batty. I, 4th U.S. Arty.",1864-11,1865-02,transfer,,DYER1:p1311,DYER1_035
 C58f885a767,U7e3f0a74fd,9th Indiana Cav,1864-11,1865-03,transfer,,DYER1:p1311,DYER1_035
 C58f885a767,Uc6274a578a,10th Indiana Cav,1864-11,1865-03,transfer,,DYER1:p1311,DYER1_035
@@ -8934,7 +8934,7 @@ C710343d33f,Ub30f3356f9,"Batty. H, 5th U.S. Arty.",1864-03,1864-11,transfer,,DYE
 C710343d33f,U480e1ac446,"Batty. K, 5th U.S. Arty.",1864-03,1864-08,transfer,,DYER1:p1313,DYER1_035
 C710343d33f,U21a65c752c,"Batty. I, 4th U.S. Arty.",1864-10,1864-11,transfer,,DYER1:p1313,DYER1_035
 Cf5f3830d5f,U15da2954ac,"Batty. D, 1st Mich. Arty.",1863-10,1864-03,transfer,,DYER1:p1313,DYER1_035
-Cf5f3830d5f,U78d683a5f7,"Batty. A, Tenn. Arty",1863-10,1864-03,transfer,,DYER1:p1313,DYER1_035
+Cf5f3830d5f,U3201fbb7ea,"Batty. A, Tenn. Arty",1863-10,1864-03,transfer,,DYER1:p1313,DYER1_035
 Cf5f3830d5f,Ud526d51bbe,3d Wis. Batty,1863-10,1864-03,transfer,,DYER1:p1313,DYER1_035
 Cf5f3830d5f,Ub903ea2b87,8th Wis. Batty,1863-10,1864-03,transfer,,DYER1:p1314,DYER1_035
 Cf5f3830d5f,U447711e452,4th Ind. Batty,1863-10,1864-03,transfer,,DYER1:p1314,DYER1_035
@@ -8994,12 +8994,12 @@ C2babb02d47,Udbd205c7c5,12th Ind. Batty,1863-10,1865-07,no_change_to_muster_out,
 C2babb02d47,Uc289e39a00,20th Ind. Batty,1863-10,1864-04,transfer,,DYER1:p1316,DYER1_035
 C2babb02d47,U44c9c98c6f,"Batty. E, 1st Mich. Arty.",1863-10,1864-11,transfer,,DYER1:p1317,DYER1_035
 C2babb02d47,U21a65c752c,"Batty. I, 4th U.S. Arty.",1863-10,1864-10,transfer,,DYER1:p1317,DYER1_035
-C2babb02d47,U53dce14a93,Batty. C. Tenn. Arty,1864-03,1865-03,transfer,,DYER1:p1317,DYER1_035
-C2babb02d47,U0240eeca73,"Batty. D, Tenn. Arty",1864-03,1865-03,transfer,,DYER1:p1317,DYER1_035
+C2babb02d47,Ua0d995463c,Batty. C. Tenn. Arty,1864-03,1865-03,transfer,,DYER1:p1317,DYER1_035
+C2babb02d47,Udc5407b92b,"Batty. D, Tenn. Arty",1864-03,1865-03,transfer,,DYER1:p1317,DYER1_035
 C2babb02d47,Ub50ddb33a1,"Batty. M, 2d Ill. Arty",1864-03,1864-04,broken_up,,DYER1:p1317,DYER1_035
 C2babb02d47,U909cd2ad1d,"Batty. I, 1st Ill. Arty",1864-04,1864-11,transfer,,DYER1:p1317,DYER1_035
 C2babb02d47,U9fb9526cc8,"Batty. A, 2d U.S. Col'd.",1864-04,1865-03,transfer,,DYER1:p1317,DYER1_035
-C2babb02d47,Uf43dae3bf6,"Batty. E, Tenn. Arty",1864-04,1865-03,transfer,,DYER1:p1317,DYER1_035
+C2babb02d47,U84395a46a0,"Batty. E, Tenn. Arty",1864-04,1865-03,transfer,,DYER1:p1317,DYER1_035
 C2babb02d47,Ua1882d4039,"Batty. I, 1st Mo. Arty",1864-05,1864-06,no_change_to_muster_out,,DYER1:p1317,DYER1_035
 C2babb02d47,Ud897ff07e6,2d Ind. Batty,1864-10,1865-02,transfer,,DYER1:p1317,DYER1_035
 C2babb02d47,U447711e452,4th Ind. Batty,1864-10,1865-03,transfer,,DYER1:p1317,DYER1_035
@@ -9370,14 +9370,14 @@ Ca457b6db7b,U262c3b1873,156th Ill. Infy,1865-04,1865-09,no_change_to_muster_out,
 Ca62bf43d78,Ue8e839d8d0,34th Ky. Infy,1865-02,1865-03,transfer,,DYER1:p1338,DYER1_035
 Ca62bf43d78,U857335dcfc,2d N.C. Mtd. Infy,1865-02,1865-06,no_change_to_muster_out,,DYER1:p1338,DYER1_035
 Ca62bf43d78,U014612c526,"Batty. M, 1st Mich. Arty.",1865-02,1865-03,transfer,,DYER1:p1338,DYER1_035
-Ca62bf43d78,U6ae1eb15e4,"Batty. B, 1st Tenn. Arty.",1865-02,1865-03,transfer,,DYER1:p1338,DYER1_035
+Ca62bf43d78,U4964d58e0a,"Batty. B, 1st Tenn. Arty.",1865-02,1865-03,transfer,,DYER1:p1338,DYER1_035
 Ca62bf43d78,Ub5bea4b139,3d N.C. Infy,1865-03,1865-08,no_change_to_muster_out,,DYER1:p1338,DYER1_035
 Ca62bf43d78,Uca7228d56d,4th Tenn. Infy,1865-03,1865-08,no_change_to_muster_out,,DYER1:p1338,DYER1_035
 Ca62bf43d78,U512d82d8b3,1st Ohio Heavy Arty,1865-03,1865-07,no_change_to_muster_out,,DYER1:p1338,DYER1_035
 Ca62bf43d78,U651ed79dc1,1st U.S. C. Heavy Arty.,1865-03,1865-07,transfer,,DYER1:p1338,DYER1_035
 Ca62bf43d78,Uad2a19d536,Wilder's Ind. Batty,1865-03,1865-07,no_change_to_muster_out,,DYER1:p1338,DYER1_035
 Ca62bf43d78,U782288eb37,10th Tenn. Infy,1865-04,1865-06,no_change_to_muster_out,,DYER1:p1338,DYER1_035
-Ca62bf43d78,Uf43dae3bf6,"Batty. E, 1st Tenn. Arty.",1865-05,1865-07,no_change_to_muster_out,,DYER1:p1338,DYER1_035
+Ca62bf43d78,U84395a46a0,"Batty. E, 1st Tenn. Arty.",1865-05,1865-07,no_change_to_muster_out,,DYER1:p1338,DYER1_035
 Ca62bf43d78,U5186a63f56,14th U.S. C. T,1865-07,1865-08,transfer,,DYER1:p1338,DYER1_035
 Ca62bf43d78,U0f961056af,40th U.S. C. T,1865-07,1865-08,transfer,,DYER1:p1338,DYER1_035
 Ca62bf43d78,Ud766548c8c,"Batty. C, 1st Wis. H. A.",1865-07,1865-09,no_change_to_muster_out,,DYER1:p1338,DYER1_035
@@ -9407,12 +9407,12 @@ C2063e75ca3,U512d82d8b3,1st Ohio Heavy Arty,1865-02,1865-03,transfer,,DYER1:p133
 C2063e75ca3,U0c2a80fd06,2d Ohio Heavy Arty,1865-02,1865-07,no_change_to_muster_out,,DYER1:p1340,DYER1_035
 C2063e75ca3,U651ed79dc1,1st U.S. C. Heavy Arty.,1865-02,1865-03,transfer,,DYER1:p1340,DYER1_035
 C2063e75ca3,U014612c526,"Batty. M, 1st Mich. Arty.",1865-03,1865-08,no_change_to_muster_out,,DYER1:p1340,DYER1_035
-C2063e75ca3,U6ae1eb15e4,"Batty. B, 1st Tenn. Arty.",1865-03,1865-07,no_change_to_muster_out,,DYER1:p1340,DYER1_035
+C2063e75ca3,U4964d58e0a,"Batty. B, 1st Tenn. Arty.",1865-03,1865-07,no_change_to_muster_out,,DYER1:p1340,DYER1_035
 C2063e75ca3,Ua3a36c61a4,"Batty. K, 1st Mich. Arty.",1865-03,1865-07,no_change_to_muster_out,,DYER1:p1340,DYER1_035
 C2063e75ca3,Ua0075a4db1,7th Ind. Batty,1865-04,1865-07,no_change_to_muster_out,,DYER1:p1340,DYER1_035
 C2063e75ca3,Ueec5fc602b,2d Minn. Batty,1865-04,1865-07,no_change_to_muster_out,,DYER1:p1340,DYER1_035
 C2063e75ca3,Ufd7bcb5f51,10th Ohio Batty,1865-04,1865-07,no_change_to_muster_out,,DYER1:p1340,DYER1_035
-C2063e75ca3,U0240eeca73,"Batty. D, 1st Tenn. Arty.",1865-04,1865-07,no_change_to_muster_out,,DYER1:p1340,DYER1_035
+C2063e75ca3,Udc5407b92b,"Batty. D, 1st Tenn. Arty.",1865-04,1865-07,no_change_to_muster_out,,DYER1:p1340,DYER1_035
 C2063e75ca3,Ud766548c8c,"Batty. C, 1st Wis. H. Arty.",1865-04,1865-07,transfer,,DYER1:p1340,DYER1_035
 Ce7140f63d4,U6b9dde5156,10th Mich. Cav,1865-03,1865-07,transfer,,DYER1:p1340,DYER1_035
 Ce7140f63d4,Ua92aafd6b4,12th Ohio Cav,1865-03,1865-07,transfer,,DYER1:p1340,DYER1_035
@@ -9424,7 +9424,7 @@ C710e74e167,U6e96d81a96,11th Mich. Cav,1865-03,1865-06,transfer,,DYER1:p1340,DYE
 C2a6f3490c3,Udb836f5f5e,8th Tenn. Cav,1865-03,1865-07,transfer,,DYER1:p1341,DYER1_035
 C2a6f3490c3,U912684030d,9th Tenn. Cav,1865-03,1865-07,transfer,,DYER1:p1341,DYER1_035
 C2a6f3490c3,U1bce621539,13th Tenn. Cav,1865-03,1865-07,transfer,,DYER1:p1341,DYER1_035
-C19327cc7fc,Uf43dae3bf6,"Batty. E, 1st Tenn. Arty.",1865-03,1865-05,transfer,,DYER1:p1341,DYER1_035
+C19327cc7fc,U84395a46a0,"Batty. E, 1st Tenn. Arty.",1865-03,1865-05,transfer,,DYER1:p1341,DYER1_035
 Cd0a9ed4209,U8e155e6c50,12th Ky. Cav,1865-07,1865-08,no_change_to_muster_out,,DYER1:p1341,DYER1_035
 Cd0a9ed4209,U6b9dde5156,10th Mich. Cav,1865-07,1865-11,no_change_to_muster_out,,DYER1:p1341,DYER1_035
 Cd0a9ed4209,Ua92aafd6b4,12th Ohio Cav,1865-07,1865-11,no_change_to_muster_out,,DYER1:p1341,DYER1_035
@@ -9465,7 +9465,7 @@ Cf3a4d9571f,U5fa6766269,111th U.S. C. T,1865-03,1865-07,transfer,,DYER1:p1343,DY
 Cf3a4d9571f,U3651f1bcab,"Batty. A, 2d Mo. Arty",1865-03,1865-06,transfer,,DYER1:p1343,DYER1_035
 Cf3a4d9571f,U1407418e7f,"Batty. F, 2d Mo. Arty",1865-03,1865-06,transfer,,DYER1:p1343,DYER1_035
 Cf3a4d9571f,U40a3774724,"Batty. I, 2d Mo. Arty",1865-03,1865-06,transfer,,DYER1:p1343,DYER1_035
-Cf3a4d9571f,U53dce14a93,Batty. C. 1st Tenn. Arty.,1865-03,1865-07,no_change_to_muster_out,,DYER1:p1343,DYER1_035
+Cf3a4d9571f,Ua0d995463c,Batty. C. 1st Tenn. Arty.,1865-03,1865-07,no_change_to_muster_out,,DYER1:p1343,DYER1_035
 C7799253c6a,U4bb49913df,11th Minn. Infy,1865-03,1865-07,no_change_to_muster_out,,DYER1:p1343,DYER1_035
 C7799253c6a,Ucb92467354,8th Tenn. Mtd. Infy,1865-03,1865-08,no_change_to_muster_out,,DYER1:p1343,DYER1_035
 C7799253c6a,Udf3061eeb1,"Batty. A, 1st Ohio Arty",1865-03,1865-07,no_change_to_muster_out,,DYER1:p1343,DYER1_035
@@ -9891,7 +9891,7 @@ C26cba5ae02,U41d4c5a43c,"Batty. H, 1st Ill",1862-04,1862-07,transfer,,DYER1:p137
 C26cba5ae02,U909cd2ad1d,"Batty. I, 1st Ill",1862-04,1862-07,transfer,,DYER1:p1370,DYER1_036
 C26cba5ae02,U192e6cd930,7th Ohio Batty,1862-04,1862-07,transfer,,DYER1:p1370,DYER1_036
 C26cba5ae02,U9b2f634538,8th Ohio Batty,1862-04,1862-07,transfer,,DYER1:p1370,DYER1_036
-Cb4df5459c9,Ucd33d43167,Thielman's Illinois,1862-03,1862-07,transfer,,DYER1:p1370,DYER1_036
+Cb4df5459c9,U77d275f5f6,Thielman's Illinois,1862-03,1862-07,transfer,,DYER1:p1370,DYER1_036
 Cb4df5459c9,U48b92726c5,5th Ohio Cav,1862-03,1862-04,transfer,,DYER1:p1370,DYER1_036
 Cb4df5459c9,Udb7a952318,4th Ill. (lst & 2d Battn.).,1862-04,1862-04,transfer,lst & 2d Battn,DYER1:p1370,DYER1_036
 Cb8fbbe43ba,U364362e3c1,21st Mo. Infy,1862-03,1862-07,transfer,,DYER1:p1370,DYER1_036
@@ -10076,7 +10076,7 @@ Cff0173767c,U6ac5acf2f7,72d Ohio Infy,1862-07,1862-11,transfer,,DYER1:p1381,DYER
 Cd9c60c23e1,Udb7a952318,4th Illinois Cav,1862-07,1862-11,transfer,,DYER1:p1382,DYER1_036
 Cd9c60c23e1,U27dbf56ce9,6th Illinois (5 Cos.),1862-07,1862-11,transfer,5 Cos,DYER1:p1382,DYER1_036
 Cd9c60c23e1,U569e88aa8f,11th Illinois (4 Cos.),1862-07,1862-11,transfer,4 Cos,DYER1:p1382,DYER1_036
-Cd9c60c23e1,Ucd33d43167,Thielman's Illinois,1862-07,1862-11,transfer,,DYER1:p1382,DYER1_036
+Cd9c60c23e1,U77d275f5f6,Thielman's Illinois,1862-07,1862-11,transfer,,DYER1:p1382,DYER1_036
 Ce3d4951d35,U2049398acd,6th Indiana Batty,1862-07,1862-11,transfer,,DYER1:p1382,DYER1_036
 Ce3d4951d35,Uea6c8550a0,"Batty. A, 1st Illinois",1862-07,1862-11,transfer,,DYER1:p1382,DYER1_036
 Ce3d4951d35,U278e808ba4,"Batty. B, 1st Illinois",1862-07,1862-11,transfer,,DYER1:p1382,DYER1_036
@@ -10136,7 +10136,7 @@ C0af7ef704a,U2df593cdb9,70th Ohio Inffy,1862-10,1862-11,transfer,,DYER1:p1386,DY
 Cce69062955,Uc52d14049c,55th Illinois Infy,1862-10,1862-11,transfer,,DYER1:p1386,DYER1_036
 Cce69062955,U99fe6db892,116th Illinois Infy,1862-10,1862-11,transfer,,DYER1:p1386,DYER1_036
 Cce69062955,U9d49ab39ac,127th Illinois Infy,1862-10,1862-11,transfer,,DYER1:p1386,DYER1_036
-Cce69062955,U0c4d312793,3d Indiana Infy,1862-10,1862-11,transfer,,DYER1:p1386,DYER1_036
+Cce69062955,,3d Indiana Infy,1862-10,1862-11,transfer,,DYER1:p1386,DYER1_036
 Cce69062955,U14ddd39343,57th Ohio Infy,1862-10,1862-11,transfer,,DYER1:p1386,DYER1_036
 C176fddb922,U808f0e693b,93d Illinois Infy,1862-10,1862-11,transfer,,DYER1:p1386,DYER1_036
 C176fddb922,U110025dfd3,114th Illinois Infy,1862-10,1862-11,transfer,,DYER1:p1386,DYER1_036
@@ -10157,7 +10157,7 @@ C9e5f192b55,Uaa68cf16da,Mercantile Ill. Batty,1862-10,1862-11,transfer,,DYER1:p1
 C9e5f192b55,U2049398acd,6th Indiana Batty,1862-10,1862-11,transfer,,DYER1:p1387,DYER1_036
 C9e5f192b55,U9b2f634538,8th Ohio Batty,1862-10,1862-11,transfer,,DYER1:p1387,DYER1_036
 C9f4e2dcc43,U27dbf56ce9,6th Illinois Cav,1862-10,1862-11,transfer,,DYER1:p1387,DYER1_036
-C9f4e2dcc43,Ucd33d43167,Thielman's Ill. Cav,1862-10,1862-11,transfer,,DYER1:p1387,DYER1_036
+C9f4e2dcc43,U77d275f5f6,Thielman's Ill. Cav,1862-10,1862-11,transfer,,DYER1:p1387,DYER1_036
 Cceab3cbb5b,Ubd2ae77760,40th Illinois Infy,1862-11,1862-12,transfer,,DYER1:p1387,DYER1_036
 Cceab3cbb5b,U546a4297e5,12th Indiana Infy,1862-11,1862-12,transfer,,DYER1:p1387,DYER1_036
 Cceab3cbb5b,Uce46ae0922,100th Indiana Infy,1862-11,1862-12,transfer,,DYER1:p1387,DYER1_036
@@ -10966,7 +10966,7 @@ Cd1e19a6f28,U16c8b690db,2d Tenn. Infy. A.D. (61st U.S. C. T.),1864-01,1864-06,tr
 Cd1e19a6f28,U49966c3e27,"Memphis Tenn. Batty. (Bat. F, 2d U. S.C. Ar.).",1864-01,1864-06,transfer,,DYER1:p1443,DYER1_038
 Cd6d6da1dcb,U154e576255,"1st Tenn. Heavy Arty, A.D. (3d U.S. C. Heavy Art.)",1863-07,,transfer,,DYER1:p1444,DYER1_038
 Cd6d6da1dcb,U49966c3e27,"Memphis Tenn. Batty. (Bat. F, 2d U.S. C. Ar.).",1863-11,1864-01,transfer,,DYER1:p1444,DYER1_038
-Cd6d6da1dcb,U53dce14a93,"Bat. C, 1 Tenn. Light Arty.",1864-01,1864-06,transfer,,DYER1:p1444,DYER1_038
+Cd6d6da1dcb,Ua0d995463c,"Bat. C, 1 Tenn. Light Arty.",1864-01,1864-06,transfer,,DYER1:p1444,DYER1_038
 Cd6d6da1dcb,Ub34f84809b,1st Ala. Col'd H. A. (7th U.S. C. Heavy Art.),1864-01,1864-06,transfer,,DYER1:p1444,DYER1_038
 Cd6d6da1dcb,Ub824071122,"Batty. G, 1st Ill. L. A",1864-01,1864-06,transfer,,DYER1:p1444,DYER1_038
 Cd6d6da1dcb,U22b23afad5,"Batty. B, 2d Ill. L. A",1864-01,1864-06,transfer,,DYER1:p1444,DYER1_038
@@ -11403,7 +11403,7 @@ Cf7722f7540,U3879628b59,3d Iowa Batty,1863-07,1863-08,transfer,,DYER1:p1471,DYER
 Cf7722f7540,U5f24102193,5th Ohio Batty,1863-07,1863-08,transfer,,DYER1:p1471,DYER1_039
 Ca070212e88,U778d8e788e,1st Ind. Cav,1863-07,1863-08,transfer,,DYER1:p1471,DYER1_039
 Ca070212e88,U82799f82fc,5th Kan. Cav,1863-07,1863-08,transfer,,DYER1:p1471,DYER1_039
-Cb572d235b2,U451024b0be,Kane Co. Ill. Cav. Co,1863-08,1865-01,transfer,,DYER1:p1471,DYER1_039
+Cb572d235b2,U662b3ffa5a,Kane Co. Ill. Cav. Co,1863-08,1865-01,transfer,,DYER1:p1471,DYER1_039
 C69718f7e09,Udedbbb05ae,2d Mo. Cav,1863-08,1863-12,transfer,,DYER1:p1472,DYER1_039
 C69718f7e09,Ufd04080da0,7th Mo. Cav,1863-08,1863-12,transfer,,DYER1:p1472,DYER1_039
 C69718f7e09,U4dcbdaa9b1,8th Mo. Cav,1863-08,1863-12,transfer,,DYER1:p1472,DYER1_039
@@ -11523,9 +11523,9 @@ Cc0bff68689,U4078ca2df8,"Batty. I, 2d U.S. C. A.",1864-06,1864-12,transfer,,DYER
 Cab37ed9e9c,U154e576255,3d U.S. C. H'vy Arty.,1864-06,1865-06,transfer,,DYER1:p1480,DYER1_039
 Cab37ed9e9c,Ub34f84809b,7th U.S. C. H'vy Arty.,1864-06,1865-06,transfer,,DYER1:p1480,DYER1_039
 Cab37ed9e9c,U5e086ebf39,68th U.S. C. T,1864-12,1865-02,transfer,,DYER1:p1480,DYER1_039
-Cab37ed9e9c,Ud9c1a355b7,11th U.S. C. T. (New).,1865-02,1865-06,transfer,,DYER1:p1480,DYER1_039
+Cab37ed9e9c,U6a7af19652,11th U.S. C. T. (New).,1865-02,1865-06,transfer,,DYER1:p1480,DYER1_039
 Cab37ed9e9c,U81787eb9cb,59th U.S. C. T,1865-02,1865-06,transfer,,DYER1:p1480,DYER1_039
-Cab37ed9e9c,U57268035b4,88th U.S. C. T. (New).,1865-02,1865-06,transfer,,DYER1:p1480,DYER1_039
+Cab37ed9e9c,Ue1c4383fa3,88th U.S. C. T. (New).,1865-02,1865-06,transfer,,DYER1:p1480,DYER1_039
 Cd73da28d4c,Ue756d49ed8,8th Iowa Infy,1864-06,1865-02,transfer,,DYER1:p1480,DYER1_039
 Cd73da28d4c,Uf8053d9841,6th Tennessee Cav,1864-06,1864-11,transfer,,DYER1:p1480,DYER1_039
 Cd73da28d4c,U45c87f9642,14th Indiana Batty,1864-06,1864-12,transfer,,DYER1:p1480,DYER1_039
@@ -11869,7 +11869,7 @@ C218109853c,U03bcf8fa29,51st Penna. Infy,1863-06,1863-08,transfer,,DYER1:p1504,D
 C003b86857b,Ua14a786a23,29th Mass. Infy,1863-06,1863-08,transfer,,DYER1:p1504,DYER1_039
 C003b86857b,Uca14b5c69d,46th New York Infy,1863-06,1863-08,transfer,,DYER1:p1504,DYER1_039
 C003b86857b,Ubad6800fd5,50th Penna. Infy,1863-06,1863-08,transfer,,DYER1:p1504,DYER1_039
-C63ed7c9a00,U9e86c18314,"Batty. L, 2d N.Y. Arty.",1863-06,1863-08,transfer,,DYER1:p1504,DYER1_039
+C63ed7c9a00,U7a6b5ba924,"Batty. L, 2d N.Y. Arty.",1863-06,1863-08,transfer,,DYER1:p1504,DYER1_039
 C556195014e,Uba318694dd,"Batty. E, 2d U.S. Arty.",1863-06,1863-08,transfer,,DYER1:p1504,DYER1_039
 C72a849b91e,Udbb0e5e750,"1st Miss. Infy., A. D (51st U.S. C. T.)",1863-07,1864-03,transfer,,DYER1:p1505,DYER1_039
 C72a849b91e,U0712c7aef6,"2d Miss. Infy., A. D (52d U. S.C. T.)",1863-07,1864-03,transfer,,DYER1:p1505,DYER1_039
@@ -12061,7 +12061,7 @@ C3bb48c4adc,Ueaa707aab9,116th Ohio Infy,1862-11,1863-01,transfer,,DYER1:p1516,DY
 C3bb48c4adc,U8e6f61ebed,123d Ohio Infy,1862-11,1863-01,transfer,,DYER1:p1516,DYER1_040
 C3bb48c4adc,Ue0548c1bac,1st W. Va. Infy,1862-11,1863-01,transfer,,DYER1:p1516,DYER1_040
 Cbbcb6b9a8c,U2b861508c9,Ringgold Pa. Cav,1862-09,1863-01,transfer,,DYER1:p1516,DYER1_040
-Cbbcb6b9a8c,Udc1e9da8ef,Washington Pa. Cav,1862-09,1863-01,transfer,,DYER1:p1516,DYER1_040
+Cbbcb6b9a8c,Ufce67ed6c2,Washington Pa. Cav,1862-09,1863-01,transfer,,DYER1:p1516,DYER1_040
 Cbbcb6b9a8c,U88ab6fe49b,Loudoun Rangers,1862-09,1863-01,transfer,,DYER1:p1516,DYER1_040
 Cbbcb6b9a8c,Ubf206c1036,1st W. Va. Cav. Det,1862-09,1863-01,transfer,Det,DYER1:p1516,DYER1_040
 Cbbcb6b9a8c,U5f530251f0,14th Penna. Cav,1862-12,1863-01,transfer,,DYER1:p1516,DYER1_040
@@ -12266,7 +12266,7 @@ C2411d0285e,U20bbe8f3a8,3d Ky. Cav. 4 Cos,1863-08,1863-10,transfer,4 Cos,DYER1:p
 C2411d0285e,Ucc8808a71d,8th Ky. Cav. 4 Cos,1863-08,1863-09,no_change_to_muster_out,4 Cos,DYER1:p1528,DYER1_040
 C2411d0285e,U3e5d34f8f1,22d Indiana Batty,1863-08,1863-10,transfer,,DYER1:p1528,DYER1_040
 C353992d2e5,Uf188d58825,20th Kentucky Infy,1863-08,1863-10,transfer,,DYER1:p1528,DYER1_040
-C353992d2e5,Ue5fdf82574,"Batty. C, Ky. Arty",1863-09,1863-10,transfer,,DYER1:p1528,DYER1_040
+C353992d2e5,U1fb743feb8,"Batty. C, Ky. Arty",1863-09,1863-10,transfer,,DYER1:p1528,DYER1_040
 C1d9c1f704a,U4cd9daf363,9th Kentucky Cav,1863-08,1863-09,no_change_to_muster_out,,DYER1:p1529,DYER1_040
 Ce49a3a66fe,Ue8e839d8d0,34th Kentucky Infy,1863-08,1863-10,transfer,,DYER1:p1529,DYER1_040
 C2dbd141ad1,Uc5c5fb0d79,50th Ohio Infy,1863-08,1863-10,transfer,,DYER1:p1529,DYER1_040
@@ -12284,9 +12284,9 @@ C2d3ae35ef7,U6b9dde5156,10th Michigan Cav,1863-09,1864-01,transfer,,DYER1:p1529,
 C2d3ae35ef7,Ub602884a9a,10th Tennessee Cav,1863-09,1864-01,transfer,,DYER1:p1529,DYER1_040
 C2d3ae35ef7,Ucc721ef9d5,12th Tennessee Cav,1863-09,1864-01,transfer,,DYER1:p1529,DYER1_040
 C2d3ae35ef7,U731c7745ec,6th Indiana Cav. 4 Cos.,1863-09,1863-10,transfer,4 Cos,DYER1:p1530,DYER1_040
-C9a32a385db,U839a5cd3bb,"Batty. E, 1st Ky. Arty.",1863-10,1864-01,transfer,,DYER1:p1530,DYER1_040
+C9a32a385db,U413b19673d,"Batty. E, 1st Ky. Arty.",1863-10,1864-01,transfer,,DYER1:p1530,DYER1_040
 C9a32a385db,Ub50ddb33a1,"Batty. M, 2d Ill. Arty",1863-10,1864-01,transfer,,DYER1:p1530,DYER1_040
-C9a32a385db,Uf43dae3bf6,"Batty. E, 1st Tenn. Arty.",1863-10,1864-01,transfer,,DYER1:p1530,DYER1_040
+C9a32a385db,U84395a46a0,"Batty. E, 1st Tenn. Arty.",1863-10,1864-01,transfer,,DYER1:p1530,DYER1_040
 C9a32a385db,U0c2a80fd06,2d Ohio H. Arty. 2 Cos.,1863-10,1864-01,transfer,2 Cos,DYER1:p1530,DYER1_040
 C9a32a385db,U0c2a80fd06,2d Ohio H. Arty. Co. L.,1863-10,1864-01,transfer,Co. L,DYER1:p1530,DYER1_040
 C58418aa924,U9df7eff4db,49th Kentucky Infy,1863-08,1864-01,transfer,,DYER1:p1530,DYER1_040
@@ -12295,7 +12295,7 @@ C58418aa924,U0fa6c1dc4c,91st Indiana Infy,1863-10,1864-01,transfer,,DYER1:p1530,
 C58418aa924,Ua9a69badbe,4th Kentucky Cav. 4 Cos.,1863-10,1864-01,transfer,4 Cos,DYER1:p1530,DYER1_040
 C58418aa924,U6d64eeed9f,14th Ky. Cav. 3 Cos,1863-12,1864-01,transfer,3 Cos,DYER1:p1530,DYER1_040
 C58418aa924,U82f805adf4,7th Ohio Cav. Det,1863-12,1864-01,transfer,Det,DYER1:p1530,DYER1_040
-C58418aa924,U839a5cd3bb,"Batty. E, 1st Ky. Arty.",1863-12,1864-01,transfer,,DYER1:p1530,DYER1_040
+C58418aa924,U413b19673d,"Batty. E, 1st Ky. Arty.",1863-12,1864-01,transfer,,DYER1:p1530,DYER1_040
 C937032fdc1,U69b982a25b,"33d Ky. Infy., A, B, C, D.",1863-10,1864-01,transfer,"A, B, C, D",DYER1:p1530,DYER1_040
 C937032fdc1,Uc5c5fb0d79,50th Ohio Infy. 6 Cos.,1863-10,1864-04,transfer,6 Cos,DYER1:p1530,DYER1_040
 C937032fdc1,U284312db88,37th Ky. Infy. 7 Cos,1863-10,1864-01,transfer,7 Cos,DYER1:p1530,DYER1_040
@@ -12304,7 +12304,7 @@ C937032fdc1,Ue8e839d8d0,34th Ky. Infy. Co. G,1863-10,1864-01,transfer,Co. G,DYER
 C91632ebb3e,U20bbe8f3a8,3d Kentucky Cav,1863-10,1863-11,transfer,,DYER1:p1531,DYER1_040
 C91632ebb3e,U4f3827122a,13th Kentucky Cav,1863-10,1864-01,transfer,,DYER1:p1531,DYER1_040
 C91632ebb3e,Uf8a43894f3,"Batty. F, 1st Mich. Arty.",1863-10,1864-01,transfer,,DYER1:p1531,DYER1_040
-C91632ebb3e,Ue5fdf82574,"Batty. C, 1st Ky. Arty.",1863-10,1864-01,transfer,,DYER1:p1531,DYER1_040
+C91632ebb3e,U1fb743feb8,"Batty. C, 1st Ky. Arty.",1863-10,1864-01,transfer,,DYER1:p1531,DYER1_040
 C91632ebb3e,U0c2a80fd06,2d Ohio H. Arty. 7 Cos.,1863-10,1864-01,transfer,7 Cos,DYER1:p1531,DYER1_040
 C91632ebb3e,Ucc49698af7,"Batty. B, 1st Wis. H. A.",1863-10,1864-01,transfer,,DYER1:p1531,DYER1_040
 C5812a080ec,U17e09d3b9c,26th Kentucky Infy,1863-10,1864-04,transfer,,DYER1:p1531,DYER1_040
@@ -12326,8 +12326,8 @@ C5812a080ec,Uffe645aa17,7th R. I. Infy,1864-01,1864-01,transfer,,DYER1:p1532,DYE
 C5812a080ec,U70b0029b40,63d Ind. Infy,1864-01,1864-04,transfer,,DYER1:p1532,DYER1_040
 C5812a080ec,U4f3827122a,13th Ky. Cav,1864-01,1864-04,transfer,,DYER1:p1532,DYER1_040
 C5812a080ec,U6d64eeed9f,14th Ky. Cav,1864-01,1864-03,no_change_to_muster_out,,DYER1:p1532,DYER1_040
-C5812a080ec,Ue5fdf82574,"Batty. C, 1st Ky. Arty",1864-01,1864-04,transfer,,DYER1:p1532,DYER1_040
-C5812a080ec,U839a5cd3bb,"Batty. E, 1st Ky. Arty.",1864-01,1864-04,transfer,,DYER1:p1532,DYER1_040
+C5812a080ec,U1fb743feb8,"Batty. C, 1st Ky. Arty",1864-01,1864-04,transfer,,DYER1:p1532,DYER1_040
+C5812a080ec,U413b19673d,"Batty. E, 1st Ky. Arty.",1864-01,1864-04,transfer,,DYER1:p1532,DYER1_040
 C5812a080ec,Ub50ddb33a1,"Batty. M, 2d Ill. Arty",1864-01,1864-04,broken_up,,DYER1:p1532,DYER1_040
 Cfae6f320c4,U806c44aba9,65th Ind. Infy,1863-06,1863-08,transfer,,DYER1:p1532,DYER1_040
 Cfae6f320c4,U0fa6c1dc4c,91st Ind. Infy,1863-06,1863-08,transfer,,DYER1:p1532,DYER1_040
@@ -12467,11 +12467,11 @@ C647a04c01a,U157bcbb48a,11th Ky. Mtd Infy,1863-10,1863-11,transfer,,DYER1:p1541,
 C647a04c01a,Ufdf976e1a5,27th Ky. Mtd Infy,1863-10,1863-11,transfer,,DYER1:p1541,DYER1_040
 C647a04c01a,U0fa6c1dc4c,91st Indiana Infy,1864-04,1864-06,transfer,,DYER1:p1541,DYER1_040
 C647a04c01a,Ue8e839d8d0,34th Kentucky Infy,1864-04,1864-12,transfer,,DYER1:p1541,DYER1_040
-C647a04c01a,U857335dcfc,2d North Carolina Mtd.,1864-04,1865-02,transfer,,DYER1:p1541,DYER1_040
+C647a04c01a,Uff3c21af02,2d North Carolina Mtd.,1864-04,1865-02,transfer,,DYER1:p1541,DYER1_040
 C647a04c01a,U26a4abcc98,11th Tennessee Cav,1864-04,1865-01,consolidated,,DYER1:p1541,DYER1_040
 C647a04c01a,Ubf523aa809,"Batty. L, 1st Mich. Arty.",1864-04,1864-08,transfer,,DYER1:p1541,DYER1_040
 C647a04c01a,U014612c526,"Batty. M, 1st Mich. Arty.",1864-04,1865-02,transfer,,DYER1:p1541,DYER1_040
-C647a04c01a,U6ae1eb15e4,"Batty B, 1st Tenn. Arty.",1864-04,1865-02,transfer,,DYER1:p1541,DYER1_040
+C647a04c01a,U4964d58e0a,"Batty B, 1st Tenn. Arty.",1864-04,1865-02,transfer,,DYER1:p1541,DYER1_040
 C647a04c01a,U6b54ab08e5,22d Ohio Batty,1864-04,1864-08,transfer,,DYER1:p1541,DYER1_040
 C647a04c01a,Ue8e839d8d0,34th Kentucky Infy,1865-01,1865-02,transfer,,DYER1:p1541,DYER1_040
 C8253820b21,U1dc6530e0f,118th Ohio Infy,1863-06,1863-07,transfer,,DYER1:p1542,DYER1_040
@@ -12612,7 +12612,7 @@ C5bee742c85,U284312db88,37th Ky. Infy,1864-04,1864-12,no_change_to_muster_out,,D
 C5bee742c85,Ue87f002a75,52d Ky. Infy,1864-04,1865-02,transfer,,DYER1:p1550,DYER1_041
 C5bee742c85,Uc3f5109dba,39th Ky. Infy,1864-07,1864-12,transfer,,DYER1:p1550,DYER1_041
 C5bee742c85,U11450830f3,109th U.S. C. T,1864-07,1864-12,transfer,,DYER1:p1550,DYER1_041
-C5bee742c85,Ue5fdf82574,"Batty. C, Ky. Arty",1864-07,1865-02,transfer,,DYER1:p1550,DYER1_041
+C5bee742c85,U1fb743feb8,"Batty. C, Ky. Arty",1864-07,1865-02,transfer,,DYER1:p1550,DYER1_041
 C67348544e6,Ub28163f58a,30th Ky. Infy,1864-04,1864-07,transfer,,DYER1:p1551,DYER1_041
 C67348544e6,U6d3ffbce60,45th Ky. Infy,1864-04,1864-07,transfer,,DYER1:p1551,DYER1_041
 C67348544e6,U18f10705dd,47th Ky. Infy,1864-04,1864-08,transfer,,DYER1:p1551,DYER1_041
@@ -12623,7 +12623,7 @@ C67348544e6,U7428d7a419,49th Ind. Infy,1864-07,1864-12,transfer,,DYER1:p1551,DYE
 C67348544e6,Uf490152bf1,1st Ky. Cav,1864-07,1864-12,transfer,,DYER1:p1551,DYER1_041
 C67348544e6,U6e96d81a96,11th Mich. Cav,1864-07,1865-02,transfer,,DYER1:p1551,DYER1_041
 C67348544e6,Ua92aafd6b4,12th Ohio Cav,1864-07,1865-02,transfer,,DYER1:p1551,DYER1_041
-C67348544e6,U839a5cd3bb,"Batty. E, Ky. Arty",1864-07,1864-12,transfer,,DYER1:p1551,DYER1_041
+C67348544e6,U413b19673d,"Batty. E, Ky. Arty",1864-07,1864-12,transfer,,DYER1:p1551,DYER1_041
 Cbb27e06105,Uf188d58825,20th Kentucky Infy,1864-04,1864-05,transfer,,DYER1:p1551,DYER1_041
 Cbb27e06105,U01aadc3c98,48th Kentucky Infy,1864-04,1864-12,no_change_to_muster_out,,DYER1:p1551,DYER1_041
 Cbb27e06105,U420d0b1d7c,108th U.S. C. T,1864-07,1865-01,transfer,,DYER1:p1551,DYER1_041
@@ -12701,7 +12701,7 @@ Ced8d76c8a1,U77b3aa57bc,100th Penna. Infy,1863-08,1864-01,transfer,,DYER1:p1556,
 Cc628cafe12,U83ee28ac9f,"Battys. L & M, 3d U. S.",1863-03,1863-06,transfer,,DYER1:p1556,DYER1_041
 Cc628cafe12,U00d22c9cc8,"Indpt. Batty. D, Penna A.",1863-06,1863-06,transfer,,DYER1:p1556,DYER1_041
 Cc628cafe12,U83ee28ac9f,"Battys. L & M, 3d U. S.",1863-08,1863-10,transfer,,DYER1:p1556,DYER1_041
-Cc628cafe12,U9e86c18314,"Batty. L, 2d N.Y. Arty.",1863-10,,transfer,,DYER1:p1556,DYER1_041
+Cc628cafe12,U7a6b5ba924,"Batty. L, 2d N.Y. Arty.",1863-10,,transfer,,DYER1:p1556,DYER1_041
 Cc628cafe12,Ua1d18fe150,"Batty. D, 1st R. I",1863-10,,transfer,,DYER1:p1556,DYER1_041
 Cc628cafe12,U83ee28ac9f,"Battys. L and M, 3d U. S.",1864-01,,transfer,,DYER1:p1556,DYER1_041
 Cf7fa8a1bdb,Ud20bfa1805,6th New Hampshire Infy.,1863-03,1863-06,transfer,,DYER1:p1557,DYER1_041
@@ -12737,9 +12737,9 @@ C649e9e8701,Ua2f0376f35,86th Ohio Infy,1863-10,1864-01,transfer,,DYER1:p1559,DYE
 C649e9e8701,U3c08f96427,129th Ohio Infy,1863-10,1864-01,transfer,,DYER1:p1559,DYER1_041
 C1de9838ced,U00d22c9cc8,"Indpt. Batty. D, Penna. A.",1863-03,1863-06,transfer,,DYER1:p1559,DYER1_041
 C1de9838ced,Ua1d18fe150,"Batty. D, 1st R. I",1863-03,1863-06,transfer,,DYER1:p1559,DYER1_041
-C1de9838ced,U9e86c18314,Batty. L. 2d N.Y. Arty.,1863-03,1863-06,transfer,,DYER1:p1559,DYER1_041
+C1de9838ced,U7a6b5ba924,Batty. L. 2d N.Y. Arty.,1863-03,1863-06,transfer,,DYER1:p1559,DYER1_041
 C1de9838ced,Uba318694dd,"Batty. E, 2d U.S. Arty.",1863-03,1863-06,transfer,,DYER1:p1559,DYER1_041
-C1de9838ced,U9e86c18314,"Batty. L, 2d N.Y. Arty.",1863-08,1863-10,transfer,,DYER1:p1559,DYER1_041
+C1de9838ced,U7a6b5ba924,"Batty. L, 2d N.Y. Arty.",1863-08,1863-10,transfer,,DYER1:p1559,DYER1_041
 C1de9838ced,Uba318694dd,"Batty. E, 2d U.S. Arty.",1863-08,1864-04,transfer,,DYER1:p1559,DYER1_041
 C1de9838ced,U83ee28ac9f,Battys. L & M. 3d U. S. A.,1863-10,1864-01,transfer,,DYER1:p1559,DYER1_041
 C1de9838ced,U5b0812cde9,15th Indiana Batty,1863-12,1864-04,transfer,,DYER1:p1559,DYER1_041
@@ -12747,7 +12747,7 @@ C47cae7e1a6,U92f1cfb73e,115thIndiana Infy,1863-09,1864-01,no_change_to_muster_ou
 C47cae7e1a6,Ub19c49da2e,116th Indiana Infy,1863-09,1863-10,transfer,,DYER1:p1559,DYER1_041
 C47cae7e1a6,Uabcaf6dcbb,117th Indiana Infy,1863-09,1863-12,transfer,,DYER1:p1559,DYER1_041
 C47cae7e1a6,U2fd4d3e42e,118th Indiana Infy,1863-09,1863-10,transfer,,DYER1:p1559,DYER1_041
-C47cae7e1a6,U857335dcfc,2d North Carolina Mtd.,1863-10,1864-01,transfer,,DYER1:p1559,DYER1_041
+C47cae7e1a6,Uff3c21af02,2d North Carolina Mtd.,1863-10,1864-01,transfer,,DYER1:p1559,DYER1_041
 C47cae7e1a6,U69e166a079,23d Indiana Batty,1863-10,1864-01,transfer,,DYER1:p1559,DYER1_041
 C729f289b49,Ud206785543,12th Kentucky Infy,1863-09,1864-01,transfer,,DYER1:p1560,DYER1_041
 C729f289b49,Ubd2a7aac8d,103d Ohio Infy,1863-09,1864-01,transfer,,DYER1:p1560,DYER1_041
@@ -12774,7 +12774,7 @@ C82a980dd42,Ub19c49da2e,116th Ind. Infy,1864-01,1864-02,no_change_to_muster_out,
 C82a980dd42,Uabcaf6dcbb,117th Ind. Infy,1864-01,1864-02,no_change_to_muster_out,,DYER1:p1561,DYER1_041
 C82a980dd42,U2fd4d3e42e,118th Ind. Infy,1864-01,1864-02,no_change_to_muster_out,,DYER1:p1561,DYER1_041
 C82a980dd42,Ue8e839d8d0,34th Ky. Infy,1864-01,1864-04,transfer,,DYER1:p1561,DYER1_041
-C82a980dd42,U857335dcfc,2d N.C. Mtd,1864-01,1864-04,transfer,,DYER1:p1561,DYER1_041
+C82a980dd42,Uff3c21af02,2d N.C. Mtd,1864-01,1864-04,transfer,,DYER1:p1561,DYER1_041
 C82a980dd42,Ua2f0376f35,86th Ohio Infy,1864-01,1864-02,no_change_to_muster_out,,DYER1:p1561,DYER1_041
 C82a980dd42,U3c08f96427,129th Ohio Infy,1864-01,1864-02,no_change_to_muster_out,,DYER1:p1561,DYER1_041
 C82a980dd42,U8238231d91,16th Ill. Cav,1864-01,1864-04,transfer,,DYER1:p1561,DYER1_041
@@ -12783,7 +12783,7 @@ C82a980dd42,U26a4abcc98,11th Tenn. Cav,1864-01,1864-04,transfer,,DYER1:p1561,DYE
 C82a980dd42,Ubf523aa809,Batty. L. 1st Mich. Arty.,1864-01,1864-04,transfer,,DYER1:p1561,DYER1_041
 C82a980dd42,U014612c526,"Batty. M, 1st Mich. Arty.",1864-01,1864-04,transfer,,DYER1:p1561,DYER1_041
 C82a980dd42,U6b54ab08e5,22d Ohio Batty,1864-01,1864-04,transfer,,DYER1:p1561,DYER1_041
-C82a980dd42,U6ae1eb15e4,"Batty. B, 1st Tenn. Arty.",1864-01,1864-04,transfer,,DYER1:p1561,DYER1_041
+C82a980dd42,U4964d58e0a,"Batty. B, 1st Tenn. Arty.",1864-01,1864-04,transfer,,DYER1:p1561,DYER1_041
 C82a980dd42,U69e166a079,23d Ind. Batty,1864-01,1864-04,transfer,,DYER1:p1561,DYER1_041
 C82a980dd42,Uaff0106476,21st Ohio Batty,1864-01,1864-04,transfer,,DYER1:p1561,DYER1_041
 C8fa3800f5e,Uafe97c903c,132d Ill. Infy,1864-08,1864-09,no_change_to_muster_out,,DYER1:p1561,DYER1_041
@@ -12814,8 +12814,8 @@ Cbe0447eaac,Uf490152bf1,1st Ky. Cav.,1865-02,1865-09,no_change_to_muster_out,,DY
 Cbe0447eaac,Udddc50ae15,5th U.S. C. Cav.,1865-02,1865-07,transfer,,DYER1:p1563,DYER1_041
 Cbe0447eaac,U512d82d8b3,1st Ohio Heavy Arty,1865-02,1865-07,no_change_to_muster_out,,DYER1:p1563,DYER1_041
 Cbe0447eaac,Ucc49698af7,"Batty. B, 1st Wis. H. Arty.",1865-02,1865-08,no_change_to_muster_out,,DYER1:p1563,DYER1_041
-Cbe0447eaac,Ue5fdf82574,"Batty C, 1st Ky. Arty.",1865-02,1865-07,no_change_to_muster_out,,DYER1:p1563,DYER1_041
-Cbe0447eaac,U839a5cd3bb,"Batty. E, Ky Arty",1865-02,1865-08,no_change_to_muster_out,,DYER1:p1563,DYER1_041
+Cbe0447eaac,U1fb743feb8,"Batty C, 1st Ky. Arty.",1865-02,1865-07,no_change_to_muster_out,,DYER1:p1563,DYER1_041
+Cbe0447eaac,U413b19673d,"Batty. E, Ky Arty",1865-02,1865-08,no_change_to_muster_out,,DYER1:p1563,DYER1_041
 C16a05e4425,Ufdf976e1a5,27th Ky. Infy,1865-02,1865-03,no_change_to_muster_out,,DYER1:p1563,DYER1_041
 C16a05e4425,Ue87f002a75,52d Ky. Infy,1865-02,1865-02,no_change_to_muster_out,,DYER1:p1563,DYER1_041
 C16a05e4425,U4901d0ea5b,30th Wis. Infy,1865-02,1865-09,no_change_to_muster_out,,DYER1:p1563,DYER1_041
@@ -12889,7 +12889,7 @@ C12322caa5b,U0d5008b113,11th Wisconsin Infy,1862-05,1862-10,transfer,,DYER1:p156
 C12322caa5b,Uf21de9e940,8th Indiana Infy,1862-05,1862-10,transfer,,DYER1:p1569,DYER1_041
 C12322caa5b,Uc4e165bac6,18th Indiana Infy,1862-05,1862-10,transfer,,DYER1:p1569,DYER1_041
 C12322caa5b,U17a54f27b1,33d Illinois Infy,1862-05,1862-10,transfer,,DYER1:p1569,DYER1_041
-C12322caa5b,U451024b0be,"Kane Co., Ill., Cav. Co.",1862-05,1862-12,transfer,,DYER1:p1569,DYER1_041
+C12322caa5b,U662b3ffa5a,"Kane Co., Ill., Cav. Co.",1862-05,1862-12,transfer,,DYER1:p1569,DYER1_041
 C12322caa5b,U778d8e788e,1st Indiana Cav,1862-05,1862-12,transfer,,DYER1:p1569,DYER1_041
 C12322caa5b,U52edf1f989,3d Iowa Cav. 6 Cos,1862-05,1862-12,transfer,6 Cos,DYER1:p1569,DYER1_041
 C12322caa5b,Uf38a98e5c1,1st Indiana Batty,1862-05,1862-10,transfer,,DYER1:p1569,DYER1_041
@@ -12987,7 +12987,7 @@ C0c2a3ffe7d,Ud4abaac96a,34th Ind. Infy,1862-12,1863-01,transfer,,DYER1:p1574,DYE
 C6e8b1f895a,U6743fb7e1e,3d Ill.Cav,1862-12,1862-12,transfer,,DYER1:p1575,DYER1_041
 C6e8b1f895a,U81336af3ca,5th Ill. Cav.,1862-12,1863-01,transfer,,DYER1:p1575,DYER1_041
 C6e8b1f895a,U20f84745a2,10th Ill. Cav,1862-12,1863-01,transfer,,DYER1:p1575,DYER1_041
-C6e8b1f895a,U451024b0be,Kane Co. (Ill.) Cav. Co.,1862-12,1862-12,consolidated,,DYER1:p1575,DYER1_041
+C6e8b1f895a,U662b3ffa5a,Kane Co. (Ill.) Cav. Co.,1862-12,1862-12,consolidated,,DYER1:p1575,DYER1_041
 C6e8b1f895a,U778d8e788e,1st Ind. Cav,1862-12,1863-01,transfer,,DYER1:p1575,DYER1_041
 C6e8b1f895a,U3942ba2d52,"1st Mo. Cav., 3d Battn",1862-12,1863-01,transfer,3d Battn,DYER1:p1575,DYER1_041
 C6e8b1f895a,Ub02925a776,6th Mo. Cav. 6 Co's,1862-12,1863-01,transfer,6 Co's,DYER1:p1575,DYER1_041
@@ -13299,7 +13299,7 @@ C7c5a75a29d,U648dd343a4,14th Me. Infy,1862-03,1862-09,transfer,,DYER1:p1593,DYER
 C7c5a75a29d,Uad2b8ed0aa,15th Me. Infy,1862-03,1862-09,transfer,,DYER1:p1593,DYER1_042
 C7c5a75a29d,U95fcc8dcdc,30th Mass. Infy,1862-03,1862-09,transfer,,DYER1:p1593,DYER1_042
 C7c5a75a29d,Ua3ee38de2b,1st Me. Batty,1862-03,1862-09,transfer,,DYER1:p1593,DYER1_042
-Cbfec7e8a01,U2a72fe2b2d,Indpt. Battn. Mass. Cav,1862-04,1862-09,transfer,,DYER1:p1593,DYER1_042
+Cbfec7e8a01,U24a1eed430,Indpt. Battn. Mass. Cav,1862-04,1862-09,transfer,,DYER1:p1593,DYER1_042
 C17f50cb071,U9814c5d1aa,6th N.Y. Infy,1862-08,1862-12,transfer,,DYER1:p1594,DYER1_042
 C17f50cb071,Ua22a39c104,75th N.Y. Infy,1862-08,1862-12,transfer,,DYER1:p1594,DYER1_042
 C17f50cb071,U2e84a78d08,91st N.Y. Infy,1862-08,1863-01,transfer,,DYER1:p1594,DYER1_042
@@ -13393,7 +13393,7 @@ C6196cfe63d,Ue27c3cdb00,48th Ohio Infy,1864-11,1864-12,transfer,,DYER1:p1598,DYE
 C6196cfe63d,U3731fc6e7c,91st Ill. Infy,1864-12,1865-02,transfer,,DYER1:p1598,DYER1_042
 C6196cfe63d,Uc1e6c2eb83,20th U.S. C. T,1865-02,1865-06,transfer,,DYER1:p1598,DYER1_042
 C6196cfe63d,Ub457753809,46th U.S. C. T,1865-02,1865-06,transfer,,DYER1:p1598,DYER1_042
-C66400e06bf,U2a72fe2b2d,In't. Mass. B'n. Cav. Co. C,1862-09,1863-05,transfer,Co. C,DYER1:p1598,DYER1_042
+C66400e06bf,U24a1eed430,In't. Mass. B'n. Cav. Co. C,1862-09,1863-05,transfer,Co. C,DYER1:p1598,DYER1_042
 C66400e06bf,U5f5d12ce2a,2d R. I. Cav,1862-12,1863-03,transfer,,DYER1:p1598,DYER1_042
 C66400e06bf,U2398fa2b11,1st Texas Cav,1863-01,1863-05,transfer,,DYER1:p1598,DYER1_042
 C66400e06bf,Ue5035091ad,14th N.Y. Cav. Det,1863-03,1863-05,transfer,Det,DYER1:p1598,DYER1_042
@@ -13432,7 +13432,7 @@ C704dba6376,U4bfa1b1c19,1st Wisconsin Batty,1863-08,1864-01,transfer,,DYER1:p160
 C704dba6376,Uef45479e74,"Batty. G, 5th U.S. Arty",1863-08,1864-02,transfer,,DYER1:p1600,DYER1_042
 C704dba6376,U188c1fd14e,1st C. de Afrique H. A,1863-11,1864-04,transfer,,DYER1:p1600,DYER1_042
 C704dba6376,Uc1082ddfa9,1st Wis. H. A. Co. D,1864-02,1864-07,transfer,Co. D,DYER1:p1600,DYER1_042
-C704dba6376,U8d58f3c0f7,1st Delaware Batty,1864-02,1864-06,transfer,,DYER1:p1600,DYER1_042
+C704dba6376,U7dfea0ec61,1st Delaware Batty,1864-02,1864-06,transfer,,DYER1:p1600,DYER1_042
 C704dba6376,Ue7ac617682,2d Conn. Batty,1864-02,1864-03,transfer,,DYER1:p1600,DYER1_042
 C704dba6376,Uf668afd16c,14th R. I. H. A. 2d Bn,1864-02,1864-05,designation_changed,2d Bn,DYER1:p1600,DYER1_042
 C704dba6376,Uf668afd16c,14th R. I. H. A. 3d Bn,1864-04,1864-05,designation_changed,3d Bn,DYER1:p1600,DYER1_042
@@ -13473,7 +13473,7 @@ C6897a117cb,Uec1bd1d5cf,13th Conn. Infy,1862-09,1862-12,transfer,,DYER1:p1602,DY
 C6897a117cb,Uf537089554,1st Louisiana Infy,1862-09,1863-01,transfer,,DYER1:p1602,DYER1_042
 C6897a117cb,Ua22a39c104,75th New York Infy,1862-09,1863-01,transfer,,DYER1:p1602,DYER1_042
 C6897a117cb,U5c440f775b,"1st La. Cav. A, B",1862-09,1863-01,transfer,"A, B",DYER1:p1602,DYER1_042
-C6897a117cb,U2a72fe2b2d,"Co. B, Ind. Bn. Mass. C",1862-09,1863-01,transfer,Co. B,DYER1:p1602,DYER1_042
+C6897a117cb,U24a1eed430,"Co. B, Ind. Bn. Mass. C",1862-09,1863-01,transfer,Co. B,DYER1:p1602,DYER1_042
 C6897a117cb,Ua3ee38de2b,1st Maine Batty,1862-09,1863-01,transfer,,DYER1:p1602,DYER1_042
 C6897a117cb,Ue602f6f068,6th Mass. Batty,1862-09,1863-01,transfer,,DYER1:p1602,DYER1_042
 C6897a117cb,U9d4ccd6b54,8th Vermont Infy,1862-12,1863-01,transfer,,DYER1:p1602,DYER1_042
@@ -13493,7 +13493,7 @@ Ca791476fb0,Ud51c022ffb,162d New York Infy,1862-12,1863-01,transfer,,DYER1:p1603
 Ca791476fb0,U4de898371f,6th Michigan Infy,1862-09,1863-01,transfer,,DYER1:p1603,DYER1_042
 Ca791476fb0,Ub80274a544,1st Vermont Batty,1862-09,1863-01,transfer,,DYER1:p1603,DYER1_042
 Ca791476fb0,U5928af0f4b,18th New York Batty,1862-12,1863-01,transfer,,DYER1:p1603,DYER1_042
-Ca791476fb0,U2a72fe2b2d,"Co. A, Mass. Ind. Bn. C",1862-09,1863-01,transfer,Co. A,DYER1:p1603,DYER1_042
+Ca791476fb0,U24a1eed430,"Co. A, Mass. Ind. Bn. C",1862-09,1863-01,transfer,Co. A,DYER1:p1603,DYER1_042
 C5129d2c682,U8a0595fd52,12th Maine Infy,1862-12,1863-03,transfer,,DYER1:p1603,DYER1_042
 C5129d2c682,U6c70eeca64,22d Maine Infy,1862-12,1863-03,transfer,,DYER1:p1603,DYER1_042
 C5129d2c682,Ue3c88230a9,26th Maine Infy,1862-12,1863-03,transfer,,DYER1:p1603,DYER1_042
@@ -13516,7 +13516,7 @@ Cba09c15600,Ube3990cd7c,2d Mass. Batty,1862-12,1863-03,transfer,,DYER1:p1604,DYE
 Cba09c15600,U017e4e1856,"Batty. L, 1st U.S. Arty",1862-12,1863-03,transfer,,DYER1:p1604,DYER1_042
 Cba09c15600,Uf3f1a3adb4,"Batty. C, 2d U.S. Arty",1862-12,1863-03,transfer,,DYER1:p1604,DYER1_042
 C9751c09b19,U5c440f775b,1st Louisiana Cav. Co. C,1862-12,1863-01,transfer,Co. C,DYER1:p1604,DYER1_042
-C9751c09b19,U2a72fe2b2d,"Co. B, Mass. Ind. Bn. Cav",1862-12,1863-01,transfer,Co. B,DYER1:p1604,DYER1_042
+C9751c09b19,U24a1eed430,"Co. B, Mass. Ind. Bn. Cav",1862-12,1863-01,transfer,Co. B,DYER1:p1604,DYER1_042
 C4a368f630f,Ub3bf87bd6e,21st Maine Infy,1863-02,1863-07,no_change_to_muster_out,,DYER1:p1605,DYER1_042
 C4a368f630f,U7b0b5fc86a,48th Mass. Infy,1863-02,1863-08,no_change_to_muster_out,,DYER1:p1605,DYER1_042
 C4a368f630f,U034fea74c6,49th Mass. Infy,1863-02,1863-08,no_change_to_muster_out,,DYER1:p1605,DYER1_042
@@ -13580,8 +13580,8 @@ Ce27f41306c,U12bae6c660,25th N.Y. Batty,1864-02,1864-05,transfer,,DYER1:p1608,DY
 Ce27f41306c,U10e89811f7,"Batty. A, 1st U.S. Arty",1864-02,1864-07,transfer,,DYER1:p1609,DYER1_042
 Ce27f41306c,Ub80274a544,lst Vt. Batty,1864-03,1864-07,no_change_to_muster_out,,DYER1:p1609,DYER1_042
 Ce27f41306c,Ua7daf2953e,13th Mass. Batty,1864-03,1864-06,transfer,,DYER1:p1609,DYER1_042
-Ce27f41306c,U8d58f3c0f7,1st Del. Batty,1864-06,1864-07,transfer,,DYER1:p1609,DYER1_042
-C3af758b86f,U2a72fe2b2d,Co. B Mass. Indpt. Battn,1863-01,1863-06,transfer,Co. B,DYER1:p1609,DYER1_042
+Ce27f41306c,U7dfea0ec61,1st Del. Batty,1864-06,1864-07,transfer,,DYER1:p1609,DYER1_042
+C3af758b86f,U24a1eed430,Co. B Mass. Indpt. Battn,1863-01,1863-06,transfer,Co. B,DYER1:p1609,DYER1_042
 C3af758b86f,U5f5d12ce2a,2d R. I. Cav. Batn,1863-01,1863-09,transfer,Battalion,DYER1:p1609,DYER1_042
 C3af758b86f,U5c440f775b,1st La. Cav,1863-01,1863-05,transfer,,DYER1:p1609,DYER1_042
 Cb127f3fd48,Ue223f301ba,1st La. Native Guard Infy,1863-01,1863-06,designation_changed,,DYER1:p1609,DYER1_042
@@ -13657,7 +13657,7 @@ Cc19cbca4b6,U6fa6caaef4,7th Mass. Batty,1864-03,1864-07,transfer,,DYER1:p1613,DY
 Cc19cbca4b6,Ube50f47647,"Batty. F, 2d U.S. Arty",1864-03,1864-04,transfer,,DYER1:p1613,DYER1_042
 Cc19cbca4b6,U6fa6caaef4,7th Mass. Batty,1864-08,1864-12,transfer,,DYER1:p1613,DYER1_042
 Cc19cbca4b6,Uea792617e3,26th N.Y. Batty,1864-08,1864-12,transfer,,DYER1:p1613,DYER1_042
-C0995fccc02,U2a72fe2b2d,"Co. A, Mass. Indpt. Battn",1863-01,1863-06,consolidated,Co. A,DYER1:p1613,DYER1_042
+C0995fccc02,U24a1eed430,"Co. A, Mass. Indpt. Battn",1863-01,1863-06,consolidated,Co. A,DYER1:p1613,DYER1_042
 C5d24cfb69c,Uc2cea7efc5,1st Kansas Mtd. Infy,1864-08,1864-12,transfer,,DYER1:p1613,DYER1_042
 Caf27ef6504,Ue5e810182b,8th N.H. Infy,1863-01,1863-01,transfer,,DYER1:p1614,DYER1_042
 Caf27ef6504,U665ca34757,114th N.Y. Infy,1863-01,1863-01,transfer,,DYER1:p1614,DYER1_042
@@ -13716,7 +13716,7 @@ Caf180297e4,Udc06e354bf,2d Vt. Batty,1863-01,1863-07,transfer,,DYER1:p1617,DYER1
 Caf180297e4,U81078ad877,4th Mass. Batty,1863-01,1864-04,transfer,,DYER1:p1617,DYER1_042
 Caf180297e4,U9ba9f7e410,"Batty. F, 1st U.S. Arty",1863-01,1863-11,transfer,,DYER1:p1617,DYER1_042
 Caf180297e4,Ub80274a544,1st Vt. Batty,1863-07,1863-09,transfer,,DYER1:p1617,DYER1_042
-Caf180297e4,U8d58f3c0f7,1st Del. Batty,1864-07,1864-12,transfer,,DYER1:p1617,DYER1_042
+Caf180297e4,U7dfea0ec61,1st Del. Batty,1864-07,1864-12,transfer,,DYER1:p1617,DYER1_042
 Caf180297e4,U81078ad877,4th Mass. Batty,1864-07,1864-12,transfer,,DYER1:p1617,DYER1_042
 C08a8964286,Uf537089554,1st La. Infy,1863-01,1863-08,transfer,,DYER1:p1617,DYER1_042
 C08a8964286,U6c70eeca64,22d Me. Infy,1863-01,1863-08,no_change_to_muster_out,,DYER1:p1617,DYER1_042
@@ -13990,7 +13990,7 @@ Cbdc9ba3755,Ub2b476aa79,13th Corps de Afrique,1863-12,1864-03,transfer,,DYER1:p1
 Cca23badcaf,U27dbf56ce9,6th Illinois Cav,1863-05,1863-07,transfer,,DYER1:p1636,DYER1_043
 Cca23badcaf,U8451bfc7e4,7th Illinois Cav,1863-05,1863-07,transfer,,DYER1:p1636,DYER1_043
 Cca23badcaf,U5c440f775b,1st Louisiana Cav,1863-05,1863-07,transfer,,DYER1:p1636,DYER1_043
-Cca23badcaf,U2a72fe2b2d,Mass. Indpt. Btn. Cav,1863-05,1863-06,consolidated,,DYER1:p1636,DYER1_043
+Cca23badcaf,U24a1eed430,Mass. Indpt. Btn. Cav,1863-05,1863-06,consolidated,,DYER1:p1636,DYER1_043
 Cca23badcaf,Ue5035091ad,14th New York Cav,1863-05,1863-07,transfer,,DYER1:p1636,DYER1_043
 Cca23badcaf,Ufd8d074e6e,3d Mass. Cav,1863-06,1863-07,transfer,,DYER1:p1636,DYER1_043
 Cca23badcaf,U2398fa2b11,1st Texas Cav,1863-07,1863-07,transfer,,DYER1:p1636,DYER1_043
@@ -14077,7 +14077,7 @@ Cbaa5ae01b0,U2c68bb8129,81st U.S. C.T.,1864-07,1864-10,transfer,,DYER1:p1641,DYE
 Cbaa5ae01b0,Ua51371182b,Patterson's Ky. Co. Engrs.,1864-07,1865-01,no_change_to_muster_out,,DYER1:p1641,DYER1_043
 Cbaa5ae01b0,Uf1a5d4fcd9,96th U.S. C. T,1864-07,1864-10,transfer,,DYER1:p1641,DYER1_043
 Cbaa5ae01b0,Udc463bae65,97th U.S. C. T,1864-07,1864-10,transfer,,DYER1:p1641,DYER1_043
-C752fc54c7f,U0ccf1722f1,1st Mich. Heavy Arty,1864-06,1864-08,transfer,,DYER1:p1641,DYER1_043
+C752fc54c7f,Ua1fd8214df,1st Mich. Heavy Arty,1864-06,1864-08,transfer,,DYER1:p1641,DYER1_043
 C752fc54c7f,U69bac3c933,161st N.Y. Infy,1864-06,1864-08,transfer,,DYER1:p1641,DYER1_043
 C752fc54c7f,U76e798f963,24th Ind. Infy,1864-06,1864-08,transfer,,DYER1:p1641,DYER1_043
 Cae57544d6a,Ue85a315421,12th Mass. Batty,1863-07,1863-08,transfer,,DYER1:p1641,DYER1_043
@@ -14269,7 +14269,7 @@ C01fcc0a981,U5c440f775b,1st Louisiana Cav,1864-12,1865-02,transfer,,DYER1:p1653,
 C01fcc0a981,U278b4e9c39,2d N.Y. Vet. Cav,1864-12,1865-02,transfer,,DYER1:p1653,DYER1_043
 C01fcc0a981,U2398fa2b11,1st Texas Cav,1864-12,1865-02,transfer,,DYER1:p1653,DYER1_043
 C291ef1e00e,Ue7ac617682,2d Conn. Batty,1864-12,1865-02,transfer,,DYER1:p1653,DYER1_043
-C291ef1e00e,U8d58f3c0f7,1st Delaware Batty,1864-12,1865-02,transfer,,DYER1:p1653,DYER1_043
+C291ef1e00e,U7dfea0ec61,1st Delaware Batty,1864-12,1865-02,transfer,,DYER1:p1653,DYER1_043
 C291ef1e00e,Ube3990cd7c,2d Mass. Batty,1864-12,1865-02,transfer,,DYER1:p1653,DYER1_043
 C291ef1e00e,U81078ad877,4th Mass. Batty,1864-12,1865-02,transfer,,DYER1:p1653,DYER1_043
 C291ef1e00e,U6fa6caaef4,7th Mass. Batty,1864-12,1865-02,transfer,,DYER1:p1653,DYER1_043
@@ -14575,7 +14575,7 @@ C9c6f1c0c80,Ud78da30133,"Batty. D, 2d Mo. Arty",1864-05,1865-02,transfer,,DYER1:
 C9c6f1c0c80,U086db60f39,6th Ohio Batty,1864-05,1865-02,transfer,,DYER1:p1675,DYER1_044
 C9c6f1c0c80,Ufcbb4bef3f,11th Ohio Batty,1864-05,1864-11,no_change_to_muster_out,,DYER1:p1675,DYER1_044
 C9c6f1c0c80,U74eb113622,"Batty. K, 1st Mo. Arty",1864-05,1865-02,transfer,,DYER1:p1675,DYER1_044
-C9c6f1c0c80,U8d58f3c0f7,1st Del. Batty,1864-12,1865-07,no_change_to_muster_out,,DYER1:p1676,DYER1_044
+C9c6f1c0c80,U7dfea0ec61,1st Del. Batty,1864-12,1865-07,no_change_to_muster_out,,DYER1:p1676,DYER1_044
 C9a9c3afb06,U5e0e599976,43d Ind. Infy,1864-01,1864-03,transfer,,DYER1:p1676,DYER1_044
 C9a9c3afb06,U58814c46cb,36th Iowa Infy,1864-01,1864-03,transfer,,DYER1:p1676,DYER1_044
 C9a9c3afb06,Ub6356bf2e6,77th Ohio Infy,1864-01,1864-03,transfer,,DYER1:p1676,DYER1_044
@@ -14791,7 +14791,7 @@ C184b09e1af,Ud7d4e898e9,138th Ill. Infy,1864-06,1864-10,no_change_to_muster_out,
 C184b09e1af,U5b396c9c49,"17th Kansas Infy., B, E.",1864-07,1864-11,no_change_to_muster_out,"B, E",DYER1:p1689,DYER1_044
 C184b09e1af,U5ad44a4f9f,Indpt. Col'd Batty,1865-01,1865-07,no_change_to_muster_out,,DYER1:p1689,DYER1_044
 C184b09e1af,Ue61f80ec2f,15th Kansas Cav,1865-04,1865-10,no_change_to_muster_out,,DYER1:p1689,DYER1_044
-C184b09e1af,U335407a49a,McLean's Colo. Batty,1865-04,1865-08,no_change_to_muster_out,,DYER1:p1689,DYER1_044
+C184b09e1af,U3eaac77c7e,McLean's Colo. Batty,1865-04,1865-08,no_change_to_muster_out,,DYER1:p1689,DYER1_044
 C184b09e1af,U0cefa26625,2d Kansas Batty,1865-04,1865-08,no_change_to_muster_out,,DYER1:p1690,DYER1_044
 C184b09e1af,U0f74d938db,3d Wis. Cav,1865-04,1865-09,no_change_to_muster_out,,DYER1:p1690,DYER1_044
 C7a3f5a431e,U73d25007c1,11th Kansas Cav,1864-06,1865-02,transfer,,DYER1:p1690,DYER1_044
@@ -14800,13 +14800,13 @@ C7a3f5a431e,Uf6c8537c41,"16th Kan. Cav., A,D,F,G,L.",1864-06,1865-02,transfer,"A
 C7a3f5a431e,U0f74d938db,"3d Wis. Cav., A,C,D,F,M.",1864-06,1865-04,transfer,"A,C,D,F,M",DYER1:p1690,DYER1_044
 C7a3f5a431e,U0cefa26625,2d Kansas Batty. Sec,1864-06,1865-04,transfer,Section,DYER1:p1690,DYER1_044
 C7a3f5a431e,U5b396c9c49,"17th Kansas Infy., Co. D.",1864-06,1864-11,no_change_to_muster_out,Co. D,DYER1:p1690,DYER1_044
-C7a3f5a431e,U335407a49a,McLean's Colo. Batty,1864-12,1865-04,transfer,,DYER1:p1690,DYER1_044
+C7a3f5a431e,U3eaac77c7e,McLean's Colo. Batty,1864-12,1865-04,transfer,,DYER1:p1690,DYER1_044
 C7a3f5a431e,U11869ab375,9th Wis. Batty,1865-04,1865-09,no_change_to_muster_out,,DYER1:p1690,DYER1_044
 C7a3f5a431e,U0f74d938db,3d Wis. Cav,1865-06,1865-09,no_change_to_muster_out,,DYER1:p1690,DYER1_044
 Cc228a99b1d,U5b396c9c49,17th Kansas Infy,1864-07,1864-11,no_change_to_muster_out,,DYER1:p1690,DYER1_044
 Cc228a99b1d,Ua1d2a8bbf3,"7th Iowa Cav., Co's G, H.",1864-07,1865-04,transfer,"Cos. G, H",DYER1:p1690,DYER1_044
 Cc228a99b1d,Ub23c33d892,"1st Colo.,. Cav",1864-07,1865-04,transfer,,DYER1:p1690,DYER1_044
-Cc228a99b1d,U335407a49a,McLean's Colo. Batty,1864-07,1864-12,transfer,,DYER1:p1690,DYER1_044
+Cc228a99b1d,U3eaac77c7e,McLean's Colo. Batty,1864-07,1864-12,transfer,,DYER1:p1690,DYER1_044
 Cc228a99b1d,U11869ab375,9th Wis. Batty,1864-07,1865-04,transfer,,DYER1:p1690,DYER1_044
 Cc228a99b1d,U0425fa6169,2d Colo. Cav,1864-12,1865-09,no_change_to_muster_out,,DYER1:p1690,DYER1_044
 Cc228a99b1d,U73d25007c1,11th Kansas Cav,1865-02,1865-03,transfer,,DYER1:p1691,DYER1_044
@@ -14821,6 +14821,6 @@ C9606f7a0b3,U57ef6cb602,Detachments U.S. Regts.,,,,Detachments,DYER1:p1691,DYER1
 C580a53648a,Ub23c33d892,1st Colo. Cav.,,,,,DYER1:p1691,DYER1_044
 C580a53648a,U0425fa6169,2d Colo. Cav.,,,,,DYER1:p1691,DYER1_044
 C580a53648a,U057b5f985d,3d Colo. Cav.,,,,,DYER1:p1691,DYER1_044
-C580a53648a,U850e83a5a8,1st Colo. Batty.,,,,,DYER1:p1691,DYER1_044
+C580a53648a,U3eaac77c7e,1st Colo. Batty.,,,,,DYER1:p1691,DYER1_044
 C580a53648a,U11869ab375,9th Wis. Batty. Sec.,,,,Section,DYER1:p1691,DYER1_044
 C580a53648a,Ud3dea2863e,11th Ohio Cav.,,,,,DYER1:p1691,DYER1_044
