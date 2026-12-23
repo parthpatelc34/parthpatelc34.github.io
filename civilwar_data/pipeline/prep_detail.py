@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+"""Build detail / search / stats / label data for the civilwar_v3 site.
+
+Usage: python3 -I prep_detail.py <master_csv_dir> <site_dir>
+Writes <site>/x/{unit,event,person}/<shard>.json, x/campaigns.json, x/search.json,
+x/stats.json, x/labels.json. Formats are documented in DETAIL_DATA.md.
+Shard of an id = '%02x' % (int(id[1:3], 16) % 64)  (ids are a letter + hex).
+"""
+import csv, json, os, re, sys, math, bisect, collections, datetime
+csv.field_size_limit(10**9)
+M, SITE = sys.argv[1], sys.argv[2]
+X = os.path.join(SITE, 'x')
+for d in ('unit', 'event', 'person'): os.makedirs(os.path.join(X, d), exist_ok=True)
+def R(n): return list(csv.DictReader(open(os.path.join(M, n + '.csv'), encoding='utf-8')))
+def num(x):
+    try: return int(float(x))
+    except Exception: return None
+def sh(i): return '%02x' % (int(i[1:3], 16) % 64)
+def ids(s): return [x for x in (s or '').split(';') if x]
+T0 = datetime.date(1860, 11, 1)
+def day(s):
+    m = re.match(r'(\d{4})-(\d{2})(?:-(\d{2}))?', s or '')
+    if not m: return None
+    try: return (datetime.date(int(m[1]), int(m[2]), int(m[3]) if m[3] else 15) - T0).days
+    except Exception: return None
+def pages(s, n=12):
+    out = collections.OrderedDict()
+    for x in (s or '').split(';'):
+        m = re.match(r'(DYER\d):p(\d+)', x.strip())
+        if m: out.setdefault(m[1], []).append(int(m[2]))
+    return ';'.join(f"{k[-1]}:{','.join(map(str, sorted(set(v))[:n]))}" for k, v in out.items())
+def dump(obj, *p):
+    path = os.path.join(X, *p)
+    json.dump(obj, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+def trim(l):
+    while l and l[-1] in (None, '', []): l.pop()
+    return l
+
+L = R('locations'); U = R('units'); E = R('events'); CP = R('campaigns'); CE = R('campaign_events'); CU = R('campaign_units')
+EP = R('event_participants'); S = R('unit_service'); A = R('unit_attachments'); MV = R('movements'); LR = R('loss_records')
+NE = R('naval_events'); OF = R('opposing_forces'); C = R('commands'); CC = R('command_commanders'); P = R('persons')
+
+xy = {l['location_id']: [round(float(l['lon']), 3), round(float(l['lat']), 3)] for l in L if l['lat'] and l['lon']}
+lname = {l['location_id']: l['name'] for l in L}
+uname = {u['unit_id']: u['designation'] for u in U}
+skip_u = {u['unit_id'] for u in U if u['designation'].lower().startswith('unidentified')}
+ev = {e['event_id']: e for e in E}
+edate = {e['event_id']: e['date_start'] or '' for e in E}
+def exy(e):
+    for l in ids(e['locations']):
+        if l in xy: return xy[l]
+    return None
+
+# ---------------- events ----------------
+eunits = collections.defaultdict(list); uevents = collections.defaultdict(list)
+for p in EP:
+    if p['event_id'] in ev and p['unit_id'] in uname and p['unit_id'] not in skip_u:
+        eunits[p['event_id']].append(p['unit_id']); uevents[p['unit_id']].append([p['event_id'], p['detachment'][:60], p['corroboration']])
+eopp = collections.defaultdict(list)
+for o in OF:
+    for e in ids(o['event_ids']): eopp[e].append([o['opp_force_id'], o['name'], o['kind'], pages(o['sources'], 4)])
+enav = collections.defaultdict(list)
+for n in NE:
+    if n['event_id']: enav[n['event_id']].append([n['naval_event_id'], n['name'], n['action_type'], pages(n['sources'], 4)])
+elr = collections.defaultdict(list)
+for l in LR:
+    if l['event_id']: elr[l['event_id']].append(trim([l['record_kind'], num(l['killed']), num(l['wounded']), num(l['captured_missing']), num(l['aggregate']), pages(l['sources'], 4), l['flag']]))
+ecamp = collections.defaultdict(set)
+for r in CE: ecamp[r['event_id']].add(r['campaign_id'])
+for e in E:
+    if e['campaign_id']: ecamp[e['event_id']].add(e['campaign_id'])
+CLS = {'combat': 0, 'operation': 1, 'movement': 2, 'campaign': 3, 'administrative': 4}
+
+# nearby: +-7 days, <=150 km, top 10 by distance+time
+def km(a, b):
+    la1, la2 = math.radians(a[1]), math.radians(b[1]); dl = math.radians(b[0] - a[0])
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(dl / 2) ** 2
+    return 12742 * math.asin(min(1, math.sqrt(h)))
+pts = sorted((day(e['date_start']), e['event_id'], exy(e)) for e in E if day(e['date_start']) is not None and exy(e) and e['event_class'] != 'campaign')
+pdays = [p[0] for p in pts]; near = {}
+for d0, eid, c in pts:
+    lo, hi = bisect.bisect_left(pdays, d0 - 7), bisect.bisect_right(pdays, d0 + 7); cand = []
+    for d1, e2, c2 in pts[lo:hi]:
+        if e2 == eid: continue
+        k = km(c, c2)
+        if k <= 150: cand.append((k / 150 + abs(d1 - d0) / 7, e2, round(k), d1 - d0))
+    cand.sort(); near[eid] = [[e2, k, dd] for _, e2, k, dd in cand[:10]]
+
+eshards = collections.defaultdict(dict)
+for e in E:
+    i = e['event_id']
+    eshards[sh(i)][i] = {k: v for k, v in dict(
+        n=e['name'], t=e['event_type'], c=CLS.get(e['event_class'], 0), d0=e['date_start'], d1=e['date_end'], dr=e['date_raw'], st=e['state'],
+        pl=[[l, lname.get(l, ''), xy.get(l)] for l in ids(e['locations'])][:8], xy=exy(e), cp=sorted(ecamp.get(i, ())), cpn=e['campaign'],
+        uu=sorted(set(eunits.get(i, [])), key=lambda u: uname[u]), uk=trim([num(e['union_killed']), num(e['union_wounded']), num(e['union_captured_missing']), num(e['union_aggregate'])]),
+        ok=trim([num(e['opp_killed']), num(e['opp_wounded']), num(e['opp_captured_missing']), num(e['opp_aggregate'])]), us=e['union_strength'], os=e['opp_strength'],
+        ops=e['opp_side'], of=eopp.get(i), lr=elr.get(i), nv=enav.get(i), r=e['result'][:300], src=pages(e['sources'], 30), nb=near.get(i)).items() if v not in (None, '', [])}
+for k, v in eshards.items(): dump(v, 'event', k + '.json')
+
+# ---------------- campaigns ----------------
+def hull(p):
+    p = sorted(set(map(tuple, p)))
+    if len(p) < 3: return [list(x) for x in p]
+    def cr(o, a, b): return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, up = [], []
+    for x in p:
+        while len(lo) >= 2 and cr(lo[-2], lo[-1], x) <= 0: lo.pop()
+        lo.append(x)
+    for x in reversed(p):
+        while len(up) >= 2 and cr(up[-2], up[-1], x) <= 0: up.pop()
+        up.append(x)
+    return [list(x) for x in lo[:-1] + up[:-1]]
+cev = collections.defaultdict(set); cun = collections.defaultdict(set)
+for e, cs in ecamp.items():
+    for c in cs: cev[c].add(e)
+for r in CU:
+    if r['unit_id'] not in skip_u: cun[r['campaign_id']].add(r['unit_id'])
+ucamp = collections.defaultdict(list)
+for c, us_ in cun.items():
+    for u in us_: ucamp[u].append(c)
+campaigns = {}
+for c in CP:
+    i = c['campaign_id']; es_ = sorted((e for e in cev[i] if e in ev), key=lambda e: (edate[e], ev[e]['name']))
+    tot = [0, 0, 0, 0]
+    for e in es_:
+        for k, f in enumerate(('union_killed', 'union_wounded', 'union_captured_missing', 'union_aggregate')): tot[k] += num(ev[e][f]) or 0
+    campaigns[i] = dict(n=c['name'], th=c['theater'], k=c['kind'], d0=c['start'], d1=c['end'], st=c['states'], par=c['parent_id'], al=c['aliases'],
+                        ev=es_, un=sorted(cun[i]), hull=hull([exy(ev[e]) for e in es_ if ev[e]['event_class'] != 'campaign' and exy(ev[e])]), uk=tot,
+                        rec=ids(c['record_event_ids']))
+dump(campaigns, 'campaigns.json')
+
+# ---------------- units ----------------
+ush = collections.defaultdict(dict)
+for u in U:
+    try: lo_ = json.loads(u['losses']) if u['losses'] else None
+    except Exception: lo_ = None
+    if isinstance(lo_, dict): lo_.pop('raw', None)
+    ush[sh(u['unit_id'])][u['unit_id']] = {k: v for k, v in dict(
+        n=u['designation'], s=u['state'], a=u['arm'], ec=u['echelon'], td=u['type_detail'], tm=u['term'], op=u['organized_place'], od=u['organized_date'],
+        mi=u['mustered_in'], mo=u['mustered_out'], mop=u['mustered_out_place'], f=u['fate'][:600], dc=u['designation_changes'][:600] if u['designation_changes'] not in ('[]', '') else '', cw=u['consolidated_with'][:300] if u['consolidated_with'] not in ('[]', '') else '', lt=lo_, src=pages(u['sources'], 6),
+        sv=[], at=[], ls=[], ev=[], cp=sorted(ucamp.get(u['unit_id'], [])), tk=[]).items() if v not in (None, '')}
+def ud(i): return ush[sh(i)].get(i) if i else None
+seen = set(); trk = collections.defaultdict(list)
+for r in sorted(S, key=lambda r: (r['unit_id'], r['date_start'] or '9', 0 if r['chunk'].startswith('DYER3') else 1, num(r['seq']) or 0)):
+    d = ud(r['unit_id'])
+    if d is None: continue
+    e_ = r['event_id'] if r['event_id'] in ev else None; txt = r['text']
+    if e_ and (re.match(r'^[A-Z][A-Z .]+--', txt) or not r['chunk'].startswith('DYER3')): txt = ev[e_]['name']
+    k = (r['unit_id'], r['date_start'], e_ or re.sub(r'\W+', '', txt.lower())[:40])
+    if k in seen: continue
+    seen.add(k)
+    c = next((xy[l] for l in ids(r['location_ids']) if l in xy), None)
+    d['sv'].append(trim([r['date_start'], r['date_end'], '' if e_ and txt == ev[e_]['name'] else txt[:240], e_, c, pages(r['sources'], 2), r['service_type'], r['detachment'][:60]]))
+    if r['unit_id'] not in skip_u and r['date_start']:
+        cs = [xy[l] for l in ids(r['location_ids']) if l in xy]
+        if len(cs) > 1 and r['service_type'] in ('march', 'movement', 'moved', 'expedition', 'pursuit', 'raid', 'campaign', 'scout', 'reconnaissance') and day(r['date_end']):
+            t0, t1 = day(r['date_start']), day(r['date_end'])
+            for j, cc in enumerate(cs):
+                dt = T0 + datetime.timedelta(days=t0 + round((t1 - t0) * j / (len(cs) - 1)))
+                trk[r['unit_id']].append([dt.isoformat(), cc[0], cc[1], e_])
+        elif cs:
+            trk[r['unit_id']].append([r['date_start'], cs[0][0], cs[0][1], e_])
+            if r['date_end'] and r['date_end'] > r['date_start']: trk[r['unit_id']].append([r['date_end'], cs[0][0], cs[0][1], None])
+for m in MV:
+    if m['purpose'] == 'transfer_table': continue
+    for u in ids(m['unit_ids']):
+        if u not in uname or u in skip_u: continue
+        a, b = m['from_location_id'], m['to_location_id']
+        if a in xy and m['date_depart']: trk[u].append([m['date_depart'], xy[a][0], xy[a][1], None])
+        if b in xy and (m['date_arrive'] or m['date_depart']): trk[u].append([m['date_arrive'] or m['date_depart'], xy[b][0], xy[b][1], None])
+for u, t in trk.items():
+    t.sort(key=lambda x: (x[0], x[3] is None)); out = []
+    for x in t:
+        if out and out[-1][1:3] == x[1:3]:
+            if out[-1][3] is None and x[3]: out[-1][3] = x[3]
+            if x[0][:7] != out[-1][0][:7] and len(out) >= 2 and out[-2][1:3] == x[1:3]: out[-1] = x  # extend stay
+            elif x[0][:7] != out[-1][0][:7]: out.append(x)
+            continue
+        out.append(x)
+    ud(u)['tk'] = out
+for a in sorted(A, key=lambda a: (a['unit_id'], a['date_from'])):
+    d = ud(a['unit_id'])
+    if d is not None: d['at'].append(trim([a['date_from'], a['date_to'], a['brigade'], a['division'], a['corps'], a['army'], a['department'], a['district_or_post'], a['other_command'], a['part'][-1:], pages(a['sources'], 2), a['detachment'][:60]]))
+for l in LR:
+    d = ud(l['unit_id'])
+    if d is not None: d['ls'].append(trim([l['record_kind'], num(l['killed']), num(l['wounded']), num(l['captured_missing']), num(l['aggregate']), num(l['officers_killed']), num(l['enlisted_killed']), num(l['disease']), l['event_id'] or None, pages(l['sources'], 3), l['flag']]))
+for u, lst in uevents.items():
+    d = ud(u); best = {}
+    for e, det, co in lst:
+        if e not in best or (best[e][1] and not det): best[e] = [e, det, co]
+    d['ev'] = [trim(x) for x in sorted(best.values(), key=lambda x: edate[x[0]])]
+for k, v in ush.items():
+    for d in v.values():
+        for f in ('sv', 'at', 'ls', 'ev', 'cp', 'tk'):
+            if not d.get(f): d.pop(f, None)
+    dump(v, 'unit', k + '.json')
+
+# ---------------- persons ----------------
+cmdn = {c['command_id']: (c['name'], c['command_type']) for c in C}
+psh = collections.defaultdict(dict)
+for p in P:
+    try: ro = [[r.get('role', ''), r.get('command_or_unit_raw', ''), r.get('date_from'), r.get('date_to')] for r in json.loads(p['roles'] or '[]')][:40]
+    except Exception: ro = []
+    psh[sh(p['person_id'])][p['person_id']] = {k: v for k, v in dict(n=p['name'], sd=p['side'], b=p['branch'], rk=p['ranks'][:200], f=p['fate'][:300], va=p['variants'][:300],
+        src=pages(p['sources'], 6), cmd=[], ro=[trim(r) for r in ro]).items() if v not in (None, '')}
+for r in sorted(CC, key=lambda r: (r['date_from'] or '9')):
+    d = psh[sh(r['person_id'])].get(r['person_id']) if r['person_id'] else None
+    if d is None: continue
+    n, t = cmdn.get(r['command_id'], (r['command_raw'], ''))
+    d['cmd'].append(trim([r['command_id'], n, t, r['rank'], r['date_from'], r['date_to'], pages(r['sources'], 3), 1 if r['inferred'] == 'True' else 0]))
+pcmds = collections.defaultdict(list)
+for k, v in psh.items():
+    for pid, d in v.items():
+        for f in ('cmd', 'ro'):
+            if not d.get(f): d.pop(f, None)
+    dump(v, 'person', k + '.json')
+
+# ---------------- search ----------------
+ABBR = {'ny': 'new york', 'n y': 'new york', 'pa': 'pennsylvania', 'penn': 'pennsylvania', 'va': 'virginia', 'w va': 'west virginia', 'md': 'maryland', 'tenn': 'tennessee',
+    'ky': 'kentucky', 'mo': 'missouri', 'ark': 'arkansas', 'la': 'louisiana', 'miss': 'mississippi', 'ala': 'alabama', 'ga': 'georgia', 'fla': 'florida', 'sc': 'south carolina',
+    's c': 'south carolina', 'nc': 'north carolina', 'n c': 'north carolina', 'tex': 'texas', 'ind': 'indiana', 'ill': 'illinois', 'mich': 'michigan', 'wis': 'wisconsin',
+    'minn': 'minnesota', 'kan': 'kansas', 'kans': 'kansas', 'neb': 'nebraska', 'mass': 'massachusetts', 'conn': 'connecticut', 'ri': 'rhode island', 'r i': 'rhode island',
+    'nh': 'new hampshire', 'n h': 'new hampshire', 'vt': 'vermont', 'me': 'maine', 'nj': 'new jersey', 'n j': 'new jersey', 'del': 'delaware', 'dc': 'district of columbia',
+    'd c': 'district of columbia', 'cal': 'california', 'calif': 'california', 'ore': 'oregon', 'colo': 'colorado', 'ind t': 'indian territory', 'n m': 'new mexico', 'ariz': 'arizona',
+    'inf': 'infantry', 'infy': 'infantry', 'infty': 'infantry', 'cav': 'cavalry', 'arty': 'artillery', 'art': 'artillery', 'lt': 'light', 'h a': 'heavy artillery',
+    'l a': 'light artillery', 'hvy': 'heavy', 'regt': 'regiment', 'reg': 'regiment', 'bn': 'battalion', 'batt': 'battalion', 'btry': 'battery', 'bty': 'battery', 'co': 'company',
+    'vols': 'volunteers', 'vol': 'volunteers', 'mtd': 'mounted', 'usct': 'us colored troops', 'u s c t': 'us colored troops', 'us': 'united states', 'u s': 'united states',
+    'indpt': 'independent', 'ind': 'indiana', 'vet': 'veteran', 'vrc': 'veteran reserve corps', 'v r c': 'veteran reserve corps', 'ss': 'sharpshooters', 'engrs': 'engineers',
+    'mil': 'militia', 'emm': 'enrolled missouri militia', 'e m m': 'enrolled missouri militia', 'ft': 'fort', 'mt': 'mount', 'st': 'saint', 'pt': 'point', 'c h': 'court house',
+    'ch': 'court house', 'sta': 'station', 'exp': 'expedition', 'recon': 'reconnaissance', 'gen': 'general', 'col': 'colonel', 'maj': 'major', 'capt': 'captain', 'brig': 'brigadier',
+    'colored': 'colored', 'afr': 'african', 'a d': 'african descent'}
+ORD = {'1st': 'first', '2nd': 'second', '2d': 'second', '3rd': 'third', '3d': 'third', '4th': 'fourth', '5th': 'fifth', '6th': 'sixth', '7th': 'seventh', '8th': 'eighth', '9th': 'ninth', '10th': 'tenth'}
+AMB = {'me', 'co', 'st', 'mo', 'la', 'del', 'ind', 'art', 'us', 'col', 'ill', 'miss', 'mass', 'gen', 'mil', 'cal', 'pt', 'lt', 'reg', 'vet', 'exp'}
+def norm(s):
+    s = s.lower().replace('&', ' and ')
+    s = re.sub(r"(?<=\b[a-z])\.(?=\s*[a-z]\.)", ' ', s)  # N.Y. -> n y
+    s = re.sub(r"['’]", '', s); s = re.sub(r'[^a-z0-9]+', ' ', s).strip()
+    return s
+def toks(s):
+    n = norm(s); out = []; w = n.split()
+    i = 0
+    while i < len(w):
+        two = ' '.join(w[i:i + 2]); three = ' '.join(w[i:i + 3])
+        if len(w[i]) == 1 and three in ABBR and i + 2 < len(w): out += ABBR[three].split(); i += 3; continue
+        if len(w[i]) == 1 and two in ABBR and i + 1 < len(w): out += ABBR[two].split(); i += 2; continue
+        t = w[i]
+        if t in ABBR: out += ([t] if t in AMB else []) + ABBR[t].split()
+        else: out.append(t)
+        if t in ORD: out.append(ORD[t])
+        i += 1
+    return out
+STOP = {'of', 'the', 'and', 'at', 'in', 'near', 'on', 'to', 'from', 'a'}
+MON = {'january','february','march','april','may','june','july','august','september','october','november','december','jan','feb','mar','apr','jun','jul','aug','sep','sept','oct','nov','dec','till','thence','duty','detachment','detachments','companies','company','participated','text'}
+def extra(name, variants, cap=12):
+    variants = [v for v in variants if len(v) <= 60]
+    base = set(toks(name)); seen_ = set(); out = []
+    for v in variants:
+        for t in toks(v):
+            if t not in base and t not in seen_ and t not in STOP and t not in MON and len(t) > 1 and not t.isdigit() and not re.match(r'^\d+(st|nd|rd|th|d)$', t): seen_.add(t); out.append(t)
+    for t in toks(name):  # include expansions of the display name's own abbreviations
+        if t not in set(norm(name).split()) and t not in seen_: seen_.add(t); out.append(t)
+    return ' '.join(out[:cap])
+def yr(s): m = re.match(r'(\d{4})', s or ''); return int(m[1]) if m else 0
+rows = []
+for u in U:
+    if u['unit_id'] in skip_u: continue
+    rows.append(['u', u['unit_id'], u['designation'], extra(u['designation'], ids(u['variants']) + ids(u['nicknames'])), yr(u['organized_date']), len(uevents.get(u['unit_id'], []))])
+for e in E:
+    w = int(e['n_records'] or 0) + len(eunits.get(e['event_id'], [])) + (num(e['union_aggregate']) or 0) // 10
+    rows.append(['e', e['event_id'], e['name'], extra(e['name'], ids(e['name_variants'])), yr(e['date_start']), w])
+for c in CP: rows.append(['c', c['campaign_id'], c['name'], extra(c['name'], ids(c['aliases'])), yr(c['start']), 1000 + int(c['n_units'] or 0)])
+for p in P: rows.append(['p', p['person_id'], p['name'], extra(p['name'], ids(p['variants'])), 0, len(psh[sh(p['person_id'])][p['person_id']].get('cmd', []))])
+for l in L:
+    if l['location_id'] in xy: rows.append(['l', l['location_id'], l['name'] + (', ' + l['state'] if l['state'] else ''), extra(l['name'], ids(l['variants']), 6), 0, int(l['mentions'] or 0)])
+rows.sort(key=lambda r: (r[0], -r[5]))
+dump(dict(v=1, cols=['type', 'id', 'name', 'tokens', 'year', 'weight'], abbr={k: v for k, v in ABBR.items() if k != v}, ord=ORD, rows=rows), 'search.json')
+
+# ---------------- stats ----------------
+def ym(s): return s[:7] if re.match(r'\d{4}-\d{2}', s or '') else None
+st = {}
+st['losses_by_state'] = {l['state']: dict(k=num(l['killed']), dis=num(l['disease']), pr=num(l['died_as_prisoners']), acc=num(l['accident']), oth=num(l['other_deaths']), agg=num(l['aggregate']),
+    src=pages(l['sources']), f=dict(t='units', state=l['state'])) for l in LR if l['record_kind'] == 'state_summary' and l['state']}
+bym = collections.defaultdict(lambda: [0, 0, 0, 0, []]); byy = collections.defaultdict(lambda: [0, 0, 0, 0, 0])
+bytype = collections.defaultdict(lambda: [0, 0, 0, 0, 0, []]); epm = collections.defaultdict(lambda: [0, 0, 0, 0, 0])
+for e in E:
+    lo_ = [num(e[f]) or 0 for f in ('union_killed', 'union_wounded', 'union_captured_missing', 'union_aggregate')]
+    m = ym(e['date_start']); t = bytype[e['event_type'] or 'unspecified']; t[0] += 1
+    for k in range(4): t[k + 1] += lo_[k]
+    if lo_[3] or lo_[0]: t[5].append(e['event_id'])
+    if m:
+        epm[m][CLS.get(e['event_class'], 0)] += 1
+        if lo_[3] or lo_[0]:
+            b = bym[m]; y = byy[m[:4]]
+            for k in range(4): b[k] += lo_[k]; y[k] += lo_[k]
+            b[4].append(e['event_id']); y[4] += 1
+months = sorted(bym); cum = [0, 0, 0, 0]; ct = []
+for m in months:
+    for k in range(4): cum[k] += bym[m][k]
+    ct.append([m] + cum[:])
+for m in months: bym[m][4].sort(key=lambda e: -(num(ev[e]['union_aggregate']) or 0))
+st['losses_by_month'] = dict(cols=['killed', 'wounded', 'captured_missing', 'aggregate', 'event_ids'], basis='union losses of events (Part II)', rows={m: bym[m] for m in months})
+st['losses_by_year'] = dict(cols=['killed', 'wounded', 'captured_missing', 'aggregate', 'n_events'], rows=dict(sorted(byy.items())), f='filter events by year')
+st['losses_by_event_type'] = dict(cols=['n_events', 'killed', 'wounded', 'captured_missing', 'aggregate', 'event_ids_with_losses'], rows=dict(sorted(bytype.items(), key=lambda x: -x[1][0])),
+    f=dict(t='events', event_type='<key>'))
+st['casualties_cumulative'] = dict(cols=['month', 'killed', 'wounded', 'captured_missing', 'aggregate'], rows=ct)
+st['events_per_month_by_class'] = dict(cols=['combat', 'operation', 'movement', 'campaign', 'administrative'], rows=dict(sorted(epm.items())), f=dict(t='events', month='<key>', cls='<col>'))
+tot = {}
+for l in LR:
+    if l['unit_id'] and l['record_kind'] in ('unit_total_losses', 'regiments_50_killed') and num(l['killed']) is not None:
+        cur = tot.get(l['unit_id'])
+        if cur is None or (l['record_kind'] == 'unit_total_losses' and cur[4] != 'unit_total_losses'):
+            tot[l['unit_id']] = [l['unit_id'], num(l['killed']), num(l['disease']), num(l['aggregate']), l['record_kind'], pages(l['sources'], 3)]
+st['top_regiments_killed'] = dict(cols=['unit_id', 'killed_and_died_of_wounds', 'disease', 'total', 'record_kind', 'src'],
+    rows=[[r[0], uname.get(r[0], '')] + r[1:] for r in sorted(tot.values(), key=lambda r: -r[1])[:100]], note='rows: unit_id, name, then cols[1:]')
+usb = collections.defaultdict(lambda: collections.defaultdict(list))
+for u in U:
+    if u['unit_id'] not in skip_u: usb[u['state'] or '-'][u['arm'] or 'other'].append(u['unit_id'])
+st['units_by_state_arm'] = dict(rows={s: {a: len(v) for a, v in d.items()} for s, d in sorted(usb.items())}, f=dict(t='units', state='<state>', arm='<arm>'))
+st['src'] = 'DYER1:p7-8 (state tables); event losses from Part II; regimental losses from Parts I/III'
+dump(st, 'stats.json')
+
+# ---------------- labels ----------------
+cand = []
+for e in E:
+    if e['event_class'] != 'combat' or not exy(e): continue
+    agg = num(e['union_aggregate']) or 0; nu = len(set(eunits.get(e['event_id'], [])))
+    s = agg + 40 * nu + {'battle': 3000, 'siege': 2000, 'assault': 1000, 'engagement': 600}.get(e['event_type'], 0)
+    cand.append((s, e))
+cand.sort(key=lambda x: -x[0]); labels = []
+def short(n):
+    n = re.sub(r',\s*(?:[A-Z][a-z]*\.?\s*){1,3}$', '', n); n = re.sub(r'^(Battle|Siege|Engagement|Action|Assault) (of|on|at) ', '', n)
+    return n.split(' (')[0].strip()
+used = set()
+for s, e in cand:
+    if len(labels) >= 150: break
+    sn = short(e['name']); key = (sn.lower(), yr(e['date_start']))
+    if key in used: continue
+    used.add(key); r = len(labels)
+    labels.append([e['event_id'], sn, e['name'], exy(e)[0], exy(e)[1], e['date_start'], e['date_end'] or e['date_start'], 1 if r < 25 else 2 if r < 70 else 3,
+                   num(e['union_aggregate']), len(set(eunits.get(e['event_id'], []))), pages(e['sources'], 3)])
+dump(dict(cols=['event_id', 'label', 'name', 'lon', 'lat', 'd0', 'd1', 'tier', 'union_aggregate', 'n_units', 'src'], rows=labels), 'labels.json')
+
+tot_b = 0
+for root, _, fs in os.walk(X):
+    for f in fs: tot_b += os.path.getsize(os.path.join(root, f))
+for f in ('search.json', 'stats.json', 'labels.json', 'campaigns.json'): print(f, os.path.getsize(os.path.join(X, f)) // 1024, 'KB')
+for d in ('unit', 'event', 'person'):
+    fs = os.listdir(os.path.join(X, d)); print(d, len(fs), 'shards', sum(os.path.getsize(os.path.join(X, d, f)) for f in fs) // 1024, 'KB')
+print('total x/', tot_b // 1024, 'KB')

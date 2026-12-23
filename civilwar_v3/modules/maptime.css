@@ -1,0 +1,21 @@
+.mt-nav{margin:10px 0 4px;border-top:1px solid var(--line);padding-top:8px}
+.mt-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:600 13px "Libre Franklin",sans-serif;color:var(--ink)}
+.mt-row input[type=date],.mt-row select{font:600 13px "Libre Franklin",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:2px 4px}
+.mt-title{font-weight:800}
+.mt-chk{display:inline-flex;gap:4px;align-items:center;color:var(--mute)}
+.mt-metric{color:var(--mute);margin-left:auto}
+.mt-presets{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.mt-pre{font:600 12px "Libre Franklin",sans-serif;color:var(--lnk);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 9px;cursor:pointer}
+.mt-pre:hover,.mt-pre:focus-visible{background:var(--hl);color:var(--ink)}
+.mt-strip-wrap{position:relative}
+#mt-strip{display:block;width:100%;height:58px;cursor:ew-resize;touch-action:none}
+#mt-strip:focus-visible{outline:2px solid var(--blue)}
+.mt-tip{position:absolute;top:-24px;width:200px;font:600 11px "Libre Franklin",sans-serif;background:var(--tip-bg);color:var(--tip-ink);padding:2px 6px;border-radius:3px;pointer-events:none;white-space:nowrap}
+.mt-note{margin:2px 0 0;color:var(--mute)}
+.mt-week .mt-wk-h{font:700 14px "Libre Franklin",sans-serif;margin:0 0 4px;color:var(--ink)}
+.mt-week ol,.mt-week ul{margin:4px 0 6px;padding-left:18px;font-size:13px}
+.mt-week li{margin:2px 0}
+.mt-mute{color:var(--mute);font-size:12px}
+.mt-sub{font:700 12px "Libre Franklin",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:6px 0 0}
+.mt-cite{font-size:11px;color:var(--mute)}
+.mt-week .mt-cite{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}

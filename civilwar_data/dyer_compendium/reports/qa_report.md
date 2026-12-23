@@ -113,4 +113,4 @@
 
 ## ID stability vs previous build
 
-- canonical ids that changed (merged into or split from another record): 74 — see id_changes.csv
+- canonical ids that changed (merged into or split from another record): 0 — see id_changes.csv

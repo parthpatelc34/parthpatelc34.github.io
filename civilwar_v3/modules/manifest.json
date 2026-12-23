@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "modules": [
+    "search.css",
+    "search.js",
+    "stats.css",
+    "stats.js",
+    "follow.css",
+    "follow.js",
+    "maptime.css",
+    "maptime.js",
+    "polish.css",
+    "polish.js",
+    "detail.css",
+    "detail.js"
+  ]
+}
