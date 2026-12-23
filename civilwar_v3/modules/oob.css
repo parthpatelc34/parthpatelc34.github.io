@@ -46,3 +46,7 @@
 .oob-bar.oob-und{background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px);opacity:1}
 .oob-tc{text-align:right;white-space:nowrap}
 @media(max-width:640px){.oob-cmd,.oob-src{display:none}.oob-tr{grid-template-columns:42% 1fr}.oob-tc{display:none}}
+
+.oob-steps,.oob-xs{display:inline-flex;gap:var(--sp-1)}
+.oob-xs{margin-left:auto}
+.oob-ctl input[type=search]{height:var(--ctl-h)}

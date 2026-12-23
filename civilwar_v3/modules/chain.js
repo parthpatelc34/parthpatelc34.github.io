@@ -7,7 +7,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = n => n == null || n === '' ? '' : (+n).toLocaleString();
   const fmt = d => (d && CW.util.fmt ? CW.util.fmt(d) : d) || '';
-  const rng = (a, b) => a && b && a !== b ? fmt(a) + ' – ' + fmt(b) : fmt(a || b);
+  const rng = (a, b) => (CW.util && CW.util.range ? CW.util.range(a, b) : a && b && a !== b ? fmt(a) + ' – ' + fmt(b) : fmt(a || b));
   const cache = {};
   const J = url => cache[url] || (cache[url] = fetch(url).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }).catch(e => { delete cache[url]; throw e; }));
   const sh = id => ('0' + (parseInt(id.slice(1, 3), 16) % 64).toString(16)).slice(-2);

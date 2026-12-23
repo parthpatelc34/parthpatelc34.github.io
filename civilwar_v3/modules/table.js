@@ -441,6 +441,7 @@
     if (s == null || s === '') return '';
     s = String(s).trim();
     if (/[A-Z]/.test(s)) return s.replace(/_/g, ' ');
+    if (/^division[_ ]/.test(s)) return 'Division of the ' + title(s.slice(9).replace(/_/g, ' '));
     if (/^md:/.test(s)) return 'Military Division of the ' + title(s.slice(3).replace(/_/g, ' '));
     if (!stSlugs) { stSlugs = new Set(); const S = (CW.util && CW.util.states) || {}; Object.values(S).forEach(n => stSlugs.add(String(n).toLowerCase().replace(/\s+/g, '_'))); }
     const parts = s.split(/\s+/);

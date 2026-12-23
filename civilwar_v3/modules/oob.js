@@ -172,11 +172,11 @@
     sec.innerHTML = `<div class="oob-wrap"><div class="oob-top"><h2>Order of battle</h2><p class="oob-note">The Union and Confederate command trees as they stood on a given date, from Dyer's Part I organization lists, the regimental histories and the Official Records. Every link carries its Dyer citation.</p>
       <div class="oob-ctl"><label>Root <select class="oob-root"><option value="">(other)</option></select></label>
       <label>Date <input type="date" class="oob-date"></label>
-      <button class="btn ctl-sm oob-step" data-s="-1" title="Previous month" aria-label="Previous month">‹</button><button class="btn ctl-sm oob-step" data-s="1" title="Next month" aria-label="Next month">›</button>
+      <span class="oob-steps"><button class="btn x oob-step" data-s="-1" title="Previous month" aria-label="Previous month">‹</button><button class="btn x oob-step" data-s="1" title="Next month" aria-label="Next month">›</button></span>
       <label class="oob-ck"><input type="checkbox" class="oob-sync" checked> Sync with map</label>
       <label class="oob-ck" title="Include Part I header links that carry no dates"><input type="checkbox" class="oob-und"> Undated links</label>
       <input type="search" class="oob-q" placeholder="Search this tree…" aria-label="Search the tree">
-      <button class="btn ctl-sm oob-x" data-x="1">Expand all</button><button class="btn ctl-sm oob-x" data-x="0">Collapse</button></div>
+      <span class="oob-xs"><button class="btn oob-x" data-x="1">Expand all</button><button class="btn oob-x" data-x="0">Collapse all</button></span></div>
       <div class="oob-bc"></div><div class="oob-meta"></div></div>
       <div class="oob-tree" role="tree"><p class="oob-note">Loading…</p></div></div>`;
     const r = CW.map.range(), di = sec.querySelector('.oob-date');
@@ -298,7 +298,7 @@
     }
     const lastPar = par.length ? par[par.length - 1] : null;
     const nKids = comp.length ? new Set(comp.map(r => r[0] || r[1])).size : 0;
-    S.unshift({ g: 'overview', title: 'Overview', html: pre + CW.detail.kv([['Echelon', esc(echelon)], ['Side', f.sd === 'USA' ? 'Union' : f.sd ? 'Confederate' : ''], ['Period', esc(rng(f.vf, f.vt))], ['Theater', esc(CW.util.theater(f.th))], ['Latest parent', lastPar ? L(lastPar[0], lastPar[1] || lastPar[0]) : '']]) });
+    S.unshift({ g: 'overview', title: 'Overview', html: pre + CW.detail.kv([['Echelon', esc(echelon.replace(/^./, c => c.toUpperCase()))], ['Side', f.sd === 'USA' ? 'Union' : f.sd ? 'Confederate' : ''], ['Period', esc(rng(f.vf, f.vt))], ['Theater', esc(CW.util.theater(f.th))], ['Latest parent', lastPar ? L(lastPar[0], lastPar[1] || lastPar[0]) : '']]) });
     box.innerHTML = CW.detail.shell({ type: 'formation', kind: esc(echelon.replace(/^./, c => c.toUpperCase())), title: f.n,
       sub: [esc(rng(f.vf, f.vt)), esc(CW.util.theater(f.th))].filter(Boolean).join(' · '), badges: [CW.detail.sideBadge(f.sd)],
       facts: [['Parent', lastPar ? esc(String(lastPar[1] || lastPar[0]).split(',')[0]) : '—', lastPar ? String(lastPar[1] || '') : ''], ['Sub-units', nKids ? nKids.toLocaleString() : '—'], ['Period', esc(f.vf ? (String(f.vf).slice(0, 4) + (f.vt && String(f.vt).slice(0, 4) !== String(f.vf).slice(0, 4) ? '–' + String(f.vt).slice(2, 4) : '')) : '—'), rng(f.vf, f.vt)], ['Commanders', cmd.length ? String(cmd.length) : '—'], evs.size ? ['Battles', evs.size.toLocaleString()] : null],

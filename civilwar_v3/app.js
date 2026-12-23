@@ -338,7 +338,7 @@ function buildTables(){
   /* campaigns */
   {const{tw,intro}=tabShell('v-camps');const cps=D.camps.map((c,i)=>{let ls=0;for(const e of c[11]||[]){const x=EV(e);if(x)ls+=loss(x)||0}const a=dayN(c[4]),b=dayN(c[5]);return{i,c,ls,days:a!=null&&b!=null?b-a+1:null,_s:(c[1]+' '+c[2]+' '+c[3]+' '+(c[6]||'').split(';').map(x=>x+' '+(STN[x]||'')).join(' ')+' '+(c[4]||'').slice(0,4)).toLowerCase()}});
     if(tw)whenTable(TBL=>{TB.camps=TBL.mount(tw,{id:'camps',noun:['campaign','campaigns'],empty:'No campaigns match these filters.',rows:cps,defaultSort:'date',description:intro,search:{placeholder:'Search campaigns…',text:r=>r._s},
-      filters:[{key:'th',id:'cth',label:'Theater',all:'All theaters',options:TBL.counts(cps,r=>r.c[2]),test:(r,v)=>r.c[2]===v},{key:'kd',id:'ckind',label:'Kind',all:'All kinds',options:TBL.counts(cps,r=>r.c[3]),test:(r,v)=>r.c[3]===v}],
+      filters:[{key:'th',id:'cth',label:'Theater',all:'All theaters',options:TBL.counts(cps,r=>r.c[2]),test:(r,v)=>r.c[2]===v},{key:'kd',id:'ckind',label:'Kind',all:'All kinds',options:TBL.counts(cps,r=>r.c[3],k=>CW.util.label?CW.util.label(k):k),test:(r,v)=>r.c[3]===v}],
       columns:[{key:'date',label:'Dates',align:'date',width:'196px',value:r=>r.c[4],render:r=>esc(rangeC(r.c[4],r.c[5])),priority:2},
         {key:'name',label:'Campaign',primary:true,value:r=>r.c[1],render:r=>lk('camp',r.c[0],r.c[1])},
         {key:'theater',label:'Theater',width:'156px',value:r=>r.c[2],priority:2},
@@ -431,7 +431,7 @@ const CW=window.CW=(()=>{
   CW._fail=e=>readyRej(e);
 
   /* ---------- utilities ---------- */
-  CW.util={esc,fmt,range,cite:pages,d2t,t2iso,dateLabel:t=>dstr(t),dateShort:t=>dshort(t),states:STN,
+  CW.util={esc,fmt,range:rangeC,rangeFull:range,cite:pages,d2t,t2iso,dateLabel:t=>dstr(t),dateShort:t=>dshort(t),states:STN,
     link:(type,id,label)=>`<a onclick="CW.openDetail('${esc(type)}','${esc(String(id).replace(/'/g,''))}')">${esc(label)}</a>`,
     unionLoss:e=>loss(e),distanceMiles:(a,b)=>hav(a,b),$};
 

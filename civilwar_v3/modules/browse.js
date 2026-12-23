@@ -11,6 +11,7 @@
   const CW = window.CW;
   const B = 'x/b/';
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pl = (n, w) => (n ? nf(n) + ' ' + w + (+n === 1 ? '' : 's') : '');
   const nf = n => (n == null || n === '' ? '' : Number(n).toLocaleString());
   const SIZES = [25, 50, 100, 200];
   const cache = new Map();
@@ -33,7 +34,7 @@
     persons: 'Commanders and other persons named in Dyer and the Official Records, Union and Confederate.',
     commands: 'Armies, departments, corps, divisions, brigades and posts, plus Confederate order-of-battle nodes.',
     vessels: 'Union and Confederate ships named in the naval records.',
-    locations: 'Every place named in the records. Places have no page of their own; open one to see it on the map.'
+    locations: 'Every place named in the records, with the events fought there. Open one for its page and map.'
   };
   /* client-side sort for non-default sorts: [column, direction] */
   const SORTC = { name: ['name', 1], events: ['ev', -1], deaths: ['deaths', -1], organized: ['org', 1], date: ['d0', 1], losses: ['ua', -1], units: ['units', -1], commands: ['cmds', -1], state: ['state', 1], echelon: ['echelon', 1] };
@@ -50,7 +51,7 @@
     switch (e) {
       case 'units': return [name('Unit'), T('state', 'State', r => stN(g(r, 'state')), { width: '130px', priority: 2 }), T('arm', 'Arm', r => lab(g(r, 'arm')), { width: '150px', priority: 2 }),
         T('ech', 'Echelon', r => lab(g(r, 'echelon')), { width: '150px', priority: 3 }), T('org', 'Organized', r => fmt(g(r, 'org')), { align: 'date', width: '120px', render: r => der(r, 'org', esc(fmt(g(r, 'org')))), priority: 3 }),
-        T('out', 'Mustered out', r => fmt(g(r, 'out')), { align: 'date', width: '120px', priority: 3 }), N('ev', 'Events', 'ev', { text: r => g(r, 'ev') ? g(r, 'ev') + ' events' : '' }), N('deaths', 'Deaths', 'deaths', { text: r => g(r, 'deaths') ? nf(g(r, 'deaths')) + ' died' : '' })];
+        T('out', 'Mustered out', r => fmt(g(r, 'out')), { align: 'date', width: '120px', priority: 3 }), N('ev', 'Events', 'ev', { text: r => pl(g(r, 'ev'), 'event') }), N('deaths', 'Deaths', 'deaths', { text: r => g(r, 'deaths') ? nf(g(r, 'deaths')) + ' died' : '' })];
       case 'events': return [T('date', 'Dates', r => rng(g(r, 'd0'), g(r, 'd1')), { align: 'date', width: '172px', priority: 2 }), name('Event'),
         T('type', 'Type', r => lab(g(r, 'type')), { width: '130px', priority: 2 }), T('state', 'State', r => stN(g(r, 'state')), { width: '120px', render: r => der(r, 'state', esc(stN(g(r, 'state')))), priority: 2 }),
         N('ua', 'Union losses', 'ua', { width: '112px', text: r => g(r, 'ua') ? nf(g(r, 'ua')) + ' lost' : '' }), N('units', 'Units', 'units', { width: '76px', priority: 3 }),
@@ -59,14 +60,14 @@
         T('th', 'Theater', r => th(g(r, 'theater')), { width: '160px', priority: 2 }), T('kind', 'Kind', r => lab(g(r, 'kind')), { width: '120px', priority: 3 }),
         T('states', 'States', r => String(g(r, 'states') || '').split(';').filter(Boolean).join(', '), { width: '14%', priority: 3 }), N('ev', 'Events', 'ev'), N('units', 'Units', 'units', { priority: 3 })];
       case 'persons': return [name('Name'), side(), T('branch', 'Branch', r => lab(g(r, 'branch')), { width: '110px', priority: 3 }), T('rank', 'Rank', r => g(r, 'rank') || '', { width: '22%', priority: 2 }),
-        T('fate', 'Fate', r => lab(g(r, 'fate')), { width: '130px', priority: 3 }), N('cmds', 'Commands', 'cmds', { width: '104px', text: r => g(r, 'cmds') ? g(r, 'cmds') + ' commands' : '' })];
+        T('fate', 'Fate', r => lab(g(r, 'fate')), { width: '130px', priority: 3 }), N('cmds', 'Commands', 'cmds', { width: '104px', text: r => pl(g(r, 'cmds'), 'command') })];
       case 'commands': return [name('Formation'), T('ech', 'Echelon', r => lab(g(r, 'echelon')), { width: '140px', priority: 2 }), side(),
         T('period', 'Period', r => rng(g(r, 'd0'), g(r, 'd1')), { align: 'date', width: '190px', render: r => der(r, 'd0', esc(rng(g(r, 'd0'), g(r, 'd1')))), priority: 3 }),
         T('th', 'Theater', r => th(g(r, 'theater')), { width: '170px', priority: 2 }), N('comp', 'Parts', 'comp', { width: '76px', priority: 3 }), N('cmdrs', 'Commanders', 'cmdrs', { width: '110px', priority: 3 })];
       case 'vessels': return [name('Ship'), side(), T('svc', 'Service', r => g(r, 'service') || '', { width: '100px', priority: 2 }), T('type', 'Type', r => lab(g(r, 'type')), { width: '150px', priority: 2 }),
         T('guns', 'Guns', r => g(r, 'guns') || '', { width: '70px', align: 'num', priority: 3 }), T('tons', 'Tons', r => g(r, 'tons') || '', { width: '80px', align: 'num', priority: 3 }),
         T('fate', 'Fate', r => lab(g(r, 'fate')), { width: '120px', priority: 3 }), N('ev', 'Events', 'ev', { width: '80px' })];
-      case 'locations': return [T('name', 'Place', r => g(r, 'name'), { primary: true, render: r => g(r, 'lat') != null ? `<a href="#" class="bw-a">${esc(g(r, 'name'))}</a>` : esc(g(r, 'name')) }),
+      case 'locations': return [T('name', 'Place', r => g(r, 'name'), { primary: true, render: r => `<a href="#" class="bw-a">${esc(g(r, 'name'))}</a>` }),
         T('state', 'State', r => stN(g(r, 'state')), { width: '130px', priority: 2 }), T('county', 'County', r => g(r, 'county') || '', { width: '140px', priority: 3 }),
         T('type', 'Type', r => lab(g(r, 'type')), { width: '120px', priority: 2 }), N('ev', 'Events', 'ev', { width: '80px' }), N('mentions', 'Mentions', 'mentions', { width: '96px', priority: 3 }),
         T('map', 'Map', r => '', { width: '110px', render: r => g(r, 'lat') != null ? `<span class="bw-map">${(+g(r, 'lat')).toFixed(2)}, ${(+g(r, 'lon')).toFixed(2)}</span>` : '<span class="cwt-mute">no coordinates</span>', text: r => g(r, 'lat') != null ? 'on map' : '', priority: 2 })];
@@ -132,7 +133,7 @@
     const box = sec.querySelector('.bw-cards');
     if (!ix) { box.innerHTML = '<p class="empty">The browse data could not be loaded.</p>'; return; }
     const total = ix.entities.reduce((a, x) => a + x.total, 0);
-    box.innerHTML = ix.entities.map(x => `<a class="bw-card card" href="${CW.route.href('browse', { e: x.key })}" data-e="${esc(x.key)}"><span class="bw-k">${esc(x.label)}</span><b class="bw-n">${nf(x.total)}</b><span class="bw-d">${esc(DESC[x.key] || '')}</span><span class="bw-p">${nf(x.pages)} pages of ${ix.page_size}</span></a>`).join('') +
+    box.innerHTML = ix.entities.map(x => `<a class="bw-card card" href="${CW.route.href('browse', { e: x.key })}" data-e="${esc(x.key)}"><span class="bw-k">${esc(x.label)}</span><b class="bw-n">${nf(x.total)}</b><span class="bw-d">${esc(DESC[x.key] || '')}</span><span class="bw-p">${nf(x.pages)} pages · ${ix.page_size} per page</span></a>`).join('') +
       `<p class="meta bw-tot">${nf(total)} records in ${ix.entities.length} collections.</p>`;
   }
 
@@ -233,12 +234,7 @@
 
   function openRow(e, m, r, ci) {
     const id = r[ci('id')];
-    if (e === 'locations') {
-      const la = r[ci('lat')], lo = r[ci('lon')];
-      if (la == null) return;
-      CW.route.go(`#map?focus=${lo},${la},6`);
-      return;
-    }
+    if (e === 'locations') { CW.openDetail('loc', id); return; }
     if (ci('dt') >= 0 && r[ci('dt')]) { CW.openDetail('csa', id); return; }
     const k = { units: 'unit', events: 'event', campaigns: 'campaign', persons: 'person', commands: 'formation', vessels: 'vessel' }[e];
     if (k) CW.openDetail(k, id);
@@ -256,6 +252,8 @@
   CW.route.on('browse', (p, q) => apply(q));
 
   /* ---------- #csa/<id>: Confederate org nodes and persons (x/csa/) ---------- */
+  const yrsOf = (a, b) => { const x = String(a || '').slice(0, 4), y = String(b || '').slice(0, 4); return x && y && x !== y ? x + '–' + (x.slice(0, 2) === y.slice(0, 2) ? y.slice(2) : y) : x || y; };
+  const affL = s => { const m = /^STATE-([A-Z]{2})$/.exec(s || ''); return m ? 'State forces (' + (stN(m[1]) || m[1]) + ')' : s === 'CSA' ? 'Confederate States' : s || ''; };
   const shOf = id => (parseInt(String(id).slice(1, 3), 16) % 64).toString(16).padStart(2, '0');
   const src = s => (s ? `<span class="cite-chip" title="Official Records, Series I, Vol. 1">${esc(String(s).replace(/^OR:/, 'OR p. '))}</span>` : '');
   const L = (id, name) => (id ? `<a class="dt-a" href="${CW.route.href('csa/' + id)}">${esc(name || id)}</a>` : esc(name || ''));
@@ -269,21 +267,21 @@
       const S = [];
       const li = (a, html) => a && a.length ? html(a) : '';
       if (x.t === 'person') {
-        S.push({ g: 'overview', title: 'Overview', html: kv([['Rank or note', esc(x.rk || '')], ['Branch', esc(lab(x.b || ''))], ['Affiliation', esc(x.sd || '')], ['Other names', esc((x.va || '').split(';').filter(Boolean).join(', '))], ['Born', esc(x.bi || '')], ['Died', esc(x.de || '')]]) });
+        S.push({ g: 'overview', title: 'Overview', html: kv([['Rank or note', esc(x.rk || '')], ['Branch', esc(lab(x.b || ''))], ['Affiliation', esc(affL(x.sd))], ['Other names', esc((x.va || '').split(';').filter(Boolean).join(', '))], ['Born', esc(x.bi || '')], ['Died', esc(x.de || '')]]) });
         const cm = x.cmd || [];
         if (cm.length) S.push({ g: 'command', title: 'Commands', n: cm.length, html: `<ol class="dt-tl">${cm.map(c => `<li><span class="dt-d">${esc(rng(c[4], c[5]) || 'date unknown')}</span> ${L(c[0], c[1])}${c[2] ? ` <span class="dt-tag">${esc(lab(c[2]))}</span>` : ''}${c[3] ? ` <span class="dt-note">${esc(c[3])}</span>` : ''}${c[7] ? ' <span class="dt-tag" title="Dates inferred">inferred</span>' : ''} ${src(c[6])}</li>`).join('')}</ol>` });
         S.push({ g: 'sources', title: 'Sources', html: src(x.src) || '<p class="dt-note">No citation.</p>' });
-        box.innerHTML = D.shell({ type: 'person', kind: 'Confederate person', title: x.n, sub: esc(x.rk || ''), badges: [D.sideBadge ? D.sideBadge('CSA') : ''], facts: [['Commands', String(cm.length)], ['Branch', esc(lab(x.b || '') || '—')], ['Affiliation', esc(x.sd || '—')]], sections: S });
+        box.innerHTML = D.shell({ type: 'person', kind: 'Confederate person', title: x.n, sub: esc(x.rk || ''), badges: [D.sideBadge ? D.sideBadge('CSA') : ''], facts: [['Commands', String(cm.length)], ['Branch', esc(lab(x.b || '') || '—')], ['Affiliation', esc(affL(x.sd) || '—')]], sections: S });
       } else {
-        S.push({ g: 'overview', title: 'Overview', html: kv([['Kind', esc(lab(x.k || ''))], ['Echelon', esc(lab(x.ec || ''))], ['Short name', esc(x.sn || '')], ['Affiliation', esc(x.sd || '')], ['Period', esc(rng(x.vf, x.vt))], ['Theater', esc(th(x.th))]]) });
+        S.push({ g: 'overview', title: 'Overview', html: kv([['Kind', esc(lab(x.k || ''))], ['Echelon', esc(lab(x.ec || ''))], ['Short name', esc(x.sn || '')], ['Affiliation', esc(affL(x.sd))], ['Period', esc(rng(x.vf, x.vt))], ['Theater', esc(th(x.th))]]) });
         const cm = x.cmd || [], par = x.par || [], comp = x.comp || [], ev = x.ev || [];
         if (cm.length) S.push({ g: 'command', title: 'Commanders', n: cm.length, html: `<ol class="dt-tl">${cm.map(c => `<li><span class="dt-d">${esc(rng(c[4], c[5]) || 'date unknown')}</span> ${L(c[0], c[1])}${c[3] ? ` <span class="dt-note">${esc(c[3])}</span>` : ''}${c[2] ? ` <span class="dt-tag">${esc(lab(c[2]))}</span>` : ''} ${src(c[7])}</li>`).join('')}</ol>` });
         if (par.length) S.push({ g: 'command', title: 'Part of', n: par.length, html: `<ul class="dt-list">${par.map(p => `<li>${L(p[0], p[1])} <span class="dt-d">${esc(rng(p[2], p[3]))}</span> ${src(p[6])}</li>`).join('')}</ul>` });
         if (comp.length) S.push({ g: 'related', title: 'Components', n: comp.length, html: `<ul class="dt-list">${comp.map(c => `<li>${L(c[0], c[1])} <span class="dt-d">${esc(rng(c[3], c[4]))}</span> ${src(c[7])}</li>`).join('')}</ul>` });
         if (ev.length) S.push({ g: 'timeline', title: 'Events', n: ev.length, html: `<ol class="dt-tl">${ev.slice().sort((a, b) => String(a[2] || '9').localeCompare(String(b[2] || '9'))).map(v => `<li><span class="dt-d">${esc(fmt(v[2]))}</span> ${evL(v[0], v[1])}</li>`).join('')}</ol>` });
         S.push({ g: 'sources', title: 'Sources', html: src(x.src) || '<p class="dt-note">No citation.</p>' });
-        box.innerHTML = D.shell({ type: 'formation', kind: 'Confederate ' + esc(lab(x.ec || x.k || 'formation')), title: x.n, sub: [esc(rng(x.vf, x.vt)), esc(th(x.th))].filter(Boolean).join(' · '), badges: [D.sideBadge ? D.sideBadge('CSA') : ''],
-          facts: [['Echelon', esc(lab(x.ec || '') || '—')], ['Period', esc(rng(x.vf, x.vt) || '—')], ['Commanders', String(cm.length)], ['Components', String(comp.length)], ['Events', String(ev.length)]], sections: S });
+        box.innerHTML = D.shell({ type: 'formation', kind: 'Confederate ' + esc(lab(x.ec && x.ec !== 'other' ? x.ec : x.k || 'formation').toLowerCase()), title: x.n, sub: [esc(rng(x.vf, x.vt)), esc(th(x.th))].filter(Boolean).join(' · '), badges: [D.sideBadge ? D.sideBadge('CSA') : ''],
+          facts: [['Echelon', esc(lab(x.ec || '') || '—')], ['Period', esc(yrsOf(x.vf, x.vt) || '—')], ['Commanders', String(cm.length)], ['Components', String(comp.length)], ['Events', String(ev.length)]], sections: S });
       }
       if (D.enhance) { const w = box.querySelector('.dt-wrap') || box.firstElementChild; if (w) try { D.enhance(w); } catch (e) {} }
     }).catch(err => { box.innerHTML = `<div class="dt-wrap"><p class="dt-note">Could not load the record (${esc(err.message)}).</p></div>`; });

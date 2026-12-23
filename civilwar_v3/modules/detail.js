@@ -14,8 +14,10 @@
   const fmt = d => (CW.util && CW.util.fmt ? CW.util.fmt(d) : d) || '';
   const TAGS = { GARRISON_ACTION: 'Garrison', MUSTERED_OUT: 'Mustered out', MUSTERED_IN: 'Mustered in', ORGANIZING: 'Organizing', ORGANIZED: 'Organized' };
   const tag = c => TAGS[c] || String(c || '').replace(/_/g, ' ').toLowerCase().replace(/^./, m => m.toUpperCase());
-  const rng = (a, b) => a && b && a !== b ? fmt(a) + ' – ' + fmt(b) : fmt(a || b);
-  const rngC = (a, b) => { if (!(a && b && a !== b) || a.length !== 10 || b.length !== 10) return rng(a, b); const fa = fmt(a), fb = fmt(b); if (a.slice(0, 4) !== b.slice(0, 4)) return fa + ' – ' + fb; const ya = ', ' + a.slice(0, 4), da = fa.replace(ya, ''); return a.slice(0, 7) === b.slice(0, 7) ? da + '–' + (+b.slice(8)) + ya : da + ' – ' + fb; };
+  const rngF = (a, b) => a && b && a !== b ? fmt(a) + ' – ' + fmt(b) : fmt(a || b);
+  const rngC = (a, b) => { if (!(a && b && a !== b) || a.length !== 10 || b.length !== 10) return rngF(a, b); const fa = fmt(a), fb = fmt(b); if (a.slice(0, 4) !== b.slice(0, 4)) return fa + ' – ' + fb; const ya = ', ' + a.slice(0, 4), da = fa.replace(ya, ''); return a.slice(0, 7) === b.slice(0, 7) ? da + '–' + (+b.slice(8)) + ya : da + ' – ' + fb; };
+  const rng = rngC;
+  const LREC = { regiments_50_killed: 'Regiments with 50+ killed', unit_total_losses: 'Total losses', event_losses: 'Event losses' };
   const num = n => n == null || n === '' ? '' : (+n).toLocaleString();
   const yr = s => s ? String(s).slice(0, 4) : '';
   const yrs = (a, b) => { const x = yr(a), y = yr(b); return x && y && x !== y ? x + '–' + y.slice(x.slice(0, 2) === y.slice(0, 2) ? 2 : 0) : x || y; };
@@ -218,7 +220,8 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
     const u = x || {};
     const name = u.n || core.name;
     const arm = (u.a || (core && core.arm) || '').replace(/_/g, ' ');
-    const sub = [stName(u.s || (core && core.state)), arm, u.ec, u.td].filter(Boolean).map(esc).join(' · ');
+    const capF = x => (x ? String(x).replace(/_/g, ' ').replace(/^./, m => m.toUpperCase()) : x);
+    const sub = [stName(u.s || (core && core.state)), capF(arm), capF(u.ec), u.td].filter(Boolean).map(esc).join(' · ');
     const lt = u.lt || {};
     const dcs = (parseJ(u.dc) || []).map(d => { const nm = d.to || d.new || d.new_designation_raw || d.unit_raw || d.designation; return nm ? esc([d.date && fmt(d.date), nm + (d.notes ? ` (${d.notes})` : '')].filter(Boolean).join(': ')) : ''; }).filter(Boolean);
     const cws = (parseJ(u.cw) || []).map(d => esc([d.date && fmt(d.date), d.unit_raw].filter(Boolean).join(': ')));
@@ -238,7 +241,7 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
       ['Deaths', lt.total != null ? `${num(lt.total)} total` + [lt.officers_killed != null && `officers killed ${num(lt.officers_killed)}`, lt.enlisted_killed != null && `enlisted killed ${num(lt.enlisted_killed)}`, (lt.officers_disease != null || lt.enlisted_disease != null) && `disease ${num((+lt.officers_disease || 0) + (+lt.enlisted_disease || 0))}`].filter(Boolean).map(s => ' · ' + s).join('') : (core && core.deaths ? num(core.deaths) : ''), lt.src || null]
     ]) });
     const ls = u.ls || [];
-    if (ls.length) S.push({ g: 'overview', title: 'Losses', n: ls.length, html: `<div class="dt-tw"><table class="dt-t"><thead><tr><th>Record</th><th>Killed</th><th>Wounded</th><th>Capt./missing</th><th>Total</th><th>Off. killed</th><th>Enl. killed</th><th>Disease</th><th>Source</th></tr></thead><tbody>${ls.map(r => `<tr><td>${r[8] ? evLink(r[8]) : esc((r[0] || '').replace(/_/g, ' '))}${r[10] ? ` <span class="dt-tag" title="${esc(r[10])}">${r[10] === 'sum_mismatch' ? 'sum differs' : 'editor total'}</span>` : ''}</td>${[1, 2, 3, 4, 5, 6, 7].map(i => `<td>${num(r[i])}</td>`).join('')}<td>${cite(r[9], 2)}</td></tr>`).join('')}</tbody></table></div>` });
+    if (ls.length) S.push({ g: 'overview', title: 'Losses', n: ls.length, html: `<div class="dt-tw"><table class="dt-t"><thead><tr><th>Record</th><th>Killed</th><th>Wounded</th><th>Capt./missing</th><th>Total</th><th>Off. killed</th><th>Enl. killed</th><th>Disease</th><th>Source</th></tr></thead><tbody>${ls.map(r => `<tr><td>${r[8] ? evLink(r[8]) : esc(LREC[r[0]] || (r[0] || '').replace(/_/g, ' ').replace(/^./, m => m.toUpperCase()))}${r[10] ? ` <span class="dt-tag" title="${esc(r[10])}">${r[10] === 'sum_mismatch' ? 'sum differs' : 'editor total'}</span>` : ''}</td>${[1, 2, 3, 4, 5, 6, 7].map(i => `<td>${num(r[i])}</td>`).join('')}<td>${cite(r[9], 2)}</td></tr>`).join('')}</tbody></table></div>` });
     const sv = u.sv || [];
     if (sv.length) {
       const by = {};
@@ -463,7 +466,7 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
   }
 
   /* ---------------- presentation ---------------- */
-  const SHELL_TYPES = ['unit', 'event', 'campaign', 'person', 'loc', 'cmd', 'formation', 'vessel', 'naval', 'opponent'];
+  const SHELL_TYPES = ['csa', 'unit', 'event', 'campaign', 'person', 'loc', 'cmd', 'formation', 'vessel', 'naval', 'opponent'];
   const drawer = () => document.getElementById('drawer');
   let scrim = null;
   function setWide(on) {
