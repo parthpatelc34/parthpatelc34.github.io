@@ -18,9 +18,11 @@ def R(n): return list(csv.DictReader(open(os.path.join(M, n + '.csv'), encoding=
 
 LET = 'ABCDEFGHIKLMN'  # Dyer never uses J
 ORD = 'ABCDEFGHIKLMN'
-CO = r"""(?:Compan(?:y|ies)|Co(?:'s|s)?\.?|Cos\.?|Co's\.?)"""
-ITEM = r"""["'\u201c\u201d\u2018\u2019]?(?:[A-HIK-N]|\d{1,2})\b[.,]?["'\u201c\u201d\u2018\u2019]?"""
-GROUP = re.compile(CO + r"""\s*(?P<l>""" + ITEM + r"""(?:\s*(?:,|and|&|to|-)\s*(?:and\s+)?""" + ITEM + r""")*)""")
+CO = r"""(?:Compan(?:y|ies)|Co\.?'s\.?|Co(?:'s|s)?\.?|Cos\.?|Co's\.?)(?:\s*,)?"""
+ITEM = r"""(?:["'\u201c\u201d\u2018\u2019]\s?)?(?:[A-HIK-N]|\d{1,2})\b(?:[.,]?["'\u201c\u201d\u2018\u2019]|\.(?!\s*(?!and\b|to\b)[a-z]))?"""
+Q = "[\"'\u201c\u201d\u2018\u2019]"
+SEP = r"""(?:\s*(?:,|\.|and|&|to|-|\band\b)\s*(?:and\s+)?|\s+(?=""" + Q + r""")|\s(?=[A-HIK-N]\b(?![.']\s*[a-z])))"""  # quoted lists may carry the comma inside the quotes: '"A," "F"'
+GROUP = re.compile(CO + r"""\s*(?P<l>""" + ITEM + r"""(?:""" + SEP + ITEM + r""")*)""")
 DEST = re.compile(r"""(?:\bas(?:\s+[A-Z][a-z]+)?|\bfrom(?:\s+original)?|\bwith|\binto|\bforming|\bbecame|\bby)\s*$""", re.I)
 
 def letters(s):
@@ -72,8 +74,15 @@ def label(det):
 
 def comps(det):
     if not det: return []
+    if ';' in det:  # '1 Co,;Cos. "D" and "F"': prefer the segment(s) that name letters over a bare count
+        segs = [comps(p) for p in det.split(';') if p.strip()]
+        named = [c for sg in segs for c in sg if c in ORD or c.isdigit()]
+        if named: return list(dict.fromkeys(named + [c for sg in segs for c in sg if c not in ORD and not c.isdigit() and c != 'detachment']))
     ls = groups(det, first_only=len(det) > 60, skip_dest=False)
-    if ls: return ls[0][0] if len(det) > 60 else list(dict.fromkeys(x for g, _ in ls for x in g))
+    if ls:
+        cs = ls[0][0] if len(det) > 60 else list(dict.fromkeys(x for g, _ in ls for x in g))
+        bn = re.search(r'\b(\d)(?:st|nd|rd|th)\s+battalion', det, re.I)  # 'Cos. "A" and "F" 1st Battalion': keep the battalion too
+        return cs + (['battalion ' + bn[1]] if bn else [])
     lb = label(det)
     return [lb] if lb else []
 
@@ -160,6 +169,11 @@ for r in S:
         g = groups(txt[:80], first_only=True, skip_dest=False)
         if g and re.match(r'\s*,?\s*\d+(?:st|nd|rd|th)\b', txt[g[0][1].end():]): g = []
         if g and g[0][1].start() < 4: cs = g[0][0]; how = 'service_text'
+    if not cs and not det:  # 'Near Salem September 13 ( Cos. "C," "M").': a parenthetical company list on this unit's own row
+        for pm in re.finditer(r"""\(\s*(""" + CO + r"""[^()]{1,80})\)""", txt):
+            if re.search(r'\d(?:st|nd|rd|th|d)\s*$', txt[:pm.start()]): continue  # '4th (Cos. "C," "E"), 5th Cavalry' names another regiment's companies
+            g = groups(pm[1], skip_dest=False)
+            if g and g[0][1].start() == 0: cs = list(dict.fromkeys(x for gg, _ in g for x in gg)); how = 'service_text'; break
     for c in cs:
         add(r['unit_id'], c, k, r['date_start'], r['date_end'], loc, r['event_id'], txt, r['row_id'], r['sources'], how)
 
