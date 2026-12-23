@@ -14,6 +14,8 @@ civilwar_data/
     chunk.py                  ← PDF → page-marked text chunks (~90 KB, cut at headings)
     extract_workflow.js       ← Workflow script: 2 blind extractors + 1 reconciler per chunk
     resolve.py                ← global entity resolution / de-duplication → resolved/*.csv
+    classify.py               ← event classes (combat / operation / movement / campaign…) + campaigns
+    classify_batches.py / classify_workflow.js ← agent classification of new events
     geocode.py                ← Nominatim geocoder (cached, state-checked, 1 req/1.1 s)
     build_master.py           ← master CSV + SQLite + QA report + cross-checks
     prep_site.py              ← master → civilwar_v3 data files
@@ -23,6 +25,7 @@ civilwar_data/
   dyer_compendium/            ← THE MASTER DATASET (currently all sources merged)
     csv/  dyer.sqlite.gz  reports/qa_report.md  reports/data_dictionary.md
     merged/                   ← reconciled per-chunk JSON (gzip), the input to resolve.py
+  curation/                   ← agent-curated overlays: event_classes.csv, campaigns.json
   official_records_s1v1/      ← earlier, separate dataset (OR Series I Vol. 1), its own schema
 ```
 
@@ -48,6 +51,30 @@ Work in a local folder, e.g. `~/Downloads/<SRC>/work/`, with `pipeline/` copied 
    - **Engagements**: first pass on start date + first place; second pass union-finds records with the same core name (type words and states removed) or the same place. A merge needs a compatible state and dates: battles must share a start day (or start within a day and share an end day); campaigns, sieges and expeditions must start within 21 days and end within 31. Start and end dates are the most common values across records, with chronology-type sources weighted ×5. Compound names ("South Mountain and Antietam") never bridge two events.
    - **Commanders, commands, ships** match on normalized names (surname + initials; command type + name).
    - `crosswalk.csv` maps every chunk-local id to its canonical id.
+
+5b. **Classify events and assign campaigns:**
+   `python3 -I pipeline/classify.py <work> <repo>/civilwar_data/curation`
+   Every event has an `event_class`:
+   - `combat`: battle, engagement, action, skirmish, affair, assault, siege, bombardment
+   - `operation`: expedition, scout, reconnaissance, raid, limited operations
+   - `movement`: march, transfer, occupation, evacuation, pursuit, duty
+   - `campaign`
+   - `administrative`
+   - `not_event`: dropped to `dropped_events.csv`
+
+   Classes for existing events come from `curation/event_classes.csv`. They were set by 24 agents reading each event's name, the Part II/III wording and the troop lines. Campaigns come from `curation/campaigns.json`, which one agent built and a second checked. Each campaign has a standard name, theater, Dyer's dates, states, a parent campaign and aliases.
+
+   Battles and operations are assigned to a campaign in two ways: (a) the campaign named in their records, matched against the aliases, or (b) at least half of their units also being in that campaign, within its dates (±2 days) and states.
+
+   Any event not in `event_classes.csv` gets a keyword-rule class and is listed in `resolved/unclassified_events.csv`. For a new source, run the classification workflow on those rows: same prompt as `pipeline/classify_workflow.js`, batches of ~1,000 from `pipeline/classify_batches.py`. Append the results to `curation/event_classes.csv`. Add any new campaigns to `campaigns.json`, then re-run this step.
+
+5c. **De-duplicate events with agents.** The rules in step 5 are conservative. The Part II chronology, the Part II index and the Part III regimental histories name the same fight differently, so many duplicates remain. Merges live in `curation/event_merges.csv` (`event_id,into_event_id,reason`), and `classify.py` applies them before classifying. Merges are union-found, and all references are remapped: participants, losses, service records, naval events and the crosswalk.
+   1. `python3 -I pipeline/dedupe_candidates.py <work> 16` builds clusters of events in the same state whose start dates are within 4 days and that share a name word or place. It writes them to `clean/dedupe/in_NN.json`.
+   2. Run the Workflow tool with the script `pipeline/dedupe_workflow.js` and `args: {work, n: 16, dir: "dedupe"}`. Agents write `clean/dedupe/out_NN.csv`.
+   3. Run a second, looser round: `dedupe_candidates.py <work> 8 --loose`. It ignores state, which catches W.Va./Va. filings and blank-state rows, and accepts overlapping date ranges or month-only dates. Move its files to `clean/dedupe2/` and run the workflow with `dir: "dedupe2"`.
+   4. **Check before applying.** Sample 120–320 proposed merges and have 3–4 agents try to refute each against the cited pages. Drop the refuted merges, then append the rest to `event_merges.csv`. For Dyer, round 1 was 310/320 correct and round 2 was 120/120. Every error was two Part II entries on the same day at different places, and the prompt now warns about this.
+   5. Re-run steps 5 and 5b, and look up a few famous battles to confirm each appears once. Add any stragglers by hand, with reason `manual: ...`.
+   A campaign hint whose event date falls more than 31 days outside the campaign's dates is ignored.
 
 6. **Geocode** the new places (most-referenced first; cache reused):
    `python3 -I pipeline/geocode.py <work>/resolved pipeline/geocache.json`

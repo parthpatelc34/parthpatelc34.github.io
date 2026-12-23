@@ -11,7 +11,7 @@ All tables are UTF-8 CSV, and the same tables are in `dyer.sqlite`.
 | **units** | Union regiment, battalion, battery, company (and named Confederate units where a source gives them) | `unit_id`, `designation`, `side`, `state` (US = Regulars, blank = USCT/national), `number`, `arm`, `echelon`, `type_detail`, `nicknames`, `organized_place/date`, `mustered_in`, `mustered_out`, `mustered_out_place`, `term`, `fate`, `designation_changes`, `consolidated_with`, `losses` (JSON from Part I/III loss statements), `strength`, `variants` (every spelling seen) |
 | **unit_service** | entry in a unit's service record ("Battle of Gettysburg July 1-3", "Duty at Alexandria till March") | `unit_id`, `seq`, `date_start`, `date_end`, `date_precision`, `service_type` (battle, skirmish, march, duty, garrison, moved, siege, expedition, mustered_out…), `text`, `event_id`, `location_ids`, `detachment`, `commander_mentioned`, `chunk` |
 | **unit_attachments** | period of a unit's assignment to a brigade / division / corps / army / department / post | `unit_id`, `brigade`, `division`, `corps`, `army`, `department`, `district_or_post`, `other_command`, `command_path_raw`, `date_from`, `date_to`, `basis`, `part` (DYER1 index vs DYER3 history), `detachment` |
-| **events** | battle, engagement, action, skirmish, siege, expedition, scout, raid, campaign… (multi-day = one row) | `event_id`, `name`, `event_type`, `category`, `date_start`, `date_end` (most common dates across all records), `state`, `locations`, `campaign`, `result`, `union_killed/wounded/captured_missing/aggregate`, `opp_*`, `union_strength`, `opp_strength`, `union_units_raw` (troops engaged as listed), `opp_units_raw`, `union_commanders`, `opp_commanders`, `losses_raw`, `summary`, `name_variants`, `n_records` (source records merged), `parts` |
+| **events** | battle, engagement, action, skirmish, siege, expedition, scout, raid, campaign… (multi-day = one row) | `event_id`, `name`, `event_type`, `category`, `date_start`, `date_end` (most common dates across all records), `state`, `locations`, `campaign`, `result`, `union_killed/wounded/captured_missing/aggregate`, `opp_*`, `union_strength`, `opp_strength`, `union_units_raw` (troops engaged as listed), `opp_units_raw`, `union_commanders`, `opp_commanders`, `losses_raw`, `summary`, `name_variants`, `n_records` (source records merged), `parts`, `event_class` (combat / operation / movement / campaign / administrative), `class_confidence`, `class_basis`, `campaign_hint`, `campaign_id` |
 | **event_participants** | (event, unit) link | `event_id`, `unit_id`, `side`, `detachment`, `basis` (which part and record type attest it), `corroboration` (II, III, II+III) |
 | **commands** | army, department, district, corps, division, brigade | `command_id`, `name`, `command_type`, `side`, `number`, `parent_raw`, `created`, `discontinued`, `boundaries`, `merged_into`, `lifecycle` |
 | **command_commanders** | command held by a person for a period | `command_id`, `person_id`, `name_raw`, `rank`, `date_from`, `date_to`, `inferred` |
@@ -30,3 +30,14 @@ All tables are UTF-8 CSV, and the same tables are in `dyer.sqlite`.
 | **conflicts**, **issues** | A/B disagreements the reconciler resolved; extractor notes on unclear text | `chunk`, JSON |
 | **id_changes** | (after an append) canonical id that merged or split | `table_name`, `old_id`, `new_id`, `local_rows` |
 | **sources** | source volume | `source_id`, `title`, `part`, `pdf_pages`, `side_coverage` |
+
+## Classes, campaigns and merges
+
+| Table | What | Key columns |
+|---|---|---|
+| **campaigns** | 112 named campaigns (Dyer's campaign entries plus standard names) | `campaign_id`, `name`, `theater`, `kind`, `start`, `end`, `states`, `parent_id`, `aliases`, `n_events`, `n_combat`, `n_units`, `record_event_ids` |
+| **campaign_events** | event → campaign | `campaign_id`, `event_id`, `role` (event class or `campaign_record`), `basis` (`hint` = named in the record; `units+dates` = most units in the campaign at that date; `curated`) |
+| **campaign_units** | units that served in each campaign | `campaign_id`, `unit_id` |
+| **dropped_events** | rows the classifiers judged not to be events (headings, notes) | as events |
+
+Curation files in `civilwar_data/curation/`: `event_classes.csv` (agent classifications), `campaigns.json`, and `event_merges.csv` (agent-reviewed duplicate merges, applied by `classify.py`).

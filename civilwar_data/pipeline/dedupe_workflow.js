@@ -1,0 +1,16 @@
+export const meta = {
+  name: 'dyer-event-dedupe',
+  description: 'Agents judge candidate duplicate-event clusters and output merges',
+  phases: [{ title: 'Judge' }],
+}
+const W = args.work
+const DONE = {type:'object',properties:{file:{type:'string'},merges:{type:'integer'},notes:{type:'string'}},required:['file','notes']}
+const p = b => `You are de-duplicating the events table of a dataset built from Dyer's Compendium of the War of the Rebellion. Dyer's Part II chronology and the Part III regimental histories often name the same fight differently ("Siege Harper's Ferry, W. Va." / "Siege and Capture of Harper's Ferry, Va." / "Maryland Heights and siege of Harper's Ferry"; "Siege of Nashville" with start dates Sept 7, 12, 15), and automated merging missed many.
+Input: ${W}/clean/${args.dir || "dedupe"}/in_${b}.json — clusters of candidate events (sharing a name word or place, dates close; states may differ or be blank because some rows lack a state). Each event: event_id, name, class, type, start, end, state, units, records, parts (DYER2 = Part II chronology, DYER3 = regimental histories), variants, troops, losses.
+For each cluster decide which events are the SAME historical event (same fight/operation at the same place and time, possibly recorded with slightly different dates, names, or as a sub-phase name used by a regiment). Do NOT merge distinct fights on different days at different places, a skirmish on a different day near the same town, a battle with a separate preceding/following skirmish that Dyer lists separately in Part II (two separate DYER2-only rows with different dates are usually distinct), or an operation with a fight within it. Two DYER2 rows on the SAME day at DIFFERENT named places (e.g. 'Red Mound' vs 'Parker's Cross Roads', 'Cedar Run' vs 'Slaughter's Mt', 'Newnan' vs 'Clear Creek') are separate Part II entries — keep them apart. Events in different states are the same only when the place is the same (W.Va./Va. for 1861-63, a blank state, or a multi-state raid). Don't merge an event that names several places into one that names only one of them. A Part III-only event whose dates fall within a Part II event of the same place is usually the same event.
+For each duplicate group pick the canonical event: prefer the one with DYER2 in parts, then most records. Clusters may overlap (windows of large clusters): judge each pair you see.
+Write ${W}/clean/${args.dir || "dedupe"}/out_${b}.csv with columns: event_id,into_event_id,reason — one row per event to merge into a canonical event (never merge an event into itself; canonical events get no row). Use Python (python3 -I, scripts in ${W}/clean/scripts/dd_${b}/) to load and write, but decide by reading. Validate the CSV. Return path, merge count and notes.`
+phase('Judge')
+const bs = Array.from({length: args.n || 16}, (_, i) => String(i).padStart(2, '0'))
+const r = await parallel(bs.map(b => () => agent(p(b), {label: `dedupe ${b}`, phase: 'Judge', schema: DONE})))
+return r.map((x, i) => ({batch: bs[i], ok: !!x, merges: x && x.merges}))

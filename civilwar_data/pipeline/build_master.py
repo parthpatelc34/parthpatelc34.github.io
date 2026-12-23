@@ -16,7 +16,8 @@ def R(n):
     return list(csv.DictReader(open(p))) if os.path.exists(p) else []
 
 T = {n: R(n) for n in ['locations','units','persons','commands','vessels','events','event_participants','unit_service','unit_attachments',
-                       'command_commanders','command_troops','movements','loss_records','statistics','opposing_forces','naval_events','issues','conflicts','crosswalk']}
+                       'command_commanders','command_troops','movements','loss_records','statistics','opposing_forces','naval_events','issues','conflicts','crosswalk',
+                       'campaigns','campaign_events','campaign_units','dropped_events']}
 geo = {g['location_id']: g for g in R('geocodes')}
 for l in T['locations']:
     g = geo.get(l['location_id'], {})
@@ -116,6 +117,13 @@ H('\n## Geocoding\n'); [H(f'- {k}: {v:,}') for k, v in gl.most_common()]
 ev_loc = [e for e in E if e['locations']]
 ll = {l['location_id'] for l in T['locations'] if l['lat']}
 H(f"- events with ≥1 geocoded location: {sum(1 for e in ev_loc if any(x in ll for x in e['locations'].split(';'))):,} of {len(E):,}")
+H('\n## Event classes and campaigns\n')
+cc_ = collections.Counter(e.get('event_class', '') for e in T['events'])
+H('- ' + ' · '.join(f'{k or "unclassified"}: {v:,}' for k, v in cc_.most_common()))
+H(f"- dropped as not events (fragments, unit names, OCR junk): {len(T['dropped_events']):,} (dropped_events.csv)")
+nc = [e for e in T['events'] if e.get('event_class') == 'combat']
+H(f"- campaigns: {len(T['campaigns']):,}; combat events assigned to a campaign: {sum(1 for e in nc if e.get('campaign_id')):,} of {len(nc):,}")
+H(f"- events classified by keyword rule only (new or re-merged ids awaiting agent review): {sum(1 for e in T['events'] if e.get('class_basis') == 'rule'):,}")
 sp = os.path.join(WORK, 'spot', 'results.json')
 if os.path.exists(sp):
     res = json.load(open(sp)); samp = {}

@@ -26,7 +26,7 @@ def pages(s, n=12):
         if m: out.setdefault(m[1], []).append(int(m[2]))
     return ';'.join(f"{k[-1]}:{','.join(map(str, sorted(set(v))[:n]))}" for k, v in out.items())
 
-L = R('locations'); U = R('units'); E = R('events'); EP = R('event_participants'); S = R('unit_service'); A = R('unit_attachments')
+L = R('locations'); U = R('units'); E = R('events'); CP = R('campaigns') if os.path.exists(os.path.join(M,'campaigns.csv')) else []; EP = R('event_participants'); S = R('unit_service'); A = R('unit_attachments')
 MV = R('movements'); LR = R('loss_records'); V = R('vessels'); NE = R('naval_events'); C = R('commands'); CC = R('command_commanders'); CT = R('command_troops'); P = R('persons')
 
 # locations: keep geocoded + any referenced by events
@@ -59,7 +59,14 @@ for e in sorted(E, key=lambda e: (e['date_start'] or '9', e['name'])):
     events.append([e['event_id'], e['name'], e['event_type'], e['date_start'], e['date_end'], est,
                    [li[x] for x in e['locations'].split(';') if x in li][:6],
                    num(e['union_killed']), num(e['union_wounded']), num(e['union_captured_missing']), num(e['union_aggregate']),
-                   num(e['opp_aggregate']), int(e['n_records'] or 0), e['campaign'] or ''])
+                   num(e['opp_aggregate']), int(e['n_records'] or 0), e['campaign'] or '',
+                   {'combat':0,'operation':1,'movement':2,'campaign':3,'administrative':4}.get(e.get('event_class',''), 0), e.get('campaign_id','')])
+ci = {c['campaign_id']: i for i, c in enumerate(CP)}
+cmem = [[] for _ in CP]
+for k, ev in enumerate(events):
+    c = ci.get(ev[15]); ev[15] = c if c is not None else -1
+    if c is not None and ev[14] != 3: cmem[c].append(k)
+camps = [[c['campaign_id'], c['name'], c['theater'], c['kind'], c['start'], c['end'], c['states'], c['parent_id'], int(c['n_events'] or 0), int(c['n_combat'] or 0), int(c['n_units'] or 0), cmem[i]] for i, c in enumerate(CP)]
 parts = [[] for _ in events]; ucount = collections.Counter()
 for p in EP:
     if p['event_id'] in ei and p['unit_id'] in ui and not units[ui[p['unit_id']]][0].lower().startswith('unidentified'):
@@ -67,7 +74,7 @@ for p in EP:
 vessels = [[v['name'], v['side'], v['vessel_type'], v['service'], v['vessel_id']] for v in V]
 vi = {v[4]: i for i, v in enumerate(vessels)}
 naval = [[n['name'], n['date_start'], n['date_end'], n['action_type'], [vi[x] for x in n['vessel_ids'].split(';') if x in vi], ei.get(n['event_id']), n['summary'][:300], pages(n['sources'])] for n in NE]
-core = dict(locs=locs, units=units, events=events, parts=parts, vessels=vessels, naval=naval,
+core = dict(camps=camps, locs=locs, units=units, events=events, parts=parts, vessels=vessels, naval=naval,
             stats=dict(service=len(S), attachments=len(A), participants=len(EP), commands=len(C), persons=len(P), movements=len(MV)))
 json.dump(core, open(os.path.join(SITE, 'core.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 

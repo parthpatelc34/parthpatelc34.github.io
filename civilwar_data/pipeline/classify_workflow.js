@@ -1,0 +1,23 @@
+export const meta = {
+  name: 'dyer-event-classify',
+  description: 'Classify every Dyer event as combat / operation / movement / campaign / administrative / not_event, fix types and names',
+  phases: [{ title: 'Classify' }],
+}
+const W = args.work
+const DONE = {type:'object',properties:{file:{type:'string'},counts:{type:'object'},notes:{type:'string'}},required:['file','notes']}
+const prompt = b => `You are cleaning the events table of a dataset extracted from Frederick Dyer's Compendium of the War of the Rebellion (1908).
+Input: ${W}/clean/in/batch_${b}.csv (~1,000 events; columns: event_id, name, type (extractor's label), start, end, state, units (linked Union units), records (source rows merged), parts (DYER2 = Part II chronology of engagements, DYER3 = Part III regimental histories), variants, service_text (how a regimental history phrased it), troops (Part II troops-engaged line), union_losses).
+Problem: troop movements, marches, garrison duty, occupations, campaigns and junk fragments are mixed in with real military engagements. Assign every row exactly one event_class:
+- combat: an actual fight — battle, engagement, action, combat, skirmish(es), affair, assault, attack, siege, bombardment, defense, capture or surrender of a place/force by fighting or siege, naval engagement. Dyer Part II "Skirmish/Action/Affair at X" entries are combat even with no losses.
+- operation: a field operation that is not itself a single fight: expedition, scout, reconnaissance, raid, "operations about/against X" of limited scope (days to a few weeks, one area), demonstration, pursuit of a raider. (Dyer counts these in Part II.)
+- movement: troop movement or posting with no fighting implied: moved/march/marched to, advance to/on (without battle), retreat/withdrawal to, passage/crossing of a river or mountains, occupation of a place, evacuation, transfer, embarkation, return, guard duty, garrison, picket, camp, duty at/near, "thence to", "on line of", "to the front", reached/arrived. Pursuit of a main army after a battle (e.g. "Pursuit of Lee") is movement unless a fight is named.
+- campaign: a named campaign or major multi-battle operation spanning weeks to months and several engagements (e.g. "Atlanta Campaign", "Campaign from the Rapidan to the James", "Siege operations against Petersburg and Richmond" counts as campaign; "Siege of Vicksburg" counts as combat (a siege), but "Vicksburg Campaign" or "Operations against Vicksburg" as campaign). Also Sherman's "March to the Sea", "Campaign of the Carolinas", Red River Campaign, Overland/Rapidan, Gettysburg Campaign, Chickamauga/Tullahoma/Chattanooga campaigns, Price's Missouri Expedition / Raid 1864 (campaign).
+- administrative: musters, organization, reviews (Grand Review), accidents/explosions (Sultana, railroad accident), seizures of federal property in 1861 without fighting (treat seizure of forts/arsenals by state troops as administrative).
+- not_event: a fragment that is not an event (a unit name like "20th Infantry", a bare date, "Surrendered", a place with no action in any column and no Part II record, OCR junk).
+Use all columns; DYER2 rows with a Part II nature word are almost always combat/operation. Process with Python (python3 -I; scripts in ${W}/clean/scripts/${b}/): first apply clear keyword rules, then READ every row the rules don't settle confidently (and spot-read a sample of the rule results) and decide by hand.
+Also output: event_type (fixed lower-case nature: battle, engagement, action, skirmish, affair, assault, siege, bombardment, capture, expedition, scout, reconnaissance, raid, operations, demonstration, pursuit, march, movement, occupation, evacuation, garrison, campaign, muster, review, accident, seizure, other), clean_name (fix obviously broken/truncated/garbled names using variants and service_text, else repeat name; keep Dyer's wording, add the place and state abbreviation if missing and known), and campaign_hint (for combat/operation/movement rows: the name of the larger campaign it belongs to if it is stated or unambiguous from name/date/place, else empty).
+Write ${W}/clean/out/batch_${b}.csv with columns: event_id,event_class,event_type,clean_name,campaign_hint,confidence(high/medium/low). One row per input row, same order; verify the row count matches and the CSV parses. Return file path, counts per class, and notes.`
+phase('Classify')
+const bs = args.batches || Array.from({length: args.n || 24}, (_, i) => String(i).padStart(2, '0'))  // args: {work, n: number of batches}
+const out = await parallel(bs.map(b => () => agent(prompt(b), {label: `classify ${b}`, phase: 'Classify', schema: DONE})))
+return out.map((r, i) => ({batch: bs[i], ok: !!r, counts: r && r.counts}))
