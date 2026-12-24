@@ -87,7 +87,8 @@ header :focus-visible,.pl-theme:focus-visible{outline-color:var(--focus)}
   .stat .long{display:none}.stat .short{display:block}
   .stat:nth-child(n+4){display:none}
   .cw-slot[data-slot=map-overlay]>.fw-panel{max-width:64%}
-  main{padding:8px 0 32px;overflow-x:clip}
+  main{padding:var(--sp-4) 0 var(--sp-6);overflow-x:clip}
+  body.on-map main{padding-top:var(--sp-2)}
   main>.view:not(#v-map){padding:0 12px}
   .tw,.view table{overflow-x:auto}
   .view>.tw,.view .tw{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}

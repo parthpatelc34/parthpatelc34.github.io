@@ -22,7 +22,7 @@
   const ech = i => (IX && IX.echelons[i]) || '';
   const echLabel = i => ech(i).replace(/_/g, ' ');
   const echRank = i => { const k = ECH_ORDER.indexOf(ech(i)); return k < 0 ? 99 : k; };
-  const orgShard = async id => { await index(); const s = IX.node[id]; return s ? J('org/' + s + '.json') : null; };
+  const orgShard = async id => { await index(); const s = IX.node[id]; return s && s !== 'csa' ? J('org/' + s + '.json') : null; };
   const form = async id => { if (id[0] !== 'C') return null; try { return (await J('form/' + sh(id) + '.json'))[id] || null; } catch (e) { return null; } };
   const formSync = id => { const p = cache['form/' + sh(id) + '.json']; return p && p._v ? p._v[id] : undefined; };
   const loadForms = ids => Promise.all([...new Set(ids.filter(i => i[0] === 'C').map(sh))].map(s => { const p = J('form/' + s + '.json'); return p.then(v => { p._v = v; }).catch(() => { p._v = {}; }); }));
@@ -77,14 +77,42 @@
   const cmdHtml = (rs) => { const r = rs[0]; return `${r[3] ? `<span class="oob-rk">${esc(RANK[r[3]] || r[3])}</span> ` : ''}${r[0] ? CW.util.link('person', r[0], r[1]) : esc(r[1])}${r[6] ? ' <span class="oob-inf" title="Dates inferred">~</span>' : ''} ${cite(r[7], 1)}` + (rs.length > 1 ? ` <span class="oob-rk" title="${esc(rs.slice(1).map(x => x[1] + ' (' + rng(x[4], x[5]) + ')').join('; '))}">(+${rs.length - 1} more)</span>` : ''); };
 
   // ------------------------------------------------------------------ tab
-  let el, st = { root: (/[#&?]root=([A-Za-z0-9]+)/.exec(location.hash) || [])[1] || 'C9423adbe10', date: null, q: '', undated: false, sync: true, open: new Set(), tree: null, M: '' }, rendering = 0, lastKey = '';
+  let el, st = { root: (/[#&?]root=([A-Za-z0-9-]+)/.exec(location.hash) || [])[1] || 'all-union', date: null, q: '', undated: false, sync: true, open: new Set(), tree: null, M: '' }, rendering = 0, lastKey = '';
   const today = () => st.date || CW.map.getDate();
 
-  async function rootOptions() {
+  /* Side of a top-level root, from the node's side field (n[2]): USA -> Union; CSA and the seceded states'
+     own forces (STATE-xx, which Dyer lists before they passed to the Confederacy) -> Confederate;
+     everything else (INDIAN-NATION, GUERRILLA, unknown) -> Other. */
+  const sideOf = sd => sd === 'USA' ? 'Union' : (sd === 'CSA' || /^STATE-/.test(sd || '')) ? 'Confederate' : 'Other';
+  // Only Dyer's Union organization is shown: the csa shard is built from the Official Records, not Dyer.
+  const SYN = { 'all-union': ['Union', 'All Union forces'] };
+  async function allRoots() {
     await index();
-    const opts = [];
-    for (const [name, , roots] of IX.shards) if (!/^misc-/.test(name)) for (const [id, nm] of roots) opts.push([id, nm, name === 'csa' ? 'Confederate' : 'Union']);
-    return opts;
+    const out = [];
+    await Promise.all(IX.shards.filter(([name]) => name !== 'csa').map(async ([name, , roots]) => {
+      let o = null; try { o = await J('org/' + name + '.json'); } catch (e) { return; }
+      for (const [id, nm] of roots) { const n = o.nodes[id]; out.push({ id, nm, shard: name, o, side: sideOf(n ? n[2] : ''), misc: /^misc-/.test(name) }); }
+    }));
+    return out;
+  }
+  async function rootOptions() {
+    // the select lists the named roots (misc-* shards hold ~80 small stand-alone commands; they appear only inside the "All ..." trees)
+    return (await allRoots()).filter(r => !r.misc && r.side === 'Union').map(r => [r.id, r.nm, r.side]);
+  }
+  // synthetic root: every top-level root of one side that exists at month M, each as a first-level node
+  async function synthTree(key, M, undated) {
+    const [side, label] = SYN[key];
+    const roots = (await allRoots()).filter(r => r.side === side);
+    const ch = [];
+    for (const r of roots) {
+      const n = r.o.nodes[r.id]; if (!n) continue;
+      if ((n[5] || n[6]) && !okM(n[5], n[6], M)) continue;            // root not in existence that month
+      const t = buildTree(r.o, r.id, M, undated);
+      if (!t.ch.length && !(n[5] || n[6]) && side !== 'Other') continue;  // undated and empty at this month (opponents are listed even when they are leaves)
+      ch.push(t);
+    }
+    ch.sort((a, b) => echRank(a.ec) - echRank(b.ec) || natural(a.sn, b.sn));
+    return { id: key, k: 's', ec: -1, sd: side === 'Union' ? 'USA' : side === 'Confederate' ? 'CSA' : '', name: label, sn: label, src: '', edge: null, ch, units: ch.reduce((s, c) => s + (c.k === 'u' ? 1 : c.units), 0), size: ch.reduce((s, c) => s + 1 + c.size, 0) };
   }
 
   async function show() {
@@ -94,19 +122,21 @@
     const tw = el.querySelector('.oob-tree');
     if (key !== lastKey) {
       tw.classList.add('oob-busy');
-      let o; try { o = await orgShard(st.root); } catch (e) { o = null; }
-      if (my !== rendering) return;
-      if (!o || !o.nodes[st.root]) { tw.innerHTML = `<p class="oob-note">This command is not in the current data; the link may be from an older version of the site. Pick another root above, or <a href="#browse?e=commands">browse all commands</a>.</p>`; tw.classList.remove('oob-busy'); return; }
+      const syn = !!SYN[st.root];
+      let o = null; if (!syn) { try { o = await orgShard(st.root); } catch (e) { o = null; } }
       const t0 = performance.now();
-      st.tree = buildTree(o, st.root, M, st.undated); st.M = M; lastKey = key;
-      if (!st.open.size || !st._openFor || st._openFor !== st.root) { st.open = new Set([st.root, ...st.tree.ch.map(c => c.id)]); st._openFor = st.root; }
+      const synT = syn ? await synthTree(st.root, M, st.undated).catch(() => null) : null;
+      if (my !== rendering) return;
+      if (syn ? !synT : (!o || !o.nodes[st.root])) { tw.innerHTML = `<p class="oob-note">This command is not in the current data; the link may be from an older version of the site. Pick another root above, or <a href="#browse?e=commands">browse all commands</a>.</p>`; tw.classList.remove('oob-busy'); return; }
+      st.tree = syn ? synT : buildTree(o, st.root, M, st.undated); st.M = M; lastKey = key;
+      if (!st.open.size || !st._openFor || st._openFor !== st.root) { st.open = new Set(syn ? [st.root] : [st.root, ...st.tree.ch.map(c => c.id)]); st._openFor = st.root; }
       st._ms = performance.now() - t0;
     }
     paint(D);
     tw.classList.remove('oob-busy');
     // breadcrumb: chain above the root at this month
     const bc = el.querySelector('.oob-bc');
-    chainAt(st.root, M).then(async ch => {
+    (SYN[st.root] ? Promise.resolve([]) : chainAt(st.root, M)).then(async ch => {
       if (my !== rendering) return;
       const parts = [];
       for (const e of ch.reverse()) { const n = await nodeInfo(e[1]); parts.push(`<a href="#oob?root=${esc(e[1])}" data-root="${esc(e[1])}">${esc(n ? n[4] || n[3] : e[1])}</a> ${cite(e[7], 1)}`); }
@@ -130,7 +160,7 @@
       const hasCh = n.ch.length > 0;
       if (n.k === 'c') need.push(n.id);
       const nm = q.length > 1 && match(n, q) ? esc(n.name).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[&<>"']/g, c => esc(c)), 'ig'), m => `<mark>${m}</mark>`) : esc(depth ? n.sn : n.name);
-      const link = n.k === 'u' ? `<a class="oob-nm" href="#unit/${esc(n.id)}" data-type="unit" data-id="${esc(n.id)}">${nm}</a>` : `<a class="oob-nm" href="#formation/${esc(n.id)}" data-type="formation" data-id="${esc(n.id)}" title="${esc(n.name)}">${nm}</a>`;
+      const link = n.k === 's' ? `<span class="oob-nm oob-all">${nm}</span>` : n.k === 'u' ? `<a class="oob-nm" href="#unit/${esc(n.id)}" data-type="unit" data-id="${esc(n.id)}">${nm}</a>` : `<a class="oob-nm" href="#formation/${esc(n.id)}" data-type="formation" data-id="${esc(n.id)}" title="${esc(n.name)}">${nm}</a>`;
       const det = n.edge && n.edge[6] ? ` <span class="badge" title="Detachment">${esc(n.edge[6])}</span>` : '';
       const cnt = hasCh ? `<span class="oob-cnt" title="${n.units} regiments/batteries below, ${n.ch.length} direct">${n.units ? n.units.toLocaleString() : n.ch.length}</span>` : '';
       const es = n.k === 'c' && n.ec >= 0 ? `<span class="oob-ec oob-e-${esc(ech(n.ec))}">${esc(echLabel(n.ec))}</span>` : '';
@@ -169,8 +199,8 @@
 
   CW.registerTab('oob', 'Order of battle', async (sec) => {
     el = sec;
-    sec.innerHTML = `<div class="oob-wrap"><div class="oob-top"><h2>Order of battle</h2><p class="oob-note">The Union and Confederate command trees as they stood on a given date, from Dyer's Part I organization lists, the regimental histories and the Official Records. Every link carries its Dyer citation.</p>
-      <div class="oob-ctl"><label>Root <select class="oob-root"><option value="">(other)</option></select></label>
+    sec.innerHTML = `<div class="oob-wrap"><div class="oob-top"><h2>Order of battle</h2><p class="oob-note">The Union command tree as it stood on a given date, from Dyer's Part I organization lists and regimental histories. Every link carries its Dyer citation.</p>
+      <div class="oob-ctl"><label>Root <select class="oob-root"><option value="" hidden>Focused formation</option></select></label>
       <label class="oob-dl">Date <span class="btn oob-dbtn"><span class="oob-dtx" aria-hidden="true"></span><input type="date" class="oob-date" aria-label="Date"></span></label>
       <span class="oob-steps"><button class="btn x oob-step" data-s="-1" title="Previous month" aria-label="Previous month">‹</button><button class="btn x oob-step" data-s="1" title="Next month" aria-label="Next month">›</button></span>
       <label class="oob-ck"><input type="checkbox" class="oob-sync" checked> Sync with map</label>
@@ -187,9 +217,9 @@
     const sel = sec.querySelector('.oob-root');
     const opts = await rootOptions().catch(() => []);
     let og = '';
-    for (const side of ['Union', 'Confederate']) og += `<optgroup label="${side}">${opts.filter(o => o[2] === side).map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</optgroup>`;
+    const synKey = { Union: 'all-union' };
+    for (const side of ['Union']) { const l = opts.filter(o => o[2] === side).sort((a, b) => natural(a[1], b[1])); og += `<optgroup label="${side}"><option value="${synKey[side]}">${esc(SYN[synKey[side]][1])}</option>${l.map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</optgroup>`; }
     sel.insertAdjacentHTML('beforeend', og);
-    if (st.root === 'C9423adbe10' && !opts.some(o => o[0] === st.root) && opts.length) { const d = opts.find(o => /army of the potomac/i.test(o[1])) || opts.find(o => o[2] === 'Union') || opts[0]; st.root = d[0]; lastKey = ''; }
     sel.value = [...sel.options].some(o => o.value === st.root) ? st.root : '';
     sel.onchange = () => sel.value && setRoot(sel.value);
     const setDate = iso => {

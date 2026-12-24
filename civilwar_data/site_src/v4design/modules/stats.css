@@ -1,35 +1,64 @@
-:root{--st-1:var(--union,var(--u));--st-2:var(--blood,var(--red));--st-3:var(--verdigris,var(--cat1));--st-4:var(--plum,var(--cat2));--st-5:var(--ochre,var(--hl));--st-6:var(--sienna,var(--cat3));--st-7:var(--slate,var(--neu))}
-#v-stats{padding:var(--sp-3) var(--sp-4);max-width:1200px;margin:0 auto;color:var(--ink)}
+/* Chart colours carry meaning and stay the same in every chart: red killed/combat, blue disease/infantry,
+   orange wounded/cavalry/operations, greys for remainders and counts. --st-8 is the lightest grey (3:1 on the card). */
+:root{--st-1:var(--union,var(--u));--st-2:var(--blood,var(--red));--st-3:var(--verdigris,var(--cat1));--st-4:var(--plum,var(--cat2));--st-5:var(--ochre,var(--hl));--st-6:var(--sienna,var(--cat3));--st-7:var(--slate,var(--neu));--st-8:light-dark(#8e8e93,#7c7c80)}
+#v-stats{padding:var(--sp-3) var(--sp-4) var(--sp-7);max-width:1200px;margin:0 auto;color:var(--ink)}
 #v-stats h2{margin:4px 0 2px}
-#v-stats .st-note{margin:0 0 10px}
-.st-grid{display:grid;min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr));gap:14px}
-.st-card{background:var(--paper-2,var(--card));border:1px solid var(--rule,var(--line));border-radius:var(--r-md);min-height:200px;animation:st-in var(--dur-2) var(--ease-out);padding:var(--sp-3);min-width:0;overflow:hidden}
-.st-card h3{margin:0 0 var(--sp-1);font:600 var(--fs-l)/1.2 var(--ff-text)}
-.st-card h4,.st-h4{margin:var(--sp-1) 0;font:var(--fw-ui-b) var(--fs-s)/var(--lh-ui) var(--ff-ui)}
+#v-stats .st-note{margin:0 0 var(--sp-5)}
+.st-stack{display:flex;flex-direction:column;gap:var(--sp-5);container-type:inline-size}
+.st-stack>div:empty{display:none}
+.st-grid{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:var(--sp-5);align-items:stretch}
+@container (min-width:880px){.st-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st-grid>.st-wide{grid-column:1/-1}
+.st-card{background:var(--paper-2,var(--card));border:0;border-radius:var(--r-card);box-shadow:var(--shadow-1);animation:st-in var(--dur-2) var(--ease-out);padding:var(--sp-5);min-width:0}
+.st-card h3{margin:0 0 var(--sp-1);font:600 var(--fs-l)/1.2 var(--ff-display);letter-spacing:-.02em}
+.st-card h4,.st-h4{margin:0 0 var(--sp-2);font:var(--fw-ui-b) var(--fs-s)/var(--lh-ui) var(--ff-ui);color:var(--ink)}
 @keyframes st-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.st-card{animation:none}}
-.st-card .st-sub{margin:0 0 6px}
+.st-card .st-sub{margin:0 0 var(--sp-3);max-width:80ch}
 .st-card svg{width:100%;height:auto;display:block;overflow:visible}
-.st-card svg text,.st-card svg .tick text{fill:var(--ink);font-family:var(--ff-ui);font-size:var(--fs-xs)}
-.st-card svg .st-axis path,.st-card svg .st-axis line{stroke:var(--line)}
-.st-card svg .st-axis text{fill:var(--mute)}
-.st-card svg .st-alab{fill:var(--mute);font-size:var(--fs-xs)}
-.st-mark{cursor:pointer;stroke:var(--card);stroke-width:.5}
-.st-mark:hover,.st-mark:focus{outline:none;stroke:var(--ink);stroke-width:2}
-.st-mark.st-sel{stroke:var(--hl);stroke-width:2.5}
-.st-legend{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);font:var(--fw-ui) var(--fs-s)/var(--lh-ui) var(--ff-ui);margin:2px 0 6px;color:var(--ink)}
-.st-legend i{display:inline-block;width:11px;height:11px;border-radius:var(--r-xs);margin-right:4px;vertical-align:-1px}
-.st-tip{position:fixed;z-index:9999;pointer-events:none;background:var(--tip-bg);color:var(--tip-ink);padding:var(--sp-1) var(--sp-2);border-radius:var(--r-sm);font:var(--fs-s)/var(--lh-ui) var(--ff-ui);max-width:300px;box-shadow:var(--sh-1);display:none}
-#st-drill{margin:14px 0;scroll-margin-top:60px}
+/* chart text: labels in primary ink, ticks and values secondary, never scaled (charts draw at their real width) */
+.st-card svg text{font-family:var(--ff-ui);font-size:var(--fs-xs);fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.st-card svg .st-lab{font-size:var(--fs-s);fill:var(--ink)}
+.st-card svg .st-val{fill:var(--ink-2)}
+.st-card svg .st-val-b{fill:var(--ink);font-weight:600}
+.st-card svg .st-grid-l line,.st-card svg .st-ytick{stroke:var(--rule);stroke-width:1;shape-rendering:crispEdges}
+.st-card svg .st-base,.st-card svg .st-grid-l line.st-base{stroke:var(--rule-strong);stroke-width:1;shape-rendering:crispEdges}
+/* marks: a 1px card-coloured separator between stacked segments; focus and selection draw a ring, not a colour change */
+.st-mark{cursor:pointer;stroke:var(--paper-2,var(--card));stroke-width:1;transition:opacity var(--dur-1) var(--ease-out)}
+.st-mark:hover{opacity:.8}
+.st-mark:focus{outline:none}
+.st-mark:focus-visible{stroke:var(--focus);stroke-width:2.5;opacity:1}
+.st-mark.st-sel{stroke:var(--ink);stroke-width:2;opacity:1}
+.st-legend{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);font:var(--fw-ui) var(--fs-s)/var(--lh-ui) var(--ff-ui);margin:0 0 var(--sp-4);color:var(--ink-2)}
+.st-legend span{display:inline-flex;align-items:center;gap:6px}
+.st-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+.st-tip{position:fixed;z-index:9999;pointer-events:none;background:var(--tip-bg);color:var(--tip-ink);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);font:var(--fs-s)/var(--lh-ui) var(--ff-ui);max-width:300px;box-shadow:var(--sh-3);display:none;font-variant-numeric:tabular-nums}
+#st-drill{scroll-margin-top:calc(var(--hdr-h) + var(--sp-4))}
 #st-drill:empty{display:none}
 #st-drill table:not(.cwt-t){border-collapse:collapse;width:100%;font-size:var(--fs-sm)}
 #st-drill table:not(.cwt-t) th,#st-drill table:not(.cwt-t) td{text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}
 #st-drill table:not(.cwt-t) td.n,#st-drill table:not(.cwt-t) th.n{text-align:right;font-variant-numeric:tabular-nums}
 #st-drill .st-close{float:right}
-.st-cmp-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 8px;font:var(--fs-sm) var(--ff-ui)}
-.st-cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+/* comparison: controls row, a key, then equal tiles */
+.st-cmp-ctl{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;margin:0 0 var(--sp-3);font:var(--fs-sm) var(--ff-ui)}
+.st-cmp-ctl label{display:inline-flex;align-items:center;gap:var(--sp-2)}
+#st-cmp-sel{display:contents}
+.st-cmp-key{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-5);margin:0 0 var(--sp-4);font:var(--fs-s)/var(--lh-ui) var(--ff-ui);color:var(--ink-2)}
+.st-cmp-key span{display:inline-flex;align-items:center;gap:6px}
+.st-cmp-key b{color:var(--ink);font-weight:600}
+.st-cmp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:var(--sp-3)}
+.st-tile{display:flex;flex-direction:column;background:var(--paper-3);border-radius:var(--r-lg);padding:var(--sp-3) var(--sp-4) var(--sp-2);min-width:0}
+.st-tile svg{margin-top:auto}
+.st-tile svg text{font-size:var(--fs-xs)}
 .st-sr{position:absolute;left:-9999px}
+@media (max-width:600px){
+  #v-stats{padding:var(--sp-3) var(--sp-4) var(--sp-6)}
+  .st-card{padding:var(--sp-4);border-radius:var(--r-lg)}
+  .st-stack,.st-grid{gap:var(--sp-4)}
+  .st-cmp-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+  .st-tile{padding:var(--sp-3)}
+  .st-cmp-ctl select{flex:1 1 40%;min-width:0}
+}
 
 #st-drill .cwt-wrap{border-top:1px solid var(--rule,var(--line))}
 #st-drill .cwt-t thead th{top:var(--sticky-top,var(--tabs-h));background:var(--paper-2,var(--card))}
 #st-drill .cwt-bar{padding-bottom:var(--sp-2,8px)}
-.st-card svg .st-axis text{fill:var(--ink-2,var(--mute));font-family:var(--ff-ui)}

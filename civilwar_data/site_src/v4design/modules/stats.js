@@ -65,44 +65,88 @@
     return svg;
   }
 
-  // Horizontal stacked bars. rows: [{key, label, vals:[...], ...}]
+  // Plot width: draw at the card's real content width so chart text stays at its CSS size (no viewBox scaling).
+  function plotW(el, fb, min = 260) {
+    const cs = getComputedStyle(el), w = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    return Math.max(min, Math.round(w > 0 ? w : fb));
+  }
+  // Widest rendered width of a set of strings in an SVG text class.
+  function measure(svg, strs, cls) {
+    const t = svg.append('text').attr('class', cls).attr('visibility', 'hidden');
+    let mx = 0; strs.forEach(s => { t.text(s); mx = Math.max(mx, t.node().getComputedTextLength()); });
+    t.remove(); return Math.ceil(mx);
+  }
+  const clip = (s, n) => s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s;
+  // Light gridlines + trailing-free tick labels (HIG charts: light grid, familiar sequences, data most prominent).
+  function grid(svg, scale, ticks, o) {
+    const g = svg.append('g').attr('class', 'st-grid-l').attr('aria-hidden', 'true');
+    ticks.forEach(t => {
+      const p = Math.round(scale(t)) + .5;
+      if (o.vertical) {
+        g.append('line').attr('x1', p).attr('x2', p).attr('y1', o.y0).attr('y2', o.y1).attr('class', t === 0 ? 'st-base' : null);
+        g.append('text').attr('class', 'st-tick').attr('x', p).attr('y', o.y1 + 16).attr('text-anchor', t === 0 ? 'start' : 'middle').text(o.fmt(t));
+      } else {
+        g.append('line').attr('x1', o.x0).attr('x2', o.x1).attr('y1', p).attr('y2', p).attr('class', t === 0 ? 'st-base' : null);
+        g.append('text').attr('class', 'st-tick').attr('x', o.x1 + 6).attr('y', p + 4).attr('text-anchor', 'start').text(o.fmt(t));
+      }
+    });
+  }
+  const kfmt = d3.format('~s');
+  const tickFmt = v => v === 0 ? '0' : Math.abs(v) >= 1000 ? kfmt(v).replace('k', 'K') : nf(v);
+
+  // Horizontal stacked bars, one list row per category: label · gap · bar · total. rows: [{key, label, vals:[...]}]
   function hbars(el, rows, series, o) {
-    const W = 560, m = { l: o.ml || 210, r: 16, t: 4, b: 34 }, bh = o.bh || 14;
-    const H = m.t + m.b + rows.length * bh;
+    const W = plotW(el, 520), RH = 22, BH = 14, top = 2, bot = 26, gap = 12;
+    const H = top + bot + rows.length * RH;
     const svg = svgIn(el, W, H, o.title, o.desc);
     const tot = d => d3.sum(d.vals);
-    const x = d3.scaleLinear().domain([0, d3.max(rows, tot) || 1]).nice().range([m.l, W - m.r]);
-    const y = d3.scaleBand().domain(rows.map(r => r.key)).range([m.t, H - m.b]).padding(0.18);
-    svg.append('g').attr('class', 'st-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6, '~s')).attr('font-family', null).attr('font-size', null);
-    svg.append('g').attr('class', 'st-axis').attr('transform', `translate(${m.l},0)`)
-      .call(d3.axisLeft(y).tickFormat(k => { const r = rows.find(r => r.key === k); const s = r.label; return s.length > 34 ? s.slice(0, 33) + '…' : s; })).attr('font-family', null).attr('font-size', null);
-    svg.append('text').attr('class', 'st-alab').attr('x', (m.l + W - m.r) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text(o.xlab);
+    const labs = rows.map(r => clip(r.label, 30));
+    const ml = Math.min(Math.round(W * .42), measure(svg, labs, 'st-lab') + gap);
+    const mr = measure(svg, rows.map(r => nf(tot(r))), 'st-val') + 8;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, tot) || 1]).nice(5).range([ml, W - mr]);
+    const y = i => top + i * RH + (RH - BH) / 2;
+    grid(svg, x, x.ticks(5), { vertical: true, y0: top, y1: H - bot, fmt: tickFmt });
+    const lg = svg.append('g').attr('aria-hidden', 'true');
+    rows.forEach((r, i) => {
+      lg.append('text').attr('class', 'st-lab').attr('x', ml - gap).attr('y', y(i) + BH / 2 + 4.5).attr('text-anchor', 'end').text(labs[i]);
+      lg.append('text').attr('class', 'st-val').attr('x', x(tot(r)) + 6).attr('y', y(i) + BH / 2 + 4).text(nf(tot(r)));
+    });
     const segs = [];
-    rows.forEach(r => { let x0 = 0; r.vals.forEach((v, i) => { if (v > 0) segs.push({ r, i, x0, v }); x0 += v; }); });
+    rows.forEach((r, ri) => { let x0 = 0; r.vals.forEach((v, i) => { if (v > 0) segs.push({ r, ri, i, x0, v }); x0 += v; }); });
     wire(svg.append('g').selectAll('rect').data(segs).join('rect')
       .attr('x', d => x(d.x0)).attr('width', d => Math.max(1, x(d.x0 + d.v) - x(d.x0)))
-      .attr('y', d => y(d.r.key)).attr('height', y.bandwidth()).style('fill', d => C(series[d.i][1])),
+      .attr('y', d => y(d.ri)).attr('height', BH).attr('rx', 2).style('fill', d => C(series[d.i][1])),
     d => `<b>${esc(d.r.label)}</b><br>${esc(series[d.i][0])}: ${nf(d.v)}<br>Total: ${nf(tot(d.r))}`, o.onPick);
   }
 
-  // Vertical stacked monthly bars. rows: [{key:'YYYY-MM', vals:[...]}]
+  // Vertical stacked monthly bars over a continuous month axis; y axis on the trailing side. rows: [{key:'YYYY-MM', vals:[...]}]
   function mbars(el, rows, series, o) {
-    /* narrow screens: draw at the card's real width so tick labels stay at their CSS size instead of shrinking with the viewBox */
-    const cw0 = el.clientWidth || (innerWidth < 600 ? innerWidth - 60 : 560), W = Math.max(300, Math.min(560, Math.round(cw0))), H = W < 560 ? 220 : 250, m = { l: 58, r: 10, t: 6, b: 40 };
+    const W = plotW(el, 520), H = W < 480 ? 200 : 240;
     const svg = svgIn(el, W, H, o.title, o.desc);
-    const months = rows.map(r => r.key);
-    const x = d3.scaleBand().domain(months).range([m.l, W - m.r]).padding(0.1);
-    const y = d3.scaleLinear().domain([0, d3.max(rows, r => d3.sum(r.vals)) || 1]).nice().range([H - m.b, m.t]);
-    svg.append('g').attr('class', 'st-axis').attr('transform', `translate(0,${H - m.b})`)
-      .call(d3.axisBottom(x).tickValues(months.filter(k => k.endsWith('-01') || k.endsWith('-07'))).tickFormat(k => k.endsWith('-01') ? k.slice(0, 4) : 'Jul')).attr('font-family', null).attr('font-size', null);
-    svg.append('g').attr('class', 'st-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5, '~s')).attr('font-family', null).attr('font-size', null);
-    svg.append('text').attr('class', 'st-alab').attr('x', (m.l + W) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text('Month');
-    svg.append('text').attr('class', 'st-alab').attr('transform', `translate(12,${(H - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(o.ylab);
+    // fill missing months so bar width and spacing are uniform and time reads evenly
+    const by = new Map(rows.map(r => [r.key, r])), all = [];
+    const p = k => { const [y, m] = k.split('-').map(Number); return y * 12 + m - 1; };
+    for (let i = p(rows[0].key); i <= p(rows[rows.length - 1].key); i++) {
+      const k = `${Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}`;
+      all.push(by.get(k) || { key: k, vals: series.map(() => 0), ids: [], agg: 0 });
+    }
+    const y = d3.scaleLinear().domain([0, d3.max(all, r => d3.sum(r.vals)) || 1]).nice(4);
+    const mr = measure(svg, y.ticks(4).map(tickFmt), 'st-tick') + 10, m = { l: 0, r: mr, t: 8, b: 24 };
+    y.range([H - m.b, m.t]);
+    const x = d3.scaleBand().domain(all.map(r => r.key)).range([m.l, W - m.r]).paddingInner(0.22).paddingOuter(0.1);
+    grid(svg, y, y.ticks(4), { x0: m.l, x1: W - m.r, fmt: tickFmt });
+    const xg = svg.append('g').attr('aria-hidden', 'true');
+    all.forEach((r, i) => {
+      if (!r.key.endsWith('-01') && i) return;
+      const px = Math.round(x(r.key) - x.step() * x.paddingInner() / 2) + .5;
+      xg.append('line').attr('class', 'st-ytick').attr('x1', px).attr('x2', px).attr('y1', H - m.b).attr('y2', H - m.b + 5);
+      if (r.key.endsWith('-01') || x.step() * (13 - +r.key.slice(5)) > 34) xg.append('text').attr('class', 'st-tick').attr('x', px + 4).attr('y', H - m.b + 16).text(r.key.slice(0, 4));
+    });
     const segs = [];
-    rows.forEach(r => { let y0 = 0; r.vals.forEach((v, i) => { if (v > 0) segs.push({ r, i, y0, v }); y0 += v; }); });
+    all.forEach(r => { let y0 = 0; r.vals.forEach((v, i) => { if (v > 0) segs.push({ r, i, y0, v }); y0 += v; }); });
     wire(svg.append('g').selectAll('rect').data(segs).join('rect')
       .attr('x', d => x(d.r.key)).attr('width', x.bandwidth())
-      .attr('y', d => y(d.y0 + d.v)).attr('height', d => Math.max(0.5, y(d.y0) - y(d.y0 + d.v)))
+      .attr('y', d => y(d.y0 + d.v)).attr('height', d => Math.max(1, y(d.y0) - y(d.y0 + d.v)))
       .style('fill', d => C(series[d.i][1])),
     d => `<b>${mlabel(d.r.key)}</b><br>${esc(series[d.i][0])}: ${nf(d.v)}<br>All: ${nf(d3.sum(d.r.vals))}`, o.onPick);
   }
@@ -144,7 +188,7 @@
   const UN_COLS = [
     { h: 'Unit', f: u => cw.util.link('unit', u.id, esc(u.name)) },
     { h: 'State', f: u => esc(u.state) },
-    { h: 'Branch', f: u => esc((u.arm || '').replace(/_/g, ' ')) },
+    { h: 'Branch', f: u => esc(cw.util.label ? cw.util.label(u.arm || '') : (u.arm || '').replace(/_/g, ' ')) },
     { h: 'Organized', v: u => u.organized || null, f: u => esc(u.organized ? (cw.util.fmt ? cw.util.fmt(u.organized) : u.organized) : '') },
     { h: 'Deaths', n: 1, f: u => u.deaths != null ? nf(u.deaths) : '' },
   ];
@@ -158,23 +202,22 @@
     const rows = Object.entries(S.losses_by_state).filter(([k]) => !/^(total|recapitulation)/i.test(k)).map(([k, v]) => {
       const kk = v.k || 0, dd = v.dis || 0, ag = v.agg || kk + dd;
       return { key: k, label: stateName(k), vals: [kk, dd, Math.max(0, ag - kk - dd)], v };
-    }).sort((a, b) => d3.sum(b.vals) - d3.sum(a.vals)).slice(0, 35);
-    const el = card(grid, 'st-c-state', 'Union deaths by state', `Dyer's state table, ${cite('1:7-8')}. Top 35 rows. Click a bar for that state's units.`, ser.map(s => [s[0], s[1]]));
+    }).sort((a, b) => d3.sum(b.vals) - d3.sum(a.vals));
+    const el = card(grid, 'st-c-state', 'Union deaths by state', `Every row of Dyer's state table, ${cite('1:7-8')}. Click a bar for that state's units.`, ser.map(s => [s[0], s[1]]));
     hbars(el, rows, ser, {
       title: 'Union deaths by state, stacked by cause', desc: `Horizontal stacked bar chart of ${rows.length} states. Largest: ${rows[0].label}, ${nf(d3.sum(rows[0].vals))} deaths.`,
-      xlab: 'Deaths', ml: 130, bh: 13,
       onPick: d => openDrill(`Units of ${esc(d.r.label)}`, `State total: ${nf(d.r.v.k || 0)} killed, ${nf(d.r.v.dis || 0)} disease, ${nf(d.r.v.agg || 0)} all deaths. Units sorted by recorded deaths.`,
         UN_COLS, unitsWhere(r => r[1] === d.r.key), d.r.v.src),
     });
   }
 
   function chartMonthlyLosses(grid) {
-    const ser = [['Killed', 2], ['Wounded', 1], ['Captured / missing', 5]];
+    const ser = [['Killed', 2], ['Wounded', 5], ['Captured or missing', 8]];
     const R = S.losses_by_month.rows;
     const rows = Object.keys(R).sort().map(k => ({ key: k, vals: R[k].slice(0, 3), ids: R[k][4] || [], agg: R[k][3] }));
-    const el = card(grid, 'st-c-month', 'Union casualties by month', `Union losses of Part II engagements, by start month. Click a bar for the engagements.`, ser);
+    const el = card(grid, 'st-c-month', 'Union casualties by month', `Union killed, wounded and captured in Part II engagements, by start month. Click a bar for the engagements.`, ser);
     mbars(el, rows, ser, {
-      title: 'Union casualties per month, stacked by class', ylab: 'Casualties',
+      title: 'Union casualties per month, stacked by class',
       desc: `Monthly stacked bars, ${rows[0].key} to ${rows[rows.length - 1].key}.`,
       onPick: d => openDrill(`Engagements, ${mlabel(d.r.key)}`, `${nf(d.r.agg)} Union casualties (${ser.map((s, i) => `${s[0].toLowerCase()} ${nf(d.r.vals[i])}`).join(', ')}). Sorted by losses.`,
         EV_COLS, evs(d.r.ids)),
@@ -185,9 +228,9 @@
     const ser = [['Killed & mortally wounded', 2], ['Died of disease', 1]];
     const rows = S.top_regiments_killed.rows.slice(0, 25).map(r => ({ key: r[0], label: r[1], vals: [r[2] || 0, r[3] || 0], r }));
     const el = card(grid, 'st-c-reg', 'Bloodiest regiments', `Top 25 by killed and mortally wounded (Dyer Part III regimental losses). Click for the record.`, ser);
+    el.classList.add('st-wide');
     hbars(el, rows, ser, {
       title: 'Top 25 regiments by killed and mortally wounded', desc: `Horizontal stacked bars. First: ${rows[0].label}, ${nf(rows[0].vals[0])} killed.`,
-      xlab: 'Deaths', ml: 210, bh: 15,
       onPick: d => openDrill(esc(d.r.label), 'Regimental loss record.', [
         { h: 'Unit', f: r => cw.util.link('unit', r[0], esc(r[1])) },
         { h: 'Killed & m.w.', n: 1, f: r => nf(r[2] || 0) }, { h: 'Disease', n: 1, f: r => nf(r[3] || 0) },
@@ -197,13 +240,13 @@
   }
 
   function chartEventsMonth(grid) {
-    const ser = CLS.map((c, i) => [c, i + 1]);
+    const ser = CLS.map((c, i) => [c, [2, 5, 1, 7, 8][i]]);
     const R = S.events_per_month_by_class.rows;
     const rows = Object.keys(R).sort().map(k => ({ key: k, vals: R[k] }));
-    const el = card(grid, 'st-c-evm', 'Events per month by type', 'All dated records in Part II, by start month. Click a segment for its events.', ser);
+    const el = card(grid, 'st-c-evm', 'Events per month by type', 'Number of dated records in Part II, by start month. Click a segment for its events.', ser);
     const all = cw.data.events();
     mbars(el, rows, ser, {
-      title: 'Events per month, stacked by class', ylab: 'Events', desc: 'Monthly stacked bars of event counts by class.',
+      title: 'Events per month, stacked by class', desc: 'Monthly stacked bars of event counts by class.',
       onPick: d => {
         const list = [];
         all.forEach((e, i) => { if (e[14] === d.i && (e[3] || '').slice(0, 7) === d.r.key) list.push(cw.data.event(i)); });
@@ -214,16 +257,15 @@
   }
 
   function chartUnits(grid) {
-    const ser = ARMG.map((g, i) => [g[0], i + 1]);
+    const ser = ARMG.map((g, i) => [g[0], [1, 5, 2, 4, 7, 8][i]]);
     const rows = Object.entries(S.units_by_state_arm.rows).map(([k, v]) => {
       const vals = ARMG.map(() => 0);
       Object.entries(v).forEach(([a, n]) => { vals[armGroup(a)] += n; });
       return { key: k, label: k === '-' ? 'No state' : stateName(k), vals };
     }).sort((a, b) => d3.sum(b.vals) - d3.sum(a.vals));
-    const el = card(grid, 'st-c-units', 'Units by state and branch', 'Regiments, batteries and companies in Dyer Part III. Click a segment for its units.', ser);
+    const el = card(grid, 'st-c-units', 'Units by state and branch', 'Number of regiments, batteries and companies in Dyer Part III. Click a segment for its units.', ser);
     hbars(el, rows, ser, {
       title: 'Units by state, stacked by branch', desc: `Horizontal stacked bars of ${rows.length} states. Largest: ${rows[0].label}.`,
-      xlab: 'Units', ml: 130, bh: 13,
       onPick: d => openDrill(`${esc(ser[d.i][0])} units of ${esc(d.r.label)}`, 'Sorted by recorded deaths. Each unit record carries its Dyer citation.',
         UN_COLS, unitsWhere(r => (r[1] || '-') === d.r.key && armGroup(r[2]) === d.i)),
     });
@@ -235,7 +277,7 @@
     const stOpts = Object.keys(S.losses_by_state).filter(k => !/^(total|recapitulation)/i.test(k) && (!cw.util.states || !Object.keys(cw.util.states).length || cw.util.states[k])).sort((a, b) => stateName(a).localeCompare(stateName(b)));
     const regs = ((S.top_regiments_killed && S.top_regiments_killed.rows) || []).filter(r => Array.isArray(r) && r[0] != null);
     const ctl = document.createElement('div'); ctl.className = 'st-cmp-ctl';
-    ctl.innerHTML = `<label>Compare <select id="st-cmp-mode" aria-label="What to compare"><option value="state">states</option><option value="reg">regiments (top 100)</option></select></label>
+    ctl.innerHTML = `<label>Compare <select id="st-cmp-mode" aria-label="What to compare"><option value="state">States</option><option value="reg">Regiments (top 100)</option></select></label>
       <span id="st-cmp-sel"></span>`;
     el.appendChild(ctl);
     const out = document.createElement('div'); out.className = 'st-cmp-grid'; el.appendChild(out);
@@ -269,27 +311,36 @@
         metrics = [['Killed & mortally wounded', it => it.r[2] || 0], ['Died of disease', it => it.r[3] || 0], ['Total deaths', it => it.r[4] || 0]];
       }
       out.innerHTML = '';
-      const leg = document.createElement('div'); leg.className = 'st-legend'; leg.style.gridColumn = '1/-1';
-      leg.innerHTML = items.map((it, i) => `<span><i style="background:${C([3, 4, 6][i])}"></i>${m === 'reg' ? cw.util.link('unit', it.id, esc(it.label)) : esc(it.label)} <small>${cite(it.src)}</small></span>`).join('');
+      // Items are named on the axis, so the bars need no identity colour: each tile takes the colour its measure
+      // has in the charts below (killed red, disease blue, counts grey). The key names each item and its source.
+      const leg = document.createElement('p'); leg.className = 'st-cmp-key';
+      leg.innerHTML = items.map(it => `<span>${m === 'state' ? `<b>${esc(it.id)}</b> ${esc(it.label)}` : cw.util.link('unit', it.id, esc(it.label))} ${cite(it.src)}</span>`).join('');
       out.appendChild(leg);
-      metrics.forEach((mt, j) => {
-        const box = document.createElement('div'); box.id = `st-cmp-${j}`;
+      const tiles = document.createElement('div'); tiles.className = 'st-cmp-tiles'; out.appendChild(tiles);
+      const colOf = m === 'state' ? [2, 1, 7, 7, 7] : [2, 1, 7];
+      // lay out every tile first, then draw, so each chart measures its final width
+      const boxes = metrics.map((mt, j) => {
+        const box = document.createElement('div'); box.id = `st-cmp-${j}`; box.className = 'st-tile';
         box.innerHTML = `<h4 id="st-cmp-${j}-t" class="st-h4">${esc(mt[0])}</h4>`;
-        out.appendChild(box);
-        const W = Math.max(200, Math.min(420, Math.round(box.clientWidth || out.clientWidth || (innerWidth < 600 ? innerWidth - 60 : 240)))), H = 130, ml = 8, mb = 22;
+        tiles.appendChild(box); return box;
+      });
+      metrics.forEach((mt, j) => {
+        const box = boxes[j];
+        const W = plotW(box, 160, 100), H = 132, mt0 = 20, mb = 24;
         const svg = svgIn(box, W, H, mt[0], items.map(it => `${it.label}: ${mt[1](it)}`).join('; '));
-        const x = d3.scaleBand().domain(items.map(it => it.id)).range([ml, W - 8]).padding(0.25);
-        const y = d3.scaleLinear().domain([0, d3.max(items, mt[1]) || 1]).nice().range([H - mb, 14]);
-        svg.append('line').attr('x1', ml).attr('x2', W - 8).attr('y1', H - mb).attr('y2', H - mb).style('stroke', 'var(--line)');
-        items.forEach((it, i) => { it.col = C([3, 4, 6][i]); });
+        const x = d3.scaleBand().domain(items.map(it => it.id)).range([0, W]).paddingInner(0.28).paddingOuter(0.14);
+        const bw = Math.min(x.bandwidth(), 56), off = (x.bandwidth() - bw) / 2;
+        const y = d3.scaleLinear().domain([0, d3.max(items, mt[1]) || 1]).range([H - mb, mt0]);
+        svg.append('line').attr('class', 'st-base').attr('x1', 0).attr('x2', W).attr('y1', H - mb + .5).attr('y2', H - mb + .5);
+        const fmtv = v => Number.isInteger(v) ? nf(v) : v.toFixed(2);
         const g = svg.append('g').selectAll('g').data(items).join('g');
-        wire(g.append('rect').attr('x', it => x(it.id)).attr('width', x.bandwidth()).attr('y', it => y(mt[1](it))).attr('height', it => H - mb - y(mt[1](it)))
-          .style('fill', it => it.col),
-        it => `<b>${esc(it.label)}</b><br>${esc(mt[0])}: ${nf(mt[1](it))}`,
+        wire(g.append('rect').attr('x', it => x(it.id) + off).attr('width', bw).attr('y', it => y(mt[1](it))).attr('height', it => Math.max(1, H - mb - y(mt[1](it)))).attr('rx', 3)
+          .style('fill', C(colOf[j])),
+        it => `<b>${esc(it.label)}</b><br>${esc(mt[0])}: ${fmtv(mt[1](it))}`,
         it => m === 'state' ? openDrill(`Units of ${esc(it.label)}`, 'Sorted by recorded deaths.', UN_COLS, unitsWhere(r => r[1] === it.id), it.src) : cw.openDetail('unit', it.id));
-        g.append('text').attr('x', it => x(it.id) + x.bandwidth() / 2).attr('y', it => y(mt[1](it)) - 3).attr('text-anchor', 'middle').text(it => nf(mt[1](it)));
-        g.append('text').attr('x', it => x(it.id) + x.bandwidth() / 2).attr('y', H - 7).attr('text-anchor', 'middle').attr('class', 'st-alab')
-          .text(it => m === 'state' ? it.id : (n => it.label.length > n ? it.label.slice(0, n - 1).trimEnd() + '…' : it.label)(Math.max(6, Math.floor(x.bandwidth() / 7.5))));
+        g.append('text').attr('class', 'st-val st-val-b').attr('aria-hidden', 'true').attr('x', it => x(it.id) + x.bandwidth() / 2).attr('y', it => y(mt[1](it)) - 6).attr('text-anchor', 'middle').text(it => fmtv(mt[1](it)));
+        g.append('text').attr('x', it => x(it.id) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('class', 'st-tick').attr('aria-hidden', 'true')
+          .text(it => m === 'state' ? it.id : clip(it.label, Math.max(6, Math.floor(x.bandwidth() / 6.5))));
       });
     }
     mode.onchange = buildSelects;
@@ -306,12 +357,18 @@
     try { S = await (await fetch('x/stats.json')).json(); }
     catch (e) { el.querySelector('.st-note').textContent = 'Could not load statistics.'; return; }
     el.innerHTML = `<h2>Statistics</h2><p class="st-note">Sources: ${esc(S.src)}. Bars are keyboard-focusable (Tab, then Enter) and list the records behind them; records open their detail pages.</p>
-      <div id="st-cmpwrap"></div><div id="st-drill"></div><div class="st-grid"></div>`;
+      <div class="st-stack"><div id="st-cmpwrap"></div><div id="st-drill"></div><div class="st-grid"></div></div>`;
     drill = el.querySelector('#st-drill');
     const grid = el.querySelector('.st-grid');
     compare(el.querySelector('#st-cmpwrap'));
-    [chartStates, chartMonthlyLosses, chartRegiments, chartEventsMonth, chartUnits].forEach(f => {
-      try { f(grid); } catch (e) { console.error('stats chart', f.name, e); }
-    });
+    // Two monthly charts side by side, the two by-state lists side by side, the regiment list across the width.
+    const charts = [chartMonthlyLosses, chartEventsMonth, chartStates, chartUnits, chartRegiments];
+    const paint = () => {
+      grid.innerHTML = '';
+      charts.forEach(f => { try { f(grid); } catch (e) { console.error('stats chart', f.name, e); } });
+    };
+    paint();
+    /* redraw at the new width (rotation, window resize) so chart text never scales with a viewBox */
+    if (window.ResizeObserver) { let lw = grid.clientWidth, rt = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w && Math.abs(w - lw) > 24) { lw = w; clearTimeout(rt); rt = setTimeout(paint, 150); } }).observe(grid); }
   }, { before: 'data' });
 })();

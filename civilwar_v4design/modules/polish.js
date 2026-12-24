@@ -242,3 +242,29 @@
   CW.on('tab', () => { syncTabs(); setMenu(false); });
   syncTabs();
 })();
+
+/* pop-up buttons keep the width of their widest option. Customizable selects (appearance:base-select, see apple.css)
+   size to the chosen value, so picking "Skirmishes and affairs" would widen the button and push its neighbours along.
+   Selects that opt into field-sizing:content (some map controls) are left alone. */
+(() => {
+  if (!(window.CSS && CSS.supports('appearance', 'base-select'))) return;
+  const ctx = document.createElement('canvas').getContext('2d');
+  const sig = s => s.options.length + '|' + (s.options[0] ? s.options[0].text : '') + '|' + (s.options.length ? s.options[s.options.length - 1].text : '');
+  function size(s) {
+    const cs = getComputedStyle(s);
+    if (cs.fieldSizing === 'content' || cs.display === 'none') return;
+    const k = sig(s) + cs.fontSize + cs.fontWeight; if (s._cwSz === k) return; s._cwSz = k;
+    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    let w = 0; for (const o of s.options) if (!o.hidden) w = Math.max(w, ctx.measureText(o.label || o.text).width);
+    if (!w) return;
+    s.style.minWidth = Math.min(352, Math.ceil(w + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2)) + 'px';
+  }
+  let q = 0;
+  const run = () => { q = 0; document.querySelectorAll('select').forEach(size); };
+  const later = () => { if (!q) q = requestAnimationFrame(run); };
+  const touches = r => r.target.nodeName === 'SELECT' || r.target.nodeName === 'OPTGROUP' ||
+    [...r.addedNodes].some(n => n.nodeType === 1 && (n.nodeName === 'SELECT' || n.nodeName === 'OPTION' || (n.firstElementChild && n.querySelector('select'))));
+  new MutationObserver(rs => { if (!q && rs.some(touches)) later(); }).observe(document.body, { childList: true, subtree: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  addEventListener('hashchange', later); later();
+})();

@@ -38,7 +38,8 @@
     cite: '<path d="M3 4h4v4c0 2-1 3-3 4M9 4h4v4c0 2-1 3-3 4"/>',
     back: '<path d="M10 3 5 8l5 5"/>',
     tree: '<path d="M3 3h4v3H3zM9 10h4v3H9zM5 6v5.5h4"/>',
-    check: '<path d="m3 8.5 3 3 7-7"/>'
+    check: '<path d="m3 8.5 3 3 7-7"/>',
+    close: '<path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>'
   };
   const icon = k => `<svg class="dt-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[k] || ''}</svg>`;
 
@@ -125,7 +126,7 @@
     acts.push(`<button type="button" class="btn btn-s dt-btn" data-act="copy">${icon('link')}<span>Copy link</span></button>`);
     if (spec.src || spec.citeText) acts.push(`<button type="button" class="btn btn-s dt-btn" data-act="cite" data-cite="${esc(spec.citeText || citeText(spec))}">${icon('cite')}<span>Cite</span></button>`);
     return `<div class="dt-wrap dt-${esc(type)} dt-shell" data-type="${esc(type)}">
-<div class="dt-mbar"><button type="button" class="dt-back" data-act="back" aria-label="Back">${icon('back')}<span>Back</span></button><span class="dt-mtitle" title="${esc(spec.title)}">${esc(spec.title)}</span></div>
+<div class="dt-mbar"><i class="dt-grab" aria-hidden="true"></i><span class="dt-mtitle" title="${esc(spec.title)}">${esc(spec.title)}</span><button type="button" class="dt-back dt-close" data-act="back" aria-label="Close">${icon('close')}</button></div>
 <header class="dt-hero dt-head"><div class="dt-kind"><i class="dt-dot dt-dot-${DOT[type] || 'ink'}" aria-hidden="true"></i>${spec.kind || ''}</div><h2 class="dt-title">${esc(spec.title)}</h2>${spec.sub ? `<div class="dt-sub">${spec.sub}</div>` : ''}${spec.crumb || ''}${(spec.badges || []).filter(Boolean).length ? `<div class="dt-badges">${spec.badges.filter(Boolean).join('')}</div>` : ''}<div class="dt-actions">${acts.join('')}</div></header>
 ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map(([l, v, t]) => `<div class="dt-fact"${t ? ` title="${esc(t)}"` : ''}><dt>${esc(l)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
 <nav class="dt-snav seg" aria-label="Sections"></nav>
@@ -149,12 +150,12 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
     nav.dataset.sig = sig;
     nav.hidden = gs.length < 2;
     const cur = nav.querySelector('[aria-current]'); const keep = cur && cur.dataset.g;
-    nav.innerHTML = gs.map(g => `<a href="#" class="seg-i dt-sn" data-g="${g}"${g === (keep || gs[0]) ? ' aria-current="true"' : ''}>${GL[g]}</a>`).join('');
+    nav.innerHTML = `<span class="dt-seg">${gs.map(g => `<a href="#" class="seg-i dt-sn" data-g="${g}"${g === (keep || gs[0]) ? ' aria-current="true"' : ''}>${GL[g]}</a>`).join('')}</span>`;
     moveBar(nav);
   }
   function moveBar(nav) {
     const a = nav.querySelector('[aria-current]'); if (!a) return;
-    if (a.offsetLeft < nav.scrollLeft || a.offsetLeft + a.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+    if (nav.scrollWidth > nav.clientWidth + 1 && a.offsetLeft < nav.scrollLeft || a.offsetLeft + a.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
   }
   function setCurrent(nav, g) {
     const was = nav.querySelector('[aria-current]'); if (was && was.dataset.g === g) return;
@@ -163,7 +164,9 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
   }
   let spyWrap = null, spyRaf = 0, spyLock = 0;
   function spy() {
-    spyRaf = 0; const w = spyWrap; if (!w || !w.isConnected || performance.now() < spyLock) return;
+    spyRaf = 0; const w = spyWrap; if (!w || !w.isConnected) return;
+    { const h = w.querySelector(':scope > .dt-hero .dt-title'), mb = w.querySelector(':scope > .dt-mbar'); if (h && mb) w.classList.toggle('dt-scrolled', h.getBoundingClientRect().bottom < mb.getBoundingClientRect().bottom); }
+    if (performance.now() < spyLock) return;
     const nav = w.querySelector(':scope > .dt-snav'); if (!nav || nav.hidden) return;
     const sc = scroller(w); const top = nav.getBoundingClientRect().bottom + 8;
     let g = null;
@@ -286,9 +289,10 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
       const html = Object.keys(by).sort((a, b) => a === '—' ? -1 : b === '—' ? 1 : a.localeCompare(b)).map(y => `<div class="dt-year"><div class="dt-yl${y === '—' ? ' dt-yl-u' : ''}">${esc(y === '—' ? 'Undated' : y)}</div><ol class="dt-tl">${by[y].map(r => {
         const txt = r[2] || evName(r[3]) || '';
         const t = r[3] && evName(r[3]) ? L('event', r[3], txt) : esc(txt);
-        return `<li class="dt-tl-${esc((r[6] || '').replace(/[^a-z]/gi, ''))}">${r[8] && r[0] ? `<span class="dt-d dt-est" title="Estimated from neighbouring entries">c. ${esc(rng(r[0].slice(0, 7), r[1] && r[1].slice(0, 7) > r[0].slice(0, 7) ? r[1] : ''))}</span>` : `<span class="dt-d">${esc(rng(r[0], r[1]))}</span>`} ${t}${r[7] ? (cl => cl.length ? ` <button type="button" class="dt-tag dt-cotag" data-co="${esc(cl[0])}" title="${esc(r[7])}">${cl.length > 1 ? 'Cos.' : 'Co.'} ${esc(cl.join(', '))}</button>` : ` <span class="dt-tag">${esc(tag(r[7]))}</span>`)(coOf(r[7])) : ''}${r[6] ? ` <span class="dt-tag">${esc(tag(r[6]))}</span>` : ''} ${cite(r[5], 2)}</li>`;
+        return `<li class="dt-tl-${esc((r[6] || '').replace(/[^a-z]/gi, ''))}">${r[8] && r[0] ? `<span class="dt-d dt-est" title="Approximate date, estimated from neighbouring entries">c.\u00a0${esc(rng(r[0].slice(0, 7), r[1] && r[1].slice(0, 7) > r[0].slice(0, 7) ? r[1] : ''))}</span>` : `<span class="dt-d">${esc(rng(r[0], r[1]))}</span>`} ${t}${r[7] ? (cl => cl.length ? ` <button type="button" class="dt-tag dt-cotag" data-co="${esc(cl[0])}" title="${esc(r[7])}">${cl.length > 1 ? 'Cos.' : 'Co.'} ${esc(cl.join(', '))}</button>` : ` <span class="dt-tag">${esc(tag(r[7]))}</span>`)(coOf(r[7])) : ''}${r[6] ? ` <span class="dt-tag">${esc(tag(r[6]))}</span>` : ''} ${cite(r[5], 2)}</li>`;
       }).join('')}</ol></div>`).join('');
-      S.push({ g: 'timeline', title: 'Service', n: sv.length, html });
+      const est = sv.some(r => r[8] && r[0]);
+      S.push({ g: 'timeline', title: 'Service', n: sv.length, html: html + (est ? '<p class="dt-note dt-estnote"><span class="dt-d dt-est">c.</span> Approximate: the record gives no date, so it is estimated from the neighbouring entries.</p>' : '') });
     }
     if (u.co && u.co.length) S.push({ g: 'timeline', title: 'Companies', n: u.co.length, cls: 'dt-cos', id: 'dt-companies', html: companiesHtml(u.co) });
     if (u.tk && u.tk.length > 1) {
@@ -313,7 +317,7 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
     const cp = u.cp || [];
     if (cp.length) S.push({ g: 'related', title: 'Campaigns', n: cp.length, html: `<ul class="dt-list dt-cols">${cp.map(c => `<li>${cps[c] ? L('campaign', c, cps[c].n) : cpLink(c)} <span class="dt-note">${esc(cps[c] ? rng(cps[c].d0, cps[c].d1) : '')}</span></li>`).join('')}</ul>` });
     return {
-      kind: 'Regiment · ' + esc(arm || 'unit'), title: name, sub,
+      kind: 'Regiment · ' + esc(cap1(arm || 'unit')), title: name, sub,
       facts: [['Organized', esc(org ? fmt(org) : '—')], ['Mustered out', esc(mo ? fmt(mo) : '—')], ['Engagements', num(ev.length) || '0'], ['Deaths', deaths != null ? num(deaths) : '—'], ['Service entries', num(sv.length)]],
       actions: [hasTrack && !CW.follow ? `<button type="button" class="btn btn-s btn-primary dt-btn" data-act="follow" data-id="${esc(id)}">${icon('follow')}<span>Follow on map</span></button>` : ''],
       sections: S, src: u.src,
@@ -349,7 +353,7 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
     const S = [];
     S.push({ g: 'overview', title: 'Overview', html: kv([
       ['Date', esc(rng(d0, d1)), e.src],
-      ['Type', esc(typ)],
+      ['Type', esc(cap1(typ))],
       ['Places', places.join(', ')],
       ['Other names', esc(otherNames(o.nv, name))],
       ['Campaign', cpHtml],
@@ -390,7 +394,7 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
     const cls = e.c != null ? e.c : core && core.cls;
     return {
       kind: esc(CLS[cls] || 'Event'), title: name, sub,
-      badges: [typ ? `<span class="badge dt-b-${cls === 0 ? 'blood' : 'slate'}">${esc(typ)}</span>` : '', core && core.major ? '<span class="badge dt-b-blood">Major battle</span>' : ''],
+      badges: [typ ? `<span class="badge dt-b-${cls === 0 ? 'blood' : 'slate'}">${esc(cap1(typ))}</span>` : '', core && core.major ? '<span class="badge dt-b-blood">Major battle</span>' : ''],
       facts: [['Dates', esc(rngC(d0, d1) || '—'), rng(d0, d1)], ['Place', esc((plRaw[0] && plRaw[0][1]) || st || '—')], ['Union losses', ul ? num(ul) : '—'], ['Units engaged', num(uu.length) || '—'], e.us ? ['Union strength', num(e.us)] : null],
       actions: [onMap || e.xy ? `<button type="button" class="btn btn-s btn-primary dt-btn" data-act="showev" data-id="${esc(id)}" data-date="${esc(d0 || '')}">${icon('map')}<span>Show on map</span></button>` : ''],
       sections: S, src: e.src || o.src
@@ -595,12 +599,50 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
     b.onclick = () => { const body = CW.ui.drawer.open(''); setWide(true); render('event', b.dataset.id, body); };
     const h = el.querySelector('h2,h3'); if (h && h.nextSibling) el.insertBefore(b, h.nextSibling); else el.appendChild(b);
   }
+  /* map side panel, Union box: app.js prints Dyer's loss-table row verbatim ("July 1-3 -- Gettysburg 3070 14497 5434 23001").
+     Where the row parses as date -- place + killed, wounded, captured/missing, total (each a number or Dyer's "...." for none)
+     and the three parts add up to the total (or only the total is given), show it as labelled figures. The data is untouched;
+     rows that don't parse keep their printed text. */
+  const LT = /^(.+?)\s*--\s*(.+?)\s+(\d[\d,]*|\.{2,})\s+(\d[\d,]*|\.{2,})\s+(\d[\d,]*|\.{2,})\s+(\d[\d,]*|\.{2,})\s*$/;
+  const ltN = t => /^\./.test(t) ? null : +t.replace(/,/g, '');
+  function parseLossRow(txt) {
+    const m = LT.exec(String(txt || '').trim()); if (!m) return null;
+    const v = [m[3], m[4], m[5], m[6]].map(ltN), parts = v.slice(0, 3);
+    const sum = parts.reduce((s, x) => s + (x || 0), 0);
+    if (v[3] == null || (parts.some(x => x != null) && sum !== v[3])) return null;
+    return { when: m[1].replace(/\s+/g, ' ').replace(/(\d)-(\d)/g, '$1–$2'), where: m[2].replace(/\s+/g, ' ').replace(/[\s.]+$/, ''), v };
+  }
+  const lossGrid = (v, cap) => `<dl class="dt-lossg">${['Killed', 'Wounded', 'Captured or missing', 'Total'].map((l, i) => `<div${i === 3 ? ' class="dt-lossg-t"' : ''}><dt>${l}</dt><dd>${v[i] == null ? '—' : num(v[i])}</dd></div>`).join('')}</dl>${cap ? `<p class="dt-lossg-c">${cap}</p>` : ''}`;
+  function tidyPanelLosses(el) {
+    const u = el.querySelector('.sides > .u'); if (!u || u.dataset.dtLoss) return;
+    u.dataset.dtLoss = '1';
+    const lossDiv = [...u.children].find(d => d.tagName === 'DIV' && d.firstElementChild && d.firstElementChild.tagName === 'B' && /^Losses/.test(d.firstElementChild.textContent));
+    const rowDiv = [...u.querySelectorAll(':scope > div.meta')].find(d => LT.test(d.textContent.trim()));
+    const row = rowDiv && parseLossRow(rowDiv.textContent);
+    let sum = null;
+    if (lossDiv) { const t = lossDiv.textContent; const g = re => { const m = re.exec(t); return m ? +m[1].replace(/,/g, '') : null; };
+      sum = [g(/killed ([\d,]+)/i), g(/wounded ([\d,]+)/i), g(/(?:missing\/captured|captured\/missing) ([\d,]+)/i), g(/total ([\d,]+)/i)];
+      if (sum[3] == null && sum.slice(0, 3).some(x => x != null)) sum[3] = sum.slice(0, 3).reduce((s, x) => s + (x || 0), 0); }
+    const same = row && sum && row.v.every((x, i) => (x || 0) === (sum[i] || 0));
+    const cap = row ? `Dyer's loss table: ${esc(row.when)}, ${esc(row.where)}` : '';
+    if (lossDiv && sum && sum.some(x => x != null)) { const h = document.createElement('div'); h.className = 'dt-loss'; h.innerHTML = `<h5>Losses</h5>${lossGrid(sum, same ? cap : '')}`; lossDiv.replaceWith(h); if (same && rowDiv) rowDiv.remove(); }
+    if (row && rowDiv && rowDiv.isConnected) { const h = document.createElement('div'); h.className = 'dt-loss'; h.innerHTML = `<h5>Loss table</h5>${lossGrid(row.v, `${esc(row.when)}, ${esc(row.where)}`)}`; rowDiv.replaceWith(h); }
+  }
   CW.on('pick', p => {
     pickId = p.id; const el = CW.ui.panel.el && CW.ui.panel.el(); if (!el) return;
     const old = el.querySelector('.dt-full'); if (old) old.remove();
-    if (!mo) { mo = new MutationObserver(() => { if (!el.querySelector('.dt-full')) addFull(); }); mo.observe(el, { childList: true }); }
-    addFull();
+    if (!mo) { mo = new MutationObserver(() => { if (!el.querySelector('.dt-full')) addFull(); tidyPanelLosses(el); }); mo.observe(el, { childList: true }); }
+    addFull(); tidyPanelLosses(el);
   });
+
+  /* sheet (below 1024px): drag the header down to dismiss, as with a system sheet; a short drag springs back */
+  (() => {
+    let y0 = null, dy = 0, dr = null;
+    const small = () => matchMedia('(max-width:1023px)').matches;
+    document.addEventListener('touchstart', e => { const h = e.target.closest('#drawer.dt-wide .dt-mbar'); if (!h || !small() || e.target.closest('button')) return; dr = h.closest('#drawer'); y0 = e.touches[0].clientY; dy = 0; dr.style.transition = 'none'; }, { passive: true });
+    document.addEventListener('touchmove', e => { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); dr.style.transform = `translateY(${dy}px)`; }, { passive: true });
+    document.addEventListener('touchend', () => { if (y0 == null) return; y0 = null; dr.style.transition = ''; dr.style.transform = ''; if (dy > Math.min(140, dr.clientHeight * .25)) CW.closeDetail(); });
+  })();
   CW.on('detailclose', w => { if (w === 'event') pickId = null; });
 
   CW.onReady(() => { document.body.classList.add('dt-rows'); CW.data.states().then(t => { statesTopo = t; }).catch(() => {}); });

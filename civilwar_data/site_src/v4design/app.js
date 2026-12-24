@@ -167,10 +167,10 @@ function mvLegend(n,tot){const sq=`<i style="background:${COL.u};border-radius:v
 function lbHit(a,b,c,d){a-=2;b-=2;c+=2;d+=2;return LBOX.some(q=>a<q[2]&&c>q[0]&&b<q[3]&&d>q[1])||EVC.some(h=>h.x+h.r>a&&h.x-h.r<c&&h.y+h.r>b&&h.y-h.r<d)}
 let EVC=[];/* event circles drawn this frame (label obstacles) */
 /* map chrome: floating legend card is an obstacle for labels */
-function lbChrome(){const lg=document.querySelector('#v-map .mt-legend');if(!lg||!cv||!lg.offsetParent)return;const r=lg.getBoundingClientRect(),c=cv.getBoundingClientRect();if(r.width&&r.height)LBOX.push([r.left-c.left-6,r.top-c.top-6,r.right-c.left+6,r.bottom-c.top+6])}
+function lbChrome(){if(!cv)return;const c=cv.getBoundingClientRect();for(const el of document.querySelectorAll('#v-map .mt-legend,#v-map .fw-panel,#v-map .fw-card,#v-map .mt-mapf')){if(!el.offsetParent)continue;const r=el.getBoundingClientRect();if(r.width&&r.height)LBOX.push([r.left-c.left-6,r.top-c.top-6,r.right-c.left+6,r.bottom-c.top+6])}}
 function lab(s,p,r,col,fs){ctx.font=`700 ${fs}px -apple-system,system-ui,sans-serif`;ctx.textBaseline='middle';const w=ctx.measureText(s).width,y=Y(p);let x=X(p)+r+6,al='start';
   const box=(x,al)=>al==='end'?[x-w,y-fs*.6,x,y+fs*.6]:[x,y-fs*.6,x+w,y+fs*.6];
-  if(x+w>W-4||lbHit(...box(x,al))){x=X(p)-r-6;al='end'}if(lbHit(...box(x,al)))return false;LBOX.push(box(x,al));
+  if(x+w>W-4||lbHit(...box(x,al))){x=X(p)-r-6;al='end'}if(lbHit(...box(x,al))||(al==='end'&&x-w<4))return false;LBOX.push(box(x,al));
   ctx.textAlign=al;ctx.lineWidth=4;ctx.strokeStyle=COL.bg;ctx.strokeText(s,x,y);ctx.fillStyle=col;ctx.fillText(s,x,y);ctx.textAlign='start';return true}
 function visible(){const t=S.t,out=[];for(const o of EVM){if(o.s>t)break;if(o.end+S.fade<t||!S.filt[o.g]||(S.chap&&o.e[5]!==S.chap)||(S.camp!=null&&o.e[15]!==S.camp))continue;out.push(o)}return out}
 function drawWar(){const vis=visible(),t=S.t;vis.sort((a,b)=>b.size-a.size);RZ=Math.max(.75,Math.min(K,W/975*1.8));const rad=o=>o.size*RZ,cols=GROUPC();
@@ -182,7 +182,7 @@ function drawWar(){const vis=visible(),t=S.t;vis.sort((a,b)=>b.size-a.size);RZ=M
   ctx.globalAlpha=1;
   if(S.pick!=null){const o=EVM.find(x=>x.i===S.pick);const p=o&&o.s<=t&&proj([o.lon,o.lat]);if(p){ctx.lineWidth=3;ctx.strokeStyle=COL.hl;ctx.beginPath();ctx.arc(X(p),Y(p),rad(o)+6,0,7);ctx.stroke()}}
   const fs=Math.round(Math.max(12,Math.min(15,13*W/975)));let n=0;
-  for(const o of vis){if(t>o.end+4||!o.key)continue;const nm=o.e[1].replace(/^(Battle|Engagement|Action|Siege|Assault)( of| at)?\s+/i,'');if(lab(nm.length>30?nm.slice(0,28)+'…':nm,proj([o.lon,o.lat]),rad(o),COL.ink,fs)&&++n>=6)break}}
+  for(const o of vis){if(t>o.end+4||!o.key)continue;const nm=o.e[1].replace(/^(Battle|Engagement|Action|Siege|Assault)\s+(of|at)\s+/i,'');if(lab(nm.length>30?nm.slice(0,29).replace(/\s+\S*$/,'').replace(/[\s,;:–-]+$/,'')+'…':nm,proj([o.lon,o.lat]),rad(o),COL.ink,fs)&&++n>=6)break}}
 const CITIES=[['Washington',-77.03,38.9],['Richmond',-77.44,37.54],['Petersburg',-77.4,37.23],['Nashville',-86.78,36.16],['Chattanooga',-85.31,35.05],['Atlanta',-84.39,33.75],['Vicksburg',-90.88,32.35],['New Orleans',-90.07,29.95],['Memphis',-90.05,35.15],['Charleston',-79.93,32.78],['Savannah',-81.09,32.08],['St. Louis',-90.2,38.63],['Little Rock',-92.29,34.75],['Mobile',-88.04,30.69],['Knoxville',-83.92,35.96],['Louisville',-85.76,38.25],['Harpers Ferry',-77.74,39.32],['Fredericksburg',-77.46,38.3],['Winchester',-78.16,39.19],['Baltimore',-76.61,39.29],['Corinth',-88.52,34.93],['Jackson',-90.18,32.3],['Raleigh',-78.64,35.78],['Wilmington',-77.94,34.23],['Kansas City',-94.58,39.1],['Santa Fe',-105.94,35.69]];
 function drawCities(){if(Math.min(VB[2],VB[3]*975/610)>620)return;const fs=Math.round(Math.max(11,Math.min(13,12*W/975)));ctx.globalAlpha=.85;
   for(const[n,lo,la]of CITIES){const p=proj([lo,la]);if(!p)continue;const x=X(p),y=Y(p);if(x<0||y<0||x>W||y>H)continue;ctx.fillStyle=COL.mute;ctx.fillRect(x-2.5,y-2.5,5,5);lab(n,p,3,COL.mute,fs)}ctx.globalAlpha=1}

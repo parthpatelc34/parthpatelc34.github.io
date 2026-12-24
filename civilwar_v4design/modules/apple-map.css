@@ -1,0 +1,191 @@
+/* apple-map.css (v4design): HIG-strict refinements for the map area. Loaded after apple.css; owned by one agent at a time. */
+
+/* ================= map: toolbar =================
+   Leading: the date (a fixed-width slot sized by maptime.js to the widest date, so nothing moves while the map
+   plays). Trailing: one group of date controls (calendar, back, play, forward) and the speed control. Every
+   control is --ctl-h tall. The filters scope the map, so on tablets and desktops they float on it (below). */
+@media (min-width:768px){
+  #v-map .dhead.mt-bar{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--sp-5);margin:0 0 var(--sp-3);padding:0;border-bottom:0}
+  #v-map .mt-bar .bigdate,body.on-map .dhead .bigdate{flex:0 0 var(--mt-date-w,16.5rem);width:var(--mt-date-w,16.5rem);min-width:0;overflow:visible;
+    font:700 var(--fs-2xl)/1.1 var(--ff-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #v-map .mt-bar .bigdate small,body.on-map .dhead .bigdate small{display:block;width:100%;max-width:none;margin-top:2px;
+    font:400 var(--fs-sm)/1.3 var(--ff-ui);letter-spacing:-.01em;color:var(--ink-2);font-variant-numeric:tabular-nums;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #v-map .dhead .ctl,#v-map .mt-bar .ctl{flex:1 1 auto!important;display:flex;flex-wrap:nowrap!important;align-items:center;justify-content:flex-end;gap:var(--sp-3)!important;min-width:0}
+}
+/* transport: calendar + back / play / forward as one group of separate round buttons */
+#v-map .mt-transport{display:inline-flex;align-items:center;gap:var(--sp-1)}
+#v-map .mt-transport>*{margin:0!important}
+#v-map .mt-transport .mt-calw{margin-right:var(--sp-2)!important}
+#v-map .mt-transport .btn,#v-map .mt-cal{height:var(--ctl-h);min-height:0;box-sizing:border-box}
+#v-map .mt-transport .btn-icon,#v-map .mt-cal{width:var(--ctl-h);padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%!important}
+#v-map .mt-cal .mt-ic{width:16px;height:16px}
+/* Play/Pause keep one width, so the label change never nudges the buttons after it */
+#v-map #play.mt-play{width:5.75rem;min-width:0;padding:0 var(--sp-3);gap:6px;font-weight:600;border-radius:var(--r-pill)!important}
+#v-map .mt-pl{display:inline-block;min-width:2.6em;text-align:left}
+/* speed: a content-width segmented control at control height */
+#v-map .mt-speed{display:inline-flex;align-items:stretch;height:var(--ctl-h);box-sizing:border-box;padding:2px;gap:0;width:max-content;flex:0 0 auto}
+#v-map .mt-speed>button{height:auto;min-height:0;min-width:2.25rem;padding:0 var(--sp-2)!important;font:500 var(--fs-s)/1 var(--ff-ui);font-variant-numeric:tabular-nums;letter-spacing:0}
+@media (max-width:767px){#v-map .mt-transport .btn,#v-map .mt-cal{height:var(--tap)}#v-map .mt-transport .btn-icon,#v-map .mt-cal{width:var(--tap)}}
+
+/* ================= map: floating cards =================
+   One inset (--sp-3) from the map's edge for every card, one control height, one material: the near-opaque
+   card fill with a hairline and a soft shadow (no backdrop blur over a canvas that redraws every frame). */
+#v-map #mapbox{--ov:var(--sp-3);--ov-bg:color-mix(in srgb,var(--paper-2) 94%,transparent);
+  /* a tight shadow that fits inside the inset, so the map's rounded clip never cuts it into a box */
+  --ov-sh:0 1px 2px light-dark(rgb(0 0 0/.08),rgb(0 0 0/.4)),0 3px 10px light-dark(rgb(0 0 0/.08),rgb(0 0 0/.45));--ov-ring:inset 0 0 0 1px light-dark(rgb(0 0 0/.06),rgb(255 255 255/.1))}
+/* filters: pop-up buttons, top trailing */
+#v-map .mt-filters.mt-mapf{position:absolute;top:var(--ov);right:var(--ov);left:auto;bottom:auto;width:max-content;z-index:5;display:flex;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:var(--sp-2);
+  max-width:calc(100% - 240px - 3 * var(--ov));margin:0;padding:0;background:none;border:0;box-shadow:none;transform:none;visibility:visible}
+#v-map .mt-mapf .mt-fhead{display:none}
+#v-map .mt-mapf select.mt-sel{field-sizing:content;flex:0 0 auto;min-width:0;max-width:20rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:var(--ctl-h);
+  background-color:var(--ov-bg);box-shadow:var(--ov-ring),var(--ov-sh);font-size:var(--fs-s)}
+#v-map .mt-mapf select.mt-sel:hover{background-color:var(--paper-2)}
+#v-map .mt-mapf select.mt-sel:focus-visible{box-shadow:var(--ov-ring),var(--ov-sh),0 0 0 3px color-mix(in srgb,var(--focus) 45%,transparent)}
+/* follow: the field at top leading, same height and material as the filters */
+#v-map .fw-panel{top:var(--ov);left:var(--ov)}
+#v-map .fw-panel:not(.fw-active) .fw-row .fw-in{height:var(--ctl-h);border:0;background-color:var(--ov-bg);box-shadow:var(--ov-ring),var(--ov-sh)}
+#v-map .fw-panel.fw-active{padding:var(--sp-2);border-radius:var(--r-lg);background:var(--ov-bg);border:0;box-shadow:var(--ov-ring),var(--ov-sh)}
+#v-map .fw-panel.fw-active .fw-in{height:var(--ctl-h);border:0;border-radius:var(--r-pill);background:var(--fill);padding:0 var(--sp-3)}
+#v-map .fw-legend{margin:0}
+#v-map .fw-legend li{gap:var(--sp-2);min-height:var(--ctl-h);padding:0 0 0 var(--sp-1)}
+#v-map .fw-legend a{font:600 var(--fs-s)/1.2 var(--ff-ui)}
+#v-map .fw-n{color:var(--ink-2)}
+#v-map .fw-panel .fw-ib{width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:var(--ink-2)}
+#v-map .fw-panel .fw-ib:hover{background:var(--fill);color:var(--ink)}
+#v-map .fw-ctl{gap:var(--sp-2);margin-top:var(--sp-2);padding-top:var(--sp-2);border-top:1px solid var(--rule);justify-content:space-between}
+#v-map .fw-ctl .fw-camw{gap:var(--sp-2);color:var(--ink);font:400 var(--fs-s) var(--ff-ui)}
+#v-map .fw-panel .fw-clr{height:28px;border:0;border-radius:var(--r-pill);background:var(--fill);color:var(--ink);padding:0 var(--sp-3)}
+#v-map .fw-panel .fw-clr:hover{background:light-dark(rgb(118 118 128/.2),rgb(118 118 128/.34))}
+/* the camera toggle is a switch, like the legend's */
+#v-map .fw-cam{appearance:none;-webkit-appearance:none;margin:0;flex:0 0 auto;width:32px;height:20px;border-radius:10px;background:light-dark(rgb(120 120 128/.2),rgb(120 120 128/.36));position:relative;cursor:pointer;transition:background-color var(--dur-2) var(--ease-out)}
+#v-map .fw-cam::before{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.2),0 1px 1px rgb(0 0 0/.06);transition:transform var(--dur-2) var(--ease-out)}
+#v-map .fw-cam:checked{background:var(--focus)}
+#v-map .fw-cam:checked::before{transform:translateX(12px)}
+#v-map .fw-cam:focus-visible{outline:3px solid color-mix(in srgb,var(--focus) 50%,transparent);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){#v-map .fw-cam,#v-map .fw-cam::before{transition:none}}
+/* the battle card the follow overlay raises: under the filters, same inset and material */
+@media (min-width:601px){
+  #v-map .fw-card{top:calc(var(--ov) + var(--ctl-h) + var(--sp-2));right:var(--ov);max-height:calc(100% - 2 * var(--ov) - var(--ctl-h) - var(--sp-2));border:0;border-radius:var(--r-lg);
+    background-color:var(--ov-bg);box-shadow:var(--ov-ring),var(--ov-sh);padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-5);background-position:var(--sp-2) var(--sp-3);background-size:4px calc(100% - 2 * var(--sp-3))}
+}
+#v-map .fw-card .fw-x{top:var(--sp-2);right:var(--sp-2);border-radius:50%}
+#v-map .fw-cd{color:var(--ink-2);font-weight:500}
+#v-map .fw-ct{font:600 var(--fs-m)/1.3 var(--ff-ui);letter-spacing:-.01em}
+#v-map .fw-cs,#v-map .fw-cm{color:var(--ink-2)}
+/* legend (owner-approved design): same inset; it stays below the Follow field and its list grows into the space */
+#v-map .mt-legend{left:var(--ov);bottom:var(--ov);display:flex;flex-direction:column;overflow:hidden;
+  max-height:calc(100% - 3 * var(--ov) - var(--ctl-h));background:var(--ov-bg);box-shadow:var(--ov-ring),var(--ov-sh)}
+#v-map .mt-legend .mt-lg-h{flex:0 0 auto}
+#v-map .mt-legend.open .mt-lg-b{flex:1 1 auto;min-height:0;max-height:none}
+#v-map .mt-lg-t{height:var(--ctl-h)}
+@media (max-width:767px){#v-map .mt-legend{max-height:calc(100% - 2 * var(--ov))}#v-map .mt-legend.open .mt-lg-b{max-height:min(40vh,200px)}}
+
+/* ================= map: date strips under the map ================= */
+#v-map #hist{margin-top:var(--sp-2);border:0}
+#v-map .mt-nav{margin:var(--sp-2) 0 0;padding:0;border-top:0}
+@media (max-width:767px){#v-map .mt-nav{padding-inline:12px}}
+#v-map .mt-presets{display:flex;flex-wrap:nowrap;align-items:center;gap:0 2px;margin:0 0 var(--sp-1);min-width:0}
+#v-map .mt-presets .mt-title{margin:0 var(--sp-2) 0 0;font:600 var(--fs-s)/1 var(--ff-ui);font-variant-caps:normal;letter-spacing:0;color:var(--ink-2);white-space:nowrap}
+#v-map .mt-presets .mt-pre{height:var(--ctl-h-s);padding:0 var(--sp-2);font:400 var(--fs-s)/1 var(--ff-ui);color:var(--ink);white-space:nowrap}
+#v-map .mt-presets .mt-pre:hover{background:var(--fill);box-shadow:none}
+#v-map .mt-metric{margin-left:auto;display:inline-flex;align-items:center;gap:var(--sp-2);font:400 var(--fs-s) var(--ff-ui);color:var(--ink-2);white-space:nowrap}
+#v-map .mt-metric select{height:var(--ctl-h-s);font-size:var(--fs-s)}
+#v-map #mt-strip{height:48px}
+#v-map .mt-tip{font-variant-numeric:tabular-nums}
+@media (max-width:1379px) and (min-width:768px){#v-map .mt-presets .mt-title{display:none}}
+@media (max-width:767px){#v-map .mt-presets{flex-wrap:wrap;row-gap:var(--sp-1)}#v-map .mt-presets .mt-pre{height:36px}#v-map .mt-metric{margin-left:0;flex-basis:100%;margin-top:var(--sp-1)}#v-map .mt-metric select{height:var(--tap)}
+  #v-map .mt-speed{height:var(--tap)}#v-map .mt-speed>button{min-width:var(--tap)}}
+
+/* ================= map: rail =================
+   >=1280 the page fits the window: the rail is exactly as tall as the map column and scrolls on its own. */
+@media (min-width:1280px){
+  #v-map .stage{align-items:stretch}
+  #v-map .warside{position:relative;top:auto;align-self:stretch;height:0;min-height:100%;max-height:none;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding-bottom:var(--sp-3);
+    -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - var(--sp-4)),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - var(--sp-4)),transparent)}
+  #v-map .warside .cw-slot[data-slot=side-top]{min-height:0}
+}
+body.on-map main{padding-bottom:var(--sp-4)}
+/* "This week" card: a title, a secondary date line, a summary, then two inset-separator lists */
+#v-map .warside .panel{border-top:0!important;padding:var(--sp-4) var(--sp-4) var(--sp-3)!important;margin-bottom:var(--sp-4);border-radius:var(--r-card)}
+#v-map .warside .mt-week h3{font:600 var(--fs-l)/1.2 var(--ff-display);letter-spacing:-.02em;margin:0 0 2px}
+#v-map .mt-week .mt-wk-h{margin:0 0 var(--sp-2);font:400 var(--fs-s)/1.3 var(--ff-ui);font-variant-caps:normal;letter-spacing:0;color:var(--ink-2);font-variant-numeric:tabular-nums}
+#v-map .mt-week p.fs-s{margin:0 0 var(--sp-3);font:400 var(--fs-sm)/1.45 var(--ff-text);color:var(--ink)}
+#v-map .mt-week ol,#v-map .mt-week ul{margin:0;padding:0}
+#v-map .mt-week li{position:relative;padding:var(--sp-2) 0;border-top:0;line-height:1.3}
+#v-map .mt-week li+li::before{content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid var(--rule)}
+#v-map .mt-top li+li::before{left:24px}
+#v-map .mt-top li{grid-template-columns:16px 1fr;column-gap:var(--sp-2)}
+#v-map .mt-week li a{font:400 var(--fs-sm)/1.3 var(--ff-ui);letter-spacing:-.005em}
+#v-map .mt-week li .mt-mute{margin-top:2px;font:400 var(--fs-xs)/1.35 var(--ff-ui);color:var(--ink-2);font-variant-numeric:tabular-nums}
+#v-map .mt-sub{margin:var(--sp-4) 0 var(--sp-1);font:600 var(--fs-s)/1.2 var(--ff-ui);font-variant-caps:normal;letter-spacing:0;color:var(--ink-2)}
+#v-map .mt-n{font-weight:400;color:var(--ink-2);font-variant-numeric:tabular-nums}
+#v-map .mt-more{height:var(--ctl-h-s);margin-top:var(--sp-1);font:500 var(--fs-s) var(--ff-ui)}
+#v-map .mt-more:hover{text-decoration:none;opacity:.8}
+/* the picked engagement card */
+#v-map #panel h2{font:600 var(--fs-l)/1.25 var(--ff-display);letter-spacing:-.02em}
+
+/* ================= timeline view =================
+   Rhythm uses the shared --rh-* tokens. The sticky year bar keeps the owner's fix in apple.css (opaque,
+   content-width); only its spacing is set here. Weeks are list rows: a fixed-width date column, the events,
+   and a trailing "Map" link, with separators inset to the content. */
+#v-timeline .tl-top{margin:0 0 var(--rh-title);align-items:flex-end;gap:var(--sp-3) var(--sp-5)}
+#v-timeline .tl-top .meta{margin:var(--sp-1) 0 0;font-size:var(--fs-m);font-weight:400;color:var(--ink-2);letter-spacing:var(--track-text)}
+#v-timeline .tl-key{gap:var(--sp-2) var(--sp-4);font:400 var(--fs-s)/1.2 var(--ff-ui);color:var(--ink-2)}
+#v-timeline .tl-hw{border-top:0;border-bottom:1px solid var(--rule);padding:0;margin:0 0 var(--rh-bar)}
+#v-timeline .tl-yt{top:var(--sp-1);font:500 var(--fs-xs)/1 var(--ff-ui);color:var(--ink-2);font-variant-numeric:tabular-nums lining-nums}
+#v-timeline .tl-tip{width:200px;font-variant-numeric:tabular-nums}
+#v-timeline .seg.tl-years{margin:0 0 var(--sp-2)}
+/* month headings: a section header, not a second page title */
+#v-timeline .tl-mh{margin:var(--rh-section) 0 0;padding:0 var(--sp-2) var(--sp-2);border-bottom:1px solid var(--rule);
+  font:600 var(--fs-l)/1.25 var(--ff-display);letter-spacing:var(--track-title);color:var(--ink)}
+#v-timeline .tl-list>.tl-mh:first-child{margin-top:var(--rh-note)}
+/* week rows */
+#v-timeline .tl-w{position:relative;grid-template-columns:11rem minmax(0,1fr) auto;gap:var(--sp-1) var(--sp-5);padding:var(--sp-3) var(--sp-2);border-bottom:0;border-radius:var(--r-sm)}
+#v-timeline .tl-w+.tl-w::before{content:"";position:absolute;top:0;left:var(--sp-2);right:var(--sp-2);border-top:1px solid var(--rule)}
+#v-timeline .tl-w.on{background:var(--accent-2)}
+#v-timeline .tl-w.on::before,#v-timeline .tl-w.on+.tl-w::before{display:none}
+#v-timeline .tl-wd{gap:var(--sp-1);padding-top:1px}
+#v-timeline .tl-wd b{font:600 var(--fs-m)/1.3 var(--ff-ui);letter-spacing:var(--track-ui);font-variant-numeric:tabular-nums lining-nums}
+#v-timeline .tl-wn{font:400 var(--fs-s)/1.3 var(--ff-ui);color:var(--ink-2);font-variant-numeric:tabular-nums}
+/* sparkline: one bar per week, its length the week's share of the year's busiest week, split by kind */
+#v-timeline .tl-spark{height:6px;width:calc(var(--tl-f,1) * 9rem);min-width:6px;max-width:9rem;margin-top:var(--sp-1);gap:2px;border-radius:3px;background:none}
+#v-timeline .tl-spark i{min-width:2px;border-radius:1px}
+#v-timeline .tl-spark i:first-child{border-radius:3px 1px 1px 3px}#v-timeline .tl-spark i:last-child{border-radius:1px 3px 3px 1px}#v-timeline .tl-spark i:only-child{border-radius:3px}
+/* events */
+#v-timeline .tl-ev{gap:var(--sp-1)}
+#v-timeline .tl-ev li{column-gap:var(--sp-2);row-gap:0;font:400 var(--fs-m)/1.35 var(--ff-text);letter-spacing:var(--track-text)}
+#v-timeline .tl-ev a{text-decoration:none}
+#v-timeline .tl-ev a:hover{text-decoration:underline}
+#v-timeline .tl-m{font:400 var(--fs-s)/1.35 var(--ff-ui);color:var(--ink-2)}
+#v-timeline .tl-more,#v-timeline .tl-rest{font:400 var(--fs-s)/1.35 var(--ff-ui);color:var(--ink-2)}
+#v-timeline .tl-morebtn{display:inline-flex;align-items:center;min-height:var(--ctl-h-xs);margin:0 0 0 calc(-1 * var(--sp-2));padding:0 var(--sp-2);border:0;border-radius:var(--r-pill);background:none;
+  color:var(--accent);font:500 var(--fs-s)/1 var(--ff-ui);font-variant-numeric:tabular-nums;cursor:pointer}
+#v-timeline .tl-morebtn:hover{background:var(--fill)}
+#v-timeline .tl-map{display:inline-flex;align-items:center;gap:2px;min-height:var(--ctl-h-xs);padding:0 var(--sp-1) 0 var(--sp-2);margin-top:-1px;border-radius:var(--r-pill);
+  font:400 var(--fs-s)/1.35 var(--ff-ui);color:var(--accent);text-decoration:none}
+#v-timeline .tl-map:hover{background:var(--fill)}
+#v-timeline .tl-chev{flex:0 0 auto}
+#v-timeline .tl-quiet{padding-block:var(--sp-2)}
+#v-timeline .tl-quiet .tl-wd b{color:var(--ink-2);font-weight:500}
+@media (max-width:767px){
+  #v-timeline .tl-w{grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2) var(--sp-3);padding-inline:0}
+  #v-timeline .tl-w+.tl-w::before{left:0;right:0}
+  #v-timeline .tl-mh{padding-inline:0}
+  #v-timeline .tl-map,#v-timeline .tl-morebtn{min-height:var(--tap)}
+  #v-timeline .tl-ev li{padding-block:var(--sp-1)}
+}
+
+/* icons inside the floating cards: undo the base rule that stretches every svg in the map box over the map */
+#v-map #mapbox .fw-panel svg,#v-map #mapbox .fw-card svg,#v-map #mapbox .mt-mapf svg{position:static;inset:auto;width:14px;height:14px;flex:0 0 auto;display:block}
+#v-map #mapbox .fw-card .fw-x svg{width:16px;height:16px}
+/* the Follow card opens over the legend, never under it */
+#v-map .fw-panel{z-index:6}
+#v-map .fw-panel.fw-active{max-height:calc(100% - 2 * var(--ov));width:280px}
+#v-map .fw-panel.fw-active .fw-legend li{padding-right:0}
+#v-map .fw-panel.fw-active .fw-row{margin-bottom:var(--sp-2)}
+#v-map .fw-panel.fw-active{padding:var(--sp-1) var(--sp-2)}
+#v-map .fw-panel.fw-active:hover,#v-map .fw-panel.fw-active:focus-within{padding:var(--sp-2)}
+#v-map #mapbox:has(.fw-panel.fw-active) .mt-legend{max-height:calc(100% - 3 * var(--ov) - var(--ctl-h) - 2 * var(--sp-1))}
+#v-map #mapbox>.cw-slot[data-slot=map-overlay]{z-index:5}
+#v-map .mt-mapf select#zoom,#v-map .mt-mapf select#chap{flex-shrink:0}#v-map .mt-mapf select#campsel{flex-shrink:1;min-width:6rem}

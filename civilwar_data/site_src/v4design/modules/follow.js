@@ -129,16 +129,47 @@
         }
         tf.addHit({ x, y, r: 7, html: () => `${U.esc(fmtDay(b.start, b.end))} — ${U.esc(b.name)}<br><small>${U.esc(f.name)}</small>`, onClick: () => cw.openDetail('event', b.ev) });
       }
-      // marker
-      if (mp) {
-        ctx.globalAlpha = 1; ctx.fillStyle = col; ctx.strokeStyle = tf.colors.bg; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.arc(mp[0], mp[1], 7, 0, 6.2832); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = tf.colors.bg; ctx.font = '700 9px -apple-system,system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(String(f.slot + 1), mp[0], mp[1] + 0.5);
-        tf.label(f.name, m, { r: 9, color: col, size: 12 });
-        tf.addHit({ x: mp[0], y: mp[1], r: 9, html: () => `<b>${U.esc(f.name)}</b><br>${U.esc(U.dateShort(T))} ${U.cite(f.src)}`, onClick: () => cw.openDetail('unit', f.id) });
-      }
     }
+  }
+  // Markers and their name labels go in a layer above everything else (engagements, battle and campaign
+  // labels, cities), so a battle circle never covers them. Each label takes the first free spot (right,
+  // left, above, below) that stays inside the map and clear of other labels and of the floating cards;
+  // long names are shortened with an ellipsis rather than clipped at either end.
+  const LFONT = '700 12px -apple-system,system-ui,sans-serif', LFS = 12;
+  function fitText(ctx, s, max) {
+    if (ctx.measureText(s).width <= max) return s;
+    let lo = 0, hi = s.length;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (ctx.measureText(s.slice(0, mid).trimEnd() + '…').width <= max) lo = mid; else hi = mid - 1; }
+    return s.slice(0, lo).trimEnd() + '…';
+  }
+  function placeLabel(ctx, tf, text, x, y, r, col, obst) {
+    ctx.font = LFONT; ctx.textBaseline = 'middle';
+    const s = fitText(ctx, text, Math.max(80, Math.min(260, tf.width * 0.45))), w = ctx.measureText(s).width, h = LFS * 0.62, g = 5;
+    const cands = [[x + r + g, y], [x - r - g - w, y], [x - w / 2, y - r - g - h], [x - w / 2, y + r + g + h]];
+    const boxOf = ([lx, ly]) => [lx - 2, ly - h - 1, lx + w + 2, ly + h + 1];
+    const inside = b => b[0] >= 2 && b[2] <= tf.width - 2 && b[1] >= 2 && b[3] <= tf.height - 2;
+    const hitO = b => obst.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
+    let pick = cands.find(c => { const b = boxOf(c); return inside(b) && !hitO(b) && !tf.collides(b); });
+    if (!pick) pick = cands.find(c => inside(boxOf(c))) || [Math.max(4, Math.min(tf.width - w - 4, x + r + g)), y];
+    tf.reserve(boxOf(pick));
+    ctx.textAlign = 'left'; ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = tf.colors.bg; ctx.globalAlpha = 1;
+    ctx.strokeText(s, pick[0], pick[1]); ctx.fillStyle = col; ctx.fillText(s, pick[0], pick[1]);
+  }
+  function drawTop(ctx, tf, st) {
+    if (!F.length) return;
+    const T = st.t, obst = CW.maptimeOverlays ? CW.maptimeOverlays() : [];
+    for (const f of F) {
+      if (idxAt(f, T) < 0) continue;
+      const col = color(tf, f.slot), m = posAt(f, T), mp = tf.project(m);
+      if (!mp) continue;
+      ctx.globalAlpha = 1; ctx.fillStyle = col; ctx.strokeStyle = tf.colors.bg; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(mp[0], mp[1], 7, 0, 6.2832); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = tf.colors.bg; ctx.font = '700 9px -apple-system,system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(f.slot + 1), mp[0], mp[1] + 0.5);
+      placeLabel(ctx, tf, f.name, mp[0], mp[1], 9, col, obst);
+      tf.addHit({ x: mp[0], y: mp[1], r: 9, html: () => `<b>${U.esc(f.name)}</b><br>${U.esc(U.dateShort(T))} ${U.cite(f.src)}`, onClick: () => cw.openDetail('unit', f.id) });
+    }
+    ctx.textAlign = 'start'; ctx.globalAlpha = 1;
   }
 
   // ---------- camera + captions (once per day) ----------
@@ -231,12 +262,14 @@
 
   // ---------- UI ----------
   function flash(msg) { const m = panel.querySelector('.fw-msg'); m.textContent = msg; m.hidden = false; clearTimeout(flash.t); flash.t = setTimeout(() => (m.hidden = true), 4000); }
+  const svg = d => `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICO = { start: svg('<path d="M4 3.5v9M12 3.5 6.5 8l5.5 4.5z"/>'), x: svg('<path d="m4.5 4.5 7 7M11.5 4.5l-7 7"/>') };
   function renderLegend() {
     legendEl.innerHTML = F.map(f => `<li style="--fw-c:${cssColor(f.slot)}"><span class="fw-sw">${f.slot + 1}</span>
       <a href="${cw.route.href('unit/' + f.id)}" data-unit="${U.esc(f.id)}">${U.esc(f.name)}</a>
       <span class="fw-n">${f.battles.length} battles</span>
-      <button class="fw-go" data-go="${U.esc(f.id)}" title="Jump to start of route">⏮</button>
-      <button class="fw-rm" data-rm="${U.esc(f.id)}" title="Stop following">✕</button></li>`).join('');
+      <button type="button" class="fw-go fw-ib" data-go="${U.esc(f.id)}" title="Jump to start of route" aria-label="Jump to the start of ${U.esc(f.name)}'s route">${ICO.start}</button>
+      <button type="button" class="fw-rm fw-ib" data-rm="${U.esc(f.id)}" title="Stop following" aria-label="Stop following ${U.esc(f.name)}">${ICO.x}</button></li>`).join('');
     panel.classList.toggle('fw-active', F.length > 0);
     panel.querySelector('.fw-ctl').hidden = !F.length;
     inp.placeholder = F.length >= MAX ? `Comparing ${MAX} (max)` : F.length ? 'Compare another regiment…' : 'Follow a regiment…';
@@ -256,10 +289,8 @@
       <div class="fw-msg" hidden></div>
       <ul class="fw-legend"></ul>
       <div class="fw-ctl" hidden>
-        <button class="fw-play" title="Play / pause">▶</button>
-        <span class="fw-sp">${[1, 3, 7, 14, 30].map(s => `<button data-sp="${s}" title="${s} days per second">${s}d/s</button>`).join('')}</span>
-        <label title="Camera follows the marker"><input type="checkbox" class="fw-cam" checked> camera</label>
-        <button class="fw-clr" title="Stop following all">Clear</button>
+        <label class="fw-camw" title="Keep the followed regiments in view while the map plays"><input type="checkbox" class="fw-cam" role="switch" checked> Follow with camera</label>
+        <button type="button" class="fw-clr" title="Stop following all">Clear</button>
       </div></div>`), { id: 'fw-panel' });
     card = cw.ui.add('map-overlay', el('<div class="fw-card" hidden></div>'), { id: 'fw-card' });
     legendEl = panel.querySelector('.fw-legend'); listEl = panel.querySelector('.fw-list'); inp = panel.querySelector('.fw-in');
@@ -274,7 +305,7 @@
     inp.addEventListener('blur', () => setTimeout(() => (listEl.hidden = true), 150));
     listEl.addEventListener('mousedown', e => { const li = e.target.closest('li[data-id]'); if (li) { e.preventDefault(); pick(li.dataset.id); } });
     panel.addEventListener('click', e => {
-      const t = e.target;
+      const t = e.target.closest('[data-rm],[data-go],[data-unit],.fw-clr') || e.target;
       if (t.dataset.rm) remove(t.dataset.rm);
       else if (t.dataset.go) { const f = F.find(f => f.id === t.dataset.go); if (f) { cw.map.setDate(U.t2iso(Math.floor(f.t[0]))); focusUnit(f); } }
       else if (t.dataset.unit) { e.preventDefault(); cw.openDetail('unit', t.dataset.unit); }
@@ -312,6 +343,7 @@
     cw = c; U = cw.util;
     build();
     cw.map.addLayer('follow', draw, { zIndex: 25 });
+    cw.map.addLayer('follow-top', drawTop, { zIndex: 60 });
     cw.map.onDateChange(onDate);
     cw.on('play', updSpeed);
     cw.on('detail', onDetail);

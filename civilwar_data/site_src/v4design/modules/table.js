@@ -58,8 +58,9 @@
       bar.innerHTML =
         (o.search ? `<label class="cwt-search"><span class="sr-only">Search</span><svg class="cwt-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 4 4" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" data-t="${esc(id)}" placeholder="${esc(o.search.placeholder || 'Search…')}" autocomplete="off" spellcheck="false"></label>` : '') +
         (fl.length ? `<button type="button" class="cwt-fbtn" aria-expanded="false">${ICON.filter}<span>Filters</span><b class="cwt-fn" hidden></b></button><div class="cwt-filters" role="group" aria-label="Filters">${fl.map(f => `<label class="cwt-chip" data-f="${esc(f.key)}"><span class="cwt-chip-l">${esc(f.label)}</span><select ${f.id ? `id="${esc(f.id)}"` : ''} data-f="${esc(f.key)}" aria-label="${esc(f.label)}"><option value="">${esc(f.all || 'All')}</option></select></label>`).join('')}</div>` : '') +
-        `<span class="cwt-count" aria-live="polite"></span>` +
-        (compact ? '' : `<span class="cwt-dens" role="group" aria-label="Row density"><button type="button" data-d="comfortable" title="Comfortable rows" aria-label="Comfortable rows">${ICON.comf}</button><button type="button" data-d="compact" title="Compact rows" aria-label="Compact rows">${ICON.comp}</button></span>`) +
+        /* count and density switch travel together: they stay on one line and wrap, if they must, as a group */
+        `<span class="cwt-end"><span class="cwt-count" aria-live="polite"></span>` +
+        (compact ? '' : `<span class="cwt-dens" role="group" aria-label="Row density"><button type="button" data-d="comfortable" title="Comfortable rows" aria-label="Comfortable rows">${ICON.comf}</button><button type="button" data-d="compact" title="Compact rows" aria-label="Compact rows">${ICON.comp}</button></span>`) + `</span>` +
         (o.url && !compact ? `<select class="cwt-sortsel" id="sort" hidden tabindex="-1" aria-hidden="true"><option value=""></option></select>` : '');
       root.appendChild(bar);
     }
@@ -197,12 +198,31 @@
 
     /* rendering */
     const mode = () => (compact ? 'compact' : mqMobile.matches ? 'mobile' : DENS);
-    const vis = () => cols.filter(c => !(c.priority >= 3 && mqNarrow.matches && !compact) && !c.hidden);
+    const vis = () => cols.filter(c => !(c.priority >= 3 && mqNarrow.matches && !compact) && !c.hidden && !drop.has(c.key));
+    /* keep the primary (name) column readable: when the other columns' content widths leave it less than
+       ~30% of the table, drop the lowest-priority columns (3, then 2, from the right) instead of crushing it */
+    let drop = new Set();
+    function fit() {
+      const before = [...drop].join();
+      drop = new Set();
+      const W = wrap.clientWidth;
+      if (compact || mode() === 'mobile' || !W) return before !== '';
+      if (!mins && st.rows.length) calcMins();
+      const want = c => { const m = (mins && mins.get(c.key)) || 0, w = parseFloat(c.width) || 0; return Math.max(m, /%$/.test(c.width || '') ? W * w / 100 : w); };
+      const cand = cols.filter(c => c !== primary && !c.hidden && !(c.priority >= 3 && mqNarrow.matches));
+      const need = Math.min(340, W * 0.3);
+      let tot = cand.reduce((a, c) => a + want(c), 0);
+      for (const p of [3, 2]) for (const c of cand.slice().reverse()) {
+        if (tot + need <= W) break;
+        if (c.priority === p) { drop.add(c.key); tot -= want(c); }
+      }
+      return [...drop].join() !== before;
+    }
     function head() {
       return `<thead><tr>${vis().map(c => {
         const s = st.sort.find(x => x.k === c.key), n = st.sort.length > 1 && s ? `<sup>${st.sort.indexOf(s) + 1}</sup>` : '';
         const as = s ? (s.d > 0 ? 'ascending' : 'descending') : 'none';
-        return `<th scope="col" class="cwt-${c.align}" ${c.sort ? `aria-sort="${as}"` : ''}>${c.sort ? `<button type="button" class="cwt-sort" data-k="${esc(c.key)}" title="${esc(c.title || 'Sort by ' + c.label)} (shift-click to add a second sort)"><span>${esc(c.label)}</span>${s ? (s.d > 0 ? ICON.up : ICON.down) : ICON.both}${n}</button>` : `<span>${esc(c.label)}</span>`}</th>`;
+        return `<th scope="col" class="cwt-${c.align}" ${c.sort ? `aria-sort="${as}"` : ''}>${c.sort ? `<button type="button" class="cwt-sort" data-k="${esc(c.key)}" title="${esc(c.title || 'Sort by ' + c.label)} (shift-click to add a second sort)"><span>${esc(c.label)}</span>${s ? (s.d > 0 ? ICON.up : ICON.down) : ICON.both}${n}</button>` : `<span${c.title ? ` title="${esc(c.title)}"` : ''}>${esc(c.label)}</span>`}</th>`;
       }).join('')}</tr></thead>`;
     }
     /* content-aware minimum widths: short enum values and date ranges never truncate; the primary column absorbs the rest */
@@ -238,15 +258,16 @@
     }
     function rowHtml(vi) {
       const r = st.rows[st.view[vi]], v = vis();
-      return `<tr data-vi="${vi}"${vi === st.active ? ' class="is-active"' : ''}>${v.map(c => `<td class="cwt-${c.align}${c === primary ? ' cwt-pri' : ''}">${c.render(r) ?? ''}</td>`).join('')}</tr>`;
+      return `<tr data-vi="${vi}"${vi === st.active ? ' class="is-active"' : ''}>${v.map(c => `<td class="cwt-${c.align}${c === primary ? ' cwt-pri' : ''}" data-k="${esc(c.key)}">${c.render(r) ?? ''}</td>`).join('')}</tr>`;
     }
     function liHtml(vi) {
       const r = st.rows[st.view[vi]];
-      const meta = cols.filter(c => c !== primary && c.priority <= 2 && !c.hidden).map(c => { const t = c.text ? c.text(r) : c.render(r); return t === '' || t == null ? '' : `<span class="cwt-m-${c.align}">${t}</span>`; }).filter(Boolean).join('<i>·</i>');
+      const meta = cols.filter(c => c !== primary && c.priority <= 2 && !c.hidden).map(c => { const t = c.text ? c.text(r) : c.render(r); return t === '' || t == null ? '' : `<span class="cwt-m-${c.align}" data-k="${esc(c.key)}">${t}</span>`; }).filter(Boolean).join('<i>·</i>');
       return `<tr data-vi="${vi}" class="cwt-li${vi === st.active ? ' is-active' : ''}"><td><div class="cwt-l1">${primary.render(r)}</div><div class="cwt-l2">${meta}</div></td></tr>`;
     }
     let table, tbody, thead;
     function shell() {
+      fit();
       const m = mode();
       st.mode = m;
       root.dataset.mode = m;
@@ -273,6 +294,8 @@
       if (!tbody) return;
       st.range = [-1, -1];
       if (!st.view.length) {
+        /* no rows: no pager or A–Z strip left over from the previous result */
+        if (paged) { pgEl.hidden = true; az.hidden = true; }
         tbody.innerHTML = `<tr class="cwt-empty"><td colspan="${st.mode === 'mobile' ? 1 : vis().length}"><p>${esc(st.rows.length ? o.empty : (o.emptyAll || 'No records.'))}</p>${st.rows.length && (st.q || activeFilters().length) ? '<button type="button" class="cwt-clear btn">Clear filters</button>' : ''}</td></tr>`;
         return;
       }
@@ -416,16 +439,20 @@
       else if (k === 'Enter' && st.active >= 0) { ev.preventDefault(); openRow(st.active); }
     });
     root.querySelectorAll('.cwt-dens button').forEach(b => b.addEventListener('click', () => setDensity(b.dataset.d)));
+    /* a cell clipped with an ellipsis shows its full text on hover */
+    wrap.addEventListener('mouseover', ev => { const td = ev.target.closest && ev.target.closest('td'); if (td && !td.title && td.scrollWidth > td.clientWidth + 1) td.title = td.textContent.trim(); });
 
     const api = {
       id, el: root,
       setRows(rows) { st.rows = rows || []; st.loading = false; keyCache.clear(); mins = null; compute(); paint(true); return api; },
+      /* hide or show a column (e.g. one with no values on the current page); takes effect on the next paint */
+      setHidden(key, on) { const c = cols.find(x => x.key === key); if (c && !!c.hidden !== !!on) { c.hidden = !!on; mins = null; } return api; },
       setLoading(on) { st.loading = !!on; paint(true); return api; },
       setFilterOptions(key, options) { setFilterOptions(key, options); return api; },
       setDescription(html) { desc.className = html ? 'cwt-desc meta' : ''; desc.innerHTML = html || ''; desc.title = desc.textContent; return api; },
       setSort(s) { setSort(parseSort(s)); return api; },
       refresh() { compute(); paint(true); return api; },
-      relayout() { if (mode() !== st.mode) paint(true); else windowRows(true); return api; },
+      relayout() { if (mode() !== st.mode || fit()) paint(true); else windowRows(true); return api; },
       get rows() { return st.rows; }, get view() { return st.view.map(i => st.rows[i]); },
       get state() { return { q: st.q, filters: Object.assign({}, st.fv), sort: sortStr(), density: mode(), count: st.view.length, total: st.rows.length, page: st.page, pages: pages(), pageSize: st.size }; },
       page(p) { goPage(p, { keep: true }); return api; },
@@ -465,9 +492,13 @@
     const P = p.pages, c = p.page, z = p.size, n = p.total;
     const a = z ? (c - 1) * z + 1 : 1, b = z ? Math.min(n, c * z) : n;
     const nums = [];
-    const win = new Set([1, P, c - 2, c - 1, c, c + 1, c + 2]);
-    if (c <= 4) [2, 3, 4, 5].forEach(x => win.add(x));
-    if (c >= P - 3) [P - 4, P - 3, P - 2, P - 1].forEach(x => win.add(x));
+    /* always the same number of slots (9 once there are more than 9 pages: first, gap, five pages, gap, last),
+       so paging never changes the control's width and Prev/Next stay put */
+    const win = new Set([1, P]);
+    if (P <= 9) for (let x = 2; x < P; x++) win.add(x);
+    else if (c <= 5) for (let x = 2; x <= 7; x++) win.add(x);
+    else if (c >= P - 4) for (let x = P - 6; x < P; x++) win.add(x);
+    else for (let x = c - 2; x <= c + 2; x++) win.add(x);
     let last = 0;
     [...win].filter(x => x >= 1 && x <= P).sort((x, y) => x - y).forEach(x => { if (x - last > 1) nums.push('<span class="cwt-pg-gap" aria-hidden="true">…</span>'); nums.push(`<button type="button" class="cwt-pg-n" data-p="${x}"${x === c ? ' aria-current="page"' : ''} aria-label="Page ${x}">${nf(x)}</button>`); last = x; });
     const B = (pg, lab, txt, dis) => `<button type="button" class="cwt-pg-b" data-p="${pg}" aria-label="${lab}" title="${lab}"${dis ? ' disabled' : ''}>${txt}</button>`;

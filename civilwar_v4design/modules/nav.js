@@ -1,4 +1,4 @@
-/* nav.js: grouped top bar (Explore, Fighting, Armies, Navy, Insights, About), sub-tab row,
+/* nav.js: grouped top bar (Explore, Fighting, Armies, Order of battle, Navy, Browse, Insights, About), sub-tab row,
    mobile menu sheet, "g then letter" shortcuts and per-route document titles.
    The flat #tabs buttons stay in the DOM (router and modules rely on them) but are hidden;
    this module drives them through CW.showTab. */
@@ -8,7 +8,8 @@
   const GROUPS = [
     { id: 'explore', label: 'Explore', items: [{ v: 'map', label: 'Map', k: 'm' }, { v: 'timeline', label: 'Timeline', k: 't' }] },
     { id: 'fighting', label: 'Fighting', items: [{ v: 'events', label: 'Battles', k: 'b' }, { v: 'camps', label: 'Campaigns', k: 'c' }, { v: 'ops', label: 'Raids & expeditions', k: 'x' }, { v: 'moves', label: 'Movements', k: 'v' }] },
-    { id: 'armies', label: 'Armies', items: [{ v: 'units', label: 'Regiments', k: 'r' }, { v: 'oob', label: 'Order of battle', k: 'o' }, { v: 'cmds', label: 'Commands', k: 'd' }, { v: 'people', label: 'Commanders', k: 'p' }] },
+    { id: 'armies', label: 'Armies', items: [{ v: 'units', label: 'Regiments', k: 'r' }, { v: 'cmds', label: 'Commands', k: 'd' }, { v: 'people', label: 'Commanders', k: 'p' }] },
+    { id: 'oob', label: 'Order of battle', items: [{ v: 'oob', label: 'Order of battle', k: 'o' }] },
     { id: 'navy', label: 'Navy', items: [{ v: 'navy', label: 'Navy', k: 'n' }] },
     { id: 'browse', label: 'Browse', items: [{ v: 'browse', label: 'Browse all data', k: 'l' }] },
     { id: 'insights', label: 'Insights', items: [{ v: 'stats', label: 'Statistics', k: 's' }] },
@@ -48,8 +49,12 @@
   /* ---------- mobile menu sheet ---------- */
   const renderMenu = () => {
     menu.innerHTML = `<div class="cw-menu-in" role="dialog" aria-modal="true" aria-label="Sections">
+      <div class="cw-menu-hd"><span class="cw-menu-t" aria-hidden="true">Sections</span><button type="button" class="cw-menu-x" aria-label="Close menu">${window.CWIcon ? CWIcon('close') : '×'}</button></div>
       <a class="cw-menu-home" href="#home" data-v="home">Home</a>
-      ${GROUPS.map(g => `<div class="cw-menu-g"><div class="cw-menu-h">${esc(g.label)}</div>${g.items.filter(it => exists(it.v)).map(it => `<a href="#${it.v}" data-v="${it.v}">${esc(it.label)}</a>`).join('')}</div>`).join('')}
+      ${GROUPS.map(g => { const its = g.items.filter(it => exists(it.v)); if (!its.length) return '';
+        /* a one-item group (Order of battle, Navy, Browse…) needs no heading that repeats its only row */
+        const one = its.length === 1 && g.items.length === 1;
+        return `<div class="cw-menu-g${one ? ' cw-menu-one' : ''}">${one ? '' : `<div class="cw-menu-h">${esc(g.label)}</div>`}${its.map(it => `<a href="#${it.v}" data-v="${it.v}">${esc(one ? g.label : it.label)}</a>`).join('')}</div>`; }).join('')}
     </div>`;
     sync();
   };
@@ -69,7 +74,7 @@
   }
   burger.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
   menu.addEventListener('click', e => {
-    if (e.target === menu) { closeMenu(); return; }
+    if (e.target === menu || e.target.closest('.cw-menu-x')) { closeMenu(); return; }
     const a = e.target.closest('a[data-v]'); if (!a) return; e.preventDefault(); go(a.dataset.v);
   });
   menu.addEventListener('keydown', e => {
@@ -78,7 +83,7 @@
       const list = [...menu.querySelectorAll('a')], i = list.indexOf(document.activeElement);
       e.preventDefault(); list[(i + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length].focus();
     }
-    if (e.key === 'Tab') { const list = [...menu.querySelectorAll('a')]; if (!list.length) return;
+    if (e.key === 'Tab') { const list = [...menu.querySelectorAll('a,button')]; if (!list.length) return;
       if (e.shiftKey && document.activeElement === list[0]) { e.preventDefault(); list[list.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === list[list.length - 1]) { e.preventDefault(); list[0].focus(); } }
   });

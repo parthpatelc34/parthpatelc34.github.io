@@ -39,18 +39,30 @@
     return `<div class="tl-hw"><svg class="tl-h" viewBox="0 0 1000 ${H}" preserveAspectRatio="none" role="img" aria-label="Engagements per week, 1861 to 1865">${yrs}${bars}<rect class="tl-sel" x="0" y="0" width="${bw.toFixed(2)}" height="${H}" visibility="hidden"/></svg>${ylab}<div class="tl-tip" hidden></div></div>`;
   }
 
+  const CHEV = '<svg class="tl-chev" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
+  const evItem = (ev, i) => { const e = ev[i], l = (CW.util.unionLoss && CW.util.unionLoss(e)) || 0;
+    return `<li><a href="#event/${encodeURIComponent(e[0])}?tab=timeline">${esc(e[1])}</a><span class="tl-m">${esc(CW.util.fmt(e[3]).replace(/, \d{4}$/, ''))}${e[5] ? ' · ' + esc(e[5]) : ''}${l ? ' · ' + nf(l) + ' lost' : ''}</span></li>`; };
+  const ranked = b => { const ev = CW.data.events(); return b.ev.slice().sort((a, c) => score(ev[c]) - score(ev[a])); };
+  // the rest of a week, shown in place: the listed events first, then a count of the minor skirmishes not listed
+  function expand(w) {
+    const b = weeks.find(x => x.w === w), row = el.querySelector('#tl-w' + w); if (!b || !row) return;
+    const ev = CW.data.events(), all = ranked(b), tot = b.n[0] + b.n[1] + b.n[2], rest = tot - all.length;
+    const ul = row.querySelector('.tl-ev');
+    ul.innerHTML = all.map(i => evItem(ev, i)).join('') + (rest > 0 ? `<li class="tl-rest">Plus ${nf(rest)} minor ${rest === 1 ? 'skirmish' : 'skirmishes'}</li>` : '');
+    const first = ul.querySelectorAll('li a')[5]; if (first) first.focus({ preventScroll: true });
+  }
   function list() {
     const rows = weeks.filter(b => wDate(b.w).getUTCFullYear() === year);
     const ev = CW.data.events(); let lastM = -1;
+    const ymax = Math.max(1, ...rows.map(b => b.n[0] + b.n[1] + b.n[2]));
     return rows.map(b => {
       const d = wDate(b.w), m = d.getUTCMonth(), tot = b.n[0] + b.n[1] + b.n[2];
       const head = m !== lastM ? `<h3 class="tl-mh">${d.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</h3>` : ''; lastM = m;
-      const top = b.ev.slice().sort((a, c) => score(ev[c]) - score(ev[a])).slice(0, 5);
+      const top = ranked(b).slice(0, 5);
       return `${head}<div class="tl-w${tot ? '' : ' tl-quiet'}" id="tl-w${b.w}" data-w="${b.w}">
-        <div class="tl-wd"><b>${esc(wLabel(b.w))}</b><span class="tl-wn">${tot ? `${nf(tot)} ${tot === 1 ? 'event' : 'events'}` : 'Quiet'}</span><span class="tl-spark" aria-hidden="true">${[0, 1, 2].map(g => b.n[g] ? `<i class="tl-g${g}" style="flex-grow:${b.n[g]}"></i>` : '').join('')}</span></div>
-        <ul class="tl-ev">${top.map(i => { const e = ev[i], l = (CW.util.unionLoss && CW.util.unionLoss(e)) || 0;
-          return `<li><a href="#event/${encodeURIComponent(e[0])}?tab=timeline">${esc(e[1])}</a><span class="tl-m">${esc(CW.util.fmt(e[3]).replace(/, \d{4}$/, ''))}${e[5] ? ' · ' + esc(e[5]) : ''}${l ? ' · ' + nf(l) + ' lost' : ''}</span></li>`; }).join('')}${b.ev.length > 5 ? `<li class="tl-more">and ${nf(tot - top.length)} more</li>` : ''}</ul>
-        ${tot ? `<a class="tl-map" href="${CW.route.href('map', { date: iso(d) })}" title="Open the map at this week">Map →</a>` : ''}
+        <div class="tl-wd"><b>${esc(wLabel(b.w))}</b><span class="tl-wn">${tot ? `${nf(tot)} ${tot === 1 ? 'event' : 'events'}` : 'Quiet'}</span><span class="tl-spark" aria-hidden="true" style="--tl-f:${(tot / ymax).toFixed(3)}">${[0, 1, 2].map(g => b.n[g] ? `<i class="tl-g${g}" style="flex-grow:${b.n[g]}"></i>` : '').join('')}</span></div>
+        <ul class="tl-ev">${top.map(i => evItem(ev, i)).join('')}${b.ev.length > 5 ? `<li class="tl-more"><button type="button" class="tl-morebtn" data-more="${b.w}" aria-label="Show ${nf(tot - top.length)} more events in the week of ${esc(wLabel(b.w))}">Show ${nf(tot - top.length)} more</button></li>` : ''}</ul>
+        ${tot ? `<a class="tl-map" href="${CW.route.href('map', { date: iso(d) })}" title="Open the map at this week">Map${CHEV}</a>` : ''}
       </div>`;
     }).join('');
   }
@@ -71,6 +83,7 @@
       const x = e.clientX - r.left; tip.style.transform = `translateX(${Math.round(Math.min(Math.max(x - 90, 0), r.width - 190))}px)`; });
     svg.addEventListener('pointerleave', () => { tip.hidden = true; sel.setAttribute('visibility', 'hidden'); });
     svg.addEventListener('click', e => { const { b } = at(e); jump(b.w); });
+    el.querySelector('.tl-list').addEventListener('click', e => { const b = e.target.closest('[data-more]'); if (b) expand(+b.dataset.more); });
     el.querySelector('.tl-years').addEventListener('click', e => { const b = e.target.closest('button[data-y]'); if (!b) return; setYear(+b.dataset.y); el.querySelector('.tl-list').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   }
   function setYear(Y) { if (Y === year) return; year = Y; el.querySelectorAll('.tl-years button').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.y === Y))); paintList(); try { CW.route.set({ year: Y }); } catch (e) {} }

@@ -26,7 +26,7 @@
 --union:var(--accent);--union-2:light-dark(#e8f1fb,#0f2236);--confed-2:light-dark(#f4eee7,#2a2118);
 --bg:var(--paper);--card:var(--paper-2);--line:var(--rule);--mute:var(--ink-2);--lnk:var(--accent);
 --blue:var(--accent);--blue2:var(--accent-2);--land:light-dark(#f2f2f4,#1c1c1e);--red:var(--blood);
---u:var(--accent);--c:var(--confed);--sk:var(--ochre);--ex:var(--slate);--inc:var(--ink-3);--neu:var(--ink-2);
+--u:var(--accent);--c:var(--confed);--sk:var(--ochre);--ex:var(--slate);--inc:light-dark(#8e8e93,#636366);--neu:var(--ink-2);
 --cat1:var(--blood);--cat2:var(--accent);--cat3:var(--verdigris);--cat4:var(--ochre);--cat5:var(--plum);--cat6:var(--olive);--cat7:var(--slate);--cat8:var(--sienna);
 --hdr-bg:var(--paper);--hdr-ink:var(--ink);--tip-bg:light-dark(rgb(29 29 31/.92),rgb(58 58 60/.92));--tip-ink:#f5f5f7;
 --sec-land:light-dark(#e9e6e1,#262320);--pill-u:var(--union-2);--pill-c:var(--confed-2);--side-u:var(--union-2);--side-c:var(--confed-2);
@@ -34,25 +34,47 @@
 --focus:light-dark(#0071e3,#2997ff);--overlay:light-dark(rgb(0 0 0/.32),rgb(0 0 0/.6));--paper-glass:light-dark(rgb(251 251 253/.72),rgb(22 22 23/.72));--tap:44px;
 --glass:light-dark(rgb(255 255 255/.72),rgb(29 29 31/.72));--blur:saturate(180%) blur(20px);
 --btn-bg:light-dark(#0071e3,#0071e3);--btn-bg-h:light-dark(#0077ed,#0077ed);--btn-ink:#fff;--fill:light-dark(rgb(118 118 128/.12),rgb(118 118 128/.24));
+/* HIG fills (system fill ladder): --fill is tertiary; quaternary for quiet hovers, secondary for pressed/hovered controls */
+--fill-4:light-dark(rgb(116 116 128/.08),rgb(118 118 128/.18));--fill-2:light-dark(rgb(120 120 128/.16),rgb(120 120 128/.32));--fill-1:light-dark(rgb(120 120 128/.2),rgb(120 120 128/.36));
+--separator:light-dark(rgb(60 60 67/.18),rgb(84 84 88/.6));
+/* raised thumb (segmented controls, switches) */
+--thumb:light-dark(#ffffff,#636366);--thumb-sh:0 3px 8px rgb(0 0 0/.12),0 3px 1px rgb(0 0 0/.04),0 0 0 .5px rgb(0 0 0/.04);
+--tint:var(--accent);--tint-2:light-dark(rgb(0 113 227/.12),rgb(41 151 255/.2));--on-tint:#fff;
+/* menus and popovers: regular material over content */
+--mat-thin:light-dark(rgb(255 255 255/.6),rgb(44 44 46/.6));--mat-regular:light-dark(rgb(250 250 252/.82),rgb(40 40 42/.82));--mat-thick:light-dark(rgb(250 250 252/.94),rgb(36 36 38/.94));
+--blur-menu:saturate(180%) blur(30px);
+--sh-menu:0 0 0 .5px light-dark(rgb(0 0 0/.12),rgb(255 255 255/.12)),0 10px 32px light-dark(rgb(0 0 0/.16),rgb(0 0 0/.5)),0 2px 6px light-dark(rgb(0 0 0/.06),rgb(0 0 0/.3));
+--menu-hl:var(--focus);--menu-hl-ink:#fff;
+/* keyboard focus ring: thin, accent-coloured, hugging the control */
+--focus-w:2px;--focus-off:2px;--focus-c:color-mix(in srgb,var(--focus) 80%,transparent);--focus-ring:0 0 0 var(--focus-w) var(--focus-c);
 /* ===== type: system font stack only ===== */
 --ff-sys:-apple-system,BlinkMacSystemFont,system-ui,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
 --ff-display:-apple-system,BlinkMacSystemFont,system-ui,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;--ff-text:var(--ff-sys);
 --ff-ui:var(--ff-sys);--ff-mono:ui-monospace,"SF Mono",Menlo,monospace;--ff-mono-cite:var(--ff-mono);
---fs-xs:.75rem;--fs-s:.8125rem;--fs-sm:.875rem;--fs-m:.9375rem;--fs-base:1.0625rem;--fs-l:1.1875rem;--fs-xl:1.5rem;--fs-2xl:1.75rem;--fs-3xl:2.5rem;
---fs-h1:clamp(2rem,4vw,3rem);--fs-hero:clamp(2.5rem,6vw,4.5rem);--lh-prose:1.47;--lh-ui:1.3;--lh-display:1.07;
---fw-ui:400;--fw-ui-b:600;--smallcaps-ls:0;--track-display:-.022em;--track-text:-.01em;
-/* ===== space, radius, elevation ===== */
---sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
+/* HIG text styles (iOS Dynamic Type "Large"): caption2 11, caption1 12, footnote 13, subhead 15, callout 16, body 17, title3 20, title2 22, title1 28, large title 34.
+   --fs-sm (14) is the control/table text size between footnote and subhead. */
+--fs-2xs:.6875rem;--fs-xs:.75rem;--fs-s:.8125rem;--fs-sm:.875rem;--fs-m:.9375rem;--fs-callout:1rem;--fs-base:1.0625rem;--fs-l:1.25rem;--fs-xl:1.375rem;--fs-2xl:1.75rem;--fs-3xl:2.125rem;
+--fs-h1:clamp(1.75rem,3.2vw,2.5rem);--fs-hero:clamp(2.5rem,6vw,4.5rem);--lh-prose:1.47;--lh-ui:1.3;--lh-display:1.1;--lh-title:1.2;
+--fw-ui:400;--fw-ui-m:500;--fw-ui-b:600;--fw-title:700;--smallcaps-ls:0;
+/* tracking: SF-style optical tracking, tighter as size grows */
+--track-display:-.022em;--track-title:-.018em;--track-text:-.01em;--track-ui:-.006em;
+/* ===== space (4pt grid), radius, elevation ===== */
+--sp-0:2px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
+/* vertical rhythm for a page: title -> toolbar -> note -> content */
+--rh-title:var(--sp-4);--rh-bar:var(--sp-3);--rh-note:var(--sp-4);--rh-section:var(--sp-6);--rh-page-top:var(--sp-5);
 --r-xs:4px;--r-sm:8px;--r-md:10px;--r-lg:14px;--r-pill:980px;--r-sheet:18px;--r-card:18px;
+--r-menu:12px;--r-menu-item:7px;--r-popover:14px;--menu-pad:5px;
 --shadow-1:0 2px 8px light-dark(rgb(0 0 0/.06),rgb(0 0 0/.5)),0 8px 28px light-dark(rgb(0 0 0/.06),rgb(0 0 0/.4));
 --sh-1:var(--shadow-1);--sh-2:var(--shadow-1);--sh-3:0 4px 14px light-dark(rgb(0 0 0/.08),rgb(0 0 0/.55)),0 24px 60px light-dark(rgb(0 0 0/.14),rgb(0 0 0/.6));
 --float-border:1px solid light-dark(rgb(0 0 0/.06),rgb(255 255 255/.1));--rule-double:1px solid var(--rule);
 /* ===== motion ===== */
---dur-1:150ms;--dur-2:240ms;--dur-3:320ms;--dur-4:500ms;--ease-out:cubic-bezier(.25,.1,.25,1);--ease-in:cubic-bezier(.42,0,1,1);
-/* ===== controls and layout ===== */
---ctl-h:34px;--ctl-h-s:30px;--ctl-h-xs:24px;--ctl-r:var(--r-pill);--ctl-pad:0 14px;--ctl-bg:var(--fill);--ctl-fs:var(--fs-sm);
+--dur-1:150ms;--dur-2:240ms;--dur-3:320ms;--dur-4:500ms;--ease-out:cubic-bezier(.25,.1,.25,1);--ease-in:cubic-bezier(.42,0,1,1);--ease-spring:cubic-bezier(.32,.72,0,1);
+/* ===== controls and layout: one control height per size (regular 32, small 28, mini 24; 44 on touch) ===== */
+--ctl-h:32px;--ctl-h-s:28px;--ctl-h-xs:24px;--ctl-gap:var(--sp-2);--ctl-r:var(--r-pill);--ctl-pad:0 14px;--ctl-bg:var(--fill);--ctl-fs:var(--fs-sm);
 --hdr-h:52px;--tabs-h:46px;--sticky-top:var(--tabs-h);--map-chrome:250px;
---chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%2386868b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");}
+--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 6.25l3-3 3 3M5 9.75l3 3 3-3' fill='none' stroke='%2386868b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+/* menu checkmark (mask image; painted in currentColor) */
+--check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");}
 /* theme scaffold: every color above is light-dark(light,dark), resolved by color-scheme. <html data-theme="light|dark"> forces one; no attribute follows the OS. Override variables per theme in :root[data-theme=dark]{...} */
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -72,7 +94,7 @@ code,kbd,samp,pre{font-family:var(--ff-mono);font-size:.9em}kbd{display:inline-b
 p{text-wrap:pretty}
 a{color:var(--accent);text-decoration:none;cursor:pointer;text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration:underline}
 ::selection{background:var(--accent-2);color:var(--ink)}
-:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--r-xs)}
+:focus-visible{outline:var(--focus-w) solid var(--focus-c);outline-offset:var(--focus-off)}
 hr{border:0;border-top:var(--rule-double);margin:var(--sp-5) 0}
 small-caps,.sc{font-variant-caps:all-small-caps;letter-spacing:var(--smallcaps-ls)}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:var(--r-pill);border:2px solid var(--paper)}::-webkit-scrollbar-track{background:transparent}
@@ -90,7 +112,7 @@ body.on-map header p{display:none}
 .tabs button{flex:0 0 auto;border:0;background:none;color:var(--ink-2);padding:12px 10px;font-weight:500;font-size:var(--fs-sm);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color var(--dur-1) var(--ease-out),border-color var(--dur-2) var(--ease-out)}
 .tabs button:hover{color:var(--ink)}
 .tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-main{padding:16px 20px 40px;max-width:1500px;margin:0 auto}
+main{padding:var(--rh-page-top) 20px var(--sp-7);max-width:1500px;margin:0 auto}
 .view{display:none}.view.on{display:block}
 #map{width:100%;height:auto;display:block;background:var(--bg)}
 .state{fill:var(--land);stroke:var(--line);stroke-width:.6}
@@ -136,13 +158,13 @@ td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-v
 tr:hover td{background:var(--hover)}
 .tbl-compact td:first-child{white-space:nowrap}
 td.n,th.n,td.num,th.num{text-align:right;font-variant-numeric:tabular-nums lining-nums;font-family:var(--ff-ui)}td.dt{white-space:nowrap;font-family:var(--ff-ui);font-variant-numeric:tabular-nums}
-.tblbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
-.count{font:500 var(--fs-sm) var(--ff-ui);color:var(--mute)}
+.tblbar{display:flex;flex-wrap:wrap;gap:var(--ctl-gap);align-items:center;margin:0 0 var(--rh-bar)}
+.count{font:500 var(--fs-sm) var(--ff-ui);color:var(--mute);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:1000px){.two{grid-template-columns:1fr}}
 .oob div{padding:3px 0;font-size:var(--fs-m);border-bottom:1px dotted var(--line)}
 .oob .ech{font:500 var(--fs-s) var(--ff-ui);font-variant-caps:all-small-caps;letter-spacing:var(--smallcaps-ls);color:var(--mute);margin-left:6px}
 .note,.dt-sub,.dt-note,.st-note,.st-sub,.mt-mute{font:var(--fs-sm)/1.45 var(--ff-text);color:var(--mute)}.view>.note{max-width:900px}
-.dl a{display:inline-block;margin:4px 10px 4px 0}
+.dl>p:first-child{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-4) 0}.dl .note a{white-space:nowrap}
 #drawer{position:fixed;inset:0 0 0 auto;width:min(460px,100%);background:var(--paper);border-left:var(--float-border);box-shadow:var(--sh-3);transform:translateX(105%);visibility:hidden;transition:transform var(--dur-2) var(--ease-in),visibility 0s linear var(--dur-2);will-change:transform;contain:layout;z-index:20;overflow:auto;padding:18px}
 #drawer.on{transform:none;visibility:visible;transition:transform var(--dur-3) var(--ease-out),visibility 0s}
 #dbody{transition:opacity var(--dur-1) var(--ease-out)}#dbody.swap{opacity:0}
@@ -191,7 +213,7 @@ body.on-map header{padding:8px 24px;display:flex;align-items:baseline;gap:16px}
 body.on-map header>*{margin-inline:0}
 body.on-map header .kick,body.on-map #stats{display:none}
 body.on-map header h1{font-size:var(--fs-2xl);margin:0;max-width:none}
-body.on-map main{max-width:1800px}
+body.on-map main{max-width:1800px;padding-top:var(--sp-4)}
 @media (min-width:761px){
 body.on-map .dhead{flex-wrap:nowrap;align-items:center}
 body.on-map .dhead .bigdate{flex:0 0 auto;font-size:var(--fs-2xl)}
@@ -293,6 +315,7 @@ function ins(){if(!document.getElementById('cw-icons'))document.body.insertAdjac
   <h2>The data</h2>
   <p class="note">Everything on this page comes from Frederick H. Dyer, <i>A Compendium of the War of the Rebellion</i> (Des Moines, 1908): Part I (statistics, the organization of every army, corps, division and brigade, and an index of every regiment's assignments), Part II (a chronological record of more than ten thousand engagements by state, with the troops engaged and losses) and Part III (a history of every Union regiment, battery and company). Download the tables and use them freely.</p>
   <div class="dl" id="dl"></div>
+  <p class="note">Extraction, map and data by Parth Patel. Earlier versions of this site: <a href="../civilwar_v2/">v2</a> · <a href="../civilwar/">v1</a>.</p>
   <h3>How it was made</h3>
   <ul class="note">
     <li>The text of the three PDFs (4,945 pages) was split into 138 chunks at regiment and section boundaries. Two AI agents read each chunk independently and extracted every unit, assignment, service entry, engagement, command, commander, place, movement, ship and loss figure; a third compared the two against the text, settled each disagreement (logged in <code>conflicts.csv</code>) and made a further pass for anything both missed.</li>
@@ -309,7 +332,6 @@ function ins(){if(!document.getElementById('cw-icons'))document.body.insertAdjac
 </main>
 <div id="drawer"><button class="btn x" onclick="closeDrawer()" aria-label="Close"><svg class="dt-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><div class="cw-slot" data-slot="drawer-top"></div><div id="dbody"></div></div>
 <div id="tip"></div>
-<footer><div class="cw-slot" data-slot="footer"></div>Source: Frederick H. Dyer, <i>A Compendium of the War of the Rebellion</i> (1908). Extraction, map and data by Parth Patel. Also: <a href="../civilwar_data/official_records_s1v1/">Official Records, Vol. I dataset</a> · earlier versions <a href="../civilwar_v2/">v2</a> · <a href="../civilwar/">v1</a>.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="app.js"></script>

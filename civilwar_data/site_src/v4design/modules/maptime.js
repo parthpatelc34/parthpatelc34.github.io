@@ -33,10 +33,23 @@
     const textW = (s, tier) => { const k = tier + s; let w = widths.get(k); if (w == null) { mctx.font = FONT[tier]; w = mctx.measureText(s).width; widths.set(k, w); } return w; };
     let cache = { key: '', items: [] };
 
+    // floating cards over the map (follow pill/card, filters, legend): labels keep clear of them
+    const overlayBoxes = () => {
+      const cv0 = document.getElementById('cv'); if (!cv0) return [];
+      const c = cv0.getBoundingClientRect(), out = [];
+      for (const el of document.querySelectorAll('#mapbox .fw-panel, #mapbox .fw-card:not([hidden]), #mapbox .mt-mapf, #mapbox .mt-legend')) {
+        if (!el.offsetParent) continue;
+        const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+        out.push([r.left - c.left - 6, r.top - c.top - 6, r.right - c.left + 6, r.bottom - c.top + 6]);
+      }
+      return out;
+    };
+    CW.maptimeOverlays = overlayBoxes;
     function layout(tf, tierMax, bucket) {
-      const key = tf.k.toFixed(4) + ',' + tf.x0.toFixed(2) + ',' + tf.y0.toFixed(2) + ',' + tf.width + ',' + tierMax + ',' + bucket + ',' + LBL.length;
+      const ob = overlayBoxes();
+      const key = tf.k.toFixed(4) + ',' + tf.x0.toFixed(2) + ',' + tf.y0.toFixed(2) + ',' + tf.width + ',' + tierMax + ',' + bucket + ',' + LBL.length + ',' + ob.map(b => b.map(Math.round).join(':')).join(';');
       if (cache.key === key) return cache.items;
-      const lim = (bucket + 1) * 7, boxes = [], items = [];
+      const lim = (bucket + 1) * 7, boxes = ob.slice(), items = [];
       const hitB = b => { for (const q of boxes) if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) return true; return false; };
       for (const o of LBL) {
         if (o.tier > tierMax || o.t0 > lim) continue;
@@ -97,7 +110,7 @@
         <select id="mt-mon" aria-label="Month">${MON.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select>
         <select id="mt-yr" aria-label="Year">${years.map(y => `<option>${y}</option>`).join('')}</select>
         <label class="mt-chk"><input type="checkbox" id="mt-lbl"${showLabels ? ' checked' : ''}> Battle names</label>
-        <span class="mt-metric">Strip: <select id="mt-metric" aria-label="Strip shows"><option value="loss">Union losses / week</option><option value="n">engagements / week</option></select></span>
+        <span class="mt-metric"><select id="mt-metric" aria-label="Strip shows"><option value="loss">Losses per week</option><option value="n">Engagements per week</option></select></span>
       </div>
       <div class="mt-presets">${PRESETS.map((p, i) => `<button class="mt-pre" data-i="${i}" title="${U.fmt(p[1])}">${p[0]}</button>`).join('')}</div>
       <div class="mt-strip-wrap"><canvas id="mt-strip" tabindex="0" role="slider" aria-label="War intensity by week; click or drag to move to a date"></canvas><div class="mt-tip" id="mt-tip" hidden></div></div>
@@ -111,7 +124,11 @@
     const fitMap = () => {
       const mb = document.getElementById('mapbox'), end = panel.querySelector('.mt-strip-wrap');
       if (!mb || !end || !mb.offsetParent) return;
-      const chrome = Math.round(end.getBoundingClientRect().bottom - mb.getBoundingClientRect().height + scrollY + 12);
+      // everything that is not the map: from the top of the page to the bottom of the map column, plus the
+      // page's bottom padding (the footer is gone, so this is what keeps the page from scrolling at all)
+      const col = mb.closest('.mapcol') || end, main = mb.closest('main');
+      const padB = main ? parseFloat(getComputedStyle(main).paddingBottom) || 0 : 12;
+      const chrome = Math.round(col.getBoundingClientRect().bottom - mb.getBoundingClientRect().height + scrollY + padB);
       if (Math.abs(chrome - lastChrome) < 2) return;
       lastChrome = chrome; document.documentElement.style.setProperty('--map-chrome', chrome + 'px');
     };
@@ -213,7 +230,7 @@
       wkEl.innerHTML = `<p class="mt-wk-h">${U.dateShort(ws)} – ${U.dateShort(we)}</p>` +
         (n ? `<p class="fs-s">${n} engagement${n > 1 ? 's' : ''} under way${loss ? `; ${loss.toLocaleString()} Union losses in those that began this week` : ''}.</p>` : '<p class="fs-s">No engagements recorded on the map this week.</p>') +
         (top.length ? `<ol class="mt-top">${top.map(o => `<li><i class="mt-dot" style="--s:${(5 + 9 * Math.sqrt((o.loss || 0) / Math.max(1, top[0].loss || 1))).toFixed(1)}px" aria-hidden="true"></i>${U.link('event', o.e[0], o.e[1])} <span class="mt-mute">${U.range(o.e[3], o.e[4])}${o.loss ? ' · ' + o.loss.toLocaleString() + ' losses' : ''}</span> <span class="mt-cite" data-ev="${esc(o.e[0])}"></span></li>`).join('')}</ol>` : '') +
-        (cs.length ? `<p class="mt-sub">Campaigns active <span class="mt-n">${cs.length}</span></p><ul class="mt-camps">${cs.slice(0, 20).map(i => { const c = camps[i]; const rec = (c[11] || []).find(j => events[j] && events[j][14] === 3); return `<li>${U.link('campaign', c[0], c[1])} <span class="mt-mute">${U.range(c[4], c[5])}</span> <span class="mt-cite"${rec != null ? ` data-ev="${esc(events[rec][0])}"` : ''}></span></li>`; }).join('')}</ul>${Math.min(cs.length, 20) > 5 ? `<button type="button" class="mt-more" aria-expanded="false" data-l="+${Math.min(cs.length, 20) - 5} more">+${Math.min(cs.length, 20) - 5} more</button>` : ''}` : '');
+        (cs.length ? `<p class="mt-sub">Campaigns active <span class="mt-n">${cs.length}</span></p><ul class="mt-camps">${cs.slice(0, 20).map(i => { const c = camps[i]; const rec = (c[11] || []).find(j => events[j] && events[j][14] === 3); return `<li>${U.link('campaign', c[0], c[1])} <span class="mt-mute">${U.range(c[4], c[5])}</span> <span class="mt-cite"${rec != null ? ` data-ev="${esc(events[rec][0])}"` : ''}></span></li>`; }).join('')}</ul>${Math.min(cs.length, 20) > 5 ? `<button type="button" class="mt-more" aria-expanded="false" data-l="Show ${Math.min(cs.length, 20) - 5} more">Show ${Math.min(cs.length, 20) - 5} more</button>` : ''}` : '');
       clearTimeout(citeTimer);
       citeTimer = setTimeout(loadCites, cw.map.isPlaying() ? 900 : 50);
     }
@@ -252,6 +269,23 @@
       tr.innerHTML = `<button type="button" class="btn btn-icon mt-step" data-d="-7" aria-label="Back one week" title="Back one week (←)">${ic('prev')}</button>`;
       const nx = document.createElement('button'); nx.type = 'button'; nx.className = 'btn btn-icon mt-step'; nx.dataset.d = '7'; nx.setAttribute('aria-label', 'Forward one week'); nx.title = 'Forward one week (→)'; nx.innerHTML = ic('next');
       ctl.prepend(tr); tr.appendChild(playB); tr.appendChild(nx);
+      // the calendar is a date control: it leads the transport group, so nothing sits in the date's slot
+      calW.querySelector('.mt-cal').classList.remove('btn-quiet'); tr.prepend(calW);
+      // the date slot is as wide as the widest date it can show, so the controls never move during playback
+      const sizeDate = () => {
+        const pr = bd.cloneNode(false); pr.removeAttribute('id'); pr.setAttribute('aria-hidden', 'true');
+        pr.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:0;width:auto;max-width:none;flex:none;white-space:nowrap';
+        dhead.appendChild(pr);
+        let w = 0;
+        for (const m of ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']) { pr.textContent = m + ' 30, 1864'; w = Math.max(w, pr.getBoundingClientRect().width); }
+        pr.remove();
+        if (w) dhead.style.setProperty('--mt-date-w', Math.ceil(w + 2) + 'px');
+      };
+      sizeDate(); addEventListener('resize', () => { clearTimeout(sizeDate.t); sizeDate.t = setTimeout(sizeDate, 100); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeDate);
+      // the caption is one line with an ellipsis inside the slot; the full text stays available as a tooltip
+      const dn = document.getElementById('dnote');
+      if (dn) { const tt = () => { dn.title = dn.textContent; }; tt(); new MutationObserver(tt).observe(dn, { childList: true, characterData: true, subtree: true }); }
       playB.classList.add('mt-play', 'btn-primary');
       playB.insertAdjacentHTML('afterbegin', `<span class="mt-pi" aria-hidden="true">${ic('play')}${ic('pause')}</span>`);
       // app.js rewrites the button's text on play/pause: keep the icon by restoring it
@@ -262,7 +296,12 @@
       // speed as a segmented control (the select stays for the router)
       if (speed) {
         const seg = document.createElement('div'); seg.className = 'seg-pill mt-speed'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Playback speed');
-        const LBL = { 1: '1d', 3: '3d', 7: '1w', 30: '1m' };
+        const LBL = { 1: '1d', 3: '3d', 7: '1w', 30: '1m', 90: '3m' };
+        // 3 months/sec (90 days, matching 1m = 30): added here so body.html stays untouched. If the router already
+        // created a generic "90 days/sec" option from a shared URL, reuse it and give it the proper name.
+        let o90 = [...speed.options].find(o => o.value === '90');
+        if (!o90) { o90 = document.createElement('option'); o90.value = '90'; const o30 = [...speed.options].find(o => o.value === '30'); if (o30) o30.after(o90); else speed.appendChild(o90); }
+        o90.textContent = '3 months/sec';
         seg.innerHTML = [...speed.options].map(o => `<button type="button" data-v="${o.value}" title="${esc(o.textContent)}" aria-pressed="${o.value === speed.value}">${LBL[o.value] || esc(o.textContent)}</button>`).join('');
         seg.onclick = e => { const b = e.target.closest('button'); if (!b) return; speed.value = b.dataset.v; speed.dispatchEvent(new Event('change', { bubbles: true })); syncSpeed(); };
         const syncSpeed = () => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === speed.value));
@@ -275,6 +314,15 @@
       ['zoom', 'chap', 'campsel'].forEach(i => { const el = document.getElementById(i); if (el) { el.classList.add('mt-sel'); fl.appendChild(el); } });
       const slot = ctl.querySelector('.cw-slot'); if (slot) fl.prepend(slot);
       ctl.appendChild(fl);
+      // tablets and desktops: the filters scope the map, so they float on it (top trailing corner, opposite the
+      // Follow field) as one group of pop-up buttons; phones keep the toolbar button that opens them as a sheet
+      const mbx = document.getElementById('mapbox'), wide = matchMedia('(min-width:768px)');
+      const placeFilters = () => {
+        if (wide.matches && mbx) { if (fl.parentElement !== mbx) { fl.classList.remove('on'); fl.classList.add('mt-mapf'); mbx.appendChild(fl); } }
+        else if (fl.parentElement !== ctl) { fl.classList.remove('mt-mapf'); ctl.insertBefore(fl, fb); }
+        cache.key = ''; cw.map.redraw && cw.map.redraw();
+      };
+      if (mbx) ['pointerdown', 'wheel', 'dblclick'].forEach(t => fl.addEventListener(t, e => { if (fl.classList.contains('mt-mapf')) e.stopPropagation(); }, { passive: true }));
       const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'btn mt-fbtn'; fb.setAttribute('aria-expanded', 'false'); fb.innerHTML = `${ic('filter')}<span>Filters</span>`;
       ctl.appendChild(fb);
       fl.insertAdjacentHTML('afterbegin', `<div class="mt-fhead"><b>Map filters</b><button type="button" class="btn btn-icon btn-quiet mt-fx" aria-label="Close filters">${ic('close')}</button></div>`);
@@ -282,15 +330,38 @@
       fb.onclick = () => fOpen(!fl.classList.contains('on'));
       fl.querySelector('.mt-fx').onclick = () => fOpen(false);
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && fl.classList.contains('on')) fOpen(false); });
+      // size each floating select to its current label (not its longest option), in every browser: field-sizing
+      // is not available everywhere, and without it a select is as wide as its longest campaign name
+      const fsel = [...fl.querySelectorAll('select.mt-sel')], mcv = document.createElement('canvas').getContext('2d');
+      const sizeSel = () => {
+        for (const s of fsel) {
+          if (!fl.classList.contains('mt-mapf')) { s.style.width = ''; continue; }
+          const cs = getComputedStyle(s), o = s.options[s.selectedIndex];
+          mcv.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+          const w = Math.ceil(mcv.measureText(o ? o.text : '').width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2);
+          s.style.width = w + 'px';
+        }
+      };
+      fsel.forEach(s => s.addEventListener('change', () => requestAnimationFrame(sizeSel)));
+      cw.route && cw.route.on && cw.route.on('map', () => requestAnimationFrame(sizeSel));
+      const placeAndSize = () => { placeFilters(); sizeSel(); };
+      placeAndSize(); wide.addEventListener('change', placeAndSize);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeSel);
+      // the app sets the selects' values itself (URL, campaign picks): resize when an option is (de)selected
+      new MutationObserver(() => requestAnimationFrame(sizeSel)).observe(fl, { subtree: true, attributes: true, attributeFilter: ['selected'], childList: true });
+      setTimeout(sizeSel, 800);
+      // the app also changes values in code (e.g. "Custom view" after a pan), which fires no event: check cheaply
+      let selKey = '';
+      setInterval(() => { if (!fl.classList.contains('mt-mapf') || !fl.offsetParent) return; const k = fsel.map(x => x.selectedIndex).join(','); if (k !== selKey) { selKey = k; sizeSel(); } }, 400);
     }
     // on-map collapsible legend card
     const mapbox = document.getElementById('mapbox');
     if (mapbox && !mapbox.querySelector('.mt-legend')) {
       const lg = document.createElement('section'); lg.className = 'mt-legend'; lg.setAttribute('aria-label', 'Map legend');
       const open0 = localStorage.getItem('mt-legend') != null ? localStorage.getItem('mt-legend') === '1' : matchMedia('(min-width:1280px) and (min-height:760px)').matches;
-      lg.innerHTML = `<div class="mt-lg-h"><button type="button" class="mt-lg-t" aria-expanded="${open0}">${ic('legend')}<span>Legend</span>${ic('chev')}</button><button type="button" class="mt-lg-help" aria-label="About this map" aria-expanded="false">${ic('help')}</button></div><div class="mt-lg-tip" hidden></div><div class="mt-lg-b"></div>`;
+      lg.innerHTML = `<div class="mt-lg-h"><button type="button" class="mt-lg-t" aria-expanded="${open0}">${ic('legend')}<span>Legend</span>${ic('chev')}</button></div><div class="mt-lg-b"></div>`;
       lg.classList.toggle('open', open0);
-      const body = lg.querySelector('.mt-lg-b'), tipEl = lg.querySelector('.mt-lg-tip');
+      const body = lg.querySelector('.mt-lg-b');
       const mapcol = mapbox.parentElement;
       const keys = [...mapcol.querySelectorAll(':scope > .keys')];
       const mv = document.getElementById('mvkey');
@@ -298,11 +369,14 @@
       keys.filter(k => k !== mv).forEach(k => body.appendChild(k));
       const lblChk = panel.querySelector('.mt-chk'); if (lblChk) { const k = body.querySelector('.keys.mt') || body.lastElementChild; if (k) k.appendChild(lblChk); }
       if (mv) body.appendChild(mv);
-      tipEl.innerHTML = notes.map(n => `<p>${n.innerHTML}</p>`).join('') + '<p>Battle labels appear after a battle ends; campaign areas are shaded while a campaign is under way.</p>';
+      // section labels, and the map notes as a quiet footnote at the end (not an overlay over the list)
+      const ks = [...body.querySelectorAll(':scope > .keys')];
+      if (ks[0]) ks[0].insertAdjacentHTML('beforebegin', '<h4 class="mt-lg-sec">Show</h4>');
+      const lay = body.querySelector(':scope > .keys.mt'); if (lay) lay.insertAdjacentHTML('beforebegin', '<h4 class="mt-lg-sec">Layers</h4>');
+      body.insertAdjacentHTML('beforeend', '<div class="mt-lg-foot">' + notes.map(n => `<p>${n.innerHTML}</p>`).join('') + '<p>Battle labels appear after a battle ends; campaign areas are shaded while a campaign is under way.</p></div>');
       notes.forEach(n => n.remove());
       mapbox.appendChild(lg);
       lg.querySelector('.mt-lg-t').onclick = e => { const on = !lg.classList.contains('open'); lg.classList.toggle('open', on); e.currentTarget.setAttribute('aria-expanded', on); localStorage.setItem('mt-legend', on ? '1' : '0'); };
-      const hb = lg.querySelector('.mt-lg-help'); hb.onclick = () => { const on = tipEl.hidden; tipEl.hidden = !on; hb.setAttribute('aria-expanded', on); };
       // keep map clicks from passing through
       ['pointerdown', 'wheel', 'dblclick'].forEach(t => lg.addEventListener(t, e => e.stopPropagation(), { passive: true }));
     }

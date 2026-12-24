@@ -51,7 +51,7 @@
     switch (e) {
       case 'units': return [name('Unit'), T('state', 'State', r => stN(g(r, 'state')), { width: '130px', priority: 2 }), T('arm', 'Arm', r => lab(g(r, 'arm')), { width: '150px', priority: 2 }),
         T('ech', 'Echelon', r => lab(g(r, 'echelon')), { width: '150px', priority: 3 }), T('org', 'Organized', r => fmt(g(r, 'org')), { align: 'date', width: '120px', render: r => der(r, 'org', esc(fmt(g(r, 'org')))), priority: 3 }),
-        T('out', 'Mustered out', r => fmt(g(r, 'out')), { align: 'date', width: '120px', priority: 3 }), N('ev', 'Events', 'ev', { text: r => pl(g(r, 'ev'), 'event') }), N('deaths', 'Deaths', 'deaths', { text: r => g(r, 'deaths') ? nf(g(r, 'deaths')) + ' died' : '' })];
+        T('out', 'Mustered out', r => fmt(g(r, 'out')), { align: 'date', width: '120px', priority: 3 }), N('ev', 'Events', 'ev', { text: r => pl(g(r, 'ev'), 'event') }), N('deaths', 'Deaths', 'deaths', { title: "Deaths from Dyer's regimental loss table; a dash where Dyer gives none", render: r => g(r, 'deaths') != null ? nf(g(r, 'deaths')) : '<span class="cwt-none" title="Not recorded in Dyer">–</span>', text: r => g(r, 'deaths') ? nf(g(r, 'deaths')) + ' died' : '' })];
       case 'events': return [T('date', 'Dates', r => rng(g(r, 'd0'), g(r, 'd1')), { align: 'date', width: '172px', priority: 2 }), name('Event'),
         T('type', 'Type', r => lab(g(r, 'type')), { width: '130px', priority: 2 }), T('state', 'State', r => stN(g(r, 'state')), { width: '120px', render: r => der(r, 'state', esc(stN(g(r, 'state')))), priority: 2 }),
         N('ua', 'Union losses', 'ua', { width: '112px', text: r => g(r, 'ua') ? nf(g(r, 'ua')) + ' lost' : '' }), N('units', 'Units', 'units', { width: '76px', priority: 3 }),
@@ -248,6 +248,8 @@
       TB.setRows([]); cnt.textContent = 'Could not load: ' + err.message; return;
     }
     if (t !== tok) return;
+    /* Dyer gives deaths for only some units: drop the column when nobody on this page has a figure */
+    if (e === 'units' && TB.setHidden) { const di = m.cols.indexOf('deaths'); TB.setHidden('deaths', di < 0 || !rows.some(r => r[di] != null)); }
     TB.setRows(rows);
     const P = Math.max(1, Math.ceil(total / z)), af = F.length + (ST.q ? 1 : 0);
     cnt.innerHTML = `<b>${nf(total)}</b> ${esc(m.label.toLowerCase())}${total !== m.total ? ` <span class="cwt-of">of ${nf(m.total)}</span>` : ''}` + (af ? ` <i>·</i> ${af} filter${af > 1 ? 's' : ''} <i>·</i> <button type="button" class="cwt-clear">Clear</button>` : '');

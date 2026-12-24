@@ -161,3 +161,10 @@ Open data, found by UI:
 - Vessel types are lowercase.
 
 Source for both sites: `civilwar_data/site_src/`. The audit harness was pol3/audit.mjs (in scratchpad, not in the repo).
+
+## UI polish round 2 (v4design only): HIG-style restyle, 2026-12-24
+- Tokens and type scale, segmented controls, switches, frosted top bar, labels outside selects, `appearance: base-select` menus (Chrome; others keep native). Per-area overrides in modules/apple.css, apple-map.css, apple-tables.css, apple-detail.css (loaded last per manifest v4-6). Rules in DESIGN_V4.md (tabular figures, no layout shift).
+- Footer removed; credit and v2/v1 links moved to the Data page note.
+- Map fits the window at >=1280x800; toolbar slots fixed width (no jitter); 3-month speed; legend switches; troop movements get their own grey (--inc).
+- Order of battle is a top-level tab; default root "All Union forces". Owner rule: only Dyer data in the site, so the OOB tab no longer offers the csa shard (Official Records-derived) as a root, and orgShard refuses it.
+- Still from the Official Records and NOT yet removed (pre-existing, owner to decide): x/csa detail pages (#csa/<id>), OR-cited persons in Browse, OR chips in fleet.js, the csa org shard file itself.

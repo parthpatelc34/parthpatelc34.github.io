@@ -78,7 +78,7 @@
   }
 
   /* ---------- Navy tab: sub-navigation ---------- */
-  const VIEWS = [['sq', 'Squadrons'], ['ships', 'Vessels'], ['actions', 'Naval events'], ['opp', 'Opponents'], ['tables', 'All ships & actions']];
+  const VIEWS = [['sq', 'Squadrons'], ['ships', 'Vessels'], ['actions', 'Naval events', 'Events'], ['opp', 'Opponents'], ['tables', 'All ships & actions', 'All']];
   let root = null, cur = null;
   const rendered = {};
 
@@ -87,7 +87,7 @@
     root = document.createElement('div'); root.className = 'fl-root';
     root.innerHTML = `<div class="fl-head"><h2>Navy &amp; opponents</h2>
       <p class="fl-gap" role="note"><b>Coverage:</b> Dyer's <i>Compendium</i> is an Army source. Ships appear only where Army records name them (transports, gunboats in joint operations, captures), and Confederate forces only as the opposition Union reports named. The squadron list is a curated reference, not drawn from Dyer; vessel-to-squadron assignments are rare in the source. Treat counts here as a floor, not a census.</p>
-      <div class="fl-seg seg" role="tablist" aria-label="Navy views">${VIEWS.map(([k, l]) => `<button type="button" role="tab" data-fv="${k}" aria-selected="false">${l}</button>`).join('')}</div></div>
+      <div class="fl-seg seg" role="tablist" aria-label="Navy views">${VIEWS.map(([k, l, sh]) => `<button type="button" role="tab" data-fv="${k}" aria-selected="false"${sh ? ` aria-label="${l}"` : ''}>${sh ? `<span class="fl-long">${l}</span><span class="fl-short" aria-hidden="true">${sh}</span>` : l}</button>`).join('')}</div></div>
       ${VIEWS.slice(0, 4).map(([k]) => `<div class="fl-pane" id="fl-${k}" role="tabpanel" hidden></div>`).join('')}`;
     sec.insertBefore(root, sec.firstChild);
     root.querySelector('.fl-seg').addEventListener('click', e => { const b = e.target.closest('button[data-fv]'); if (b) show(b.dataset.fv, true); });

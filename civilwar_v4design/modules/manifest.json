@@ -1,5 +1,5 @@
 {
-  "version": "v4-5",
+  "version": "v4-6",
   "modules": [
     "table.js",
     "ds.css",
@@ -30,6 +30,9 @@
     "listpage.js",
     "browse.css",
     "browse.js",
-    "apple.css"
+    "apple.css",
+    "apple-map.css",
+    "apple-tables.css",
+    "apple-detail.css"
   ]
 }

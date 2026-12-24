@@ -71,6 +71,7 @@
   <h2>The data</h2>
   <p class="note">Everything on this page comes from Frederick H. Dyer, <i>A Compendium of the War of the Rebellion</i> (Des Moines, 1908): Part I (statistics, the organization of every army, corps, division and brigade, and an index of every regiment's assignments), Part II (a chronological record of more than ten thousand engagements by state, with the troops engaged and losses) and Part III (a history of every Union regiment, battery and company). Download the tables and use them freely.</p>
   <div class="dl" id="dl"></div>
+  <p class="note">Extraction, map and data by Parth Patel. Earlier versions of this site: <a href="../civilwar_v2/">v2</a> · <a href="../civilwar/">v1</a>.</p>
   <h3>How it was made</h3>
   <ul class="note">
     <li>The text of the three PDFs (4,945 pages) was split into 138 chunks at regiment and section boundaries. Two AI agents read each chunk independently and extracted every unit, assignment, service entry, engagement, command, commander, place, movement, ship and loss figure; a third compared the two against the text, settled each disagreement (logged in <code>conflicts.csv</code>) and made a further pass for anything both missed.</li>
@@ -87,7 +88,6 @@
 </main>
 <div id="drawer"><button class="btn x" onclick="closeDrawer()" aria-label="Close"><svg class="dt-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><div class="cw-slot" data-slot="drawer-top"></div><div id="dbody"></div></div>
 <div id="tip"></div>
-<footer><div class="cw-slot" data-slot="footer"></div>Source: Frederick H. Dyer, <i>A Compendium of the War of the Rebellion</i> (1908). Extraction, map and data by Parth Patel. Also: <a href="../civilwar_data/official_records_s1v1/">Official Records, Vol. I dataset</a> · earlier versions <a href="../civilwar_v2/">v2</a> · <a href="../civilwar/">v1</a>.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="app.js"></script>
