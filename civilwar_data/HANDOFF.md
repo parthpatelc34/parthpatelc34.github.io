@@ -180,3 +180,7 @@ Source for both sites: `civilwar_data/site_src/`. The audit harness was pol3/aud
 - or_naval_dyer.py now also strips them from structure vessel, vessel_name, vessel_assignment (1), vessel_command (7) and both sites' x/s/navy.json (ve, as); structure_navy.py drops them on a re-run.
 - New pipeline/browse_vessels.py rebuilds only x/b/vessels with prep_browse.py's own helpers (verified byte-identical to the old output on the old input). Vessels 402 -> 380; event counts in Browse now reflect round 30.
 - Still open: 45 more OR-only ships that never had any event (basis OR in vessel.csv, no naval_participation row). Not removed; owner to decide.
+
+## Data round 32: remaining OR-only ships removed (v3 + v4design), 2026-12-25
+- Owner approved dropping the other 45 Official Records-only ships (basis OR, never in any naval participation); appended to curation/or_vessel_drop.csv and applied with or_naval_dyer.py + browse_vessels.py.
+- Vessels 380 -> 335. Every ship left is from Dyer (basis dyer or dyer+OR).

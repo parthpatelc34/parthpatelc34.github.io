@@ -2,7 +2,6 @@ vessel_id,name,side,service,vessel_type_norm,type_raw,guns,tonnage,commissioned,
 V00ebf89382,Southfield,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p737;DYER2:p743;DYER2:p747;DYER3:p1258
 V01f069ec09,Sir William Wallace,USA,Army,steamer,steamer,,,,,,,dyer,DYER2:p24;DYER2:p294;DYER2:p615;DYER2:p645;DYER3:p944
 V0223a3b9de,Merrimac,CSA,CSN,ironclad,ironclad,,,,,,,dyer,DYER2:p945;DYER2:p950;DYER3:p1053;DYER3:p1155;DYER3:p1166;DYER3:p1886;DYER3:p1988;DYER3:p374;DYER3:p65;DYER3:p747
-V02f49bd4f7,Salvor,OTHER,merchant,steamer,steamer,,,,,,SHP-0094,OR,OR_S1V1:p441;OR_S1V1:p462;OR_S1V1:p463;OR_S1V1:p467;OR_S1V1:p468
 V04c229aa2e,Albatross,USA,USN,warship,warship,,,,,,,dyer,DYER2:p555;DYER2:p629
 V06ec37f134,Anacostia,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p945;DYER2:p963;DYER2:p973
 V07001ee7b2,S. R. Spaulding,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p719
@@ -20,7 +19,6 @@ V0f8b35a8d1,Henry Andrew,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p432
 V10de0b80f6,Marmora,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p400;DYER2:p627
 V1249f3af8d,Columbus,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p434
 V12d23e0f8d,Prairie Bird,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p649
-V131e63f957,Columbia,OTHER,merchant,steamer,steamship,,,,,,SHP-0036,OR,OR_S1V1:p179;OR_S1V1:p182;OR_S1V1:p184;OR_S1V1:p185;OR_S1V1:p281;OR_S1V1:p282
 V1326dcd88c,William Aiken (seized revenue cutter),STATE-SC,state,revenue_cutter,revenue_cutter,,,,,,SHP-0011,OR,OR_S1V1:p14;OR_S1V1:p281
 V133cb3d4d9,Fair Play,CSA,other,steamer,steamer,,,,captured,1862-08-17,,dyer,DYER2:p553;DYER3:p1478;DYER3:p1501
 V14666f6392,Congress,USA,USN,frigate_or_sloop,frigate/sloop,,,,,,,dyer,DYER2:p945;DYER3:p1259;DYER3:p374;DYER3:p747
@@ -42,20 +40,16 @@ V1ebd4befd6,Vidette,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p737
 V1f7efeeac6,Philadelphia,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p737
 V1f985354b7,Mattabesett,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p747
 V1fe0539178,USS Wyandotte,USA,USN,steamer,steamer,,,,,,SHP-0073,OR,OR_S1V1:p364;OR_S1V1:p409;OR_S1V1:p415;OR_S1V1:p422;OR_S1V1:p428;OR_S1V1:p432;OR_S1V1:p435;OR_S1V1:p438;OR_S1V1:p453;OR_S1V1:p495;OR_S1V1:p501
-V202e41c698,steam-flat,OTHER,merchant,,other,,,,,,SHP-0057,OR,OR_S1V1:p299;OR_S1V1:p300
 V22222e9b3d,General Jessup,USA,Army,gunboat,gunboat,,,,,,,dyer,DYER2:p1008;DYER2:p1012
-V22b374d210,James Adger,OTHER,merchant,steamer,steamship,,,,,,SHP-0025,OR,OR_S1V1:p99;OR_S1V1:p101;OR_S1V1:p281;OR_S1V1:p282
 V23e90f0ce3,Alabama,CSA,CSN,commerce_raider,commerce raider,,,,,,,dyer,DYER2:p1147
 V2433840df7,Passaic,USA,USN,monitor,monitor,,,,,,,dyer,DYER2:p453;DYER2:p768
 V245ce4c4e8,George Washington,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p768
 V24be99e316,Itasca,USA,USN,,,,,,,,,dyer,DYER2:p360
 V24c06115eb,Jenny Lind,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p737;DYER3:p765
-V25868e8f0c,Floating Battery (Charleston),STATE-SC,state,,other,2 x 8-inch columbiads (planned); 4,,,,,SHP-0021,OR,OR_S1V1:p22;OR_S1V1:p47;OR_S1V1:p72;OR_S1V1:p73;OR_S1V1:p196;OR_S1V1:p214;OR_S1V1:p217;OR_S1V1:p218;OR_S1V1:p219;OR_S1V1:p234;OR_S1V1:p235;OR_S1V1:p254;OR_S1V1:p278;OR_S1V1:p279;OR_S1V1:p342;OR_S1V1:p348;OR_S1V1:p500;OR_S1V1:p503
 V258da87aa3,Osiris,OTHER,merchant,steamer,steamer,,,,,,SHP-0024,OR,OR_S1V1:p71
 V262def14f6,Forest Queen,USA,other,gunboat,gunboat,,,,,,,dyer,DYER2:p566
 V26884360ed,Ruth,USA,Army,transport,transport,,,,,,,dyer,DYER2:p839
 V2733ef834d,Hospital boats (unnamed),USA,Army,hospital_ship,hospital boats,,,,,,,dyer,DYER2:p829
-V27372da392,steam propeller with cotton-bale barricade,OTHER,other,steamer,steamer,,,,captured,,SHP-0135,OR,OR_S1V1:p613
 V27428a7be3,St. Mary,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p554
 V27ac285f4e,Nantucket,USA,USN,monitor,monitor,,,,,,,dyer,DYER2:p768
 V29423f283c,Sassacus,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p747
@@ -65,7 +59,6 @@ V2c91ca9704,Currituck,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p973
 V2cab411ed0,Queen of the West,USA,Army,ram,ram,,,,,,,dyer,DYER2:p555;DYER2:p622;DYER2:p624;DYER2:p627;DYER2:p628;DYER2:p817
 V2d088e1f1e,Queen City,USA,USN,steamer,steamer,,,,,,,dyer,DYER2:p410
 V2d54c73594,Zouave,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p714
-V2dab9acba6,Omaha,USA,Army,steamer,steamer,,,,,,SHP-0147,OR,OR_S1V1:p714;OR_S1V1:p718
 V2de5d16cdd,Wyalusing,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p747
 V2f1be77e9c,Signal,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p572;DYER2:p627;DYER2:p640
 V2f76289b37,Adele,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p433
@@ -90,12 +83,10 @@ V39cb965aa8,Young America,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p737
 V39ee99d9f7,Sachem,USA,USN,warship,warship,,,,,,,dyer,DYER2:p555;DYER2:p882
 V3aaae3099c,Housatonic,USA,USN,,,,,,,,,dyer,DYER2:p768
 V3ae9aecdc3,Seneca,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p452;DYER2:p765
-V3c4e11b31e,Petrel,STATE-SC,state,schooner,schooner,,,,,,SHP-0061,OR,OR_S1V1:p320
 V3de7366ebd,Switzerland,USA,Army,ram,ram,,,,,,,dyer,DYER2:p561;DYER2:p629;DYER2:p634;DYER3:p272
 V3e500efb87,General Rusk,STATE-TX,state,steamer,steamer,,,,,,SHP-0127,OR,OR_S1V1:p581;OR_S1V1:p583;OR_S1V1:p642
 V3f0af17ca1,Boston,USA,Army,transport,transport,,,,,,,dyer,DYER2:p770;DYER2:p83
 V3f171ff94e,Cotton,CSA,CSN,steamer,steamer,,,,,,,dyer,DYER2:p554;DYER3:p1229;DYER3:p1230;DYER3:p1313;DYER3:p1833;DYER3:p1951;DYER3:p331;DYER3:p50;DYER3:p616;DYER3:p627;DYER3:p708;DYER3:p761;DYER3:p818;DYER3:p998
-V40539074e2,USS Macedonian,USA,USN,sloop,sloop_of_war,,,,,,SHP-0031,OR,OR_S1V1:p168;OR_S1V1:p376;OR_S1V1:p388
 V40e9e22c7d,Seminole,USA,USN,,,,,,,,,dyer,DYER2:p360;DYER2:p765
 V42094ac251,Santee,USA,USN,frigate,frigate,,,,,,,dyer,DYER2:p881
 V4231d94ec1,Bombshell,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER3:p1611
@@ -103,7 +94,6 @@ V43dbb7106f,Elfin,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p870
 V43fe082794,Tecumseh,USA,USN,,,,,,,,,dyer,DYER2:p360
 V44adb75a4a,Onward,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p646;DYER3:p654
 V451cd499c6,Memphis,USA,USN,,,,,,,,,dyer,DYER2:p768
-V4537f2cc01,J. N. Genin (schooner),USA,Army,schooner,schooner,,,,,,SHP-0100,OR,OR_S1V1:p443;OR_S1V1:p444;OR_S1V1:p451;OR_S1V1:p453;OR_S1V1:p454
 V469607dafd,Sam Gaty,USA,merchant,steamer,steamer,,,,,,,dyer,DYER2:p706
 V47cbe944ef,Monongahela,USA,USN,,,,,,,,,dyer,DYER2:p360;DYER2:p555;DYER2:p629
 V48ddf2d407,City Belle,USA,Army,transport,transport,,,,,,,dyer,DYER2:p108;DYER2:p571;DYER2:p574;DYER3:p1543;DYER3:p79
@@ -111,8 +101,6 @@ V4a417700f2,Harriet Lane,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p882
 V4aef752e26,Jersey Blue,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p765
 V4f8f1df680,Minnesota,USA,USN,frigate_or_sloop,steam frigate/sloop,,,,,,SHP-0060,dyer+OR,DYER2:p1009;DYER2:p765;DYER2:p945;OR_S1V1:p316;OR_S1V1:p420;OR_S1V1:p428;OR_S1V1:p435
 V4fed79c9f3,Aroostook,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p950
-V50db1e2226,propeller tug sent to Fort Pickens,USA,Army,tug,tug,,"""500-600""",,,,SHP-0113,OR,OR_S1V1:p476
-V51521c7b77,Walker,OTHER,other,,other,,,,,,SHP-0084,OR,OR_S1V1:p377
 V517abc4c28,Quaker City,USA,USN,,,,,,,,,dyer,DYER2:p768
 V52080cdedf,Yankee,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p940;DYER2:p942;DYER2:p945
 V526558ae0b,Clara Bell,USA,Army,steamer,steamer,,,,,,,dyer,DYER2:p108;DYER2:p20;DYER2:p575;DYER3:p2033
@@ -131,7 +119,6 @@ V59f2d93dc5,Ben de Ford,USA,Army,transport,transport,,,,,,,dyer,DYER2:p433
 V59fb2c8765,Hale,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p768
 V5ad69629f8,Seabrook,STATE-SC,state,steamer,steamer,,,,,,SHP-0067,OR,OR_S1V1:p330
 V5b5128df13,Idaho,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p1824;DYER3:p627;DYER3:p707
-V5b8749a27b,Massachusetts,USA,Army,steamer,steamship,,,,,,SHP-0106,OR,OR_S1V1:p467
 V5c0e33952e,Catawba,STATE-SC,state,steamer,steamer,,,,,,SHP-0014,OR,OR_S1V1:p20;OR_S1V1:p75;OR_S1V1:p76;OR_S1V1:p330
 V5c8076c8b6,Mystic,USA,Army,brig,brig,,,,seized,1861-04-24,SHP-0132,OR,OR_S1V1:p612;OR_S1V1:p613
 V5cb4c9c742,Reno,USA,Army,gunboat,gunboat,,,,,,,dyer,DYER2:p1012
@@ -139,33 +126,24 @@ V5d1a794c4c,Arizona,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p558;DYER2:p630
 V5d23a02a87,Arago,USA,Army,transport,steamer transport,,,,,,,dyer,DYER3:p709
 V5d28cf2707,merchant schooner,OTHER,merchant,schooner,schooner,,,,,,SHP-0064,OR,OR_S1V1:p344;OR_S1V1:p345
 V5deaf8f3c7,Palmetto,OTHER,merchant,schooner,schooner,,,,,,SHP-0068,OR,OR_S1V1:p335
-V5e6fccc38c,Vessel from Charleston with Armstrong gun,OTHER,merchant,,other,,,,,,SHP-0099,OR,OR_S1V1:p436;OR_S1V1:p438;OR_S1V1:p439
 V5ea36c7ce2,Neosho,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p567;DYER2:p574
-V5eaf3f0d9b,"Silver Lake, Numbers 2",OTHER,merchant,steamer,steamer,,,,seized,,SHP-0145,OR,OR_S1V1:p700
 V5f0fbcecd1,Cumberland,USA,USN,frigate_or_sloop,frigate/sloop,,,,,,,dyer,DYER2:p945;DYER3:p1259;DYER3:p374;DYER3:p747
 V60308243a6,Erickson,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p745
 V6212743bc8,Resolute,USA,other,steamer,steamer,,,,,,,dyer,DYER2:p415;DYER2:p942
 V627d12ccb4,Kinsman,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p554
 V6363a31f7a,Carondelet,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p567;DYER2:p622;DYER2:p630;DYER2:p814
 V636c248673,Atlantic,USA,Army,transport,steamer (transport),,,,,,SHP-0063,dyer+OR,DYER3:p1276;OR_S1V1:p344;OR_S1V1:p345;OR_S1V1:p401;OR_S1V1:p402;OR_S1V1:p406;OR_S1V1:p414;OR_S1V1:p415;OR_S1V1:p428
-V653360e307,purchased at Key West,USA,Army,schooner,schooner,,,,,,SHP-0104,OR,OR_S1V1:p440
-V65677eb17b,Charleston fire-hulks around Fort Sumter,STATE-SC,state,,other,,,,,,SHP-0019,OR,OR_S1V1:p25;OR_S1V1:p344
 V66014e7093,Jacob Bell,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p973
 V661c734fd2,J. D. Perry,USA,other,steamer,steamer,,,,,,,dyer,DYER2:p414
-V67954ec90c,Vanderbilt,USA,Army,steamer,steamship,,,,,,SHP-0107,OR,OR_S1V1:p471;OR_S1V1:p472;OR_S1V1:p473;OR_S1V1:p476
 V67d32c58ee,Juliet,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p571
 V69aa4a1a1e,Owasco,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p882
 V6a5c58421e,Cairo,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p627;DYER2:p817
-V6a63aa41bf,Sunshine,OTHER,merchant,steamer,steamer,,,,,,SHP-0142,OR,OR_S1V1:p700
 V6ac43128d1,Covington,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p572
-V6ac8e5a59a,Scow from Fort Jefferson,OTHER,other,,other,,,,,,SHP-0103,OR,OR_S1V1:p428
 V6ba775cebd,Commodore Barney,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p1012;DYER2:p737;DYER2:p738;DYER2:p979;DYER2:p980;DYER2:p992
 V6bcfc061e0,Welcome,USA,other,steamer,steamer,,,,,,,dyer,DYER2:p566
 V6c5dce9ff0,Sebago,USA,USN,steamer,steamer,,,,,,,dyer,DYER2:p362
 V6c73e39671,Miami,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p747
-V6d6e473a23,Lady Davis,CSA,CSN,steamer,steamer,,,,,,SHP-0069,OR,OR_S1V1:p346;OR_S1V1:p347
 V6daeb2ff0f,De Molay,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p767
-V6dfede1a08,Chesterfield,STATE-SC,state,steamer,steamer,,,,,,SHP-0056,OR,OR_S1V1:p299
 V6e21dfde62,Stars and Stripes,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p737
 V6efc48770d,Tyler,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p352;DYER2:p517;DYER2:p619;DYER2:p622;DYER2:p631;DYER2:p691;DYER2:p814;DYER3:p181
 V6fbd3975b3,Emma,USA,Army,transport,transport,,,,,,,dyer,DYER2:p1012;DYER2:p571
@@ -179,14 +157,11 @@ V745e839f1a,Whitehead,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p737;DYER2:p738;D
 V746aee96ff,Maratanza,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p740
 V74c18d46d5,St. Louis,USA,USN,gunboat,gunboat,,,,,,SHP-0081,dyer+OR,DYER2:p392;DYER2:p814;OR_S1V1:p409;OR_S1V1:p420;OR_S1V1:p426;OR_S1V1:p427;OR_S1V1:p428;OR_S1V1:p456
 V74de997f39,Grey Cloud,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p553
-V75655ae831,schoolship,OTHER,other,,other,,,,,,SHP-0020,OR,OR_S1V1:p42
 V75877217b8,New Brunswick,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p765
 V759662d94f,Louisiana,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p737;DYER2:p738
 V76b36a2e3d,Nahant,USA,USN,monitor,monitor,,,,,,,dyer,DYER2:p453;DYER2:p768
 V772caddcb7,J. R. Williams,USA,other,steamer,steamer,,,,captured,1864-06-15,,dyer,DYER2:p1137
-V778a5355e1,Frying Pan Shoals Lightship,OTHER,other,,other,,,,,,SHP-0122,OR,OR_S1V1:p517
 V778ad2de16,Chas. Osgood,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p761
-V7a0213838f,Philadelphia,USA,Army,steamer,steamer,,,,,,SHP-0088,OR,OR_S1V1:p443;OR_S1V1:p444;OR_S1V1:p446
 V7a2659e4db,DeKalb,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p397;DYER2:p398;DYER2:p629;DYER2:p631;DYER2:p640
 V7cb3a44e5c,Platte Valley,USA,merchant,steamer,steamer,,,,,,,dyer,DYER2:p693
 V7d4683787c,Arkansas,CSA,CSN,ironclad_ram,ironclad ram,,,,,,,dyer,DYER2:p622
@@ -196,8 +171,6 @@ V7e0b82c8b2,Horizon,USA,Army,transport,transport,,,,,,,dyer,DYER3:p135
 V7e144e533d,Daniel Webster,USA,Army,steamer,steamship,,,,,,SHP-0040,OR,OR_S1V1:p210;OR_S1V1:p577
 V7e981cf2b7,Penguin,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p432;DYER2:p765
 V82e5682f61,E. W. Farley,USA,Army,transport,ship (transport),,,,,,,dyer,DYER3:p713
-V84db0cc30e,Madora,USA,Army,steamer,steamer,,,,,,SHP-0141,OR,OR_S1V1:p699
-V86317a4507,State of Georgia,USA,Army,steamer,steamship,,,,,,SHP-0108,OR,OR_S1V1:p473
 V864b723fa6,Underwriter,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p737;DYER2:p738
 V86748e4b2a,Louisiana Belle,USA,other,steamer,steamer,,,,,,,dyer,DYER2:p560
 V86a83ff076,Sparkling Sea,USA,Army,transport,transport,,,,,,,dyer,DYER3:p1144
@@ -221,11 +194,9 @@ V97cd7578b9,Constitution,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3
 V9844c0ee36,Kenwood,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p640
 V985192eb1c,Commodore Perry,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p737;DYER2:p738;DYER2:p739
 V98d8e77408,Monitor,USA,USN,ironclad,ironclad,,,,,,,dyer,DYER2:p945;DYER2:p950;DYER3:p1053;DYER3:p1155;DYER3:p1166;DYER3:p1886;DYER3:p1988;DYER3:p374;DYER3:p65;DYER3:p747
-V9b9adfb051,steamer plying Pensacola-navy-yard,OTHER,other,steamer,steamer,,,,,,SHP-0115,OR,OR_S1V1:p468
 V9c53a18d6a,Brooklyn,USA,USN,sloop,,9-inch shell guns,,,,,SHP-0030,dyer+OR,DYER2:p360;DYER2:p432;DYER3:p1951;OR_S1V1:p142;OR_S1V1:p159;OR_S1V1:p168;OR_S1V1:p231;OR_S1V1:p233;OR_S1V1:p281;OR_S1V1:p361;OR_S1V1:p383;OR_S1V1:p388;OR_S1V1:p409;OR_S1V1:p420;OR_S1V1:p428;OR_S1V1:p439;OR_S1V1:p453
 V9e4c02ce4d,Fashion,USA,Army,steamer,steamer,,,,captured,1861-04-25,SHP-0131,OR,OR_S1V1:p611;OR_S1V1:p613;OR_S1V1:p669;OR_S1V1:p676;OR_S1V1:p678
 V9ea3f5864f,Venus,USA,Army,transport,transport,,,,,,,dyer,DYER2:p870
-V9fc71970fe,Mexico,OTHER,merchant,steamer,steamship,,,,,,SHP-0139,OR,OR_S1V1:p678
 Va11c0415ec,Monticello,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p940;DYER3:p765
 Va193493a2a,Isabel,OTHER,merchant,steamer,steamer,,,,,,SHP-0013,OR,OR_S1V1:p30;OR_S1V1:p34;OR_S1V1:p346;OR_S1V1:p383
 Va1d421aa91,Judah,CSA,CSN,privateer,privateer,,,,destroyed,1861-09-14,,dyer,DYER2:p14;DYER2:p432
@@ -237,7 +208,6 @@ Va451a6306d,Delaware,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p1012;DYER2:p737;D
 Va45e7941d4,Oriental,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p1661
 Va47ba6134e,Clifton,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p558;DYER2:p882
 Va5259d8d72,Pembina,USA,USN,,,,,,,,,dyer,DYER2:p765
-Va55cf58afb,prize vessel burned off Amelia Island,OTHER,merchant,,other,,,,burned,,SHP-0114,OR,OR_S1V1:p510
 Va5b962df00,Montauk,USA,USN,monitor,monitor,,,,,,,dyer,DYER2:p453;DYER2:p768
 Va60fc131ef,Lexington,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p352;DYER2:p400;DYER2:p410;DYER2:p517;DYER2:p566;DYER2:p567;DYER2:p570;DYER2:p691;DYER2:p814;DYER3:p186
 Va6b4f1d6b5,Diana,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p554;DYER2:p556
@@ -249,7 +219,6 @@ Va9cdc0b5f6,Warner,USA,Army,transport,transport,,,,destroyed,1864-05-05,,dyer,DY
 Vaa093842fb,Yankee,USA,Army,tug,tug,,,,,,SHP-0005,OR,OR_S1V1:p15
 Vaa1c64c160,Red Cloud,CSA,other,steamer,steamer,,,,,,,dyer,DYER2:p560
 Vaaca784cad,Levi,USA,other,steamer,steamer,,,,captured,1864-02-03,,dyer,DYER2:p1112;DYER2:p302
-Vab940b62d6,HMS Cracker,OTHER,other,gunboat,gunboat,,,,,,SHP-0048,OR,OR_S1V1:p234
 Vabc8a7b150,USRC Harriet Lane,USA,USRMS,revenue_cutter,revenue_cutter,,,,,,SHP-0007,OR,OR_S1V1:p15;OR_S1V1:p232;OR_S1V1:p256;OR_S1V1:p269;OR_S1V1:p305;OR_S1V1:p335;OR_S1V1:p336;OR_S1V1:p337;OR_S1V1:p344
 Vae67ec23c8,Anglo Saxon,USA,Army,transport,transport,,,,,,,dyer,DYER2:p630
 Vae8c6303f2,Ella Morse,USA,Army,transport,transport,,,,,,,dyer,DYER2:p572
@@ -259,8 +228,6 @@ Vb0a5b12d58,Crescent City,USA,merchant,transport,transport,,,,,,,dyer,DYER2:p634
 Vb0bc40620b,Port Royal,USA,USN,,,,,,,,,dyer,DYER2:p360;DYER2:p950
 Vb136920c2a,Reliance,CSA,CSN,gunboat,gunboat,,,,,,,dyer,DYER2:p993
 Vb17da771dd,Charleston,STATE-SC,state,steamer,steamer,,,,,,SHP-0066,OR,OR_S1V1:p330
-Vb25cdc6e32,Vladimir,OTHER,other,steamer,steamer,,,,,,SHP-0049,OR,OR_S1V1:p234
-Vb282002cb9,San Francisco,OTHER,merchant,steamer,steamship,,,,,,SHP-0083,OR,OR_S1V1:p402
 Vb34b519911,Picket,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p737
 Vb4ff241d74,Conestoga,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p352;DYER2:p517;DYER2:p566;DYER2:p814
 Vb53b73006d,Foster,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p1008;DYER2:p1012;DYER2:p747
@@ -276,13 +243,10 @@ Vbcb4a2951d,Premier,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p183
 Vbd2a67b473,Satellite,CSA,CSN,gunboat,gunboat,,,,,,,dyer,DYER2:p993
 Vbddd31ba62,Ida,OTHER,other,steamer,steamer,,,,seized,1861-01-28,SHP-0072,OR,OR_S1V1:p355;OR_S1V1:p356
 Vbe3281b1c1,Uncle Ben,USA,Army,tug,tug,,,,,,SHP-0004,OR,OR_S1V1:p15
-Vbe957ec3d2,USS Vincennes,USA,USN,sloop,sloop_of_war,,,,,,SHP-0077,OR,OR_S1V1:p361;OR_S1V1:p379;OR_S1V1:p510
 Vbf10692083,Colorado,USA,USN,frigate,flagship (frigate),,,,,,,dyer,DYER2:p432
 Vbfb5174fbb,Gembok,USA,USN,bark,bark,,,,,,,dyer,DYER2:p739
 Vc0c554f025,Urbana,USA,Army,schooner,schooner,,138,,,,SHP-0130,OR,OR_S1V1:p611
 Vc0d5f43ab4,R. B. Forbes,USA,USN,,,,,,,,,dyer,DYER2:p765
-Vc251f07c39,Wanderer,OTHER,other,,other,,,,,,SHP-0093,OR,OR_S1V1:p464
-Vc2c3cc0a80,Revenue cutter,USA,USRMS,revenue_cutter,revenue_cutter,,,,,,SHP-0035,OR,OR_S1V1:p143
 Vc2ed94bcbc,Flora Temple,USA,Army,gunboat,gunboat,,,,,,,dyer,DYER2:p1008
 Vc35530c277,Benton,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p567;DYER2:p630;DYER2:p817
 Vc3ae74009a,Sultana,USA,merchant,steamer,steamer,,,,destroyed,1865-04-27,,dyer,DYER2:p306;DYER2:p39;DYER2:p809;DYER2:p877;DYER3:p327
@@ -297,13 +261,11 @@ Vc77acc7faf,Cheeseman,USA,Army,transport,transport,,,,,,,dyer,DYER2:p630
 Vc8221f5afb,Uncas,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p767
 Vc9ad61dc02,Weehawken,USA,USN,monitor,monitor,,,,,,,dyer,DYER2:p453;DYER2:p768
 Vca6f508683,Starlight,CSA,other,steamer,steamer,,,,,,,dyer,DYER2:p560
-Vccb823d344,Chartered steamer for artillery,USA,Army,steamer,steamer,,,,,,SHP-0137,OR,OR_S1V1:p634;OR_S1V1:p636
 Vcda71e1337,Keystone State,USA,USN,,,,,,,,,dyer,DYER2:p768
 Vcdf14bc631,Smith Briggs,USA,Army,gunboat,gunboat,,,,,,,dyer,DYER2:p1008;DYER2:p1009;DYER3:p1259
 Vce03386ba7,Hussar,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p737
 Vce787472b9,Potomski,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p452;DYER3:p1198
 Vceadec01c6,Huron,USA,USN,,,,,,,,,dyer,DYER2:p768
-Vcf363a9c77,Seized U.S. revenue cutters,STATE-SC,state,revenue_cutter,revenue_cutter,"guns or howitzers, small caliber",,,seized,,SHP-0044,OR,OR_S1V1:p220;OR_S1V1:p221
 Vcf7e105bd0,Canandaigua,USA,USN,,,,,,,,,dyer,DYER2:p768
 Vd02b73b18b,Bienville,USA,USN,,,,,,,,,dyer,DYER2:p765
 Vd112450b76,Continental,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p767
@@ -318,17 +280,14 @@ Vd6e5a0bfc2,Granite City,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p572
 Vd6f0e90f18,Stone River,USA,Army,gunboat,gunboat,,,,,,,dyer,DYER3:p339
 Vd75d7ed36d,Suwahnee,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p2050
 Vd85d454fa5,Eclipse,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p338
-Vd9ac7e698d,Arkansas,OTHER,merchant,steamer,steamer,,,,,,SHP-0146,OR,OR_S1V1:p714
 Vdae3013de6,Cayuga,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p882
 Vdb241c42e3,Undine,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p533;DYER2:p653;DYER2:p870
 Vdc4485116e,John Warner,USA,Army,gunboat,gunboat,,,,,,,dyer,DYER2:p700
 Vdc78f2cb02,Guerrilla,USA,Army,transport,transport,,,,,,,dyer,DYER3:p765
 Vdca9218bb1,Cimarron,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p767
 Vddf648c89c,USS Powhatan,USA,USN,sloop,sloop_of_war,,,,,,SHP-0009,OR,OR_S1V1:p15;OR_S1V1:p258;OR_S1V1:p269;OR_S1V1:p316;OR_S1V1:p402;OR_S1V1:p413;OR_S1V1:p416;OR_S1V1:p428;OR_S1V1:p429;OR_S1V1:p443;OR_S1V1:p453
-Vdeabb010be,Adriatic,OTHER,merchant,steamer,steamship,,,,,,SHP-0082,OR,OR_S1V1:p402
 Vdecc1593b8,Arizona,USA,Army,steamer,steamship,,,,,,SHP-0128,OR,OR_S1V1:p583;OR_S1V1:p642;OR_S1V1:p676
 Vded04c30de,Valley City,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p737;DYER2:p738
-Ve00459fac2,Charles Dennis,USA,Army,schooner,schooner,,,,,,SHP-0119,OR,OR_S1V1:p519;OR_S1V1:p520
 Ve007f5fead,Mississippi,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p647;DYER3:p719;DYER3:p721;DYER3:p749;DYER3:p763;DYER3:p764
 Ve056fdcffe,Paw Paw,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p531
 Ve0a15a9da5,Tawah,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p870
@@ -342,7 +301,6 @@ Ve59a048804,Kate Dale,USA,Army,gunboat,steamer serving as gunboat,,,,,,,dyer,DYE
 Ve684a864a0,New Ironsides,USA,USN,ironclad,ironclad,,,,,,,dyer,DYER2:p768
 Ve6a052e476,South Carolina guard-boat flotilla (generic),STATE-SC,state,steamer,steamer,,,,,,SHP-0017,OR,OR_S1V1:p7;OR_S1V1:p14;OR_S1V1:p128;OR_S1V1:p131;OR_S1V1:p182;OR_S1V1:p186;OR_S1V1:p200;OR_S1V1:p230;OR_S1V1:p235;OR_S1V1:p276;OR_S1V1:p277;OR_S1V1:p278;OR_S1V1:p279
 Ve6f4a01e79,Commodore Morris,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p1008;DYER2:p978
-Ve79916a5bc,South Carolina (steamer),USA,Army,steamer,steamship,,,,,,SHP-0095,OR,OR_S1V1:p465;OR_S1V1:p467
 Ve7b7250ad0,Kearsarge,USA,USN,sloop,sloop-of-war,,,,,,,dyer,DYER2:p1147
 Ve8b1bbe4e4,"Unnamed blockade runner (Fort Morgan, Oct. 12, 1863)",CSA,merchant,blockade_runner,blockade runner,,,,,,,dyer,DYER2:p353
 Ve99d490a60,North Star,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p760
@@ -358,11 +316,9 @@ Vefd1584840,Estelle,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p554
 Vf09fbfc98c,Albemarle,CSA,CSN,ironclad_ram,ironclad ram,,,,,,,dyer,DYER2:p270;DYER2:p734;DYER2:p747
 Vf15977ac4a,Darlington,USA,USN,steamer,steamer,,,,,,,dyer,DYER3:p1198
 Vf1c15f9a4d,Daylight,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p739
-Vf2674bf7c2,Southwester,OTHER,merchant,steamer,steamer,,,,,,SHP-0143,OR,OR_S1V1:p700
 Vf2fe5e1286,Rattler,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER3:p272
 Vf379d7fd83,Shetucket,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p761
 Vf465d35f5d,Illinois,USA,Army,transport,steamer (transport),,,,,,SHP-0062,dyer+OR,DYER3:p765;OR_S1V1:p337;OR_S1V1:p401;OR_S1V1:p413;OR_S1V1:p420;OR_S1V1:p425;OR_S1V1:p428;OR_S1V1:p432;OR_S1V1:p442;OR_S1V1:p471
-Vf48ca802fe,Pensacola floating battery,CSA,CSN,,other,,,,,,SHP-0112,OR,OR_S1V1:p470;OR_S1V1:p500
 Vf4aa9f514a,Baltic,USA,Army,steamer,steamer,,,,,,SHP-0003,dyer+OR,DYER3:p255;DYER3:p757;OR_S1V1:p15;OR_S1V1:p30;OR_S1V1:p77;OR_S1V1:p234;OR_S1V1:p276;OR_S1V1:p337;OR_S1V1:p402
 Vf544910702,Cohasset,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p992
 Vf561756446,Essex,USA,USN,warship,warship,,,,,,,dyer,DYER2:p555;DYER2:p567;DYER2:p622;DYER2:p814
@@ -376,6 +332,5 @@ Vf9ce4a8a55,Moro,CSA,other,steamer,steamer,,,,,,,dyer,DYER2:p628
 Vfa569e9002,Winfield Scott,USA,Army,transport,steamer (transport),,,,,,,dyer,DYER3:p1665
 Vfb0a78b52f,Champion,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p571
 Vfb6d443dcd,Royal Yacht,CSA,other,schooner,schooner (type not stated in text),,,,,,,dyer,DYER2:p281;DYER2:p39;DYER2:p881
-Vfe8c417f58,Suwannee,USA,Army,steamer,steamer,,,,,,SHP-0092,OR,OR_S1V1:p461;OR_S1V1:p464
 Vff30e1eb92,Patroon,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p767
 Vff4c64feec,Ozark,USA,USN,gunboat,gunboat,,,,,,,dyer,DYER2:p567
