@@ -410,3 +410,19 @@
 /* the detail page's section switcher is a segmented control too: same round shape */
 .dt-seg,.dt-wrap .dt-seg{border-radius:var(--r-pill)}
 .dt-seg>.dt-sn,.dt-wrap .dt-seg>.dt-sn{border-radius:var(--r-pill)}
+/* one container on every page and view, the map included: the top bar, sub-tabs and content share the same edges
+   at every width (20px inset up to the 1500px cap; 12px on phones) */
+@media (max-width:900px){.cw-top-in,.cw-sub-in{padding-inline:20px}}
+@media (max-width:760px){
+  .cw-top-in,.cw-sub-in{padding-inline:12px}
+  #v-map #mapbox,#v-map .mapbox{margin-inline:12px;width:auto;max-width:none;border:1px solid var(--line);border-radius:var(--r-card)}
+}
+/* the map's date is the map page's title: the same size as every other page title at every width */
+#v-map .mt-bar .bigdate,body.on-map .dhead .bigdate{font-size:var(--t-t1)}
+html body #v-map .mt-bar .bigdate{font-size:var(--t-t1);font-weight:var(--fw-title)}
+/* narrow tablets: the map pop-ups drop to a second row instead of running under the regiment search,
+   and the famous-dates row wraps instead of pushing the metric pop-up off the edge */
+@media (min-width:761px) and (max-width:1100px){
+  #v-map .mt-filters.mt-mapf{top:calc(2 * var(--ov) + var(--ctl-h));left:var(--ov);right:var(--ov);width:auto;max-width:none;flex-wrap:wrap;justify-content:flex-start}
+}
+#v-map .mt-presets{flex-wrap:wrap;row-gap:var(--sp-1)}

@@ -420,7 +420,7 @@ input[type=checkbox].switch:checked::before,.switch>input[type=checkbox]:checked
 
 /* ---------- One container on every page: main's 1500px (20px gutters). The map, Statistics and
    About used their own widths; they now share it. Long prose keeps a readable measure inside it. ---------- */
-body.on-map main{max-width:1500px}
+
 #v-stats{max-width:none;margin:0;padding-left:0;padding-right:0}
 #v-data .ab{max-width:none;margin:0;padding:var(--sp-3) 0 0}
 #v-data .ab-lead,#v-data .ab-sec{max-width:46rem}

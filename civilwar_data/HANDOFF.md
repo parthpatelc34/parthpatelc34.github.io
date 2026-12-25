@@ -190,3 +190,4 @@ Source for both sites: `civilwar_data/site_src/`. The audit harness was pol3/aud
 - Controls: small 28, regular 32, large 44 (--ctl-h-l, home hero only); all control text 13. Segmented controls are round like every other control.
 - Levels: page title 28/700 on every view and detail sheet, same offset below the nav and 16px to the next element; section titles 20/600; group headings 13/600; table cells (dates included) 15.
 - Overrides live at the end of modules/apple-detail.css ("One size system"). Audit script: tools/audit.js.
+- Map page no longer widens the top bar/sub-tabs (removed the 1800px on-map overrides in head.html and nav.css); top bar, sub-tabs and content share one 1500px container with a 20px inset (12px on phones, where the map is now inset like other content). Map date uses the page-title size at all widths; tablet (761–1100px) map pop-ups drop to a second row.
