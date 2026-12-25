@@ -7,7 +7,7 @@
   const W0 = Date.UTC(1860, 11, 31); // a Monday: weeks run Monday–Sunday
   const YEARS = [1861, 1862, 1863, 1864, 1865];
   const GL = ['Battles & engagements', 'Skirmishes & affairs', 'Expeditions & raids'];
-  let el = null, weeks = null, year = 1863, built = false;
+  let el = null, weeks = null, year = 1861, built = false;
 
   function bin() {
     const ev = CW.data.events(), byW = new Map();

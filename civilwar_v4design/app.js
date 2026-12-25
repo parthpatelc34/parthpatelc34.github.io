@@ -50,7 +50,7 @@ const d2t=s=>{if(!s)return null;const m=String(s).match(/^(\d{4})-(\d{2})(?:-(\d
 const dstr=t=>new Date(T0+Math.floor(t)*DAY).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
 const dshort=t=>new Date(T0+Math.floor(t)*DAY).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 const hav=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 7918*Math.asin(Math.sqrt(x))};
-const S={t:d2t('1862-09-17'),playing:false,fade:21,filt:[true,true,true,false],camp:null,cp:true,mv:true,rr:true,rail:false,sure:false,pick:null,chap:'',follow:null};
+const S={t:d2t('1861-04-12'),playing:false,fade:21,filt:[true,true,true,false],camp:null,cp:true,mv:true,rr:true,rail:false,sure:false,pick:null,chap:'',follow:null};
 const ZOOMS={all:[0,0,975,610]};const ZB={east:[[-81.8,36.4],[-74.8,41.0]],wt:[[-91.7,30.2],[-82.2,39.3]],tm:[[-106.5,26.0],[-89.6,40.8]],coast:[[-91.2,25.2],[-75.4,36.6]],pac:[[-124.6,31.2],[-103,49]],
   /* older area keys, kept so shared links still open */ va:[[-80.6,36.5],[-75.9,39.9]],shen:[[-79.5,38.1],[-77.3,39.7]],tn:[[-90.3,34.4],[-81.6,38.9]],msv:[[-93,29.4],[-87.6,37.4]],ga:[[-86.2,30.6],[-76.5,36.4]],trans:[[-97.5,33],[-89.2,40.6]],gulf:[[-97.8,25.6],[-80.5,31.6]],west:[[-124.5,31],[-102,49]]};
 const GROUPC=()=>[COL.r,COL.s,COL.e,COL.inc];
