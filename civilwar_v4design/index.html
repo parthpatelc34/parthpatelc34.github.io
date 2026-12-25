@@ -312,22 +312,54 @@ function ins(){if(!document.getElementById('cw-icons'))document.body.insertAdjac
 <section class="view" id="v-people"><h2 class="v-title">Commanders</h2><div class="tblbar"><input type="search" placeholder="Search commanders…" data-t="people"><span class="count"></span></div><div class="tw"></div></section>
 <section class="view" id="v-navy"><div class="two"><div><h2>Ships named</h2><div class="tblbar"><input type="search" placeholder="Search ships…" data-t="vessels"><span class="count"></span></div><div class="tw" id="tw-vessels"></div></div><div><h2>Naval actions</h2><div class="tblbar"><input type="search" placeholder="Search naval actions…" data-t="naval"><span class="count"></span></div><div class="tw" id="tw-naval"></div></div></div></section>
 <section class="view" id="v-data">
-  <h2>The data</h2>
-  <p class="note">Everything on this page comes from Frederick H. Dyer, <i>A Compendium of the War of the Rebellion</i> (Des Moines, 1908): Part I (statistics, the organization of every army, corps, division and brigade, and an index of every regiment's assignments), Part II (a chronological record of more than ten thousand engagements by state, with the troops engaged and losses) and Part III (a history of every Union regiment, battery and company). Download the tables and use them freely.</p>
-  <div class="dl" id="dl"></div>
-  <p class="note">Extraction, map and data by Parth Patel. Earlier versions of this site: <a href="../civilwar_v2/">v2</a> · <a href="../civilwar/">v1</a>.</p>
-  <h3>How it was made</h3>
-  <ul class="note">
-    <li>The text of the three PDFs (4,945 pages) was split into 138 chunks at regiment and section boundaries. Two AI agents read each chunk independently and extracted every unit, assignment, service entry, engagement, command, commander, place, movement, ship and loss figure; a third compared the two against the text, settled each disagreement (logged in <code>conflicts.csv</code>) and made a further pass for anything both missed.</li>
-    <li>Units, engagements, places, commands and commanders were then merged across all three parts. A battle that appears in Part II's chronology and in hundreds of regimental histories is one row; every unit tied to it is in <code>event_participants</code>, marked by which part(s) attest it.</li>
-    <li>Cleaning: rule-based merging left many duplicates, because Dyer's chronology, his index and the regimental histories name the same fight differently. Two dedupe rounds (24 agents) proposed about 7,400 merges, taking the event list from 23,800 to 16,500. Six more cleanup rounds followed. Each round audited the data and had agents write curation files: further merges, renamed and re-dated events, fixed locations, merged units, people and commands, removed duplicate service and loss rows. The last round split apart records that had been wrongly fused, for example veteran or reorganized regiments that had been merged into the original regiment. In every round, separate agents checked a random sample against Dyer's pages, and any decision judged wrong or unsure was dropped (roughly 97–100% of each sample was right). The final data has <span data-stat="events">14,027</span> events, <span data-stat="units">3,967</span> units and <span data-stat="service">111,061</span> service records (as of <span data-stat="generated_at">2026-12-23</span>). Every decision is listed in <code>curation/</code>.</li>
-    <li>Classes and campaigns: agents sorted every event into fighting (battles, engagements, skirmishes, sieges), expeditions and raids, troop movements (marches, transfers, occupations, duty), campaigns and administrative entries; movements are off the map by default. 112 campaigns, built from Dyer's campaign entries and checked by a second agent, collect their battles when a record names the campaign, or when most of a fight's units belong to the campaign at that date.</li>
-    <li>Cross-checks: the corps assignment of a regiment in a given month agrees between Part I and Part III in 99.1% of 34,014 unit-months; 27,500 unit-battle links are attested by both Part II and Part III. See the QA report.</li>
-    <li>Places were geocoded with OpenStreetMap Nominatim, accepting a match only when it falls in the state the text gives; places Dyer names without a state took it from the engagement or from the neighbouring entries of the same regiment's record. A unit's position on the map is the place its record puts it, moving between stations.</li>
-    <li>Exploring the data: a search box (press <kbd>/</kbd>) finds units, battles, campaigns, commanders and places, and tolerates abbreviations and typos. Unit, battle, campaign and commander pages show a route map, a service timeline, attachments, losses and forces, with the Dyer page cited on every fact. On the map you can follow up to three regiments along their routes, read the names of major battles as the war reaches them, and jump to any date with the date picker, the month and year menus or the preset battles. A Statistics tab charts deaths by state, casualties by month and the bloodiest regiments, and every bar opens the records behind it. There is a light and a dark theme, keyboard shortcuts (press <kbd>?</kbd>) and a layout for phones. Detail data loads only when it is first needed.</li>
-    <li>Structure views: the Order of battle tab shows any army or department as a tree for a chosen month (synced with the map); formation pages, chain-of-command strips on unit pages, event orders of battle and casualty rollups, commands held by each commander, and the Navy tab's squadrons, vessels and opponents are built from Dyer's Part I organization tables, each line carrying its page citation (the squadron list is curated, not from Dyer).</li>
-    <li>Limits: Dyer is a Union compendium, so Confederate forces appear only as the opposing forces he names; machine extraction can err; check the cited page before relying on a fact.</li>
-  </ul>
+<div class="ab">
+  <h2 class="v-title">About</h2>
+  <p class="ab-lead">Every fact on this site comes from Frederick H. Dyer, <i>A Compendium of the War of the Rebellion</i> (Des Moines, 1908), the standard reference for the organization and service of the Union army. This page explains how the book became the maps, timelines and records you can explore here.</p>
+
+  <dl class="ab-facts">
+    <div><dt>Pages read</dt><dd>4,945</dd></div>
+    <div><dt>Events</dt><dd data-stat="events">14,027</dd></div>
+    <div><dt>Units</dt><dd data-stat="units">3,967</dd></div>
+    <div><dt>Service entries</dt><dd data-stat="service">111,061</dd></div>
+  </dl>
+
+  <section class="ab-sec">
+    <h3>The source</h3>
+    <p>Dyer's <i>Compendium</i> has three parts. <b>Part I</b> holds the statistics, the organization of every army, corps, division and brigade, and an index of every regiment's assignments. <b>Part II</b> is a chronological record of more than ten thousand engagements, state by state, with the troops engaged and their losses. <b>Part III</b> is a history of every Union regiment, battery and company.</p>
+  </section>
+
+  <section class="ab-sec">
+    <h3>How it was made</h3>
+    <ol class="ab-steps">
+      <li><b>Reading.</b> The text of the three volumes was split into 138 chunks at regiment and section boundaries. Two AI agents read each chunk independently and extracted every unit, assignment, service entry, engagement, command, commander, place, movement, ship and loss figure. A third compared the two against the text, settled each disagreement and made a further pass for anything both had missed.</li>
+      <li><b>Merging.</b> Units, engagements, places, commands and commanders were merged across the three parts. A battle that appears in Part II's chronology and in hundreds of regimental histories is one record, and every unit tied to it notes which parts attest it.</li>
+      <li><b>Cleaning.</b> Dyer's chronology, his index and the regimental histories name the same fight differently, so simple matching left many duplicates. Two rounds of review proposed about 7,400 merges, taking the event list from 23,800 to 16,500, and some thirty further rounds renamed and re-dated events, fixed places, merged units, people and commands, and split apart records that had been wrongly fused, such as veteran regiments merged into the original regiment.</li>
+      <li><b>Classifying.</b> Every event is sorted into fighting (battles, engagements, skirmishes, sieges), expeditions and raids, troop movements, campaigns and administrative entries. Campaigns, built from Dyer's own campaign entries, collect a battle when its record names the campaign or when most of its units belong to the campaign at that date.</li>
+      <li><b>Structuring.</b> The order of battle, chain of command, casualty roll-ups and commands held by each commander are built from Dyer's Part I organization tables, each line carrying its page citation.</li>
+    </ol>
+  </section>
+
+  <section class="ab-sec">
+    <h3>How it was checked</h3>
+    <p>In every cleanup round, separate agents checked a random sample of decisions against Dyer's pages, and any decision judged wrong or unsure was dropped; roughly 97–100% of each sample was right. Independent parts of the book also check each other: a regiment's corps in a given month agrees between Part I and Part III in 99.1% of 34,014 unit-months, and 27,500 links between a unit and a battle are attested by both Part II and Part III. Every fact on a record page cites the Dyer page it comes from.</p>
+  </section>
+
+  <section class="ab-sec">
+    <h3>Places and the map</h3>
+    <p>Places were located with OpenStreetMap, accepting a match only when it falls in the state the text gives. A place Dyer names without a state takes it from the engagement or from the neighbouring entries of the same regiment. A unit's position on the map is the station its record gives for that date, moving from one station to the next.</p>
+  </section>
+
+  <section class="ab-sec">
+    <h3>Limits</h3>
+    <ul>
+      <li>Dyer is a Union compendium. Confederate forces appear only as the opponents his records name; there is no Confederate order of battle.</li>
+      <li>Dyer is an Army source, so ships appear only where Army records name them. For a few 1860–61 incidents that Dyer records, the ships involved are named from the <i>Official Records</i>; the event and its date are Dyer's. The list of naval squadrons is compiled separately, not taken from Dyer.</li>
+      <li>Machine reading can err. Check the cited page before relying on a fact.</li>
+    </ul>
+  </section>
+
+  <p class="ab-credit">Extraction, map and data by Parth Patel.</p>
+</div>
 </section>
 </main>
 <div id="drawer"><button class="btn x" onclick="closeDrawer()" aria-label="Close"><svg class="dt-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><div class="cw-slot" data-slot="drawer-top"></div><div id="dbody"></div></div>

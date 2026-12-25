@@ -36,7 +36,7 @@ function init(){
   D.counts.then(c=>{document.querySelectorAll('[data-stat]').forEach(el=>{const v=c[el.dataset.stat];if(v!=null)el.textContent=v.toLocaleString()});const b=document.querySelector('#stats [data-k="commands"] b');if(b&&c.commands){b.textContent=c.commands.toLocaleString();if(c.commandsCSA)b.parentNode.title=`incl. ${c.commandsCSA.toLocaleString()} Confederate`}});
   {const st=$('#stats');if(st)st.innerHTML=[[D.nUnits,'regiments, batteries, companies','regiments'],[big,'battles, engagements, skirmishes','fights',`Fighting only: ${big.toLocaleString()} of ${D.events.length.toLocaleString()} recorded events. The rest are expeditions, scouts, raids and troop movements.`],[D.camps.length,'campaigns','campaigns'],[D.events.filter(e=>e[14]===1).length,'expeditions, scouts, raids','expeditions'],[D.stats.service,'service-record entries','service entries'],[D.stats.attachments,'brigade/division/corps assignments','assignments'],[D.stats.commands,'commands','commands']].map(([n,l,sh,tt])=>`<div class="stat" data-k="${sh}"${tt?` title="${esc(tt)}"`:''}><b>${n.toLocaleString()}</b><span class="long">${l}</span><span class="short">${sh}</span></div>`).join('');}
   document.querySelectorAll('#tabs button[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
-  buildMap();buildTables();buildDL();
+  buildMap();buildTables();
   CW._init();
 }
 /* show a tab. Writes the tab into the URL (see CW.route) unless the router itself is applying a URL. */
@@ -419,10 +419,6 @@ let ORGP=null;function loadOrg(){return ORGP??=fetch('orgs.json').then(r=>r.json
     return{p,i,top,n:led.length,y0:v.length?Math.min(...v):null,y1:v.length?Math.max(...v):null,_s:(p[0]+' '+p[1]+' '+p[2]+' '+(top?top.c.n:'')).toLowerCase()}});
   whenTable(TBL=>{for(const[k,rows]of[['cmds',cs],['people',ps]]){const sh=TB['_'+k];if(!sh)continue;if(TB[k])TB[k].destroy();TB[k]=TBL.mount(sh.tw,orgSpec(k,sh.intro,TBL,rows))}});
   CW.emit('orgs',ORG);return ORG})}
-function buildDL(){
-  const csvs=['events','event_participants','units','unit_service','unit_attachments','commands','command_commanders','command_troops','persons','locations','movements','loss_records','statistics','opposing_forces','vessels','naval_events','sources','citations','xcheck_attachment_disagreements','conflicts','issues','crosswalk'];
-  $('#dl').innerHTML=`<p><a class="btn" href="${DATA}dyer.sqlite.gz">SQLite database (gzip)</a> <a class="btn" href="${DATA}reports/qa_report.md">QA report</a> <a class="btn" href="${DATA}PIPELINE.md">How to add a new source</a> <a class="btn" href="https://github.com/parthpatelc34/parthpatelc34.github.io/tree/main/civilwar_data">Browse on GitHub</a></p><p class="note">CSV tables: `+csvs.map(c=>`<a href="${DATA}csv/${c}.csv">${c}</a>`).join(' · ')+`</p><p class="note">Also in this repository: the <a href="../civilwar_data/official_records_s1v1/">Official Records, Series I, Volume I dataset</a> that the previous version of this page was built from.</p>`;
-}
 
 /* =====================================================================================
    window.CW: the extension API for feature modules (documented in API.md).

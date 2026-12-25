@@ -395,3 +395,25 @@ input[type=checkbox].switch:checked::before,.switch>input[type=checkbox]:checked
 
 /* ---------- data page downloads: buttons in a row ---------- */
 .dl>p:first-child .btn{display:inline-flex}
+
+/* ---------- About (#v-data): a single reading column, HIG-style grouped sections ---------- */
+#v-data{padding-bottom:var(--sp-8)}
+#v-data .ab{max-width:46rem;margin:0 auto;padding:var(--sp-5) var(--sp-4) 0}
+#v-data .ab>.v-title{margin:0 0 var(--sp-3);font:var(--fw-title) var(--fs-h1)/var(--lh-title) var(--ff-display);letter-spacing:var(--track-title)}
+#v-data .ab-lead{margin:0 0 var(--sp-6);font:400 var(--fs-l)/1.4 var(--ff-text);color:var(--ink-2);letter-spacing:var(--track-text)}
+#v-data .ab-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);margin:0 0 var(--sp-7)}
+#v-data .ab-facts>div{padding:var(--sp-3) var(--sp-4);border-radius:var(--r-lg);background:var(--fill)}
+#v-data .ab-facts dt{margin:0 0 var(--sp-1);font:500 var(--fs-s)/var(--lh-ui) var(--ff-ui);color:var(--ink-2)}
+#v-data .ab-facts dd{margin:0;font:var(--fw-title) var(--fs-xl)/1.15 var(--ff-display);font-variant-numeric:tabular-nums lining-nums;color:var(--ink)}
+#v-data .ab-sec{margin:0 0 var(--sp-6)}
+#v-data .ab-sec h3{margin:0 0 var(--sp-2);font:var(--fw-title) var(--fs-l)/var(--lh-title) var(--ff-display);letter-spacing:var(--track-title);color:var(--ink)}
+#v-data .ab-sec p,#v-data .ab-sec li{font:400 var(--fs-base)/var(--lh-prose) var(--ff-text);letter-spacing:var(--track-text);color:var(--ink)}
+#v-data .ab-sec p{margin:0;max-width:none}
+#v-data .ab-sec ul{margin:0;padding-left:1.2em}
+#v-data .ab-sec ul li+li{margin-top:var(--sp-2)}
+#v-data .ab-steps{list-style:none;margin:0;padding:0;counter-reset:ab}
+#v-data .ab-steps li{position:relative;counter-increment:ab;padding:0 0 0 2.5rem;margin:0 0 var(--sp-4)}
+#v-data .ab-steps li::before{content:counter(ab);position:absolute;left:0;top:.1em;display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--fill);font:600 var(--fs-s)/1 var(--ff-ui);color:var(--ink-2);font-variant-numeric:tabular-nums}
+#v-data .ab-steps b,#v-data .ab-sec li b{font-weight:600}
+#v-data .ab-credit{margin:var(--sp-7) 0 0;padding-top:var(--sp-4);border-top:1px solid var(--rule);font:400 var(--fs-sm)/var(--lh-ui) var(--ff-text);color:var(--ink-2)}
+@media (max-width:640px){#v-data .ab-facts{grid-template-columns:repeat(2,minmax(0,1fr))}#v-data .ab-lead{font-size:var(--fs-callout)}}
