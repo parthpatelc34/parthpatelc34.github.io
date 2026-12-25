@@ -184,3 +184,9 @@ Source for both sites: `civilwar_data/site_src/`. The audit harness was pol3/aud
 ## Data round 32: remaining OR-only ships removed (v3 + v4design), 2026-12-25
 - Owner approved dropping the other 45 Official Records-only ships (basis OR, never in any naval participation); appended to curation/or_vessel_drop.csv and applied with or_naval_dyer.py + browse_vessels.py.
 - Vessels 380 -> 335. Every ship left is from Dyer (basis dyer or dyer+OR).
+
+## UI polish round 3 (v4design): one size system
+- Type scale collapsed to five steps in head.html (--t-cap 12, --t-foot 13, --t-body 15, --t-t3 20, --t-t1 28); old --fs-* names are aliases. Only --fs-hero (home headline) sits outside.
+- Controls: small 28, regular 32, large 44 (--ctl-h-l, home hero only); all control text 13. Segmented controls are round like every other control.
+- Levels: page title 28/700 on every view and detail sheet, same offset below the nav and 16px to the next element; section titles 20/600; group headings 13/600; table cells (dates included) 15.
+- Overrides live at the end of modules/apple-detail.css ("One size system"). Audit script: tools/audit.js.

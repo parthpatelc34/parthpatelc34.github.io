@@ -246,7 +246,7 @@
 
 /* =============================== order of battle: an outline list =============================== */
 #v-oob .oob-top h2{margin:0 0 var(--rh-title);font:var(--fw-title) var(--fs-2xl)/var(--lh-title) var(--ff-display);letter-spacing:var(--track-title)}
-#v-oob .oob-top>.oob-note{margin:calc(-1 * var(--sp-2)) 0 var(--rh-note);max-width:72ch;font:400 var(--fs-sm)/1.45 var(--ff-text);color:var(--ink-2)}
+#v-oob .oob-top>.oob-note{margin:0 0 var(--rh-note);max-width:72ch;font:400 var(--fs-sm)/1.45 var(--ff-text);color:var(--ink-2)}
 #v-oob .oob-ctl{gap:var(--ctl-gap,var(--sp-2)) var(--sp-3);margin:0 0 var(--rh-bar)}
 #v-oob .oob-ctl label{gap:var(--sp-2);font:400 var(--fs-sm)/1 var(--ff-ui);color:var(--ink-2)}
 #v-oob .oob-ck{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--ctl-h,32px)}
@@ -361,3 +361,52 @@
 @media (min-width:1024px){html #drawer.dt-wide{width:min(860px,max(62vw,calc(100vw - 240px)))}}
 .dt-wrap .dt-t th,.dt-wrap .dt-t td{border-left:0;border-right:0;box-shadow:none}
 @media (max-width:767px){#v-oob .oob-ctl>label:first-child{min-width:0;display:flex}#v-oob .oob-ctl>label:first-child select{width:0;flex:1 1 auto;min-width:0}}
+
+/* =====================================================================================================
+   One size system (v6). Text: caption 12, footnote 13, body 15, title 3 20, title 1 28 (head.html --t-*).
+   Controls: small 28, regular 32, large 44. Corners: card 18, tile 14, small 8, controls round.
+   Each level means the same size on every page.
+   ===================================================================================================== */
+/* level 1, the page title: every view and every detail page */
+.view>.v-title,.view>h2:first-child,.dt-wrap .dt-title,.dt-wrap .dt-head h2,#v-data .ab>.v-title,
+.fl-head>h2,.bw-h>h2,.tl-h1,#v-timeline .tl-h1{margin:0 0 var(--rh-title);font:var(--fw-title) var(--t-t1)/var(--lh-title) var(--ff-display);letter-spacing:var(--track-title)}
+/* page title followed by its description: the same gap everywhere */
+.fl-head>h2+p,.bw-h>h2+p,.tl-top .tl-h1+p{margin-top:0}
+/* level 2, section titles inside a page, incl. the home page's own sections */
+.hm-sh h2,.hm-foot h2{font:var(--fw-title) var(--t-t1)/var(--lh-title) var(--ff-display);letter-spacing:var(--track-title)}
+.view h3,.dt-wrap h3,#v-data .ab-sec h3,.tl-mh,.fl-gh,#v-navy .two h2{font-weight:var(--fw-ui-b);font-size:var(--t-t3);line-height:var(--lh-title);letter-spacing:var(--track-text)}
+/* level 3, small headings over a group (legends, comparison tiles, side panels) */
+.view h4,.dt-wrap h4,.mt-lg-sec{font-weight:var(--fw-ui-b);font-size:var(--t-foot);line-height:var(--lh-ui)}
+/* key figures: one size wherever a count stands alone */
+.hm-stat dd,#v-data .ab-facts dd{font:var(--fw-title) var(--t-t1)/1.1 var(--ff-display);letter-spacing:var(--track-title)}
+/* leads: the one-paragraph introduction under a page title */
+.hm-lede,#v-data .ab-lead{font-size:var(--t-t3);line-height:1.4}
+/* body text and table cells: one size; dates no longer step down */
+.cwt-t td,.cwt-t td.cwt-date,#v-data .ab-sec p,#v-data .ab-sec li,.dt-sub{font-size:var(--t-body)}
+/* names that act as labels in lists (fleet squadrons, the order-of-battle tree) */
+#v-oob .oob-nm,.fl-sq-name{font-size:var(--t-body)}
+/* controls: regular 32 with footnote text, small 28; the home hero uses the large size */
+.tl-morebtn{height:var(--ctl-h-s);font-size:var(--t-foot)}
+#v-map select,#v-map .mt-sel{font-size:var(--t-foot)}
+.hm-cta>.btn,.hm-cta>a,.hm-search{height:var(--ctl-h-l)}
+.hm-search input,.hm-search input[type=search],.hm-search input[type=text]{font-size:var(--t-body)}
+/* segmented controls share the round control shape used by every button and pop-up */
+.seg,.seg-pill,.cwt-dens{border-radius:var(--r-pill)}
+.seg>button,.seg>a,.seg-pill>button{border-radius:var(--r-pill)}
+/* corners: top-level containers are cards */
+#v-oob .oob-tree{border-radius:var(--r-card)}
+#v-navy .fl-head>h2{margin:0 0 var(--rh-title);font:var(--fw-title) var(--t-t1)/var(--lh-title) var(--ff-display);letter-spacing:var(--track-title)}
+#v-map .mt-lg-sec{font-size:var(--t-foot)}
+#v-oob .oob-fo{border-radius:var(--r-pill)}
+.fl-sq-btn{border-radius:var(--r-sm)}
+/* every page title starts the same distance below the navigation (main's own top padding) */
+#v-timeline .tl{padding-top:0}
+#v-stats{padding-top:0}
+#v-data .ab{padding-top:0}
+#v-stats>h2,#v-oob .oob-top>h2{margin:0 0 var(--rh-title);font:var(--fw-title) var(--t-t1)/var(--lh-title) var(--ff-display);letter-spacing:var(--track-title)}
+#v-stats>h2+p,#v-oob .oob-top>h2+p{margin-top:0}
+/* fact tiles: the About tiles match the detail-page tiles */
+#v-data .ab-facts dd{font-size:var(--t-t3);font-weight:var(--fw-ui-b);line-height:var(--lh-title)}
+/* the detail page's section switcher is a segmented control too: same round shape */
+.dt-seg,.dt-wrap .dt-seg{border-radius:var(--r-pill)}
+.dt-seg>.dt-sn,.dt-wrap .dt-seg>.dt-sn{border-radius:var(--r-pill)}
