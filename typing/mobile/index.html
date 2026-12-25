@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Akshara Transliterator</title>
+<meta name="description" content="Type Sanskrit and Indic text in Akshara, Harvard-Kyoto, IAST, ITRANS, SLP1 or Velthuis and get Devanāgarī, Gujarātī, Telugu and IAST as you type.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Akshara">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="canonical" href="https://parthpatelc34.github.io/typing/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%230071e3%22/%3E%3Ctext x=%228%22 y=%2212%22 font-size=%2210%22 text-anchor=%22middle%22 fill=%22white%22%3E%E0%A4%85%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('ak-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;500&family=Noto+Serif+Gujarati:wght@400;500&family=Noto+Serif+Telugu:wght@400;500&display=swap">
+<link rel="stylesheet" href="../ak.css">
+<style>
+:root{--pad:max(16px,env(safe-area-inset-left));--pad-r:max(16px,env(safe-area-inset-right))}
+body{min-height:100dvh;padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
+body.sheet-open{overflow:hidden}
+
+/* nav bar: frosted, title collapses into it on scroll */
+.nav{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:transparent;transition:background-color var(--dur-2) var(--ease-out),border-color var(--dur-2) var(--ease-out);border-bottom:.5px solid transparent}
+body.scrolled .nav{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-bottom-color:var(--separator)}
+.nav-in{height:44px;display:flex;align-items:center;gap:4px;padding:0 var(--pad-r) 0 var(--pad)}
+.nav-t{flex:1;font:600 var(--fs-base)/1 var(--ff-display);letter-spacing:-.02em;opacity:0;transform:translateY(4px);transition:opacity var(--dur-2) var(--ease-out),transform var(--dur-2) var(--ease-out)}
+body.scrolled .nav-t{opacity:1;transform:none}
+.nav .btn-icon{width:var(--tap);height:var(--tap);background:transparent;color:var(--accent)}
+.nav .btn-icon:active{background:var(--fill)}
+.nav .btn-icon svg{width:22px;height:22px;stroke-width:1.7}
+
+.large{padding:2px var(--pad-r) 10px var(--pad)}
+.large h1{font:700 var(--fs-3xl)/1.1 var(--ff-display);letter-spacing:-.03em}
+.large p{margin-top:2px;font-size:var(--fs-m);color:var(--ink-2)}
+
+main{display:flex;flex-direction:column;gap:14px;padding:4px var(--pad-r) 24px var(--pad)}
+
+/* input */
+.in-card{padding:12px}
+.in-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.in-hd .select{flex:1 1 auto;min-width:0;height:36px;font-size:var(--fs-m);font-weight:500}
+.in-hd .btn{height:36px;font-size:var(--fs-m)}
+#hk-input{display:block;font-size:17px;min-height:96px;max-height:40dvh;overflow-y:auto;line-height:1.55;user-select:text;-webkit-user-select:text}
+
+/* script picker */
+.pick{position:sticky;top:calc(44px + env(safe-area-inset-top));z-index:10;margin:0 calc(-1 * var(--pad-r)) 0 calc(-1 * var(--pad));padding:6px var(--pad-r) 6px var(--pad);background:var(--paper)}
+body.scrolled .pick{background:color-mix(in srgb,var(--paper) 94%,transparent)}
+.pick .seg{display:flex;width:100%}
+.pick .seg>button{flex:1 1 0;min-width:0;min-height:32px;padding:0 6px;font-size:var(--fs-s)}
+
+/* outputs */
+.outs{display:flex;flex-direction:column;gap:12px}
+.out-card{padding:14px 14px 12px}
+.out-card[hidden]{display:none}
+.out-hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.out-hd .label{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;font-size:var(--fs-m)}
+.out-hd .tag{font-size:var(--fs-s)}
+.out-hd .btn{height:32px;padding:0 12px;font-size:var(--fs-s)}
+.out-hd .btn-icon{width:32px;padding:0}
+.output{font-size:24px;line-height:1.75;word-break:break-word;white-space:pre-wrap;user-select:text;-webkit-user-select:text;min-height:1.75em}
+.output.iast{font-size:21px;line-height:1.6}
+.outs.solo .output{font-size:30px}
+.outs.solo .output.iast{font-size:25px}
+
+.foot{padding:8px var(--pad-r) 28px var(--pad);text-align:center;font-size:var(--fs-s);color:var(--ink-2);display:flex;flex-direction:column;gap:6px;align-items:center}
+.foot a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 12px}
+.foot .tip{font-size:var(--fs-xs);color:var(--ink-3);max-width:32em;line-height:1.45}
+
+/* guide: bottom sheet */
+.scrim{align-items:flex-end;padding:0;padding-top:max(24px,env(safe-area-inset-top))}
+.sheet{max-width:none;max-height:92dvh;height:92dvh;border-radius:var(--r-sheet) var(--r-sheet) 0 0;transform:translateY(100%);transition:transform 380ms cubic-bezier(.32,.72,0,1);background:var(--paper-2);-webkit-backdrop-filter:none;backdrop-filter:none}
+.scrim.open .sheet{transform:translateY(var(--drag,0px))}
+.sheet.dragging{transition:none}
+.grab{flex:0 0 auto;height:22px;display:flex;align-items:center;justify-content:center;touch-action:none}
+.grab::before{content:"";width:36px;height:5px;border-radius:3px;background:var(--fill-2)}
+.sheet-hd{padding:2px var(--pad-r) 10px var(--pad)}
+.sheet-hd h2{font-size:var(--fs-xl)}
+.sheet-hd .seg{display:flex;width:auto;margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad-r));border-radius:0;background:none;padding:0 var(--pad-r) 0 var(--pad);gap:6px}
+.sheet-hd .seg>button{flex:0 0 auto;min-height:32px;border-radius:var(--r-pill);background:var(--fill);padding:0 14px;font-size:var(--fs-s)}
+.sheet-hd .seg>button::before{display:none}
+.sheet-hd .seg>[aria-pressed=true]{background:var(--ink);color:var(--paper-2);box-shadow:none}
+.sheet-x{top:10px;right:var(--pad-r)}
+.sheet-bd{padding:0 var(--pad-r) calc(24px + env(safe-area-inset-bottom)) var(--pad)}
+.sheet-tablewrap{background:var(--paper-3);box-shadow:none}
+.scheme-table th{background:var(--paper-3)}
+.scheme-table td{padding:9px 10px}
+.scheme-table td:nth-child(3){font-size:1.15rem}
+.scheme-table td.scheme-section{background:var(--paper-2)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <span class="nav-t">Akshara</span>
+    <button class="btn btn-icon" id="scheme-btn" type="button" aria-label="Typing guide" title="Typing guide">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>
+    </button>
+    <button class="btn btn-icon" type="button" data-theme-toggle></button>
+  </div>
+</header>
+
+<div class="large">
+  <h1>Akshara</h1>
+  <p>Type in Roman letters, read in four scripts.</p>
+</div>
+
+<main>
+  <section class="card in-card">
+    <div class="in-hd">
+      <select class="select" id="scheme-select" aria-label="Input scheme"></select>
+      <button class="btn btn-quiet" id="clear-btn" type="button">Clear</button>
+    </div>
+    <textarea id="hk-input" class="field" rows="3" placeholder="e.g. akSharaM ahaM puruShottama dAso'smi" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Input text"></textarea>
+  </section>
+
+  <div class="pick">
+    <div class="seg" id="script-seg" role="group" aria-label="Show script">
+      <button type="button" data-show="all">All</button>
+      <button type="button" data-show="deva" aria-label="Devanāgarī">देव</button>
+      <button type="button" data-show="gujr" aria-label="Gujarātī">ગુજ</button>
+      <button type="button" data-show="telu" aria-label="Telugu">తెలు</button>
+      <button type="button" data-show="iast">IAST</button>
+    </div>
+  </div>
+
+  <div class="outs" id="outs">
+    <section class="card out-card" data-script="deva">
+      <div class="out-hd"><div class="label">Devanāgarī <span class="tag">देवनागरी</span></div></div>
+      <div class="output devanagari" id="out-deva"></div>
+    </section>
+    <section class="card out-card" data-script="gujr">
+      <div class="out-hd"><div class="label">Gujarātī <span class="tag">ગુજરાતી</span></div></div>
+      <div class="output gujarati" id="out-gujr"></div>
+    </section>
+    <section class="card out-card" data-script="telu">
+      <div class="out-hd"><div class="label">Telugu <span class="tag">తెలుగు</span></div></div>
+      <div class="output telugu" id="out-telu"></div>
+    </section>
+    <section class="card out-card" data-script="iast">
+      <div class="out-hd"><div class="label">IAST <span class="tag">Romanized</span></div></div>
+      <div class="output iast" id="out-iast"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <p class="tip" id="scheme-tip"></p>
+  <a href="../" id="to-desktop">Desktop version</a>
+</footer>
+
+<div class="scrim" id="scheme-overlay" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="grab" id="grab" aria-hidden="true"></div>
+    <button class="sheet-x" type="button" data-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-hd">
+      <h2 id="guide-title">Typing Guide</h2>
+      <p id="guide-desc"></p>
+      <div class="seg" id="guide-tabs" role="group" aria-label="Guide sections"></div>
+    </div>
+    <div class="sheet-bd" id="scheme-table-container"></div>
+  </div>
+</div>
+
+<script src="../engine.js"></script>
+<script src="../ui.js"></script>
+<script>
+const {store}=AkUI;
+const $=id=>document.getElementById(id);
+const input=$('hk-input');
+const outs={deva:$('out-deva'),gujr:$('out-gujr'),telu:$('out-telu'),iast:$('out-iast')};
+const EMPTY='<span class="empty">Output appears here</span>';
+const canShare=!!navigator.share;
+
+// copy (and share, where the phone offers it) on every output card
+document.querySelectorAll('.out-card').forEach(card=>{
+  const hd=card.querySelector('.out-hd'),el=outs[card.dataset.script];
+  const copy=document.createElement('button');copy.type='button';copy.className='btn';
+  copy.innerHTML='<svg class="ic" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span>Copy</span>';
+  copy.addEventListener('click',()=>{if(!el.querySelector('.empty'))AkUI.copyText(el.textContent,copy);});
+  hd.appendChild(copy);
+  if(canShare){
+    const sh=document.createElement('button');sh.type='button';sh.className='btn btn-icon';sh.setAttribute('aria-label','Share');
+    sh.innerHTML='<svg class="ic" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M8 11H6.5A2.5 2.5 0 0 0 4 13.5v5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-5a2.5 2.5 0 0 0-2.5-2.5H16"/></svg>';
+    sh.addEventListener('click',()=>{if(!el.querySelector('.empty'))navigator.share({text:el.textContent}).catch(()=>{});});
+    hd.appendChild(sh);
+  }
+});
+
+function update(){
+  const src=input.value;store.set('ak-input',src);
+  if(!src.trim()){for(const k in outs)outs[k].innerHTML=EMPTY;return;}
+  const r=Akshara.transliterate(src);
+  for(const k in outs)outs[k].textContent=r[k];
+}
+function grow(){input.style.height='auto';input.style.height=Math.max(96,input.scrollHeight)+'px';}
+
+// scheme picker: native select (the phone's own wheel / list)
+const sel=$('scheme-select');
+for(const id in Akshara.SCHEMES){const o=document.createElement('option');o.value=id;o.textContent=Akshara.SCHEMES[id].name;sel.appendChild(o);}
+const guideEls={title:$('guide-title'),desc:$('guide-desc'),tabs:$('guide-tabs'),body:$('scheme-table-container')};
+function switchScheme(id){
+  id=Akshara.setScheme(id);store.set('ak-scheme',id);sel.value=id;
+  $('scheme-tip').textContent=Akshara.SCHEMES[id].desc;
+  AkUI.renderGuide(id,guideEls);update();
+}
+sel.addEventListener('change',()=>switchScheme(sel.value));
+
+// which scripts to show
+const seg=$('script-seg'),outsBox=$('outs');
+function show(which){
+  if(!(which in outs)&&which!=='all')which='all';
+  store.set('ak-show',which);
+  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.show===which)));
+  outsBox.querySelectorAll('.out-card').forEach(c=>c.hidden=which!=='all'&&c.dataset.script!==which);
+  outsBox.classList.toggle('solo',which!=='all');
+}
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.show);});
+
+input.addEventListener('input',()=>{update();grow();});
+$('clear-btn').addEventListener('click',()=>{input.value='';update();grow();input.focus();});
+
+// nav bar turns frosted once the large title scrolls under it
+const large=document.querySelector('.large');
+new IntersectionObserver(([en])=>document.body.classList.toggle('scrolled',!en.isIntersecting),{rootMargin:'-44px 0px 0px 0px'}).observe(large);
+
+// theme
+document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',AkUI.toggleTheme));
+AkUI.paintTheme();
+
+// guide bottom sheet, swipe the grabber down to dismiss
+const scrim=$('scheme-overlay'),sheetEl=scrim.querySelector('.sheet');
+const sheet=AkUI.wireSheet(scrim,[$('scheme-btn')]);
+(function(){
+  const grab=$('grab'),hd=sheetEl.querySelector('.sheet-hd');let y0=null,dy=0;
+  const start=e=>{y0=e.touches[0].clientY;dy=0;sheetEl.classList.add('dragging');};
+  const move=e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);sheetEl.style.setProperty('--drag',dy+'px');};
+  const end=()=>{if(y0===null)return;sheetEl.classList.remove('dragging');sheetEl.style.removeProperty('--drag');if(dy>110)sheet.close();y0=null;};
+  [grab,hd].forEach(t=>{t.addEventListener('touchstart',start,{passive:true});t.addEventListener('touchmove',move,{passive:true});t.addEventListener('touchend',end);t.addEventListener('touchcancel',end);});
+})();
+
+// remember an explicit choice of the desktop version so it stops redirecting here
+$('to-desktop').addEventListener('click',()=>store.set('ak-view','desktop'));
+
+// init
+input.value=store.get('ak-input',AkUI.DEFAULT_TEXT);
+switchScheme(store.get('ak-scheme','akshara'));
+show(store.get('ak-show','all'));
+grow();
+</script>
+</body>
+</html>
