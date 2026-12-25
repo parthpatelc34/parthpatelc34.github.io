@@ -40,6 +40,7 @@ def cid(prefix, key):
 # OR event -> Dyer event (owner rule: only Dyer events on the site); see or_naval_dyer.py
 OR_TO_DYER = {cid('E', 'OR_S1V1|' + r['or_event_id']): r['dyer_event_id']
               for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'curation', 'or_naval_event_map.csv'), encoding='utf8'))}
+DROP_V = {r['vessel_id'] for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'curation', 'or_vessel_drop.csv'), encoding='utf8'))}
 
 
 def rcsv(path):
@@ -485,6 +486,14 @@ def main():
     ids = [v['vessel_id'] for v in vessel.values()]
     if len(ids) != len(set(ids)):
         val.append('duplicate vessel_id')
+
+    # ---- owner drops (curation/or_vessel_drop.csv): OR-only ships left with no Dyer event
+    for vid in DROP_V:
+        vessel.pop(vid, None)
+    vnames = [r for r in vnames if r['vessel_id'] not in DROP_V]
+    vas = [r for r in vas if r['vessel_id'] not in DROP_V]
+    vcmd = [r for r in vcmd if r['vessel_id'] not in DROP_V]
+    part = {k: r for k, r in part.items() if r['vessel_id'] not in DROP_V}
 
     # ---- write
     n = {}

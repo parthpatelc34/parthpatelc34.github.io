@@ -174,3 +174,9 @@ Source for both sites: `civilwar_data/site_src/`. The audit harness was pol3/aud
 - 12 are incidents Dyer also records: curation/or_naval_event_map.csv maps each OR event to its Dyer event. The ship names, roles and OR citations are kept; name and date are Dyer's. The other 27 are dropped (59 ship entries).
 - Applied by pipeline/or_naval_dyer.py (idempotent) to structure/naval_participation.csv and both sites' x/s/navy.json; structure_navy.py applies the same map on a re-run (conflict 'or_naval_event_not_in_dyer' for dropped ones).
 - Result: 146 naval events, 0 undated. Left for the owner: 22 OR-only ships now have no events but are still in the Ships list (e.g. USS Mohawk, Alvarado, Sky Lark; some have OR fate dates).
+
+## Data round 31: OR-only ships without events removed (v3 + v4design), 2026-12-25
+- Owner approved dropping the 22 Official Records-only ships whose only events were the OR naval events removed in round 30 (curation/or_vessel_drop.csv).
+- or_naval_dyer.py now also strips them from structure vessel, vessel_name, vessel_assignment (1), vessel_command (7) and both sites' x/s/navy.json (ve, as); structure_navy.py drops them on a re-run.
+- New pipeline/browse_vessels.py rebuilds only x/b/vessels with prep_browse.py's own helpers (verified byte-identical to the old output on the old input). Vessels 402 -> 380; event counts in Browse now reflect round 30.
+- Still open: 45 more OR-only ships that never had any event (basis OR in vessel.csv, no naval_participation row). Not removed; owner to decide.

@@ -7,7 +7,7 @@ date the site then shows; the ship names, roles and OR page citations are kept.
 OR naval events whose OR event is not in the map are dropped.
 
 Applies to structure/naval_participation.csv and to x/s/navy.json of each site
-given. Idempotent. Usage:
+given, and removes the ships in curation/or_vessel_drop.csv. Idempotent. Usage:
   python -I or_naval_dyer.py <structure_dir> <site_dir> [<site_dir> ...]
 structure_navy.py applies the same map when it is re-run.
 """
@@ -15,6 +15,7 @@ import csv, hashlib, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAP = os.path.join(HERE, '..', 'curation', 'or_naval_event_map.csv')
+DROPV = os.path.join(HERE, '..', 'curation', 'or_vessel_drop.csv')   # OR-only ships left with no event (owner, 2026-12-25)
 cid = lambda p, k: p + hashlib.sha1(k.encode()).hexdigest()[:10]
 
 
@@ -46,6 +47,16 @@ def main(sdir, sites):
     with open(p, 'w', encoding='utf8', newline='') as f:
         w = csv.DictWriter(f, cols, lineterminator='\n'); w.writeheader(); w.writerows(out)
     print(f'naval_participation: {moved} moved to Dyer events, {drop} dropped, {len(rows) - len(out) - drop} merged, {len(out)} rows')
+    # 1b. ships dropped by the owner: out of every vessel table
+    dv = {r['vessel_id'] for r in csv.DictReader(open(DROPV, encoding='utf8'))}
+    for t in ('vessel', 'vessel_name', 'vessel_assignment', 'vessel_command', 'naval_participation'):
+        p = os.path.join(sdir, t + '.csv')
+        rows = list(csv.DictReader(open(p, encoding='utf8'))); cols = list(rows[0].keys())
+        out = [r for r in rows if r['vessel_id'] not in dv]
+        if len(out) != len(rows):
+            with open(p, 'w', encoding='utf8', newline='') as f:
+                w = csv.DictWriter(f, cols, lineterminator='\n'); w.writeheader(); w.writerows(out)
+        print(f'{t}: {len(rows) - len(out)} rows of dropped ships removed')
     # 2. site navy.json
     for s in sites:
         p = os.path.join(s, 'x', 's', 'navy.json')
@@ -65,6 +76,9 @@ def main(sdir, sites):
                 x = list(x); at[x[0]] = x; keep.append(x)
             if keep: v['ev'] = keep
             else: v.pop('ev')
+        nv = len(n['ve']); n['ve'] = {k: v for k, v in n['ve'].items() if k not in dv}
+        n['as'] = [a for a in n.get('as', []) if a[0] not in dv]
+        print(f'{s}: {nv - len(n["ve"])} ships removed')
         json.dump(n, open(p, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
         print(f'{s}: {mv} ship entries moved, {d} dropped')
 
