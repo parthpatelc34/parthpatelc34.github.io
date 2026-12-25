@@ -168,3 +168,9 @@ Source for both sites: `civilwar_data/site_src/`. The audit harness was pol3/aud
 - Map fits the window at >=1280x800; toolbar slots fixed width (no jitter); 3-month speed; legend switches; troop movements get their own grey (--inc).
 - Order of battle is a top-level tab; default root "All Union forces". Owner rule: only Dyer data in the site, so the OOB tab no longer offers the csa shard (Official Records-derived) as a root, and orgShard refuses it.
 - Still from the Official Records and NOT yet removed (pre-existing, owner to decide): x/csa detail pages (#csa/<id>), OR-cited persons in Browse, OR chips in fleet.js, the csa org shard file itself.
+
+## Data round 30: naval events dated from Dyer (v3 + v4design), 2026-12-24
+- Owner rule: only Dyer events on the site. The 39 undated naval events were all Official Records (OR S1V1) events, never in Dyer's event list.
+- 12 are incidents Dyer also records: curation/or_naval_event_map.csv maps each OR event to its Dyer event. The ship names, roles and OR citations are kept; name and date are Dyer's. The other 27 are dropped (59 ship entries).
+- Applied by pipeline/or_naval_dyer.py (idempotent) to structure/naval_participation.csv and both sites' x/s/navy.json; structure_navy.py applies the same map on a re-run (conflict 'or_naval_event_not_in_dyer' for dropped ones).
+- Result: 146 naval events, 0 undated. Left for the owner: 22 OR-only ships now have no events but are still in the Ships list (e.g. USS Mohawk, Alvarado, Sky Lark; some have OR fate dates).

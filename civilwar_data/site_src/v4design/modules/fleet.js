@@ -196,7 +196,7 @@
     const byYear = {};
     for (const o of I.navalEv) (byYear[(o.d || '????').slice(0, 4)] = byYear[(o.d || '????').slice(0, 4)] || []).push(o);
     const vName = id => (I.n.ve[id] || {}).n || id;
-    pane.innerHTML = `<p class="dt-note">${nf(I.navalEv.length)} engagements and operations in which Dyer names a ship and its role (transport, engaged, captured, destroyed…). ${nf(nCore)} naval actions are listed under <a class="dt-a" href="#navy?fv=tables">All ships &amp; actions</a>.</p>
+    pane.innerHTML = `<p class="dt-note">${nf(I.navalEv.length)} engagements and operations in which a ship and its role (transport, engaged, captured, destroyed…) are named: by Dyer, or for a few 1860–61 incidents Dyer also records, by the Official Records. Dates are Dyer's. ${nf(nCore)} naval actions are listed under <a class="dt-a" href="#navy?fv=tables">All ships &amp; actions</a>.</p>
       <div class="fl-card">${Object.keys(byYear).sort().map(y => `<div class="dt-year"><div class="dt-yl">${esc(y === '????' ? 'Undated' : y)}</div><ul class="dt-tl">${byYear[y].map(o => `<li${o.e && o.e.cls === 0 ? ' class="dt-cls0"' : ''}><span class="dt-d">${esc(o.e ? CW.util.range(o.e.start, o.e.end) : '')}</span>${evLink(o.id)}
         <div class="fl-vs">${o.v.map(([vid, role, src]) => `${L('vessel', vid, vName(vid))}${role ? ` <span class="fl-role">${esc(cap(role))}</span>` : ''} ${cite(src, 2)}`).join('<span class="dt-sep"> · </span>')}</div></li>`).join('')}</ul></div>`).join('')}</div>`;
   }

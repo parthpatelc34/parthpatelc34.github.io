@@ -37,6 +37,11 @@ def cid(prefix, key):
     return prefix + hashlib.sha1(key.encode()).hexdigest()[:10]
 
 
+# OR event -> Dyer event (owner rule: only Dyer events on the site); see or_naval_dyer.py
+OR_TO_DYER = {cid('E', 'OR_S1V1|' + r['or_event_id']): r['dyer_event_id']
+              for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'curation', 'or_naval_event_map.csv'), encoding='utf8'))}
+
+
 def rcsv(path):
     with open(path, newline='', encoding='utf-8') as f:
         return list(csv.DictReader(f))
@@ -360,6 +365,12 @@ def main():
         if not eid:
             conflict('or_naval_event_unlinked', ne['naval_event_id'], ne['name_normalized'] or '')
             continue
+        # owner rule 2026-12-24: keep an OR naval event only if Dyer records the incident
+        # (curation/or_naval_event_map.csv); it then hangs on the Dyer event and its date.
+        if eid not in OR_TO_DYER:
+            conflict('or_naval_event_not_in_dyer', ne['naval_event_id'], ne['name_normalized'] or '')
+            continue
+        eid = OR_TO_DYER[eid]
         at, name = ne['action_type'], ne['name_normalized'] or ''
         src = or_src(ne['src_pdf_pages'])
         for ref in [x.strip() for x in (ne['vessel_ids'] or '').split(';') if x.strip()]:
