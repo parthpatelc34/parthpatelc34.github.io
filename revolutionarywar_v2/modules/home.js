@@ -90,9 +90,9 @@
     el.innerHTML = `
     <div class="hm">
       <section class="hm-mast">
-        <div class="hm-kick">Robert K. Wright, <i>The Continental Army</i> · Howard H. Peckham, <i>The Toll of Independence</i></div>
+        <div class="hm-kick">Robert K. Wright, <i>The Continental Army</i> · Howard H. Peckham, <i>The Toll of Independence</i> · Francis B. Heitman, <i>Historical Register</i></div>
         <h1 class="hm-h1">Every Continental regiment, every engagement</h1>
-        <p class="hm-lede">The Revolutionary War, 1775–1783, from two standard references: Wright’s lineages and commands of the Continental Army and Peckham’s count of every engagement with American losses, moving day by day across the map, cited to the page.</p>
+        <p class="hm-lede">The Revolutionary War, 1775–1783, from three standard references: Wright’s lineages and commands of the Continental Army, Peckham’s count of every engagement with American losses and Heitman’s register of its officers, moving day by day across the map, cited to the page.</p>
         <div class="hm-cta">
           <a class="btn btn-primary hm-go" href="${route('map', { date: '1775-04-19' })}">Open the map</a>
           <a class="btn btn-quiet" href="#timeline">Browse the timeline</a>
@@ -136,7 +136,7 @@
           </article>`).join('')}</div>
       </section>
       <section class="hm-foot">
-        <div><h2>How this was built</h2><p>Two books were read by AI agents, cross-checked and merged: Wright’s <i>The Continental Army</i> (1983, 2006 printing, public domain) for regiments, commands and orders of battle, and Peckham’s <i>The Toll of Independence</i> (1974) for engagements and American losses. Together they give <span data-stat="events">${nf(st.events || ev.length)}</span> events and <span data-stat="units">${nf(nUnits)}</span> units, each cited to its page.</p></div>
+        <div><h2>How this was built</h2><p>Three books were read by AI agents, cross-checked and merged: Wright’s <i>The Continental Army</i> (1983, 2006 printing, public domain) for regiments, commands and orders of battle; Peckham’s <i>The Toll of Independence</i> (1974) for engagements and American losses; and Heitman’s <i>Historical Register of Officers of the Continental Army</i> (1914, public domain) for generals, field officers, and the officers killed, wounded and captured. Together they give <span data-stat="events">${nf(st.events || ev.length)}</span> events and <span data-stat="units">${nf(nUnits)}</span> units, each cited to its page.</p></div>
         <a class="btn" href="#data">Data &amp; method</a>
       </section>
     </div>`;

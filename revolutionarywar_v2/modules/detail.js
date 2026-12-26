@@ -113,7 +113,7 @@
   function sourcesHtml(spec) {
     const c = spec.src ? cite(spec.src, 24) : '';
     if (!c && !spec.srcHtml) return '';
-    return `<p class="dt-src-l">${esc(spec.srcLabel || (spec.kind || 'Record') + ' record')}</p>${c}${spec.srcHtml || ''}<p class="dt-note">Chips give the book and page: WRIGHT is Robert K. Wright Jr., <i>The Continental Army</i> (1983; pages of the 2006 printing); PECKHAM is Howard H. Peckham, ed., <i>The Toll of Independence</i> (1974). Hover a chip for the full reference.</p>`;
+    return `<p class="dt-src-l">${esc(spec.srcLabel || (spec.kind || 'Record') + ' record')}</p>${c}${spec.srcHtml || ''}<p class="dt-note">Chips give the book and page: WRIGHT is Robert K. Wright Jr., <i>The Continental Army</i> (1983; pages of the 2006 printing); PECKHAM is Howard H. Peckham, ed., <i>The Toll of Independence</i> (1974); HEITMAN is Francis B. Heitman, <i>Historical Register of Officers of the Continental Army</i> (1914). Hover a chip for the full reference.</p>`;
   }
   function shell(spec) {
     const type = spec.type || 'record';
@@ -295,6 +295,7 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
       const est = sv.some(r => r[8] && r[0]);
       S.push({ g: 'timeline', title: 'Service', n: sv.length, html: html + (est ? '<p class="dt-note dt-estnote"><span class="dt-d dt-est">c.</span> Approximate: the record gives no date, so it is estimated from the neighbouring entries.</p>' : '') });
     }
+    if (u.fo && u.fo.length) S.push({ g: 'command', title: 'Field officers', n: u.fo.length, html: `<ol class="dt-tl">${more(u.fo.map(r => `<li><span class="dt-d">${esc(rng(r[3], r[4]) || 'date unknown')}</span> ${r[0] ? L('person', r[0], r[1]) : esc(r[1])} <span class="dt-tag">${esc(r[2] || '')}</span>${r[5] ? ` <span class="dt-note">${esc(r[5])}</span>` : ''} ${cite(r[6], 1)}</li>`), 30)}</ol><p class="dt-note">Colonels, lieutenant colonels and majors with their dates of rank, from Heitman's <i>Historical Register</i>.</p>` });
     if (u.co && u.co.length) S.push({ g: 'timeline', title: 'Companies', n: u.co.length, cls: 'dt-cos', id: 'dt-companies', html: companiesHtml(u.co) });
     if (u.tk && u.tk.length > 1) {
       const tk = u.tk;
@@ -375,7 +376,11 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
       if (uk && uk.some(v => v)) t += `<tr><td>American</td>${lossCells(uk)}<td>${cite(e.src, 2)}</td></tr>`;
       if (ok && ok.some(v => v)) t += `<tr><td>${esc(e.ops && !/^csa$/i.test(e.ops) ? e.ops.replace(/^OTHER:/i, '') : 'British')}</td>${lossCells(ok)}<td>${cite(e.src, 2)}</td></tr>`;
       lr.forEach(r => { t += `<tr class="dt-lr"><td>${esc((r[0] || 'loss record').replace(/_/g, ' '))}${r[6] ? ` <span class="dt-tag">${esc(r[6] === 'sum_mismatch' ? 'sum differs' : 'editor total')}</span>` : ''}</td>${lossCells([r[1], r[2], r[3], r[4]])}<td>${cite(r[5], 2)}</td></tr>`; });
-      S.push({ g: 'overview', title: 'Casualties', html: t + '</tbody></table></div>' });
+      S.push({ g: 'overview', title: 'Casualties', html: t + '</tbody></table></div>' + (e.ho && e.ho.length ? '<p class="dt-note">The officers named by Heitman are part of the American losses above, counted again by name; they are not added to them.</p>' : '') });
+    }
+    if (e.ho && e.ho.length) {
+      const items = e.ho.map(r => `<li><span class="dt-tag">${esc(r[4])}</span> ${r[0] ? L('person', r[0], r[1]) : esc(r[1])}${r[2] ? ` <span class="dt-note">(${esc(r[2])})</span>` : ''}${r[3] ? ` ${esc(r[3])}` : ''}${r[5] ? `, ${L('unit', r[5], r[6])}` : ''} ${cite(r[7], 1)}</li>`);
+      S.push({ g: 'related', title: 'Officers killed, wounded or captured', n: e.ho.length, html: `<ul class="dt-list">${more(items, 40)}</ul><p class="dt-note">Continental and militia officers whose entries in Heitman’s <i>Historical Register</i> record a wound, death or capture here on this date, with the appointment they then held.</p>` });
     }
     const dd = d => d === 0 ? 'same day' : `${Math.abs(d)} day${Math.abs(d) === 1 ? '' : 's'} ${d < 0 ? 'earlier' : 'later'}`;
     const nb = (e.nb || []).filter(r => Math.abs(r[2] || 0) <= 7 && CW.data.event(r[0])).sort((a, b) => (a[2] || 0) - (b[2] || 0) || a[1] - b[1]);
@@ -389,7 +394,7 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
     }
     if (uu.length) {
       const items = uu.map(u => CW.data.unit(u)).filter(Boolean).sort((a, b) => stName(a.state).localeCompare(stName(b.state)) || a.name.localeCompare(b.name, undefined, { numeric: true })).map(u => `<li>${L('unit', u.id, u.name)}</li>`);
-      S.push({ g: 'related', title: 'American units engaged', n: items.length, html: `<ul class="dt-list dt-cols">${more(items, 60)}</ul><p class="dt-note">Inferred, not stated by either book: regiments whose campaign credit (Wright) covers this date and whose inferred position was near the place.</p>` });
+      S.push({ g: 'related', title: 'American units engaged', n: items.length, html: `<ul class="dt-list dt-cols">${more(items, 60)}</ul><p class="dt-note">Mostly inferred, not stated by any of the books: regiments whose campaign credit (Wright) covers this date and whose inferred position was near the place, or that Peckham's text names. A regiment is attested when Heitman records one of its officers killed, wounded or captured here.</p>` });
     }
     const ul = uk ? (+uk[3] || (+uk[0] || 0) + (+uk[1] || 0) + (+uk[2] || 0)) : 0;
     const cls = e.c != null ? e.c : core && core.cls;
@@ -474,7 +479,7 @@ ${facts.length ? `<dl class="dt-facts" style="--n:${facts.length}">${facts.map((
     const cmd = x.cmd || [];
     const dts = cmd.flatMap(r => [r[4], r[5]]).filter(Boolean).sort();
     const S = [{ g: 'overview', title: 'Overview', html: kv([['Side', esc(CW.util.sideName ? CW.util.sideName(x.sd || '') : (x.sd || ''))], ['Branch', esc(cap1(x.b || ''))], ['Ranks', esc(String(x.rk || '').split(';').map(t => t.trim()).filter(Boolean).join(', ')), x.src], ['Fate', esc(x.f || ''), x.f ? x.src : null], ['Also written', esc((x.va || '').split(';').filter(v => v && v !== x.n).join('; '))]]) }];
-    if (cmd.length) S.push({ g: 'command', title: 'Commands', n: cmd.length, cls: 'dt-cmds', html: `<ol class="dt-tl">${cmd.map(r => `<li><span class="dt-d">${esc(rng(r[4], r[5]) || 'date unknown')}</span> ${r[0] ? L('cmd', r[0], r[1]) : esc(r[1])}${r[2] ? ` <span class="dt-tag">${esc(r[2])}</span>` : ''}${r[3] ? ` <span class="dt-note">${esc(r[3])}</span>` : ''}${r[7] ? ' <span class="dt-tag" title="Dates inferred from the command table">inferred</span>' : ''} ${cite(r[6], 3)}</li>`).join('')}</ol>` });
+    if (cmd.length) S.push({ g: 'command', title: 'Commands', n: cmd.length, cls: 'dt-cmds', html: `<ol class="dt-tl">${cmd.map(r => `<li><span class="dt-d">${esc(rng(r[4], r[5]) || 'date unknown')}</span> ${r[0] ? L(/^U/.test(r[0]) ? 'unit' : 'cmd', r[0], r[1]) : esc(r[1])}${r[2] ? ` <span class="dt-tag">${esc(r[2])}</span>` : ''}${r[3] ? ` <span class="dt-note">${esc(r[3])}</span>` : ''}${r[7] ? ' <span class="dt-tag" title="Dates inferred from the command table">inferred</span>' : ''} ${cite(r[6], 3)}</li>`).join('')}</ol>` });
     const ro = x.ro || [];
     if (ro.length) S.push({ g: 'related', title: 'Roles as printed', n: ro.length, html: `<ul class="dt-list">${more(ro.map(r => `<li>${esc(r[0] || '')} ${esc(r[1] || '')} <span class="dt-note">${esc(rng(r[2], r[3]))}</span></li>`), 30)}</ul>` });
     const rk = String(x.rk || '').split(/[;,]/).map(s => s.trim()).filter(Boolean);

@@ -31,7 +31,7 @@
     units: 'Every Continental and state regiment, corps and company in Wright’s lineages, with its state, arm, service dates and linked engagements.',
     events: 'Every engagement with American losses in Peckham, plus the troop movements and campaign records, in date order.',
     campaigns: 'Campaigns and named operations, with their theaters, dates and engagements.',
-    persons: 'Commanders and other persons named in Wright and Peckham, American and British.',
+    persons: 'Commanders and other persons named in Wright, Peckham and Heitman: generals, regimental field officers, and British and Loyalist commanders.',
     commands: 'Armies, departments, divisions and brigades of the Continental Army, plus the opposing forces Peckham names.',
     vessels: 'American and British ships named in Peckham’s naval engagements.',
     locations: 'Every place named in the records, with the events fought there. Open one for its page and map.'

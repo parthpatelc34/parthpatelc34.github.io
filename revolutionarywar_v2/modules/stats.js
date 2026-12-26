@@ -232,17 +232,30 @@
 
   function chartRegiments(grid) {
     if (!S.top_regiments_killed || !has(S.top_regiments_killed, 'rows')) { const el = emptyCard(grid, 'st-c-reg', 'Bloodiest regiments', 'Neither book gives losses regiment by regiment: Peckham counts American losses per engagement, and Wright records lineages, not casualties. There is no regimental loss table to chart.'); el.classList.add('st-wide'); return; }
-    const ser = [['Killed & mortally wounded', 2], ['Died of disease', 1]];
+    const ser = [['Officers killed & mortally wounded', 2], ['Officers died in service', 1]];
     const rows = S.top_regiments_killed.rows.slice(0, 25).map(r => ({ key: r[0], label: r[1], vals: [r[2] || 0, r[3] || 0], r }));
-    const el = card(grid, 'st-c-reg', 'Bloodiest regiments', `Top 25 by killed and mortally wounded. Click for the record.`, ser);
+    const el = card(grid, 'st-c-reg', 'Bloodiest regiments', `Officers only: the 25 regiments that lost the most officers, killed in action or died in service, in Heitman’s register. Each death is credited to the regiment the officer then belonged to; no source gives enlisted losses by regiment. Click for the record.`, ser);
     el.classList.add('st-wide');
     hbars(el, rows, ser, {
-      title: 'Top 25 regiments by killed and mortally wounded', desc: rows.length ? `Horizontal stacked bars. First: ${rows[0].label}, ${nf(rows[0].vals[0])} killed.` : '',
-      onPick: d => openDrill(esc(d.r.label), 'Regimental loss record.', [
+      title: 'Top 25 regiments by officer deaths', desc: rows.length ? `Horizontal stacked bars. First: ${rows[0].label}, ${nf(rows[0].vals[0] + rows[0].vals[1])} officers.` : '',
+      onPick: d => openDrill(esc(d.r.label), 'Officer deaths in Heitman’s register.', [
         { h: 'Unit', f: r => cw.util.link('unit', r[0], esc(r[1])) },
-        { h: 'Killed & m.w.', n: 1, f: r => nf(r[2] || 0) }, { h: 'Disease', n: 1, f: r => nf(r[3] || 0) },
+        { h: 'Killed & m.w.', n: 1, f: r => nf(r[2] || 0) }, { h: 'Died in service', n: 1, f: r => nf(r[3] || 0) },
         { h: 'Total', n: 1, f: r => nf(r[4] || 0) }, { h: 'Source', f: r => cite(r[6]) },
       ], [d.r.r]),
+    });
+  }
+
+  function chartTroops(grid) {
+    const T = S.troops_by_state;
+    if (!T || !has(T, 'rows')) return;
+    const ser = [['Continental Army', 2], ['State troops & militia', 5]];
+    const rows = Object.entries(T.rows).map(([k, v]) => ({ key: k, label: stateName(k), vals: [v[0] || 0, v[1] || 0], v })).sort((a, b) => d3.sum(b.vals) - d3.sum(a.vals));
+    const el = card(grid, 'st-c-troops', 'Troops furnished by each state', `Men furnished to the war by each of the thirteen states, from the paymaster general’s estimate that Heitman prints. ${cite(T.src)} Enlistments, not men: many served several terms and are counted each time. Click a bar for the state’s Continental units.`, ser);
+    hbars(el, rows, ser, {
+      title: 'Troops furnished by state, stacked by service', desc: rows.length ? `Horizontal stacked bars of ${rows.length} states. Largest: ${rows[0].label}, ${nf(d3.sum(rows[0].vals))}.` : '',
+      onPick: d => openDrill(`Units of ${esc(d.r.label)}`, `${nf(d.r.v[0])} Continental and ${nf(d.r.v[1])} state troops and militia furnished. Continental units raised in the state.`,
+        UN_COLS, unitsWhere(r => r[1] === d.r.key), T.src),
     });
   }
 
@@ -371,7 +384,7 @@
     const grid = el.querySelector('.st-grid');
     compare(el.querySelector('#st-cmpwrap'));
     // Two monthly charts side by side, the two by-state lists side by side, the regiment list across the width.
-    const charts = [chartMonthlyLosses, chartEventsMonth, chartStates, chartUnits, chartRegiments];
+    const charts = [chartMonthlyLosses, chartEventsMonth, chartStates, chartUnits, chartTroops, chartRegiments];
     const paint = () => {
       grid.innerHTML = '';
       charts.forEach(f => { try { f(grid); } catch (e) { console.error('stats chart', f.name, e); } });
