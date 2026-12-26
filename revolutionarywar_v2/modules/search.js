@@ -1,7 +1,6 @@
-// Global search: header box, "/" or Ctrl/Cmd-K. Builds its index on first focus from the engagements in memory
-// plus data/people.json, ships.json and places.json (each loaded once; a missing file just leaves its group empty).
+// Global search: header box, "/" or Ctrl/Cmd-K. Lazily loads x/search.json on first focus.
 (() => {
-  const GROUPS = [['e', 'Engagements'], ['p', 'Commanders'], ['s', 'Ships'], ['l', 'Places']];
+  const GROUPS = [['u', 'Regiments & units'], ['e', 'Engagements & events'], ['c', 'Campaigns'], ['p', 'Commanders & people'], ['l', 'Places']];
   const PER_GROUP = 6;
   let IX = null, loading = null;
 
@@ -44,19 +43,8 @@
       tscore: new Float32Array(n), tstamp: new Uint32Array(n), tgen: 0 };
   }
 
-  /* rows: [type, id, display name, extra tokens, hint, weight] */
-  const SDN = { A: 'American', B: 'British', L: 'Loyalist', F: 'French', I: 'Indian' };
-  function rowsFrom(people, ships, places) {
-    const U = CW.util, rows = [], tk = a => a.filter(Boolean).map(norm).join(' ');
-    for (const e of CW.data.ev()) rows.push(['e', e.id, e.nm || e.id, tk([U.reg(e.st), e.st, String(e.y), U.types[e.ty], (e.ac || []).join(' '), (e.ec || []).join(' '), (e.ships || []).map(x => x.n).join(' ')]), [U.dateP(e), U.reg(e.st)].filter(Boolean).join(' · '), Math.min(e.loss || 0, 400)]);
-    for (const p of people || []) rows.push(['p', p.id, p.n || p.h, tk([p.h, p.r]), [p.r, SDN[p.sd]].filter(Boolean).join(' · ') + ((p.ev || []).length ? ` · ${(p.ev || []).length} engagement${(p.ev || []).length === 1 ? '' : 's'}` : ''), (p.ev || []).length * 20]);
-    for (const x of ships || []) rows.push(['s', x.id, x.n || x.h, tk([x.h]), [SDN[x.sd], (x.ev || []).length ? `${(x.ev || []).length} engagement${(x.ev || []).length === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · '), (x.ev || []).length * 5]);
-    for (const x of places || []) rows.push(['l', x.id, x.n || x.h, tk([x.h, U.reg(x.st), x.st]), [U.reg(x.st), (x.ev || []).length ? `${(x.ev || []).length} engagement${(x.ev || []).length === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · '), (x.ev || []).length * 5]);
-    return rows;
-  }
   function load() {
-    if (!loading) loading = CW.ready.then(() => Promise.all([CW.data.people(), CW.data.ships(), CW.data.places()]))
-      .then(([p, s, l]) => { IX = build({ rows: rowsFrom(p, s, l), abbr: {}, ord: {} }); return IX; })
+    if (!loading) loading = fetch('x/search.json').then(r => r.json()).then(d => { IX = build(d); return IX; })
       .catch(e => { loading = null; throw e; });
     return loading;
   }
@@ -197,7 +185,15 @@
   const esc = s => CW.util.esc(s);
   let box, inp, list, sel = -1, items = [], timer = 0;
 
-  function hintFor(r) { return r[4] || ''; }
+  function hintFor(r) {
+    const parts = [];
+    if (r[0] === 'u') { const u = CW.data.unit && CW.data.unit(r[1]); if (u && u.state) parts.push(CW.util.states[u.state] || u.state); }
+    else if (r[0] === 'e') { const e = CW.data.event && CW.data.event(r[1]); if (e && e.state) parts.push(e.state); }
+    else if (r[0] === 'l') { const m = /, ([A-Z]{2})$/.exec(r[2]); if (m) parts.push(CW.util.states[m[1]] || m[1]); }
+    else if (r[0] === 'c') { const c = CW.data.campaign && CW.data.campaign(r[1]); if (c && c.states && c.states.length) parts.push(c.states.join(', ')); }
+    if (r[4]) parts.push(r[4]);
+    return parts.map(p => String(p).split(/\s*[;,]\s*/).filter(Boolean).join(', ')).join(' · ');
+  }
 
   function hl(name, q) {
     const qt = toks(q).filter(t => t.length > 1 || toks(q).length === 1);
@@ -235,11 +231,35 @@
     if (el) { el.classList.add('on'); el.scrollIntoView({ block: 'nearest' }); inp.setAttribute('aria-activedescendant', el.id); }
   }
 
+  async function openPerson(id, name) {
+    try {
+      const o = await CW.data.orgs();
+      const P = o.persons || [];
+      let idx = P.findIndex(p => p[0] === name);
+      if (idx < 0) { const nn = norm(name); idx = P.findIndex(p => norm(p[0]) === nn); }
+      if (idx >= 0) return CW.openDetail('person', 'P' + idx);
+    } catch (e) { /* fall through */ }
+    // fallback: render from x/person shard
+    const sh = ('0' + (parseInt(id.slice(1, 3), 16) % 64).toString(16)).slice(-2);
+    let d = null; try { d = (await (await fetch(`x/person/${sh}.json`)).json())[id]; } catch (e) { d = null; }
+    if (!d) return;
+    const cmd = (d.cmd || []).map(c => `<li>${esc(c[3] || '')} ${esc(c[1])} <small>${esc(CW.util.range(c[4] || '', c[5] || ''))}</small> ${CW.util.cite(c[6] || '')}</li>`).join('');
+    CW.ui.drawer.open(`<h2>${esc(d.n)}</h2><p>${esc([d.sd && CW.util.sideName ? CW.util.sideName(d.sd) : d.sd, d.f].filter(Boolean).join(' · '))}</p><ul>${cmd}</ul><p>${CW.util.cite(d.src || '')}</p>`, { title: d.n });
+  }
+
   function choose(r) {
     if (!r) return;
     close(true);
-    const [t, id] = r;
-    CW.openDetail({ e: 'event', p: 'person', s: 'ship', l: 'place' }[t], id);
+    const [t, id, name] = r;
+    if (t === 'u') CW.openDetail('unit', id);
+    else if (t === 'e') CW.openDetail('event', id);
+    else if (t === 'c') CW.openDetail('campaign', id);
+    else if (t === 'p') openPerson(id, name);
+    else if (t === 'l') {
+      const l = CW.data.loc(id);
+      if (CW.currentTab() !== 'map') CW.showTab('map');
+      if (l && l.lat != null) setTimeout(() => { CW.map.focus(`${l.lon},${l.lat},6`); }, 30);
+    }
   }
 
   function close(blur) { list.hidden = true; if (blur) { inp.value = ''; inp.blur(); } }
@@ -254,7 +274,7 @@
   function mount() {
     box = document.createElement('div');
     box.className = 'srch';
-    box.innerHTML = `<input type="search" class="srch-i" placeholder="Search  ( / )" title="Search engagements, commanders, ships and places" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="srch-l" autocomplete="off" spellcheck="false"><div class="srch-l" id="srch-l" role="listbox" hidden></div>`;
+    box.innerHTML = `<input type="search" class="srch-i" placeholder="Search  ( / )" title="Search units, battles, campaigns, people, places" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="srch-l" autocomplete="off" spellcheck="false"><div class="srch-l" id="srch-l" role="listbox" hidden></div>`;
     CW.ui.add('tabs-end', box, { order: -10, id: 'cw-search' });
     window.addEventListener('hashchange', () => close(true));
     inp = box.querySelector('input'); list = box.querySelector('.srch-l');

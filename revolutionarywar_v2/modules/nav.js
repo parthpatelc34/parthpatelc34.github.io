@@ -1,4 +1,4 @@
-/* nav.js: grouped top bar (Explore, Engagements, Commanders, Ships, Places, Losses, Sources, About), sub-tab row,
+/* nav.js: grouped top bar (Explore, Fighting, Armies, Order of battle, Navy, Browse, Insights, About), sub-tab row,
    mobile menu sheet, "g then letter" shortcuts and per-route document titles.
    The flat #tabs buttons stay in the DOM (router and modules rely on them) but are hidden;
    this module drives them through CW.showTab. */
@@ -7,17 +7,17 @@
   const $ = s => document.querySelector(s);
   const GROUPS = [
     { id: 'explore', label: 'Explore', items: [{ v: 'map', label: 'Map', k: 'm' }, { v: 'timeline', label: 'Timeline', k: 't' }] },
-    { id: 'fighting', label: 'Engagements', items: [{ v: 'events', label: 'Military', k: 'b' }, { v: 'naval', label: 'Naval', k: 'n' }] },
-    { id: 'people', label: 'Commanders', items: [{ v: 'people', label: 'Commanders', k: 'p' }] },
-    { id: 'ships', label: 'Ships', items: [{ v: 'ships', label: 'Ships', k: 's' }] },
-    { id: 'places', label: 'Places', items: [{ v: 'places', label: 'Places', k: 'l' }] },
-    { id: 'losses', label: 'Losses', items: [{ v: 'losses', label: 'Losses', k: 'c' }] },
-    { id: 'sources', label: 'Sources', items: [{ v: 'sources', label: 'Sources', k: 'r' }] },
-    { id: 'about', label: 'About', items: [{ v: 'data', label: 'About', k: 'a' }] }
+    { id: 'fighting', label: 'Fighting', items: [{ v: 'events', label: 'Battles', k: 'b' }, { v: 'camps', label: 'Campaigns', k: 'c' }, { v: 'ops', label: 'Raids & expeditions', k: 'x' }, { v: 'moves', label: 'Movements', k: 'v' }] },
+    { id: 'armies', label: 'Armies', items: [{ v: 'units', label: 'Regiments', k: 'r' }, { v: 'cmds', label: 'Commands', k: 'd' }, { v: 'people', label: 'Commanders', k: 'p' }] },
+    { id: 'oob', label: 'Order of battle', items: [{ v: 'oob', label: 'Order of battle', k: 'o' }] },
+    { id: 'navy', label: 'Navy', items: [{ v: 'navy', label: 'Navy', k: 'n' }] },
+    { id: 'browse', label: 'Browse', items: [{ v: 'browse', label: 'Browse all data', k: 'l' }] },
+    { id: 'insights', label: 'Insights', items: [{ v: 'stats', label: 'Statistics', k: 's' }] },
+    { id: 'about', label: 'About', items: [{ v: 'data', label: 'Data & method', k: 'a' }] }
   ];
   const ITEM = {}; GROUPS.forEach(g => g.items.forEach(it => { ITEM[it.v] = { ...it, g }; }));
-  const TITLE = { home: '', map: 'Map', timeline: 'Timeline', events: 'Military engagements', naval: 'Naval actions', people: 'Commanders', ships: 'Ships', places: 'Places', losses: 'Losses', sources: 'Sources', data: 'About' };
-  const SITE = 'The Toll of Independence · American engagements and losses, 1775–1783';
+  const TITLE = { home: '', map: 'Map', timeline: 'Timeline', events: 'Battles & engagements', camps: 'Campaigns', ops: 'Raids & expeditions', moves: 'Troop movements', units: 'Regiments', oob: 'Order of battle', cmds: 'Commands', people: 'Commanders', navy: 'Navy', stats: 'Statistics', browse: 'Browse all data', data: 'Data & method' };
+  const SITE = 'Continental Army · Every regiment, every engagement, 1775–1783';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const exists = v => !!document.getElementById('v-' + v);
   const last = {}; // last-visited item per group
@@ -138,7 +138,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); moveInd(); }).observe(top);
 
   /* ---------- titles ---------- */
-  const DT = { event: 'Engagement', person: 'Commander', ship: 'Ship', place: 'Place', region: 'State or region' };
+  const DT = { unit: 'Regiment', event: 'Engagement', campaign: 'Campaign', camp: 'Campaign', loc: 'Place', person: 'Commander', cmd: 'Command', vessel: 'Vessel', naval: 'Naval action', formation: 'Formation' };
   function title() {
     let t = TITLE[CW.currentTab()] ?? '';
     const cur = CW.route && CW.route.current ? CW.route.current() : null;
@@ -147,7 +147,7 @@
       const name = h && h.textContent.trim();
       t = name ? name.slice(0, 80) : (DT[cur.detail.type] || 'Record');
     }
-    document.title = t ? `${t} · The Toll of Independence` : SITE;
+    document.title = t ? `${t} · Continental Army` : SITE;
   }
   let titleT = 0; const queueTitle = () => { clearTimeout(titleT); titleT = setTimeout(title, 60); };
 

@@ -526,7 +526,7 @@
   }
   if (CW.util) { CW.util.label = label; CW.util.theater = theater; }
 
-  /* letter under which a unit is filed: its state name, or for stateless units (U.S. forces etc.) its service name, skipping leading numbers/companies */
+  /* letter under which a unit is filed: its state name, or for stateless units (Continental units etc.) its service name, skipping leading numbers/companies */
   /* one-line note above an A–Z bar (kept outside the bar so it does not scroll away on phones) */
   function azHint(az, txt) {
     let h = az.previousElementSibling;
@@ -536,10 +536,12 @@
   function unitLetter(name, stateName) {
     const n = String(name || ''), s = String(stateName || '');
     if (s) return s;
-    if (/\bU\.\s?S\.|United States/.test(n)) return 'U';
-    if (/Veteran Reserve|Invalid Corps/i.test(n)) return 'V';
-    if (/Corps d'Afrique/i.test(n)) return 'C';
-    return n.replace(/^(?:(?:\d+(?:st|nd|rd|th|d)?|Battery [A-Z]|Company [A-Z]|\d+\w* (?:Company|Battalion|Regiment))[,\s]+)+/i, '');
+    if (/Additional Continental/i.test(n)) return 'A';
+    if (/Canadian/i.test(n)) return 'C';
+    if (/Legion|Partisan Corps/i.test(n)) return 'L';
+    if (/Invalid/i.test(n)) return 'I';
+    if (/Continental|United States/i.test(n)) return 'C';
+    return n.replace(/^(?:(?:\d+(?:st|nd|rd|th|d)?|Battery [A-Z]|Company [A-Z]|\d+\w* (?:Company|Battalion|Regiment|Continental))[,\s]+)+/i, '');
   }
   CW.table = { mount, unitLetter, azHint, setDensity, get density() { return DENS; }, counts, all: () => [...all], pagerHtml };
   if (CW._tq) CW._tq.splice(0).forEach(f => { try { f(CW.table); } catch (e) { console.error('table', e); } });

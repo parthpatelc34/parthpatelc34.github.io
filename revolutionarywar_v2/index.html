@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Toll of Independence: every American engagement and loss of the Revolution mapped (1775–1783)</title>
-<meta name="description" content="All 1,331 military and 215 naval engagements in Howard H. Peckham's The Toll of Independence (1974) on a day-by-day map, with American killed, wounded and captured for each, commanders, ships and the book's yearly totals, cited to the page.">
-<meta property="og:title" content="The Toll of Independence: American engagements and losses, 1775–1783">
-<meta property="og:description" content="Howard H. Peckham's register of 1,546 engagements of the American Revolution and their American casualties, as a map, timeline and open data.">
-<meta property="og:type" content="website">
+<title>Every Continental regiment, every engagement: the Revolutionary War mapped (1775–1783)</title>
+<meta name="description" content="The regiments, commands and orders of battle of the Continental Army from Robert K. Wright's The Continental Army, and every engagement with American losses from Howard Peckham's The Toll of Independence, on a day-by-day map of the American Revolutionary War, 1775–1783, cited to the page.">
+<meta property="og:title" content="Every Continental regiment, every engagement: the Revolutionary War mapped">
+<meta property="og:description" content="Wright's The Continental Army and Peckham's The Toll of Independence extracted into a map and open data: regiments, commands, engagements and American losses, 1775–1783.">
 <meta property="og:url" content="https://parthpatelc34.github.io/revolutionarywar_v2/">
 <link rel="canonical" href="https://parthpatelc34.github.io/revolutionarywar_v2/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%230071e3%22/%3E%3C/svg%3E">
@@ -248,10 +247,11 @@ function ins(){if(!document.getElementById('cw-icons'))document.body.insertAdjac
 <div class="cw-top" id="cw-top" role="banner">
  <div class="cw-top-in">
   <button type="button" class="cw-burger" id="cw-burger" aria-expanded="false" aria-controls="cw-menu" aria-label="Open menu"><span class="cw-burger-i" aria-hidden="true"></span></button>
-  <a class="cw-wm" href="#home" aria-label="The Toll of Independence, home"><span class="cw-wm-t">The Toll of Independence</span><span class="cw-wm-s">American engagements and losses, 1775&ndash;1783</span></a>
+  <a class="cw-wm" href="#home" aria-label="Continental Army, home"><span class="cw-wm-t">Continental Army</span><span class="cw-wm-s">The Revolutionary War, 1775&ndash;1783</span></a>
   <nav class="cw-groups" id="cw-groups" aria-label="Sections"></nav>
   <nav class="tabs" id="tabs">
-   <button data-v="home">Home</button><button data-v="map" class="on">Map</button><button data-v="timeline">Timeline</button><button data-v="events">Military engagements</button><button data-v="naval">Naval actions</button><button data-v="people">Commanders</button><button data-v="ships">Ships</button><button data-v="places">Places</button><button data-v="losses">Losses</button><button data-v="sources">Sources</button><button data-v="data">About</button>
+   <button data-v="home">Home</button><button data-v="map" class="on">Map</button><button data-v="timeline">Timeline</button><button data-v="events">Battles &amp; engagements</button><button data-v="camps">Campaigns</button><button data-v="ops">Raids &amp; expeditions</button><button data-v="moves">Troop movements</button><button data-v="units">Regiments</button>
+   <button data-v="cmds">Commands</button><button data-v="people">Commanders</button><button data-v="navy">Navy</button><button data-v="data">Data &amp; method</button>
    <div class="cw-slot" data-slot="tabs-end"></div>
   </nav>
  </div>
@@ -268,28 +268,31 @@ function ins(){if(!document.getElementById('cw-icons'))document.body.insertAdjac
     <div class="bigdate" id="date">April 19, 1775<small id="dnote">Loading…</small></div>
     <div class="ctl">
      <button class="btn" id="play" aria-pressed="false">Play</button>
-     <select id="zoom" aria-label="Map area"><option value="" hidden>Custom view</option><option value="all">Whole war</option><option value="ne">New England &amp; Canada</option><option value="mid">Middle states</option><option value="south">The South</option><option value="west">Western frontier</option><option value="wi">West Indies</option><option value="atl">Atlantic &amp; Europe</option></select>
+     <select id="zoom" aria-label="Map area"><option value="" hidden>Custom view</option><option value="all">Whole war</option><option value="ne">New England</option><option value="nynj">New York &amp; New Jersey</option><option value="pade">Pennsylvania &amp; Delaware</option><option value="ches">Chesapeake &amp; Virginia</option><option value="south">Carolinas, Georgia &amp; Florida</option><option value="west">The West</option><option value="can">Canada</option><option value="wi">West Indies</option><option value="atl">West Indies &amp; Atlantic</option></select>
      <select id="speed" aria-label="Speed"><option value="1">1 day/sec</option><option value="3">3 days/sec</option><option value="7" selected>1 week/sec</option><option value="30">1 month/sec</option></select>
      <span class="cw-slot" data-slot="map-controls"></span>
-     <select id="chap" aria-label="State or region"><option value="">All states &amp; regions</option></select>
-     <select id="res" aria-label="Result"><option value="">All results</option><option value="A">American success</option><option value="B">Enemy success</option><option value="I">Inconclusive or not stated</option></select>
+     <select id="chap" aria-label="State"><option value="">All states &amp; regions</option></select>
+     <select id="campsel" aria-label="Campaign"><option value="">All campaigns</option></select>
     </div>
    </div>
-   <div class="mapbox" id="mapbox"><svg id="base" viewBox="0 0 975 610" aria-hidden="true"></svg><canvas id="ncv" aria-hidden="true"></canvas><canvas id="cv" tabindex="0" aria-label="Map of engagements. Click a point for details; arrow keys step a week; space plays."></canvas><div id="mvtip" class="tipb" hidden></div><div class="cw-slot" data-slot="map-overlay"></div></div>
+   <div class="mapbox" id="mapbox"><svg id="base" viewBox="0 0 975 610" aria-hidden="true"></svg><canvas id="ncv" aria-hidden="true"></canvas><canvas id="cv" tabindex="0" aria-label="Map of engagements and unit positions. Click a point for details; arrow keys step a week; space plays."></canvas><div id="mvtip" class="tipb" hidden></div><div class="cw-slot" data-slot="map-overlay"></div></div>
    <canvas id="hist" tabindex="0" role="slider" aria-label="Date. Bars show engagements per week; click or drag to move in time"></canvas>
    <div class="keys" id="mvkey"></div>
    <p class="note fs-s">Drag along this chart to move through the war; each bar is one week of engagements. Arrow keys step a week, space plays.</p>
    <div class="keys">
-    <label><input type="checkbox" id="f0" checked><i style="background:var(--red)"></i>Battles, sieges and assaults</label>
-    <label><input type="checkbox" id="f1" checked><i style="background:var(--sk)"></i>Skirmishes, ambushes and raids</label>
-    <label><input type="checkbox" id="f2" checked><i style="background:var(--ex)"></i>Captures, bombardments, surrenders</label>
-    <label><input type="checkbox" id="f3" checked><i style="background:var(--accent)"></i>Naval actions</label>
+    <label><input type="checkbox" id="f0" checked><i style="background:var(--red)"></i>Battles, assaults, sieges, naval actions</label>
+    <label><input type="checkbox" id="f1" checked><i style="background:var(--sk)"></i>Skirmishes, ambushes, bombardments, captures</label>
+    <label><input type="checkbox" id="f2" checked><i style="background:var(--ex)"></i>Raids</label>
+    <label><input type="checkbox" id="f3"><i style="background:var(--inc)"></i>Troop movements</label>
     <span><i class="ring ring-ink"></i>Major (a battle or siege, or 100+ American losses)</span>
    </div>
    <div class="keys mt">
-    <label><input type="checkbox" id="grr" checked> Rivers and lakes</label>
-    <label><input type="checkbox" id="gct" checked> Towns of the period</label>
-    <label><input type="checkbox" id="gsure"> Fade approximate positions</label>
+    <label><input type="checkbox" id="gcp" checked> Campaign areas</label>
+    <label><input type="checkbox" id="gmv" checked> Continental regiments</label>
+    <label><input type="checkbox" id="grr" checked> Rivers</label>
+    <label hidden style="display:none"><input type="checkbox" id="grail" disabled> Moves follow the railroads (no railroads in 1775)</label>
+    <label><input type="checkbox" id="gsure"> Fade guessed positions</label>
+    <input type="search" id="ufind" hidden aria-hidden="true" tabindex="-1" list="ulist"><datalist id="ulist"></datalist>
    </div>
    <div class="cw-slot" data-slot="map-below"></div>
   </div>
@@ -301,62 +304,65 @@ function ins(){if(!document.getElementById('cw-icons'))document.body.insertAdjac
   </aside>
  </div>
 </section>
-<section class="view" id="v-events"><h2 class="v-title">Military engagements</h2><p class="note">Every land engagement Peckham found in which Americans took part and suffered or inflicted losses, 1775–1783 (book pp. 3–99), with American killed, wounded, captured, missing and deserted. Figures in parentheses were deduced by the compiler rather than reported.</p><div class="tw"></div></section>
-<section class="view" id="v-naval"><h2 class="v-title">Naval actions</h2><p class="note">Fights between warships involving American naval or state vessels and privateers carrying commissions (book pp. 107–127). Actions between ships and shore batteries are counted with the military engagements.</p><div class="tw"></div></section>
-<section class="view" id="v-people"><h2 class="v-title">Commanders</h2><p class="note">Officers on either side named in the engagement entries, from the book’s index (pp. 151–176), with the rank they held when first mentioned.</p><div class="tw"></div></section>
-<section class="view" id="v-ships"><h2 class="v-title">Ships</h2><p class="note">American, state, privateer and British vessels named in the engagement entries, from the book’s index.</p><div class="tw"></div></section>
-<section class="view" id="v-places"><h2 class="v-title">Places</h2><p class="note">Engagements and American losses by modern state or region. Peckham notes that New Jersey saw the most engagements (238), followed by New York (228); the counts here follow the place each entry was assigned to.</p><div class="tw" id="tw-regions"></div><h3 class="pl-h">Places in the index</h3><div class="tw" id="tw-places"></div></section>
-<section class="view" id="v-losses" aria-label="Losses"></section>
-<section class="view" id="v-sources" aria-label="Sources"></section>
+<section class="view" id="v-events"><h2 class="v-title">Battles &amp; engagements</h2><p class="note">Fighting only: every engagement in Peckham&rsquo;s <i>The Toll of Independence</i> in which Americans were killed, wounded or captured, from battles and sieges to skirmishes, ambushes and bombardments. Raids and captures, troop movements and campaigns have their own tabs.</p><div class="tblbar"><input type="search" placeholder="Search battles, places, states…" data-t="events"><select id="evcat"><option value="">All fighting</option><option value="0">Battles, assaults, sieges, naval actions</option><option value="1">Skirmishes, ambushes, bombardments, captures</option></select><select id="evst"><option value="">All states</option></select><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-camps"><h2 class="v-title">Campaigns</h2><p class="note">Campaigns as Wright groups them, each with the engagements fought within it (from Peckham) and the Continental units that took part. Pick one to see its reach on the map.</p><div class="tblbar"><input type="search" placeholder="Search campaigns…" data-t="camps"><select id="cth"><option value="">All theaters</option></select><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-ops"><h2 class="v-title">Raids &amp; expeditions</h2><p class="note">Raids on towns, farms, posts and shipping, by either side. Peckham lists only those that cost Americans killed, wounded or captured, so every one here met some resistance or loss. Captures of posts and parties are counted with the fighting.</p><div class="tblbar"><input type="search" placeholder="Search raids…" data-t="ops"><select id="opst"><option value="">All states</option></select><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-moves"><h2 class="v-title">Troop movements</h2><p class="note">Marches, transfers, encampments and winter quarters of the Continental Army&rsquo;s commands as Wright describes them, with no fighting implied. Day-to-day positions of every unit are on the map.</p><div class="tblbar"><input type="search" placeholder="Search movements…" data-t="moves"><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-units"><h2 class="v-title">Regiments</h2><div class="tblbar"><input type="search" placeholder="Search regiments, e.g. 1st Maryland…" data-t="units"><select id="ust"><option value="">All states</option></select><select id="uarm"><option value="">All arms</option></select><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-cmds"><h2 class="v-title">Commands</h2><p class="note">Armies, departments, wings, divisions and brigades of the Continental Army from Wright&rsquo;s <i>The Continental Army</i>, with their commanders in order and the number of regiments assigned.</p><div class="tblbar"><input type="search" placeholder="Search commands…" data-t="cmds"><select id="ctype"><option value="">All types</option></select><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-people"><h2 class="v-title">Commanders</h2><div class="tblbar"><input type="search" placeholder="Search commanders…" data-t="people"><span class="count"></span></div><div class="tw"></div></section>
+<section class="view" id="v-navy"><div class="two"><div><h2>Ships named</h2><div class="tblbar"><input type="search" placeholder="Search ships…" data-t="vessels"><span class="count"></span></div><div class="tw" id="tw-vessels"></div></div><div><h2>Naval actions</h2><div class="tblbar"><input type="search" placeholder="Search naval actions…" data-t="naval"><span class="count"></span></div><div class="tw" id="tw-naval"></div></div></div></section>
 <section class="view" id="v-data">
 <div class="ab">
   <h2 class="v-title">About</h2>
-  <p class="ab-lead">Every fact on this site comes from one book: Howard H. Peckham, ed., <i>The Toll of Independence: Engagements &amp; Battle Casualties of the American Revolution</i> (Chicago: University of Chicago Press, 1974). This page explains how the book became the map, timeline and tables you can explore here.</p>
+  <p class="ab-lead">Every fact on this site comes from two books. Robert K. Wright Jr., <i>The Continental Army</i> (Washington, D.C.: U.S. Army Center of Military History, 1983; reprinted 2006, the printing whose page numbers are cited), gives the regiments, their lineages, the commands they served in and the army&rsquo;s organization year by year. Howard H. Peckham, ed., <i>The Toll of Independence: Engagements &amp; Battle Casualties of the American Revolution</i> (Chicago: University of Chicago Press, 1974), gives every engagement in which Americans suffered losses, with the killed, wounded, captured, missing and deserted. This page explains how the two books became the maps, timelines and records here.</p>
 
   <dl class="ab-facts">
-    <div><dt>Pages read</dt><dd>176</dd></div>
-    <div><dt>Military engagements</dt><dd data-stat="mil">—</dd></div>
-    <div><dt>Naval actions</dt><dd data-stat="nav">—</dd></div>
-    <div><dt>Index entries</dt><dd data-stat="idx">—</dd></div>
+    <div><dt>Books read</dt><dd>2</dd></div>
+    <div><dt>Events</dt><dd data-stat="events">1,545</dd></div>
+    <div><dt>Units</dt><dd data-stat="units">177</dd></div>
+    <div><dt>Commands</dt><dd data-stat="commands">148</dd></div>
   </dl>
 
   <section class="ab-sec">
-    <h3>The source</h3>
-    <p>Peckham’s research team searched fourteen state archives, the National Archives, state historical societies, newspapers and printed sources for every engagement of the war in which Americans fought (p. 135). The book lists the military engagements year by year in date order (pp. 3–99), then the naval actions (pp. 107–127), each with its place, a short description and the American killed, wounded, captured, missing and deserted, followed by yearly totals, a summary table (p. 130), a bibliography (from p. 135) and an index of commanders, ships and places (pp. 151–176).</p>
+    <h3>The sources</h3>
+    <p><b>Wright</b> is a work of the U.S. Army and in the public domain. Its first part is a history of how Congress and the states built, reorganized and disbanded the Continental Army from 1775 to 1783; its second part gives the lineage of every Continental regiment and corps: when it was raised, under what names, in which brigade and department it served, and how it ended. Lineages are shown here in full, with the page they come from.</p>
+    <p><b>Peckham</b> is &copy; 1974 by the University of Chicago. It lists, in date order, 1,331 military and 215 naval engagements in which Americans were killed, wounded, captured, missing or deserted, each with a one-line description and the losses in five columns. Because the book is in copyright, this site shows only its facts (date, place, commanders, losses) and Peckham&rsquo;s own one-line descriptions, each cited to the page. The book can be read in the <a href="https://archive.org/details/tollofindependen0000peck" target="_blank" rel="noopener">Internet Archive scan</a>.</p>
   </section>
 
   <section class="ab-sec">
     <h3>How it was made</h3>
     <ol class="ab-steps">
-      <li><b>Scanning.</b> The text comes from the scan of the book at the Internet Archive (<a href="https://archive.org/details/tollofindependen0000peck" target="_blank" rel="noopener">archive.org/details/tollofindependen0000peck</a>), read by optical character recognition into a page-by-page transcription that keeps the book’s page numbers.</li>
-      <li><b>Parsing.</b> Each row of the engagement tables became one record: the date as printed, the place heading, the description and the five loss columns. A blank loss column is recorded as zero. A figure the book prints in parentheses, which the compiler deduced rather than found reported, is kept and marked as an estimate. Rows that run over a page (“cont.”) were joined, footnotes were attached to their rows, and each record keeps the page or pages it is printed on.</li>
-      <li><b>Dates.</b> The book prints dates without the year and often leaves the date blank for a second entry on the same day; blanks were carried forward from the row above and the year taken from the section heading. Vague dates became ranges: “July” covers July 1–31, “Early Mar.” March 1–10, “Late summer” June to August. The date as printed is shown alongside the normalised one.</li>
-      <li><b>Cleaning.</b> AI agents corrected obvious scanning errors in the descriptions and place headings (for example “8.C.” for “S.C.”) without adding facts, and flagged rows whose text remained doubtful; those notes appear on the engagement’s page.</li>
-      <li><b>Classifying.</b> From the description alone, each engagement was given a type (battle, skirmish, raid, ambush, siege, assault, bombardment, capture, surrender, massacre, naval action), a result from the American point of view (success, enemy success, or inconclusive / not stated), the commanders named on each side, the ships named, the enemy losses and strengths the text states, and who the Americans fought.</li>
-      <li><b>Index.</b> The index was cleaned of scanning errors and split into commanders, ships and places, and each entry was linked to the engagements printed on the pages it cites.</li>
+      <li><b>Parsing.</b> Each book&rsquo;s text was split into chunks at section boundaries. Peckham&rsquo;s entries were read one by one into date, place heading, description and the five loss columns; scanning errors were corrected only where obvious, and no facts were added. Wright&rsquo;s lineages, organization tables and narrative were read into units, names over time, command assignments, commanders, campaigns and orders of battle, each line keeping its page.</li>
+      <li><b>Dates.</b> Peckham often prints only a month or a season. Such dates keep their precision: a month-only date is placed mid-month on the map and marked approximate. Long sieges are entered, as Peckham enters them, on the day they ended.</li>
+      <li><b>Geocoding.</b> Every place heading was located from the eighteenth-century place it names. Each location carries a precision flag: a named town, fort or ford; an area such as a county, river or stretch of coast; a state or region only; or a guess. Actions at sea are placed just offshore of the coast the book names, or in open water.</li>
+      <li><b>Positions.</b> Neither book gives a day-by-day record of where a regiment was. A unit&rsquo;s position on the map is inferred from its command assignments in Wright: its own station where Wright gives one, otherwise the brigade, department or army it belonged to on that date, and where Wright puts that command (in camp, in winter quarters, on the march, at a siege). Before its first assignment a regiment sits at its place of organization; its track ends at capture, furlough or disbandment. Where a position is inferred rather than stated, the segment is marked as guessed and fades when &ldquo;Fade guessed positions&rdquo; is on.</li>
+      <li><b>Linking.</b> Neither book says which regiments fought in which engagement, so every link between a regiment and an engagement here is inferred, by one of three rules, and marked as inferred on every page: (1) Peckham&rsquo;s description names the regiment, its colonel, or the brigade or division it belonged to that day, and the engagement lies in a campaign Wright&rsquo;s lineage credits to it; (2) Peckham names that state&rsquo;s Continentals or regular troops, the campaign is credited, and the regiment&rsquo;s inferred position is within 50 km that day; (3) the engagement was a battle, siege or assault or cost the Americans 50 or more, the campaign is credited, and the regiment was within 50 km. The record of each link says which rule made it.</li>
+      <li><b>Structuring.</b> Commands, commanders, orders of battle and chains of command are built from Wright&rsquo;s organization tables and narrative. Campaigns follow Wright&rsquo;s grouping; an engagement joins a campaign when it falls in the campaign&rsquo;s dates and area.</li>
     </ol>
   </section>
 
   <section class="ab-sec">
-    <h3>Places and the map</h3>
-    <p>Places were located from knowledge of eighteenth-century geography: old forts, towns, fords and plantations at their known sites, an engagement “off” a coast just offshore, and a route such as “Concord to Charlestown” at its midpoint. Each position carries a precision flag: a specific site, an area (a county, river, bay or stretch of coast), only a state or region, or a guess. The map marks the last two as approximate, and “Fade approximate positions” dims them. Regions follow modern state boundaries, with Canada, the West Indies, Europe and the open Atlantic as regions of their own.</p>
+    <h3>How it was checked</h3>
+    <p>Peckham closes with a summary table of yearly totals. The parsed engagements were added up and compared with it: American killed (6,824), wounded (8,445), missing (1,426) and deserted (100) agree exactly with the book&rsquo;s totals, and captured differs by one (18,153 against 18,152). The book counts 1,331 military and 215 naval engagements; the data hold 1,330 and 215. Wright&rsquo;s regiments were checked against his lineage section, and every fact on a record page cites the page of the book it comes from.</p>
   </section>
 
   <section class="ab-sec">
-    <h3>How it was checked</h3>
-    <p>The book prints a total for each year’s military and naval engagements. The losses of the individual rows were added up and compared with those printed totals and with the summary table on p. 130; the <a href="#losses">Losses</a> page shows both side by side, column by column. Every engagement page cites the book page it is printed on and links to that page of the scan.</p>
+    <h3>Places and the map</h3>
+    <p>The map uses a Mercator projection, as the sea charts of the period did, covering the theatre of the war from Quebec and Nova Scotia to Florida and the Mississippi, with views for the West Indies and for the Atlantic and Europe. Rivers are drawn for orientation. There were no railroads in 1775, so no railroad layer is drawn and unit moves run straight between stations.</p>
   </section>
 
   <section class="ab-sec">
     <h3>Limits</h3>
     <ul>
-      <li>Peckham counts American losses only. Enemy losses appear only where an entry’s description happens to state them.</li>
-      <li>The figures are the “ascertainable minimum”: engagements with no American casualty report could not be counted, some reports were incomplete, and the book itself suspects that the killed in action are short of the true total. Its estimates of deaths in camp and among prisoners (p. 130) are estimates, not counts.</li>
-      <li>Types, results, commanders and positions were derived from short descriptions by machine reading and can be wrong. Check the cited page before relying on a fact.</li>
+      <li>Peckham records American losses. British, German, Loyalist and Indian losses appear only where his description gives them, and engagements without American losses are not in his book.</li>
+      <li>Wright covers the Continental Army. Militia and state troops appear in engagements as Peckham describes them, but they have no lineage, command or position records here.</li>
+      <li>Unit positions and unit&ndash;engagement links are inferences, not statements of either book.</li>
+      <li>Machine reading can err. Check the cited page before relying on a fact.</li>
     </ul>
   </section>
 
-  <p class="ab-credit">Transcription, map and data by Parth Patel.</p>
+  <p class="ab-credit">Extraction, map and data by Parth Patel.</p>
 </div>
 </section>
 </main>

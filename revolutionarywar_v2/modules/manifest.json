@@ -6,7 +6,9 @@
     "search.css",
     "search.js",
     "stats.css",
-    "losses.js",
+    "stats.js",
+    "follow.css",
+    "follow.js",
     "maptime.css",
     "maptime.js",
     "polish.css",
@@ -18,13 +20,19 @@
     "timeline.js",
     "detail.css",
     "detail.js",
+    "chain.css",
+    "chain.js",
+    "fleet.css",
+    "fleet.js",
+    "oob.css",
+    "oob.js",
     "table.css",
     "listpage.js",
-    "pages.js",
+    "browse.css",
+    "browse.js",
     "apple.css",
     "apple-map.css",
     "apple-tables.css",
-    "apple-detail.css",
-    "rw.css"
+    "apple-detail.css"
   ]
 }

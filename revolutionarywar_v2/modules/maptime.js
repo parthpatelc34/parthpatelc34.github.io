@@ -1,11 +1,13 @@
 /* maptime: (a) tiered battle labels on the map, (b) date navigator (intensity strip, date picker, presets), (c) "This week in the war" card. */
 (() => {
   const PRESETS = [
-    ['Lexington', '1775-04-19', /lexington|concord/i], ['Bunker Hill', '1775-06-17', /bunker|breed|charlestown/i], ['Long Island', '1776-08-27', /long island|brooklyn/i],
-    ['Trenton', '1776-12-26', /trenton/i], ['Saratoga', '1777-10-07', /saratoga|bemis|freeman/i], ['Monmouth', '1778-06-28', /monmouth/i],
-    ['Charleston', '1780-05-12', /charleston/i], ['Guilford', '1781-03-15', /guilford/i], ['Yorktown', '1781-10-19', /yorktown/i]];
-  const MIN = '1775-04-19';
-  let MAX = '1783-04-30';
+    ['Lexington', '1775-04-19', /lexington|concord/i], ['Bunker Hill', '1775-06-17', /bunker|breed/i], ['Quebec', '1775-12-31', /quebec/i],
+    ['Long Island', '1776-08-27', /long island|brooklyn/i], ['Trenton', '1776-12-26', /trenton/i], ['Brandywine', '1777-09-11', /brandywine/i],
+    ['Freeman’s Farm', '1777-09-19', /freeman|saratoga|stillwater/i], ['Bemis Heights', '1777-10-07', /bemis|saratoga|stillwater/i],
+    ['Monmouth', '1778-06-28', /monmouth/i], ['Charleston', '1780-05-12', /charleston/i], ['Camden', '1780-08-16', /camden/i],
+    ['Kings Mountain', '1780-10-07', /king'?s mountain|kings mountain/i], ['Cowpens', '1781-01-17', /cowpens/i],
+    ['Guilford', '1781-03-15', /guilford/i], ['Yorktown', '1781-10-19', /yorktown/i]];
+  const MIN = '1775-04-01', MAX = '1784-06-30';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   CW.onReady(cw => {
@@ -13,15 +15,19 @@
     const EVM = cw.data.mapEvents();
 
     /* ---------------- (a) battle labels ---------------- */
-    /* labels: the costliest engagements, in three tiers (battles and 500+ losses; 100+ or sieges; 30+) */
     let LBL = [];
-    (() => {
-      LBL = EVM.filter(o => o.loss >= 30 || /^(battle|siege)$/.test(o.e.ty)).map(o => {
-        const e = o.e, tier = (o.loss >= 500 || (e.ty === 'battle' && o.loss >= 100)) ? 1 : (o.loss >= 100 || /^(battle|siege)$/.test(e.ty)) ? 2 : 3;
-        const html = `<b>${esc(e.nm)}</b><br>${esc(U.dateP(e))}${o.loss ? ` · ${o.loss.toLocaleString()} American loss${o.loss === 1 ? '' : 'es'}` : ''}`;
-        return { id: e.id, text: U.placeShort(e), name: e.nm, lon: o.lon, lat: o.lat, t0: o.s, t1: o.end, tier, ua: o.loss, hit: { box: null, html, onClick: () => cw.openDetail('event', e.id) } };
-      }).sort((a, b) => a.tier - b.tier || b.ua - a.ua);
-    })();
+    fetch('x/labels.json').then(r => r.json()).then(j => {
+      const c = j.cols, ix = n => c.indexOf(n);
+      const I = { id: ix('event_id'), l: ix('label'), n: ix('name'), lon: ix('lon'), lat: ix('lat'), d0: ix('d0'), d1: ix('d1'), tier: ix('tier'), ua: ix('union_aggregate'), nu: ix('n_units'), src: ix('src') };
+      LBL = j.rows.map(r => {
+        const o = { id: r[I.id], text: r[I.l], name: r[I.n], lon: r[I.lon], lat: r[I.lat], d0: r[I.d0], d1: r[I.d1] || r[I.d0], tier: r[I.tier] || 3, ua: r[I.ua] || 0, nu: r[I.nu] || 0, src: r[I.src] || '' };
+        o.t0 = U.d2t(o.d0); o.t1 = U.d2t(o.d1) ?? o.t0;
+        const html = `<b>${esc(o.name)}</b><br>${U.range(o.d0, o.d1)}${o.ua ? ` · ${o.ua.toLocaleString()} American losses` : ''}${o.nu ? ` · ${o.nu} units` : ''}<br><span class="mt-cite">${U.cite(o.src)}</span>`;
+        o.hit = { box: null, html, onClick: () => cw.openDetail('event', o.id) };
+        return o;
+      }).filter(o => o.t0 != null && o.lon != null).sort((a, b) => a.tier - b.tier || b.ua - a.ua);
+      cw.map.redraw();
+    }).catch(e => console.warn('maptime: labels.json', e));
 
     const FONT = ['', '700 13px -apple-system,system-ui,sans-serif', '700 12px -apple-system,system-ui,sans-serif', '600 11px -apple-system,system-ui,sans-serif'];
     const FS = [0, 13, 12, 11];
@@ -91,10 +97,10 @@
       ctx.globalAlpha = 1;
     }, { zIndex: 35 });
 
-    let showLabels = localStorage.getItem('rw2-mt-labels') !== '0';
+    let showLabels = localStorage.getItem('rw2-labels') !== '0';
 
     /* ---------------- (b) date navigator ---------------- */
-    const R = cw.map.range(), T0 = U.d2t(R.start), T1 = U.d2t(R.end); MAX = R.end;
+    const R = cw.map.range(), T0 = U.d2t(R.start), T1 = U.d2t(R.end);
     const NW = Math.ceil((T1 - T0) / 7) + 1;
     const wkLoss = new Float64Array(NW), wkN = new Float64Array(NW);
     for (const o of EVM) { const w = Math.floor((o.s - T0) / 7); if (w >= 0 && w < NW) { wkLoss[w] += o.loss || 0; wkN[w]++; } }
@@ -111,7 +117,7 @@
       </div>
       <div class="mt-presets">${PRESETS.map((p, i) => `<button class="mt-pre" data-i="${i}" title="${U.fmt(p[1])}">${p[0]}</button>`).join('')}</div>
       <div class="mt-strip-wrap"><canvas id="mt-strip" tabindex="0" role="slider" aria-label="War intensity by week; click or drag to move to a date"></canvas><div class="mt-tip" id="mt-tip" hidden></div></div>
-      <p class="note fs-s mt-note">Strip: American losses (or engagements) per week, from the engagements on the map. Square-root scale.</p>
+      <p class="note fs-s mt-note">Strip: American losses (or engagements) per week, from the engagements on the map (Peckham, <i>The Toll of Independence</i>). Square-root scale.</p>
     </div>`, { id: 'maptime-nav' });
     const $ = s => panel.querySelector(s);
     /* fit: keep the map's aspect ratio but cap its width so the map, the date histogram and the
@@ -141,14 +147,14 @@
     inp.onchange = () => { if (inp.value) go(inp.value); };
     const monthGo = () => go(`${selY.value}-${String(selM.value).padStart(2, '0')}-01`);
     selM.onchange = monthGo; selY.onchange = monthGo;
-    $('#mt-lbl').onchange = e => { showLabels = e.target.checked; localStorage.setItem('rw2-mt-labels', showLabels ? '1' : '0'); cw.map.redraw(); };
+    $('#mt-lbl').onchange = e => { showLabels = e.target.checked; localStorage.setItem('rw2-labels', showLabels ? '1' : '0'); cw.map.redraw(); };
     panel.querySelector('.mt-presets').onclick = e => {
       const b = e.target.closest('.mt-pre'); if (!b) return;
       const [, iso, re] = PRESETS[+b.dataset.i], t = U.d2t(iso);
       let best = null;
-      for (const o of EVM) { if (Math.abs(o.s - t) > 20 || !re.test(o.e.nm)) continue; if (!best || (o.loss || 0) > (best.loss || 0)) best = o; }
+      for (const o of EVM) { if (Math.abs(o.s - t) > 20 || !re.test(o.e[1])) continue; if (!best || (o.loss || 0) + o.e[12] * 10 > (best.loss || 0) + best.e[12] * 10) best = o; }
       if (cw.map.isPlaying()) cw.map.pause();
-      if (best) { cw.map.focus('event/' + best.e.id); if (U.d2t(cw.map.getDate()) !== t) go(iso); } else go(iso);
+      if (best) { cw.map.focus('event/' + best.e[0]); if (U.d2t(cw.map.getDate()) !== t) go(iso); } else go(iso);
     };
 
     // strip
@@ -169,10 +175,10 @@
       g.lineTo(sw, sh - PAD); g.closePath();
       g.globalAlpha = 0.35; g.fillStyle = selMet.value === 'n' ? C.cat[0] : C.r; g.fill();
       g.globalAlpha = 0.9; g.lineWidth = 1; g.strokeStyle = selMet.value === 'n' ? C.cat[0] : C.r; g.stroke();
-      // out-of-range shading (before Lexington)
+      // out-of-range shading (before the war's first engagements)
       g.globalAlpha = 0.12; g.fillStyle = C.mute; g.fillRect(0, 0, xOf(U.d2t(MIN)), sh - PAD);
       g.globalAlpha = 1; g.fillStyle = C.mute; g.font = '600 10px -apple-system,system-ui,sans-serif'; g.textBaseline = 'bottom';
-      for (let yr = 1775; yr <= 1783; yr++) { const x = xOf(U.d2t(yr + '-01-01')); g.fillRect(x, sh - PAD, 1, 4); g.fillText(String(yr), x + 3, sh); }
+      for (let yr = 1775; yr <= 1784; yr++) { const x = xOf(U.d2t(yr + '-01-01')); g.fillRect(x, sh - PAD, 1, 4); g.fillText(String(yr), x + 3, sh); }
       g.fillStyle = C.ink; g.globalAlpha = 0.6;
       for (const p of PRESETS) { const x = xOf(U.d2t(p[1])); g.fillRect(x - 0.5, sh - PAD - 3, 1, 3); }
       g.globalAlpha = 1;
@@ -195,7 +201,7 @@
       if (drag) seek(e);
       const t = tOf(evX(e)), w = Math.max(0, Math.min(NW - 1, Math.floor((t - T0) / 7)));
       tip.hidden = false; tip.style.left = Math.max(0, Math.min(sw - 170, evX(e) - 80)) + 'px';
-      tip.textContent = `Week of ${U.dateShort(T0 + w * 7)}: ${wkN[w]} engagement${wkN[w] === 1 ? '' : 's'}, ${wkLoss[w].toLocaleString()} American loss${wkLoss[w] === 1 ? '' : 'es'}`;
+      tip.textContent = `Week of ${U.dateShort(T0 + w * 7)}: ${wkN[w]} engagements, ${wkLoss[w].toLocaleString()} American losses`;
     });
     cv.addEventListener('pointerup', () => { drag = false; });
     cv.addEventListener('pointerleave', () => { tip.hidden = true; });
@@ -208,25 +214,35 @@
     cw.on('theme', () => { cache.key = ''; renderBg(); });
 
     /* ---------------- (c) this week card ---------------- */
-    const card = cw.ui.add('side-top', `<div class="panel mt-week"><h3>Fighting this week</h3><div id="mt-wk"></div></div>`, { id: 'maptime-week' });
+    const card = cw.ui.add('side-top', `<div class="panel mt-week"><h3>This week in the war</h3><div id="mt-wk"></div></div>`, { id: 'maptime-week' });
     const wkEl = card.querySelector('#mt-wk');
-    let lastWeek = null, lastKey = '';
+    const camps = cw.data.camps(), events = cw.data.events();
+    const CT = camps.map(c => [U.d2t(c[4]), U.d2t(c[5])]);
+    let lastWeek = null, citeTimer = 0;
     function weekCard(t) {
       const ws = Math.floor(t) - ((new Date(U.t2iso(Math.floor(t)) + 'T12:00:00Z').getUTCDay() + 6) % 7), we = ws + 6;
-      const st = cw.map.state, key = ws + '|' + st.filters.join() + st.chap + st.res;
-      if (key === lastKey) return; lastKey = key; lastWeek = ws;
+      if (ws === lastWeek) return; lastWeek = ws;
       const evs = [];
       let n = 0, loss = 0;
-      for (const o of EVM) { if (o.s > we) break; if (o.end < ws) continue; if (!st.filters[o.g] || (st.chap && o.e.st !== st.chap) || (st.res && o.e.out !== st.res)) continue; n++; if (o.s >= ws) loss += o.loss || 0; evs.push(o); }
-      evs.sort((a, b) => (b.loss || 0) - (a.loss || 0) || b.size - a.size);
-      const top = evs.slice(0, 6), col = cw.theme.colors(), GC = [col.r, col.s, col.e, col.u];
+      for (const o of EVM) { if (o.s > we) break; if (o.end < ws) continue; n++; if (o.s >= ws) loss += o.loss || 0; evs.push(o); }
+      evs.sort((a, b) => (b.loss || 0) - (a.loss || 0) || b.e[12] - a.e[12] || b.size - a.size);
+      const cs = [];
+      camps.forEach((c, i) => { const [a, b] = CT[i]; if (a != null && b != null && a <= we && b >= ws && c[3] !== 'record') cs.push(i); });
+      cs.sort((a, b) => (camps[b][9] || 0) - (camps[a][9] || 0));
+      const top = evs.slice(0, 5);
       wkEl.innerHTML = `<p class="mt-wk-h">${U.dateShort(ws)} – ${U.dateShort(we)}</p>` +
-        (n ? `<p class="fs-s">${n} engagement${n > 1 ? 's' : ''} under way${loss ? `; ${loss.toLocaleString()} American loss${loss === 1 ? '' : 'es'} in those that began this week` : ''}.</p>` : '<p class="fs-s">No engagements recorded this week.</p>') +
-        (top.length ? `<ol class="mt-top">${top.map(o => `<li><i class="mt-dot" style="--s:${(5 + 9 * Math.sqrt((o.loss || 0) / Math.max(1, top[0].loss || 1))).toFixed(1)}px;background:${GC[o.g]}" aria-hidden="true"></i>${U.link('event', o.e.id, o.e.nm)} <span class="mt-mute">${esc(U.dateP(o.e))} · ${esc(U.types[o.e.ty] || '')}${o.loss ? ' · ' + o.loss.toLocaleString() + (o.loss === 1 ? ' American loss' : ' American losses') : ''}${o.approx ? ' · approximate position' : ''}</span></li>`).join('')}</ol>` : '') +
-        (evs.length > top.length ? `<p class="mt-sub">And ${evs.length - top.length} more this week</p>` : '');
+        (n ? `<p class="fs-s">${n} engagement${n > 1 ? 's' : ''} under way${loss ? `; ${loss.toLocaleString()} American losses in those that began this week` : ''}.</p>` : '<p class="fs-s">No engagements recorded on the map this week.</p>') +
+        (top.length ? `<ol class="mt-top">${top.map(o => `<li><i class="mt-dot" style="--s:${(5 + 9 * Math.sqrt((o.loss || 0) / Math.max(1, top[0].loss || 1))).toFixed(1)}px" aria-hidden="true"></i>${U.link('event', o.e[0], o.e[1])} <span class="mt-mute">${U.range(o.e[3], o.e[4])}${o.loss ? ' · ' + o.loss.toLocaleString() + ' losses' : ''}</span> <span class="mt-cite" data-ev="${esc(o.e[0])}"></span></li>`).join('')}</ol>` : '') +
+        (cs.length ? `<p class="mt-sub">Campaigns active <span class="mt-n">${cs.length}</span></p><ul class="mt-camps">${cs.slice(0, 20).map(i => { const c = camps[i]; const rec = (c[11] || []).find(j => events[j] && events[j][14] === 3); return `<li>${U.link('campaign', c[0], c[1])} <span class="mt-mute">${U.range(c[4], c[5])}</span> <span class="mt-cite"${rec != null ? ` data-ev="${esc(events[rec][0])}"` : ''}></span></li>`; }).join('')}</ul>${Math.min(cs.length, 20) > 5 ? `<button type="button" class="mt-more" aria-expanded="false" data-l="Show ${Math.min(cs.length, 20) - 5} more">Show ${Math.min(cs.length, 20) - 5} more</button>` : ''}` : '');
+      clearTimeout(citeTimer);
+      citeTimer = setTimeout(loadCites, cw.map.isPlaying() ? 900 : 50);
     }
-    cw.on('theme', () => { lastKey = ''; weekCard(cw.map.getTime()); });
-    ['f0', 'f1', 'f2', 'f3', 'chap', 'res'].forEach(i => { const el = document.getElementById(i); if (el) el.addEventListener('change', () => setTimeout(() => weekCard(cw.map.getTime()), 0)); });
+    function loadCites() {
+      for (const s of wkEl.querySelectorAll('.mt-cite[data-ev]')) {
+        const id = s.dataset.ev; s.removeAttribute('data-ev');
+        cw.data.eventDetail(id).then(x => { if (x && x.src) { s.innerHTML = U.cite(x.src); s.title = s.textContent; } }).catch(() => {});
+      }
+    }
 
 
     /* ---------------- (d) map chrome (spec §6): top bar, on-map legend card, rail card ---------------- */
@@ -264,7 +280,7 @@
         pr.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:0;width:auto;max-width:none;flex:none;white-space:nowrap';
         dhead.appendChild(pr);
         let w = 0;
-        for (const m of ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']) { pr.textContent = m + ' 30, 1778'; w = Math.max(w, pr.getBoundingClientRect().width); }
+        for (const m of ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']) { pr.textContent = m + ' 30, 1777'; w = Math.max(w, pr.getBoundingClientRect().width); }
         pr.remove();
         if (w) dhead.style.setProperty('--mt-date-w', Math.ceil(w + 2) + 'px');
       };
@@ -298,7 +314,7 @@
       }
       // filters: equal-width selects, a sheet on phones
       const fl = document.createElement('div'); fl.className = 'mt-filters';
-      ['zoom', 'chap', 'res'].forEach(i => { const el = document.getElementById(i); if (el) { el.classList.add('mt-sel'); fl.appendChild(el); } });
+      ['zoom', 'chap', 'campsel'].forEach(i => { const el = document.getElementById(i); if (el) { el.classList.add('mt-sel'); fl.appendChild(el); } });
       const slot = ctl.querySelector('.cw-slot'); if (slot) fl.prepend(slot);
       ctl.appendChild(fl);
       // tablets and desktops: the filters scope the map, so they float on it (top trailing corner, opposite the
@@ -345,7 +361,7 @@
     const mapbox = document.getElementById('mapbox');
     if (mapbox && !mapbox.querySelector('.mt-legend')) {
       const lg = document.createElement('section'); lg.className = 'mt-legend'; lg.setAttribute('aria-label', 'Map legend');
-      const open0 = localStorage.getItem('rw2-mt-legend') != null ? localStorage.getItem('rw2-mt-legend') === '1' : matchMedia('(min-width:1280px) and (min-height:760px)').matches;
+      const open0 = localStorage.getItem('rw2-legend') != null ? localStorage.getItem('rw2-legend') === '1' : matchMedia('(min-width:1280px) and (min-height:760px)').matches;
       lg.innerHTML = `<div class="mt-lg-h"><button type="button" class="mt-lg-t" aria-expanded="${open0}">${ic('legend')}<span>Legend</span>${ic('chev')}</button></div><div class="mt-lg-b"></div>`;
       lg.classList.toggle('open', open0);
       const body = lg.querySelector('.mt-lg-b');
@@ -360,10 +376,10 @@
       const ks = [...body.querySelectorAll(':scope > .keys')];
       if (ks[0]) ks[0].insertAdjacentHTML('beforebegin', '<h4 class="mt-lg-sec">Show</h4>');
       const lay = body.querySelector(':scope > .keys.mt'); if (lay) lay.insertAdjacentHTML('beforebegin', '<h4 class="mt-lg-sec">Layers</h4>');
-      body.insertAdjacentHTML('beforeend', '<div class="mt-lg-foot">' + notes.map(n => `<p>${n.innerHTML}</p>`).join('') + '<p>Engagement names appear after an engagement ends. Dots are sized by American losses; a dashed outline marks an approximate position.</p></div>');
+      body.insertAdjacentHTML('beforeend', '<div class="mt-lg-foot">' + notes.map(n => `<p>${n.innerHTML}</p>`).join('') + '<p>Battle labels appear after a battle ends; campaign areas are shaded while a campaign is under way.</p></div>');
       notes.forEach(n => n.remove());
       mapbox.appendChild(lg);
-      lg.querySelector('.mt-lg-t').onclick = e => { const on = !lg.classList.contains('open'); lg.classList.toggle('open', on); e.currentTarget.setAttribute('aria-expanded', on); localStorage.setItem('rw2-mt-legend', on ? '1' : '0'); };
+      lg.querySelector('.mt-lg-t').onclick = e => { const on = !lg.classList.contains('open'); lg.classList.toggle('open', on); e.currentTarget.setAttribute('aria-expanded', on); localStorage.setItem('rw2-legend', on ? '1' : '0'); };
       // keep map clicks from passing through
       ['pointerdown', 'wheel', 'dblclick'].forEach(t => lg.addEventListener(t, e => e.stopPropagation(), { passive: true }));
     }
@@ -383,6 +399,7 @@
       weekCard(U.d2t(iso));
     }
     cw.map.onDateChange(sync);
+    cw.on('play', p => { if (!p) loadCites(); });
     renderBg();
     sync(cw.map.getDate());
     CW.maptime = { layout: () => cache, labels: () => LBL };

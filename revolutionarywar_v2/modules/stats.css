@@ -1,9 +1,9 @@
 /* Chart colours carry meaning and stay the same in every chart: red killed/combat, blue disease/infantry,
    orange wounded/cavalry/operations, greys for remainders and counts. --st-8 is the lightest grey (3:1 on the card). */
 :root{--st-1:var(--union,var(--u));--st-2:var(--blood,var(--red));--st-3:var(--verdigris,var(--cat1));--st-4:var(--plum,var(--cat2));--st-5:var(--ochre,var(--hl));--st-6:var(--sienna,var(--cat3));--st-7:var(--slate,var(--neu));--st-8:light-dark(#8e8e93,#7c7c80)}
-#v-losses{padding:var(--sp-3) var(--sp-4) var(--sp-7);max-width:1200px;margin:0 auto;color:var(--ink)}
-#v-losses h2{margin:4px 0 2px}
-#v-losses .st-note{margin:0 0 var(--sp-5)}
+#v-stats{padding:var(--sp-3) var(--sp-4) var(--sp-7);max-width:1200px;margin:0 auto;color:var(--ink)}
+#v-stats h2{margin:4px 0 2px}
+#v-stats .st-note{margin:0 0 var(--sp-5)}
 .st-stack{display:flex;flex-direction:column;gap:var(--sp-5);container-type:inline-size}
 .st-stack>div:empty{display:none}
 .st-grid{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:var(--sp-5);align-items:stretch}
@@ -51,7 +51,7 @@
 .st-tile svg text{font-size:var(--fs-xs)}
 .st-sr{position:absolute;left:-9999px}
 @media (max-width:600px){
-  #v-losses{padding:var(--sp-3) var(--sp-4) var(--sp-6)}
+  #v-stats{padding:var(--sp-3) var(--sp-4) var(--sp-6)}
   .st-card{padding:var(--sp-4);border-radius:var(--r-lg)}
   .st-stack,.st-grid{gap:var(--sp-4)}
   .st-cmp-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}

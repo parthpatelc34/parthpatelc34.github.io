@@ -401,10 +401,10 @@
 .fl-sq-btn{border-radius:var(--r-sm)}
 /* every page title starts the same distance below the navigation (main's own top padding) */
 #v-timeline .tl{padding-top:0}
-#v-losses{padding-top:0}
+#v-stats{padding-top:0}
 #v-data .ab{padding-top:0}
-#v-losses>h2,#v-oob .oob-top>h2{margin:0 0 var(--rh-title);font:var(--fw-title) var(--t-t1)/var(--lh-title) var(--ff-display);letter-spacing:var(--track-title)}
-#v-losses>h2+p,#v-oob .oob-top>h2+p{margin-top:0}
+#v-stats>h2,#v-oob .oob-top>h2{margin:0 0 var(--rh-title);font:var(--fw-title) var(--t-t1)/var(--lh-title) var(--ff-display);letter-spacing:var(--track-title)}
+#v-stats>h2+p,#v-oob .oob-top>h2+p{margin-top:0}
 /* fact tiles: the About tiles match the detail-page tiles */
 #v-data .ab-facts dd{font-size:var(--t-t3);font-weight:var(--fw-ui-b);line-height:var(--lh-title)}
 /* the detail page's section switcher is a segmented control too: same round shape */
