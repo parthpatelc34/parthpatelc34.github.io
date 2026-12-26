@@ -2,6 +2,9 @@
    Same system as /civilwar_v4design/: neutral system palette with true dark, light-dark() tokens,
    system font stack, frosted bars, pill controls, segmented controls with a raised thumb, soft card shadows. */
 @font-face{font-family:'Charis SIL';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/CharisSIL-Regular.woff2) format('woff2')}
+/* Noto Serif Gujarati / Telugu (OFL, see fonts/Noto-OFL.txt) with Noto Serif Devanagari's Vedic marks merged in, so marks sit on Gujarati and Telugu letters */
+@font-face{font-family:'Akshara Gujarati';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/AksharaGujarati.woff2) format('woff2')}
+@font-face{font-family:'Akshara Telugu';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/AksharaTelugu.woff2) format('woff2')}
 
 :root{color-scheme:light dark;
 --paper:light-dark(#f5f5f7,#000000);--paper-2:light-dark(#ffffff,#1c1c1e);--paper-3:light-dark(#f5f5f7,#2c2c2e);
@@ -42,8 +45,9 @@ svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;str
 
 /* script faces */
 .devanagari{font-family:'Noto Serif Devanagari',serif}
-.gujarati{font-family:'Noto Serif Gujarati',serif}
-.telugu{font-family:'Noto Serif Telugu',serif}
+/* Devanagari font second: it carries the Vedic marks the Gujarati and Telugu fonts lack */
+.gujarati{font-family:'Akshara Gujarati','Noto Serif Gujarati',serif}
+.telugu{font-family:'Akshara Telugu','Noto Serif Telugu',serif}
 .iast{font-family:var(--ff-roman)}
 
 /* pill buttons */
@@ -104,8 +108,10 @@ svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;str
 .scheme-table tr:not(:has(.scheme-section)):hover td{background:var(--fill-4)}
 .scheme-table td:first-child{font-family:var(--ff-mono);font-size:var(--fs-s);font-weight:500;color:var(--accent);white-space:nowrap}
 .scheme-table td:nth-child(2){font-family:var(--ff-roman);font-size:var(--fs-m)}
-.scheme-table td:nth-child(3){font-family:'Noto Serif Devanagari',serif;font-size:1.05rem}
+.scheme-table td:nth-child(3){font-family:'Noto Serif Devanagari',serif;font-size:1.3rem}
 .scheme-table td.scheme-section{padding:18px 10px 6px;border-bottom:1px solid var(--rule-strong);font:600 var(--fs-s)/1.2 var(--ff-sys);color:var(--ink);font-family:var(--ff-sys)!important}
+.scheme-table td.scheme-note{padding:10px;font:400 var(--fs-xs)/1.45 var(--ff-sys)!important;color:var(--ink-2);white-space:normal}
+.scheme-table td:nth-child(4){font-size:var(--fs-xs);color:var(--ink-2)}
 .scheme-table tr:first-child+tr td.scheme-section{padding-top:10px}
 .sheet-tablewrap{background:var(--paper-2);border-radius:var(--r-lg);box-shadow:0 0 0 .5px var(--separator);overflow:clip}
 
