@@ -1,0 +1,32 @@
+{
+ "schema": "v5.0",
+ "built": null,
+ "counts": {
+  "volumes": 0,
+  "pages": 0,
+  "assertions": 0,
+  "events": 0,
+  "campaigns": 0,
+  "movements": 0,
+  "units": 0,
+  "formations": 0,
+  "areas": 0,
+  "persons": 0,
+  "vessels": 0,
+  "places": 0
+ },
+ "index": {
+  "volumes": "index/volumes.json",
+  "events": "index/events.json",
+  "campaigns": "index/campaigns.json",
+  "movements": "index/movements.json",
+  "units": "index/units.json",
+  "formations": "index/formations.json",
+  "areas": "index/areas.json",
+  "persons": "index/persons.json",
+  "vessels": "index/vessels.json",
+  "places": "index/places.json",
+  "tracks": "index/tracks.json"
+ },
+ "detail": "detail/{kind}/{shard}.json"
+}
