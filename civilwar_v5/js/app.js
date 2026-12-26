@@ -112,6 +112,7 @@ function cell(v) {
     if ('v' in v) return cell(v.v) + (v.flag ? ` <span class="flag" title="${esc(v.flag)}">⚑</span>` : '') + cites(v.c);
   }
   if (typeof v === 'string' && /^1[89]\d\d-\d\d(-\d\d)?[~?]?$/.test(v)) return esc(fmtDate(v));
+  if (typeof v === 'string' && /^1[89]\d\d-\d\d(-\d\d)?[~?]? – 1[89]\d\d-\d\d(-\d\d)?[~?]?$/.test(v)) { const [x, y] = v.split(' – '); return esc(fmtRange(x, y)); }
   return esc(v);
 }
 function routeOf(id) {
@@ -132,7 +133,7 @@ async function loadManifest() {
   const vols = await loadIndex('volumes');
   vols.forEach(v => S.vols[v.id] = v);
   const st = $('#build-stamp');
-  if (st) st.textContent = S.manifest.built ? 'Data built ' + S.manifest.built + '.' : 'No data published yet.';
+  if (st) st.textContent = S.manifest.built ? 'Data built ' + S.manifest.built + (S.manifest.preview ? ' (preview).' : '.') : 'No data published yet.';
 }
 async function loadIndex(file) {
   if (S.idx[file]) return S.idx[file];
@@ -204,6 +205,7 @@ async function home() {
       <div class="stat"><b>${n('places')}</b><span>Places</span></div>
       <div class="stat"><b>${n('assertions')}</b><span>Cited facts</span></div>
     </div>
+    ${S.manifest.preview_note ? `<div class="empty" style="text-align:left;border-style:solid;border-color:var(--ochre)"><b>Preview</b>${esc(S.manifest.preview_note)}</div>` : ''}
     ${vols.length ? '' : empty('No volumes processed yet', 'This is the empty shell of v5. Each reference volume is read in full, reconciled with the earlier volumes and audited before its data appears here.')}
     <h2>Explore</h2>
     <div class="cards">
@@ -287,7 +289,7 @@ async function detailView(kind, id) {
     const hasC = (s.rows || []).some(row => row.length > s.cols.length);
     return `<h2>${esc(s.title)}</h2>${s.note ? `<p class="muted">${esc(s.note)}</p>` : ''}
     ${(s.rows || []).length ? `<div class="tbl-wrap"><table><thead><tr>${s.cols.map(c => `<th>${esc(c)}</th>`).join('')}${hasC ? '<th>Source</th>' : ''}</tr></thead><tbody>
-    ${s.rows.map(row => '<tr>' + s.cols.map((c, i) => `<td>${/date|from|to$/i.test(c) && typeof row[i] === 'string' ? esc(fmtDate(row[i])) : cell(row[i])}</td>`).join('') + (hasC ? `<td>${cites(row[s.cols.length])}</td>` : '') + '</tr>').join('')}
+    ${s.rows.map(row => '<tr>' + s.cols.map((c, i) => `<td>${cell(row[i])}</td>`).join('') + (hasC ? `<td>${cites(row[s.cols.length])}</td>` : '') + '</tr>').join('')}
     </tbody></table></div>` : `<p class="muted">None recorded.</p>`}`;
   }).join('');
   main.innerHTML = `<div class="page">

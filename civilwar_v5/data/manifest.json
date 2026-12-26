@@ -1,19 +1,21 @@
 {
  "schema": "v5.0",
- "built": null,
+ "built": "2026-12-26",
+ "preview": true,
+ "preview_note": "Preview: VOL-001 pages title\u201310 only, reconciled by reading; the full-volume audit has not run yet.",
  "counts": {
-  "volumes": 0,
-  "pages": 0,
-  "assertions": 0,
-  "events": 0,
-  "campaigns": 0,
+  "volumes": 1,
+  "pages": 14,
+  "assertions": 788,
+  "events": 24,
+  "campaigns": 8,
   "movements": 0,
-  "units": 0,
-  "formations": 0,
+  "units": 10,
+  "formations": 5,
   "areas": 0,
-  "persons": 0,
-  "vessels": 0,
-  "places": 0
+  "persons": 53,
+  "vessels": 3,
+  "places": 13
  },
  "index": {
   "volumes": "index/volumes.json",
