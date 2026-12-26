@@ -1,0 +1,1916 @@
+{
+"title": "The Toll of Independence",
+"sub": "Engagements & Battle Casualties of the American Revolution",
+"ed": "Howard H. Peckham",
+"pub": "University of Chicago Press, 1974",
+"scan": "https://archive.org/details/tollofindependen0000peck",
+"about": {
+"intro": [
+{
+"pg": "vii",
+"t": "Peckham set out to compile what had never been compiled: how often Americans fought, where, and what it cost them. The book gives the most complete list then attempted of military and naval engagements involving Americans, each briefly described in date order with its place, the opposing commanders and what happened."
+},
+{
+"pg": "viii",
+"t": "Against each engagement stand the American casualties in five columns: killed, wounded, captured, missing and deserted. Where commanders reported only a total, the editors split it into its likely parts from comparable actions; those figures are printed in parentheses. The size of the forces engaged is mentioned only when a source gave it, since such figures were often unreliable."
+},
+{
+"pg": "viii–x",
+"t": "An engagement had to involve resistance, so marches, evacuations and unopposed captures are left out. Long sieges are entered on the day they ended, with losses for the whole siege. Frontier Indian raids are included when British-led or British-inspired, or when they struck militia. British warships firing on shore, and fights on inland lakes, are counted as military engagements; ship-against-ship actions are in the separate naval list."
+},
+{
+"pg": "xiii–xiv",
+"t": "Researchers searched the archives and historical societies of the original states, Vermont and the National Archives, producing more than 5,000 note cards. Where sources disagreed, the editor chose between them by the usual tests of evidence. The figures are the ascertainable minimum: errors are likely to be omissions."
+},
+{
+"pg": "xiv",
+"t": "The list starts at Lexington on April 19, 1775 rather than Point Pleasant in 1774, and runs to the last actions of 1783, the last on land apparently at Arkansas Post."
+}
+],
+"naval": [
+{
+"pg": "103–106",
+"t": "A naval action here means one involving a ship of the Continental Navy or of a state navy. Privateers and armed merchantmen are left out, as are French and Spanish actions against the British with no American ship present. British naval ships are marked HMS and followed by the captain's name where known; American ships are marked USS or by the name of their state navy. Casualties at sea were reported even less often than on land."
+}
+],
+"summ": [
+{
+"pg": "130",
+"t": "The book's summary table adds the yearly totals: 1,331 military engagements and 215 naval engagements, with 6,824 killed, 8,445 wounded, 18,152 captured, 1,426 missing and 100 deserted in battle."
+},
+{
+"pg": "131–132",
+"t": "To those battle deaths the editors add an estimated 10,000 deaths in camp from wounds and disease, and 8,500 prisoners who died in captivity, giving a probable 25,324 deaths in service."
+},
+{
+"pg": "132–133",
+"t": "That is about 0.9 percent of the 1780 population of roughly 2.78 million, a share second only to the Civil War among American wars. New Jersey saw the most engagements (238), New York the next most (228)."
+},
+{
+"pg": "133–134",
+"t": "The editors present the list as raw data for others to analyse, and close with questions it might answer: about guerrilla versus regular war, the seasons of fighting, the use of the British navy, Loyalists, Indians and cavalry."
+}
+]
+},
+"bib": [
+{
+"p": "The scope and sweep of this investigation precluded its being a one-man operation. Our research team searched for Revolutionary War records in fourteen state archives of the thirteen original states plus Vermont, as well as in the National Archives. In addition, the libraries of the state historical societies in those states were visited. We were assisted by the efforts of the New Jersey and South Carolina state archives to compile lists of engagements for their own states. We express our thanks to all these institutions for various courtesies.",
+"pg": "135"
+},
+{
+"p": "Many secondary works merely repeated the casualty figures we had already found in contemporary manuscript sources, but occasionally they helped us with a more precise date or a location we lacked. We would like to think that we have not missed anything relevant and reliable, but that remains only a hope. In spite of the fact that some records have been burned or lost, the literature of the American Revolution is much larger than the nonspecialist suspects of an event now nearly two hundred years old.",
+"pg": "135"
+},
+{
+"h": "Manuscripts",
+"pg": "135"
+},
+{
+"p": "Manuscript collections having some bearing on the American Revolution are voluminous. What follows are some of those depositories and collections most useful for engagements and casualty figures.",
+"pg": "135"
+},
+{
+"li": "Connecticut Historical Society",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Farmington manuscripts",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Hoadley collection",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Jeremiah Wadsworth papers",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Oliver Wolcott manuscripts",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "American Revolution collection -",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Connecticut State Library",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Connecticut Archives, Revolution-",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "ary War (3 series)",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "William Boardman collection",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Nathaniel Fitz-Randolph",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "manuscripts",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Jonathan Trumbull papers",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Jonathan Trumbull, Jr., papers",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Henrietta W. Hubbard collection",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Kilbourn collection",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Governor Joseph Trumbull",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "collection",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Cornwall Revolutionary papers",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "(photostats)",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Delaware Hall of Records",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Executive papers, military",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "correspondence",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "John Dickinson collection",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "(photostats)",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Legislative papers",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Historical Society of Delaware",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Captain William Dansey letters",
+"pg": "135",
+"sub": "Manuscripts"
+},
+{
+"li": "Allen McLane papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "W. S. Morse collection",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Rodney papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "George Read papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "H. F. Brown collection",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "National Archives",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Papers of the Continental Congress",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Navy Department, Office of Naval",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "History",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Revolutionary War records",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Library of Congress",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "George Washington papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "(microfilm)",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Georgia Historical Society",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Bevan collection",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "John Houston papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "University of Georgia Library",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Cuyler collection",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Hargrett collection",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Keith Read collection",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Maryland Historical Society",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Carroll papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Revolutionary War collection",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Otho Holland Williams papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Military collection, miscellaneous",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Maryland Hall of Records",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Rainbow series",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Revolutionary War papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "American Antiquarian Society",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "War Diary of John Smith of Bristol,",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Rhode Island",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Boston Public Library",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "See Manuscripts of the American",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Revolution in the Boston Public",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Library Boston: Hall, 1964.",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Massachusetts Historical Society",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "General William Heath papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "General Benjamin Lincoln papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "General Henry Knox papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Solomon Lovell papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "General John Thomas papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Miscellaneous papers, 1774-75",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Letter books of General John",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Sullivan",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Timothy Pickering papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Artemus Ward papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Massachusetts State Archives",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Volumes 145, 146, and 193-205",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "were the most useful.",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "William L. Clements Library",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Sir Henry Clinton papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "General Nathanael Greene papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "General Thomas Gage papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Frederick Mackenzie papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "New Hampshire Historical Society",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Cornish Town papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "John Stark papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Morris papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "New Hampshire State Archives",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Weare papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Miscellaneous Revolutionary War",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "documents",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Province and Revolutionary papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "“New Hampshire Archives”",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Morristown National Park",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Lloyd Smith collection",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Archives Division, New Jersey State",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Library",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Revolutionary War collection",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Rutgers University Special Collections",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Israel Shreve papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "New York Public Library",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Livingston papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Philip Schuyler papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "New York State Library",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "See their forthcoming published",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "calendar of Manuscripts of the",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Revolutionary Period (1765-83).",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "New York Historical Society",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Horatio Gates papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "North Carolina Department of",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Archives and History",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Board of War journal and",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "correspondence, 1780-81",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Abner Nash papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Thomas Burke papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Richard Caswell papers",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "Dickson manuscripts",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "English records",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "John A. Robeson collection",
+"pg": "136",
+"sub": "Manuscripts"
+},
+{
+"li": "David Schenck papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Miscellaneous Revolution papers,",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "1776-83",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Secretary of State’s Office papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Military History Research Collection",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "at Carlisle Barracks",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Sol Feinstone Collection",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "(microfilm)",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Historical Society of Pennsylvania",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Elias Boudinot papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Dreer collection",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "General John Lacey",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "correspondence",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Gratz collection",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Edward Hand papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Anthony Wayne papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "William Irvine papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Jacob Weiss family correspondence",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Miscellaneous Revolutionary War",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Major William Armstrong papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Pennsylvania State Archives",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Edward Hand papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Rhode Island Historical Society",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Nathanael Greene papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Revolutionary Correspondence,",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "1775-82",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Ward manuscripts",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Rhode Island State Archives",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Revolutionary War papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "South Carolina State Archives",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Gibbes collection",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "South Carolina Historical Society",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Middleton collection",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Pinckney papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "South Caroliniana Library at Univer-",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "sity of South Carolina",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Aedanus Burke manuscripts",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "William Butler manuscripts",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Stephen Dayton manuscripts",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Oliver Hart manuscripts",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "John Laurens manuscripts",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Francis Marion manuscripts",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Mayes family records",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Charleston Library Society",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "John Rutledge manuscripts",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Vermont Historical Society",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Revolutionary War papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Vermont State Archives",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Stevens papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Virginia Historical Society",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Dabney papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Virginia State Library, Archives",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Division",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "State papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Miscellaneous Revolutionary",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "manuscripts",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"li": "Cabell papers",
+"pg": "137",
+"sub": "Manuscripts"
+},
+{
+"h": "Newspapers",
+"pg": "137"
+},
+{
+"p": "The following newspapers, published during the war years, were examined for reports of land and sea battles:",
+"pg": "137"
+},
+{
+"li": "Connecticut Courant (Hartford)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Connecticut Gazette (New London)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Connecticut Journal (New Haven)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Essex Journal (Newburyport, Mass.)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Freeman's Journal (Philadelphia)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Independent Chronicle (Boston)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Maryland Gazette (Annapolis)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Massachusetts Spy (Boston)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "New England Chronicle (Boston)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "New Jersey Gazette (Burlington and",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Trenton)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "New-York Gazette (New York)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "New-York Mercury (New York)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Newport Mercury (Newport, R.1.)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "North Carolina Gazette (New Bern)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Pennsylvania Gazette (Philadelphia)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Pennsylvania Packet (Philadelphia)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Rivington’s New York Gazette",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "(New York)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Royal Gazette (Charleston, S. C.)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Royal Georgia Gazette (Savannah)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Virginia Gazette (Williamsburg and",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"li": "Richmond)",
+"pg": "137",
+"sub": "Newspapers"
+},
+{
+"h": "Primary Printed Sources",
+"pg": "138"
+},
+{
+"p": "Albany Co. Committee of Correspondence. Minutes of the Albany Committee of Correspondence, 1775-78. Edited by James Sullivan. 2 vols. Albany: University of the State of New York, 1923,1925.",
+"pg": "138"
+},
+{
+"p": "Allen, Ethan. A Narrative of Col. Ethan Allen’s Captivity, from the Time of His Being Taken by the British... . Written by Himself, and Now Published for the Information of the Curious, in All Nations. Newbury [Mass. ]: John Mycall, 1779.",
+"pg": "138"
+},
+{
+"p": "André, John. André’s Journal: An Authentic Record of the Movements and Engagements of the British Army in America from June 1777 to November 1778 as Recorded from Day to Day by Major John André. Edited by Henry Cabot Lodge. 2 vols. Boston: Bibliophile Society, 1903.",
+"pg": "138"
+},
+{
+"p": "Angell, Israel. The Diary of Colonel Israel Angell, Commanding the Second Rhode Island Continental Regiment During the American Revolution, 1778-1781; Transcribed from the Original Manuscript, Together with a Biographical Sketch of the Author and Illustrative Notes. Edited by Edward Field. Providence, R. I.: Preston & Rounds, 1899.",
+"pg": "138"
+},
+{
+"p": "Baurmeister, Carl von. Revolution in America: Confidential Letters and Journals 1776-1784 of Adjutant General Major Baurmeister of the Hessvan Forces. Translated and annotated by Bernhard A. Uhlendorf. New Brunswick, N. J.: Rutgers University Press, 1957.",
+"pg": "138"
+},
+{
+"p": "Burgoyne, John. A State of the Expedition from Canada, as Laid Before the House of Commons, by Lieutenant-General Burgoyne, and Verified by Evtdence: with a Collection of Authentic Documents, and an Addition of Many Circumstances Which Were Prevented from Appearing Before the House by the Prorogation of Parliament. Written and Collected by Himself. London: J. Almon, 1780.",
+"pg": "138"
+},
+{
+"p": "Clark, George Rogers. George Rogers Clark Papers 1771-1783. Edited by James Alton James. Collections of the Illinois State Historical Library, Virginia Series, vols. 3-4. 2 vols. Springfield, Ill.: Illinois State Historical Library, 1912,1924.",
+"pg": "138"
+},
+{
+"p": "Clinton, George. Public Papers of George Clinton, First Governor of New York. War of the Revolution Series. 10 vols. Albany: State Printers, 1899- 1914.",
+"pg": "138"
+},
+{
+"p": "Clinton, Sir Henry. The American Rebellion: Sir Henry Clinton’s Narrative of His Campaigns, 1775-1782, with an Appendix of Original Documents. Edited by William B. Willcox. New Haven: Yale University Press, 1954.",
+"pg": "138"
+},
+{
+"p": "Condict, Jemima. Jemzma Condict, Her Book; Being a Transcription of the Diary of an Essex County Maid During the Revolutionary War. Newark, N. J.: Carteret Book Club, 1930.",
+"pg": "138"
+},
+{
+"p": "Dearborn, Henry. An Account of the Battle of Bunker Hill, Written for the Port Folvo, at the Request of the Editor. Philadelphia: Harrison Hall, 1818.",
+"pg": "138"
+},
+{
+"li": "- - . Revolutionary War Journals of Henry Dearborn 1775-1783. Edited by Lloyd A. Brown and Howard H. Peckham. Chicago: Caxton Club, 1939.",
+"pg": "138",
+"sub": "Primary Printed Sources"
+},
+{
+"p": "A Detail of Some Particular Services Performed in America, During the Years 1776, 1777, 1778, and 1779, Compiled from Journals and Original Papers, Supposed to be Chiefly Taken from the Journal Kept on Board of the Ship Rainbow. . . . New York: Ithiel Town, 1835.",
+"pg": "139"
+},
+{
+"p": "Digby, William. The Bretesh Invasion from the North: The Campaigns of Generals Carleton and Burgoyne, from Canada, 1776-1777, with the Journal of Lieut. William Digby, of the 53rd, or Shropshire Regiment of Foot. Edited by James Phinney Baxter. Albany: J. Munsell, 1887.",
+"pg": "139"
+},
+{
+"p": "Force, Peter, editor. American Archives: Consisting of a Collection of Authentick Records, State Papers, Debates, and Letters and other Notices of Publick Affairs... . 4th ser. 9 vols. Washington: M. St. Clair Clarke and Peter Force, 1837253.",
+"pg": "139"
+},
+{
+"p": "Gibbes, Robert Wilson, editor. Documentary History of the American Revolutton: Consisting of Letters and Papers Relating to the Contest for Liberty, Chiefly in South Carolina, from Originals in the Possession of the Editor, and Other Sources. 3 vols. New York: D. Appleton & Co., 1853-57.",
+"pg": "139"
+},
+{
+"p": "Graves, Thomas. The Graves Papers and Other Documents Relating to the Naval Operations of the Yorktown Campaign, July to October, 1781. Edited by French Ensor Chadwick. Publications of the Naval History Society, vol. 7. New York: De Vinne Press, 1916.",
+"pg": "139"
+},
+{
+"p": "Hadden, James Murray. Hadden’s Journal and Orderly Books: A Journal Kept in Canada and upon Burgoyne’s Campaign in 1776 and 1777, by Lieut. James M. Hadden, Roy. Art. Also Orders Kept by Him and Issued by Sir Guy Carleton, Lieut. General John Burgoyne and Major General William Phillips, in 1776, 1777 and 1778. With an explanatory chapter and notes by Horatio Rogers. Albany, N. Y.: Joel Munsell’s Sons, 1884.",
+"pg": "139"
+},
+{
+"p": "Hall, Edwin, compiler. The Ancient Historical Records of Norwalk, Connecticut, with a Plan of the Ancient Settlement, and of the Town in 1847. Norwalk, Conn.: James Mallory & Co., 1847.",
+"pg": "139"
+},
+{
+"p": "Haskell, Caleb. Caleb Haskell’s Diary, May 5-May 30, 1776: A Revolutionary Soldier’s Record before Boston and with Arnold's Quebec Expedition. Edited by Lothrop Withington. Newburyport [Mass.]: W. H. Huse & Co., 1881.",
+"pg": "139"
+},
+{
+"p": "Heath, William. Memozrs of Major-Gen. William Heath, By Himself... . To Which ts Added the Accounts of the Battle of Bunker Hill by Generals Dearborn, Lee, and Wilkinson. Edited by William Abbatt. New York: William Abbatt, 1901.",
+"pg": "139"
+},
+{
+"p": "Heckewelder, John Gottlieb Ernestus. A Narratzve of the Masszon of the United Brethren Among the Delaware and Mohegan Indians, from its Commencement, in the Year 1740, to the Close of the Year 1808, Comprising All the Remarkable Incidents Which Took Place at Their Musstonary Stateons During That Period, Interspersed with Anecdotes, Historical Facts, Speeches of Indians, and Other Interesting Matter. Edited by William Elsey Connelley. Cleveland: Burrows Brothers, 1907.",
+"pg": "139"
+},
+{
+"p": "Historical Manuscripts Commission. Report on American Manuscripts in the Royal Institution of Great Britain. 4 vols. London: His Majesty’s Stationery Office, 1904-9.",
+"pg": "140"
+},
+{
+"p": "Hoadly, Charles Jeremy, editor. The Public Records of the State of Connectzcut... . with the Journal of the Council of Safety . . . and an Appendix. 3 vols. Hartford: Case Lockwood & Brainard, 1894-1922.",
+"pg": "140"
+},
+{
+"p": "[ Jones, Charles Colcock, editor and translator]. The Siege of Savannah, in 1779, As Described in Two Contemporaneous Journals of French Officers in the Fleet of Count d’Estaing. Albany: J. Munsell, 1874.",
+"pg": "140"
+},
+{
+"p": "Kellogg, Louise Phelps, editor. Frontier Advance on the Upper Ohio, 1778- 1779. Publications of the State Historical Society of Wisconsin. Collectzons, vol. 23. Madison: State Historical Society of Wisconsin, 1916.",
+"pg": "140"
+},
+{
+"li": "- - . Frontier Retreat on the Upper Ohio, 1779-1781. Publications of the State Historical Society of Wisconsin. Collections, vol. 24. Madison: State Historical Society of Wisconsin, 1917.",
+"pg": "140",
+"sub": "Primary Printed Sources"
+},
+{
+"p": "Kinnaird, Lawrence, editor. Spaznin the Mississippi Valley, 1765-1794. Part I, The Revolutionary Period, 1765-1781. Annual Report of the American Historical Association for the Year 1945, vol. 2. Washington: U.S. Government Printing Office, 1949.",
+"pg": "140"
+},
+{
+"p": "Lauber, Almon Wheeler, editor. Orderly Books of the Fourth New York Regzment, 1778-1780; The Second New York Regiment, 1780-1783, by Samuel Tallmadge and Others with Diaries of Samuel Tallmadge, 1780-1782, and John Barr, 1779-1782. Albany: University of the State of New York, 1932.",
+"pg": "140"
+},
+{
+"p": "Lee, Henry. Memorrs of the War in the Southern Department of the United States. Washington: P. Force, 1812.",
+"pg": "140"
+},
+{
+"p": "Lincoln, Rufus. The Papers of Captain Rufus Lincoln of Wareham, Mass. compiled by James Minor Lincoln. [Cambridge, Mass.: Riverside Press], 1904.",
+"pg": "140"
+},
+{
+"p": "A List of the Names of the Provincials Who Were Killed in the Late Engagement with His Majesty's Troops at Concord, &c. {Boston: Edes and Gill, printers, 1775].",
+"pg": "140"
+},
+{
+"p": "Mackenzie, Frederick. Diary of Frederick Mackenzie, Giving a Daily Narrative of His Military Service as an Officer of the Regiment of Royal Welch Fusiliers During the Years 1775-1781 in Massachusetts, Rhode Island, and New York. 2 vols. Cambridge, Mass.: Harvard University Press, 1930.",
+"pg": "140"
+},
+{
+"p": "Massachusetts (Colony) Provincial Congress. The Journals of Each Provincial Congress of Massachusetts in 1774 and 1775, and of the Committee of Safety... , Edited by William Lincoln. Boston: Dutton and Wentworth, 1838.",
+"pg": "140"
+},
+{
+"p": "Morris, Margaret Hill. Margaret Morris, Her Journal, With Biographical Sketch and Notes.... Edited by John W. Jackson. Philadelphia: G. S. MacManus Co., 1949.",
+"pg": "140"
+},
+{
+"p": "New York (State), Secretary of State. Calendar of Historical Manuscripts Relating to the War of the Revolution, in the Office of the Secretary of",
+"pg": "140"
+},
+{
+"p": "State, Albany, N. Y. 2 vols. Albany: Weed, Parsons and Co., 1868.",
+"pg": "141"
+},
+{
+"p": "~ - - . Journals of the Military Expedition of Major General John Sullivan Against the Six Nations of Indians in 1779 With Records of Centennial Celebrations, Prepared Pursuant to Chapter 361, Laws of the State of New York of 1885. Auburn, N. Y.: Knapp, Peck & Thomson, 1887.",
+"pg": "141"
+},
+{
+"p": "New York (State) State Historian. The Sullivan-Clinton Campaign In 1779: Chronology and Selected Documents. Prepared by the Division of Archives and History in connection with the Sesquicentennial of the American Revolution. Albany: University of the State of New York, 1929.",
+"pg": "141"
+},
+{
+"p": "O'Callaghan, E. B., and Fernow, B., editors. Documents Relative to the Colonial History of the State of New York. 15 vols. Albany: Weed, Parsons and Co., 1853-87.",
+"pg": "141"
+},
+{
+"p": "Powell, Leven. A Brographical Sketch of Col. Leven Powell, Including His Correspondence During the Revolutionary War, Edited by Robert C. Powell. Alexandria, Va.: G. H. Ramey & Son, 1877.",
+"pg": "141"
+},
+{
+"p": "Robertson, Archibald. Hzs Diaries and Sketches in America, 1762-1780. [New York]: New York Public Library, 1930.",
+"pg": "141"
+},
+{
+"p": "Ryden, George Herbert, editor. Letters to and from Caesar Rodney, 1756- 1784, Member of the Stamp Act Congress, and the First and Second Conttnental Congresses; Speaker of the Delaware Colonial Assembly; President of the Delaware State; Major General of the Delaware Milztia; Signer of the Declaration of Independence. Philadelphia: Historical Society of Delaware, University of Pennsylvania Press, 1933.",
+"pg": "141"
+},
+{
+"p": "Simcoe, John Graves. Szmcoe’s Miltary Journal: A History of the Operations of a Partisan Corps, Called the Queen’s Rangers, Commanded by Lieut. Col. J. G. Simcoe, During the War of the American Revolution... With a Memorr of the Author and Other Additions. New York: Bartlett & Welford, 1844.",
+"pg": "141"
+},
+{
+"p": "Stark, Caleb. Memozr and Offical Correspondence of Gen. John Stark, with Notices of Several Other Officers of the Revolution. Also, a Biography of Capt. Phinehas Stevens and of Col. Robert Rogers, with an Account of Hts Services in America During the “Seven Years’ War.” Concord: Edson E. Eastman, 1877.",
+"pg": "141"
+},
+{
+"p": "Steele, Zadock. The Indian Captive; or, A Narrative of the Captivityand Sufferings of Zadock Steele, Related by Himself, To Which ts Prefixed an Account of the Burning of Royalton. Montpelier, Vt.: E. P. Walton, 1818.",
+"pg": "141"
+},
+{
+"p": "Stevens, Benjamin Franklin. B. F. Stevens's Facstmiles of Manuscripts in European Archives Relating to America, 1773-1783, With Descriptions, Editorial Notes, Collations, References and Translations. 24 vols. London: Malby & Sons, 1889-95.",
+"pg": "141"
+},
+{
+"p": "Sullivan, John. Letters and Papers of Major-General John Sullivan, Continental Army. Edited by Otis G. Hammond. New Hampshire Historical Society, Collections, vols. 13-15. Concord, N. H.: New Hampshire Historical Society, 1930-39.",
+"pg": "141"
+},
+{
+"p": "Tallmadge, Benjamin. Memoir of Col. Benjamin Tallmadge. Edited by Henry Phelps Johnson. Publications of the Society of the Sons of the Revolution in the State of New York. New York: Gillis Press, 1904.",
+"pg": "142"
+},
+{
+"p": "Tarleton, Lt. Col. Banastre. A History of the Campaigns of 1780 and 1781, in the Southern Provinces of North America. London, 1787.",
+"pg": "142"
+},
+{
+"p": "Thacher, James. A Military Journal during the American Revolutionary War, from 1775 to 1783, Describing Interesting Events and Transactions of This Period, with Numerous Historical Facts and Anecdotes, from the Original Manuscript, To Which is Added an Appendix, Containing Biographical Sketches of Several General Officers. Boston: Richardson and Lord, 1823.",
+"pg": "142"
+},
+{
+"p": "Thwaites, Reuben Gold, and Kellogg, Louise Phelps, editors. Frontzer Defense on the Upper Ohio, 1777-1778, Compiled from the Draper Manuscripts in the Library of the Wisconsin Historical Soctety and Published at the Charge of the Wisconsin Society of the Sons of the American Revolution. Madison: Wisconsin Historical Society, 1912.",
+"pg": "142"
+},
+{
+"li": "- - . The Revolution on the Upper Ohio, 1775-1777, Compiled from the Draper Manuscripts in the Library of the Wisconsin Historical Socrety and Published at the Charge of the Wisconsin Society of the Sons of the American Revolution. Madison: Wisconsin Historical Society, 1908.",
+"pg": "142",
+"sub": "Primary Printed Sources"
+},
+{
+"p": "Uhlendorf, Bernhard A., translator and editor. The Szege of Charleston, With an Account of the Province of South Carolina: Diaries and Letters of Hesstan Officers From the von Jungkenn Papers in the William L. Clements Library. Ann Arbor: University of Michigan Press, 1938.",
+"pg": "142"
+},
+{
+"p": "U. S. Naval History Division. Naval Documents of the American Revolution. Edited by William Bell Clark (vols. 1-4) and William James Morgan (vols. 5-). Washington: U. S. Government Printing Office, 1964-.",
+"pg": "142"
+},
+{
+"p": "Washington, George. The Writings of George Washington from the Original Manuscript Sources, 1745-1799, Prepared under the Direction of the United States George Washington Bicentennial Commission and Published by Authority of Congress. Edited by John C. Fitzpatrick. 39 vols. Washington: U. S. Government Printing Office, 1931-44.",
+"pg": "142"
+},
+{
+"p": "Webb, Samuel Blachley. Correspondence and Journals of Samuel Blachley Webb. Edited by Worthington Chauncey Ford. 3 vols. New York, [Lancaster, Pa.: Wickersham Press], 1893.",
+"pg": "142"
+},
+{
+"p": "Williams, Otho Holland. Calendar of the General Otho Holland Williams Papers in the Maryland Historical Society, Prepared by the Maryland Historical Records Project, Division of Professional and Service Projects, Work Projects Administration. Baltimore: Maryland Historical Records Survey Project, 1940.",
+"pg": "142"
+},
+{
+"h": "Serials",
+"pg": "142"
+},
+{
+"p": "Clark, Walter, editor. The State Records of North Carolina. 30 vols. Raleigh: State of North Carolina, 1886-1914.",
+"pg": "142"
+},
+{
+"p": "Connecticut Historical Society. Collections. Vols. 1-24. Hartford, 1860-1932.",
+"pg": "142"
+},
+{
+"p": "Delaware Public Archives Commission. Delaware Archives. 5 vols. Wilmington, 1911-19.",
+"pg": "143"
+},
+{
+"p": "Delaware Historical Society. Papers. Ist ser., vols. 1-67; 2d ser., vols. 1-3. Wilmington, 1879-1922, 1927-40.",
+"pg": "143"
+},
+{
+"p": "Essex Institute. Hzstorical Collections. Vol. 1-. Salem, Mass., 1859-.",
+"pg": "143"
+},
+{
+"p": "Every Evening. Wilmington, Del., 1871-1932.",
+"pg": "143"
+},
+{
+"p": "Georgia Historical Society. Quarterly. Vol. 1-. Savannah, 1917-.",
+"pg": "143"
+},
+{
+"li": "- - - . Collections. Vols. 1-9. Savannah, 1840-1916.",
+"pg": "143",
+"sub": "Serials"
+},
+{
+"p": "Historical Society of Delaware. Delaware History. Vol. 1-. Wilmington: Historical Society of Delaware, 1946-.",
+"pg": "143"
+},
+{
+"p": "Kentucky State Historical Society. Regzster. Vol. 1-. Louisville: Globe Printing Co., 1903-.",
+"pg": "143"
+},
+{
+"p": "Long Island Historical Society. Memoirs. Vols. 1-4. Brooklyn, N. Y., 1867-89.",
+"pg": "143"
+},
+{
+"p": "The Magazine of History, with Notes and Queries. Vols. 1-26. 1905-22.",
+"pg": "143"
+},
+{
+"p": "Maine Historical Society. Collections. 1st ser., vols. 1-10; 2d ser., vols. 1-10; 3d ser., vols. 1-2. Portland: Maine Historical Society, 1831-87, 1890-99, 1904-6.",
+"pg": "143"
+},
+{
+"p": "Maryland, Hall of Records Commission. Calendar of Maryland State Papers . .. . 8 vols. Annapolis, 1943-58.",
+"pg": "143"
+},
+{
+"p": "Maryland Historical Society. Maryland Historical Magazine. Vol. 1-. Baltimore, 1906-.",
+"pg": "143"
+},
+{
+"li": "- - . Archives of Maryland. 71 vols. Baltimore, 1883-1970.",
+"pg": "143",
+"sub": "Serials"
+},
+{
+"p": "Massachusetts Historical Society. Collections. Vol. 1-. Boston, 1792-.",
+"pg": "143"
+},
+{
+"li": "- - . Proceedings. st ser., vols. 1-20; 2d ser., vols. 1-20; 3d ser., vols. 1-2; vols. 43-. Boston, 1791-1883, 1884-1907, 1907/8-8/9, 1909/10-.",
+"pg": "143",
+"sub": "Serials"
+},
+{
+"p": "New England Historical and Genealogical Register. Vol. 1-. Boston, 1847-.",
+"pg": "143"
+},
+{
+"p": "New Hampshire. Provincial and State Papers. 40 vols. Concord, 1867-1943.",
+"pg": "143"
+},
+{
+"p": "New Hampshire Historical Society. Collections. 15 vols. Concord, N. H., 1824- 1939\"",
+"pg": "143"
+},
+{
+"li": "- - . Proceedings. 5 vols. Concord, N. H., 1872-1912.",
+"pg": "143",
+"sub": "Serials"
+},
+{
+"p": "New Haven Colony Historical Society. Papers. 9 vols. New Haven, Conn., 1865- 1918.",
+"pg": "143"
+},
+{
+"p": "New Jersey Historical Society. Collections. Vol. 1-. Newark, 1846-.",
+"pg": "143"
+},
+{
+"li": "- - . Documents Relating to the Revolutionary History of New Jersey. . . Extracts from American Newspapers [1776-82]. Trenton, 1901-17.",
+"pg": "143",
+"sub": "Serials"
+},
+{
+"li": "- - . Proceedings. \\st ser., vols. 1-10; 2dser., vols. 1-13; 3d ser., vols. 1-10; new ser., vols. 1-16; vols. 50-. Newark, 1845-66, 1867-95, 1896-1915, 1916-31, 1932-.",
+"pg": "143",
+"sub": "Serials"
+},
+{
+"p": "New London County Historical Society. Records and Papers. Vol. 1-3, no. 2. New London, Conn., 1890-1912.",
+"pg": "143"
+},
+{
+"p": "Palmer, William P., editor. Calendar of Virginia State Papers and Other Manuscripts [1652-1869]. 11 vols. Richmond: Superintendent of Public Printing, 1875-93.",
+"pg": "143"
+},
+{
+"p": "Pennsylvania Archives. \\st ser., vols. 1-12; 2d ser., vols. 1-19; 3dser., vols. l=",
+"pg": "143"
+},
+{
+"p": "30; 4thser., vols. 1-12; 5thser., vols. 1-8; 6thser., vols. 1-15; 7thser., vols. 1-5; 8thser., vols. 1-8; 9thser., vols. 1-10. Philadelphia and Harrisburgh, 1852-1935.",
+"pg": "144"
+},
+{
+"p": "Pennsylvania Historical Society. The Pennsylvania Magazine of History and Biography. Vol. 1-. Philadelphia, 1877-.",
+"pg": "144"
+},
+{
+"p": "Pioneer and Historical Society of the State of Michigan. Historical Collections. Vols. 1-40. Lansing, 1874-1929.",
+"pg": "144"
+},
+{
+"p": "Rhode Island Historical Tracts. 1st ser., nos. 1-20; 2d ser., nos. 1-5. Providence, 1877-96.",
+"pg": "144"
+},
+{
+"p": "South Carolina Historical Association. Proceedings. Vol. 1-. Columbia, 1931-.",
+"pg": "144"
+},
+{
+"p": "Vermont Historical Society. Collections. Vols. 1-2. Montpelier, 1870-71.",
+"pg": "144"
+},
+{
+"p": "Virginia Historical Society. Vrginza Magazine of History and Biography. Vol. 1-. Richmond, 1893-.",
+"pg": "144"
+},
+{
+"p": "Weymouth Historical Society. Publecations. Vols. 1-3. Weymouth, Mass., 1881-1905.",
+"pg": "144"
+},
+{
+"p": "Wisconsin State Historical Society. Collectzons. Vols. 1-28. Madison, 1854- 192.0%",
+"pg": "144"
+},
+{
+"h": "Secondary Works",
+"pg": "144"
+},
+{
+"p": "Of some 250 secondary works consulted on separate campaigns, battles, local",
+"pg": "144"
+},
+{
+"p": "sites, or biography, the following were most useful :",
+"pg": "144"
+},
+{
+"p": "Alden, John R. A History of the American Revolution. New York: Knopf, 1969.",
+"pg": "144"
+},
+{
+"p": "Allen, Gardner Weld. A Naval History of the American Revolution. Boston and New York: Houghton Mifflin Co., 1913.",
+"pg": "144"
+},
+{
+"p": "Arnold, Samuel Greene. History of the State of Rhode Island and Providence Plantations, 1636-1790. 2 vols. New York: D. Appleton & Co., 1859, 1860.",
+"pg": "144"
+},
+{
+"p": "Baird, Charles Washington. Chronicle of a Border Town: History of Rye, Westchester County, New York, 1660-1870, Including Harrison and the White Plains till 1788. New York: A. D. F. Randolph, 1871.",
+"pg": "144"
+},
+{
+"p": "Barber, John Warner, and Howe, Henry. Hestorical Collections of New Jersey, Past and Present, Containing a General Collection of the Most Interesting Facts, Traditions, Beographical Sketches, Anecdotes, etc., Relating to the History and Antiquities, with Geographical Descriptions of Allthe Important Places in the State, and the State Census of All the Towns in 1865. New Haven, Conn.: J. W. Barber, 1868.",
+"pg": "144"
+},
+{
+"p": "Barnhart, John Donald, editor. Henry Hamilton and George Rogers Clark in the American Revolution with the Unpublished Journal of Lieut. Gov. Henry Hamilton. Crawfordsville, Ind.: R.E. Banta, 1951.",
+"pg": "144"
+},
+{
+"p": "Bass, Robert Duncan. Gamecock: The Life and Campaigns of General Thomas Sumter. New York: Holt, Rinehart and Winston, [1961].",
+"pg": "144"
+},
+{
+"li": "- - - . The Green Dragoon: The Lives of Banastre Tarleton and Mary Robtnson, New York: Holt, [1957].",
+"pg": "144",
+"sub": "Secondary Works"
+},
+{
+"li": "- - . Swamp Fox: The Life and Campaigns of General Francis Marion. [New York]: Holt, [1959].",
+"pg": "145",
+"sub": "Secondary Works"
+},
+{
+"p": "Bicknell, Thomas Williams. The History of the State of Rhode Island and Prouwtdence Plantations. New York: American Historical Society, 1920.",
+"pg": "145"
+},
+{
+"p": "Bliven, Bruce Ormsby, Jr. Battle for Manhattan. New York: Holt, [1956].",
+"pg": "145"
+},
+{
+"p": "Boatner, Mark Mayo III. Encyclopedia of the American Revolution. New York: David McKay Co., 1966.",
+"pg": "145"
+},
+{
+"p": "Bolton, Robert, Jr. History of the County of Westchester, From Its First Settlement to the Present Time. N. Y.: Alexander S. Gould, 1848.",
+"pg": "145"
+},
+{
+"p": "Canada, Department of National Defense, General Staff, Historical Section, editors. A History of the Organization, Development and Services of the Military and Naval Forces of Canada from the Peace of Paris in 1763, to the Present Time. With Illustrative Documents. 2 vols. [Ottawa?], 1919-20.",
+"pg": "145"
+},
+{
+"p": "Carrington, Henry Beebee. Battles of the American Revolution: Battle Maps and Charts of the American Revolution. New York and Chicago: A. B. Barnes, 1881.",
+"pg": "145"
+},
+{
+"p": "Case, James Royal. An Account of Tryon’s Ratd on Danbury in April, 1777, Also the Battle of Ridgefield and the Career of Gen. David Wooster, with Much Original Matter Hitherto Unpublished. Danbury, Conn. : [Danbury Printing Co.], 1927.",
+"pg": "145"
+},
+{
+"p": "Caughey, John Walton. Bernardo de Galvez in Louisiana, 1776-1783. Berkeley: University of California Press, 1934.",
+"pg": "145"
+},
+{
+"p": "Clark, William Bell. George Washington's Navy, Being an Account of Hts Excellency’s Fleet in New England Waters. Baton Rouge: Louisiana State University Press, 1960.",
+"pg": "145"
+},
+{
+"p": "Coburn, Frank Warren. A History of the Battle of Bennington, Vermont. Bennington: Livingston Press, 1912.",
+"pg": "145"
+},
+{
+"p": "Coleman, Kenneth. The American Revolution in Georgia, 1763-1789. Athens: University of Georgia Press, 1958.",
+"pg": "145"
+},
+{
+"p": "Collins, Lewis. Hzstorical Sketches of Kentucky, Embracing Its History, Antiquittes, and Natural Curiosities, Geographical, Statistical, and Geological Descriptions; with Anecdotes of Pioneer Life, and More than One Hundred Biographical Sketches of Distinguished Pioneers, Soldiers, Statesmen, Jurists, Lawyers, Divines, etc. Maysville, Ky: Lewis Collins, 1847.",
+"pg": "145"
+},
+{
+"p": "Commager, Henry Steele, and Morris, Richard Brandon, editors. The Sporzt of Seventy-Six: The Story of the American Revolution as Told by Participants. Indianapolis: Bobbs-Merrill, [1958].",
+"pg": "145"
+},
+{
+"p": "Cooch, Edward Webb. The Battle of Cooch’s Bridge, Delaware, September 3, 1777; Including: Campaigns by which it was Preceded and Followed; Claims as to the First Use of the Stars and Stripes; Traditions Which Surround the Battle; Pencader’s Oath of Fidelity of 1778. Wilmington, Delaware: W. N. Cann Inc., 1940.",
+"pg": "145"
+},
+{
+"p": "Cotterill, Robert Spencer. History of Pioneer Kentucky. Cincinnati: Johnson & Hardin, 1917.",
+"pg": "146"
+},
+{
+"p": "Cowell, Benjamin. Spirit of '76 in Rhode Island ; or, Sketches of the Efforts of the Government and People in the War of the Revolution, Together with the Names of Those Who Belonged to Rhode Island Regiments in the Army. With Biographical Notices, Reminiscences, &c., Sc. Boston: A. J. Wright, 1850.",
+"pg": "146"
+},
+{
+"p": "Davidson, Chalmers Gaston. Piedmont Partisan: The Life and Times of Brigadier-General William Lee Davidson. Davidson, N. C.: Davidson College, [1968].",
+"pg": "146"
+},
+{
+"p": "Davis, Burke. The Cowpens-Guilford Courthouse Campaign. Philadelphia: Lippincott, 1962.",
+"pg": "146"
+},
+{
+"p": "Dawson, Henry Barton. Battles of the United States by Sea and Land, Embracing Those of the Revolutionary and Indian Wars, the War of 1812, and the Mexican War, with Important Official Documents. 2 vols. New York: Johnson, Fry & Co., 1858.",
+"pg": "146"
+},
+{
+"p": "De Mond, Robert O. The Loyalists zn North Carolina during the Revolution. Durham, N. C.: Duke University Press, 1940.",
+"pg": "146"
+},
+{
+"p": "Dole, Esther Mohr. Maryland during the American Revolution. Baltimore: Waverly Press, 1941.",
+"pg": "146"
+},
+{
+"p": "Draper, Lyman Copeland. Kzng’s Mountain and Its Heroes: History of the Battle of King’s Mountain, October 7,1780, and the Events which Led to It. Cincinnati: P. G. Thomson, 1881.",
+"pg": "146"
+},
+{
+"p": "Dupuy, Richard Ernest. The Battle of Hubbardton: A Critical Analysis. [Cornwall, N. Y.]: State of Vermont Historic Sites Commission, 1960.",
+"pg": "146"
+},
+{
+"p": "Emmons, George Foster, compiler. The Navy of the United States, from the Commencement, 1775 to 1783; With a Brief History of Each Vessel’s Service and Fate as Appears Upon Record .. . From the Most Reliable Sources, Under the Authority of the Navy Department, To Which ts Added a List of Private Armed Vessels, Fitted Out Under the American Flag, Previous and Subsequent to the Revolutionary War, With Their Services and Fate; also a List of Revenue and Coast Survey Vessels, and Principal Ocean Steamers Belonging to Citizens of the United States in 1850. Washington: Gideon & Co., 1853.",
+"pg": "146"
+},
+{
+"p": "Fairfield, Conn. Centennial Commemoration of the Burning of Fairfield, Connecticut, by the Britesh Troops under Governor Tryon, July 8th, 1779. New York: A. S. Barnes & Co., 1879.",
+"pg": "146"
+},
+{
+"p": "Federal Writers Project, Kentucky. Milztary History of Kentucky, Chronologwcally Arranged. The American Guide series, sponsored by the Military Department of Kentucky. Frankfort, Ky.: State Journal, 1939.",
+"pg": "146"
+},
+{
+"p": "Forbes, James Grant. Sketches, Historical and Topographical, of the Floridas: More Particularly of East Florida. New York: C. S. Van Winkle, 1821.",
+"pg": "146"
+},
+{
+"p": "Fortier, Alcee. A History of Louzstana. New York: Goupil & Co., 1904.",
+"pg": "146"
+},
+{
+"p": "French, Allen, The Day of Concord and Lexington, the Nineteenth of April, 1775. Boston: Little, Brown, and Co., 1925.",
+"pg": "146"
+},
+{
+"li": "- - . The First Year of the American Revolution. Boston and New York: Houghton Mifflin Co., 1934.",
+"pg": "147",
+"sub": "Secondary Works"
+},
+{
+"p": "Frothingham, Richard. History of the Siege of Boston, and of the Battles of Lexington, Concord and Bunker Hill Monument. With Illustrative Documents. Boston: Little, Brown, 1849.",
+"pg": "147"
+},
+{
+"p": "Gilchrist, Helen Ives. Fort Ticonderoga in History. Ticonderoga: Fort Ticonderoga Museum, 192?.",
+"pg": "147"
+},
+{
+"p": "Gordon, William. The History of the Rise, Progress and Establishment of the Independence of the United States of America: Including an Account of the Late War; and of the Thirteen Colonies, from their Origin to that Period. London, 1788.",
+"pg": "147"
+},
+{
+"p": "Greene, George Washington, The Life of Nathanael Greene, Major-General in the Army of the Revolution. 3 vols, New York: Hurd and Houghton, 1871.",
+"pg": "147"
+},
+{
+"p": "Greenwood, Isaac John. Captain John Manley, Second in Rank in the United States Navy, 1776-1783. Boston: C. E. Goodspeed & Co., 1915.",
+"pg": "147"
+},
+{
+"p": "Gruber, Ira D. The Howe Brothers and the American Revolution. New York: Atheneum, 1972.",
+"pg": "147"
+},
+{
+"p": "Hall, Charles Samuel. Life and Letters of Samuel Holden Parsons, Major- General in the Continental Army and Chief Judge of the Northwestern Terratory, 1737-1789. Binghamton, N. Y.: Otseningo, 1905.",
+"pg": "147"
+},
+{
+"p": "Hanson, Willis Tracy, Jr. A History of Schenectady during the Revolution, to which ws Appended a Contribution to the Individual Records of the Inhabitants of the Schenectady District During that Period. \\|Brattleboro, Vt.: ay ie Elaildrethy se. Com wlOlib:",
+"pg": "147"
+},
+{
+"p": "Hardin, George Anson, editor. History of Herkimer County, New York, Illustrated with Portraits of Many of tts Cztzens. Syracuse, N.Y.: D. Mason & Gor, 1893:",
+"pg": "147"
+},
+{
+"p": "Harris, William Wallace. The Battle of Groton Heights: A Collection of Narratives, Official Reports, Records, etc., of the Storming of Fort Groswold, the Massacre of its Garrison, and the Burning of New London by British Troops under the Command of Brig.-Gen. Benedict Arnold, on the Sixth of September, 1781. New London, Conn.: Charles Allyn, 1882.",
+"pg": "147"
+},
+{
+"p": "Heitman, Francis Bernard. Historical Register of Officers of the Continental Army during the War of the Revolution, April, 1775, to December, 1783. Washington, D. C.: Rare Book Shop Pub. Co., 1914.",
+"pg": "147"
+},
+{
+"p": "Hinman, Royal Ralph. A Hestorical Collection from Official Records, Files, &c., of the Part Sustained by Connecticut, during the War of the Revolution With an Appendix, Containing Important Letters, Depositions, &c. Written During the War. Hartford: E. Gleason, 1842.",
+"pg": "147"
+},
+{
+"p": "Hough, Franklin Benjamin, editor. The Northern Invasion of October, 1780: A Series of Papers Relating to the Expeditions from Canada under Sir John Johnson and Others Against the Frontiers of New York, Which were Supposed to Have Connection with Arnold’s Treason; Prepared from Originals. New York: Bradford Club, 1866.",
+"pg": "147"
+},
+{
+"li": "- - . The Siege of Savannah, by the Combined American and French Forces,",
+"pg": "147",
+"sub": "Secondary Works"
+},
+{
+"p": "under the Command of Gen. Lincoln and the Count d’Estaing, in the Autumn of 1779. Albany: J. Munsell, 1866.",
+"pg": "148"
+},
+{
+"p": "Howe, Henry. Historical Collections of Ohio, Containing a Collection of the Most Interesting Facts, Traditions, Biographical Sketches, Anecdotes, Etc., Relating to Its General and Local History, With Descriptions of its Counties, Principal Towns and Villages. Cincinnati: Derby, Bradley & Co., 1847.",
+"pg": "148"
+},
+{
+"li": "- - . Historical Collections of Virginia, Containing a Collection of the Most Interesting Facts, Traditions, Biographical Sketches, Anecdotes, &c. Relating to tts History and Antiquities, Together with Geographical and Statestical Descriptions, To Which ts Appended, an Historical and Descriptive Sketch of the District of Columbza. Charleston, S. C.: W. R. Babcock, 1852.",
+"pg": "148",
+"sub": "Secondary Works"
+},
+{
+"p": "Hufeland, Otto. Westchester County during the American Revolution 1775-83. White Plains, N. Y.: Westchester Co. Hist. Soc., 1926.",
+"pg": "148"
+},
+{
+"p": "Johnson, Cecil. Bretesh West Florida. 1763-1783. New Haven: Yale University Press, 1943.",
+"pg": "148"
+},
+{
+"p": "Johnson, Joseph. Tradztzons and Reminiscences Chiefly of the American Revolution in the South, Including Biographical Sketches, Incidents and Anecdotes, Few of which Have Been Published, Particularly of Residents in the Upper Country. Charleston, S. C.: Walker & James, 1851.",
+"pg": "148"
+},
+{
+"p": "Johnston, Henry Phelps. The Battle of Harlem Heights, Sept. 16, 1776; with a Rewew of the Events of the Campaign. New York: Columbia University Press and Macmillan Co., 1897.",
+"pg": "148"
+},
+{
+"li": "- - . The Yorktown Campaign and the Surrender of Cornwallis, 1781. New York: Harper & Brothers, 1881.",
+"pg": "148",
+"sub": "Secondary Works"
+},
+{
+"p": "Jones, Charles Colcock, Jr. The History of Georgia. Boston: Houghton, Mifflin & Co., 1883.",
+"pg": "148"
+},
+{
+"p": "Kegley, Frederick Bittle. Kegley’s Virginia Frontier: The Beginning of the Southwest; the Roanoke of Colonial Days, 1740-1783. Roanoke, Va.: Southwest Virginia Historical Society, 1938.",
+"pg": "148"
+},
+{
+"p": "Ketchum, Richard M. The Winter Soldiers. Garden City, N. Y.: Doubleday & Co., 1973.",
+"pg": "148"
+},
+{
+"p": "Kidder, Frederic, editor. Military Operations in Eastern Maine and Nova Scotia During the Revolution, Chiefly Compiled from the Journals and Letters of Colonel John Allen, with Notes and a Memoir of Col. John Allen. Albany: Joel Munsell, 1867.",
+"pg": "148"
+},
+{
+"p": "Landrum, John Belton O’Neall. Colonial and Revolutionary History of Upper South Carolina, Embracing for the Most Part the Primitive and Colonial History of the Territory Comprising the Original County of Spartanburg with a General Review of the Entire Military Operations in the Upper Portion of South Carolina and Portions of North Carolina. Greenville, S. C.: Shannon & Co., 1897.",
+"pg": "148"
+},
+{
+"p": "Lawrence, Alexander A. Storm over Savannah: The Story of Count d’Estaing",
+"pg": "148"
+},
+{
+"p": "and the Siege of the Town in 1779. Athens, Ga.: University of Georgia Press, 1951.",
+"pg": "149"
+},
+{
+"p": "Leiby, Adrian Coulter. The Revolutionary War in the Hackensack Valley: The Jersey Dutch and the Neutral Ground, 1775-1783. New Brunswick: Rutgers University Press, 1962.",
+"pg": "149"
+},
+{
+"p": "Lossing, Benson John. The Pictorzal Field-Book of the Revolution; or, Illustrations, by Pen and Pencil, of the History, Biography, Scenery, Relics, and Traditions of the War for Independence. New York: Harper & Brothers, 1851-52.",
+"pg": "149"
+},
+{
+"p": "Lundin, Charles Leonard. Cockpit of the Revolution: The War for Independence in New Jersey. Princeton: Princeton University Press, 1940.",
+"pg": "149"
+},
+{
+"p": "McCall, Hugh. History of Georgia, Containing Brief Sketches of the Most Remarkable Events up to the Present Day (1784). Atlanta, Ga.: A.B. Caldwell, 1816.",
+"pg": "149"
+},
+{
+"p": "McCrady, Edward. The History of South Carolina in the Revolution, 1775- 1783. 2 vols. New York: Macmillan, 1901-2.",
+"pg": "149"
+},
+{
+"p": "Metzger, Charles H. The Prisoner in the American Revolution. Chicago: Loyola University Press, 1971.",
+"pg": "149"
+},
+{
+"p": "Middlebrook, Louis Frank. History of Maritime Connecticut during the Amertcan Revolution, 1775-1783. Salem, Mass.: Essex Institute, 1925.",
+"pg": "149"
+},
+{
+"p": "Mills, Robert. Statzstecs of South Carolina, Including a View of its Natural, Civil, and Military History, General and Particular. Charleston, S. C.: Hurlbut and Lloyd, 1826.",
+"pg": "149"
+},
+{
+"p": "Montross, Lynn. Rag, Tag and Bobtail: The Story of The Continental Army 1775-1783. New York: Harper & Brothers, 1952.",
+"pg": "149"
+},
+{
+"p": "Moore, Frank, compiler. The Dzary of the American Revolution, 1775-1781. New York: Charles T. Evans, 1863.",
+"pg": "149"
+},
+{
+"p": "Mowat, Charles Loch. East Florida as a British Province 1763-1784. Gainesville, Fla.: University of Florida Press, 1943.",
+"pg": "149"
+},
+{
+"p": "Neeser, Robert Wilden. Statzstecal and Chronological History of the United States Navy, 1775-1907. New York: Macmillan Co., 1909.",
+"pg": "149"
+},
+{
+"p": "Peckham, Howard Henry. The War for Independence: A Military History. The Chicago History of American Civilization. Chicago: University of Chicago Bressy 1958:",
+"pg": "149"
+},
+{
+"p": "Purviance, Robert. Narrative of Events which Occurred In Baltimore Town during the Revolutionary War, To Which Are Appended Various Documents and Letters, the Greater Part of Which Have Never Been Heretofore Published. Baltimore: Joseph Robinson, 1849.",
+"pg": "149"
+},
+{
+"p": "Quaife, Milo Milton. “Detroit Battles: The Blue Licks.” Burton Hostorecal Collection Leaflet. Vol. 6, no. 2 (November 1927).",
+"pg": "149"
+},
+{
+"li": "- - , “When Detroit Invaded Kentucky.” Burton Historical Collection Leaflet. Vol. 4, no. 2 (November 1925).",
+"pg": "149",
+"sub": "Secondary Works"
+},
+{
+"p": "Ramsay, David. The History of the Revolution of South-Carolina, from a",
+"pg": "149"
+},
+{
+"p": "British Province to an Independent State. Trenton: Isaac Collins, 1785.",
+"pg": "150"
+},
+{
+"p": "Rankin, Hugh F. The American Revolution. New York: Putnam, 1964.",
+"pg": "150"
+},
+{
+"li": "- - . The North Carolina Continentals. Chapel Hill: University of North Carolina Press, 1971.",
+"pg": "150",
+"sub": "Secondary Works"
+},
+{
+"p": "Report of the Commission to Locate the Site of the Frontier Forts of Pennsylvania. N.p.: Clarence M. Busch, 1896.",
+"pg": "150"
+},
+{
+"p": "Roberts, Kenneth Lewis, editor. March to Quebec: Journals of the Members of Arnold’s Expedition, Compiled and Annotated by Kenneth Roberts during the Writing of Arundel. New York: Doubleday, Doran & Co., 1938.",
+"pg": "150"
+},
+{
+"p": "Roe, Clara Goldsmith. “Major General Nathanael Greene and the Southern Campaign of the American Revolution, 1780-83.” Ph. D. dissertation, University of Michigan, 1947.",
+"pg": "150"
+},
+{
+"p": "Sabine, Lorenzo. Biographical Sketches of Loyalists of the American Revolution. Boston: Little, Brown & Co., 1864.",
+"pg": "150"
+},
+{
+"p": "Schenck, David. North Carolina, 1780-81, Being a History of the Invasion of the Carolinas by the British Army Under Lord Cornwallis in 1780-81, With the Particular Design of Showing the Part Borne by North Carolina in that Struggle for Liberty and Independence, and To Correct Some of the Errors of History in Regard to that State and Its People. Raleigh, N. C.: Edwards & Broughton, 1889.",
+"pg": "150"
+},
+{
+"p": "Siebert, Wilbur Henry. Loyalists in East Florida, 1774 to 1785: The Most Important Documents Pertaining Thereto, Edited with an Accompanying Narrative. 2 vols. DeLand, Fla.: Florida State Historical Society, 1929.",
+"pg": "150"
+},
+{
+"p": "Smith, Charles. The Monthly Military Repository, Respectfully Inscribed to the Miltary of the United States of America. 2 vols. New York, 1796, 1797.",
+"pg": "150"
+},
+{
+"p": "Starr, Joseph Barton. “Tories, Dons, and Rebels: The American Revolution in British West Florida.” Ph. D. dissertation, Florida State University, 1971.",
+"pg": "150"
+},
+{
+"p": "Stewart, Robert Armistead. The History of Virginia’s Navy of the Revolution. [Richmond: Mitchell & Hotchkiss, 1934. ]",
+"pg": "150"
+},
+{
+"p": "Stryker, William Scudder. The Battle of Monmouth. Edited by William Starr Myers. Princeton: Princeton University Press, 1927.",
+"pg": "150"
+},
+{
+"li": "- - . The Battles of Trenton and Princeton. Boston: Houghton, Mifflin and Co., 1898.",
+"pg": "150",
+"sub": "Secondary Works"
+},
+{
+"li": "- - . The Forts on the Delaware in the Revolutionary War. Trenton, N. J.: J. L. Murphy, 1901.",
+"pg": "150",
+"sub": "Secondary Works"
+},
+{
+"p": "Ward, Christopher Longstreth. The Delaware Continentals, 1776-1783. Wilmington, Del.: Historical Society of Delaware, 1941.",
+"pg": "150"
+},
+{
+"li": "- - . The War of the Revolution. Edited by John Richard Alden. New York: Macmillan, 1952.",
+"pg": "150",
+"sub": "Secondary Works"
+},
+{
+"p": "Weigley, Russell Frank. The Partisan War: The South Carolina Campaign of 1780-1782. Columbia: University of South Carolina Press, [1970].",
+"pg": "150"
+},
+{
+"p": "Williams, Samuel Cole. Tennessee during the Revolutionary War. Nashville: Tennessee Historical Commission, 1944.",
+"pg": "150"
+}
+]
+}

@@ -1,0 +1,26 @@
+/* rw.css: the few additions this data needs on top of the v4 design system (loaded last) */
+.mapbox .rw-stb{fill:none;stroke:var(--line);stroke-width:.8;vector-effect:non-scaling-stroke}
+.mapbox .rw-lk{fill:var(--bg);stroke:var(--line);stroke-width:.6;vector-effect:non-scaling-stroke}
+#base.rw-nolk .rw-lk{fill:var(--land);stroke:none}
+.cwt-kn,.rw-kA,.cwt-ka{--kc:var(--accent)}.cwt-kb,.rw-kB{--kc:var(--confed)}.rw-kI{--kc:var(--inc)}
+.tl-g3{fill:var(--accent);background:var(--accent)}
+.rw-est{color:var(--ink-2)}
+.rw-pg{font-variant-numeric:tabular-nums}
+.dt-wrap .rw-desc{margin:0 0 var(--sp-4);font:400 var(--fs-m)/var(--lh-prose) var(--ff-text);max-width:68ch}
+.rw-pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2)}
+.rw-pn .btn{max-width:100%;min-width:0}.rw-pn .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rw-tot td.rw-diff{color:var(--blood)}.rw-tot td.rw-diff small{display:block;color:var(--ink-2);font-size:var(--fs-xs)}
+.rw-tot td,.rw-tot th{white-space:nowrap}.rw-tot td:nth-child(2){white-space:normal}
+.rw-tot th.n,.rw-tot td.n{text-align:right}
+.rw-ok{color:var(--verdigris);font:600 var(--fs-s) var(--ff-ui)}.rw-no{color:var(--blood);font:600 var(--fs-s) var(--ff-ui)}
+.rw-est-row td{color:var(--ink-2)}
+#v-places>.pl-h{margin:var(--rh-section) 0 var(--sp-3);font:600 var(--fs-l)/1.2 var(--ff-display);letter-spacing:-.02em}
+.rw-src .rw-bibnav{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin:0 0 var(--sp-5)}
+.rw-src .rw-bibnav a{text-decoration:none}
+.rw-bib-l{margin:0;padding:0;list-style:none;max-width:760px}
+.rw-bib-l li{padding:6px 0 6px 1.25em;text-indent:-1.25em;border-bottom:1px solid var(--rule);font:400 var(--fs-sm)/1.45 var(--ff-text)}
+.rw-bib-l li.rw-bib-sub{padding-left:0;text-indent:0;border-bottom:0;margin-top:var(--sp-3);font:600 var(--fs-s)/1.3 var(--ff-ui);color:var(--ink-2)}
+.rw-about h4{margin:var(--sp-3) 0 var(--sp-1);font:600 var(--fs-m)/1.3 var(--ff-ui)}
+.rw-about p{max-width:760px}
+.dt-dot-ochre{background:var(--ochre)}
+.rw-tot th:nth-child(2),.rw-tot td:nth-child(2){text-align:left}.rw-tot th:last-child,.rw-tot td:last-child{text-align:right}

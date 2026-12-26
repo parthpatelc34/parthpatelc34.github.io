@@ -1,0 +1,30 @@
+{
+  "version": "rw2-1",
+  "modules": [
+    "table.js",
+    "ds.css",
+    "search.css",
+    "search.js",
+    "stats.css",
+    "losses.js",
+    "maptime.css",
+    "maptime.js",
+    "polish.css",
+    "polish.js",
+    "nav.css",
+    "nav.js",
+    "home.css",
+    "home.js",
+    "timeline.js",
+    "detail.css",
+    "detail.js",
+    "table.css",
+    "listpage.js",
+    "pages.js",
+    "apple.css",
+    "apple-map.css",
+    "apple-tables.css",
+    "apple-detail.css",
+    "rw.css"
+  ]
+}
