@@ -18,8 +18,8 @@
   ];
   const ITEM = {}; GROUPS.forEach(g => g.items.forEach(it => { ITEM[it.v] = { ...it, g }; }));
   const TITLE = { home: '', map: 'Map', timeline: 'Timeline', events: 'Battles & engagements', camps: 'Campaigns', ops: 'Raids & expeditions', moves: 'Troop movements', units: 'Units', govs: 'Governments & offices', proceedings: 'Proceedings', oob: 'Order of battle', cmds: 'Commands', people: 'Commanders', navy: 'Navy', stats: 'Statistics', browse: 'Browse all data', data: 'Data & method' };
-  const SITE = 'Official Records · Every army and navy, both sides, day by day';
-  const SUFFIX = 'Official Records';
+  const SITE = 'Civil War Compendium · Every army and navy, both sides, day by day';
+  const SUFFIX = 'Civil War Compendium';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const exists = v => !!document.getElementById('v-' + v);
   const last = {}; // last-visited item per group
