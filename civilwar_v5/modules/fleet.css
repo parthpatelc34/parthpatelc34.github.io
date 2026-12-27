@@ -1,0 +1,33 @@
+/* fleet.css: Navy tab sub-views and vessel/opponent drawers. Tokens from head.html. */
+.fl-root{margin:0 0 var(--sp-4)}
+.fl-head h2{margin:0 0 6px}
+.fl-gap{font-size:var(--fs-s);color:var(--mute);line-height:1.45;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--hl);border-radius:var(--r-sm);padding:6px 10px;margin:0 0 10px;max-width:72em}
+.fl-gap b{color:var(--ink)}
+.fl-seg{margin:0 0 var(--sp-4)}
+.fl-pane{animation:fl-in var(--dur-2) var(--ease-out)}
+@keyframes fl-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.fl-pane{animation:none}}
+.fl-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;min-width:0}
+.fl-gh{font:600 var(--fs-l)/1.2 var(--ff-text);margin:var(--sp-3) 0 var(--sp-1)}
+.fl-sq{list-style:none;margin:0;padding:0}
+.fl-sq-row{border-top:1px solid var(--line)}
+.fl-sq-btn,.fl-axis{display:grid;grid-template-columns:minmax(180px,28%) 1fr minmax(150px,auto);gap:12px;align-items:center}
+.fl-sq-btn{width:100%;min-height:var(--tap);text-align:left;background:none;border:0;padding:6px 4px;color:var(--ink);font:var(--fs-sm) var(--ff-ui);cursor:pointer;border-radius:var(--r-sm)}
+.fl-sq-btn:hover{background:var(--hover)}
+.fl-sq-name{font-weight:600;display:flex;flex-direction:column}
+.fl-sq-meta{font-weight:400;color:var(--mute);font-size:var(--fs-xs)}
+.fl-track{position:relative;height:12px;background:var(--land);border-radius:var(--r-xs)}
+.fl-bar{position:absolute;top:0;bottom:0;border-radius:var(--r-xs);min-width:3px}
+.fl-u{background:var(--u)}.fl-c{background:var(--c)}
+.fl-army{background-image:repeating-linear-gradient(135deg,transparent 0 3px,var(--card) 3px 5px)}
+.fl-sr{color:var(--mute);font-size:var(--fs-xs);white-space:nowrap}
+.fl-axis{padding:0 4px;height:16px}
+.fl-ticks{position:relative;height:16px}
+.fl-ticks b{position:absolute;top:0;font:600 var(--fs-xs) var(--ff-ui);color:var(--mute);border-left:1px solid var(--line);padding-left:3px}
+.fl-sq-x{padding:2px 8px 10px;font-size:var(--fs-sm)}
+.fl-q{color:var(--mute);font-style:italic;quotes:"\201C" "\201D"}
+.fl-tw{max-height:70vh}
+.fl-tw .badge{font-size:var(--fs-xs)}
+.fl-vs{font-size:var(--fs-s);margin-top:1px}
+.fl-role{font:600 var(--fs-s) var(--ff-ui);color:var(--mute);font-variant-caps:all-small-caps;letter-spacing:var(--smallcaps-ls)}
+.fl-fate{background:var(--red);color:var(--on-hl)}
+@media(max-width:700px){.fl-sq-btn,.fl-axis{grid-template-columns:1fr}.fl-axis .fl-ticks{display:block}.fl-axis>span:first-child{display:none}.fl-sr{white-space:normal}}
