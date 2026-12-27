@@ -32,13 +32,14 @@ These files are the **build output** that the site loads. They're generated from
 | units | id, name, variants, side, state, arm, echelon, d0, d1, events_n |
 | formations | id, name, variants, echelon, side, service, parent, parent_name, d0, d1, commanders_n |
 | areas | id, name, variants, kind, side, d0, d1 |
+| orgs | id, name, variants, kind, side, state |
 | persons | id, name, variants, side, branch, rank, fate, commands_n |
 | vessels | id, name, variants, side, service, vessel_type, fate, events_n |
 | places | id, name, variants, kind, state, county, lat, lon, geo_precision, osm, events_n |
 | tracks | unit, unit_name, side, d0, d1, place, lat, lon, prec |
 
 ## detail/{kind}/{shard}.json: full records
-- `kind` is one of `events`, `campaigns`, `movements`, `units` (vessels too), `formations` (squadrons too), `areas`, `persons`, `places` or `volumes`.
+- `kind` is one of `events`, `campaigns`, `movements`, `units` (vessels too), `formations` (squadrons too), `areas`, `orgs`, `persons`, `places` or `volumes`.
 - `shard` is the first two hex characters after the ID prefix (`E-3f9a01c2be` → `events/3f.json`).
 - Each file is an object keyed by ID:
 

@@ -22,6 +22,11 @@ const TYPES = {
                filter: r => r.cls === 'operation',
                show: ['name', 'type', 'd0', 'd1', 'state', 'sides', 'units_n'],
                facets: ['side', 'type', 'year', 'state']},
+  proceedings: {label: 'Political & administrative events', one: 'Event', prefix: 'E', file: 'events', detail: 'events',
+               note: 'Ordinances, conventions, demands, negotiations, orders, appointments, construction of works and other non-combat events.',
+               filter: r => r.cls === 'administrative' || r.cls === 'political' || r.cls === 'movement',
+               show: ['name', 'type', 'd0', 'd1', 'state', 'sides'],
+               facets: ['side', 'type', 'year', 'state']},
   campaigns:  {label: 'Campaigns', one: 'Campaign', prefix: 'K', file: 'campaigns',
                note: 'Campaigns and major operations, each with its events and forces.',
                show: ['name', 'kind', 'side', 'theater', 'd0', 'd1', 'events_n'], facets: ['side', 'kind', 'theater']},
@@ -38,6 +43,9 @@ const TYPES = {
   areas:      {label: 'Departments & districts', one: 'Department or district', prefix: 'D', file: 'areas',
                note: 'Geographic commands (military divisions, departments, districts and posts) with their commanders and headquarters by date.',
                show: ['name', 'kind', 'side', 'd0', 'd1'], facets: ['side', 'kind']},
+  orgs:       {label: 'Governments & offices', one: 'Government or office', prefix: 'O', file: 'orgs',
+               note: 'Governments, departments, bureaus, conventions, legislatures, newspapers and other bodies named in the sources.',
+               show: ['name', 'kind', 'side', 'state'], facets: ['side', 'kind', 'state']},
   persons:    {label: 'Commanders & officers', one: 'Person', prefix: 'P', file: 'persons',
                note: 'Officers and others named in the sources, with ranks, commands and incidents by date.',
                show: ['name', 'side', 'branch', 'rank', 'fate', 'commands_n'], facets: ['side', 'branch', 'fate']},
@@ -64,7 +72,7 @@ const LABELS = {name: 'Name', type: 'Type', d0: 'From', d1: 'To', state: 'State'
 const PLURAL = {side: 'sides', type: 'types', year: 'years', state: 'states', domain: 'domains', kind: 'kinds', theater: 'theaters', arm: 'arms', echelon: 'echelons', branch: 'branches', fate: 'fates', service: 'services', vessel_type: 'types', geo_precision: 'location precisions'};
 const NUMERIC = new Set(['units_n', 'usa_loss', 'csa_loss', 'events_n', 'commanders_n', 'commands_n', 'pages']);
 // Which detail shard folder an id belongs to, by prefix.
-const DETAIL_BY_PREFIX = {E: 'events', K: 'campaigns', M: 'movements', U: 'units', C: 'formations', D: 'areas', P: 'persons', L: 'places', VOL: 'volumes'};
+const DETAIL_BY_PREFIX = {E: 'events', K: 'campaigns', M: 'movements', U: 'units', C: 'formations', D: 'areas', O: 'orgs', P: 'persons', L: 'places', VOL: 'volumes'};
 
 // ---------- state ----------
 const S = {manifest: null, idx: {}, vols: {}, shards: {}, map: null};
@@ -216,6 +224,9 @@ async function home() {
       ${card('units', 'Units', 'Regiments, batteries and companies of both sides.')}
       ${card('formations', 'Armies & corps', 'Order of battle and chain of command by date.')}
       ${card('persons', 'Commanders', 'Ranks, commands, wounds and captures by date.')}
+      ${card('proceedings', 'Political & administrative', 'Secession ordinances, demands, negotiations, orders and works.')}
+      ${card('orgs', 'Governments & offices', 'Governments, departments, conventions and other bodies.')}
+      ${card('places', 'Places', 'Every place named, located on OpenStreetMap.')}
       ${card('navy', 'Navy', 'Vessels, squadrons and naval actions.')}
       ${card('sources', 'Sources', 'The reference works read so far, page by page.')}
     </div></div>`;
@@ -465,7 +476,7 @@ function method() {
 
 // ---------- global search ----------
 const SEARCH_FILES = [['events', 'events', 'Event'], ['units', 'units', 'Unit'], ['formations', 'formations', 'Formation'], ['persons', 'persons', 'Person'],
-  ['vessels', 'vessels', 'Vessel'], ['campaigns', 'campaigns', 'Campaign'], ['areas', 'areas', 'Department'], ['places', 'places', 'Place']];
+  ['vessels', 'vessels', 'Vessel'], ['campaigns', 'campaigns', 'Campaign'], ['areas', 'areas', 'Department'], ['orgs', 'orgs', 'Government or office'], ['places', 'places', 'Place']];
 const qbox = $('#q'), pop = $('#searchpop');
 let sel = -1;
 qbox.addEventListener('input', async () => {
