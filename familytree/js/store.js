@@ -5,7 +5,7 @@
   'use strict';
   const ITER = 600000;
   const enc = new TextEncoder(), dec = new TextDecoder();
-  let db, key, salt, chain = Promise.resolve();
+  let db, key, salt, chain = Promise.resolve(), changed = () => {};
 
   const b64 = buf => { const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode.apply(null, a.subarray(i, i + 32768)); return btoa(s); };
   const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -25,6 +25,9 @@
     });
   };
   const get = k => run('readonly', s => s.get(k));
+  /* 'rev' counts local changes, so saving to GitHub knows whether anything is new. */
+  const bump = s => { s.get('rev').onsuccess = e => s.put((e.target.result || 0) + 1, 'rev'); };
+  const queued = fn => chain = chain.catch(() => {}).then(fn);
 
   async function derive(pass, s) {
     const base = await crypto.subtle.importKey('raw', enc.encode(pass.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
@@ -62,44 +65,68 @@
     async trees() { return (await unseal(await get('index'))).trees; },
     async load(id) { return unseal(await get('tree:' + id)); },
 
+    onChange(fn) { changed = fn; },
+    rev: async () => (await get('rev')) || 0,
+    async getSync() { const box = key && await get('sync'); return box ? unseal(box) : null; },
+    async setSync(cfg) {
+      const box = cfg && await seal(cfg);
+      await run('readwrite', s => cfg ? s.put(box, 'sync') : s.delete('sync'));
+    },
+
     /* Writes are queued so a slow older save can never overwrite a newer one. */
     write(trees, id, tree) {
       const snapshot = JSON.parse(JSON.stringify({ trees, tree: tree || null }));
-      return chain = chain.catch(() => {}).then(async () => {
+      return queued(async () => {
         const index = await seal({ trees: snapshot.trees });
         const body = snapshot.tree && await seal(snapshot.tree);
         await run('readwrite', s => {
           s.put(index, 'index');
           if (body) s.put(body, 'tree:' + id);
+          bump(s);
         });
+        changed();
       });
     },
     remove(trees, id) {
-      return chain = chain.catch(() => {}).then(async () => {
+      return queued(async () => {
         const index = await seal({ trees });
-        await run('readwrite', s => { s.put(index, 'index'); s.delete('tree:' + id); });
+        await run('readwrite', s => { s.put(index, 'index'); s.delete('tree:' + id); bump(s); });
+        changed();
       });
     },
 
-    async backup() {
-      await chain;
-      const out = { app: 'familytree', v: 1, meta: await get('meta'), index: await get('index'), trees: {} };
-      for (const t of await this.trees()) out.trees[t.id] = await get('tree:' + t.id);
-      return JSON.stringify(out);
-    },
-
-    /* Replaces everything here. The file is decrypted in full before anything is touched. */
-    async restore(text, pass) {
-      const f = JSON.parse(text);
-      if (f.app !== 'familytree') throw new Error('not a family tree backup');
-      const s = unb64(f.meta.salt), k = await derive(pass, s);
-      for (const t of (await unseal(f.index, k)).trees) await unseal(f.trees[t.id], k);
-      await run('readwrite', st => {
-        st.clear();
-        st.put(f.meta, 'meta'); st.put(f.index, 'index');
-        for (const [id, box] of Object.entries(f.trees)) st.put(box, 'tree:' + id);
+    /* The encrypted contents of this browser, and the change count they correspond to. */
+    snapshot() {
+      return queued(async () => {
+        const out = { app: 'familytree', v: 1, meta: await get('meta'), index: await get('index'), trees: {} };
+        for (const t of await this.trees()) out.trees[t.id] = await get('tree:' + t.id);
+        return { text: JSON.stringify(out), rev: await this.rev() };
       });
-      salt = s; key = k;
+    },
+    async backup() { return (await this.snapshot()).text; },
+
+    /* Replaces everything here. The file is decrypted in full before anything is touched.
+       Without a passphrase the current key is used (same data, saved by another device).
+       opts.expectRev: refuse if there were edits meanwhile. opts.sync: GitHub settings to keep. */
+    restore(text, pass, opts = {}) {
+      return queued(async () => {
+        const f = JSON.parse(text);
+        if (f.app !== 'familytree') throw new Error('not a family tree backup');
+        const s = unb64(f.meta.salt);
+        if (!pass && f.meta.salt !== b64(salt)) throw Object.assign(new Error('different passphrase'), { code: 'passphrase' });
+        const k = pass ? await derive(pass, s) : key;
+        for (const t of (await unseal(f.index, k)).trees) await unseal(f.trees[t.id], k);
+        const rev = await this.rev();
+        if (opts.expectRev !== undefined && rev !== opts.expectRev) throw Object.assign(new Error('edited meanwhile'), { code: 'changed' });
+        const sync = opts.sync && await seal({ ...opts.sync, syncedRev: rev + 1 }, k);
+        await run('readwrite', st => {
+          st.clear();
+          st.put(f.meta, 'meta'); st.put(f.index, 'index'); st.put(rev + 1, 'rev');
+          if (sync) st.put(sync, 'sync');
+          for (const [id, box] of Object.entries(f.trees)) st.put(box, 'tree:' + id);
+        });
+        salt = s; key = k;
+      });
     }
   };
 })();

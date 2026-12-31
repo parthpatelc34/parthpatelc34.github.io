@@ -54,6 +54,7 @@
     const inTree = v === 'tree' || v === 'people';
     $('tabs').hidden = $('treesel').hidden = $('searchbox').hidden = $('undo').hidden = $('pdf').hidden = !inTree;
     $('lock').hidden = v === 'lock';
+    $('syncbtn').hidden = v === 'lock';
     for (const b of $('tabs').children) b.classList.toggle('on', b.dataset.v === v);
     $('tabs').dataset.on = v;
     if (!inTree) closeDrawer();
@@ -92,6 +93,7 @@
       trees = await Store.trees();
       $('pass').value = $('pass2').value = '';
       show('home');
+      Sync.start();
     } catch (x) {
       console.error(x);
       err.textContent = exists ? 'That passphrase did not work.' : 'Could not set up storage in this browser.';
@@ -99,7 +101,10 @@
     busy = false;
   });
   // reloading drops the key and every decrypted name from the page and from memory
-  const lock = () => Store.flush().then(() => location.reload());
+  async function lock() {
+    if (!await Sync.flush() && !await ask({ title: 'Not saved to GitHub', text: 'The latest changes are kept in this browser and will be sent next time. Lock anyway?', ok: 'Lock' })) return;
+    location.reload();
+  }
   $('lock').addEventListener('click', lock);
 
   /* ---------- home ---------- */
@@ -115,7 +120,7 @@
     }
     const changed = Math.max(0, ...trees.map(t => t.changed || 0));
     const backed = +localStorage.getItem('ft-backup') || 0;
-    $('backup-note').textContent = !changed ? '' : changed > backed ?
+    $('backup-note').textContent = Sync.state !== 'off' ? 'Your trees are also saved, encrypted, to your private GitHub repository.' : !changed ? '' : changed > backed ?
       'You have changes that are not in a backup file. This data lives only in this browser until you download one.' :
       'Your latest backup includes every change.';
   }
@@ -165,12 +170,103 @@
     if (await Store.exists() && !await ask({ title: 'Replace everything?', text: 'Restoring replaces every tree stored in this browser with the ones in the file.', ok: 'Continue', danger: true })) return;
     const pass = await ask({ title: 'Backup passphrase', text: 'Enter the passphrase for this backup file.', input: 'password', ok: 'Restore' });
     if (!pass) return;
+    const cfg = await Store.getSync().catch(() => null);
     try { await Store.restore(await file.text(), pass); }
     catch (x) { console.error(x); return void ask({ title: 'Could not restore', text: 'Wrong passphrase, or not a backup file. Nothing was changed.', cancel: false }); }
+    if (cfg) await Store.setSync({ ...cfg, syncedRev: -1 }); // the restored trees still need saving
     trees = await Store.trees(); tree = null; show('home'); toast('Backup restored.');
+    Sync.start();
   }
   $('restore').addEventListener('change', restore);
   $('restore-lock').addEventListener('change', restore);
+
+  /* ---------- saving to GitHub ---------- */
+  const STATUS = { off: 'Set up saving', pending: 'Not saved yet', saving: 'Saving…', saved: 'Saved', behind: 'Update waiting',
+    offline: 'Offline', busy: 'GitHub busy', token: 'Check token', repo: 'Check repository', public: 'Repository is public',
+    conflict: 'Choose a version', passphrase: 'Passphrase differs', changed: 'Not saved yet', error: 'Not saved' };
+  const EXPLAIN = {
+    token: 'GitHub refused the token. It may have expired or lack write access. Paste a new one.',
+    repo: 'That repository was not found. Check the name, and that the token includes it.',
+    public: 'That repository is public. Family data is only saved to a private one.',
+    offline: 'GitHub cannot be reached. Changes are kept here and sent when you are back online.',
+    conflict: 'Both this device and GitHub have changed since they last matched. Choose which to keep. The other GitHub version stays in the repository’s history; this device’s changes would be replaced, so download a backup first if unsure.',
+    passphrase: 'The trees on GitHub use a different passphrase. Keep this device’s version, or disconnect.',
+    nothing: 'Nothing has been saved to that repository yet. Connect from the device that has your trees first.',
+    busy: 'GitHub is limiting requests. It will try again shortly.',
+    error: 'Saving failed. Your changes are still in this browser.'
+  };
+  const dlg = $('syncdlg');
+  let loadMode = false;
+
+  async function paintSync() {
+    const cfg = loadMode ? null : await Store.getSync(), s = Sync.state;
+    const fix = ['token', 'repo', 'public'].includes(s), choose = s === 'conflict' || s === 'passphrase';
+    $('sync-title').textContent = loadMode ? 'Load from GitHub' : 'Save to GitHub';
+    $('sync-text').textContent = loadMode ? 'Fetches your saved trees into this browser.' : !cfg ? 'Your trees are encrypted before they leave this browser.' :
+      EXPLAIN[s] || `${STATUS[s]} · ${cfg.repo}`;
+    $('sync-fields').hidden = !!cfg && !fix;
+    $('sync-passrow').hidden = !loadMode;
+    $('sync-off').hidden = !cfg;
+    $('sync-theirs').hidden = !(cfg && s === 'conflict');
+    $('sync-mine').hidden = !(cfg && choose);
+    $('sync-go').hidden = choose;
+    $('sync-go').textContent = loadMode ? 'Load' : !cfg ? 'Connect' : fix ? 'Update' : 'Save now';
+  }
+  function openSync(load) {
+    loadMode = load;
+    $('syncform').reset(); $('sync-error').textContent = '';
+    $('sync-repo').value = 'parthpatelc34/familytree-data';
+    paintSync().then(async () => {
+      const cfg = !load && await Store.getSync();
+      if (cfg) $('sync-repo').value = cfg.repo;
+      if (!dlg.open) dlg.showModal();
+      ($('sync-fields').hidden ? $('sync-close') : $('sync-token')).focus(); // not Disconnect
+    });
+  }
+  $('syncbtn').addEventListener('click', () => openSync(false));
+  $('fromgithub').addEventListener('click', () => openSync(true));
+  $('sync-close').addEventListener('click', () => dlg.close());
+  $('sync-mine').addEventListener('click', () => Sync.run('local'));
+  $('sync-theirs').addEventListener('click', () => Sync.run('remote'));
+  $('sync-off').addEventListener('click', async () => { await Sync.disconnect(); dlg.close(); render(); toast('Disconnected. Your trees stay in this browser.'); });
+  $('syncform').addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('sync-error'), repo = $('sync-repo').value.trim(), token = $('sync-token').value.trim();
+    err.textContent = '';
+    if (!$('sync-fields').hidden && (!repo || !token || (loadMode && !$('sync-pass').value))) return void (err.textContent = 'Fill in every box.');
+    const go = $('sync-go'); go.disabled = true;
+    try {
+      if (loadMode) {
+        if (await Store.exists() && !await ask({ title: 'Replace what is here?', text: 'Loading replaces every tree stored in this browser with the ones on GitHub.', ok: 'Replace', danger: true })) return;
+        await Sync.load(repo, token, $('sync-pass').value);
+        trees = await Store.trees(); dlg.close(); show('home'); Sync.start();
+      } else {
+        if ($('sync-fields').hidden) await Sync.run(); else await Sync.connect(repo, token);
+        $('sync-token').value = '';
+        render();
+      }
+    } catch (x) {
+      err.textContent = EXPLAIN[x.code] || (x.name === 'OperationError' ? 'That passphrase did not work.' : EXPLAIN.error);
+    } finally { go.disabled = false; }
+  });
+
+  Sync.init({
+    status(s) {
+      $('syncbtn').dataset.state = s;
+      $('syncbtn').querySelector('span').textContent = STATUS[s] || STATUS.error;
+      if (dlg.open) paintSync();
+      else if (s === 'conflict' && view !== 'lock') openSync(false);
+    },
+    // never swap the data underneath an open form
+    canPull: () => !$('dlg').open && !$('ask').open,
+    async pulled() {
+      trees = await Store.trees();
+      const open = meta && (view === 'tree' || view === 'people') && trees.find(t => t.id === meta.id);
+      if (open) { const v = view, focus = tree.focus; await openTree(open.id); if (tree.people[focus]) tree.focus = focus; show(v); }
+      else { tree = meta = null; show('home'); }
+      toast('Updated with changes from GitHub.');
+    }
+  });
 
   /* ---------- tree ---------- */
   function renderTree() {
