@@ -1,0 +1,105 @@
+/* Encrypted storage. Everything written to IndexedDB or a backup file is AES-GCM
+   encrypted with a key derived from the passphrase. Encryption at rest matters:
+   every project on parthpatelc34.github.io shares one browser storage origin. */
+(function () {
+  'use strict';
+  const ITER = 600000;
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  let db, key, salt, chain = Promise.resolve();
+
+  const b64 = buf => { const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode.apply(null, a.subarray(i, i + 32768)); return btoa(s); };
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+  const open = () => db ? Promise.resolve(db) : new Promise((res, rej) => {
+    const r = indexedDB.open('familytree', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(db = r.result);
+    r.onerror = () => rej(r.error);
+  });
+  const run = async (mode, fn) => {
+    await open();
+    return new Promise((res, rej) => {
+      const tx = db.transaction('kv', mode), req = fn(tx.objectStore('kv'));
+      tx.oncomplete = () => res(req && req.result);
+      tx.onerror = tx.onabort = () => rej(tx.error);
+    });
+  };
+  const get = k => run('readonly', s => s.get(k));
+
+  async function derive(pass, s) {
+    const base = await crypto.subtle.importKey('raw', enc.encode(pass.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: s, iterations: ITER, hash: 'SHA-256' }, base,
+      { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function seal(obj, k = key) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, enc.encode(JSON.stringify(obj)));
+    return { iv: b64(iv), data: b64(data) };
+  }
+  const unseal = async (box, k = key) => JSON.parse(dec.decode(
+    await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, k, unb64(box.data))));
+
+  window.Store = {
+    exists: async () => !!(await get('meta')),
+
+    async create(pass) {
+      salt = crypto.getRandomValues(new Uint8Array(16));
+      key = await derive(pass, salt);
+      const index = await seal({ trees: [] });
+      await run('readwrite', s => { s.put({ salt: b64(salt) }, 'meta'); s.put(index, 'index'); });
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    },
+
+    async unlock(pass) {
+      const meta = await get('meta');
+      const s = unb64(meta.salt), k = await derive(pass, s);
+      await unseal(await get('index'), k); // throws on a wrong passphrase
+      salt = s; key = k;
+    },
+
+    flush: () => chain.catch(() => {}), // wait for pending saves
+
+    async trees() { return (await unseal(await get('index'))).trees; },
+    async load(id) { return unseal(await get('tree:' + id)); },
+
+    /* Writes are queued so a slow older save can never overwrite a newer one. */
+    write(trees, id, tree) {
+      const snapshot = JSON.parse(JSON.stringify({ trees, tree: tree || null }));
+      return chain = chain.catch(() => {}).then(async () => {
+        const index = await seal({ trees: snapshot.trees });
+        const body = snapshot.tree && await seal(snapshot.tree);
+        await run('readwrite', s => {
+          s.put(index, 'index');
+          if (body) s.put(body, 'tree:' + id);
+        });
+      });
+    },
+    remove(trees, id) {
+      return chain = chain.catch(() => {}).then(async () => {
+        const index = await seal({ trees });
+        await run('readwrite', s => { s.put(index, 'index'); s.delete('tree:' + id); });
+      });
+    },
+
+    async backup() {
+      await chain;
+      const out = { app: 'familytree', v: 1, meta: await get('meta'), index: await get('index'), trees: {} };
+      for (const t of await this.trees()) out.trees[t.id] = await get('tree:' + t.id);
+      return JSON.stringify(out);
+    },
+
+    /* Replaces everything here. The file is decrypted in full before anything is touched. */
+    async restore(text, pass) {
+      const f = JSON.parse(text);
+      if (f.app !== 'familytree') throw new Error('not a family tree backup');
+      const s = unb64(f.meta.salt), k = await derive(pass, s);
+      for (const t of (await unseal(f.index, k)).trees) await unseal(f.trees[t.id], k);
+      await run('readwrite', st => {
+        st.clear();
+        st.put(f.meta, 'meta'); st.put(f.index, 'index');
+        for (const [id, box] of Object.entries(f.trees)) st.put(box, 'tree:' + id);
+      });
+      salt = s; key = k;
+    }
+  };
+})();

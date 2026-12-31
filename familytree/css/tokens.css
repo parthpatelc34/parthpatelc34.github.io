@@ -1,0 +1,67 @@
+:root{color-scheme:light dark;
+/* ===== v4 design system: neutral system palette (light, true-dark) ===== */
+--paper:light-dark(#fbfbfd,#000000);--paper-2:light-dark(#ffffff,#1c1c1e);--paper-3:light-dark(#f5f5f7,#2c2c2e);
+--ink:light-dark(#1d1d1f,#f5f5f7);--ink-2:light-dark(#5f5f64,#a1a1a6);--ink-3:light-dark(#5f5f64,#a1a1a6);
+--rule:light-dark(#e5e5ea,#2c2c2e);--rule-strong:light-dark(#d2d2d7,#424245);
+--accent:light-dark(#0066cc,#2997ff);--accent-2:light-dark(#e8f1fb,#0a2540);
+--confed:light-dark(#8e6e4e,#c8a27a);--blood:light-dark(#d70015,#ff6961);--ochre:light-dark(#c25e00,#ff9f0a);
+--slate:light-dark(#636366,#aeaeb2);--verdigris:light-dark(#00796b,#63e6be);--plum:light-dark(#8944ab,#da8fff);
+--olive:light-dark(#5d7a1f,#b4d455);--sienna:light-dark(#a0522d,#ff8a65);
+--hl:light-dark(#fff3b0,#5c4b00);--water:light-dark(#eef3f8,#0b1118);
+--union:var(--accent);--union-2:light-dark(#e8f1fb,#0f2236);--confed-2:light-dark(#f4eee7,#2a2118);
+--bg:var(--paper);--card:var(--paper-2);--line:var(--rule);--mute:var(--ink-2);--lnk:var(--accent);
+--blue:var(--accent);--blue2:var(--accent-2);--land:light-dark(#f2f2f4,#1c1c1e);--red:var(--blood);
+--u:var(--accent);--c:var(--confed);--sk:var(--ochre);--ex:var(--slate);--inc:light-dark(#8e8e93,#636366);--neu:var(--ink-2);
+--cat1:var(--blood);--cat2:var(--accent);--cat3:var(--verdigris);--cat4:var(--ochre);--cat5:var(--plum);--cat6:var(--olive);--cat7:var(--slate);--cat8:var(--sienna);
+--hdr-bg:var(--paper);--hdr-ink:var(--ink);--tip-bg:light-dark(rgb(29 29 31/.92),rgb(58 58 60/.92));--tip-ink:#f5f5f7;
+--sec-land:light-dark(#e9e6e1,#262320);--pill-u:var(--union-2);--pill-c:var(--confed-2);--side-u:var(--union-2);--side-c:var(--confed-2);
+--shadow:light-dark(rgb(0 0 0/.08),rgb(0 0 0/.5));--hover:light-dark(#f5f5f7,#1c1c1e);--selected:var(--accent-2);--on-hl:#1d1d1f;
+--focus:light-dark(#0071e3,#2997ff);--overlay:light-dark(rgb(0 0 0/.32),rgb(0 0 0/.6));--paper-glass:light-dark(rgb(251 251 253/.72),rgb(22 22 23/.72));--tap:44px;
+--glass:light-dark(rgb(255 255 255/.72),rgb(29 29 31/.72));--blur:saturate(180%) blur(20px);
+--btn-bg:light-dark(#0071e3,#0071e3);--btn-bg-h:light-dark(#0077ed,#0077ed);--btn-ink:#fff;--fill:light-dark(rgb(118 118 128/.12),rgb(118 118 128/.24));
+/* HIG fills (system fill ladder): --fill is tertiary; quaternary for quiet hovers, secondary for pressed/hovered controls */
+--fill-4:light-dark(rgb(116 116 128/.08),rgb(118 118 128/.18));--fill-2:light-dark(rgb(120 120 128/.16),rgb(120 120 128/.32));--fill-1:light-dark(rgb(120 120 128/.2),rgb(120 120 128/.36));
+--separator:light-dark(rgb(60 60 67/.18),rgb(84 84 88/.6));
+/* raised thumb (segmented controls, switches) */
+--thumb:light-dark(#ffffff,#636366);--thumb-sh:0 3px 8px rgb(0 0 0/.12),0 3px 1px rgb(0 0 0/.04),0 0 0 .5px rgb(0 0 0/.04);
+--tint:var(--accent);--tint-2:light-dark(rgb(0 113 227/.12),rgb(41 151 255/.2));--on-tint:#fff;
+/* menus and popovers: regular material over content */
+--mat-thin:light-dark(rgb(255 255 255/.6),rgb(44 44 46/.6));--mat-regular:light-dark(rgb(250 250 252/.82),rgb(40 40 42/.82));--mat-thick:light-dark(rgb(250 250 252/.94),rgb(36 36 38/.94));
+--blur-menu:saturate(180%) blur(30px);
+--sh-menu:0 0 0 .5px light-dark(rgb(0 0 0/.12),rgb(255 255 255/.12)),0 10px 32px light-dark(rgb(0 0 0/.16),rgb(0 0 0/.5)),0 2px 6px light-dark(rgb(0 0 0/.06),rgb(0 0 0/.3));
+--menu-hl:var(--focus);--menu-hl-ink:#fff;
+/* keyboard focus ring: thin, accent-coloured, hugging the control */
+--focus-w:2px;--focus-off:2px;--focus-c:color-mix(in srgb,var(--focus) 80%,transparent);--focus-ring:0 0 0 var(--focus-w) var(--focus-c);
+/* ===== type: system font stack only ===== */
+--ff-sys:-apple-system,BlinkMacSystemFont,system-ui,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+--ff-display:-apple-system,BlinkMacSystemFont,system-ui,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;--ff-text:var(--ff-sys);
+--ff-ui:var(--ff-sys);--ff-mono:ui-monospace,"SF Mono",Menlo,monospace;--ff-mono-cite:var(--ff-mono);
+/* One type scale, five steps: caption 12, footnote 13 (secondary text and every control), body 15, title 3 20, title 1 28.
+   The older names are kept as aliases so every rule lands on a step; only the home headline (--fs-hero) sits outside it. */
+--t-cap:.75rem;--t-foot:.8125rem;--t-body:.9375rem;--t-t3:1.25rem;--t-t1:1.75rem;
+--fs-2xs:var(--t-cap);--fs-xs:var(--t-cap);--fs-s:var(--t-foot);--fs-sm:var(--t-foot);--fs-m:var(--t-body);--fs-callout:var(--t-body);--fs-base:var(--t-body);--fs-l:var(--t-t3);--fs-xl:var(--t-t3);--fs-2xl:var(--t-t1);--fs-3xl:var(--t-t1);
+--fs-h1:var(--t-t1);--fs-hero:clamp(2.5rem,6vw,4.5rem);--lh-prose:1.47;--lh-ui:1.3;--lh-display:1.1;--lh-title:1.2;
+--fw-ui:400;--fw-ui-m:500;--fw-ui-b:600;--fw-title:700;--smallcaps-ls:0;
+/* tracking: SF-style optical tracking, tighter as size grows */
+--track-display:-.022em;--track-title:-.018em;--track-text:-.01em;--track-ui:-.006em;
+/* ===== space (4pt grid), radius, elevation ===== */
+--sp-0:2px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
+/* vertical rhythm for a page: title -> toolbar -> note -> content */
+--rh-title:var(--sp-4);--rh-bar:var(--sp-3);--rh-note:var(--sp-4);--rh-section:var(--sp-6);--rh-page-top:var(--sp-5);
+--r-xs:4px;--r-sm:8px;--r-md:10px;--r-lg:14px;--r-pill:980px;--r-sheet:18px;--r-card:18px;
+--r-menu:12px;--r-menu-item:7px;--r-popover:14px;--menu-pad:5px;
+--shadow-1:0 2px 8px light-dark(rgb(0 0 0/.06),rgb(0 0 0/.5)),0 8px 28px light-dark(rgb(0 0 0/.06),rgb(0 0 0/.4));
+--sh-1:var(--shadow-1);--sh-2:var(--shadow-1);--sh-3:0 4px 14px light-dark(rgb(0 0 0/.08),rgb(0 0 0/.55)),0 24px 60px light-dark(rgb(0 0 0/.14),rgb(0 0 0/.6));
+--float-border:1px solid light-dark(rgb(0 0 0/.06),rgb(255 255 255/.1));--rule-double:1px solid var(--rule);
+/* ===== motion ===== */
+--dur-1:150ms;--dur-2:240ms;--dur-3:320ms;--dur-4:500ms;--ease-out:cubic-bezier(.25,.1,.25,1);--ease-in:cubic-bezier(.42,0,1,1);--ease-spring:cubic-bezier(.32,.72,0,1);
+/* ===== controls and layout: one control height per size (regular 32, small 28, mini 24; 44 on touch) ===== */
+/* three control heights: small 28, regular 32, large 44 (home hero only) */
+--ctl-h:32px;--ctl-h-s:28px;--ctl-h-xs:28px;--ctl-h-l:44px;--ctl-gap:var(--sp-2);--ctl-r:var(--r-pill);--ctl-pad:0 14px;--ctl-bg:var(--fill);--ctl-fs:var(--fs-sm);
+--hdr-h:52px;--tabs-h:46px;--sticky-top:var(--tabs-h);--map-chrome:250px;
+--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 6.25l3-3 3 3M5 9.75l3 3 3-3' fill='none' stroke='%2386868b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+/* menu checkmark (mask image; painted in currentColor) */
+--check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");}
+/* theme scaffold: every color above is light-dark(light,dark), resolved by color-scheme. <html data-theme="light|dark"> forces one; no attribute follows the OS. Override variables per theme in :root[data-theme=dark]{...} */
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
