@@ -3,8 +3,8 @@
 (function () {
   'use strict';
   const FILE = 'familytree.json', API = 'https://api.github.com';
-  const QUIET = 20000, LONGEST = 120000; // save 20 s after the last edit, and at least every 2 min
-  let queue = Promise.resolve(), timer, since = 0, state = 'off', hooks = { status() {}, canPull: () => true, pulled: async () => {} };
+  const SOON = 300; // every change is saved; this only joins writes made at the same moment
+  let queue = Promise.resolve(), timer, state = 'off', hooks = { status() {}, canPull: () => true, pulled: async () => {} };
 
   const fail = (code, message) => Object.assign(new Error(message || code), { code });
   function set(s) { state = s; hooks.status(s); return s; }
@@ -20,7 +20,11 @@
     if (res.status === 404) return null;
     if (res.status === 401) throw fail('token');
     if (res.status === 409 || res.status === 422) throw fail('conflict');
-    if (res.status === 403 || res.status === 429) throw fail(res.headers.get('x-ratelimit-remaining') === '0' ? 'busy' : 'token');
+    if (res.status === 403 || res.status === 429) {
+      const slow = res.status === 429 || res.headers.get('retry-after') || res.headers.get('x-ratelimit-remaining') === '0' ||
+        /rate limit/i.test((await res.json().catch(() => ({}))).message || '');
+      throw fail(slow ? 'busy' : 'token');
+    }
     if (!res.ok) throw fail('error', 'GitHub answered ' + res.status);
     return raw ? res.text() : res.json();
   }
@@ -38,7 +42,7 @@
     const { text, rev } = await Store.snapshot();
     const res = await api(cfg, '/contents/' + FILE, { method: 'PUT', body: { message: 'Update family trees', content: btoa(text), sha: sha || undefined } });
     if (!res) throw fail('token'); // GitHub answers 404 when the token may not write
-    await Store.setSync({ ...cfg, sha: res.content.sha, syncedRev: rev });
+    await Store.setSync({ ...cfg, sha: res.content.sha, syncedRev: rev, replaced: [sha, ...(cfg.replaced || [])].filter(Boolean).slice(0, 10), at: Date.now() });
     return (await Store.rev()) === rev ? 'saved' : 'pending';
   }
 
@@ -56,7 +60,10 @@
     if (!cfg) return 'off';
     set('saving');
     await check(cfg);
-    const rev = await Store.rev(), dirty = rev !== cfg.syncedRev, sha = await remote(cfg);
+    const rev = await Store.rev(), dirty = rev !== cfg.syncedRev;
+    let sha = await remote(cfg);
+    // just after a save GitHub can still answer with the version we replaced
+    if (Date.now() - (cfg.at || 0) < 60000 && (cfg.replaced || []).includes(sha)) sha = cfg.sha;
     const moved = !!sha && sha !== cfg.sha;
     if (prefer === 'local') return push(cfg, sha);
     if (prefer === 'remote') return sha ? pull(cfg, sha, rev) : push(cfg, sha);
@@ -66,7 +73,7 @@
   }
 
   function run(prefer) {
-    clearTimeout(timer); since = 0;
+    clearTimeout(timer);
     return queue = queue.catch(() => {}).then(async () => {
       let s;
       try { s = await once(prefer); }
@@ -83,9 +90,8 @@
 
   function later() {
     if (state === 'off' || state === 'conflict') return;
-    since = since || Date.now();
     clearTimeout(timer);
-    timer = setTimeout(run, Math.max(0, Math.min(QUIET, since + LONGEST - Date.now())));
+    timer = setTimeout(run, SOON); // a change made during a save is sent right after it
   }
 
   window.Sync = {

@@ -492,6 +492,21 @@
 
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dlg').open && $('drawer').classList.contains('on')) { closeDrawer(); render(); } });
 
+  /* Ctrl+S / Cmd+S: save now instead of showing the browser's "Save page" box. */
+  document.addEventListener('keydown', async e => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || e.key.toLowerCase() !== 's') return;
+    e.preventDefault();
+    if (view === 'lock' || e.repeat || $('ask').open || $('syncdlg').open) return;
+    if ($('dlg').open) { // keep what is typed in the form first
+      form.requestSubmit($('save'));
+      if ($('dlg').open) return; // the form is showing what needs fixing
+    }
+    if (Sync.state === 'off') return openSync(false);
+    await Store.flush();
+    const s = await Sync.run();
+    toast(s === 'saved' ? 'Saved to GitHub.' : STATUS[s] || STATUS.error);
+  });
+
   // the top bar wraps on narrow windows; the tree and person panel start below it
   const bar = document.querySelector('.top');
   new ResizeObserver(() => document.documentElement.style.setProperty('--top', bar.offsetHeight + 'px')).observe(bar);
