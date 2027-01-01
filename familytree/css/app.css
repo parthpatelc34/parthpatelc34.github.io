@@ -76,25 +76,30 @@ body.on-tree main{max-width:none;padding:0}
 #v-tree.on{position:relative;height:calc(100dvh - var(--top,56px));animation:fade var(--dur-3) var(--ease-out)}
 #canvas{height:100%;overflow:hidden;background:var(--paper-3) radial-gradient(var(--fill-1) 1px,transparent 1.2px) 0 0/22px 22px}
 .treesvg{width:100%;height:100%;cursor:grab;touch-action:none}.treesvg:active{cursor:grabbing}
-.treebar{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:var(--sp-1);padding:6px;max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none;background:var(--mat-regular);-webkit-backdrop-filter:var(--blur-menu);backdrop-filter:var(--blur-menu);border-radius:var(--r-pill);box-shadow:var(--sh-menu)}
-@media(max-width:600px){.treebar{left:8px;bottom:8px;max-width:calc(100% - 16px)}}
+.treebars{position:absolute;left:16px;bottom:16px;right:16px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--sp-2);pointer-events:none}
+.treebar{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--sp-1);padding:6px;background:var(--mat-regular);-webkit-backdrop-filter:var(--blur-menu);backdrop-filter:var(--blur-menu);border-radius:var(--r-sheet);box-shadow:var(--sh-menu)}
 .treebar label{flex-direction:row;align-items:center;gap:6px;margin:0;padding-left:8px}
 .treebar label select{width:auto}
 .treebar .btn{background:none}.treebar .btn:hover{background:var(--fill)}
 .treebar .btn[aria-pressed=true]{background:var(--tint-2);color:var(--accent)}
+@media(hover:hover){
+  .treebar [data-tip]{position:relative}
+  .treebar [data-tip]:hover::after,.treebar .btn:focus-visible::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--tip-bg);color:var(--tip-ink);font:500 var(--fs-s) var(--ff-ui);padding:6px 10px;border-radius:var(--r-md);pointer-events:none;z-index:5;animation:fade var(--dur-2) var(--ease-out) .25s both}
+  .treebar label:first-child:hover::after{left:0;transform:none}
+}
 .sep{flex:0 0 1px;height:18px;margin:0 var(--sp-1);background:var(--separator)}
-.edge{fill:none;stroke:var(--rule-strong);stroke-width:1.5;stroke-linecap:round}
-.edge.mate{stroke:var(--ink-3)}.edge.soft{stroke-dasharray:5 4}
+.edge{fill:none;stroke:var(--ink-3);stroke-width:1.5;stroke-linecap:round}
+.edge.mate{stroke:var(--ink-2);stroke-width:3}.edge.soft{stroke-dasharray:5 4}
 .person{cursor:pointer;outline:none}
 .person .body{transition:transform var(--dur-2) var(--ease-spring),filter var(--dur-2)}
 .person:hover .body{transform:translateY(-2px);filter:drop-shadow(0 6px 12px var(--shadow))}
-.person rect{fill:var(--paper-2);stroke:var(--rule);stroke-width:1;transition:stroke var(--dur-2),fill var(--dur-3),stroke-width var(--dur-2)}
-.person.focus rect,.person:focus-visible rect{stroke:var(--accent);stroke-width:2}
-.person.sel rect{fill:var(--accent-2)}
+.person .box{fill:var(--paper-2);stroke:var(--rule);stroke-width:1;transition:stroke var(--dur-2),fill var(--dur-3),stroke-width var(--dur-2)}
+.person.focus .box,.person:focus-visible .box{stroke:var(--accent);stroke-width:2}
+.person.sel .box{fill:var(--accent-2)}
 .person .avatar{fill:var(--fill-2)}.person.sex-m .avatar{fill:var(--tint-2)}.person.sex-f .avatar{fill:color-mix(in srgb,var(--plum) 18%,transparent)}
-.person .ini{font:600 11px var(--ff-ui);fill:var(--ink-2)}.person.sex-m .ini{fill:var(--accent)}.person.sex-f .ini{fill:var(--plum)}
-.person .nm{font:600 13px var(--ff-ui);fill:var(--ink)}
-.person .yr{font:400 12px var(--ff-ui);fill:var(--ink-2)}
+.person .ini{font:600 14px var(--ff-ui);fill:var(--ink-2)}.person.sex-m .ini{fill:var(--accent)}.person.sex-f .ini{fill:var(--plum)}
+.person .nm{font:600 12.5px var(--ff-ui);fill:var(--ink)}
+.person .yr{font:400 11.5px var(--ff-ui);fill:var(--ink-2)}
 .person .more{font:600 15px var(--ff-ui);fill:var(--accent)}
 .empty{display:flex;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:var(--sp-3);padding:20px;text-align:center}
 
@@ -174,7 +179,8 @@ fieldset{border:0;padding:0;margin:0;transition:opacity var(--dur-2)}fieldset:di
 /* ---------- phones ---------- */
 @media(max-width:700px){.searchbox{flex:1 1 160px}}
 @media(max-width:600px){
-  .treebar{flex-wrap:wrap;justify-content:center;border-radius:var(--r-sheet);right:8px;overflow:visible}
+  .treebars{left:8px;right:8px;bottom:8px;justify-content:center}
+  #zoomin,#zoomout,.treebar .sep{display:none} /* pinch to zoom */
   .life{grid-template-columns:1fr auto;row-gap:6px}.life .track{grid-column:1/-1;order:3}
 }
 /* Safari on a phone zooms the page when a box with small text is tapped */

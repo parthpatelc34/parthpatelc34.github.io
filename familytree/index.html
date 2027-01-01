@@ -7,8 +7,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
 <title>Family Trees</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%230071e3%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/tokens.css?v=6">
-<link rel="stylesheet" href="css/app.css?v=6">
+<link rel="stylesheet" href="css/tokens.css?v=7">
+<link rel="stylesheet" href="css/app.css?v=7">
 </head>
 <body>
 <header class="top">
@@ -62,17 +62,20 @@
 
   <section id="v-tree" class="view">
     <div id="canvas"></div>
-    <div class="treebar" role="toolbar" aria-label="Tree controls">
-      <label title="Generations of ancestors">Parents <select id="up"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
-      <label title="Generations of descendants">Children <select id="down"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
-      <i class="sep"></i>
-      <button type="button" class="btn icon" id="orient" aria-pressed="false" aria-label="Left to right layout" title="Left to right"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="7.5" width="5" height="5" rx="1"/><rect x="12.5" y="3" width="5" height="5" rx="1"/><rect x="12.5" y="12" width="5" height="5" rx="1"/><path d="M7.5 10H10M12.5 5.5H10v9h2.5"/></svg></button>
-      <button type="button" class="btn icon" id="zoomout" aria-label="Zoom out" title="Zoom out"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11"/></svg></button>
-      <button type="button" class="btn icon" id="zoomin" aria-label="Zoom in" title="Zoom in"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg></button>
-      <button type="button" class="btn icon" id="fit" aria-label="Fit to screen" title="Fit to screen"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7V3.5H7M13 3.5h3.5V7M16.5 13v3.5H13M7 16.5H3.5V13"/></svg></button>
-      <i class="sep"></i>
-      <button type="button" class="btn icon" id="relate" aria-label="How are two people related?" title="How are two people related?"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="14.5" r="2.5"/><circle cx="15" cy="14.5" r="2.5"/><circle cx="10" cy="4.5" r="2.5"/><path d="M8.5 6.5L6 12.3M11.5 6.5l2.5 5.8"/></svg></button>
-      <button type="button" class="btn icon edit" id="addfirst" aria-label="Add unconnected person" title="Add unconnected person"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M3 16.5a5 5 0 0110 0M15 6v6M12 9h6"/></svg></button>
+    <div class="treebars">
+      <div class="treebar" role="toolbar" aria-label="View">
+        <label data-tip="How many generations of ancestors to show">Parents <select id="up"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label data-tip="How many generations of descendants to show">Children <select id="down"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <i class="sep"></i>
+        <button type="button" class="btn icon" id="orient" aria-pressed="false" aria-label="Left to right layout" data-tip="Left to right"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="7.5" width="5" height="5" rx="1"/><rect x="12.5" y="3" width="5" height="5" rx="1"/><rect x="12.5" y="12" width="5" height="5" rx="1"/><path d="M7.5 10H10M12.5 5.5H10v9h2.5"/></svg></button>
+        <button type="button" class="btn icon" id="zoomout" aria-label="Zoom out" data-tip="Zoom out"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11"/></svg></button>
+        <button type="button" class="btn icon" id="zoomin" aria-label="Zoom in" data-tip="Zoom in"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg></button>
+        <button type="button" class="btn icon" id="fit" aria-label="Fit to screen" data-tip="Fit the whole view"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7V3.5H7M13 3.5h3.5V7M16.5 13v3.5H13M7 16.5H3.5V13"/></svg></button>
+      </div>
+      <div class="treebar" role="toolbar" aria-label="People">
+        <button type="button" class="btn" id="relate" data-tip="How are two people related?"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="14.5" r="2.5"/><circle cx="15" cy="14.5" r="2.5"/><circle cx="10" cy="4.5" r="2.5"/><path d="M8.5 6.5L6 12.3M11.5 6.5l2.5 5.8"/></svg><span>Related?</span></button>
+        <button type="button" class="btn edit" id="addfirst" data-tip="Add someone not linked to anyone yet"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M3 16.5a5 5 0 0110 0M15 6v6M12 9h6"/></svg><span>Add person</span></button>
+      </div>
     </div>
   </section>
 
@@ -180,17 +183,17 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="print"></div>
 
-<script src="vendor/d3.min.js?v=6"></script>
-<script src="js/theme.js?v=6"></script>
-<script src="js/model.js?v=6"></script>
-<script src="js/store.js?v=6"></script>
-<script src="js/sync.js?v=6"></script>
-<script src="js/family.js?v=6"></script>
-<script src="js/gedcom.js?v=6"></script>
-<script src="js/view.js?v=6"></script>
-<script src="js/forms.js?v=6"></script>
-<script src="js/timeline.js?v=6"></script>
-<script src="js/pdf.js?v=6"></script>
-<script src="js/app.js?v=6"></script>
+<script src="vendor/d3.min.js?v=7"></script>
+<script src="js/theme.js?v=7"></script>
+<script src="js/model.js?v=7"></script>
+<script src="js/store.js?v=7"></script>
+<script src="js/sync.js?v=7"></script>
+<script src="js/family.js?v=7"></script>
+<script src="js/gedcom.js?v=7"></script>
+<script src="js/view.js?v=7"></script>
+<script src="js/forms.js?v=7"></script>
+<script src="js/timeline.js?v=7"></script>
+<script src="js/pdf.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>

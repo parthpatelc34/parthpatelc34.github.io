@@ -377,7 +377,7 @@
   try { across = localStorage.getItem('ft-layout') === 'across'; } catch (e) {}
   function paintOrient() {
     const b = $('orient'), label = across ? 'Top to bottom' : 'Left to right';
-    b.setAttribute('aria-pressed', across); b.title = 'Switch to ' + label.toLowerCase();
+    b.setAttribute('aria-pressed', across); b.dataset.tip = label;
   }
   paintOrient();
   $('orient').addEventListener('click', () => {

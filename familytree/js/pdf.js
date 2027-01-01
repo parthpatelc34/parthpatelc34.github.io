@@ -136,7 +136,7 @@
   let loading;
   const loadMermaid = () => loading || (loading = new Promise((res, rej) => {
     const s = document.createElement('script');
-    s.src = 'vendor/mermaid.min.js?v=6'; s.onload = res;
+    s.src = 'vendor/mermaid.min.js?v=7'; s.onload = res;
     s.onerror = () => { loading = null; s.remove(); rej(new Error('Mermaid did not load')); };
     document.head.append(s);
   }));
