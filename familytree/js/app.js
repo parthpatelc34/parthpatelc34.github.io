@@ -269,6 +269,18 @@
   });
 
   /* ---------- tree ---------- */
+  let across = false; // left to right instead of top to bottom
+  try { across = localStorage.getItem('ft-layout') === 'across'; } catch (e) {}
+  function paintOrient() {
+    const b = $('orient'), label = across ? 'Top to bottom' : 'Left to right';
+    b.setAttribute('aria-pressed', across); b.title = 'Switch to ' + label.toLowerCase();
+  }
+  paintOrient();
+  $('orient').addEventListener('click', () => {
+    across = !across;
+    try { localStorage.setItem('ft-layout', across ? 'across' : 'down'); } catch (e) {}
+    paintOrient(); renderTree(); TreeView.center($('canvas'));
+  });
   function renderTree() {
     const canvas = $('canvas');
     if (!Object.keys(tree.people).length) {
@@ -278,7 +290,7 @@
       canvas.textContent = ''; canvas.append(box); return;
     }
     if (!tree.people[tree.focus]) tree.focus = Object.keys(tree.people)[0];
-    TreeView.draw(canvas, tree, tree.focus, selected, +$('up').value, +$('down').value, pick);
+    TreeView.draw(canvas, tree, tree.focus, selected, +$('up').value, +$('down').value, across, pick);
   }
   /* Select a person and recentre the tree on them. */
   function pick(id) {

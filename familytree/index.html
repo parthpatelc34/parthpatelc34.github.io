@@ -59,9 +59,10 @@
   <section id="v-tree" class="view">
     <div id="canvas"></div>
     <div class="treebar" role="toolbar" aria-label="Tree controls">
-      <label title="Generations of ancestors">Up <select id="up"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
-      <label title="Generations of descendants">Down <select id="down"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label title="Generations of ancestors">Parents <select id="up"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label title="Generations of descendants">Children <select id="down"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
       <i class="sep"></i>
+      <button type="button" class="btn icon" id="orient" aria-pressed="false" aria-label="Left to right layout" title="Left to right"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="7.5" width="5" height="5" rx="1"/><rect x="12.5" y="3" width="5" height="5" rx="1"/><rect x="12.5" y="12" width="5" height="5" rx="1"/><path d="M7.5 10H10M12.5 5.5H10v9h2.5"/></svg></button>
       <button type="button" class="btn icon" id="zoomout" aria-label="Zoom out" title="Zoom out"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11"/></svg></button>
       <button type="button" class="btn icon" id="zoomin" aria-label="Zoom in" title="Zoom in"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg></button>
       <button type="button" class="btn icon" id="fit" aria-label="Fit to screen" title="Fit to screen"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7V3.5H7M13 3.5h3.5V7M16.5 13v3.5H13M7 16.5H3.5V13"/></svg></button>

@@ -80,6 +80,7 @@ body.on-tree main{max-width:none;padding:0}
 .treebar label{flex-direction:row;align-items:center;gap:6px;margin:0;padding-left:8px}
 .treebar label select{width:auto}
 .treebar .btn{background:none}.treebar .btn:hover{background:var(--fill)}
+.treebar .btn[aria-pressed=true]{background:var(--tint-2);color:var(--accent)}
 .sep{flex:0 0 1px;height:18px;margin:0 var(--sp-1);background:var(--separator)}
 .edge{fill:none;stroke:var(--rule-strong);stroke-width:1.5;stroke-linecap:round}
 .edge.mate{stroke:var(--ink-3)}

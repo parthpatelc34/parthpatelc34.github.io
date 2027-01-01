@@ -2,9 +2,11 @@
    tree does not matter. Ancestors go up, descendants go down, siblings sit to the left. */
 (function () {
   'use strict';
-  const W = 184, H = 56, GX = 24, GY = 72, PG = 14;
+  const W = 184, H = 56, PG = 14;
 
-  function layout(t, focus, up, down) {
+  function layout(t, focus, up, down, across) {
+    // B: box size along a generation, D: size from one generation to the next
+    const B = across ? H : W, D = across ? W : H, GX = across ? 16 : 24, GY = across ? 60 : 72;
     const ix = FT.index(t), nodes = [], links = [];
     const node = (id, x, y, extra) => { const n = Object.assign({ id, x, y }, extra); nodes.push(n); return n; };
     const hasHidden = (id, shownUp, shownDown) =>
@@ -14,7 +16,7 @@
     function measure(id, d, path) {
       const unions = ix.unions(id);
       const partners = unions.map(u => u.partners.find(p => p !== id)).filter(Boolean);
-      const own = (1 + partners.length) * W + partners.length * PG;
+      const own = (1 + partners.length) * B + partners.length * PG;
       const kids = [];
       if (d < down && !path.has(id)) {
         path.add(id);
@@ -25,25 +27,25 @@
       return { id, unions, partners, own, kids, kw, w: Math.max(own, kw) };
     }
     function place(m, left, d, isFocus, forcedX) {
-      const y = d * (H + GY);
+      const y = d * (D + GY);
       const x = forcedX !== undefined ? forcedX : left + (m.w - m.own) / 2;
       const shownDown = d < down;
       const self = node(m.id, x, y, { focus: isFocus, more: hasHidden(m.id, true, shownDown) });
       const at = new Map();
-      let px = x + W + PG;
+      let px = x + B + PG;
       for (const u of m.unions) {
         const pid = u.partners.find(p => p !== m.id);
         if (pid) {
           node(pid, px, y, { partner: true, more: hasHidden(pid, false, true) });
-          links.push({ d: `M${px - PG},${y + H / 2}H${px}`, cls: 'mate' });
-          at.set(u.id, { x: px - PG / 2, y: y + H / 2 }); px += W + PG;
-        } else at.set(u.id, { x: x + W / 2, y: y + H });
+          links.push({ d: `M${px - PG},${y + D / 2}H${px}`, cls: 'mate' });
+          at.set(u.id, { x: px - PG / 2, y: y + D / 2 }); px += B + PG;
+        } else at.set(u.id, { x: x + B / 2, y: y + D });
       }
       let cx = forcedX !== undefined ? x + m.own / 2 - m.kw / 2 : left + (m.w - m.kw) / 2;
       m.kids.forEach((k, i) => {
         const child = place(k.m, cx, d + 1, false);
-        const from = at.get(k.u.id), bus = y + H + GY / 2 + (m.unions.indexOf(k.u) % 4) * 6;
-        links.push({ d: `M${from.x},${from.y}V${bus}H${child.x + W / 2}V${child.y}` });
+        const from = at.get(k.u.id), bus = y + D + GY / 2 + (m.unions.indexOf(k.u) % 4) * 6;
+        links.push({ d: `M${from.x},${from.y}V${bus}H${child.x + B / 2}V${child.y}` });
         cx += k.m.w + GX;
       });
       return self;
@@ -55,7 +57,7 @@
     /* Siblings, to the left of the focus person. */
     const pu = ix.parentOf.get(focus);
     const sibs = pu ? pu.children.filter(c => c !== focus) : [];
-    const sibNodes = sibs.map((id, i) => node(id, -(sibs.length - i) * (W + GX) - GX, 0,
+    const sibNodes = sibs.map((id, i) => node(id, -(sibs.length - i) * (B + GX) - GX, 0,
       { more: ix.unions(id).length > 0 }));
 
     /* Ancestors: each parent couple is centred over the space its own parents need. */
@@ -65,19 +67,19 @@
       path.add(id);
       const ps = parents.map(p => upMeasure(p, d + 1, path));
       path.delete(id);
-      return { id, ps, w: Math.max(W, ps.reduce((s, p) => s + p.w, 0) + Math.max(0, ps.length - 1) * GX) };
+      return { id, ps, w: Math.max(B, ps.reduce((s, p) => s + p.w, 0) + Math.max(0, ps.length - 1) * GX) };
     }
     function upPlace(m, childXs, childY, d) {
       if (!m.ps.length) return;
       const total = m.ps.reduce((s, p) => s + p.w, 0) + (m.ps.length - 1) * GX;
       const mid = childXs.reduce((a, b) => a + b, 0) / childXs.length;
       let left = mid - total / 2;
-      const y = -d * (H + GY), bus = childY - GY / 2;
+      const y = -d * (D + GY), bus = childY - GY / 2;
       const xs = m.ps.map(p => {
         const cx = left + p.w / 2;
         left += p.w + GX;
-        node(p.id, cx - W / 2, y, { more: hasHidden(p.id, d < up, true) });
-        links.push({ d: `M${cx},${y + H}V${bus}H${mid}` });
+        node(p.id, cx - B / 2, y, { more: hasHidden(p.id, d < up, true) });
+        links.push({ d: `M${cx},${y + D}V${bus}H${mid}` });
         upPlace(p, [cx], y, d + 1);
         return cx;
       });
@@ -85,10 +87,14 @@
       for (const x of childXs) links.push({ d: `M${mid},${bus}H${x}V${childY}` });
     }
     const top = upMeasure(focus, 0, new Set());
-    upPlace(top, [f.x + W / 2, ...sibNodes.map(n => n.x + W / 2)], 0, 1);
+    upPlace(top, [f.x + B / 2, ...sibNodes.map(n => n.x + B / 2)], 0, 1);
     if (pu && !top.ps.length && sibNodes.length) // siblings whose parents are not recorded or not shown
-      for (const n of sibNodes) links.push({ d: `M${n.x + W / 2},0V${-GY / 2}H${f.x + W / 2}V0` });
+      for (const n of sibNodes) links.push({ d: `M${n.x + B / 2},0V${-GY / 2}H${f.x + B / 2}V0` });
 
+    if (across) {
+      for (const n of nodes) [n.x, n.y] = [n.y, n.x];
+      for (const l of links) l.d = l.d.replace(/M([-\d.]+),([-\d.]+)|([HV])/g, (_, x, y, c) => c ? (c === 'H' ? 'V' : 'H') : `M${y},${x}`);
+    }
     return { nodes, links };
   }
 
@@ -116,7 +122,7 @@
     return out + 'L' + pts[pts.length - 1];
   }
 
-  function draw(el, t, focus, selected, up, down, onPick) {
+  function draw(el, t, focus, selected, up, down, across, onPick) {
     pick = onPick;
     if (!svg || !el.contains(svg.node())) {
       el.textContent = '';
@@ -126,7 +132,7 @@
       zoom = d3.zoom().scaleExtent([0.08, 2.5]).on('zoom', e => g.attr('transform', e.transform));
       svg.call(zoom).on('dblclick.zoom', null);
     }
-    const { nodes, links } = layout(t, focus, up, down);
+    const { nodes, links } = layout(t, focus, up, down, across);
     last = nodes;
     const seen = new Map(); // someone can appear twice, for example when cousins marry
     for (const n of nodes) { const i = seen.get(n.id) || 0; seen.set(n.id, i + 1); n.key = n.id + ':' + i; }
