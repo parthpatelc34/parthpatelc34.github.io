@@ -28,6 +28,7 @@
   /* 'rev' counts local changes, so saving to GitHub knows whether anything is new. */
   const bump = s => { s.get('rev').onsuccess = e => s.put((e.target.result || 0) + 1, 'rev'); };
   const queued = fn => chain = chain.catch(() => {}).then(fn);
+  const keys = () => run('readonly', s => s.getAllKeys());
 
   async function derive(pass, s) {
     const base = await crypto.subtle.importKey('raw', enc.encode(pass.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
@@ -95,6 +96,38 @@
       });
     },
 
+    /* Photos are stored one to a record and never change, so saving stays quick. */
+    async putPhoto(id, url) {
+      const box = await seal(url);
+      await run('readwrite', s => s.put(box, 'photo:' + id));
+    },
+    async photo(id) { const box = await get('photo:' + id); return box ? unseal(box) : null; },
+    photoBox: id => get('photo:' + id),
+    async putPhotoBox(id, box) {
+      await unseal(box); // refuse anything this passphrase cannot open
+      await run('readwrite', s => s.put(box, 'photo:' + id));
+    },
+    /* Every photo some person in some tree refers to. */
+    async photoIds() {
+      const ids = new Set();
+      for (const t of await this.trees()) for (const p of Object.values((await this.load(t.id)).people)) if (p.photo) ids.add(p.photo);
+      return [...ids];
+    },
+    /* Names a folder for photos: they are tied to the passphrase they were encrypted with. */
+    tag: () => Array.from(salt.slice(0, 8), b => b.toString(16).padStart(2, '0')).join(''),
+
+    /* A file for someone else: its own passphrase, nothing stored here. */
+    async sealShare(pass, data) {
+      const s = crypto.getRandomValues(new Uint8Array(16));
+      const box = await seal(data, await derive(pass, s));
+      return JSON.stringify({ app: 'familytree-share', v: 1, salt: b64(s), box });
+    },
+    async openShare(pass, text) {
+      const f = JSON.parse(text);
+      if (f.app !== 'familytree-share') throw Object.assign(new Error('not a shared file'), { code: 'format' });
+      return unseal(f.box, await derive(pass, unb64(f.salt)));
+    },
+
     /* The encrypted contents of this browser, and the change count they correspond to. */
     snapshot() {
       return queued(async () => {
@@ -103,7 +136,12 @@
         return { text: JSON.stringify(out), rev: await this.rev() };
       });
     },
-    async backup() { return (await this.snapshot()).text; },
+    async backup() {
+      const out = JSON.parse((await this.snapshot()).text);
+      out.photos = {};
+      for (const id of await this.photoIds()) { const box = await get('photo:' + id); if (box) out.photos[id] = box; }
+      return JSON.stringify(out);
+    },
 
     /* Replaces everything here. The file is decrypted in full before anything is touched.
        Without a passphrase the current key is used (same data, saved by another device).
@@ -119,8 +157,12 @@
         const rev = await this.rev();
         if (opts.expectRev !== undefined && rev !== opts.expectRev) throw Object.assign(new Error('edited meanwhile'), { code: 'changed' });
         const sync = opts.sync && await seal({ ...opts.sync, syncedRev: rev + 1 }, k);
+        // photos already here stay, unless they were encrypted with another passphrase
+        const samekey = salt && f.meta.salt === b64(salt);
+        const drop = (await keys()).filter(x => !samekey || !x.startsWith('photo:'));
         await run('readwrite', st => {
-          st.clear();
+          for (const x of drop) st.delete(x);
+          for (const [id, box] of Object.entries(f.photos || {})) st.put(box, 'photo:' + id);
           st.put(f.meta, 'meta'); st.put(f.index, 'index'); st.put(rev + 1, 'rev');
           if (sync) st.put(sync, 'sync');
           for (const [id, box] of Object.entries(f.trees)) st.put(box, 'tree:' + id);

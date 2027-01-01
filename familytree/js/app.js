@@ -6,14 +6,29 @@
   const button = (text, fn, cls = 'btn') => { const b = el('button', text, cls); b.type = 'button'; b.addEventListener('click', fn); return b; };
 
   let trees = [], meta = null, tree = null, ix = null;
-  let view = 'lock', selected = null, history = [], rowLimit = 200, adding = null, busy = false;
+  let view = 'lock', selected = null, history = [], rowLimit = 200, lifeLimit = 100, adding = null, busy = false;
+  let shared = null; // a read-only copy from someone else: held in memory only
+
+  /* Photos are decrypted as they are needed, then the screen is redrawn once. */
+  const photoCache = new Map();
+  let repaint;
+  function photoUrl(id) {
+    if (photoCache.has(id)) return photoCache.get(id);
+    photoCache.set(id, null);
+    if (!shared) Store.photo(id).then(url => {
+      if (!url) return void photoCache.delete(id); // not fetched from GitHub yet
+      photoCache.set(id, url);
+      clearTimeout(repaint); repaint = setTimeout(render, 60);
+    }).catch(e => console.warn(e));
+    return null;
+  }
 
   /* In-app replacement for prompt/confirm/alert. Resolves to null if cancelled,
      otherwise the typed text (with an input) or true. */
-  function ask({ title, text = '', input, value = '', ok = 'OK', danger = false, cancel = true }) {
+  function ask({ title, text = '', input, value = '', ok = 'OK', danger = false, cancel = true, optional = false }) {
     const d = $('ask'), i = $('ask-input');
     $('ask-title').textContent = title; $('ask-text').textContent = text;
-    i.hidden = !input; i.type = input || 'text'; i.value = value; i.required = !!input;
+    i.hidden = !input; i.type = input || 'text'; i.value = value; i.required = !!input && !optional;
     $('ask-ok').textContent = ok; $('ask-ok').className = 'btn ' + (danger ? 'destroy' : 'primary');
     $('ask-cancel').hidden = !cancel;
     d.returnValue = '';
@@ -38,6 +53,7 @@
 
   /* Every edit goes through here so it can be undone. */
   function change(fn) {
+    if (shared) return 'This copy is read-only.';
     const before = JSON.stringify(tree);
     const err = fn();
     if (err) { tree = JSON.parse(before); ix = FT.index(tree); return err; }
@@ -51,7 +67,7 @@
     view = v;
     for (const s of document.querySelectorAll('.view')) s.classList.toggle('on', s.id === 'v-' + v);
     document.body.classList.toggle('on-tree', v === 'tree');
-    const inTree = v === 'tree' || v === 'people';
+    const inTree = v === 'tree' || v === 'people' || v === 'timeline';
     $('tabs').hidden = $('treesel').hidden = $('searchbox').hidden = $('undo').hidden = $('pdf').hidden = !inTree;
     $('lock').hidden = v === 'lock';
     $('syncbtn').hidden = v === 'lock';
@@ -65,8 +81,9 @@
     if (view === 'home') renderHome();
     if (view === 'tree') renderTree();
     if (view === 'people') renderPeople();
+    if (view === 'timeline') renderTimeline();
     $('undo').disabled = !history.length;
-    if (selected && (view === 'tree' || view === 'people')) renderDrawer();
+    if (selected && tree && view !== 'home' && view !== 'lock') renderDrawer();
   }
 
   /* ---------- lock ---------- */
@@ -102,7 +119,7 @@
   });
   // reloading drops the key and every decrypted name from the page and from memory
   async function lock() {
-    if (!await Sync.flush() && !await ask({ title: 'Not saved to GitHub', text: 'The latest changes are kept in this browser and will be sent next time. Lock anyway?', ok: 'Lock' })) return;
+    if (!shared && !await Sync.flush() && !await ask({ title: 'Not saved to GitHub', text: 'The latest changes are kept in this browser and will be sent next time. Lock anyway?', ok: 'Lock' })) return;
     location.reload();
   }
   $('lock').addEventListener('click', lock);
@@ -110,17 +127,19 @@
   /* ---------- home ---------- */
   function renderHome() {
     const cards = $('cards'); cards.textContent = '';
-    if (!trees.length) cards.append(el('p', 'No trees yet. Create one to start adding people.', 'note'));
+    $('v-home').querySelector('h1').textContent = shared ? 'Shared with you' : 'Your trees';
+    if (!trees.length) cards.append(el('p', 'No trees yet. Create one to start adding people, or import a GEDCOM file.', 'note'));
     for (const m of trees) {
       const c = el('article', undefined, 'card');
       c.append(el('h2', m.name), el('p', `${(m.count || 0).toLocaleString()} ${m.count === 1 ? 'person' : 'people'}`, 'note'));
       const bar = el('div', undefined, 'bar end');
-      bar.append(button('Delete', () => deleteTree(m), 'btn danger'), button('Rename', () => renameTree(m)), button('Open', () => openTree(m.id), 'btn primary'));
+      if (!shared) bar.append(button('Delete', () => deleteTree(m), 'btn danger'), button('Rename', () => renameTree(m)), button('GEDCOM', () => exportGedcom(m)));
+      bar.append(button('Open', () => openTree(m.id), 'btn primary'));
       c.append(bar); cards.append(c);
     }
     const changed = Math.max(0, ...trees.map(t => t.changed || 0));
     const backed = +localStorage.getItem('ft-backup') || 0;
-    $('backup-note').textContent = Sync.state !== 'off' ? 'Your trees are also saved, encrypted, to your private GitHub repository.' : !changed ? '' : changed > backed ?
+    $('backup-note').textContent = shared ? 'A read-only copy. Nothing is stored in this browser; close it with the lock button.' : Sync.state !== 'off' ? 'Your trees are also saved, encrypted, to your private GitHub repository.' : !changed ? '' : changed > backed ?
       'You have changes that are not in a backup file. This data lives only in this browser until you download one.' :
       'Your latest backup includes every change.';
   }
@@ -145,8 +164,8 @@
     Store.remove(trees, m.id).catch(saveFailed); render();
   }
   async function openTree(id) {
-    tree = await Store.load(id); meta = trees.find(x => x.id === id);
-    ix = FT.index(tree); history = []; selected = null; rowLimit = 200; $('filter').value = '';
+    tree = shared ? shared.data[id] : await Store.load(id); meta = trees.find(x => x.id === id);
+    ix = FT.index(tree); history = []; selected = null; rowLimit = 200; lifeLimit = 100; $('filter').value = $('year').value = '';
     closeDrawer();
     const sel = $('treesel'); sel.textContent = '';
     for (const m of trees) sel.append(new Option(m.name, m.id, false, m.id === id));
@@ -156,14 +175,97 @@
   $('home').addEventListener('click', () => { if (view !== 'lock') show('home'); });
   $('treesel').addEventListener('change', e => openTree(e.target.value));
 
-  /* ---------- backup ---------- */
-  $('backup').addEventListener('click', async () => {
+  /* ---------- files ---------- */
+  function download(text, name, type = 'application/json') {
     const a = el('a');
-    a.href = URL.createObjectURL(new Blob([await Store.backup()], { type: 'application/json' }));
-    a.download = 'familytree-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name;
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  const today = () => new Date().toISOString().slice(0, 10);
+  $('backup').addEventListener('click', async () => {
+    download(await Store.backup(), `familytree-backup-${today()}.json`);
     localStorage.setItem('ft-backup', Date.now()); renderHome();
   });
+
+  async function exportGedcom(m) {
+    if (!await ask({ title: 'Export as GEDCOM?', text: 'GEDCOM files are not encrypted: anyone with the file can read every name and date. Photos are not included.', ok: 'Export' })) return;
+    download(Gedcom.write(await Store.load(m.id)), `${m.name.replace(/[^\p{L}\p{N} _-]+/gu, '').trim() || 'family'}.ged`, 'text/plain');
+  }
+  $('gedcom').addEventListener('change', async e => {
+    const file = e.target.files[0]; e.target.value = '';
+    if (!file) return;
+    let result, warning;
+    try {
+      const d = Gedcom.decode(await file.arrayBuffer()); warning = d.warning;
+      result = Gedcom.read(d.text);
+    } catch (x) { console.error(x); return void ask({ title: 'Could not import', text: 'That does not look like a GEDCOM file with people in it.', cancel: false }); }
+    const count = Object.keys(result.tree.people).length;
+    const name = (await ask({ title: `Import ${count.toLocaleString()} ${count === 1 ? 'person' : 'people'}`, text: ['They go into a new tree. Give it a name.', warning, ...result.notes].filter(Boolean).join(' '), input: 'text', value: file.name.replace(/\.(ged|gedcom)$/i, ''), ok: 'Import' }) || '').trim();
+    if (!name) return;
+    const m = { id: FT.uid('t'), name, count, changed: Date.now() };
+    trees.push(m);
+    await Store.write(trees, m.id, result.tree).catch(saveFailed);
+    openTree(m.id);
+  });
+
+  /* Names only for the living, so a copy that travels gives little away about them. */
+  function forSharing(t, hide, used) {
+    t = JSON.parse(JSON.stringify(t));
+    const alive = new Set(Object.values(t.people).filter(p => Family.living(p)).map(p => p.id));
+    for (const u of Object.values(t.unions)) u.children = FT.children(t, u); // keep birth order without the dates
+    if (hide) {
+      for (const id of alive) {
+        const p = t.people[id];
+        for (const f of FT.FIELDS) if (!['given', 'surname', 'sex'].includes(f)) delete p[f];
+      }
+      for (const u of Object.values(t.unions)) if (u.partners.some(id => alive.has(id))) delete u.date;
+    }
+    for (const p of Object.values(t.people)) if (p.photo) used.add(p.photo);
+    return t;
+  }
+  $('share-open').addEventListener('click', () => {
+    if (!trees.length) return toast('Create a tree first.');
+    $('shareform').reset(); $('share-error').textContent = '';
+    const box = $('share-trees'); box.textContent = '';
+    for (const m of trees) {
+      const l = el('label', undefined, 'check'), c = el('input');
+      c.type = 'checkbox'; c.value = m.id; c.checked = trees.length === 1;
+      l.append(c, m.name); box.append(l);
+    }
+    $('sharedlg').showModal();
+  });
+  $('share-close').addEventListener('click', () => $('sharedlg').close());
+  $('shareform').addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('share-error'), pass = $('share-pass').value;
+    const ids = [...$('share-trees').querySelectorAll('input:checked')].map(c => c.value);
+    if (!ids.length) return void (err.textContent = 'Pick at least one tree.');
+    if (pass.length < 12) return void (err.textContent = 'Use at least 12 characters, such as four unrelated words.');
+    if (pass !== $('share-pass2').value) return void (err.textContent = 'The two passphrases do not match.');
+    $('share-go').disabled = true; err.textContent = '';
+    try {
+      const used = new Set(), data = {}, photos = {};
+      for (const id of ids) data[id] = forSharing(await Store.load(id), $('share-hide').checked, used);
+      for (const id of used) { const url = await Store.photo(id); if (url) photos[id] = url; }
+      download(await Store.sealShare(pass, { trees: trees.filter(m => ids.includes(m.id)), data, photos }), `family-share-${today()}.json`);
+      $('sharedlg').close(); toast('Saved the file. Send the passphrase separately.', 6000);
+    } catch (x) { console.error(x); err.textContent = 'Could not make the file.'; }
+    $('share-go').disabled = false;
+  });
+  $('open-share').addEventListener('change', async e => {
+    const file = e.target.files[0]; e.target.value = '';
+    if (!file) return;
+    const pass = await ask({ title: 'Passphrase for this copy', text: 'The person who sent the file has it.', input: 'password', ok: 'Open' });
+    if (!pass) return;
+    try { shared = await Store.openShare(pass, await file.text()); }
+    catch (x) { console.error(x); return void ask({ title: 'Could not open it', text: 'Wrong passphrase, or not a shared family tree file.', cancel: false }); }
+    trees = shared.trees; photoCache.clear();
+    for (const [id, url] of Object.entries(shared.photos)) if (/^data:image\//.test(url)) photoCache.set(id, url);
+    document.body.classList.add('readonly');
+    show('home');
+  });
+
   async function restore(e) {
     const file = e.target.files[0]; e.target.value = '';
     if (!file) return;
@@ -257,11 +359,13 @@
       if (dlg.open) paintSync();
       else if (s === 'conflict' && view !== 'lock') openSync(false);
     },
+    photos() { photoCache.clear(); render(); },
     // never swap the data underneath an open form
     canPull: () => !$('dlg').open && !$('ask').open,
     async pulled() {
       trees = await Store.trees();
-      const open = meta && (view === 'tree' || view === 'people') && trees.find(t => t.id === meta.id);
+      photoCache.clear();
+      const open = meta && ['tree', 'people', 'timeline'].includes(view) && trees.find(t => t.id === meta.id);
       if (open) { const v = view, focus = tree.focus; await openTree(open.id); if (tree.people[focus]) tree.focus = focus; show(v); }
       else { tree = meta = null; show('home'); }
       toast('Updated with changes from GitHub.');
@@ -286,11 +390,11 @@
     if (!Object.keys(tree.people).length) {
       const box = el('div', undefined, 'empty');
       box.append(el('p', 'This tree is empty. Start with yourself or anyone you know well.', 'note'),
-        button('Add the first person', () => openForm('solo'), 'btn primary'));
+        button('Add the first person', () => openForm('solo'), 'btn primary edit'));
       canvas.textContent = ''; canvas.append(box); return;
     }
     if (!tree.people[tree.focus]) tree.focus = Object.keys(tree.people)[0];
-    TreeView.draw(canvas, tree, tree.focus, selected, +$('up').value, +$('down').value, across, pick);
+    TreeView.draw(canvas, tree, tree.focus, selected, +$('up').value, +$('down').value, across, pick, photoUrl);
   }
   /* Select a person and recentre the tree on them. */
   function pick(id) {
@@ -304,7 +408,19 @@
   $('zoomin').addEventListener('click', () => TreeView.zoomBy(1.3));
   $('zoomout').addEventListener('click', () => TreeView.zoomBy(1 / 1.3));
   $('addfirst').addEventListener('click', () => openForm('solo'));
-  for (const b of $('tabs').children) b.addEventListener('click', () => { show(b.dataset.v); if (view === 'tree') TreeView.center($('canvas')); });
+  for (const b of $('tabs').children) b.addEventListener('click', () => { if (b.dataset.v === 'timeline') closeDrawer(); show(b.dataset.v); if (view === 'tree') TreeView.center($('canvas')); });
+
+  /* ---------- timeline ---------- */
+  function renderTimeline() {
+    Timeline.coming($('coming'), tree, goTo);
+    renderLives();
+  }
+  function renderLives() {
+    const at = +$('year').value;
+    $('morelives').hidden = !Timeline.years($('lives'), tree, { at: at >= 1000 ? at : 0, limit: lifeLimit, open: goTo });
+  }
+  $('year').addEventListener('input', () => { lifeLimit = 100; renderLives(); });
+  $('morelives').addEventListener('click', () => { lifeLimit += 400; renderLives(); });
 
   /* ---------- people ---------- */
   function renderPeople() {
@@ -356,8 +472,9 @@
     if (!p) return closeDrawer();
     const close = button('✕', () => { closeDrawer(); if (view === 'tree') { renderTree(); TreeView.center($('canvas')); } }, 'btn icon x');
     close.setAttribute('aria-label', 'Close');
-    const face = el('div', [p.given, p.surname].filter(Boolean).map(s => Array.from(s)[0]).join('').toUpperCase(), 'face sex-' + (p.sex || 'u'));
-    face.setAttribute('aria-hidden', 'true');
+    const url = p.photo && photoUrl(p.photo);
+    const face = url ? el('img', undefined, 'face') : el('div', [p.given, p.surname].filter(Boolean).map(s => Array.from(s)[0]).join('').toUpperCase(), 'face sex-' + (p.sex || 'u'));
+    if (url) { face.src = url; face.alt = ''; } else face.setAttribute('aria-hidden', 'true');
     d.append(close, face, el('h2', FT.name(p)), el('p', FT.lifespan(p), 'note'));
     const dl = el('dl');
     const add = (k, v) => { if (v) dl.append(el('dt', k), el('dd', v)); };
@@ -365,60 +482,179 @@
     add('Born', [p.birth, p.birthPlace].filter(Boolean).join(', '));
     add('Died', [p.death, p.deathPlace].filter(Boolean).join(', ') || (p.deceased ? 'Yes' : ''));
     add('Notes', p.notes);
+    add('Sources', p.sources);
     d.append(dl);
-    for (const w of FT.warnings(tree, p.id, ix)) d.append(el('div', w, 'warn'));
+    if (!shared) for (const w of FT.warnings(tree, p.id, ix)) d.append(el('div', w, 'warn'));
     const bar = el('div', undefined, 'bar');
-    const par = ix.parentOf.get(p.id);
-    if (!par || par.partners.length < 2) bar.append(button('Add parent', () => openForm('parent', p.id), 'btn primary'));
-    bar.append(button('Add partner', () => openForm('partner', p.id), 'btn primary'),
-      button('Add child', () => openForm('child', p.id), 'btn primary'),
-      button('Add sibling', () => openForm('sibling', p.id), 'btn primary'),
-      button('Edit', () => openForm('edit', p.id)),
+    bar.append(button('Add parents', () => openForm('parents', p.id), 'btn primary edit'),
+      button('Add partner', () => openForm('partner', p.id), 'btn primary edit'),
+      button('Add child', () => openForm('child', p.id), 'btn primary edit'),
+      button('Add sibling', () => openForm('sibling', p.id), 'btn primary edit'),
+      button('How are we related?', () => openRelate(p.id)),
+      button('Edit', () => openForm('edit', p.id), 'btn edit'),
       button('Delete', async () => {
         if (!await ask({ title: `Delete ${FT.name(p)}?`, text: 'You can undo this until you close the tree.', ok: 'Delete', danger: true })) return;
         change(() => { FT.removePerson(tree, p.id); closeDrawer(); });
-      }, 'btn danger'));
+      }, 'btn danger edit'));
     d.append(bar);
 
     d.append(el('h3', 'Family'));
-    const rel = (label, id, union, cut) => {
-      const r = el('div', undefined, 'rel');
-      r.append(el('span', label), button(FT.name(tree.people[id]), () => view === 'tree' ? pick(id) : goTo(id), 'name'));
-      if (union) r.append(button('Unlink', async () => { if (await ask({ title: 'Remove this link?', text: 'Both people stay in the tree.', ok: 'Unlink', danger: true })) change(() => FT.unlink(tree, union, cut)); }, 'cut'));
+    const visit = id => view === 'tree' ? pick(id) : goTo(id);
+    const rel = (label, id, union, cut, extra) => {
+      const r = el('div', undefined, 'rel'), who = el('div', undefined, 'who');
+      who.append(button(FT.name(tree.people[id]), () => visit(id), 'name'));
+      if (extra) who.append(extra);
+      r.append(el('span', label), who);
+      if (union) r.append(button('Unlink', async () => { if (await ask({ title: 'Remove this link?', text: 'Both people stay in the tree.', ok: 'Unlink', danger: true })) change(() => FT.unlink(tree, union, cut)); }, 'cut edit'));
       d.append(r);
     };
+    const parentSets = ix.parents(p.id);
     let any = false;
-    if (par) {
-      for (const x of par.partners) { rel('Parent', x, par.id, p.id); any = true; }
-      for (const x of par.children) if (x !== p.id) { rel('Sibling', x); any = true; }
+    for (const u of parentSets) {
+      const kind = FT.KINDS[FT.kindOf(u, p.id)];
+      for (const x of u.partners) { rel(kind ? kind + ' parent' : 'Parent', x, u.id, p.id); any = true; }
+    }
+    const sibs = [...new Set(parentSets.flatMap(u => FT.children(tree, u)))].filter(c => c !== p.id);
+    for (const x of sibs) {
+      const shares = ix.parents(x).some(u => u.partners.length === 2 && parentSets.includes(u));
+      const half = !shares && ix.parents(x).some(u => u.partners.length === 2) && parentSets.some(u => u.partners.length === 2);
+      rel(half ? 'Half sibling' : 'Sibling', x); any = true;
     }
     for (const u of ix.unions(p.id)) {
-      for (const x of u.partners) if (x !== p.id) { rel('Partner', x, u.id, x); any = true; }
-      for (const x of u.children) { rel('Child', x, u.id, x); any = true; }
+      for (const x of u.partners) if (x !== p.id) {
+        const married = el('span', u.date ? 'Married ' + u.date : '', 'married');
+        const set = button(u.date ? 'Change' : 'Add marriage date', () => marriageDate(u.id), 'linkbtn edit');
+        const line = el('div'); line.append(married, ' ', set);
+        rel('Partner', x, u.id, x, line); any = true;
+      }
+      for (const x of FT.children(tree, u)) {
+        const kind = FT.KINDS[FT.kindOf(u, x)];
+        rel(kind ? kind + ' child' : 'Child', x, u.id, x); any = true;
+      }
     }
     if (!any) d.append(el('p', 'No relatives linked yet.', 'note'));
+
+    // birth order, among the children of this person's own parents
+    const own = ix.parentOf.get(p.id);
+    if (!shared && own && own.children.length > 1) {
+      d.append(el('h3', 'Birth order'), el('p', 'Oldest first. Birth dates order themselves; use the arrows for the rest.', 'note'));
+      const list = el('ol', undefined, 'order');
+      for (const id of FT.children(tree, own)) {
+        const li = el('li', undefined, id === p.id ? 'me' : '');
+        li.append(el('span', FT.name(tree.people[id]) + (tree.people[id].birth ? ' · ' + tree.people[id].birth : '')));
+        for (const [by, arrow, word] of [[-1, '↑', 'earlier'], [1, '↓', 'later']]) {
+          const b = button(arrow, () => { change(() => FT.move(tree, tree.unions[own.id], id, by)); if (view === 'tree') TreeView.center($('canvas')); }, 'btn icon');
+          b.disabled = !FT.canMove(tree, own, id, by);
+          b.setAttribute('aria-label', `Move ${FT.name(tree.people[id])} ${word}`);
+          li.append(b);
+        }
+        list.append(li);
+      }
+      d.append(list);
+    }
   }
+  async function marriageDate(unionId) {
+    const date = await ask({ title: 'Marriage date', text: 'For example 2 Jun 1988. Clear the box to remove it.', input: 'text', value: tree.unions[unionId].date || '', ok: 'Save', optional: true });
+    if (date === null) return;
+    change(() => { const u = tree.unions[unionId]; if (date.trim()) u.date = date.trim(); else delete u.date; });
+  }
+
+  /* ---------- how are two people related? ---------- */
+  let relMap = new Map();
+  function labels(skip) {
+    const map = new Map();
+    for (const x of FT.sorted(tree)) {
+      if (x.id === skip) continue;
+      let label = FT.name(x) + (x.birth ? ' · ' + x.birth : ''), n = 2;
+      while (map.has(label)) label = `${FT.name(x)}${x.birth ? ' · ' + x.birth : ''} #${n++}`;
+      map.set(label, x.id);
+    }
+    return map;
+  }
+  function openRelate(id) {
+    if (Object.keys(tree.people).length < 2) return toast('Add at least two people first.');
+    relMap = labels();
+    const list = $('rellist'); list.textContent = '';
+    for (const l of relMap.keys()) list.append(new Option(l));
+    $('rel-a').value = [...relMap].find(([, v]) => v === id)?.[0] || '';
+    $('rel-b').value = '';
+    showRelation();
+    $('reldlg').showModal();
+    $(id ? 'rel-b' : 'rel-a').focus();
+  }
+  function showRelation() {
+    const a = relMap.get($('rel-a').value), b = relMap.get($('rel-b').value), out = $('rel-text'), path = $('rel-path');
+    out.textContent = ''; path.textContent = '';
+    if (!a || !b) return void (out.textContent = 'Pick two names.');
+    const r = Family.relate(tree, a, b);
+    if (!r) return void (out.textContent = 'No link is recorded between them.');
+    const nm = id => FT.name(tree.people[id]);
+    out.textContent = a === b ? 'That is the same person.' : `${nm(b)} is ${nm(a)}’s ${r.text}.`;
+    if (a === b) return;
+    const box = (id, how) => {
+      const wrap = el('div', undefined, 'step');
+      if (how) wrap.append(el('small', how));
+      wrap.append(button(nm(id), () => { $('reldlg').close(); goTo(id); }, 'btn' + (id === a || id === b ? ' primary' : '')));
+      return wrap;
+    };
+    const blood = r.blood;
+    if (blood && blood.up && blood.down) { // two lines coming down from the shared ancestor
+      const top = el('div', undefined, 'apex');
+      top.append(el('small', blood.top.length > 1 ? 'Shared ancestors' : 'Shared ancestor'), ...blood.top.map(id => box(id)));
+      const sides = el('div', undefined, 'sides');
+      for (const line of [blood.left, blood.right]) {
+        const col = el('div');
+        for (const id of line.slice(0, -1).reverse()) col.append(box(id, '↓ child'));
+        sides.append(col);
+      }
+      path.append(top, sides);
+    } else {
+      path.append(box(a));
+      for (const step of r.steps) path.append(box(step.id, ({ parent: '↑ parent', child: '↓ child', partner: '— partner' })[step.how]));
+    }
+  }
+  for (const id of ['rel-a', 'rel-b']) $(id).addEventListener('input', showRelation);
+  $('relate').addEventListener('click', () => openRelate(selected));
 
   /* ---------- add / edit form ---------- */
   const form = $('personform');
-  const TITLES = { solo: 'Add person', parent: 'Add a parent of ', partner: 'Add a partner of ', child: 'Add a child of ', sibling: 'Add a sibling of ', edit: 'Edit ' };
-  let existingMap = new Map();
+  const TITLES = { solo: 'Add person', parents: 'Add parents of ', partner: 'Add a partner of ', child: 'Add a child of ', sibling: 'Add a sibling of ', edit: 'Edit ' };
+  let existingMap = new Map(), saving = false;
+  const slots = [Forms.slot(true), Forms.slot(false)];
+  $('slots').append(...slots.map(s => s.el));
+
+  /* A partner's sex starts as the other one; the dropdown is there to change it. */
+  const opposite = sex => sex === 'm' ? 'f' : sex === 'f' ? 'm' : '';
+  let secondChosen = false;
+  slots[0].inputs.sex.addEventListener('change', () => {
+    if (adding.mode === 'parents' && !secondChosen) slots[1].inputs.sex.value = opposite(slots[0].inputs.sex.value);
+  });
+  slots[1].inputs.sex.addEventListener('change', () => { secondChosen = true; });
 
   function openForm(mode, id) {
+    if (shared) return;
     adding = { mode, id };
     form.reset();
-    const p = tree.people[id];
+    const p = tree.people[id], two = mode === 'parents';
     $('dlg-title').textContent = TITLES[mode] + (p ? FT.name(p) : '');
     $('dlg-error').textContent = '';
-    $('newfields').disabled = false;
-    $('existing-row').hidden = mode === 'edit' || mode === 'solo';
+    const url = p && p.photo && photoUrl(p.photo);
+    slots[0].reset(mode === 'edit' ? p : null, mode === 'edit' ? url : null);
+    slots[1].reset();
+    for (const s of slots) s.existingRow.hidden = mode === 'edit' || mode === 'solo';
+    $('kind-row').hidden = !(two || mode === 'child');
+    $('kind').value = two && ix.birth(id) && ix.birth(id).partners.length >= 2 ? 'adoptive' : 'birth';
     $('again').hidden = !(mode === 'child' || mode === 'sibling');
     $('union-row').hidden = $('share-row').hidden = true;
-    if (mode === 'edit') for (const f of FT.FIELDS) { const i = form.elements[f]; if (i.type === 'checkbox') i.checked = !!p[f]; else i.value = p[f] || ''; }
     if (mode === 'child' || mode === 'sibling') {
       const from = mode === 'child' ? p : (ix.parentOf.get(id) || { partners: [] }).partners.map(x => tree.people[x]).find(x => x.sex === 'm') || p;
-      form.elements.surname.value = from.sex === 'f' && mode === 'child' ? '' : from.surname || '';
+      slots[0].prefill(from.sex === 'f' && mode === 'child' ? '' : from.surname);
     }
+    if (two) slots[0].prefill(p.surname);
+    if (mode === 'partner') slots[0].inputs.sex.value = opposite(p.sex);
+    secondChosen = false;
+    if (two) slots[1].inputs.sex.value = 'f';
+    layoutParents();
     if (mode === 'child') {
       const sel = $('union'); sel.textContent = '';
       for (const u of ix.unions(id)) { const o = u.partners.find(x => x !== id); if (o) sel.append(new Option(FT.name(tree.people[o]), u.id)); }
@@ -432,53 +668,78 @@
         $('share-row').querySelector('span').textContent = 'Also a parent of ' + solo.children.map(c => FT.name(tree.people[c])).join(', ');
       }
     }
-    if (!$('existing-row').hidden) {
-      const list = $('namelist'); list.textContent = ''; existingMap = new Map();
-      for (const x of FT.sorted(tree)) {
-        if (x.id === id) continue;
-        let label = FT.name(x) + (x.birth ? ' · ' + x.birth : ''), n = 2;
-        while (existingMap.has(label)) label = `${FT.name(x)}${x.birth ? ' · ' + x.birth : ''} #${n++}`;
-        existingMap.set(label, x.id); list.append(new Option(label));
-      }
+    if (mode !== 'edit' && mode !== 'solo') {
+      const list = $('namelist'); list.textContent = ''; existingMap = labels(id);
+      for (const l of existingMap.keys()) list.append(new Option(l));
     }
     if (!$('dlg').open) $('dlg').showModal();
-    (mode === 'edit' ? form.elements.given : form.elements.given).focus();
+    $('dlg').scrollTop = 0;
+    slots[0].inputs.given.focus();
   }
-  $('existing').addEventListener('input', () => { $('newfields').disabled = !!$('existing').value.trim(); });
+
+  /* Both parents side by side, unless one birth parent is already known. */
+  function layoutParents() {
+    const { mode, id } = adding, two = mode === 'parents';
+    const known = two && $('kind').value === 'birth' ? (ix.birth(id) || { partners: [] }).partners : [];
+    const both = two && known.length === 0;
+    slots[1].el.hidden = !both;
+    slots[0].title.hidden = !two;
+    slots[0].title.textContent = known.length ? 'The other parent' : 'Parent 1';
+    slots[1].title.textContent = 'Parent 2';
+    $('dlg').classList.toggle('wide', both);
+    $('dlg-note').textContent = !two ? '' : known.length >= 2 ? 'Both birth parents are already recorded. Choose another relationship above.' :
+      known.length ? `${FT.name(tree.people[known[0]])} is already recorded.` : 'Fill in one or both. A parent left empty is skipped.';
+    $('save').disabled = known.length >= 2;
+    if (two) slots[0].inputs.sex.value = known.length === 1 ? opposite(tree.people[known[0]].sex) : 'm';
+  }
+  $('kind').addEventListener('change', () => { if (adding.mode === 'parents') layoutParents(); });
   $('cancel').addEventListener('click', () => $('dlg').close());
 
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const again = e.submitter && e.submitter.value === 'again';
+  async function submitForm(again) {
+    if (saving) return;
     const { mode, id } = adding, err = $('dlg-error');
-    const data = {};
-    for (const f of FT.FIELDS) { const i = form.elements[f]; data[f] = i.type === 'checkbox' ? i.checked : i.value.trim(); }
-    const typed = $('existing-row').hidden ? '' : $('existing').value.trim();
-    if (typed && !existingMap.has(typed)) return void (err.textContent = 'Pick a name from the list, or clear that box to add someone new.');
-    if (!typed && !data.given && !data.surname) return void (err.textContent = 'Enter at least a given name or surname.');
-    const union = $('union').value || null;
-    let newId;
-    const problem = change(() => {
-      if (mode === 'edit') return void FT.updatePerson(tree, id, data);
-      newId = typed ? existingMap.get(typed) : FT.addPerson(tree, data).id;
-      if (mode === 'parent') return FT.addParent(tree, id, newId);
-      if (mode === 'partner') return FT.addPartner(tree, id, newId, !$('share-row').hidden && $('share').checked ? $('share').dataset.union : null);
-      if (mode === 'child') return FT.addChild(tree, id, newId, union);
-      if (mode === 'sibling') return FT.addSibling(tree, id, newId);
-      tree.focus = newId;
-    });
+    const used = mode === 'parents' ? slots.filter(s => !s.el.hidden && !s.empty()) : [slots[0]];
+    if (!used.length) return void (err.textContent = 'Fill in at least one parent.');
+    const entries = used.map(s => s.read());
+    for (const e of entries) {
+      if (e.typed && !existingMap.has(e.typed)) return void (err.textContent = 'Pick a name from the list, or clear that box to add someone new.');
+      if (!e.typed && !e.data.given && !e.data.surname) return void (err.textContent = 'Enter at least a given name or surname.');
+    }
+    const union = $('union').value || null, kind = $('kind').value;
+    saving = true;
+    let newIds = [], problem;
+    try {
+      for (const e of entries) if (!e.typed && e.file) {
+        e.data.photo = FT.uid('f');
+        const url = await Forms.shrink(e.file);
+        await Store.putPhoto(e.data.photo, url);
+        photoCache.set(e.data.photo, url);
+      }
+      problem = change(() => {
+        if (mode === 'edit') return void FT.updatePerson(tree, id, entries[0].data);
+        newIds = entries.map(e => e.typed ? existingMap.get(e.typed) : FT.addPerson(tree, e.data).id);
+        const [newId] = newIds;
+        if (mode === 'parents') return FT.addParents(tree, id, newIds, kind);
+        if (mode === 'partner') return FT.addPartner(tree, id, newId, !$('share-row').hidden && $('share').checked ? $('share').dataset.union : null);
+        if (mode === 'child') return FT.addChild(tree, id, newId, union, kind);
+        if (mode === 'sibling') return FT.addSibling(tree, id, newId);
+        tree.focus = newId;
+      });
+    } catch (x) { console.error(x); problem = 'Could not save that photo.'; }
+    saving = false;
     if (problem) return void (err.textContent = problem);
     if (again) {
       openForm(mode, id);
-      if (mode === 'child') $('union').value = union || '';
+      if (mode === 'child') { $('union').value = union || ''; $('kind').value = kind; }
       toast('Saved. Add the next one.');
       return;
     }
     $('dlg').close();
-    if (mode === 'solo') pick(newId);
-    if (newId) { const w = FT.warnings(tree, newId, ix); if (w.length) toast(w[0], 6000); }
+    if (mode === 'solo') pick(newIds[0]);
+    for (const n of newIds) { const w = FT.warnings(tree, n, ix); if (w.length) { toast(w[0], 6000); break; } }
     if (view === 'tree') TreeView.center($('canvas'));
-  });
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); submitForm(!!e.submitter && e.submitter.value === 'again'); });
 
   $('undo').addEventListener('click', () => {
     if (!history.length) return;
@@ -492,7 +753,12 @@
     if (!Object.keys(tree.people).length) return toast('Add someone first.');
     const b = $('pdf'); b.disabled = true;
     try {
-      await PDF.build(tree, meta.name, m => toast(m, 0));
+      const photos = new Map();
+      for (const p of Object.values(tree.people)) if (p.photo) {
+        const url = shared ? photoCache.get(p.photo) : await Store.photo(p.photo);
+        if (url) photos.set(p.photo, url);
+      }
+      await PDF.build(tree, meta.name, m => toast(m, 0), photos);
       toast('In the print window, choose “Save as PDF”.', 8000);
       $('toast').classList.remove('on');
       const title = document.title; document.title = meta.name + ' - family tree';
@@ -508,9 +774,9 @@
   document.addEventListener('keydown', async e => {
     if (!(e.ctrlKey || e.metaKey) || e.altKey || e.key.toLowerCase() !== 's') return;
     e.preventDefault();
-    if (view === 'lock' || e.repeat || $('ask').open || $('syncdlg').open) return;
+    if (view === 'lock' || shared || e.repeat || $('ask').open || $('syncdlg').open) return;
     if ($('dlg').open) { // keep what is typed in the form first
-      form.requestSubmit($('save'));
+      await submitForm(false);
       if ($('dlg').open) return; // the form is showing what needs fixing
     }
     if (Sync.state === 'off') return openSync(false);

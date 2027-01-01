@@ -17,7 +17,7 @@
         if (unions.has(u)) continue;
         unions.add(u);
         u.partners.forEach(p => people.add(p));
-        u.children.forEach(visit);
+        FT.children(t, u).forEach(visit);
       }
     }
     // start from the oldest known ancestors: the founders with the deepest line below them
@@ -47,7 +47,7 @@
       const hub = 'u' + i;
       lines.push(`${hub}(( ))`, `class ${hub} hub`);
       for (const p of u.partners) lines.push(`${ids.get(p)} --- ${hub}`);
-      for (const c of u.children) lines.push(`${hub} --> ${ids.get(c)}`);
+      for (const c of FT.children(t, u)) lines.push(`${hub} ${FT.kindOf(u, c) === 'birth' ? '-->' : '-.->'} ${ids.get(c)}`);
     });
     return ['flowchart TD', ...lines,
       'classDef default fill:#ECECFF,stroke:#9370DB,color:#1d1d1f',
@@ -59,7 +59,7 @@
   /* Mermaid places the boxes; we replace its curved edges with right-angle connectors.
      parents -> junction dot -> a shared bus -> each child. Nearby families get their
      junction and bus at slightly different heights so their lines do not merge. */
-  function orthogonal(svg, chart) {
+  function orthogonal(svg, chart, t) {
     const NS = 'http://www.w3.org/2000/svg', at = new Map();
     for (const node of svg.querySelectorAll('g.node')) {
       const key = /flowchart-([nu]\d+)-/.exec(node.id), m = /translate\(\s*([-\d.]+)[ ,]+([-\d.]+)/.exec(node.getAttribute('transform') || '');
@@ -72,11 +72,11 @@
     if (!layer || at.size !== ids.size + chart.unions.length) return false; // unfamiliar output: leave Mermaid's edges
     layer.textContent = '';
     const pt = (main, cross) => `${cross},${main}`;
-    const line = points => {
+    const line = (points, dashed) => {
       const p = document.createElementNS(NS, 'path');
       p.setAttribute('d', 'M' + points.map(([a, b]) => pt(a, b)).join('L'));
       p.setAttribute('class', 'link');
-      p.setAttribute('style', 'fill:none;stroke:#6e6e73;stroke-width:1.3px;stroke-linejoin:miter');
+      p.setAttribute('style', 'fill:none;stroke:#6e6e73;stroke-width:1.3px;stroke-linejoin:miter' + (dashed ? ';stroke-dasharray:5 4' : ''));
       layer.append(p);
     };
     chart.unions.forEach((u, i) => {
@@ -87,14 +87,14 @@
         line([[p.main + p.half, p.cross], [main, p.cross], [main, hub.cross]]);
       }
       if (!u.children.length) return;
-      const kids = u.children.map(id => at.get(ids.get(id)));
+      const inOrder = FT.children(t, u), kids = inOrder.map(id => at.get(ids.get(id)));
       const bus = main + (Math.min(...kids.map(k => k.main - k.half)) - main) / 2;
-      for (const k of kids) line([[main, hub.cross], [bus, hub.cross], [bus, k.cross], [k.main - k.half, k.cross]]);
+      kids.forEach((k, j) => line([[main, hub.cross], [bus, hub.cross], [bus, k.cross], [k.main - k.half, k.cross]], FT.kindOf(u, inOrder[j]) !== 'birth'));
     });
     return true;
   }
 
-  function directory(t) {
+  function directory(t, photos) {
     const ix = FT.index(t), box = el('section', '', 'dir');
     const people = FT.sorted(t), num = new Map(people.map((p, i) => [p.id, i + 1]));
     const ref = id => `${FT.name(t.people[id])} (${num.get(id)})`;
@@ -102,6 +102,7 @@
     box.append(el('p', 'Numbers in brackets point to that person’s entry.', 'sub'));
     for (const p of people) {
       const row = el('div', '', 'entry');
+      if (p.photo && photos.get(p.photo)) { const img = el('img', '', 'pic'); img.alt = ''; img.src = photos.get(p.photo); row.append(img); }
       const head = el('div', '', 'who');
       head.append(el('b', `${num.get(p.id)}. ${FT.name(p)}`));
       if (p.maiden) head.append(el('span', ` (born ${p.maiden})`));
@@ -111,16 +112,20 @@
       event('Born', p.birth, p.birthPlace);
       event('Died', p.death, p.deathPlace);
       if (p.deceased && !p.death && !p.deathPlace) facts.push('Deceased');
-      const pu = ix.parentOf.get(p.id);
-      if (pu && pu.partners.length) facts.push('Parents: ' + pu.partners.map(ref).join(' and '));
-      if (pu) { const s = pu.children.filter(c => c !== p.id); if (s.length) facts.push('Siblings: ' + s.map(ref).join(', ')); }
+      for (const pu of ix.parents(p.id)) {
+        const kind = FT.KINDS[FT.kindOf(pu, p.id)];
+        if (pu.partners.length) facts.push(`${kind ? kind + ' parents' : 'Parents'}: ${pu.partners.map(ref).join(' and ')}`);
+      }
+      const sibs = [...new Set(ix.parents(p.id).flatMap(u => FT.children(t, u)))].filter(c => c !== p.id);
+      if (sibs.length) facts.push('Siblings: ' + sibs.map(ref).join(', '));
       for (const u of ix.unions(p.id)) {
         const other = u.partners.find(x => x !== p.id);
-        let line = other ? 'Partner: ' + ref(other) : '';
-        if (u.children.length) line += (line ? '. ' : '') + 'Children: ' + u.children.map(ref).join(', ');
+        let line = other ? 'Partner: ' + ref(other) + (u.date ? ', married ' + u.date : '') : '';
+        if (u.children.length) line += (line ? '. ' : '') + 'Children: ' + FT.children(t, u).map(ref).join(', ');
         if (line) facts.push(line);
       }
       if (p.notes) facts.push('Notes: ' + p.notes);
+      if (p.sources) facts.push('Sources: ' + p.sources.split('\n').filter(Boolean).join('; '));
       for (const f of facts) row.append(el('div', f));
       box.append(row);
     }
@@ -131,12 +136,12 @@
   let loading;
   const loadMermaid = () => loading || (loading = new Promise((res, rej) => {
     const s = document.createElement('script');
-    s.src = 'vendor/mermaid.min.js'; s.onload = res;
+    s.src = 'vendor/mermaid.min.js?v=6'; s.onload = res;
     s.onerror = () => { loading = null; s.remove(); rej(new Error('Mermaid did not load')); };
     document.head.append(s);
   }));
 
-  async function build(t, title, progress) {
+  async function build(t, title, progress, photos = new Map()) {
     progress('Preparing the PDF…');
     await loadMermaid();
     const root = document.getElementById('print');
@@ -157,11 +162,12 @@
     root.append(page);
     fig.innerHTML = (await mermaid.render('wholetree', source(t, everyone))).svg;
     const svg = fig.querySelector('svg');
-    orthogonal(svg, everyone);
+    orthogonal(svg, everyone, t);
     sizePage(svg);
 
     progress('Writing the directory…');
-    root.append(directory(t));
+    root.append(directory(t, photos));
+    await Promise.all([...root.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
     return { people: total };
   }
 

@@ -8,9 +8,10 @@
     // B: box size along a generation, D: size from one generation to the next
     const B = across ? H : W, D = across ? W : H, GX = across ? 16 : 24, GY = across ? 60 : 72;
     const ix = FT.index(t), nodes = [], links = [];
+    const soft = (u, child) => FT.kindOf(u, child) === 'birth' ? '' : 'soft'; // dashed: adoptive, step, foster
     const node = (id, x, y, extra) => { const n = Object.assign({ id, x, y }, extra); nodes.push(n); return n; };
     const hasHidden = (id, shownUp, shownDown) =>
-      (!shownUp && ix.parentOf.has(id)) || (!shownDown && ix.unions(id).some(u => u.children.length));
+      (!shownUp && ix.parents(id).length > 0) || (!shownDown && ix.unions(id).some(u => u.children.length));
 
     /* Descendants: measure, then place. */
     function measure(id, d, path) {
@@ -20,7 +21,7 @@
       const kids = [];
       if (d < down && !path.has(id)) {
         path.add(id);
-        for (const u of unions) for (const c of u.children) kids.push({ u, m: measure(c, d + 1, path) });
+        for (const u of unions) for (const c of FT.children(t, u)) kids.push({ u, m: measure(c, d + 1, path) });
         path.delete(id);
       }
       const kw = kids.reduce((s, k) => s + k.m.w, 0) + Math.max(0, kids.length - 1) * GX;
@@ -45,7 +46,7 @@
       m.kids.forEach((k, i) => {
         const child = place(k.m, cx, d + 1, false);
         const from = at.get(k.u.id), bus = y + D + GY / 2 + (m.unions.indexOf(k.u) % 4) * 6;
-        links.push({ d: `M${from.x},${from.y}V${bus}H${child.x + B / 2}V${child.y}` });
+        links.push({ d: `M${from.x},${from.y}V${bus}H${child.x + B / 2}V${child.y}`, cls: soft(k.u, k.m.id) });
         cx += k.m.w + GX;
       });
       return self;
@@ -54,42 +55,52 @@
     const fm = measure(focus, 0, new Set());
     const f = place(fm, 0, 0, true, 0);
 
-    /* Siblings, to the left of the focus person. */
-    const pu = ix.parentOf.get(focus);
-    const sibs = pu ? pu.children.filter(c => c !== focus) : [];
-    const sibNodes = sibs.map((id, i) => node(id, -(sibs.length - i) * (B + GX) - GX, 0,
-      { more: ix.unions(id).length > 0 }));
+    /* Siblings (through any set of parents) in birth order: older ones before the focus
+       person, younger ones after them and their partners. */
+    const order = [...new Set(ix.parents(focus).flatMap(u => FT.children(t, u)))];
+    const at = order.indexOf(focus), older = order.slice(0, Math.max(0, at)), younger = order.slice(at + 1);
+    const sib = (id, x) => node(id, x, 0, { more: ix.unions(id).length > 0 });
+    const sibNodes = [
+      ...older.map((id, i) => sib(id, -(older.length - i) * (B + GX) - GX)),
+      ...younger.map((id, i) => sib(id, fm.own + 2 * GX + i * (B + GX)))
+    ];
 
-    /* Ancestors: each parent couple is centred over the space its own parents need. */
+    /* Ancestors: each set of parents is centred over the space its own parents need.
+       Someone with birth and adoptive parents shows both sets side by side. */
+    const row = list => list.reduce((s, p) => s + p.w, 0) + Math.max(0, list.length - 1) * GX;
     function upMeasure(id, d, path) {
-      const u = ix.parentOf.get(id);
-      const parents = u && d < up && !path.has(id) ? u.partners : [];
+      const sets = d < up && !path.has(id) ? ix.parents(id).filter(u => u.partners.length) : [];
       path.add(id);
-      const ps = parents.map(p => upMeasure(p, d + 1, path));
+      const groups = sets.map(u => { const ps = u.partners.map(p => upMeasure(p, d + 1, path)); return { u, ps, w: row(ps) }; });
       path.delete(id);
-      return { id, ps, w: Math.max(B, ps.reduce((s, p) => s + p.w, 0) + Math.max(0, ps.length - 1) * GX) };
+      return { id, groups, w: Math.max(B, row(groups)) };
     }
-    function upPlace(m, childXs, childY, d) {
-      if (!m.ps.length) return;
-      const total = m.ps.reduce((s, p) => s + p.w, 0) + (m.ps.length - 1) * GX;
-      const mid = childXs.reduce((a, b) => a + b, 0) / childXs.length;
-      let left = mid - total / 2;
-      const y = -d * (D + GY), bus = childY - GY / 2;
-      const xs = m.ps.map(p => {
-        const cx = left + p.w / 2;
-        left += p.w + GX;
-        node(p.id, cx - B / 2, y, { more: hasHidden(p.id, d < up, true) });
-        links.push({ d: `M${cx},${y + D}V${bus}H${mid}` });
-        upPlace(p, [cx], y, d + 1);
-        return cx;
+    /* kids: the boxes this person stands for (the focus person and siblings at the bottom). */
+    function upPlace(m, kids, childY, d) {
+      if (!m.groups.length) return;
+      const mean = list => list.reduce((a, k) => a + k.x, 0) / list.length;
+      let left = mean(kids) - row(m.groups) / 2;
+      const y = -d * (D + GY);
+      m.groups.forEach((g, gi) => {
+        const own = kids.filter(k => g.u.children.includes(k.id));
+        const mid = left + g.w / 2, bus = childY - GY / 2 - gi * 7;
+        const xs = g.ps.map(p => {
+          const cx = left + p.w / 2;
+          left += p.w + GX;
+          node(p.id, cx - B / 2, y, { more: hasHidden(p.id, d < up, true) });
+          links.push({ d: `M${cx},${y + D}V${bus}H${mid}`, cls: own.length && own.every(k => soft(g.u, k.id)) ? 'soft' : '' });
+          upPlace(p, [{ id: p.id, x: cx }], y, d + 1);
+          return cx;
+        });
+        if (xs.length === 2) links.push({ d: `M${xs[0]},${bus}H${xs[1]}` });
+        for (const k of own) links.push({ d: `M${mid},${bus}H${k.x}V${childY}`, cls: soft(g.u, k.id) });
       });
-      if (xs.length === 2) links.push({ d: `M${xs[0]},${bus}H${xs[1]}` });
-      for (const x of childXs) links.push({ d: `M${mid},${bus}H${x}V${childY}` });
     }
     const top = upMeasure(focus, 0, new Set());
-    upPlace(top, [f.x + B / 2, ...sibNodes.map(n => n.x + B / 2)], 0, 1);
-    if (pu && !top.ps.length && sibNodes.length) // siblings whose parents are not recorded or not shown
-      for (const n of sibNodes) links.push({ d: `M${n.x + B / 2},0V${-GY / 2}H${f.x + B / 2}V0` });
+    upPlace(top, [{ id: focus, x: f.x + B / 2 }, ...sibNodes.map(n => ({ id: n.id, x: n.x + B / 2 }))], 0, 1);
+    const joined = new Set(top.groups.flatMap(g => g.u.children));
+    for (const n of sibNodes) if (!top.groups.length || !joined.has(n.id)) // parents not recorded or not shown
+      links.push({ d: `M${n.x + B / 2},0V${-GY / 2}H${f.x + B / 2}V0` });
 
     if (across) {
       for (const n of nodes) [n.x, n.y] = [n.y, n.x];
@@ -98,7 +109,7 @@
     return { nodes, links };
   }
 
-  let svg, g, edges, people, zoom, last, pick;
+  let svg, g, edges, people, zoom, last, pick, defs;
   const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
   const initials = p => [p.given, p.surname].filter(Boolean).map(s => Array.from(s)[0]).join('').toUpperCase() || '?';
   const ms = n => matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : n;
@@ -122,11 +133,13 @@
     return out + 'L' + pts[pts.length - 1];
   }
 
-  function draw(el, t, focus, selected, up, down, across, onPick) {
+  function draw(el, t, focus, selected, up, down, across, onPick, photo) {
     pick = onPick;
     if (!svg || !el.contains(svg.node())) {
       el.textContent = '';
       svg = d3.select(el).append('svg').attr('class', 'treesvg');
+      defs = svg.append('defs');
+      defs.append('clipPath').attr('id', 'avatarclip').append('circle').attr('cx', 27).attr('cy', H / 2).attr('r', 16);
       g = svg.append('g');
       edges = g.append('g'); people = g.append('g');
       zoom = d3.zoom().scaleExtent([0.08, 2.5]).on('zoom', e => g.attr('transform', e.transform));
@@ -154,6 +167,8 @@
         c.append('rect').attr('width', W).attr('height', H).attr('rx', 14);
         c.append('circle').attr('class', 'avatar').attr('cx', 27).attr('cy', H / 2).attr('r', 16);
         c.append('text').attr('class', 'ini').attr('x', 27).attr('y', H / 2 + 4).attr('text-anchor', 'middle');
+        c.append('image').attr('x', 11).attr('y', H / 2 - 16).attr('width', 32).attr('height', 32)
+          .attr('preserveAspectRatio', 'xMidYMid slice').attr('clip-path', 'url(#avatarclip)');
         c.append('text').attr('class', 'nm').attr('x', 51);
         c.append('text').attr('class', 'yr').attr('x', 51).attr('y', 40);
         c.append('text').attr('class', 'more').attr('x', W - 9).attr('y', H - 8).attr('text-anchor', 'end');
@@ -167,6 +182,10 @@
     n.attr('class', d => 'person' + (d.focus ? ' focus' : '') + (d.id === selected ? ' sel' : '') + ' sex-' + (who(d).sex || 'u'))
       .attr('aria-label', d => FT.name(who(d)));
     n.select('.ini').text(d => initials(who(d)));
+    n.select('image').each(function (d) {
+      const url = photo && who(d).photo && photo(who(d).photo);
+      d3.select(this).attr('href', url || null).style('display', url ? null : 'none');
+    });
     n.select('.nm').attr('y', d => FT.lifespan(who(d)) ? 24 : H / 2 + 4).text(d => clip(FT.name(who(d)), 16));
     n.select('.yr').text(d => FT.lifespan(who(d)));
     n.select('.more').text(d => d.more ? '+' : '');

@@ -7,8 +7,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
 <title>Family Trees</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%230071e3%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/tokens.css?v=6">
+<link rel="stylesheet" href="css/app.css?v=6">
 </head>
 <body>
 <header class="top">
@@ -17,14 +17,15 @@
   <nav class="tabs" id="tabs" hidden>
     <button type="button" data-v="tree">Tree</button>
     <button type="button" data-v="people">People</button>
+    <button type="button" data-v="timeline">Timeline</button>
   </nav>
   <div class="tools">
-    <button type="button" class="btn" id="syncbtn" hidden><i class="dot"></i><span>Set up saving</span></button>
+    <button type="button" class="btn edit" id="syncbtn" hidden><i class="dot"></i><span>Set up saving</span></button>
     <div class="searchbox" id="searchbox" hidden>
       <input type="search" id="search" placeholder="Find a person" autocomplete="off" aria-label="Find a person">
       <ul id="results" hidden></ul>
     </div>
-    <button type="button" class="btn icon" id="undo" aria-label="Undo" title="Undo" hidden><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L4 8l3.5 3.5M4.5 8H12a4 4 0 010 8H9"/></svg></button>
+    <button type="button" class="btn icon edit" id="undo" aria-label="Undo" title="Undo" hidden><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L4 8l3.5 3.5M4.5 8H12a4 4 0 010 8H9"/></svg></button>
     <button type="button" class="btn" id="pdf" title="Download PDF" hidden><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 16.5h12"/></svg><span>PDF</span></button>
     <button type="button" class="btn icon" id="theme" aria-label="Switch light or dark" title="Light or dark"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 000-13z" fill="currentColor"/></svg></button>
     <button type="button" class="btn icon" id="lock" aria-label="Lock" title="Lock" hidden><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 016 0V9"/></svg></button>
@@ -42,14 +43,17 @@
       <button class="btn primary">Continue</button>
       <p class="note"><button type="button" class="linkbtn" id="fromgithub">Load my trees from GitHub</button></p>
       <p class="note"><label class="filelink">Restore from a backup file<input type="file" id="restore-lock" accept=".json,application/json"></label></p>
+      <p class="note"><label class="filelink">Open a tree someone shared with you<input type="file" id="open-share" accept=".json,application/json"></label></p>
     </form>
   </section>
 
   <section id="v-home" class="view">
     <h1>Your trees</h1>
     <p class="note" id="backup-note"></p>
-    <div class="bar">
+    <div class="bar edit">
       <button type="button" class="btn primary" id="newtree">New tree</button>
+      <label class="btn filelink">Import GEDCOM<input type="file" id="gedcom" accept=".ged,.gedcom"></label>
+      <button type="button" class="btn" id="share-open">Share read-only copy</button>
       <button type="button" class="btn" id="backup">Download backup</button>
       <label class="btn filelink">Restore backup<input type="file" id="restore" accept=".json,application/json"></label>
     </div>
@@ -67,8 +71,19 @@
       <button type="button" class="btn icon" id="zoomin" aria-label="Zoom in" title="Zoom in"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg></button>
       <button type="button" class="btn icon" id="fit" aria-label="Fit to screen" title="Fit to screen"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7V3.5H7M13 3.5h3.5V7M16.5 13v3.5H13M7 16.5H3.5V13"/></svg></button>
       <i class="sep"></i>
-      <button type="button" class="btn icon" id="addfirst" aria-label="Add unconnected person" title="Add unconnected person"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M3 16.5a5 5 0 0110 0M15 6v6M12 9h6"/></svg></button>
+      <button type="button" class="btn icon" id="relate" aria-label="How are two people related?" title="How are two people related?"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="14.5" r="2.5"/><circle cx="15" cy="14.5" r="2.5"/><circle cx="10" cy="4.5" r="2.5"/><path d="M8.5 6.5L6 12.3M11.5 6.5l2.5 5.8"/></svg></button>
+      <button type="button" class="btn icon edit" id="addfirst" aria-label="Add unconnected person" title="Add unconnected person"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M3 16.5a5 5 0 0110 0M15 6v6M12 9h6"/></svg></button>
     </div>
+  </section>
+
+  <section id="v-timeline" class="view">
+    <h1>Timeline</h1>
+    <h3>Coming up</h3>
+    <div class="tablewrap" id="coming"></div>
+    <h3>Through the years</h3>
+    <div class="bar"><input type="number" id="year" placeholder="Year, e.g. 1960" aria-label="Show who was alive in a year" min="1000" max="2100"><span class="note">Enter a year to see who was alive then.</span></div>
+    <div class="tablewrap" id="lives"></div>
+    <button type="button" class="btn" id="morelives" hidden>Show more</button>
   </section>
 
   <section id="v-people" class="view">
@@ -82,30 +97,49 @@
 <aside id="drawer" aria-label="Person"></aside>
 
 <dialog id="dlg">
-  <form id="personform" method="dialog">
+  <form id="personform" method="dialog" novalidate>
     <h2 id="dlg-title">Add person</h2>
-    <div id="existing-row"><label>Already in the tree? Pick them instead<input type="text" id="existing" list="namelist" autocomplete="off" placeholder="Leave empty to add someone new"></label><datalist id="namelist"></datalist></div>
-    <fieldset id="newfields">
-      <div class="grid">
-        <label>Given name<input type="text" name="given" autocomplete="off"></label>
-        <label>Surname<input type="text" name="surname" autocomplete="off"></label>
-        <label>Surname at birth<input type="text" name="maiden" autocomplete="off"></label>
-        <label>Sex<select name="sex"><option value="">Not set</option><option value="f">Female</option><option value="m">Male</option></select></label>
-        <label>Born<input type="text" name="birth" placeholder="12 Mar 1950, or c. 1920" autocomplete="off"></label>
-        <label>Birthplace<input type="text" name="birthPlace" autocomplete="off"></label>
-        <label>Died<input type="text" name="death" autocomplete="off"></label>
-        <label>Place of death<input type="text" name="deathPlace" autocomplete="off"></label>
-      </div>
-      <label class="check"><input type="checkbox" name="deceased"> Has died</label>
-      <label>Notes<textarea name="notes" rows="3"></textarea></label>
-    </fieldset>
+    <label id="kind-row">Relationship<select id="kind"><option value="birth">Birth</option><option value="adoptive">Adoptive</option><option value="step">Step</option><option value="foster">Foster</option></select></label>
+    <p class="note" id="dlg-note"></p>
+    <div id="slots"></div>
+    <datalist id="namelist"></datalist>
     <label id="union-row">Other parent<select id="union"></select></label>
-    <label class="check" id="share-row"><input type="checkbox" id="share" checked> <span></span></label>
+    <label class="check" id="share-row"><input type="checkbox" id="share"> <span></span></label>
     <p class="error" id="dlg-error" role="alert"></p>
-    <div class="bar end">
+    <div class="bar end sticky">
       <button type="button" class="btn" id="cancel">Cancel</button>
       <button type="submit" class="btn" value="again" id="again">Save and add another</button>
       <button type="submit" class="btn primary" value="save" id="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="reldlg">
+  <form method="dialog">
+    <h2>How are they related?</h2>
+    <div class="grid">
+      <label>One person<input type="text" id="rel-a" list="rellist" autocomplete="off"></label>
+      <label>Another<input type="text" id="rel-b" list="rellist" autocomplete="off"></label>
+    </div>
+    <datalist id="rellist"></datalist>
+    <p id="rel-text" class="verdict" role="status"></p>
+    <div id="rel-path"></div>
+    <div class="bar end"><button class="btn">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="sharedlg" class="small">
+  <form method="dialog" id="shareform">
+    <h2>Share a read-only copy</h2>
+    <p class="note">Makes a file to send to a relative. They open it on this site and can look, but not edit. Give it its own passphrase, not yours.</p>
+    <div id="share-trees"></div>
+    <label class="check"><input type="checkbox" id="share-hide" checked> For living people, include names only</label>
+    <label>Passphrase for this copy<input type="password" id="share-pass" autocomplete="new-password"></label>
+    <label>Repeat it<input type="password" id="share-pass2" autocomplete="new-password"></label>
+    <p class="error" id="share-error" role="alert"></p>
+    <div class="bar end">
+      <button type="button" class="btn" id="share-close">Cancel</button>
+      <button type="submit" class="btn primary" id="share-go">Make file</button>
     </div>
   </form>
 </dialog>
@@ -146,13 +180,17 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="print"></div>
 
-<script src="vendor/d3.min.js"></script>
-<script src="js/theme.js"></script>
-<script src="js/model.js"></script>
-<script src="js/store.js"></script>
-<script src="js/sync.js"></script>
-<script src="js/view.js"></script>
-<script src="js/pdf.js"></script>
-<script src="js/app.js"></script>
+<script src="vendor/d3.min.js?v=6"></script>
+<script src="js/theme.js?v=6"></script>
+<script src="js/model.js?v=6"></script>
+<script src="js/store.js?v=6"></script>
+<script src="js/sync.js?v=6"></script>
+<script src="js/family.js?v=6"></script>
+<script src="js/gedcom.js?v=6"></script>
+<script src="js/view.js?v=6"></script>
+<script src="js/forms.js?v=6"></script>
+<script src="js/timeline.js?v=6"></script>
+<script src="js/pdf.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   'use strict';
   const FILE = 'familytree.json', API = 'https://api.github.com';
   const SOON = 300; // every change is saved; this only joins writes made at the same moment
-  let queue = Promise.resolve(), timer, state = 'off', hooks = { status() {}, canPull: () => true, pulled: async () => {} };
+  let queue = Promise.resolve(), timer, state = 'off', hooks = { status() {}, canPull: () => true, pulled: async () => {}, photos() {} };
 
   const fail = (code, message) => Object.assign(new Error(message || code), { code });
   function set(s) { state = s; hooks.status(s); return s; }
@@ -40,6 +40,7 @@
 
   async function push(cfg, sha) {
     const { text, rev } = await Store.snapshot();
+    cfg = await sendPhotos({ ...cfg });
     const res = await api(cfg, '/contents/' + FILE, { method: 'PUT', body: { message: 'Update family trees', content: btoa(text), sha: sha || undefined } });
     if (!res) throw fail('token'); // GitHub answers 404 when the token may not write
     await Store.setSync({ ...cfg, sha: res.content.sha, syncedRev: rev, replaced: [sha, ...(cfg.replaced || [])].filter(Boolean).slice(0, 10), at: Date.now() });
@@ -49,8 +50,42 @@
   async function pull(cfg, sha, rev) {
     if (!hooks.canPull()) return 'behind';
     await Store.restore(await download(cfg, sha), null, { expectRev: rev, sync: { ...cfg, sha } });
+    photosChecked = false;
+    await fetchPhotos(cfg);
     await hooks.pulled();
     return 'saved';
+  }
+
+  const photoPath = id => `/contents/photos/${Store.tag()}/${id}.json`;
+
+  /* Each photo is its own file, uploaded once, before the tree that refers to it. */
+  async function sendPhotos(cfg) {
+    const sent = new Set(cfg.photos || []);
+    for (const id of await Store.photoIds()) {
+      const path = photoPath(id);
+      if (sent.has(path)) continue;
+      const box = await Store.photoBox(id);
+      if (!box) continue;
+      try {
+        if (!await api(cfg, path, { method: 'PUT', body: { message: 'Add a photo', content: btoa(JSON.stringify(box)) } })) throw fail('token');
+      } catch (e) {
+        if (e.code !== 'conflict' || !await api(cfg, path)) throw e; // already there
+      }
+      sent.add(path);
+      cfg.photos = [...sent];
+      await Store.setSync(cfg); // an interrupted save does not start over
+    }
+    return cfg;
+  }
+
+  let photosChecked = false;
+  async function fetchPhotos(cfg) {
+    for (const id of await Store.photoIds()) {
+      if (await Store.photoBox(id)) continue;
+      const text = await api(cfg, photoPath(id), { raw: true });
+      if (text) await Store.putPhotoBox(id, JSON.parse(text));
+    }
+    photosChecked = true;
   }
 
   /* prefer: 'local' or 'remote' settles a conflict; otherwise whichever side changed wins,
@@ -69,7 +104,9 @@
     if (prefer === 'remote') return sha ? pull(cfg, sha, rev) : push(cfg, sha);
     if (moved && dirty) return 'conflict';
     if (moved) return pull(cfg, sha, rev);
-    return dirty || !sha ? push(cfg, sha) : 'saved';
+    if (dirty || !sha) return push(cfg, sha);
+    if (!photosChecked) { await fetchPhotos(cfg); hooks.photos(); }
+    return 'saved';
   }
 
   function run(prefer) {
@@ -105,6 +142,7 @@
       const cfg = { repo, token };
       await check(cfg);
       const empty = !(await Store.trees()).length;
+      photosChecked = false;
       await Store.setSync({ ...cfg, sha: null, syncedRev: empty ? await Store.rev() : -1 });
       set('pending');
       return run();
@@ -117,6 +155,7 @@
       const sha = await remote(cfg);
       if (!sha) throw fail('nothing');
       await Store.restore(await download(cfg, sha), pass, { sync: { ...cfg, sha } });
+      photosChecked = false; // the first save check fetches them
     },
 
     disconnect() {

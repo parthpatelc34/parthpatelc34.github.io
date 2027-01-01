@@ -19,4 +19,17 @@ Saving to GitHub: the status button in the top bar connects a private repository
 using a fine-grained token (Contents: read and write, that repository only). The
 encrypted backup is committed as `familytree.json`. See `js/sync.js`.
 
+Photos are shrunk to 320px, stored encrypted one to a record, and saved to
+`photos/` in the private repository, one file each. Removed photos stay there.
+
+GEDCOM: import and export from the "Your trees" page. Exports are not encrypted
+and leave out photos.
+
+Sharing: "Share read-only copy" makes a file with its own passphrase. The recipient
+opens it from the lock screen; nothing is stored in their browser. "Read-only" means
+the site offers no editing; whoever has the passphrase can read what is in the file.
+
+After changing a script or style, raise the `?v=` number in `index.html` (and on the
+Mermaid path in `js/pdf.js`) so browsers do not mix old and new files.
+
 Tests: `node test/model.test.js`
